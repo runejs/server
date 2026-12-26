@@ -23,6 +23,23 @@
         "from": [[2792, 3417, 1], [2998, 3032, 1], [2957, 3158, 1], [2763, 3238, 1], [2674, 3141, 1], [3038, 3189, 1]],
         "at": [[2792, 3417, 1], [2998, 3032, 1], [2957, 3158, 1], [2763, 3238, 1], [2674, 3141, 1], [3038, 3189, 1]]
     },
+    "The river to the Baxtorian Falls: Almera's raft, a rope over the rock, another down the tree, and the ledge's door to Glarial's amulet": {
+        "in": "src/plugins/quests/waterfall/river.ts",
+        "from": [[2510, 3494, 0]],
+        "at": [[2512, 3481, 0], [2513, 3468, 0], [2511, 3463, 0], [2575, 9861, 0]],
+        "quest": "rs:waterfall_quest"
+    },
+    "Glarial's tomb, opened with her pebble": {
+        "in": "src/plugins/quests/waterfall/tomb.ts",
+        "from": [[2558, 3446, 0]],
+        "at": [[2555, 9844, 0]],
+        "quest": "rs:waterfall_quest"
+    },
+    "The pothole cave in Karamja's northern cliffs, whose rocks ask first": {
+        "in": "src/plugins/quests/jungle-potion/cave.ts",
+        "from": [[2823, 3120, 0]],
+        "at": [[2830, 9520, 0]]
+    },
     "Brimhaven Dungeon, once Saniboch is paid": {
         "in": "src/plugins/objects/dungeon-entrances/brimhaven-dungeon/entrance.plugin.ts",
         "from": [[2745, 3152, 0]],

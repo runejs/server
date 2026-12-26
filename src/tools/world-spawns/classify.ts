@@ -126,6 +126,13 @@ export const MOVED_BY_2006: readonly {
         source: 'Ordan at the Blast Furnace stands still, taking the ores the miners bring him (OSRS recordings 1757 and 3278)',
     },
     {
+        id: 740,
+        from: { x: 2809, y: 3086, level: 0 },
+        to: { x: 2809, y: 3086, level: 0 },
+        wander: 3,
+        source: 'Trufitus never goes farther than three tiles, though his hut stands open to the west: 796 sightings in nine OSRS recordings (1858, 1102, 75 and others)',
+    },
+    {
         id: 3290,
         from: { x: 3110, y: 3366, level: 2 },
         to: { x: 3110, y: 3366, level: 2 },
@@ -223,6 +230,12 @@ export const MOVED_BY_2006: readonly {
         unverified:
             "UNVERIFIED (CQ-3): which way the two sleepers face; Lost City 377's map has their tiles only. A video would settle it.",
     })),
+    {
+        id: 1544,
+        from: { x: 2785, y: 4456, level: 0 },
+        to: { x: 2783, y: 4456, level: 0 },
+        source: "The Haunted Mine: the cart on the short rail by Treus Dayth's crate stands on it, not a tile off its end, where nothing calls it (OSRS recording 1768, t5899)",
+    },
 ];
 
 /**

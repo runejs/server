@@ -1,10 +1,10 @@
 import type { Player } from '@engine/world/actor/player/player';
+import { MAX_STACK } from '@engine/world/items/item';
 import { merge, take } from 'rxjs';
 
-/** The most of one item a stack can hold, as the client's int: what an "All" option asks for. */
-export const MAX_STACK = 2 ** 31 - 1;
+export { MAX_STACK };
 
-/** How many an item option ("Deposit 5", "Offer All") moves; null is X, as many as the player types. */
+/** How many an item option ("Deposit 5", "Offer All") moves: as many as there can be on All; null is X, as many as the player types. */
 const AMOUNTS: Readonly<Record<string, number | null>> = { '1': 1, '5': 5, '10': 10, all: MAX_STACK, x: null };
 
 /** Asks the player for a number in the chatbox ("Enter amount:"); null when they do something else first, or type 0. */

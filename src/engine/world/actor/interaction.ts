@@ -109,6 +109,8 @@ type ActiveInteraction = InteractionRequest & {
     arriveDelayTicks: number;
     repeat: boolean;
     pursuit: 'route' | 'direct' | 'follow';
+    /** Which NPC the target was as the interaction began: one that has become another is no longer who was meant. */
+    targetId?: number;
 };
 
 /**
@@ -138,6 +140,9 @@ const nameOf = (target: InteractionTarget): string => {
               : target.kind;
     return `${what} at ${at?.x},${at?.y},${at?.level}`;
 };
+
+const npcIdOf = (target: InteractionTarget): number | undefined =>
+    target.kind === 'actor' && isNpc(target.actor) ? target.actor.id : undefined;
 
 /**
  * The actor's current interaction: the one thing they are walking to and will act on when they get there.
@@ -198,6 +203,7 @@ export class Interaction {
             repeat: false,
             pursuit: 'route',
             ...request,
+            targetId: npcIdOf(request.target),
         };
         this.reached = false;
         this.plannedFor = null;
@@ -274,6 +280,16 @@ export class Interaction {
             this.actor.walkingQueue.process();
             return;
         }
+        // An NPC that has become another is let go of, and the actor stands still until they choose anew (Lost City 377's engine,
+        // validateTarget). So in OSRS with shades and the Dagannoth lair's doors (4 of 4 by the weapon's rhythm, revision 227); its bosses of
+        // 2018 and later have a change of their own that keeps the fight (the Maiden of Sugadinti, 57 of 57)
+        if (current.targetId !== npcIdOf(current.target)) {
+            this.cancel();
+            current.lost?.();
+            this.actor.walkingQueue.clear();
+            this.actor.walkingQueue.resetDirections();
+            return;
+        }
         if (current.holds && !current.holds()) {
             this.cancel();
             this.actor.walkingQueue.process();
@@ -345,6 +361,12 @@ export class Interaction {
                 return;
             }
             this.lastRunTick = tick;
+        }
+
+        // Another may have had it in the very tick this actor arrived, while they waited their arrive delay: one item, one taker
+        if (request.target.kind === 'item' && request.target.item.removed) {
+            request.lost?.();
+            return;
         }
 
         try {

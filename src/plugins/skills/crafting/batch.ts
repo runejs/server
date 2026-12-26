@@ -18,6 +18,8 @@ export interface Batch {
     start: () => void;
     /** The piece made: materials taken, product given, XP and message. False when it could not be. */
     make: () => boolean;
+    /** What is said when no more can be made of the number asked for, after at least one was. */
+    ranOut?: () => void;
 }
 
 /**
@@ -25,18 +27,21 @@ export interface Batch {
  * Fletching's cuts: the animation (and sound) on the tick the player chooses, the first piece two ticks later, then a
  * piece every three ticks, each piece's tick starting the next one's animation; nothing starts after the last
  * (agility/cap1846 t2423-2473, cap1862 t4863-4877, cap1757 t8428-8433; Fletching: dialogue/cap1140 t16799-16804).
- * A walk or anything else that interrupts the player ends it.
+ * A walk or anything else that interrupts the player ends it; a level gained does not, but has it wait (QueueType.BATCH).
  */
 export const makeInBatches = async (player: Player, amount: number, batch: Batch): Promise<void> => {
     for (let made = 0; made < amount; made++) {
         if (!batch.ready()) {
+            if (made > 0) {
+                batch.ranOut?.();
+            }
             return;
         }
         batch.start();
         try {
             await player.tickQueue.requestTicks({
                 ticks: made === 0 ? (batch.firstPieceTicks ?? FIRST_PIECE_TICKS) : PIECE_TICKS,
-                type: QueueType.WEAK,
+                type: QueueType.BATCH,
             });
         } catch {
             return;

@@ -9,6 +9,7 @@ import { Position } from '@engine/world/position';
 import { rollBirdsNestType } from '@engine/world/skill-util/harvest-roll';
 import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
 import type { LandscapeObject } from '@runejs/filestore';
+import { FULL_PACK_SOUND } from '../full-pack';
 import { bestAxe } from './axes';
 import { rollChop } from './chance';
 import {
@@ -104,14 +105,17 @@ interface Chop {
     stands: () => boolean;
     falls: () => void;
     swinging: boolean;
-    /** The player did something else, or a box opened (a level gained). */
+    /** The player did something else, or a box opened that is not a level's. */
     interrupted: boolean;
 }
 
-/** A tick on, whether the chop still goes: a box that opens in the very tick the wait ends stops it too. */
+/**
+ * A tick on, whether the chop still goes: a box that opens in the very tick the wait ends stops it too. A level's box does not, but holds
+ * the axe until it is read, and the next roll is a full turn after that (QueueType.BATCH).
+ */
 const nextTick = async (chop: Chop): Promise<boolean> => {
     try {
-        await chop.player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
+        await chop.player.tickQueue.requestTicks({ ticks: 1, type: QueueType.BATCH });
     } catch {
         return false;
     }
@@ -130,6 +134,7 @@ export const readyToSwing = (player: Player, treeData: Tree): Axe | null => {
     }
     if (treeData.logs && player.inventory.isFull()) {
         player.sendMessage(`Your inventory is too full to hold any more ${logsName(treeData)}.`);
+        player.playSound(FULL_PACK_SOUND);
         return null;
     }
     return bestTool(player, treeData);
@@ -267,7 +272,10 @@ const chops = async (how: Pick<Chop, 'player' | 'treeData' | 'tree' | 'stands' |
         }
     };
     // Stopped at once, so that the axe of another click's chop is not
-    const interruption = player.interrupted$.subscribe(() => {
+    const interruption = player.interrupted$.subscribe(reason => {
+        if (reason === 'interface' && player.interfaceState.tellsOfALevel) {
+            return;
+        }
         chop.interrupted = true;
         stop();
     });

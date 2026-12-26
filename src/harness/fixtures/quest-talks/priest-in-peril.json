@@ -246,7 +246,11 @@
                             "player: I've lost my wolfbane dagger.",
                             "npc: Yes I know, but you have no space for a it at the moment so I can't return it to you."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "player: I've lost my wolfbane dagger.": "none",
+                        "npc: Yes I know, but you have no space for a it at the moment so I can't return it to you.": "neutral"
+                    }
                 },
                 {
                     "stages": ["complete"],
@@ -257,7 +261,13 @@
                             "npc: It's a family heirloom after all!",
                             "player: Thanks for that!"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "player: I've lost my wolfbane dagger.": "none",
+                        "npc: Yes, I know! Luckily for you it washed up on the banks of the Salve earlier! Here, take it again, but please try and be more careful this time.": "neutral",
+                        "npc: It's a family heirloom after all!": "neutral",
+                        "player: Thanks for that!": "neutral"
+                    }
                 }
             ]
         }

@@ -53,7 +53,8 @@ registerPlayerOption({ option: CHALLENGE, index: 0, placement: 'BOTTOM', onlyWhe
 /** The option and the axe go together, with where the player stands. */
 const offerChallenge = (player: Player): void => {
     const here = inChallengeArea(player.position);
-    player.showPlayerOption(CHALLENGE, here);
+    // The Games Room gives the same option for itself
+    player.showPlayerOption(CHALLENGE, here, 'duel-arena');
     if (here) {
         player.interfaceState.openScreenOverlayWidget(AXE_OVERLAY);
     } else {

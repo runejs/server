@@ -12,6 +12,7 @@ import { addRandomEvent, eventOver, isFree, mayBeVisited } from './core/events';
 import { Gesture, gesture, takesItsLeave } from './core/manners';
 import { aGiftOf } from './core/rewards';
 import { SMOKE_SOUND } from './core/smoke';
+import { tumbles } from './core/turning';
 import { appears, tileBeside, vanish, visitorTicks, whileThere } from './core/visitors';
 
 /**
@@ -42,8 +43,6 @@ const QUESTION = 6;
 const BUTTONS = [7, 8, 9];
 const ANSWERS = [10, 11, 12];
 const ZOOM = 390;
-/** How fast it turns about each axis, either way. */
-const TURNS = { least: 7, most: 15 };
 
 /** Each side's five shapes and ten numbers (macro_cube_circle1 and on; macro_cube_01 and on). */
 const SHAPES = ['Circle', 'Hexagon', 'Square', 'Star', 'Triangle'];
@@ -192,8 +191,6 @@ export const cube = (): Cube => {
           };
 };
 
-const turn = (): number => (random() < 0.5 ? -1 : 1) * (TURNS.least + Math.floor(random() * (TURNS.most - TURNS.least + 1)));
-
 const asked = new WeakMap<Player, number>();
 
 const open = ({ player }: { player: Player }): void => {
@@ -208,8 +205,7 @@ const open = ({ player }: { player: Player }): void => {
         client.updateWidgetString(WINDOW, ANSWERS[side], answers[side]);
     });
     client.updateWidgetString(WINDOW, QUESTION, question);
-    const [x, y] = [turn(), turn()];
-    [...SHAPES_IN, ...NUMBERS_IN].forEach(child => client.turnWidgetModel(WINDOW, child, x, y));
+    tumbles(player, WINDOW, [...SHAPES_IN, ...NUMBERS_IN]);
 };
 
 const answered = ({ player, buttonId }: ButtonAction): void => {

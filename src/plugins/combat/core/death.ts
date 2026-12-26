@@ -5,13 +5,15 @@ import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action'
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Hold } from '@engine/world/actor/player/lock';
+import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
+import { logger } from '@runejs/common';
 import { combatStateOf, forgetAttackers, maxHitpointsOf, setHitpoints } from './combat-state';
 import { LIES } from './lying';
 import { npcDetailsOf } from './npc-details';
-import { DEATH_SOUND_DISTANCE } from './sounds';
+import { playDeathSound } from './sounds';
 
 /** human_death. */
 export const PLAYER_DEATH_ANIMATION = 836;
@@ -76,27 +78,47 @@ const deathAnimationFor = (actor: Actor): number => {
 };
 
 /** The fall itself: the death's animation, and an NPC's cry. */
-const fall = (actor: Actor): void => {
+const fall = (actor: Actor, struckBy: Actor | null): void => {
     actor.playAnimation(deathAnimationFor(actor));
-    if (!isNpc(actor)) {
-        return;
+    if (isNpc(actor)) {
+        playDeathSound(actor, struckBy);
     }
-    const death = npcDetailsOf(actor)?.combat?.sounds?.death;
-    if (death !== undefined) {
-        activeWorld.playLocationSound(actor.position, actor.instance.instanceId, death, 1, DEATH_SOUND_DISTANCE);
-    }
+};
+
+/**
+ * Waits until the script that has the player is over: they fall after it, whatever their hitpoints are by then. Meanwhile their windows are
+ * shut every tick, so that none it opens and waits on keeps them alive (Lost City 377's engine, Player.ts, processQueues: a death that
+ * waits asks for the modal's close).
+ */
+const scriptPlaysOut = async (player: Player): Promise<void> => {
+    let waits = true;
+    const over = player.lock.whenPlayedOut().then(() => {
+        waits = false;
+    });
+    const { interfaceState } = player;
+    const shutWindows = async (): Promise<void> => {
+        while (waits) {
+            if (interfaceState.hasModalOpen() || interfaceState.widgetOpen('chatbox')) {
+                interfaceState.closeAllSlots();
+            }
+            await activeWorld.ticks(1);
+        }
+    };
+    shutWindows().catch(error => logger.error("Error shutting a dying player's windows", error));
+    await over;
 };
 
 /**
  * Kills the actor: they stop what they are doing and are held until the death is over. As it starts,
  * content is told of an NPC through `npc_dying`; when it ends, of an NPC through `npc_death` or a player through
  * `player_death`. An NPC is removed afterwards and respawns on its timer; a player is left to the death plugin to revive. A script that
- * has waited its own ticks since the blow has it fall `atOnce`; `hitBehind` says that another hit landed behind the one that killed.
+ * has waited its own ticks since the blow has it fall `atOnce`; `hitBehind` says that another hit landed behind the one that killed, `struckBy`
+ * whose that one was, who need not be the one who gets the kill.
  */
 export const die = async (
     actor: Actor,
     killer: Actor | null,
-    { atOnce = false, hitBehind = false }: { atOnce?: boolean; hitBehind?: boolean } = {},
+    { atOnce = false, hitBehind = false, struckBy = killer }: { atOnce?: boolean; hitBehind?: boolean; struckBy?: Actor | null } = {},
 ): Promise<void> => {
     const state = combatStateOf(actor);
     if (state.dying) {
@@ -104,6 +126,15 @@ export const die = async (
     }
     state.dying = true;
     state.target = null;
+    if (isPlayer(actor)) {
+        // Asked again: another script may have them as the first lets go
+        while (actor.lock.playingOut) {
+            await scriptPlaysOut(actor);
+        }
+        if (actor.hasLeft) {
+            return;
+        }
+    }
     // A cutscene or encounter holding a dying player lets go, so that the respawn can take them away; and nothing they carry can be
     // eaten, put away or dropped until it has
     let hold: Hold | undefined;
@@ -119,7 +150,7 @@ export const die = async (
     // Held for the death; an actor leaving the world mid-death rejects the delay, which the waits below also see
     actor.delayManager.applyDelay(stands + ticks).catch(() => undefined);
     if (stands === 0) {
-        fall(actor);
+        fall(actor, struckBy);
     }
     if (isNpc(actor)) {
         const dying: NpcDyingAction = { npc: actor, killer, damageLog: state.damageLog, fallsIn: stands };
@@ -129,7 +160,7 @@ export const die = async (
     try {
         if (stands > 0) {
             await actor.tickQueue.requestTicks({ ticks: stands, type: QueueType.SOFT });
-            fall(actor);
+            fall(actor, struckBy);
         }
         await actor.tickQueue.requestTicks({ ticks, type: QueueType.SOFT });
     } catch {

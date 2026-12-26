@@ -119,7 +119,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
             // A one-ore bar's refusal awaits a source (Lost City has none; review SM-8)
             if (smelted === 0 && bar.processFailure) {
                 void player.sendMessage(bar.processFailure, true);
-            } else if (smelted > 0 && bar.outOfOre) {
+            } else if (smelted > 0 && bar.outOfOre && !player.inventory.has(bar.ingredients[0].itemId)) {
                 player.sendMessage(bar.outOfOre);
             }
             return;
@@ -136,7 +136,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
         }
 
         try {
-            await player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.WEAK });
+            await player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.BATCH });
         } catch {
             return;
         }
@@ -150,7 +150,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
 
         if (smelted + 1 < amount) {
             try {
-                await player.tickQueue.requestTicks({ ticks: SMELT_NEXT_TICKS, type: QueueType.WEAK });
+                await player.tickQueue.requestTicks({ ticks: SMELT_NEXT_TICKS, type: QueueType.BATCH });
             } catch {
                 return;
             }

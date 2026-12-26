@@ -1,0 +1,75 @@
+{
+    "quest": "rs:jungle_potion",
+    "people": [
+        {
+            "npc": "rs:trufitus",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Greetings Bwana! I am Trufitus Shakaya of the Tai Bwo Wannai village.",
+                            "npc: Welcome to our humble village.",
+                            "MENU What does Bwana mean? | Tai Bwo Wannai? What does that mean? | It's a nice village, where is everyone?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1, 2],
+                    "says": [["npc: Hello Bwana, do you have the Snake Weed?", "MENU Of course! | Not yet, sorry, what's the clue again?"]]
+                },
+                {
+                    "stages": [3, 4],
+                    "says": [
+                        [
+                            "npc: Hello Bwana, have you been able to get the Ardrigal?",
+                            "MENU Of course! | Not yet, sorry, what's the clue again?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5, 6],
+                    "says": [
+                        [
+                            "npc: Greetings Bwana, have you been successful in getting the Sito Foil?",
+                            "MENU Of course! | Not yet, sorry, what's the clue again?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [7, 8],
+                    "says": [
+                        [
+                            "npc: Greetings Bwana, have you been successful in getting the Volencia Moss?",
+                            "MENU Of course! | Not yet, sorry, what's the clue again?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 10],
+                    "says": [
+                        [
+                            "npc: Greetings Bwana, have you been successful in getting the Rogues Purse?",
+                            "MENU Of course! | Not yet, sorry, what's the clue again?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [11],
+                    "says": [["box: Trufitus shows you some techniques in Herblore. You gain some experience in Herblore."]]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: My greatest respects Bwana, I have communed with my gods and the future",
+                            "npc: looks good for my people. We are happy now that the gods are not angry with us.",
+                            "npc: With some blessings we will be safe here.",
+                            "npc: You should deliver the good news to Bwana Timfraku, Chief of Tai Bwo Wannai. He lives in a raised hut not far from here."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

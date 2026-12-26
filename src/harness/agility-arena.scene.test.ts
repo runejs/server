@@ -1,6 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import { currentPillar, movePillar } from '@plugins/skills/agility/brimhaven-arena.plugin';
+import * as obstacles from '@plugins/skills/agility/obstacles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -8,6 +9,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
+import { SentToPlayer } from './util/sent';
 
 const id = (key: string) => findItem(key)!.gameId;
 
@@ -252,6 +254,37 @@ describe("Brimhaven's Agility Arena", () => {
             expect(await cross([2759, 9566, 3], 3583, [2759, 9566], 'Climb-across', [2759, 9559, 3])).toBeCloseTo(22);
         });
 
+        it.each([
+            ['the rope', [2806, 9588, 3], 3566, [2806, 9585], 'Swing-on', 1105],
+            ['a hand hold', [2759, 9566, 3], 3583, [2759, 9566], 'Climb-across', 1119],
+        ] as [string, [number, number, number], number, [number, number], string, number][])(
+            'has whoever misses %s fall once, and lie there no longer',
+            async (_what, from, objectId, tile, option, fall) => {
+                await put(...from);
+                const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(false);
+                await clickInView(player, time, await object(objectId, ...tile), option);
+                const moved: { id: number; tick: number }[] = [];
+                for (let tick = 0; tick < 20; tick++) {
+                    const { observations } = await time.advance(1);
+                    moved.push(
+                        ...observations
+                            .filter(({ type }) => type === 'self.animation')
+                            .map(o => ({ id: Number(o.id), tick: Number(o.tick) })),
+                    );
+                }
+                footing.mockRestore();
+                self().skills.setLevel('hitpoints', 99);
+                expect(self().position.level).toBe(0);
+                // Either way round the wall, the fall is the piece after the hold's own
+                const falls = moved.findIndex(({ id }) => id === fall || (fall === 1119 && id === 1123));
+                expect(falls).toBeGreaterThanOrEqual(0);
+                // Over as they are below: two ticks after it began where one is recorded (1723, t12659), Lost City's three here
+                expect(moved[falls + 1].id).toBe(-1);
+                expect(moved[falls + 1].tick - moved[falls].tick).toBeLessThanOrEqual(3);
+            },
+            60_000,
+        );
+
         it('climbs a rope up from the floor below', async () => {
             expect(await cross([2760, 9558, 0], 3610, [2760, 9557], 'Climb', [2760, 9557, 3])).toBe(0);
         });
@@ -312,6 +345,24 @@ describe("Brimhaven's Agility Arena", () => {
 
         it('ducks the poison darts', async () => {
             await spring([2779, 9568], [2778, 9568], [2776, 9568], [2779, 9568], 30);
+        });
+
+        it('has a timed blade up for four ticks of every seven, its slits gone from the floor meanwhile', async () => {
+            await put(2783, 9548, 3);
+            const sent = new SentToPlayer(self(), scene.world);
+            await time.advance(24);
+            const at = (y: number, type: number) => sent.locs.filter(loc => loc.x === 2783 && loc.y === y && loc.type === type);
+            const ticks = (kind: string, y: number, type: number) => at(y, type).flatMap(loc => (loc.kind === kind ? [loc.tick] : []));
+            const rises = ticks('set', 9551, 10);
+            expect(rises.length).toBeGreaterThanOrEqual(3);
+            for (const [n, rise] of rises.slice(1).entries()) {
+                expect(rise - rises[n]).toBe(7);
+                expect(ticks('remove', 9551, 10)).toContain(rises[n] + 4);
+                for (const y of [9551, 9552]) {
+                    expect(ticks('remove', y, 22)).toContain(rises[n]);
+                    expect(ticks('set', y, 22)).toContain(rises[n] + 4);
+                }
+            }
         });
 
         it('is thrown aside by a timed blade rising under them', async () => {

@@ -92,7 +92,8 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 151,
-                "defend": 1266
+                "defend": 1266,
+                "death": 512
             }
         },
         "drop_table": [
@@ -195,7 +196,8 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 151,
-                "defend": 1266
+                "defend": 1266,
+                "death": 512
             }
         },
         "drop_table": [
@@ -5934,11 +5936,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
             "hitpoints": 13,
             "attack": 2,
             "strength": 2,
-            "defence": 2
+            "defence": 4
         },
         "offensive_stats": {
             "speed": 4,
@@ -12126,8 +12129,9 @@
             "render_priority": true
         },
         "killable": true,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 42,
+            "hitpoints": 40,
             "attack": 25,
             "strength": 25,
             "defence": 25,
@@ -20650,6 +20654,9 @@
                     "animation": 2854,
                     "sound": 213,
                     "sound_radius": 10,
+                    "impact_sound": 214,
+                    "miss_sound": 227,
+                    "impact_sound_radius": 10,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 162,
@@ -21724,8 +21731,10 @@
                     },
                     "impact": 163,
                     "sound": 213,
+                    "sound_radius": 10,
                     "impact_sound": 214,
                     "miss_sound": 227,
+                    "impact_sound_radius": 10,
                     "weight": 1,
                     "max_hit": 30
                 }

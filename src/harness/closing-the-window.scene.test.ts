@@ -9,6 +9,7 @@ import { combatStateOf, stillInTheFight } from '@plugins/combat/core/combat-stat
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { activatePrayer, prayerByKey } from '@plugins/combat/prayer/prayers';
+import { onObstacle, walkOver } from '@plugins/skills/agility/obstacles';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -210,6 +211,45 @@ describe('a player who closes their client', () => {
         expect(other.interfaceState.getWidget('screen')).toBeFalsy();
         expect(things(player)).toHaveLength(THINGS.length);
     }, 180_000);
+
+    describe('on an obstacle', () => {
+        const TILES = 14;
+        /** Off along a log of our own making, over the castle's yard: what every obstacle does (skills/agility/obstacles.ts). */
+        const setsOff = (player: Player): Position => {
+            void onObstacle(player, () => walkOver(player, 0, TILES));
+            return new Position(BESIDE.x, BESIDE.y + TILES, 0);
+        };
+
+        it('gets to its end first, and is saved there', async () => {
+            const player = await begin(611);
+            const end = setsOff(player);
+            await time.advance(3);
+            await close(player);
+            expect(online()).toBe(player);
+            await time.advance(TILES + 3);
+            expect(online()).toBeNull();
+            expect(saved().position).toMatchObject({ x: end.x, y: end.y });
+        }, 120_000);
+
+        it('falls after it when they were dying, though nobody is there: dead once, and saved where the dead come back', async () => {
+            const player = await begin(612);
+            const end = setsOff(player);
+            await time.advance(3);
+            dealDamage(player, { damage: HITPOINTS, atOnce: true });
+            await time.advance(1);
+            expect(combatStateOf(player).dying).toBe(true);
+            await close(player);
+            await time.advance(TILES - 4);
+            expect(online()).toBe(player);
+            expect(player.position.x).toBe(end.x);
+            await time.advance(14);
+            expect(online()).toBeNull();
+            expect(saved().position).toMatchObject(LUMBRIDGE);
+            expect(savedThings()).toHaveLength(3);
+            // Where they fell, not where they were struck, and each thing once
+            expect(lying(end)).toEqual(Array(THINGS.length - 3).fill(1));
+        }, 120_000);
+    });
 
     it('cannot come into an encounter halfway with a new login: only a client that reconnects takes it up again', async () => {
         const player = await begin(610);
