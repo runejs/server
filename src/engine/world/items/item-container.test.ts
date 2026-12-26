@@ -77,3 +77,12 @@ describe('what a container weighs', () => {
         expect([held.weight(), held.weight(true)]).toEqual([4, -2]);
     });
 });
+
+describe('a container filled at once', () => {
+    it('has its other slots empty, and not nothing at all, when there are fewer things than slots', () => {
+        const pack = new ItemContainer(5);
+        pack.setAll([{ itemId: 995, amount: 250 }, null]);
+        expect(pack.items).toEqual([{ itemId: 995, amount: 250 }, null, null, null, null]);
+        expect(pack.items.every(item => item !== undefined)).toBe(true);
+    });
+});

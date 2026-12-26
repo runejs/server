@@ -8384,7 +8384,7 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones_big",
+                "itemKey": "rs:bones_jogre",
                 "frequency": "always",
                 "amount": 1
             },

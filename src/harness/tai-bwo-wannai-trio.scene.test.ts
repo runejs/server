@@ -1,6 +1,8 @@
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { turnClock } from '@engine/world/actor/tick-queue';
+import { Position } from '@engine/world/position';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { Bones, stateOf } from '@plugins/quests/tai-bwo-wannai-trio/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -14,6 +16,8 @@ import { Walker } from './util/walker/walker';
  * is plans/server/review/trio-should-be-so.md, made from the sources before the quest was built; the ticks are those of OSRS 75.
  */
 describe('Tai Bwo Wannai Trio', () => {
+    /** Beside the first of them (m44_148). */
+    const JOGRES = { x: 2828, y: 9516 };
     const VARP = 320;
     const PLAY = 1_800_000;
     const SCROLL = 277;
@@ -136,7 +140,12 @@ describe('Tai Bwo Wannai Trio', () => {
         journal = keepJournal(walker.me);
         // Whatever bites shuts the box that is open, and is not what is tried here; the monkeys are
         for (const npc of scene.world.npcList.filter(
-            each => each?.exists && each.combatLevel > 1 && each.key !== 'rs:monkey' && !each.key.includes('shaikahan'),
+            each =>
+                each?.exists &&
+                each.combatLevel > 1 &&
+                each.key !== 'rs:monkey' &&
+                each.key !== 'rs:jogre' &&
+                !each.key.includes('shaikahan'),
         )) {
             if (npc.position.x > 2700 && npc.position.x < 2960 && npc.position.y > 2880 && npc.position.y < 3230) {
                 npc.despawn();
@@ -269,6 +278,26 @@ describe('Tai Bwo Wannai Trio', () => {
     );
 
     it(
+        "has a jogre's bones off a jogre, in their cave under the waterfall",
+        async () => {
+            const { x, y } = walker.at;
+            walker.me.teleport(new Position(JOGRES.x, JOGRES.y, 0));
+            await walker.step(4);
+            // The fight itself is not what is tried here
+            for (const jogre of scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:jogre')) {
+                setHitpoints(jogre, 1);
+            }
+            walker.me.skills.hitpoints.level = 99;
+            await walker.fight('Jogre');
+            await walker.take(Bones.raw);
+            expect(walker.count(Bones.raw)).toBe(1);
+            walker.me.teleport(new Position(x, y, 0));
+            await walker.step(4);
+        },
+        PLAY,
+    );
+
+    it(
         'has the things made: sliced banana in rum, bones burnt, smothered and marinated, and the paste on a spear',
         async () => {
             for (const key of [
@@ -279,7 +308,6 @@ describe('Tai Bwo Wannai Trio', () => {
                 'rs:tinderbox',
                 'rs:logs',
                 'rs:iron_spear',
-                Bones.raw,
             ]) {
                 gives(key);
             }
