@@ -369,6 +369,39 @@ describe('Shadow of the Storm, cut short', () => {
     );
 
     it(
+        'lets go at the menu of words whoever would leave, and holds them while one is said',
+        async () => {
+            set(80);
+            await goesIn();
+            hero.player.inventory.clear();
+            hero.player.giveItem(SIGIL);
+            const { player } = hero;
+            const atMenu = () => !!player.interfaceState.widgetOpen('chatbox') && !player.lock.has('cutscene');
+            const chants = async () => {
+                await put(new Position(2718, 4902, 2));
+                await hero.channel.openTab(3);
+                await time.advance(1);
+                await hero.channel.click(`item:${player.inventory.findIndex(gameId(SIGIL))}`, 'Chant');
+                await until(atMenu);
+            };
+            await chants();
+            expect(player.lock.logoutRefusal()).toBeNull();
+            await new Conversation(hero.channel, time).click('Caldar');
+            await until(() => player.lock.has('cutscene'), 4);
+            expect(player.lock.logoutRefusal()).not.toBeNull();
+            await until(atMenu, 6);
+            // Away from it: broken off, and to be begun again
+            player.interfaceState.closeAllSlots();
+            await time.advance(4);
+            expect([player.lock.locked, player.camera.active, stage()]).toEqual([false, false, 80]);
+            await chants();
+            player.interfaceState.closeAllSlots();
+            await time.advance(2);
+        },
+        PLAY,
+    );
+
+    it(
         'lays the sigils there again that were left, and has Jennifer give another mould to who has lost it',
         async () => {
             set(100, { dave: 3, hasDenaths: false, hasTanyas: false });
