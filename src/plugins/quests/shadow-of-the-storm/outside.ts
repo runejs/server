@@ -39,16 +39,17 @@ const rocksFall = async (player: Player): Promise<void> => {
     player.playGraphics({ id: ROCKS.graphic, height: ROCKS.height, delay: 0 });
     player.camera.shake('height', ROCKS.shake, 0, 0);
     player.playSound(ROCKS.sound);
+    // With the stones, a tick before they hurt (572 t1233, 3333 t2232)
+    if (!stateOf(player).knowsRocks) {
+        update(player, { knowsRocks: true });
+        player.sendMessage('You are hit by falling rocks!');
+    }
     await activeWorld.ticks(1);
     if (isOut(player, TEMPLE)) {
         player.camera.reset();
         return;
     }
     dealDamage(player, { damage: 1, atOnce: true });
-    if (!stateOf(player).knowsRocks) {
-        update(player, { knowsRocks: true });
-        player.sendMessage('You are hit by falling rocks!');
-    }
     await activeWorld.ticks(1);
     if (!player.lock.has('cutscene')) {
         player.camera.reset();
