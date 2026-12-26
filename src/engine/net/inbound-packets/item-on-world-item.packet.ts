@@ -52,6 +52,7 @@ const itemOnWorldItemPacket = (player: Player, packet: PacketData) => {
         }
 
         // Using an item is on the player's own initiative and interrupts their weak scripts
+        player.shutChatBox();
         player.interrupt('item');
         player.actionPipeline.call('item_on_world_item', player, usedItem, usedWithItem, usedWidgetId, usedContainerId, usedSlot);
     } else {

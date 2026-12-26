@@ -967,6 +967,18 @@ export class Player extends Actor {
     }
 
     /**
+     * What every click that begins something does first: a box over the chat that waits for nothing, a level-up's, or asks what to make, is
+     * shut, as Lost City's engine shuts it (clearPendingAction, in the handler of each such click). Left standing, it would have the client
+     * write the next line over it, "Click to continue", and over any box after it. Moving an item in the pack is no such click, and nor is
+     * what the game has the player do by itself.
+     */
+    public shutChatBox(): void {
+        if (this.interfaceState.widgetSlots.chatbox?.multi && !this.delayManager.isDelayed()) {
+            this.interfaceState.closeWidget('chatbox');
+        }
+    }
+
+    /**
      * Shows something once the player has nothing open in the chat area and no screen: a quest's scroll, a level-up. In
      * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would

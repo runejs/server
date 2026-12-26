@@ -1,3 +1,4 @@
+import { findObject } from '@engine/config/config-handler';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
@@ -5,7 +6,6 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Rights } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
-import { findObject } from '@engine/config/config-handler';
 
 interface ObjectInteractionData {
     objectId: number;
@@ -122,6 +122,7 @@ const objectInteractionPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
+    player.shutChatBox();
     player.actionPipeline.call(
         'object_interaction',
         player,

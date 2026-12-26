@@ -11,6 +11,7 @@ const pickupItemPacket = (player: Player, packet: PacketData) => {
 
     const worldItem = worldItemFor(player, new Position(x, y, player.position.level), itemId);
     if (worldItem) {
+        player.shutChatBox();
         player.actionPipeline.call('spawned_item_interaction', player, worldItem, 'pick-up');
     }
 };

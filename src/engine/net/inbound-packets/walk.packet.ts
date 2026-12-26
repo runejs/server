@@ -38,6 +38,9 @@ const walkPacket = (player: Player, packet: PacketData) => {
     const walkingQueue = player.walkingQueue;
 
     // Movement on the player's own initiative interrupts their weak scripts
+    if (!withAThing) {
+        player.shutChatBox();
+    }
     player.interrupt('movement');
 
     walkingQueue.clear();
