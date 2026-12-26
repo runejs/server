@@ -27,6 +27,7 @@ const LAMP = 'rs:lamp';
 const SMOKE = 86;
 const SMOKE_GOES = 1931;
 const STONE = 33;
+const WHISTLE = 2297;
 const RANGE = 2728;
 const VISITORS = ['rs:genie', 'rs:mysterious_old_man', 'rs:drunken_dwarf', 'rs:swarm'];
 
@@ -256,7 +257,8 @@ describe('a random event', () => {
 
     it('is a dwarf who stones one who ignores him, until they get away', async () => {
         bringEvent(me(), 'drunken dwarf');
-        const said = lines((await time.advance(42)).observations);
+        const called = (await time.advance(42)).observations;
+        const said = lines(called);
         expect(said.map(([, text]) => text)).toEqual([
             "'Ello der Harness! *hic*",
             'Aww comeon, talk to ikle me Harness!',
@@ -265,6 +267,9 @@ describe('a random event', () => {
             'I hates yoo Harness!',
         ]);
         expect(said.slice(1).map(([tick], index) => tick - said[index][0])).toEqual([10, 10, 10, 10]);
+        // He whistles with every one of them
+        const whistled = called.filter(o => o.type === 'message.PlaySound' && Number(o.soundId) === WHISTLE);
+        expect(whistled.map(({ tick }) => tick)).toEqual(said.map(([tick]) => tick));
 
         const { observations } = await time.advance(50);
         const stones = observations.filter(o => o.type === 'message.CreateProjectile' && o.gfxId === STONE);

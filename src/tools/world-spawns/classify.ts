@@ -217,6 +217,34 @@ export const MOVED_BY_2006: readonly {
         unverified:
             "UNVERIFIED (MR-24): that the cape seller Lost City's list has on this tile, as a second William, is Ian; the OSRS wiki has Ian here and William by the Lava Dragon Isle only. A recording or a 2005-07 video of him would settle his tile.",
     },
+    // The Imperial Guard's camp in Burthorpe: Lost City 377's death_soldier.rs2 turns each of them, and the 435 map has what they look at
+    ...[
+        {
+            id: 1063,
+            face: 'NORTH' as const,
+            at: [2891, 2892, 2893, 2894, 2895].flatMap(x => [3537, 3539].map(y => ({ x, y }))),
+            what: 'their sergeant',
+        },
+        { id: 1064, face: 'EAST' as const, at: [3531, 3533].map(y => ({ x: 2900, y })), what: 'the dummies' },
+        { id: 1066, face: 'EAST' as const, at: [{ x: 2892, y: 3532 }], what: 'the fire' },
+        { id: 1068, face: 'WEST' as const, at: [{ x: 2894, y: 3532 }], what: 'the fire' },
+        { id: 1069, face: 'WEST' as const, at: [{ x: 2840, y: 3589 }], what: 'the path down' },
+    ].flatMap(({ id, face, at, what }) =>
+        at.map(tile => ({
+            id,
+            from: { ...tile, level: 0 },
+            to: { ...tile, level: 0 },
+            face,
+            source: `the Imperial Guard's soldiers look at ${what} (Lost City 377, death_soldier.rs2)`,
+        })),
+    ),
+    {
+        id: 1062,
+        from: { x: 2900, y: 3532, level: 0 },
+        to: { x: 2900, y: 3532, level: 0 },
+        wander: 2,
+        source: 'the sergeant by the dummies never goes farther than two tiles: 62 shouts in OSRS recordings 1445, 3131, 3247 and 3250, on x 2898 to 2900 and y 3530 to 3534',
+    },
     // Father Lawrence's sleeping congregation, on the source's tiles, turned to the lectern
     ...[
         { id: 3326, at: { x: 3256, y: 3481, level: 0 } },

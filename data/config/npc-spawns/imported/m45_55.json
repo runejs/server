@@ -18,35 +18,35 @@
         "spawn_x": 2891,
         "spawn_y": 3537,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:soldier:1063",
         "spawn_x": 2891,
         "spawn_y": 3539,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:soldier:1066",
         "spawn_x": 2892,
         "spawn_y": 3532,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "EAST"
     },
     {
         "npc": "rs:soldier:1063",
         "spawn_x": 2892,
         "spawn_y": 3537,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:soldier:1063",
         "spawn_x": 2892,
         "spawn_y": 3539,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:soldier:1067",
@@ -60,14 +60,14 @@
         "spawn_x": 2893,
         "spawn_y": 3537,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:soldier:1063",
         "spawn_x": 2893,
         "spawn_y": 3539,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:sergeant",
@@ -88,35 +88,35 @@
         "spawn_x": 2894,
         "spawn_y": 3532,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "WEST"
     },
     {
         "npc": "rs:soldier:1063",
         "spawn_x": 2894,
         "spawn_y": 3537,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:soldier:1063",
         "spawn_x": 2894,
         "spawn_y": 3539,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:soldier:1063",
         "spawn_x": 2895,
         "spawn_y": 3537,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:soldier:1063",
         "spawn_x": 2895,
         "spawn_y": 3539,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:denulth",
@@ -151,13 +151,13 @@
         "spawn_x": 2900,
         "spawn_y": 3531,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "EAST"
     },
     {
         "npc": "rs:sergeant:1062",
         "spawn_x": 2900,
         "spawn_y": 3532,
-        "movement_radius": 5,
+        "movement_radius": 2,
         "face": "SOUTH"
     },
     {
@@ -165,7 +165,7 @@
         "spawn_x": 2900,
         "spawn_y": 3533,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "EAST"
     },
     {
         "npc": "rs:soldier:1065",
