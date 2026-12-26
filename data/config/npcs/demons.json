@@ -96,11 +96,13 @@
                 {
                     "type": "melee",
                     "attack_type": "crush",
+                    "attack_range": 1,
                     "weight": 1
                 },
                 {
                     "type": "magic",
                     "spell": "rs:fire_blast",
+                    "attack_range": 10,
                     "animation": 69,
                     "max_hit": 14,
                     "weight": 1
