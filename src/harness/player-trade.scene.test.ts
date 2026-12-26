@@ -1,4 +1,6 @@
 import { loadPlayerSave } from '@engine/world/actor/player/player-data';
+import { hitpointsOf } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -473,4 +475,38 @@ describe.each([
         expect(savedOf(pair.scene.username)).toEqual(first);
         expect(savedOf(pair.scene.secondUsername)).toEqual(second);
     });
+});
+
+describe('a trade one of the two is dying in', () => {
+    let pair: Pair;
+
+    beforeAll(async () => {
+        pair = await begin(97, [{ itemId: COINS, amount: 500 }, BRONZE_SWORD], [LOBSTER]);
+    }, 240_000);
+
+    afterAll(async () => {
+        await pair?.scene.destroy();
+    });
+
+    it('gives nothing away any more, though the other had accepted, and ends with the death', async () => {
+        const { scene, player, second, time } = pair;
+        const dying = scene.world.findPlayer(scene.username)!;
+        await startTrade(pair);
+        await clickSlot(pair, player, PANEL, 1, 'Offer 1');
+        for (const [who, ref] of [
+            [player, OFFER_ACCEPT],
+            [second, OFFER_ACCEPT],
+            [second, CONFIRM_ACCEPT],
+        ] as const) {
+            await click(pair, who, ref);
+        }
+        dealDamage(dying, { damage: hitpointsOf(dying) });
+        await time.advance(1);
+        await click(pair, player, CONFIRM_ACCEPT);
+        expect(held(pair, scene.secondUsername)).toEqual([[LOBSTER, 1]]);
+        await time.advance(8);
+        expect(held(pair, scene.secondUsername)).toEqual([[LOBSTER, 1]]);
+        expect(await chatOf(second)).toContain('Other player declined trade.');
+        expect([(await player.look(0)).interfaces.screen, (await second.look(0)).interfaces.screen]).toEqual([null, null]);
+    }, 120_000);
 });
