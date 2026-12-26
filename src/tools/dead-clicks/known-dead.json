@@ -1648,7 +1648,6 @@
         "Zahra: talk-to": ["rs:zahra"],
         "Zandar Horfyre: talk-to": ["rs:zandar_horfyre"],
         "Zavistic Rarve: talk-to": ["rs:zavistic_rarve"],
-        "Zealot: talk-to": ["rs:zealot"],
         "Zombie Protester: talk-to": ["rs:zombie_protester","rs:zombie_protester:2832","rs:zombie_protester:2833","rs:zombie_protester:2834","rs:zombie_protester:2835","rs:zombie_protester:2836"],
         "Zombie Swab: intimidate": ["rs:zombie_swab","rs:zombie_swab:2844","rs:zombie_swab:2845","rs:zombie_swab:2846","rs:zombie_swab:2847","rs:zombie_swab:2848"],
         "Zombie Swab: talk-to": ["rs:zombie_swab","rs:zombie_swab:2844","rs:zombie_swab:2845","rs:zombie_swab:2846","rs:zombie_swab:2847","rs:zombie_swab:2848"],
