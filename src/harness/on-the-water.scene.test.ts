@@ -15,10 +15,10 @@ const BRONZE_ARROW = 882;
 const isWater = (scene: Scene, { x, y, level }: Position): boolean => scene.world.chunkManager.getTile(new Position(x, y, level)).blocked;
 
 describe('a duck in the river Lum', () => {
-    const BANK = { x: 3234, y: 3243 };
-    /** The water's edge, a step from the bank, and further out. */
-    const EDGE = { x: 3236, y: 3243 };
-    const OUT = { x: 3238, y: 3240 };
+    const BANK = { x: 3242, y: 3244 };
+    /** The water's edge at the eastern bank, which nothing in the river shuts off, and further out. */
+    const EDGE = { x: 3239, y: 3244 };
+    const OUT = { x: 3237, y: 3244 };
     const RADIUS = 5;
 
     let scene: Scene;
@@ -69,9 +69,9 @@ describe('a duck in the river Lum', () => {
         const duck = await scene.world.spawnNpc('rs:duck', new Position(OUT.x, OUT.y, 0), 'SOUTH', 0);
         duck.skills.setLevel('hitpoints', 60);
         duck.skills.setHitpoints(60);
-        await player.walkTo(EDGE.x - 1, EDGE.y);
+        await player.walkTo(EDGE.x + 1, EDGE.y);
         await time.advance(5);
-        expect(self().position).toMatchObject({ x: EDGE.x - 1, y: EDGE.y });
+        expect(self().position).toMatchObject({ x: EDGE.x + 1, y: EDGE.y });
         await attack(duck);
         const seen: Observation[] = [];
         const ashore: string[] = [];
