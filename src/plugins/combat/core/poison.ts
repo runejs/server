@@ -1,10 +1,13 @@
 import type { ItemDetails } from '@engine/config/item-config';
 import { random } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
+import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { isPlayer } from '@engine/world/actor/util';
+import { timerTicks } from '@plugins/world/place-timer';
 import { logger } from '@runejs/common';
 import { combatStateOf, isDying } from './combat-state';
-import { isOutOfReach } from './departure';
+import { isOutOfReach, isTeleporting } from './departure';
 import { land } from './hits';
 
 /**
@@ -26,8 +29,32 @@ export const isPoisoned = (actor: Actor): boolean => poisonOf(actor) > 0;
 const running = new WeakSet<Actor>();
 
 /**
+ * Waits for a player's next beat. It is a timer of the game's, which waits for whoever talks, has a window open, teleports or is held by a
+ * script: of the 3,315 beats recorded in OSRS none strikes while a box or a window goes on standing, and 52 that fell due behind one came the
+ * tick after it was shut, or in the first gap between two.
+ */
+const playersBeat = async (player: Player, ticks: number): Promise<void> => {
+    await timerTicks(player, ticks);
+    while (isTeleporting(player) || player.lock.has('cutscene')) {
+        await timerTicks(player, 1);
+    }
+};
+
+/**
+ * A beat shows the tick after it (Lost City 377's `queue(poison_damage, 0, ..)`; so the first is 31 ticks after "You have been poisoned!",
+ * as 52 times in OSRS, where others now come at once), and shuts whatever has been opened by then, all 16 times that something had.
+ */
+const showsNextTick = async (player: Player): Promise<void> => {
+    await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT });
+    while (isOutOfReach(player)) {
+        await player.tickQueue.requestTicks({ ticks: 1 });
+    }
+};
+
+/**
  * The poison timer: every thirty ticks a hit for a fifth of the severity and the severity falls by one; below
- * zero, immunity wears off a step at a time instead. It stops at nothing left, and dying ends it.
+ * zero, immunity wears off a step at a time instead. It stops at nothing left, and dying ends it. A beat that came late is not made up for:
+ * the next is thirty ticks after it (19 of 20 recorded).
  */
 const run = async (actor: Actor): Promise<void> => {
     if (running.has(actor)) {
@@ -36,16 +63,15 @@ const run = async (actor: Actor): Promise<void> => {
     running.add(actor);
     try {
         const state = combatStateOf(actor);
+        let due = POISON_INTERVAL_TICKS;
         while (state.poison !== 0) {
             try {
-                await actor.tickQueue.requestTicks({ ticks: POISON_INTERVAL_TICKS });
-                // It waits for a player who is teleporting
-                while (isOutOfReach(actor)) {
-                    await actor.tickQueue.requestTicks({ ticks: 1 });
-                }
+                await (isPlayer(actor) ? playersBeat(actor, due) : actor.tickQueue.requestTicks({ ticks: due }));
             } catch {
                 return;
             }
+            const beat = actor.tickQueue.currentTick;
+            due = POISON_INTERVAL_TICKS;
             if (state.poison < 0) {
                 state.poison += 1;
                 continue;
@@ -56,6 +82,14 @@ const run = async (actor: Actor): Promise<void> => {
             }
             const damage = poisonDamage(state.poison);
             state.poison -= 1;
+            if (isPlayer(actor)) {
+                try {
+                    await showsNextTick(actor);
+                } catch {
+                    return;
+                }
+                due = Math.max(1, beat + POISON_INTERVAL_TICKS - actor.tickQueue.currentTick);
+            }
             await land(actor, { source: null, damage, kind: 'poison', delay: 0 });
         }
     } catch (error) {

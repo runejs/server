@@ -1,8 +1,10 @@
+import { dialogue } from '@engine/world/actor/dialogue';
 import { POISON_INTERVAL_TICKS, poisonDamage } from '@plugins/combat/core/poison';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 
 /**
  * Poison: a poison scorpion's sting that draws blood leaves a poison of fifteen, said once, that hits for a
@@ -61,6 +63,17 @@ describe('stung by a poison scorpion', () => {
         for (let i = 1; i < hits.length; i++) {
             expect(Number(hits[i].tick) - Number(hits[i - 1].tick)).toBe(POISON_INTERVAL_TICKS);
         }
+    });
+
+    it('waits for a talk to be over, and strikes the tick after its last box is clicked away', async () => {
+        const chat = new Conversation(player, time);
+        const strikes = (seen: Observation[]) => seen.filter(o => o.type === 'self.hit' && Number(o.splat) === POISON_SPLAT).length;
+        void dialogue([scene.world.findPlayer(scene.username)!], [text => 'A long story.', text => 'And its end.']);
+        expect(strikes((await time.advance(POISON_INTERVAL_TICKS + 10)).observations)).toBe(0);
+        expect(await chat.text()).toContain('A long story.');
+        await chat.click('Click here to continue');
+        await chat.answer('Click here to continue');
+        expect(strikes((await time.advance(1)).observations)).toBe(1);
     });
 
     it('holds the poison in the truth', () => {
