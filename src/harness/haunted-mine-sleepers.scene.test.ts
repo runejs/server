@@ -25,8 +25,10 @@ describe('what moves in the Haunted Mine by itself', () => {
         me().teleport(new Position(x, y, 0));
         await time.advance(3);
     };
+    /** By experience: whom a monster leaves alone goes by the level somebody has trained, not by what is left of it. */
     const fightsAt = (level: number) => {
         for (const skill of ['attack', 'strength', 'defence'] as SkillName[]) {
+            me().skills.setExp(skill, me().skills.getExpForLevel(level));
             me().skills.setLevel(skill, level);
         }
         me().skills.setHitpoints(99);
@@ -108,12 +110,15 @@ describe('what moves in the Haunted Mine by itself', () => {
         'has a cart push whoever is on its rails, a tile a tick, to the end of them',
         async () => {
             fightsAt(99);
-            await puts(RAILS.x, RAILS.from + 1);
+            const middle = (RAILS.from + RAILS.to) / 2;
+            await puts(RAILS.x, middle);
             const pushed: number[] = [];
             const blows: number[] = [];
             const sounds: number[] = [];
             const steps: [number, number][] = [];
-            for (let tick = 0; tick < 60 && me().position.y <= RAILS.to; tick++) {
+            // Up or down, by where the cart comes from
+            const isPushedOff = () => me().position.y < RAILS.from || me().position.y > RAILS.to;
+            for (let tick = 0; tick < 80 && !isPushedOff(); tick++) {
                 const { observations } = await time.advance(1);
                 for (const { type, id, soundId, tick: now } of observations) {
                     if (type === 'self.animation' && id === STUMBLE) {
@@ -127,14 +132,33 @@ describe('what moves in the Haunted Mine by itself', () => {
                 steps.push([me().position.x, me().position.y]);
             }
             // From where they stood to the tile beyond the last of the rails
-            expect([me().position.x, me().position.y]).toEqual([RAILS.x, RAILS.to + 1]);
-            expect(pushed).toHaveLength(RAILS.to - RAILS.from);
-            expect(pushed.at(-1)! - pushed[0]).toBe(RAILS.to - RAILS.from - 1);
+            expect([RAILS.from - 1, RAILS.to + 1]).toContain(me().position.y);
+            const tiles = Math.abs(me().position.y - middle);
+            expect(pushed).toHaveLength(tiles);
+            expect(pushed.at(-1)! - pushed[0]).toBe(tiles - 1);
             expect(steps.every(([x]) => x === RAILS.x)).toBe(true);
             // Some of them hurt, and only those are heard
             expect(sounds).toEqual(blows);
             expect(blows.length).toBeGreaterThan(0);
             expect(blows.length).toBeLessThan(pushed.length);
+        },
+        PLAY,
+    );
+
+    it(
+        'goes on for somebody who logs in there',
+        async () => {
+            const cartAt = async () =>
+                (await player.look(20)).entities.find(({ type, name }) => type === 'npc' && name === 'Mine cart')?.at.y;
+            await puts(RAILS.x + 4, (RAILS.from + RAILS.to) / 2);
+            await scene.relog(time);
+            await time.advance(3);
+            const seen = new Set<number | undefined>();
+            for (let tick = 0; tick < 12; tick++) {
+                seen.add(await cartAt());
+                await time.advance(1);
+            }
+            expect(seen.size).toBeGreaterThan(5);
         },
         PLAY,
     );

@@ -1,4 +1,3 @@
-import type { areaEnterActionHandler } from '@engine/action/pipe/area-enter.action';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -6,9 +5,9 @@ import { type Area, areaContains } from '@engine/world/map/area';
 
 /**
  * Has something go on in a part of the mine for as long as any player is in it, a tick at a time, and stand still when nobody is there to see
- * it. For the hook of whoever comes in; what it needs is made anew each time somebody comes into an empty part.
+ * it. For the hooks of whoever comes in or logs in there; what it needs is made anew each time somebody comes into an empty part.
  */
-export const whileWatched = (area: Area, begin: () => (players: Player[]) => void): areaEnterActionHandler => {
+export const whileWatched = (area: Area, begin: () => (players: Player[]) => void): (() => Promise<void>) => {
     let isRunning = false;
     const inside = (): Player[] =>
         activeWorld.playerList.filter((player): player is Player => !!player && areaContains(area, player.position));

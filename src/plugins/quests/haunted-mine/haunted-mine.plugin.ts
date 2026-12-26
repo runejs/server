@@ -2,6 +2,7 @@ import type { ObjectInteractionActionHook, objectInteractionActionHandler } from
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
+import { areaContains } from '@engine/world/map/area';
 import { setDropRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { CARTS_LEVEL, cartsRun } from './carts';
@@ -54,6 +55,9 @@ const outward = idsOf(TUNNELS).filter(id => TUNNELS[id].out);
 
 setDropRule('haunted mine fungus', dropFungus);
 
+/** What goes on by itself, for as long as anybody is there. */
+const WATCHED = [{ area: CARTS_LEVEL, watch: cartsRun }, ...sleepersWake];
+
 export default {
     pluginId: 'rs:haunted_mine_quest',
     quests: [
@@ -87,8 +91,18 @@ export default {
         click(Thing.exit, 'walk-up', walkOut),
         click(Thing.darkStairs, 'walk-down', walkDown),
         click(Thing.footOfStairs, 'walk-up', walkUp),
-        { type: 'area_enter', areas: CARTS_LEVEL, handler: cartsRun },
-        ...sleepersWake.map(({ area, watch }) => ({ type: 'area_enter' as const, areas: area, handler: watch })),
+        ...WATCHED.map(({ area, watch }) => ({ type: 'area_enter' as const, areas: area, handler: watch })),
+        // Whoever logs in down there has not stepped into it
+        {
+            type: 'player_init',
+            handler: ({ player }: { player: Player }) => {
+                for (const { area, watch } of WATCHED) {
+                    if (areaContains(area, player.position)) {
+                        void watch();
+                    }
+                }
+            },
+        },
         { type: 'npc_interaction', npcs: 'rs:iron_pickaxe', options: 'take', walkTo: true, handler: takePickaxe },
         // The fungus
         click(Thing.fungus, 'pick', pickFungus),
