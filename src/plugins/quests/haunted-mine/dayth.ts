@@ -12,7 +12,7 @@ import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { setPhase } from '@plugins/combat/core/boss';
-import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { isPraying } from '@plugins/combat/prayer/prayers';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
@@ -408,8 +408,9 @@ const fightOf = (ghost: Npc): Fight | undefined => {
     return undefined;
 };
 
+/** Not by the blow that kills him: his hitpoints are gone before he is known to be dying. */
 export const daythIsHit: combatHitActionHandler = ({ target }) => {
-    if (isNpc(target) && !isDying(target)) {
+    if (isNpc(target) && hitpointsOf(target) > 0 && !isDying(target)) {
         fightOf(target)?.isStruck();
     }
 };
