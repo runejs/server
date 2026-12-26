@@ -118,8 +118,8 @@ describe("the TzHaar's city", () => {
         const talkTo = async (key: string, ...answers: string[]) => {
             const npc = scene.world.npcList.find(other => other?.key === key)!;
             await standBeside(scene, time, npc);
-            const { ref } = (await player.look(6)).entities.find(({ type, name }) => type === 'npc' && name === npc.name)!;
-            await clickInView(player, time, ref, 'Talk-to');
+            // Not by the name: the guards who fight have it too, and nothing to say
+            await clickInView(player, time, `npc:${npc.worldIndex}`, 'Talk-to');
             return (await new Conversation(player, time).through(answers)).join(' ');
         };
         const screen = async () => {
