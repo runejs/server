@@ -4,6 +4,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Binding runes at an altar, as the client shows it: OSRS recording 822 (r224, ticks 202-208) plays the player's
@@ -94,7 +95,11 @@ describe('binding runes at an altar', () => {
         const target = await altar();
         await player.click(target.ref, 'Craft-rune');
         const box = async () =>
-            Object.values((await player.interfaces()).widgets).flat().filter(w => w?.visible && w.text).map(w => w!.text).join(' ');
+            Object.values((await player.interfaces()).widgets)
+                .flat()
+                .filter(w => w?.visible && w.text)
+                .map(w => w!.text)
+                .join(' ');
         // The walk to the altar first
         for (let tick = 0; tick < 12 && !(await box()).includes('Runecrafting level'); tick++) {
             await time.advance(1);
@@ -105,7 +110,7 @@ describe('binding runes at an altar', () => {
         expect(count('rs:mind_rune')).toBe(0);
         expect(count('rs:rune_essence')).toBe(1);
         // At level 2 the same click binds it
-        self().skills.setLevel('runecrafting', 2);
+        trainedTo(self(), 'runecrafting', 2);
         await player.click(target.ref, 'Craft-rune');
         for (let tick = 0; tick < 8 && count('rs:mind_rune') === 0; tick++) {
             await time.advance(1);

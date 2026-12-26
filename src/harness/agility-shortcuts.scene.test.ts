@@ -3,6 +3,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView, clickThin } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * 2004Scape's agility shortcuts, each used once from where a player comes to it: where it lands them and what it pays.
@@ -99,7 +100,7 @@ describe('agility shortcuts', () => {
 
     it('splashes into the river on a fall from the stones (watersplash, as Lost City has it)', async () => {
         // At the stones' level a fall comes about one time in three; jumped until one does
-        self().skills.setLevel('agility', 30);
+        trainedTo(self(), 'agility', 30);
         let splashed: boolean | undefined;
         for (let attempt = 0; attempt < 20 && splashed === undefined; attempt++) {
             self().skills.setLevel('hitpoints', 99);
@@ -125,7 +126,7 @@ describe('agility shortcuts', () => {
                 splashed = graphics.includes(68);
             }
         }
-        self().skills.setLevel('agility', 99);
+        trainedTo(self(), 'agility', 99);
         expect(splashed).toBe(true);
     });
 

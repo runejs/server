@@ -5,6 +5,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Combination runes, as OSRS recordings 1858 and 1757 show them and the OSRS wiki (Runecraft, Binding necklace) gives
@@ -29,7 +30,10 @@ describe('combination runes', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     const self = () => scene.world.findPlayer(scene.username)!;
-    const count = (key: string) => self().inventory.items.filter(item => item?.itemId === id(key)).reduce((sum, item) => sum + item!.amount, 0);
+    const count = (key: string) =>
+        self()
+            .inventory.items.filter(item => item?.itemId === id(key))
+            .reduce((sum, item) => sum + item!.amount, 0);
     const xp = () => self().skills.get(Skill.RUNECRAFTING).exp;
 
     beforeAll(async () => {
@@ -74,7 +78,11 @@ describe('combination runes', () => {
     it('binds every rune with a Binding necklace worn, for one talisman, from the talisman used on the fire altar', async () => {
         self().equipment.set(2, { itemId: id('rs:binding_necklace'), amount: 1 });
         self().equipmentChanged();
-        carry([{ key: 'rs:earth_talisman', amount: 2 }, { key: 'rs:earth_rune', amount: 50 }, { key: 'rs:pure_essence', amount: 5 }]);
+        carry([
+            { key: 'rs:earth_talisman', amount: 2 },
+            { key: 'rs:earth_rune', amount: 50 },
+            { key: 'rs:pure_essence', amount: 5 },
+        ]);
         const before = xp();
         const seen = await useOnAltar('rs:earth_talisman');
         expect(count('rs:lava_rune')).toBe(5);
@@ -100,7 +108,11 @@ describe('combination runes', () => {
     });
 
     it('binds about half without it, from the rune used, and gives XP only for the runes made', async () => {
-        carry([{ key: 'rs:earth_rune', amount: 40 }, { key: 'rs:earth_talisman', amount: 2 }, { key: 'rs:pure_essence', amount: 20 }]);
+        carry([
+            { key: 'rs:earth_rune', amount: 40 },
+            { key: 'rs:earth_talisman', amount: 2 },
+            { key: 'rs:pure_essence', amount: 20 },
+        ]);
         const before = xp();
         const seen = await useOnAltar('rs:earth_rune');
         const made = count('rs:lava_rune');
@@ -115,7 +127,10 @@ describe('combination runes', () => {
     });
 
     it('names the talisman it lacks, and binds nothing', async () => {
-        carry([{ key: 'rs:fire_rune', amount: 5 }, { key: 'rs:pure_essence', amount: 2 }]);
+        carry([
+            { key: 'rs:fire_rune', amount: 5 },
+            { key: 'rs:pure_essence', amount: 2 },
+        ]);
         self().teleport(BY_EARTH_ALTAR);
         await time.advance(3);
         const seen = await useOnAltar('rs:fire_rune');
@@ -126,7 +141,7 @@ describe('combination runes', () => {
 
     it('binds mist runes from level 6, and steam runes at the water altar for 9.3 XP each', async () => {
         self().teleport(BY_WATER_ALTAR);
-        self().skills.setLevel('runecrafting', 6);
+        trainedTo(self(), 'runecrafting', 6);
         self().equipment.set(2, { itemId: id('rs:binding_necklace'), amount: 1 });
         self().equipmentChanged();
         carry([{ key: 'rs:air_talisman' }, { key: 'rs:air_rune', amount: 5 }, { key: 'rs:pure_essence', amount: 2 }]);
@@ -134,7 +149,7 @@ describe('combination runes', () => {
         await useOnAltar('rs:air_talisman');
         expect(count('rs:mist_rune')).toBe(2);
 
-        self().skills.setLevel('runecrafting', 50);
+        trainedTo(self(), 'runecrafting', 50);
         carry([{ key: 'rs:fire_talisman' }, { key: 'rs:fire_rune', amount: 5 }, { key: 'rs:pure_essence', amount: 2 }]);
         const before = xp();
         await useOnAltar('rs:fire_talisman');

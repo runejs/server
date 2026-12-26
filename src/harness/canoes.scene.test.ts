@@ -15,6 +15,7 @@ import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Canoes through the client, at the real Lumbridge station, held to OSRS's recorded trips tick by tick (cap1723, Lumbridge
@@ -303,7 +304,7 @@ describe('canoes that cannot, and players who cannot', () => {
         await trip.click('Chop-down');
         const refused = await trip.watch(6);
         expect(refused.map(([, , line]) => line)).toEqual(['You need a Woodcutting level of 12 to make a canoe.']);
-        trip.self.skills.setLevel('woodcutting', 12);
+        trainedTo(trip.self, 'woodcutting', 12);
         await trip.click('Chop-down');
         await trip.time.advance(8);
         await trip.click('Shape-Canoe');

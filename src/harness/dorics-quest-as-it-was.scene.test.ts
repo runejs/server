@@ -6,6 +6,7 @@ import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { quester } from './util/quester';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Doric's Quest by what a film of 7 September 2006 (umCTXiw4hZ0) shows of its first talk, where dorics-quest.scene does not: all that
@@ -65,10 +66,10 @@ describe("Doric's Quest as it was", () => {
     it('8: iron wants Mining 15', async () => {
         await q.goTo({ x: 2981, y: 3234 });
         const rock = (await player.look(8)).entities.find(({ type, id }) => type === 'object' && rockFor(id ?? 0)?.ore === 'rs:iron_ore')!;
-        q.me().skills.setLevel(Skill.MINING, 14);
+        trainedTo(q.me(), Skill.MINING, 14);
         await clickInView(player, time, rock.ref, 'Mine');
         expect(await talkThrough(player, time)).toContain('You need a Mining level of 15 to mine this rock.');
-        q.me().skills.setLevel(Skill.MINING, 15);
+        trainedTo(q.me(), Skill.MINING, 15);
         await clickInView(player, time, rock.ref, 'Mine');
         await q.until(() => q.held('rs:iron_ore') === 1, 200);
         expect(q.held('rs:iron_ore')).toBe(1);

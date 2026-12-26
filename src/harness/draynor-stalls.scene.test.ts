@@ -8,6 +8,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Stealing from Draynor market's wine stall and seed stalls, where they stand on the map (the OSRS wiki's Market stall (wine)
@@ -69,13 +70,13 @@ describe("Draynor's market stalls", () => {
     ] as const)(
         'takes one thing from the %s at its level, and leaves it bare a while',
         async (name, stall, option, level, xp, bare, x, y) => {
-            self().skills.setLevel('thieving', level - 1);
+            trainedTo(self(), 'thieving', level - 1);
             await stand(x, y);
             await stealFrom(stall, option);
             expect(total()).toBe(0);
             expect(await standsAs(stall)).toContain(stall.id);
 
-            self().skills.setLevel('thieving', level);
+            trainedTo(self(), 'thieving', level);
             await stand(x, y);
             const before = self().skills.thieving.exp;
             await player.click(`object:${stall.id}@${stall.x},${stall.y}`, option);

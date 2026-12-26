@@ -7,6 +7,7 @@ import { setHitpoints } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * A quest item with stats of its own: a copy of a steel longsword (a slash sword: combat tab 81, a swing every five
@@ -65,7 +66,7 @@ describe('a quest weapon with its own stats', () => {
     });
 
     it("is wielded once the player meets it, and its bonuses are the quest item's", async () => {
-        self().skills.setLevel('attack', 40);
+        trainedTo(self(), 'attack', 40);
         await player.click('item:0', 'Wield');
         await time.advance(2);
         expect(wielded()).toBe(id);

@@ -7,6 +7,7 @@ import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { leadsTo } from './util/leads-to';
+import { trainedTo } from './util/trained-to';
 
 /**
  * The ways about Gu'Tanoth: from the road through every part of the city to its farthest, and all the way back out, each part's
@@ -75,7 +76,7 @@ describe("Gu'Tanoth's ways", () => {
         await use(2831, 'Jump-From', [2530, 3029]);
         expect(where()).toEqual([2531, 3026]);
         await shutTalk();
-        self().skills.setLevel('agility', 25);
+        trainedTo(self(), 'agility', 25);
     });
 
     it.each([
@@ -140,8 +141,6 @@ describe("Gu'Tanoth's ways", () => {
             await time.advance(6);
         };
         self().inventory.add({ itemId: coins, amount: 25 });
-        // Raised again: a level above the player's own wears off by the minute
-        self().skills.setLevel('agility', 25);
         await answer("Okay, I'll pay it.");
         expect(where()).toEqual([2530, 3029]);
         expect(self().inventory.amount(coins)).toBe(5);

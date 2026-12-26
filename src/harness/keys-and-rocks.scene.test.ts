@@ -8,6 +8,7 @@ import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
 import { SentToPlayer } from './util/sent';
+import { trainedTo } from './util/trained-to';
 
 /**
  * What a player finds the key to, or a pickaxe for: Taverley's crystal chest, the Lava Maze's muddy one, the chest with the bank in it in the
@@ -154,13 +155,13 @@ describe('keys and rocks', () => {
         expect((await new Conversation(player, time).text()).join(' ')).toContain('You need a pickaxe to clear the rockslide.');
         self().interfaceState.closeAllSlots();
         self().giveItem('rs:rune_pickaxe');
-        self().skills.setLevel('mining', 49);
+        trainedTo(self(), 'mining', 49);
         await ticks(1);
         await clickInView(player, time, rocks.ref, 'Mine');
         await ticks(4);
         expect(said()).toContain('You need a Mining level of 50 to clear the rockslide.');
 
-        self().skills.setLevel('mining', 50);
+        trainedTo(self(), 'mining', 50);
         for (const [outside, end] of [
             [
                 [2837, 3518],

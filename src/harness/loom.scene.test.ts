@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 const LOOM = { id: 8717, x: 3039, y: 3287 };
 const CHOOSER = 304;
@@ -112,7 +113,7 @@ describe('the loom', () => {
     });
 
     it('weaves nothing below the level', async () => {
-        self().skills.setLevel('crafting', 35);
+        trainedTo(self(), 'crafting', 35);
         give('rs:willow_branch', 6);
         await weave(2, 1);
         await time.advance(6);

@@ -4,6 +4,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 const id = (key: string) => findItem(key)!.gameId;
 const FIRE = 2732;
@@ -98,7 +99,7 @@ describe('cooking on fires and ranges', () => {
     });
 
     it('refuses a swordfish to a cook below level 45', async () => {
-        self().skills.setLevel(Skill.COOKING, 44);
+        trainedTo(self(), Skill.COOKING, 44);
         await useOn(player, time, self().inventory.findIndex(id('rs:raw_swordfish')), fire);
         await time.advance(3);
         expect(await chatbox(player)).toEqual(expect.arrayContaining(['You need a Cooking level of 45 to cook a swordfish.']));
@@ -106,7 +107,7 @@ describe('cooking on fires and ranges', () => {
     });
 
     it('asks how many of several raw foods to cook on a range, and cooks them all', async () => {
-        self().skills.setLevel(Skill.COOKING, 1);
+        trainedTo(self(), Skill.COOKING, 1);
         for (let shrimp = 0; shrimp < 5; shrimp++) {
             self().giveItem(id('rs:raw_shrimp'));
         }

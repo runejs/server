@@ -6,6 +6,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * The people of the Rogues' Den's lobby, stood where the world spawns put them: Martin Thwait trades only with the able, Emerald
@@ -25,8 +26,7 @@ describe("the Rogues' Den's people", () => {
             ['thieving', thieving],
             ['agility', agility],
         ] as const) {
-            self().skills[skill].exp = self().skills.getExpForLevel(level);
-            self().skills.setLevel(skill, level);
+            trainedTo(self(), skill, level);
         }
     };
     const use = async (npc: Npc, option: string, choices: string[] = []) => {
