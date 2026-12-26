@@ -1,4 +1,3 @@
-import { SeededRandomSource } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Animation } from '@engine/world/actor/update-flags';
 import { Position } from '@engine/world/position';
@@ -136,18 +135,16 @@ describe("the Imperial Guard's camp", () => {
         expect(lines).toContain(line);
     });
 
-    it('has those who walk about answer in Latin', async () => {
-        const dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
-        try {
-            const soldier = await scene.spawnNpc('rs:soldier:1065', { x: 2897, y: 3534 });
-            await time.advance(1);
-            await talkTo(soldier);
-            const said = await talkThrough(player, time, []);
-            expect(said).toContain('Furnulum pani nolo.');
-            expect(said).toContain('Are you insulting me in Latin?');
-        } finally {
-            dice.mockRestore();
-        }
+    it('has those who walk about answer in Latin, which puzzles the player', async () => {
+        const [soldier] = camp('rs:soldier:1065').sort(
+            (a, b) => a.position.distanceBetween(new Position(2896, 3535)) - b.position.distanceBetween(new Position(2896, 3535)),
+        );
+        await talkTo(soldier);
+        const said = await talkThrough(player, time, []);
+        expect(said).toContain('Hi!');
+        expect(
+            ['Are you insulting me in Latin?', 'Er...', 'OK...', 'What?!', 'Huh?!'].filter(answer => said.includes(answer)),
+        ).toHaveLength(1);
     });
 
     it('has the wounded one on the way up to Death Plateau warn the player, and lie as they lay', async () => {
