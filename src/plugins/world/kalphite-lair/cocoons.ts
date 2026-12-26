@@ -42,7 +42,7 @@ export const COCOONS: Cocoon[] = [
     cocoon(3502, 9504, 0),
 ];
 
-/** From her own tile, the south-western of her twenty-five, to theirs: 65 of 66 times recorded all of these burst and no other. */
+/** From her own tile, the south-western of her twenty-five, to theirs: 76 of 77 times recorded all of these burst and no other. */
 const REACH = 9;
 
 /** The cocoons that burst when a blow at a Queen who stands there sets them off, in their order. */
@@ -59,7 +59,7 @@ const STAYS = 500;
 const STROLLS = 5;
 
 /**
- * A cocoon bursts, and a worker comes out of it. The worker does not go when the Queen falls: 31 times recorded, those alive stayed until the player
+ * A cocoon bursts, and a worker comes out of it. The worker does not go when the Queen falls: 34 times recorded, those alive stayed until the player
  * left, 10 to 32 ticks later.
  *
  * UNVERIFIED (SQ-15): that a worker is gone after 500 ticks if nobody kills it, which is Lost City's guess; the longest recorded was there for 328 as
