@@ -13,7 +13,9 @@ import { showStage } from './staged-object';
  * Lava Maze's with the chaos dwarves' muddy key. Lost City 377's crystal_key.rs2, crystal_chest.rs2 and lava_maze.rs2; the OSRS wiki has the
  * same words and the same odds for the crystal chest.
  */
-const HALVES = ['rs:half_of_a_key', 'rs:half_of_a_key:987'] as const;
+const HALF = 'rs:half_of_a_key';
+const OTHER_HALF = 'rs:half_of_a_key:987';
+const HALVES = [HALF, OTHER_HALF] as const;
 const CRYSTAL_KEY = 'rs:crystal_key';
 const OPENS = 536;
 const OPEN_TICKS = standsFor(2);
@@ -169,7 +171,7 @@ const joinHalves: itemOnItemActionHandler = ({ player }) => {
 export default {
     pluginId: 'rs:key_chests',
     hooks: [
-        { type: 'item_on_item', items: [{ item1: HALVES[0], item2: HALVES[1] }], handler: joinHalves },
+        { type: 'item_on_item', items: [{ item1: HALF, item2: OTHER_HALF }], handler: joinHalves },
         ...CHESTS.flatMap(chest => [locked(chest), unlocked(chest)]),
     ],
 } satisfies ContentPlugin;
