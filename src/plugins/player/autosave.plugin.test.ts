@@ -1,9 +1,7 @@
-import type { Player } from '@engine/world/actor/player/player';
 import { AUTOSAVE_INTERVAL_TICKS, AutosaveTask } from './autosave.plugin';
 
 describe('the autosave task', () => {
     let save: jest.Mock;
-    let player: Player;
     let online: boolean;
     let task: AutosaveTask;
 
@@ -15,17 +13,16 @@ describe('the autosave task', () => {
 
     beforeEach(() => {
         save = jest.fn();
-        player = { username: 'harness', save } as unknown as Player;
         online = true;
-        task = new AutosaveTask(player, () => online);
+        task = new AutosaveTask({ saveEverybody: save }, () => online);
     });
 
-    describe('while the player stays online', () => {
+    describe('while anybody is online', () => {
         beforeEach(() => {
             tick(AUTOSAVE_INTERVAL_TICKS * 3);
         });
 
-        it('saves once per interval', () => {
+        it('saves everybody once per interval', () => {
             expect(save).toHaveBeenCalledTimes(3);
         });
 
@@ -44,14 +41,14 @@ describe('the autosave task', () => {
         });
     });
 
-    describe('after the player has logged out', () => {
+    describe('after the last player has logged out', () => {
         beforeEach(() => {
             tick(AUTOSAVE_INTERVAL_TICKS);
             online = false;
             tick(AUTOSAVE_INTERVAL_TICKS);
         });
 
-        it('does not write the stale player again', () => {
+        it('writes nothing more', () => {
             expect(save).toHaveBeenCalledTimes(1);
         });
 

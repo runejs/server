@@ -2,8 +2,8 @@ import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
-import { isDying } from '@plugins/combat/core/combat-state';
-import { dealDamage } from '@plugins/combat/core/hits';
+import { hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
+import { dealDamage, queueHit } from '@plugins/combat/core/hits';
 import { caveRunOf } from '@plugins/minigames/tzhaar/fight-cave.plugin';
 import { JAD, LAST_WAVE, SMALL_TZ_KEK, monstersOf, placesOf } from '@plugins/minigames/tzhaar/waves';
 import type { PlayerChannel } from './player';
@@ -177,6 +177,27 @@ describe('the TzHaar Fight Cave', () => {
         await time.advance(2);
         // The third wave, times one more
         expect(tokkul()).toBe(12);
+        expect(await chatbox()).toContain('Well done in the cave, here take TokKul as reward.');
+    }, 240_000);
+
+    it("leaves a shot in the air behind as one goes out, and Mej-Jal's words stay", async () => {
+        await goIn();
+        await fightTo(3);
+        self().teleport(self().position.copy().setX(2412).setY(5116), true, true);
+        await time.advance(2);
+        self().settings.autoRetaliateEnabled = true;
+        const [archer] = monsters();
+        const wayOut = (await player.look(6)).entities.find(({ type, id }) => type === 'object' && id === WAY_OUT)!;
+        await player.click(wayOut.ref, 'Enter');
+        for (let tick = 0; tick < 8 && caveRunOf(self()); tick++) {
+            queueHit(self(), { source: archer, damage: 7, kind: 'hit', combatType: 'ranged', delay: 3 });
+            await time.advance(1);
+        }
+        expect(outside()).toBe(true);
+        const left = hitpointsOf(self());
+        await time.advance(5);
+        self().settings.autoRetaliateEnabled = false;
+        expect(hitpointsOf(self())).toBeGreaterThanOrEqual(left);
         expect(await chatbox()).toContain('Well done in the cave, here take TokKul as reward.');
     }, 240_000);
 

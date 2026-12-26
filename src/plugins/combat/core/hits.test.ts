@@ -13,7 +13,9 @@ jest.mock('@engine/config/config-handler', () => ({
             ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3, sounds: { defend: 472 } } }
             : key === 'rs:death_spawn'
               ? { combat: { unnoticed: true } }
-              : undefined,
+              : key === 'rs:loar_shade'
+                ? { combat: { missesUnnoticed: true } }
+                : undefined,
     ),
 }));
 
@@ -34,6 +36,24 @@ describe('a blow of an NPC whose blows put nobody in combat', () => {
     });
 });
 
+describe('a blow of an NPC whose misses put nobody in combat', () => {
+    it.each([
+        ['rs:goblin', false, true],
+        ['rs:loar_shade', false, false],
+        // One that strikes true and takes nothing is a blow all the same
+        ['rs:loar_shade', true, true],
+    ])('%s, striking true %s: in combat %s, and told so to content', async (key, accurate, fighting) => {
+        const player = createCombatActor('player');
+        const monster = createCombatActor('npc', key);
+        await land(player.actor, { source: monster.actor, damage: 0, kind: 'miss', accurate, combatType: 'melee', delay: 0 });
+
+        expect(inCombat(player.actor)).toBe(fighting);
+        expect(combatStateOf(player.actor).attackers.has(monster.actor)).toBe(fighting);
+        const [[, { hit }]] = (player.actor.actionPipeline.call as jest.Mock).mock.calls.filter(([event]) => event === 'combat_hit');
+        expect(hit.unnoticed ?? false).toBe(!fighting);
+    });
+});
+
 describe("damage that is nobody's", () => {
     const toldOf = async (options: DamageOptions) => {
         const player = createCombatActor('player');
@@ -51,6 +71,32 @@ describe("damage that is nobody's", () => {
         ['a hazard that does not say it is a blow', { damage: 0 }, false],
     ])('%s: told as a blow only when it is one, and never a fight', async (_, options, blow) => {
         expect(await toldOf(options)).toEqual({ blow, source: null, fighting: false });
+    });
+});
+
+describe('a shot in the air at one who is taken to another place', () => {
+    it.each([
+        ["a monster's", true],
+        ["nobody's", false],
+    ])('%s does not follow them there', async (_, owned) => {
+        const player = createCombatActor('player');
+        const monster = createCombatActor('npc');
+        const [cave, city] = [{}, {}];
+        const isIn = (instance: object) => Object.defineProperty(player.actor, 'instance', { value: instance, configurable: true });
+        player.actor.skills.setLevel('hitpoints', 5);
+        const shot = () => queueHit(player.actor, { source: owned ? monster.actor : null, damage: 2, kind: 'hit', delay: 2 });
+
+        isIn(cave);
+        shot();
+        await player.advance(1);
+        isIn(city);
+        await player.advance(4);
+        expect(hitpointsOf(player.actor)).toBe(5);
+
+        // One shot there lands there
+        shot();
+        await player.advance(4);
+        expect(hitpointsOf(player.actor)).toBe(3);
     });
 });
 

@@ -1,5 +1,3 @@
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'fs';
-import { join } from 'path';
 import { itemIdentity } from '@engine/config/config-handler';
 import type { PlayerQuest } from '@engine/config/quest-config';
 import type { PrivateChatMode, SavedSocial } from '@engine/social/social';
@@ -8,16 +6,11 @@ import type { SkillValue } from '@engine/world/actor/skills';
 import type { Item } from '@engine/world/items/item';
 import { MusicPlayerLoopMode, MusicPlayerMode } from '@engine/world/sound/music';
 import { logger } from '@runejs/common';
-import { serverConfig } from '@server/game/game-server';
 import type { Player } from './player';
+import { readSave, saveExists, writeSave } from './save-files';
 import { type SavedItem, writeSaveItems } from './saved-items';
 
-/**
- * Where player saves live: the configured path, or the repository default when no config has been loaded.
- */
-export const saveDirectory = (): string => serverConfig?.playerSavePath || join('data', 'saves');
-
-const saveFilePath = (username: string): string => join(saveDirectory(), username.toLowerCase() + '.json');
+export { saveDirectory } from './save-files';
 
 export interface Appearance {
     gender: number;
@@ -139,8 +132,8 @@ export const loadSocial = ({
     chatMode: settings?.privateChatMode,
 });
 
-export function savePlayerData(player: Player): boolean {
-    const filePath = saveFilePath(player.username);
+/** A player's save as it is written. */
+export const saveOf = (player: Player): string => {
     const position = player.savedPosition;
 
     const playerSave: PlayerSave = {
@@ -173,15 +166,24 @@ export function savePlayerData(player: Player): boolean {
         ignoreList: [...player.social.ignored],
     };
 
+    return JSON.stringify(writeSaveItems(playerSave, itemIdentity), null, 4);
+};
+
+/**
+ * Saves one player ALONE, which only an exchange may (two-saves.ts), and a server that has no other way left. What this player got of somebody since the last
+ * save, off the floor or out of a shop, is in theirs then, and still in that somebody's: a server that stops now has it twice. Everything else saves with
+ * `player.save()`, which has everybody in it ({@link World.saveEverybody}); save-alone.test.ts sees to that.
+ */
+export function saveAlone(player: Player): boolean {
     try {
-        // Put in the old one's place whole: a server killed in the middle of writing leaves the save as it was, not half a file
-        writeFileSync(`${filePath}.new`, JSON.stringify(writeSaveItems(playerSave, itemIdentity), null, 4));
-        renameSync(`${filePath}.new`, filePath);
-        return true;
+        if (writeSave(player.username, saveOf(player))) {
+            return true;
+        }
     } catch (error) {
-        logger.error(`Error saving player data for ${player.username}.`);
-        return false;
+        logger.error(error);
     }
+    logger.error(`Error saving player data for ${player.username}.`);
+    return false;
 }
 
 /**
@@ -213,17 +215,12 @@ export function migrateSave(playerSave: PlayerSave): PlayerSave {
 }
 
 export function playerExists(username: string): boolean {
-    return existsSync(saveFilePath(username));
+    return saveExists(username);
 }
 
+/** A player's save, or null: for one who has none, and for one whose save cannot be read, whom {@link playerExists} tells apart. */
 export function loadPlayerSave(username: string): PlayerSave | null {
-    const filePath = saveFilePath(username);
-
-    if (!existsSync(filePath)) {
-        return null;
-    }
-
-    const fileData = readFileSync(filePath, 'utf8');
+    const fileData = readSave(username);
 
     if (!fileData) {
         return null;

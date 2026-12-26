@@ -1740,7 +1740,6 @@
                 "rs:dagannoth:2456",
                 "rs:dagannoth:2887",
                 "rs:dagannoth:2888",
-                "rs:dagannoth:3591",
                 "rs:dagannoth_spawn",
                 "rs:dagannoth_supreme",
                 "rs:dagannoth_prime",
@@ -1763,7 +1762,6 @@
             "name": "dogs",
             "npcs": [
                 "rs:guard_dog",
-                "rs:guard_dog:3582",
                 "rs:jackal",
                 "rs:wild_dog",
                 "rs:wild_dog:1594",
@@ -2031,8 +2029,7 @@
         "hellhounds": {
             "name": "hellhounds",
             "npcs": [
-                "rs:hellhound",
-                "rs:hellhound:3586"
+                "rs:hellhound"
             ],
             "combatLevel": 75,
             "tip": "Hellhounds are a cross between Dogs and Demons, they are dangerous with a fierce bite."
@@ -2059,7 +2056,6 @@
                 "rs:hobgoblin:2686",
                 "rs:hobgoblin:2687",
                 "rs:hobgoblin:2688",
-                "rs:hobgoblin:3583",
                 "rs:hobgoblin:4898"
             ],
             "combatLevel": 20,
@@ -2156,7 +2152,6 @@
                 "rs:kalphite_queen:3836",
                 "rs:kalphite_queen:4234",
                 "rs:kalphite_soldier",
-                "rs:kalphite_soldier:3589",
                 "rs:kalphite_worker",
                 "rs:kalphite_worker:1156"
             ],
@@ -2425,7 +2420,6 @@
                 "rs:skeleton:2725",
                 "rs:skeleton:3151",
                 "rs:skeleton:3291",
-                "rs:skeleton:3581",
                 "rs:skeleton:4384",
                 "rs:skeleton:4385",
                 "rs:skeleton:4386",
@@ -2474,8 +2468,7 @@
         "steel_dragons": {
             "name": "steel dragons",
             "npcs": [
-                "rs:steel_dragon",
-                "rs:steel_dragon:3590"
+                "rs:steel_dragon"
             ],
             "combatLevel": 85,
             "quest": "rs:dragon_slayer",
@@ -2533,8 +2526,7 @@
                 "rs:thrower_troll:1132",
                 "rs:thrower_troll:1133",
                 "rs:thrower_troll:1134",
-                "rs:troll",
-                "rs:troll:3584"
+                "rs:troll"
             ],
             "combatLevel": 60,
             "tip": "Trolls regenerate damage quickly but are still vulnerable to poisons, they usually use crushing weapons."

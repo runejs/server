@@ -7430,6 +7430,8 @@
   examine: "He wears a hat to hide the fact that he's bald."
 - id: 4237 # Maid, wiki, by name
   examine: "Very neat."
+- id: 4239 # Cook, wiki: the servant's page
+  examine: "I hope she can find all the ingredients!"
 - id: 4241 # Butler, wiki, by name
   examine: "He knows how to buttle."
 - id: 4243 # Demon butler, wiki, by name

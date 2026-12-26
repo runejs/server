@@ -7,6 +7,15 @@ export { MAX_STACK };
 /** How many an item option ("Deposit 5", "Offer All") moves: as many as there can be on All; null is X, as many as the player types. */
 const AMOUNTS: Readonly<Record<string, number | null>> = { '1': 1, '5': 5, '10': 10, all: MAX_STACK, x: null };
 
+/** Asks the player for a number in the chatbox ("Enter amount:"); null when they do something else first, or type 0. */
+export const askAmount = (player: Player): Promise<number | null> =>
+    new Promise(resolve => {
+        merge(player.numericInputEvent, player.interrupted$)
+            .pipe(take(1))
+            .subscribe(answer => resolve(typeof answer === 'number' && answer > 0 ? answer : null));
+        player.outgoingPackets.showNumberInputDialogue();
+    });
+
 /** The options of a screen that moves items by the amount, for its hook: `deposit` gives deposit-1 up to deposit-x. */
 export const amountOptions = (verb: string): string[] => Object.keys(AMOUNTS).map(amount => `${verb}-${amount}`);
 

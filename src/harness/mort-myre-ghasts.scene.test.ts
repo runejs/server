@@ -20,6 +20,9 @@ describe('Mort Myre', () => {
     /** What the client is told while a ghast is waited for: of each tick its sounds and its lines. */
     const told = new Map<number, (number | string)[]>();
     const [GHAST_ATTACK, FOOD_ROT] = [433, 1494];
+    /** The unarmed player's block, and a hit on them. */
+    const BLOCKS = 'moves 424';
+    const HURT = 'hurt';
     const self = () => scene.world.findPlayer(scene.username)!;
     const held = () => self().inventory.items.flatMap(item => (item ? [item.itemId] : []));
 
@@ -27,9 +30,17 @@ describe('Mort Myre', () => {
     const until = async (line: string): Promise<number[]> => {
         const from = said.length;
         for (let tick = 0; tick < 1500 && !said.slice(from).some(each => each.line === line); tick++) {
-            for (const { tick, type, soundId, message } of (await time.advance(1)).observations) {
+            for (const { tick, type, soundId, message, id } of (await time.advance(1)).observations) {
                 const what =
-                    type === 'message.PlaySound' ? Number(soundId) : type === 'message.ReceiveChatboxMessage' ? String(message) : undefined;
+                    type === 'message.PlaySound'
+                        ? Number(soundId)
+                        : type === 'message.ReceiveChatboxMessage'
+                          ? String(message)
+                          : type === 'self.animation'
+                            ? `moves ${id}`
+                            : type === 'self.hit'
+                              ? HURT
+                              : undefined;
                 if (what !== undefined) {
                     told.set(tick, [...(told.get(tick) ?? []), what]);
                 }
@@ -96,18 +107,23 @@ describe('Mort Myre', () => {
     it('takes 1 to 3 hitpoints from a player with no food', async () => {
         self().inventory.clear();
         self().skills.setLevel('hitpoints', 50);
-        const from = said.length;
-        for (let tick = 0; tick < 1500 && !said.slice(from).some(each => each.line === DRAIN); tick++) {
-            self().skills.setLevel('hitpoints', 50);
-            await time.advance(1);
-        }
-        expect(said.slice(from).map(({ line }) => line)).toContain(DRAIN);
-        await time.advance(1);
-        const lost = 50 - self().skills.hitpoints.level;
-        expect(lost).toBeGreaterThanOrEqual(1);
-        expect(lost).toBeLessThanOrEqual(3);
+        await until(DRAIN);
+        const [[blow]] = [...told].filter(([, tick]) => tick.includes(DRAIN));
+        // Recorded 20 times: a tick after the blow, and not with it. The hit itself is asked, as the swamp takes hitpoints too
+        expect(told.get(blow)).not.toContain(HURT);
+        const [hit] = (await time.advance(1)).observations.filter(({ type }) => type === 'self.hit');
+        expect(hit?.tick).toBe(blow + 1);
+        expect(Number(hit.damage)).toBeGreaterThanOrEqual(1);
+        expect(Number(hit.damage)).toBeLessThanOrEqual(3);
         ghast.despawn();
     }, 300_000);
+
+    it('is blocked by the player, whether it misses, rots or hurts, and by nobody at another time', () => {
+        const blows = [...told.values()].filter(tick => tick.includes(GHAST_ATTACK));
+        expect(blows.length).toBeGreaterThanOrEqual(3);
+        expect(blows.filter(tick => !tick.includes(BLOCKS))).toEqual([]);
+        expect([...told.values()].filter(tick => tick.includes(BLOCKS))).toHaveLength(blows.length);
+    });
 
     it('decays a player every two minutes, not one with a blessed sickle, and lets go of one who left by the gate', async () => {
         const decay = 'The swamp decays you!';

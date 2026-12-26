@@ -109,6 +109,43 @@ describe('what moves in the Haunted Mine by itself', () => {
         PLAY,
     );
 
+    // The corpse last: it follows whom it has struck, and nobody else gets up for them meanwhile
+    it.each([
+        ['a haze', { x: 2796, y: 4587 }, 'rs:ghost:1549', 1438, 123],
+        ['a pickaxe', { x: 2785, y: 4598 }, 'rs:possessed_pickaxe', 1446, 185],
+        ['a corpse', { x: 2800, y: 4573 }, 'rs:skeletal_miner', 1443, 260],
+    ])(
+        'has %s get up for somebody weaker, and its first blow is seen',
+        async (_, lies, awake, wakes, strikes) => {
+            fightsAt(99);
+            await puts(...beside(lies));
+            // Of level 52: under twice the ghost's 29
+            fightsAt(30);
+            const up = () => scene.world.npcList.find(npc => npc?.exists && npc.key === awake);
+            for (let tick = 0; tick < 10 && !up(); tick++) {
+                await time.advance(1);
+            }
+            const npc = up()!;
+            // The client hears of it in the tick after
+            await time.advance(1);
+            const drawn = async () =>
+                (await player.look(8)).entities.find(({ type, index }) => type === 'npc' && index === npc.worldIndex)?.animation;
+            expect(await drawn()).toBe(wakes);
+            const isStruck = (seen: { type: string }[]) => seen.some(({ type }) => type === 'self.hit');
+            let waited = 0;
+            for (let struck = false; !struck && waited < 12; waited++) {
+                struck = isStruck((await time.advance(1)).observations);
+            }
+            expect(waited).toBe(3);
+            // What the client draws, not what it was told: it leaves a movement for none that counts for less
+            expect(await drawn()).toBe(strikes);
+            fightsAt(99);
+            me().skills.setHitpoints(99);
+            await puts(2772, 4540);
+        },
+        PLAY,
+    );
+
     it(
         'has a cart push whoever is on its rails, a tile a tick, to the end of them',
         async () => {

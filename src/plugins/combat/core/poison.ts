@@ -163,13 +163,19 @@ export const RANGED_POISON_PENALTY = 14;
 /**
  * The poison severity a venomous item's blow carries this time, or undefined when it does not. An item's
  * config gives the poison as the damage of its first hit (4 for p, 5 for p+, 6 for p++); the severity is
- * five times that, so the first hit is that damage and the poison runs down from there.
+ * five times that, so the first hit is that damage and the poison runs down from there. Karambwan paste lies between
+ * p and p+ and has its severity written out: of the four kinds "the damage that these cause increases as you go down through
+ * the list", p, kp, p+, p++ (Jagex's manual, articles 1946 and 2195, 2 November 2006).
+ *
+ * UNVERIFIED (CB-89): the paste's 22, which is ours; Jagex's order leaves 21 to 24, which all begin with a 5 and soon come down to
+ * p's 4. Lost City 289 has 30, as much as p++, against that order. A film or a recording of somebody poisoned with it would settle it.
  */
 export const venomOf = (item: ItemDetails | null, chance: number, penalty = 0): number | undefined => {
-    const damage = (item?.metadata?.poison as { damage?: number } | undefined)?.damage;
-    if (typeof damage !== 'number' || damage <= 0 || random() >= chance) {
+    const venom = item?.metadata?.poison as { damage?: number; severity?: number } | undefined;
+    const full = venom?.severity ?? (venom?.damage ?? 0) * 5;
+    if (full <= 0 || random() >= chance) {
         return undefined;
     }
-    const severity = damage * 5 - penalty;
+    const severity = full - penalty;
     return severity > 0 ? severity : undefined;
 };

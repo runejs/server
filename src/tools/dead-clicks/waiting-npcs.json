@@ -41,11 +41,6 @@
     "The Dig Site, which is not built": ["rs:student:617 pickpocket"],
     "Creature of Fenkenstrain, which is not built": ["rs:unnamed_1668 pickpocket", "rs:unnamed_1669 pickpocket"],
     "The Hand in the Sand, which is not built": ["rs:unnamed_3110 pickpocket"],
-    "Scorpion Catcher, which is not built": [
-        "rs:kharid_scorpion pick-up",
-        "rs:kharid_scorpion:386 pick-up",
-        "rs:kharid_scorpion:387 pick-up"
-    ],
     "Troll Stronghold, which is not built": ["rs:twig:1128 pickpocket", "rs:berry:1129 pickpocket"],
     "Eadgar's Ruse, which is not built": ["rs:thistle pick"],
     "Desert Treasure, which is not built": ["rs:unnamed_1943 smash-ice", "rs:unnamed_1945 smash-ice"],

@@ -4,6 +4,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
+import { FARTHEST_HEARD } from '@engine/world/sound/placed-sound';
 import { type AttackStyle, selectedStyle } from './attack-styles';
 import { npcDetailsOf } from './npc-details';
 import { wieldedWeapon } from './weapons';
@@ -73,8 +74,6 @@ export const playSpellLanding = (target: Actor, sound: CacheRef | undefined, cli
 
 /** How many tiles off a death is heard that is no player's doing. */
 const NOBODYS_DEATH_HEARD = 10;
-/** The most the client's packet carries: four bits. */
-const FARTHEST_HEARD = 15;
 
 /**
  * A monster's death, as it falls: heard by the player alone who struck the last blow, whoever has done it the most damage; and by everybody near where no

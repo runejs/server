@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { findItem } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
-import { saveDirectory, savePlayerData } from '@engine/world/actor/player/player-data';
+import { saveAlone, saveDirectory } from '@engine/world/actor/player/player-data';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { DEGRADE_EVERY_TICKS } from '@plugins/items/degrading.plugin';
 import type { PlayerChannel } from './player';
@@ -132,7 +132,7 @@ describe('a used Barrows piece out of combat', () => {
     });
 
     it('is saved with its exact points beside the key of its stage', () => {
-        savePlayerData(self());
+        saveAlone(self());
         const save = JSON.parse(readFileSync(join(saveDirectory(), `${scene.username}.json`), 'utf8'));
         expect(save.inventory.filter(Boolean)).toEqual([
             { itemId: id('rs:dharoks_helm_75'), amount: 1, key: 'rs:dharoks_helm_75', data: { durability: 580 } },

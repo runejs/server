@@ -2695,7 +2695,10 @@
         "tradable": false,
         "weight": 2.267,
         "metadata": {
-            "wikiId": "Black_spear"
+            "wikiId": "Black_spear",
+            "poison": {
+                "severity": 22
+            }
         },
         "___animations": "not yet watched"
     },

@@ -17,6 +17,7 @@ import {
 } from '@engine/config/projectile-profiles';
 import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { ModError } from '@engine/mods/manifest';
+import { FARTHEST_HEARD, LATEST_BEGUN } from '@engine/world/sound/placed-sound';
 import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 import { NpcConfig } from '@runejs/filestore';
@@ -322,6 +323,9 @@ export interface NpcCombatServerConfig {
     // Its blows put nobody in combat: whoever it strikes does not fight back by themselves, may be fought by others and
     // may log out (a nechryael's death spawn)
     unnoticed?: boolean;
+    // Only a blow that strikes true puts whoever it is aimed at in combat; until then they are fought by others too and do not fight back by
+    // themselves (the shades of Mort'ton)
+    misses_unnoticed?: boolean;
     // Protection prayers do nothing against its blows (death spawns, goraks)
     ignores_protection_prayers?: boolean;
     // Lets go of a target more than this many tiles from it, besides its leash
@@ -375,6 +379,7 @@ export interface NpcCombatConfig {
     huntsAnyLevel: boolean;
     ignoresSingleWay: boolean;
     unnoticed: boolean;
+    missesUnnoticed: boolean;
     ignoresProtectionPrayers: boolean;
     losesInterestBeyond?: number;
     closesIn?: NpcClosesIn;
@@ -506,6 +511,19 @@ export const npcProjectileProblems = (key: string, combat: NpcCombatServerConfig
         }
     }
     return problems;
+};
+
+/** What is wrong with how far, and how late, an NPC's sounds are heard about it: the client's packet holds no more than so much. */
+export const npcSoundProblems = (key: string, combat: NpcCombatServerConfig | undefined): string[] => {
+    const attacks = (combat?.attacks ?? []).flatMap(attack => (attack.along ? [attack, attack.along] : [attack]));
+    const reaches = [combat?.death_heard, ...attacks.flatMap(attack => [attack.sound_radius, attack.impact_sound_radius])];
+    const late = attacks.filter(({ sound_radius, sound_delay = 0 }) => sound_radius !== undefined && sound_delay > LATEST_BEGUN);
+    return [
+        ...reaches
+            .filter(tiles => tiles !== undefined && !(Number.isInteger(tiles) && tiles >= 1 && tiles <= FARTHEST_HEARD))
+            .map(tiles => `${key} has a sound heard ${tiles} tiles off; a sound at a tile is heard 1 to ${FARTHEST_HEARD}`),
+        ...late.map(({ sound_delay }) => `${key} has a sound ${sound_delay} cycles late; a sound at a tile waits ${LATEST_BEGUN} at most`),
+    ];
 };
 
 const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, where: string): NpcAttackConfig[] => {
@@ -658,6 +676,7 @@ export function translateNpcServerConfig(
                   huntsAnyLevel: config.combat.hunts_any_level ?? false,
                   ignoresSingleWay: config.combat.ignores_single_way ?? false,
                   unnoticed: config.combat.unnoticed ?? false,
+                  missesUnnoticed: config.combat.misses_unnoticed ?? false,
                   ignoresProtectionPrayers: config.combat.ignores_protection_prayers ?? false,
                   losesInterestBeyond: config.combat.loses_interest_beyond,
                   closesIn: config.combat.closes_in,
@@ -811,7 +830,7 @@ export async function loadNpcConfigurations(
     const definitions = new Map<number, NpcDefinition>();
     // Where each NPC's projectiles leave from and how they fly, native and mod NPCs alike
     for (const { key, config } of entries) {
-        problems.push(...npcProjectileProblems(key, config.combat));
+        problems.push(...npcProjectileProblems(key, config.combat), ...npcSoundProblems(key, config.combat));
     }
     // A mod names only models and sequences it can see: its own, rs and its dependencies'.
     for (const { key, config, mod } of entries) {
