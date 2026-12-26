@@ -61,6 +61,10 @@ describe('Shadow of the Storm', () => {
     const goesIn = async () => {
         await walker.go(2721, 4909, 1);
         await walker.use(/door|portal/i, 'Enter', { near: { x: 2720, y: 4912 } });
+        // Up to where they are all in sight, unless he has turned one away
+        if (walker.at.level === 2) {
+            await walker.go(2720, 4893, 1);
+        }
     };
     const goesOut = async () => {
         await walker.go(2720, 4886, 1);
@@ -191,6 +195,8 @@ describe('Shadow of the Storm', () => {
             expect(said(talk)).toContain(`It is ${words(true).join(' ')}.`);
             expect(new Set(stateOf(walker.me).words).size).toBe(5);
             expect([stage(), walker.at.level, walker.me.instance === scene.world.globalInstance]).toEqual([40, 2, false]);
+            // Badden has been in Uzer from the first; Reen has followed him
+            expect([await part(28, 2), await part(30, 2)]).toEqual([1, 1]);
         },
         PLAY,
     );

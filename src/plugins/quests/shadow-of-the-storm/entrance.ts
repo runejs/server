@@ -12,7 +12,7 @@ import { BEFORE_THE_DOOR, type Room, onFloor, opensRoom, roomOf } from './room';
 import { FIRST_PLACES, LOOKS, type Name, SECOND_PLACES, intoThroneRoom } from './scenes';
 import { laysDenathsSigil } from './sigils';
 import { songOfTheStorm } from './song';
-import { Dave, Golem, Priest, Stage, setStage, stageOf, stateOf } from './stages';
+import { Dave, Golem, Priest, Stage, setStage, stageOf, stateOf, update } from './stages';
 import { asksWhatTheyWish, vouches } from './wizards';
 
 /** In by the door that The Golem opened, and out by the portal: a room of the player's own for as long as the wizards are there. */
@@ -84,6 +84,8 @@ const fills = async (room: Room): Promise<void> => {
 /** Dave has seen that the player is evil: the room, and what Denath has to offer. */
 export const isTakenIn = async (player: Player): Promise<void> => {
     setStage(player, Stage.inGroup);
+    // Reen has done what kept him in Al Kharid (572 t827)
+    update(player, { reen: Priest.inUzer });
     const room = enters(player, COMES_IN_WITH_DAVE);
     await fills(room);
     const dave = await room.comes('dave', { x: 2720, y: 4883 }, 'NORTH');
