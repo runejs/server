@@ -156,7 +156,7 @@ const landingOf = (player: Player, home: Home): Position | undefined => {
     ).filter(tile => isFree(player, tile) && (!oubliette || isInCage(home, room, tile)));
     return tiles[randomBetween(0, tiles.length - 1)];
 };
-const TELEPORT = { down: 4, lies: 1 };
+const TELEPORT = { gone: 3, down: 4, lies: 1 };
 
 const spring = (player: Player, set: Laid): void => {
     const { picture, sprung, hits } = TRAPS[set.kind];
@@ -165,7 +165,7 @@ const spring = (player: Player, set: Laid): void => {
         const lands = landingOf(player, set.home);
         openHole(set);
         if (lands) {
-            void fall(player, lands, TELEPORT.down, TELEPORT.lies);
+            void fall(player, lands, TELEPORT);
         }
         return;
     }

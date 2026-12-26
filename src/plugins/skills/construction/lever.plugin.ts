@@ -149,7 +149,7 @@ const giveWay = (owner: Player, home: Home, room: OwnedRoom, lever: LandscapeObj
     for (const victim of victims) {
         victim.sendMessage('You fall through the trapdoor!');
         const { x, y } = victim.position;
-        void fall(victim, new Position(x, y, planeOf(below)), DOWN_TICKS, LIES_TICKS);
+        void fall(victim, new Position(x, y, planeOf(below)), { down: DOWN_TICKS, lies: LIES_TICKS });
     }
     return true;
 };

@@ -222,6 +222,47 @@ describe("a house's challenge mode", () => {
         await time.advance(10);
     }, 600_000);
 
+    it('has a hole that swallows whom it catches: not to be seen from the third tick till they lie in the oubliette in the fifth', async () => {
+        const { pieces } = house().rooms.find(({ kind }) => kind === 'corridor')!;
+        const { self } = guest;
+        const dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.9999);
+        self.skills.setLevel('agility', 1);
+        let sprang: number | undefined;
+        const did: string[] = [];
+        const does = (what: string): void => {
+            if (sprang !== undefined) {
+                did.push(`${what}@${scene.world.currentTick - sprang}`);
+            }
+        };
+        const played = jest.spyOn(self, 'playAnimation').mockImplementation(animation => {
+            if (animation === Anim.falls) {
+                sprang ??= scene.world.currentTick;
+            }
+            does(String(animation));
+        });
+        const stopped = jest.spyOn(self, 'stopAnimation').mockImplementation(() => does('ended'));
+        const looks = jest.spyOn(self, 'transformInto');
+        looks.mockImplementation(look => {
+            does(look ? 'gone' : 'seen');
+            Player.prototype.transformInto.call(self, look);
+        });
+        try {
+            pieces.trap_1 = 'teleport_trap';
+            await guest.standIn(Below.corridor, { x: 3, y: 5 });
+            await guest.until(() => did.includes(`${Anim.lands}@5`), 30);
+            expect(did.slice(0, 5)).toEqual([`${Anim.falls}@0`, 'ended@3', 'gone@3', 'seen@5', `${Anim.lands}@5`]);
+            expect(homeOf(self)!.roomOf(self.position)?.kind).toBe('oubliette');
+        } finally {
+            [dice, played, stopped, looks].forEach(spy => spy.mockRestore());
+            pieces.trap_1 = 'man_trap';
+            self.skills.setLevel('agility', 99);
+        }
+        expect(self.savedMetadata.npcTransformation).toBeUndefined();
+        await guest.standIn(Below.corridor, { x: 3, y: 6 });
+        heal();
+        await time.advance(3);
+    }, 600_000);
+
     it('has a door that is locked to a guest till they force it, and open to its owner', async () => {
         await guest.standIn(Below.corridor, { x: 3, y: 6 });
         await host.standIn(Below.corridor, { x: 4, y: 6 });
