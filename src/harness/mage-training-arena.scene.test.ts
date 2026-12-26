@@ -246,7 +246,11 @@ describe('the Mage Training Arena', () => {
         expect(statues()[0].position.equals(begins.position)).toBe(false);
         const option = async (name: string): Promise<void> => {
             const { ref } = (await player.look(15)).groundItems.find(({ id }) => id === gameId(STATUE))!;
-            // From above the game holds the camera, with the statue in the picture
+            // On its way up the game holds the camera: the statue comes into the picture by itself
+            const isOffered = async (): Promise<boolean> => !!(await player.menuFor(ref).catch(() => null))?.options.includes(name);
+            for (let tick = 0; tick < 20 && q.me().camera.active && !(await isOffered()); tick++) {
+                await time.advance(1);
+            }
             await (q.me().camera.active ? player.click(ref, name) : clickInView(player, time, ref, name));
             await time.advance(2);
         };
