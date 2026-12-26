@@ -371,10 +371,10 @@ describe('Shadow of the Storm', () => {
                 "Oh, don't be so simple-minded!",
             ]);
             // His three choices lead round in a circle, and the talk is left there
-            await walker
+            const round = await walker
                 .talk(/clay golem/i, ['Why is it forbidden?', 'I could just reprogram you again.', 'But I really need you to.'])
-                .catch(() => null);
-            expect(stateOf(walker.me).golem).toBe(1);
+                .then(said, String);
+            expect([stateOf(walker.me).golem, round]).toEqual([1, expect.any(String)]);
             walker.me.interfaceState.closeAllSlots();
             await walker.step(2);
             const opened = await walker.useOn('rs:strange_implement', /clay golem/i, 'npc');
