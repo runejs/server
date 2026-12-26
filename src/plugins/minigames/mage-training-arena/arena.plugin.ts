@@ -10,6 +10,7 @@ import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { revive } from '@plugins/combat/core/death';
 import { onDestroyed } from '@plugins/items/item-rules';
 import { setTelegrabRule } from '@plugins/skills/magic/telegrab-rules';
+import { CHAMBER } from './chamber';
 import { isHat } from './hat';
 import { loseAll } from './points';
 import { ENTRANCE, EXIT_PORTAL, addRoom, allRooms, leaveThingsBehind, refusalOf, roomAt } from './rooms';
@@ -23,7 +24,7 @@ const DOORWAY = 'rs:object/10721';
 const DOORWAY_LIGHT = 3024;
 const DOORWAY_SOUND = 'rs:sound/light_beam_start';
 
-addRoom(THEATRE);
+[THEATRE, CHAMBER].forEach(addRoom);
 
 const throughDoorway: objectInteractionActionHandler = ({ player, object, position: { x, y, level } }) => {
     // Two tiles in the one tick, from one side to the other

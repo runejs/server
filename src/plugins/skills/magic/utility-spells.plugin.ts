@@ -15,6 +15,7 @@ import { pickupRefused, staysWithPlayer } from '@plugins/items/item-rules';
 import { isTrailItem } from '@plugins/minigames/treasure-trails/scrolls';
 import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
 import * as data from '../../../../data/config/utility-spells.json';
+import { type CastAs, itemSpellTakenOver } from './item-spell-rules';
 import { type Grab, grabTakenOver } from './telegrab-rules';
 
 /**
@@ -92,6 +93,32 @@ const pause = (player: Player, pDelay: number): void => {
     void player.delayManager.scriptDelay(pDelay);
 };
 
+/** The spell as a rule has it cast. */
+const castAs = (spell: UtilitySpell, { experience = spell.experience, runeless = false }: CastAs = {}): UtilitySpell => ({
+    ...spell,
+    experience,
+    runes: runeless ? {} : spell.runes,
+});
+
+/** Whether content deals with the spell on this item itself. */
+const takenOver = (
+    { player, item, itemSlot }: MagicOnItemAction,
+    spell: UtilitySpell,
+    look: { animation: number; graphic: number; sound: string | number },
+    pDelay: number,
+): boolean =>
+    itemSpellTakenOver(player, {
+        spell: spell.key,
+        item,
+        slot: itemSlot,
+        canCast: as => canCast(player, asCast(castAs(spell, as))),
+        cast: as => {
+            cast(player, castAs(spell, as), look.animation, look.graphic, look.sound);
+            skillTurnTaken(player, { work: 'spells' });
+            pause(player, pDelay);
+        },
+    });
+
 const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
 
 /** What the game says to a spell cast on an item it is not for, or undefined: the quests' things, a pet. */
@@ -112,9 +139,10 @@ const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): bo
 /** Low and High Level Alchemy: the item into four or six tenths of its value in coins. */
 const alchemy =
     (spell: UtilitySpell, share: number, look: { animation: number; graphic: number; sound: number }, pDelay: number) =>
-    ({ player, item, itemSlot }: MagicOnItemAction): void => {
+    (action: MagicOnItemAction): void => {
+        const { player, item, itemSlot } = action;
         backToSpellbook(player);
-        if (!canCast(player, asCast(spell)) || !enoughLeftWith(player, spell, item.itemId)) {
+        if (takenOver(action, spell, look, pDelay) || !canCast(player, asCast(spell)) || !enoughLeftWith(player, spell, item.itemId)) {
             return;
         }
         if (item.itemId === gameId('rs:coins')) {
@@ -143,12 +171,17 @@ const alchemy =
         pause(player, pDelay);
     };
 
+/** An enchantment's p_delay: three ticks from cast to cast, as recorded (OSRS 1757). */
+const ENCHANT_DELAY = 1;
+
 /** The enchantments: a ring or strung amulet of the spell's gem into its enchanted kind. */
 const enchant =
     (spell: UtilitySpell) =>
-    ({ player, item, itemSlot }: MagicOnItemAction): void => {
+    (action: MagicOnItemAction): void => {
+        const { player, item, itemSlot } = action;
         backToSpellbook(player);
-        if (!canCast(player, asCast(spell))) {
+        // Its ring's look, for what else content has it cast on
+        if (takenOver(action, spell, spell.converts![0], ENCHANT_DELAY) || !canCast(player, asCast(spell))) {
             return;
         }
         const key = keyOf(item.itemId);
@@ -171,7 +204,7 @@ const enchant =
                 : `You successfully enchant the ${name}.`,
         );
         skillTurnTaken(player, { work: 'spells' });
-        pause(player, 1);
+        pause(player, ENCHANT_DELAY);
     };
 
 type SuperheatBar = { level: number; xp: number; ingredients: [string, number][]; missing?: string };

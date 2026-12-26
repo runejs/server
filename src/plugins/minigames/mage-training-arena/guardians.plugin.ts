@@ -272,60 +272,94 @@ const talkToEntranceGuardian: npcInteractionActionHandler = async ({ player, npc
     }
 };
 
-const talkToTelekineticGuardian: npcInteractionActionHandler = async ({ player, npc }) => {
-    const HOW = `What do I have to do in this room?`;
-    const REWARDS = `What are the rewards?`;
-    const TIPS = `Got any tips that may help me?`;
-    await dialogue(
-        [player, { npc, key: 'guardian' }],
-        [
-            player => [Mood.neutral, `Hi.`],
-            guardian => [Mood.neutral, `Greetings young one. What is it you wish to know?`],
-            (options, tag_menu) => [
-                HOW,
-                [
-                    player => [Mood.quiz, HOW],
-                    ...[
-                        `In this room you will see a maze within which one of my fellow Guardians has been turned to stone for the purposes of this exercise.`,
-                        `You must move the statue using your telekinetic grab spell to the exit square at the edge of the maze to bring the Guardian back to life.`,
-                        `Simply stand on the side that you wish for the statue to travel towards and cast the spell on the statue.`,
-                        `Once you have solved the maze, the statue will change back into the Guardian and he will award you with Telekinetic Pizazz Points and teleport you to the next maze.`,
-                        `You can switch to a better view of the maze by selecting the 'Observe' option on the statue and return your view to normal by selecting the same option again.`,
-                        `There is also a 'Reset' option on the statue just in case things aren't going too well.`,
-                    ].map(
-                        (line): Line =>
-                            guardian => [Mood.neutral, line],
-                    ),
-                    goto('tag_menu'),
+/** What the guardian of a room says to those in it, a box to each line. */
+interface Lesson {
+    hello: string;
+    greeting: string;
+    how: string[];
+    rewards: string[];
+    tips: string[];
+    /** What more is said after the tips. */
+    more?: Line[];
+}
+
+const teaches =
+    ({ hello, greeting, how, rewards, tips, more = [] }: Lesson): npcInteractionActionHandler =>
+    async ({ player, npc }) => {
+        const answers: [asked: string, boxes: string[], more: Line[]][] = [
+            [`What do I have to do in this room?`, how, []],
+            [`What are the rewards?`, rewards, []],
+            [`Got any tips that may help me?`, tips, more],
+        ];
+        const says =
+            (line: string): Line =>
+            guardian => [Mood.neutral, line];
+        await dialogue(
+            [player, { npc, key: 'guardian' }],
+            [
+                player => [Mood.neutral, hello],
+                says(greeting),
+                (options, tag_menu) => [
+                    ...answers.flatMap(([asked, boxes, last]) => [
+                        asked,
+                        [(player: Player) => [Mood.quiz, asked], ...boxes.map(says), ...last, goto('tag_menu')],
+                    ]),
+                    `Thanks, bye!`,
+                    [player => [Mood.happy, `Thanks, bye!`], guardian => [Mood.neutral, `Use what you've learned, young one.`]],
                 ],
-                REWARDS,
-                [
-                    player => [Mood.quiz, REWARDS],
-                    guardian => [
-                        Mood.neutral,
-                        `As well as the experience in casting magic, you will get Telekinetic Pizazz Points for each maze successfully solved and bonus points for completing five mazes in a row without returning to the entrance.`,
-                    ],
-                    goto('tag_menu'),
-                ],
-                TIPS,
-                [
-                    player => [Mood.quiz, TIPS],
-                    ...[
-                        `Have a good look at the maze before you try to solve it because this can save you time and runes required to navigate the maze.`,
-                        `Although you will still be getting magic experience for moving the statue incorrectly, you won't be progressing towards collecting Telekinetic Pizazz Points.`,
-                        `Lastly, all the mazes can be solved in ten moves or less.`,
-                    ].map(
-                        (line): Line =>
-                            guardian => [Mood.neutral, line],
-                    ),
-                    goto('tag_menu'),
-                ],
-                `Thanks, bye!`,
-                [player => [Mood.happy, `Thanks, bye!`], guardian => [Mood.neutral, `Use what you've learned, young one.`]],
             ],
-        ],
-    );
-};
+        );
+    };
+
+const talkToTelekineticGuardian = teaches({
+    hello: `Hi.`,
+    greeting: `Greetings young one. What is it you wish to know?`,
+    how: [
+        `In this room you will see a maze within which one of my fellow Guardians has been turned to stone for the purposes of this exercise.`,
+        `You must move the statue using your telekinetic grab spell to the exit square at the edge of the maze to bring the Guardian back to life.`,
+        `Simply stand on the side that you wish for the statue to travel towards and cast the spell on the statue.`,
+        `Once you have solved the maze, the statue will change back into the Guardian and he will award you with Telekinetic Pizazz Points and teleport you to the next maze.`,
+        `You can switch to a better view of the maze by selecting the 'Observe' option on the statue and return your view to normal by selecting the same option again.`,
+        `There is also a 'Reset' option on the statue just in case things aren't going too well.`,
+    ],
+    rewards: [
+        `As well as the experience in casting magic, you will get Telekinetic Pizazz Points for each maze successfully solved and bonus points for completing five mazes in a row without returning to the entrance.`,
+    ],
+    tips: [
+        `Have a good look at the maze before you try to solve it because this can save you time and runes required to navigate the maze.`,
+        `Although you will still be getting magic experience for moving the statue incorrectly, you won't be progressing towards collecting Telekinetic Pizazz Points.`,
+        `Lastly, all the mazes can be solved in ten moves or less.`,
+    ],
+});
+
+/** Said by the guardians of the other three rooms after their tips. */
+const WARNING: Line[] = [
+    player => [Mood.neutral, `I see.`],
+    guardian => [
+        Mood.neutral,
+        `Oh, and a word of warning: should you decide to leave this room by a method other than the exit portals, you will be teleported to the entrance and have any items that you picked up in the room removed.`,
+    ],
+];
+
+const talkToEnchantmentGuardian = teaches({
+    hello: `Hello.`,
+    greeting: `Greetings young one. How can I enlighten you?`,
+    how: [
+        `In this chamber you will see various piles of shapes. You can pick up these shapes and enchant them using the enchant jewelry spells.`,
+        `By enchanting these shapes, you'll be converting them into orbs which you can be placed in the hole in the centre.`,
+        `You will get Enchantment Pizazz Points for every ten shapes that you convert and the points you get depends on the level of enchantment spell you cast.`,
+        `You will get a bonus Pizazz Point for enchanting a certain shape at a certain time, which I will periodically shout out. You will also be rewarded with an item for every so many orbs you deposit into the hole.`,
+    ],
+    rewards: [
+        `As well as the magic experience from casting your enchantment spells, you will get Enchantment Pizazz Points for converting so many shapes, plus a bonus point for converting a shape of the correct type.`,
+        `You should also note that you will occasionally be rewarded with items when you put one of the enchanted orbs in the floor.`,
+    ],
+    tips: [
+        `Try to guess or keep track of the time between the changes of the best shape to enchant. This means you can be ready to run to a different shape when you know it is about to change.`,
+        `Look out for the dragon gems, as these will get you more Pizazz Points!`,
+    ],
+    more: WARNING,
+});
 
 /** The statue that was: he brings one on to the next maze. */
 const talkToMazeGuardian: npcInteractionActionHandler = async ({ player, npc }) => {
@@ -413,6 +447,7 @@ export default {
     hooks: [
         { type: 'npc_interaction', npcs: 'rs:entrance_guardian', options: 'talk-to', walkTo: true, handler: talkToEntranceGuardian },
         { type: 'npc_interaction', npcs: 'rs:telekinetic_guardian', options: 'talk-to', walkTo: true, handler: talkToTelekineticGuardian },
+        { type: 'npc_interaction', npcs: 'rs:enchantment_guardian', options: 'talk-to', walkTo: true, handler: talkToEnchantmentGuardian },
         { type: 'npc_interaction', npcs: GUARDIAN, options: 'talk-to', walkTo: true, handler: talkToMazeGuardian },
         { type: 'npc_interaction', npcs: WARRIORS, options: 'talk-to', walkTo: true, handler: talkToWarrior },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: HATS, options: 'talk-to', handler: talkToHat },
