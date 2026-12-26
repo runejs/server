@@ -77,6 +77,8 @@ const meant = new Set<string>();
 /** Who last opened and who last shut each interface, by its number. */
 const opened = new Map<string, string>();
 const shut = new Map<string, string>();
+/** What the server last put in each of its places, for a window on the client that it never opened by that number. */
+const lastPut = new Map<string, string>();
 
 /** A window that is left on the client on purpose, as the game leaves it: this scene is not to fail for it. */
 export const leftOnPurpose = (window: string): void => void meant.add(window);
@@ -96,7 +98,9 @@ const watchTheBooks = (): void => {
         return result;
     };
     books.openWidget = function (widgetId, options) {
-        opened.set(String(widgetId), whoCalled());
+        const who = whoCalled();
+        opened.set(String(widgetId), who);
+        lastPut.set(options.slot, `${widgetId} by ${who}`);
         return seen(this, () => openWidget.call(this, widgetId, options));
     };
     books.closeWidget = function (slot, widgetId, data) {
@@ -119,8 +123,12 @@ const watchTheBooks = (): void => {
 
 /** "215 in chatbox: opened by ..., shut by ...", as far as the server knows. */
 const withWho = (window: string): string => {
-    const [id] = window.split(' ');
-    return `${window}: opened by ${opened.get(id) ?? 'nobody, as the server has it'}, shut by ${shut.get(id) ?? 'nobody, as the server has it'}`;
+    const [id, , place] = window.split(' ');
+    if (!opened.has(id)) {
+        const slot = { fullscreen: 'full', dialogue: 'chatbox' }[place] ?? place;
+        return `${window}: never opened by the server under that number; what it last put there: ${lastPut.get(slot) ?? 'nothing'}`;
+    }
+    return `${window}: opened by ${opened.get(id)}, shut by ${shut.get(id) ?? 'nobody, as the server has it'}`;
 };
 
 /** The players whose windows were all taken away since the last tick, and not by the world's own work in one. */
@@ -139,7 +147,7 @@ export const asTheWorldsTick = async (tick: () => Promise<void>): Promise<void> 
 
 /** From now on the windows of this scene are counted. */
 export const watchWindows = (): void => {
-    [left, lost, meant, opened, shut, clearedBetweenTicks].forEach(kept => kept.clear());
+    [left, lost, meant, opened, shut, lastPut, clearedBetweenTicks].forEach(kept => kept.clear());
     const packets = OutboundPacketHandler.prototype;
     if (Object.hasOwn(packets, 'windowsWatched')) {
         return;
