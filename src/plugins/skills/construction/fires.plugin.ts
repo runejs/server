@@ -1,9 +1,7 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
-import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem } from '@engine/config/config-handler';
+import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
@@ -11,11 +9,8 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { homeOf } from './home';
 import { piecesOf } from './rooms';
 
-/** What a fireplace and a bookcase are for, in whichever room: a fire to light, and books to take. */
-
-const objectsOf = (spot: string): number[] => piecesOf('parlour', spot).flatMap(({ objects }) => objects);
-
-const FIREPLACES = objectsOf('fireplace');
+/** What a fireplace is for, in whichever room: a fire to light. */
+const FIREPLACES = piecesOf('parlour', 'fireplace').flatMap(({ objects }) => objects);
 const LOGS = 'rs:logs';
 const TINDERBOX = 'rs:tinderbox';
 /** poh_fireplace_light */
@@ -71,35 +66,10 @@ const lightFire = async ({ player, object }: Pick<ObjectInteractionAction, 'play
 
 const useOnFireplace: itemOnObjectActionHandler = ({ player, object }) => lightFire({ player, object });
 
-/**
- * "Bookcases in any room contain any useful quest books from quests you have completed, simply browse the bookcase for a book, remove it and read it"
- * (article 2558): the book of a quest that is built is here, and the guide to building, which OSRS's has too.
- *
- * UNVERIFIED (MF-121): the list in the chatbox is as OSRS had it until 2018, without its words; that a player has one of a book at a time, and that a
- * full pack takes none, are ours. A film of 2006-07 of a bookcase searched would settle them.
- */
-const BOOKS: { book: string; quest?: string }[] = [{ book: 'rs:construction_guide' }, { book: 'rs:book', quest: 'rs:shield_of_arrav' }];
-
-const searchBookcase: objectInteractionActionHandler = async ({ player }) => {
-    if (!homeOf(player)) {
-        return;
-    }
-    const books = BOOKS.filter(({ quest }) => !quest || player.getQuest(quest).complete);
-    let wanted: string | null = null;
-    await dialogue(
-        [player],
-        [options => [...books.flatMap(({ book }) => [findItem(book)!.name, [execute(() => (wanted = book))]]), 'Cancel', []]],
-    );
-    if (wanted && !player.hasItemInInventory(wanted)) {
-        player.giveItem(wanted);
-    }
-};
-
 export default {
-    pluginId: 'rs:house_fires_and_books',
+    pluginId: 'rs:house_fires',
     hooks: [
         { type: 'object_interaction', objectIds: FIREPLACES, options: 'light', walkTo: true, handler: lightFire },
         { type: 'item_on_object', objectIds: FIREPLACES, itemIds: [LOGS, TINDERBOX], walkTo: true, handler: useOnFireplace },
-        { type: 'object_interaction', objectIds: objectsOf('bookcase'), options: 'search', walkTo: true, handler: searchBookcase },
     ],
 } satisfies ContentPlugin;
