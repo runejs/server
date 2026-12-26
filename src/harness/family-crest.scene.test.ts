@@ -167,7 +167,7 @@ describe('Family Crest', () => {
     it(
         'opens the mine by its levers, in the order of the guide of August 2006',
         async () => {
-            ['rs:rune_pickaxe', 'rs:ring_mould', 'rs:necklace_mould', 'rs:ruby', 'rs:ruby'].forEach(item => walker.me.giveItem(item));
+            ['rs:adamant_pickaxe', 'rs:ring_mould', 'rs:necklace_mould', 'rs:ruby', 'rs:ruby'].forEach(item => walker.me.giveItem(item));
             await goesTo('eastOfArdougne');
             await walker.use('Old ruin entrance', 'Climb-down');
             await walker.go(2728, 9690, 3);
