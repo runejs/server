@@ -18,7 +18,7 @@ import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
-import { playerExists, saveOf, savePlayerData } from '@engine/world/actor/player/player-data';
+import { playerExists, saveAlone, saveOf } from '@engine/world/actor/player/player-data';
 import { tidySaves, writeTogether } from '@engine/world/actor/player/save-files';
 import { turnClock } from '@engine/world/actor/tick-queue';
 import { ExamineCache } from '@engine/world/config/examine-data';
@@ -281,10 +281,9 @@ export class World {
 
         const everybody = this.playerList.filter(player => player?.active);
         const going = everybody.map(player => player.takesLeave());
-        if (!this.saveEverybody()) {
-            // There is no next minute
-            everybody.forEach(savePlayerData);
-        }
+        const saved = this.saveEverybody();
+        // There is no next minute
+        everybody.filter(player => !saved.has(player)).forEach(saveAlone);
         going.forEach(goes => goes());
 
         logger.info(`Player data save complete, world is now empty.`);
@@ -293,20 +292,22 @@ export class World {
     /**
      * Saves everybody in the world in one turn, all of them or none, so that whatever went from one to another is in one of the saves and in one alone
      * (save-files.ts). Every save of the world's is this one: each minute's, a log out's, a stopping server's. One whose save cannot be made is left out, and
-     * keeps the one they had. False when it could not be written: then all keep theirs.
+     * keeps the one they had. Gives back who has been saved: nobody, when it could not be written, and then all keep theirs.
      */
-    public saveEverybody(): boolean {
+    public saveEverybody(): ReadonlySet<Player> {
         const saves = new Map<string, string>();
+        const saved = new Set<Player>();
         for (const player of (this.playerList ?? []).filter(each => each?.active)) {
             try {
                 saves.set(player.username, saveOf(player));
+                saved.add(player);
             } catch (error) {
                 logger.error(
                     `THE SAVE OF ${player.username} CANNOT BE MADE: they keep the one they had, and what they gave or got since is not in it. ${error instanceof Error ? error.stack : error}`,
                 );
             }
         }
-        return saves.size === 0 || writeTogether(saves);
+        return saved.size === 0 || writeTogether(saves) ? saved : new Set();
     }
 
     /**

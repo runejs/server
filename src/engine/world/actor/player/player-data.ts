@@ -170,10 +170,11 @@ export const saveOf = (player: Player): string => {
 };
 
 /**
- * Saves one player alone: for what is theirs and nobody else's, or what has a number of its own (two-saves.ts). Whatever they may have got from another
- * player belongs into a save of everybody ({@link World.saveEverybody}), as the world's own saves are.
+ * Saves one player ALONE, which only an exchange may (two-saves.ts), and a server that has no other way left. What this player got of somebody since the last
+ * save, off the floor or out of a shop, is in theirs then, and still in that somebody's: a server that stops now has it twice. Everything else saves with
+ * `player.save()`, which has everybody in it ({@link World.saveEverybody}); save-alone.test.ts sees to that.
  */
-export function savePlayerData(player: Player): boolean {
+export function saveAlone(player: Player): boolean {
     try {
         if (writeSave(player.username, saveOf(player))) {
             return true;

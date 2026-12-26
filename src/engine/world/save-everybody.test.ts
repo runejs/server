@@ -12,7 +12,7 @@ jest.mock('@engine/world/actor/player/save-files', () => ({
 }));
 jest.mock('@engine/world/actor/player/player-data', () => ({
     playerExists: () => true,
-    savePlayerData: ({ username }: Player) => Boolean(mockAlone.push(username)),
+    saveAlone: ({ username }: Player) => Boolean(mockAlone.push(username)),
     saveOf: ({ username, holds }: Player & { holds: string }) => {
         if (holds === 'broken') {
             throw new Error('nobody can write this');
@@ -53,7 +53,7 @@ describe("everybody's save", () => {
     it('is of all who are there, in one writing', () => {
         comes('ann', 'a sword');
         comes('bob', 'nothing');
-        expect(world.saveEverybody()).toBe(true);
+        expect([...world.saveEverybody()].map(({ username }) => username)).toEqual(['ann', 'bob']);
         expect(mockWritten).toEqual([{ ann: 'ann with a sword', bob: 'bob with nothing' }]);
     });
 
@@ -62,14 +62,20 @@ describe("everybody's save", () => {
         comes('bob', 'broken');
         comes('cat', 'nothing').active = false;
         comes('dan', 'coins');
-        expect(world.saveEverybody()).toBe(true);
+        expect([...world.saveEverybody()].map(({ username }) => username)).toEqual(['ann', 'dan']);
         expect(mockWritten).toEqual([{ ann: 'ann with a sword', dan: 'dan with coins' }]);
         expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('THE SAVE OF bob CANNOT BE MADE'));
     });
 
     it('is nothing to write where nobody is', () => {
-        expect(world.saveEverybody()).toBe(true);
+        expect(world.saveEverybody().size).toBe(0);
         expect(mockWritten).toEqual([]);
+    });
+
+    it('is of nobody when it cannot be written', () => {
+        comes('ann', 'a sword');
+        mockWrites = false;
+        expect(world.saveEverybody().size).toBe(0);
     });
 
     it('is written once as the server stops, after all have taken their leave and what they are given at it, and before anybody goes', () => {

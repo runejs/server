@@ -3,7 +3,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { SeededRandomSource } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
-import { loadPlayerSave, savePlayerData } from '@engine/world/actor/player/player-data';
+import { loadPlayerSave, saveAlone } from '@engine/world/actor/player/player-data';
 import { breweries, breweryAt, brewsOn, ferments } from '@plugins/skills/brewing/brewery';
 import { binOf, bins, hasRotted, putInto, shut } from './bins';
 import { type Farm, type Kind, clear, crops, isGrown, kinds, passTime, patchOf, places, plant, stageEnds } from './farm';
@@ -99,7 +99,7 @@ describe('a farm, when the server is started anew', () => {
             musicTracks: [],
             achievements: [],
         } as unknown as Player;
-        expect(savePlayerData(player)).toBe(true);
+        expect(saveAlone(player)).toBe(true);
         return loadPlayerSave('farmer')!.savedMetadata.farm;
     };
 

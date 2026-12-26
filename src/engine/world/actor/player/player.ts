@@ -46,7 +46,7 @@ import {
     loadPlayerSave,
     loadSettings,
     loadSocial,
-    savePlayerData,
+    saveAlone,
 } from '@engine/world/actor/player/player-data';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { Rights } from '@engine/world/actor/player/rights';
@@ -681,15 +681,15 @@ export class Player extends Actor {
         this.trackedNpcs = [];
     }
 
-    /** Saves the player, and with them everybody: what they have got of somebody is in both saves then, or in neither (save-files.ts). */
+    /** Saves the player, and with them everybody: what they have got of somebody is in both saves then, or in neither (save-files.ts). Whether they were. */
     public save(): boolean {
-        return activeWorld.saveEverybody();
+        return activeWorld.saveEverybody().has(this);
     }
 
     /** Before they go: there is no next minute for them, so they are saved alone if all of them cannot be. */
     private saveForGood(): void {
-        if (!this.save() || activeWorld.playerList[this.worldIndex] !== this) {
-            savePlayerData(this);
+        if (!this.save()) {
+            saveAlone(this);
         }
     }
 

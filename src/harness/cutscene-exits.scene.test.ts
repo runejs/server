@@ -1,7 +1,7 @@
 import { activeWorld } from '@engine/world';
 import { type CutsceneOutcome, playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
-import { loadPlayerSave, savePlayerData } from '@engine/world/actor/player/player-data';
+import { loadPlayerSave, saveAlone } from '@engine/world/actor/player/player-data';
 import { Position } from '@engine/world/position';
 import { queueHit } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
@@ -101,7 +101,7 @@ describe('a cutscene cut short', () => {
         seen.logout.movedTo = { x: owner().position.x, y: owner().position.y };
         seen.logout.knightsDuring = knightsOnStage();
         // A save of the minute, after which the server might stop
-        savePlayerData(owner());
+        saveAlone(owner());
         seen.logout.savedMeanwhile = loadPlayerSave(scene.username)!.position;
         const leaving = owner();
         leaving.logout();
