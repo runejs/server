@@ -21,7 +21,7 @@ export default {
         {
             type: 'item_interaction',
             widgets: widgets.inventory,
-            itemIds: PARTS[0],
+            itemIds: 'rs:cannon_base',
             options: 'set-up',
             handler: ({ player }) => setUp(player),
         },
