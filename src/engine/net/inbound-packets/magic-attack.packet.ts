@@ -23,7 +23,7 @@ const magicAttackPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
-    player.shutChatBox();
+    player.begins();
     player.actionPipeline.call('magic_on_npc', npc, player, widgetId, widgetChildId);
 };
 

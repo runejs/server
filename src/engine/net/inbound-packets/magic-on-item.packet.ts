@@ -38,8 +38,7 @@ const magicOnItemPacket = (player: Player, packet: PacketData) => {
     if (player.delayManager.isDelayed()) {
         return;
     }
-    player.shutChatBox();
-    player.interrupt('item');
+    player.begins('item');
     player.actionPipeline.call('magic_on_item', player, item, slot, spell >>> 16, spell & 0xffff);
 };
 
@@ -61,8 +60,7 @@ const magicOnWorldItemPacket = (player: Player, packet: PacketData) => {
     if (player.delayManager.isDelayed()) {
         return;
     }
-    player.shutChatBox();
-    player.interrupt('item');
+    player.begins('item');
     player.actionPipeline.call('magic_on_world_item', player, worldItem, spell >>> 16, spell & 0xffff);
 };
 
@@ -84,8 +82,7 @@ const magicOnObjectPacket = (player: Player, packet: PacketData) => {
     if (player.delayManager.isDelayed()) {
         return;
     }
-    player.shutChatBox();
-    player.interrupt('item');
+    player.begins('item');
     player.actionPipeline.call('magic_on_object', player, object, position, spell >>> 16, spell & 0xffff);
 };
 

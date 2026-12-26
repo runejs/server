@@ -38,10 +38,12 @@ const walkPacket = (player: Player, packet: PacketData) => {
     const walkingQueue = player.walkingQueue;
 
     // Movement on the player's own initiative interrupts their weak scripts
-    if (!withAThing) {
-        player.shutChatBox();
+    if (withAThing) {
+        // The click on the thing comes right after, and does the rest
+        player.interrupt('movement');
+    } else {
+        player.begins('movement');
     }
-    player.interrupt('movement');
 
     walkingQueue.clear();
     walkingQueue.runsThisWalk = ctrlHeld && player.runEnergy >= LEAST_RUN_ENERGY;

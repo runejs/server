@@ -122,7 +122,7 @@ const objectInteractionPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
-    player.shutChatBox();
+    player.begins();
     player.actionPipeline.call(
         'object_interaction',
         player,

@@ -50,8 +50,7 @@ const itemOnNpcPacket = (player: Player, packet: PacketData) => {
     }
 
     // Using an item is on the player's own initiative and interrupts their weak scripts
-    player.shutChatBox();
-    player.interrupt('item');
+    player.begins('item');
     player.actionPipeline.call('item_on_npc', player, npc, position, usedItem, itemWidgetId, itemContainerId);
 };
 

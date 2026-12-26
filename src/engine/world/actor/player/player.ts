@@ -39,6 +39,7 @@ import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
+import type { Interruption } from '@engine/world/actor/interruption';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import {
     defaultAppearance,
@@ -967,14 +968,18 @@ export class Player extends Actor {
     }
 
     /**
-     * What every click that begins something does first: a box over the chat that waits for nothing, a level-up's, or asks what to make, is
-     * shut, as Lost City's engine shuts it (clearPendingAction, in the handler of each such click). Left standing, it would have the client
-     * write the next line over it, "Click to continue", and over any box after it. Moving an item in the pack is no such click, and nor is
-     * what the game has the player do by itself.
+     * The player begins something, by a click of theirs: a box over the chat that waits for nothing, a level-up's, or asks what to make, is
+     * shut, as Lost City's engine shuts it (clearPendingAction, in the handler of each such click), and their weak work ends. Left standing,
+     * the box would have the client write the next line over it, "Click to continue", and over any box after it. Moving an item in the pack
+     * begins nothing, and nor does what the game has the player do by itself. What a thing or a person clicked on ends is said by `interact`,
+     * so such a click gives no reason.
      */
-    public shutChatBox(): void {
+    public begins(by?: Interruption): void {
         if (this.interfaceState.widgetSlots.chatbox?.multi && !this.delayManager.isDelayed()) {
             this.interfaceState.closeWidget('chatbox');
+        }
+        if (by) {
+            this.interrupt(by);
         }
     }
 
