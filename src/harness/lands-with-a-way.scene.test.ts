@@ -1,10 +1,7 @@
 import { Position } from '@engine/world/position';
 import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { freeTileAround, isFree } from '@plugins/combat/core/squares';
-import { LANDS_WITHIN as RING_LANDS_WITHIN } from '@plugins/combat/ring-of-life.plugin';
-import { JEWELS } from '@plugins/items/teleports/teleport-jewellery.plugin';
 import { HEALERS_COME_AT } from '@plugins/minigames/tzhaar/waves';
-import { LANDS_WITHIN as ABYSS_LANDS_WITHIN, BEFORE_THE_BLOCKAGE } from '@plugins/skills/runecrafting/abyss-teleport.plugin';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 
@@ -26,6 +23,10 @@ describe('the places one lands about', () => {
     let scene: Scene;
     let time: Lockstep;
     const self = () => scene.world.findPlayer(scene.username)!;
+    /** Plugins ask for items as they are read, which are there once the scene is. */
+    const jewellery = () => import('@plugins/items/teleports/teleport-jewellery.plugin');
+    const ringOfLife = () => import('@plugins/combat/ring-of-life.plugin');
+    const abyss = () => import('@plugins/skills/runecrafting/abyss-teleport.plugin');
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 4131 });
@@ -46,6 +47,9 @@ describe('the places one lands about', () => {
     };
 
     it('can be stood on, and have other tiles about them with a way there', async () => {
+        const { JEWELS } = await jewellery();
+        const { LANDS_WITHIN: RING_LANDS_WITHIN } = await ringOfLife();
+        const { BEFORE_THE_BLOCKAGE, LANDS_WITHIN: ABYSS_LANDS_WITHIN } = await abyss();
         const places = [
             { name: 'the ring of life', at: PLAYER_RESPAWN, within: RING_LANDS_WITHIN },
             ...JEWELS.flatMap(({ destinations }) => destinations)
@@ -65,9 +69,10 @@ describe('the places one lands about', () => {
     }, 300_000);
 
     it('have among them every landing in the Abyss that is measured', async () => {
+        const { BEFORE_THE_BLOCKAGE, LANDS_WITHIN } = await abyss();
         const missed: string[] = [];
         for (const { blockage, at } of LANDED) {
-            if (!(await drawnAbout(BEFORE_THE_BLOCKAGE[blockage - FIRST_BLOCKAGE], ABYSS_LANDS_WITHIN)).has(at)) {
+            if (!(await drawnAbout(BEFORE_THE_BLOCKAGE[blockage - FIRST_BLOCKAGE], LANDS_WITHIN)).has(at)) {
                 missed.push(`${at} by ${blockage}`);
             }
         }
