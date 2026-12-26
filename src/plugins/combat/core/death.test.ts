@@ -173,6 +173,41 @@ describe('a player who dies', () => {
             expect(deaths()).toHaveLength(1);
         });
 
+        it('falls only after the last of two scripts, the one taking them as the other lets go', async () => {
+            const { actor, advance, deaths, hold } = held();
+            const { lock } = actor as unknown as Player;
+            hold.release();
+            /** As skills/agility/obstacles.ts holds a player, and one obstacle follows on another. */
+            const script = async (over: Promise<void>): Promise<void> => {
+                const its = lock.hold('cutscene');
+                try {
+                    await over;
+                } finally {
+                    its.release();
+                }
+            };
+            const [ends, over] = [[] as (() => void)[], [] as Promise<void>[]];
+            for (let each = 0; each < 2; each++) {
+                over.push(new Promise(resolve => ends.push(resolve)));
+            }
+            const broken = jest.spyOn(lock, 'breakAll');
+            void (async () => {
+                await script(over[0]);
+                await script(over[1]);
+            })();
+            void die(actor, null);
+            await advance(3);
+            ends[0]();
+            await flushPromises();
+            await advance(12);
+            expect([broken.mock.calls, actor.playAnimation.mock.calls, deaths()]).toEqual([[], [], []]);
+            ends[1]();
+            await flushPromises();
+            await advance(9);
+            expect(actor.playAnimation.mock.calls).toEqual([[PLAYER_DEATH_ANIMATION]]);
+            expect(deaths()).toHaveLength(1);
+        });
+
         it('has no box they are to click keep them alive', async () => {
             const { actor, advance, deaths, interfaceState, hold } = held();
             void die(actor, null);

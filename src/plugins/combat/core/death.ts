@@ -126,8 +126,11 @@ export const die = async (
     }
     state.dying = true;
     state.target = null;
-    if (isPlayer(actor) && actor.lock.playingOut) {
-        await scriptPlaysOut(actor);
+    if (isPlayer(actor)) {
+        // Asked again: another script may have them as the first lets go
+        while (actor.lock.playingOut) {
+            await scriptPlaysOut(actor);
+        }
         if (actor.hasLeft) {
             return;
         }
