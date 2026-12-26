@@ -5,6 +5,7 @@ import { questMap } from '@engine/plugins/loader';
 import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { giveHouse } from '@plugins/skills/construction/owned-house';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -54,6 +55,8 @@ describe('teleport spells', () => {
         scene = await Scene.create({ seed: 77 });
         scene.placePlayer({ at: START, skills: { magic: 20 } });
         ({ player, time } = await scene.begin());
+        // The one spell takes nobody anywhere who has none
+        giveHouse(self());
         await time.advance(2);
     }, 180_000);
 

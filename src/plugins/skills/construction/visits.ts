@@ -137,7 +137,7 @@ const STAY = [
     { from: 7671, to: 7680 },
     { from: 7688, to: 7755 },
 ];
-const stays = (item: Item | null): boolean => item !== null && STAY.some(({ from, to }) => item.itemId >= from && item.itemId <= to);
+const stays = (item: Item | null): boolean => !!item && STAY.some(({ from, to }) => item.itemId >= from && item.itemId <= to);
 export const leaveBehind = (player: Player): void => {
     const { inventory, equipment } = player;
     inventory.items.forEach((item, slot) => stays(item) && inventory.set(slot, null));
