@@ -12,6 +12,7 @@ import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
+import { listen } from './util/listen';
 
 /**
  * Demon Slayer played through the client, the 2006 rework: Gypsy Aris's fortune for a coin and her vision of Wally,
@@ -327,8 +328,11 @@ describe('Demon Slayer', () => {
         expect(await drainKeyInClient()).toBe(1);
 
         await goTo(IN_THE_SEWER);
+        const heard = listen(time);
         await player.click((await objectAt('Rusty key', SEWER_KEY_AT)).ref, 'Take');
         expect(await talkThrough(player, time, [], 30)).toContain('You pick up an old rusty key.');
+        // pick2 (OSRS 1704 t547)
+        expect(heard.map(({ id }) => id)).toEqual([2582]);
         expect(held('rs:silverlight_key:2401')).toBe(1);
         expect(await drainKeyInClient()).toBe(2);
     }, 180_000);

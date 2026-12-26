@@ -8,7 +8,7 @@ import { logger } from '@runejs/common';
 import { filestore, loadServerConfiguration } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from './answers';
 import { type Child, deadButtons } from './buttons';
-import { itemOptions, npcOptions, objectOptions } from './dead';
+import { groundItemOptions, itemOptions, npcOptions, objectOptions } from './dead';
 import { type Dead, KNOWN_DEAD, type Kind, type KnownDead, extended, notKnown, trimmed, written } from './known';
 import { MADE_BY, itemSources } from './report';
 import {
@@ -25,7 +25,8 @@ import {
 
 /**
  * `npm run clicks:check [-- --trim | --add]`, after `npm run build`: whether every option on the map's objects, the spawned
- * NPCs and the items is answered by some hook, or is one known-dead.json has. Prints the ones that are new and exits 1.
+ * NPCs and the items, in the pack and on the ground, is answered by some hook, or is one known-dead.json has. Prints the ones
+ * that are new and exits 1.
  * For the merge gate, not the unit tests: it loads the whole config, every plugin and the whole map, about 1.3 GB.
  *
  * The buttons of interfaces are looked at too (buttons.ts): none may be there that nothing answers, and no list excuses one.
@@ -84,7 +85,7 @@ const deadOnes = (known: KnownDead): Dead[] => {
             }
         }
     }
-    for (const { key: id, name, option, answer } of itemOptions()) {
+    for (const { key: id, name, option, answer } of [...itemOptions(), ...groundItemOptions()]) {
         if (answer === 'never') {
             dead.push({ kind: 'items', id, name, option });
         }

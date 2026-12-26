@@ -230,7 +230,7 @@ const killed: npcDefeatActionHandler = ({ npc, killer }) => {
     }
     killer.outgoingPackets.hideHintIcon();
     killer.savedMetadata[BEATEN] = true;
-    for (const other of activeWorld.findNearbyNpcs(npc.position, SPECTATORS_WITHIN * 2, npc.instance.instanceId)) {
+    for (const other of activeWorld.findNearbyNpcs(npc.position, SPECTATORS_WITHIN * 2 + 1, npc.instance.instanceId)) {
         if (other.exists && other.key.startsWith(SPECTATOR)) {
             turnOn(other, killer);
         }

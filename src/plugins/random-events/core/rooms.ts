@@ -10,7 +10,7 @@ import { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
 import type { Area } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
-import { STANDARD_LOOK, leaveByTeleport } from '@plugins/buttons/magic-teleports.plugin';
+import { STANDARD_LOOK, type TeleportLook, leaveByTeleport } from '@plugins/buttons/magic-teleports.plugin';
 import { depart } from '@plugins/combat/core/departure';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { v4 } from 'uuid';
@@ -59,6 +59,12 @@ export interface Room {
     lies?: { item: string; at: Position[]; respawns: number };
     /** All that happens there. The player goes back when it is done, and has what it gives once they are. */
     plays: (stay: Stay) => Promise<Gift>;
+    /** Ticks from the landing to all that. In OSRS one, as here when unset; none for the old man's word, two for the bee keeper's. */
+    beginsAfter?: number;
+    /** They land without the puff of smoke that is heard in the others. */
+    landsInSilence?: boolean;
+    /** What it gives is theirs as they are back, and not a tick later as from the others (OSRS: the drill, the mime and the maze). */
+    givesAtOnce?: boolean;
     /** They come back without the puff of smoke that is heard from the others: by a teleport, to a jingle, or without a sound. */
     backInSilence?: boolean;
 }
@@ -80,19 +86,35 @@ export interface RoomWithTaker extends Room {
         sound?: string;
         /** What the player cries as they are swept off, in the way of a teleport spell and by nobody's hand. */
         cry?: string;
+        /** How that looks and sounds, if not like the standard spells. */
+        sweeps?: TeleportLook;
     };
     /** Which turns at a skill may bring it, for one that belongs to a skill: any of the others comes to anyone. */
     comesOf?: RandomEvent['comesOf'];
 }
 
-/** What a player gets for it, given as they stand where they were taken from again. */
-export type Gift = (player: Player) => void;
+/** What a player gets for it, given as they stand where they were taken from again; and what is said then, for one who is still there. */
+export type Gift = (player: Player) => void | (() => void);
 
 /** Things for the pack, or at their feet when there is no room. */
 export const things =
     (...items: Item[]): Gift =>
     player =>
         items.forEach(item => giveOrDrop(player, item));
+
+/** Has something be the player's, once: when the script says so, or as they log out before it does. */
+export const owes = (player: Player, gift: Gift): (() => void | (() => void)) => {
+    let isOwed = true;
+    const gives = (): void | (() => void) => {
+        if (isOwed) {
+            isOwed = false;
+            notAtLogout();
+            return gift(player);
+        }
+    };
+    const notAtLogout = player.onLogout(() => void gives());
+    return gives;
+};
 
 /** A player's stay in a room. */
 export interface Stay {
@@ -225,7 +247,7 @@ class OpenStay implements Stay {
     private readonly hold: Hold;
     private readonly tabs = new Map<SidebarTab, number | null>();
     private readonly notAtLogout: () => void;
-    private end: (reason: string) => void = () => undefined;
+    private end: (reason: unknown) => void = () => undefined;
     private readonly ended: Promise<never>;
     private open = true;
 
@@ -248,6 +270,10 @@ class OpenStay implements Stay {
         player.teleport(new Position(x, y, level));
         player.refreshChunks();
         this.hold = player.lock.hold('room', { bounds: room.bounds ?? { x, y, w: 1, h: 1, level } });
+        if (!isBack) {
+            // In the tick of the landing: 25 landings in 21 of OSRS's recordings, in eleven of these rooms
+            this.shutTabs();
+        }
         // Their save keeps them here, and what they have put down
         this.notAtLogout = player.onLogout(() => {
             const away = awayOf(player);
@@ -293,7 +319,9 @@ class OpenStay implements Stay {
         return Promise.race([asked, this.ended]);
     }
 
-    public adds(npc: string, at: Position, face: Direction, roams?: number): Promise<Npc> {
+    /** After the room's own: the first of them is the host, whose ticks are the stay's, whenever the room begins. */
+    public async adds(npc: string, at: Position, face: Direction, roams?: number): Promise<Npc> {
+        await this.place.fill(this.room, this.player);
         return this.place.adds(npc, at, face, roams);
     }
 
@@ -307,9 +335,31 @@ class OpenStay implements Stay {
         }
     }
 
+    /** The event from the landing to the way home. One that breaks down lets its player out, with what they were owed. */
     public async run(): Promise<void> {
+        try {
+            await this.plays();
+        } catch (reason) {
+            // In plain words it is somebody gone, not a fault
+            if (this.open && typeof reason !== 'string') {
+                const { player, owed } = this;
+                this.goBack();
+                owed.forEach(item => giveOrDrop(player, item));
+            }
+            throw reason;
+        }
+    }
+
+    private async plays(): Promise<void> {
         const { player, room } = this;
-        await this.place.fill(room, player);
+        const { beginsAfter = 1 } = room;
+        const isFilled = this.place.fill(room, player);
+        if (this.isBack || beginsAfter > 0) {
+            await isFilled;
+        } else {
+            // Begun before its people stand there: that they fail to come ends the stay all the same
+            isFilled.catch(this.end);
+        }
         if (!this.open) {
             return;
         }
@@ -320,15 +370,25 @@ class OpenStay implements Stay {
             // What one who logged out there still had of it: all begins again
             this.takesBack();
         }
-        await this.ticks(1);
-        // After the login's own, for one who logs in here
-        this.shutTabs();
+        if (this.isBack) {
+            await this.ticks(1);
+            // After the login's own
+            this.shutTabs();
+        } else if (beginsAfter > 0) {
+            await this.until(activeWorld.ticks(beginsAfter));
+        }
         while (!isFree(player)) {
             await this.ticks(1);
         }
-        const gift = await room.plays(this);
+        const gives = owes(player, await room.plays(this));
         this.goBack();
-        gift(player);
+        if (!room.givesAtOnce) {
+            await activeWorld.ticks(1);
+        }
+        if (!room.backInSilence && !room.givesAtOnce && !player.hasLeft) {
+            player.playSound(SMOKE_SOUND.comes);
+        }
+        gives()?.();
     }
 
     /** Back to the tile they were taken from, with everything as it was. */
@@ -339,7 +399,7 @@ class OpenStay implements Stay {
         player.teleport(new Position(...from));
         player.refreshChunks();
         player.stopAnimation();
-        if (!this.room.backInSilence || this.isSentElsewhere) {
+        if (this.isSentElsewhere || (this.room.givesAtOnce && !this.room.backInSilence)) {
             player.playSound(SMOKE_SOUND.comes);
         }
     }
@@ -468,10 +528,10 @@ const takes = async (player: Player, room: RoomWithTaker, beside: Position, work
         return;
     }
     const backTo = player.position.copy();
-    const { cry } = room.taker;
+    const { cry, sweeps = STANDARD_LOOK } = room.taker;
     if (cry) {
         player.forceChat(cry);
-        const isGone = await leaveByTeleport(player, STANDARD_LOOK).finally(() => vanish(visit));
+        const isGone = await leaveByTeleport(player, sweeps).finally(() => vanish(visit, false));
         if (isGone && mayBeVisited(player)) {
             sendTo(player, room, backTo, { work });
         } else {
@@ -482,13 +542,16 @@ const takes = async (player: Player, room: RoomWithTaker, beside: Position, work
     npc.playAnimation(CASTS);
     const arrived = depart(player);
     try {
-        await player.delayManager.scriptDelay(1).finally(() => vanish(visit));
+        await player.delayManager.scriptDelay(1).finally(() => vanish(visit, false));
         if (!mayBeVisited(player)) {
             eventOver(player);
             return;
         }
         puffOfSmoke(player.instance, player.position);
         sendTo(player, room, player.position, { work });
+        if (!room.landsInSilence) {
+            player.playSound(SMOKE_SOUND.comes);
+        }
     } finally {
         arrived();
     }

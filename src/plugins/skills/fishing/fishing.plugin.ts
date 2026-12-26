@@ -19,6 +19,7 @@ import { Position } from '@engine/world/position';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { Mood } from '@plugins/quests/mesanim';
 import * as data from '../../../../data/config/fishing.json';
+import { FULL_PACK_SOUND } from '../full-pack';
 import { type BigFish, landed } from './big-fish';
 
 /**
@@ -91,6 +92,7 @@ const ready = (player: Player, method: Method): boolean => {
     // The last of the bait leaves its slot to the fish it catches
     if (player.inventory.isFull() && !(tool.bait && player.inventory.amount(gameId(tool.bait)) === 1)) {
         player.sendMessage(method.full ?? data.full, true);
+        player.playSound(FULL_PACK_SOUND);
         return false;
     }
     return true;

@@ -59,8 +59,11 @@ export const spellProfile = (spellKey: string | undefined): ProjectileProfile =>
  * sizes, and for even ones the tile south-west of it, as live captures put Graardor's (size 4) at +(1, 1) in 58 smashes
  * of 62 (435's projectile starts on a tile). `centre_toward_target` is `floor(size / 2)` in, and from there one tile
  * toward the target on each axis it is off: the King Black Dragon's script (377 king_black_dragon.rs2:54-76), and every
- * recorded breath of the steel and iron dragons (59) and skeletal wyverns (19).
+ * recorded breath of the steel and iron dragons (59) and skeletal wyverns (20).
  */
+// UNVERIFIED (CB-85): the skeletal wyverns', the Chaos Elemental's and General Graardor's. OSRS moved where a shot at a big monster ends in
+// June 2025 (revision 231), and these three are recorded after that alone (20, 9 and 83 shots). Where one starts did not move for any of the
+// seven kinds recorded on both sides (5,953 shots before, 2,393 after). A recording of one of the three from before June 2025, or a film, settles it.
 export const projectileOrigin = (attacker: Actor, target: Actor): Position => {
     const from = attacker.position;
     const origin = isNpc(attacker) ? npcDetailsOf(attacker)?.combat?.projectileOrigin : undefined;

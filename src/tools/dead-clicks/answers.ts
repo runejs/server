@@ -5,15 +5,18 @@ import { endsInNothing } from '@engine/action/nothing-interesting';
 import itemPipe from '@engine/action/pipe/item-interaction.action';
 import npcPipe from '@engine/action/pipe/npc-interaction.action';
 import objectPipe, { type ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
+import groundItemPipe from '@engine/action/pipe/spawned-item-interaction.action';
 import { unhandledActions } from '@engine/action/unhandled';
-import { widgets } from '@engine/config/config-handler';
+import { findItem, widgets } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
 import type { QuestKey } from '@engine/config/quest-config';
+import { groundOption } from '@engine/net/inbound-packets/world-item-interaction.packet';
 import { actionHookMap } from '@engine/plugins/loader';
 import type { InteractionRequest } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import { getItemOption } from '@engine/world/items/item';
-import type { Position } from '@engine/world/position';
+import type { WorldItem } from '@engine/world/items/world-item';
+import { Position } from '@engine/world/position';
 import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
 
 /**
@@ -87,7 +90,7 @@ const answer = (ask: Ask, gated: ActionHook[]): Answer => {
     return stagesOf(gated).some(stage => ask(stage)) ? 'quest' : 'never';
 };
 
-type Kind = 'object_interaction' | 'npc_interaction' | 'item_interaction';
+type Kind = 'object_interaction' | 'npc_interaction' | 'item_interaction' | 'spawned_item_interaction';
 
 /**
  * A hook that names no option and whose handler never mentions one does the same whichever is clicked: "Pray" at the Astral
@@ -156,4 +159,24 @@ export const itemAnswer = (itemId: number, optionNumber: number, first = true): 
             ),
         ),
     };
+};
+
+/** What is said of an option on the item as it lies on the ground, which may be called as one in the pack is. */
+export const ON_THE_GROUND = ' (on the ground)';
+
+/** An item's option where it lies on the ground, 1 to 5 as the packets number them; undefined where it has none. */
+export const groundItemAnswer = (itemId: number, optionNumber: number, first = true): { option: string; answer: Answer } | undefined => {
+    const option = groundOption(findItem(itemId)?.groundOptions ?? [], optionNumber);
+    return option === undefined
+        ? undefined
+        : {
+              option: `${option}${ON_THE_GROUND}`,
+              answer: forOption('spawned_item_interaction', first, () =>
+                  answer(stage => {
+                      const { player, interacted } = standIn(stage);
+                      const lying = { itemId, amount: 1, position: new Position(0, 0, 0), instance: undefined } as unknown as WorldItem;
+                      return groundItemPipe[1](player, lying, option) !== null || interacted();
+                  }, gatedHooks('spawned_item_interaction')),
+              ),
+          };
 };
