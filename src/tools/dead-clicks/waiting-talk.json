@@ -145,7 +145,6 @@
         "rs:unnamed_3145 talk-to",
         "rs:unnamed_3146 talk-to"
     ],
-    "Family Crest, which is not built": ["rs:boot talk-to", "rs:dimintheis talk-to", "rs:johnathon talk-to"],
     "Fishing Contest, which is not built": [
         "rs:austri talk-to",
         "rs:big_dave talk-to",
@@ -170,7 +169,6 @@
         "rs:unnamed_1687 talk-to",
         "rs:velorina talk-to"
     ],
-    "Haunted Mine, which is not built": ["rs:zealot talk-to"],
     "Hazeel Cult, which is not built": [
         "rs:alomone talk-to",
         "rs:butler_jones talk-to",

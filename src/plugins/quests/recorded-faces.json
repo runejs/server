@@ -230,6 +230,13 @@
         "player: Huh?": ["quiz", "3209 t10548"],
         "npc: It's a teleport machine.": ["happy", "3209 t10549"]
     },
+    "family-crest/boot.ts": {
+        "player: Hello short person.": ["neutral", "3241 t8021"],
+        "player: Why are you called Boot?": ["quiz", "3241 t8026"],
+        "npc: I'm called Boot, because when I was very young, I used to sleep, in a large boot.": ["neutral", "3241 t8027"],
+        "player: Yeah, great, I didn't want your life story.": ["neutral", "3241 t8028"],
+        "npc: Hello tall person.": ["neutral", "3241 t8018"]
+    },
     "fight-arena/khazard-barman.ts": {
         "player: Hello.": ["neutral", "1694 t6292"],
         "npc: Hi, what can I get you? We have a range of quality brews.": ["happy", "1694 t6294"]
@@ -251,6 +258,61 @@
         "player: Can you make dyes for me please?": ["quiz", "1694 t1364"],
         "npc: What sort of dye would you like? Red, yellow or blue?": ["quiz", "1694 t1365"],
         "npc: What can I help you with?": ["happy", "1694 t1360"]
+    },
+    "haunted-mine/points.ts": {
+        "player: I wonder if that cart is anywhere useful now?": ["quiz", "1768 t5364"]
+    },
+    "haunted-mine/ways.ts": {
+        "player: It's kind of dark down here. I should probably find some form of light before going further.": ["neutral", "1846 t5394"]
+    },
+    "haunted-mine/zealot.ts": {
+        "npc: State thy allegiance stranger.": ["angry", "1768 t4972"],
+        "player: I follow the path of Saradomin. Strength through wisdom.": ["happy", "1768 t4993"],
+        "npc: Ah, a wise choice my friend. But if you truly follow Saradomin, what brings you to these evil lands?": [
+            "happy",
+            "1768 t4995"
+        ],
+        "player: I come seeking challenges and quests.": ["neutral", "1768 t4998"],
+        "npc: A noble cause indeed. One that I can sympathise with, for I myself am upon a quest. One that will allow Saradomin to be glorified even in these dark lands.": [
+            "happy",
+            "1768 t4999"
+        ],
+        "player: What quest is that then?": ["quiz", "1768 t5002"],
+        "npc: The mines are also the site where the legendary artefact, the salve amulet, was thought to have been carved from the crystals that grow in the lower levels of the mine.": [
+            "neutral",
+            "1768 t5005"
+        ],
+        "npc: These crystals are thought to be formed by the blessed water of the river Salve as it percolates through the rocks to the lower levels of the mine.": [
+            "happy",
+            "1768 t5006"
+        ],
+        "npc: Saradomin has entrusted me alone with the task of regaining access to the mines, whatever the dangers.": [
+            "neutral",
+            "1768 t5007"
+        ],
+        "player: How can an abandoned mine be dangerous?": ["quiz", "1768 t5008"],
+        "npc: Because the mines are said to be haunted. The crystals and the ridge used to be protected by Zamorak's mage, Treus Dayth.": [
+            "neutral",
+            "1768 t5009"
+        ],
+        "npc: Dayth failed and fell during an incursion by Saradominists, who then made it into the mines and were able to remove a shard of crystal.": [
+            "neutral",
+            "1768 t5010"
+        ],
+        "npc: Further, Zamorak's then ruler upon the land ordered the slaughter of anyone within the mines and that the mines be sealed.": [
+            "neutral",
+            "1768 t5011"
+        ],
+        "player: Is there any other way into the mines?": ["quiz", "1768 t5013"],
+        "npc: Indeed I have found hope that this may be so. By making discreet inquiries I have been led to believe that a second entrance may exist into the mines.": [
+            "happy",
+            "1768 t5014"
+        ],
+        "npc: Further, I have come into possession of a key that will apparently afford entrance to the lower levels of the mines once inside.": [
+            "neutral",
+            "1768 t5015"
+        ],
+        "player: Hello there.": ["neutral", "1768 t4970"]
     },
     "imp-catcher/imp-catcher.plugin.ts": {
         "player: Got any more quests?": ["neutral", "3202 t2281"],

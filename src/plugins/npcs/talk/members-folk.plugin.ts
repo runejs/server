@@ -6,7 +6,7 @@ import { plainTalk } from './plain-talk';
 
 /**
  * People about the members' lands with everyday talk, those of a quest as before it. The words are the OSRS wiki's (Transcript:
- * Holgart rev 15329044, Digsite workman 15094713, Gunnjorn 15095249, Gerald 14349178, Achietties 15006182, Caleb 15255715, Lord
+ * Holgart rev 15329044, Digsite workman 15094713, Gunnjorn 15095249, Gerald 14349178, Achietties 15006182, Lord
  * Daquarius 15023653, Anita 15079032, Femi 15096145); the moods are Lost City 377's for the same lines. Hadley's words are Lost
  * City's too: OSRS's name Gielinor, which nobody did in 2006.
  */
@@ -206,21 +206,6 @@ export default {
             );
         }),
         plainTalk('rs:achietties', achiettiesTalk),
-        plainTalk('rs:caleb', [
-            npc => [Mood.quiz, `Who are you? What are you after?`],
-            options => [
-                `Nothing, I will be on my way.`,
-                [player => [Mood.neutral, `Nothing, I will be on my way.`]],
-                `I see you are a chef, will you cook me anything?`,
-                [
-                    player => [Mood.quiz, `I see you are a chef... Could you cook me something?`],
-                    npc => [
-                        Mood.neutral,
-                        `I would, but I am very busy. I am trying to increase my reknown as one of the worlds' leading chefs by preparing a special and unique fish salad.`,
-                    ],
-                ],
-            ],
-        ]),
         plainTalk('rs:lord_daquarius', [
             player => [Mood.neutral, `Hello.`],
             npc => [Mood.quiz, `What want you, with the Lord of the Kinshra? Speak!`],
