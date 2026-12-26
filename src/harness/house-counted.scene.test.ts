@@ -5,6 +5,7 @@ import { type PlayerSave, loadPlayerSave, saveAlone, saveDirectory } from '@engi
 import { Position } from '@engine/world/position';
 import type { OwnedHouse, OwnedRoom } from '@plugins/skills/construction/owned-house';
 import { rooms } from '@plugins/skills/construction/rooms';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -111,7 +112,7 @@ describe('what is kept in a house, counted in every tick', () => {
         } satisfies OwnedHouse;
         const advance = time.advance.bind(time);
         jest.spyOn(time, 'advance').mockImplementation(async (many = 1) => {
-            const seen = [];
+            const seen: Observation[] = [];
             for (let tick = 0; tick < many; tick++) {
                 seen.push(...(await advance(1)).observations);
                 count();
