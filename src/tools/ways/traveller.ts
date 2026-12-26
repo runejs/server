@@ -8,9 +8,11 @@ import { questMap } from '@engine/plugins/loader';
 import type { Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
 import { skillDetails } from '@engine/world/actor/skills';
+import { type Area, areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import type { ManualTickDriver } from '@engine/world/tick-driver';
 import type { World } from '@engine/world/world';
+import { CITY_DOOR, PIT } from '@plugins/minigames/tzhaar/pit-places';
 import type { Tile } from '../dead-clicks/places';
 import type { PlacedObject } from '../dead-clicks/walk';
 import { isWay } from './options';
@@ -42,6 +44,16 @@ const TICKS = 40;
 const QUIET = 6;
 /** How many travel at once. More is quicker, until the world's own ticks grow slow. */
 const PARTY = 400;
+/**
+ * Where company changes what comes of a way, so that they go there one after another: two in the Fight Pit's waiting room are a round, and
+ * are set down in the pit. From its grounds and up to its door in the city.
+ */
+const ALONE: Area[] = [{ ...PIT, h: CITY_DOOR.city.y - PIT.y + 1 }];
+const goesAlone = ({ x, y, level }: Tile): boolean => ALONE.some(area => areaContains(area, new Position(x, y, level)));
+
+/** Whether somebody may set out from there while others are on the way from where they are. */
+export const maySetOut = (from: Tile, others: Tile[]): boolean => !goesAlone(from) || !others.some(goesAlone);
+
 /** Who walks: with every quest the server has, or none, and at what level in every skill. */
 export interface Walker {
     questsDone: boolean;
@@ -129,9 +141,15 @@ export class Traveller {
         let trips: Trip[] = [];
         while (next < waiting.length || trips.length) {
             const setOut: Trip[] = [];
+            const later: typeof waiting = [];
             while (next < waiting.length && trips.length + setOut.length < PARTY) {
                 const { index, answers } = waiting[next++];
                 const at = ways[index].from;
+                const onTheWay = [...trips, ...setOut].map(trip => ways[trip.index].from);
+                if (!maySetOut(at, onTheWay)) {
+                    later.push({ index, answers });
+                    continue;
+                }
                 const player = await this.standIn(at, 'placed' in ways[index]);
                 player.sendMessage = async line => {
                     outcomes[index].said ??= String(line);
@@ -148,6 +166,7 @@ export class Traveller {
                     at,
                 });
             }
+            waiting.push(...later);
             // One tick to come into the world, before the click
             await this.tick();
             for (const { index, player } of setOut) {
@@ -252,7 +271,7 @@ export class Traveller {
         player.interfaceState.closeAllSlots();
         // Nobody is watching their screen
         player.update = () => Promise.resolve();
-        player.save = () => undefined;
+        player.save = () => true;
         player.teleport(new Position(x, y, level));
         return player;
     }

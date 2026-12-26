@@ -1,3 +1,4 @@
+import { PASS } from '@engine/action/hook/action-hook';
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ItemInteractionAction, itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
@@ -42,14 +43,20 @@ const showBank = (player: Player): void => {
     player.outgoingPackets.updateClientConfig(widgetScripts.bankWithdrawNoteMode, player.settings.bankWithdrawNoteMode);
 };
 
-export const depositItem: itemInteractionActionHandler = details =>
+/** Passes when the bank is not open: the pack beside it is the one beside the Party Drop Chest, too. */
+export const depositItem: itemInteractionActionHandler = details => {
+    const isOpen = (): boolean => !!details.player.interfaceState.findWidget(widgets.bank.screenWidget.widgetId);
+    if (!isOpen()) {
+        return PASS;
+    }
     withItemAmount(details.player, details.option, amount => {
-        // Check if player might be spawning widget client-side
-        if (details.player.interfaceState.findWidget(widgets.bank.screenWidget.widgetId)) {
+        // An amount typed may come after it was closed
+        if (isOpen()) {
             depositToBank(details, amount);
             updateBankingInterface(details.player);
         }
     });
+};
 
 /** Moves up to `amount` of the clicked item from the inventory to the bank: from the bank's screen or a deposit box. */
 export const depositToBank = (details: ItemInteractionAction, amount: number): void => {
@@ -445,6 +452,7 @@ export default {
             type: 'item_interaction',
             widgets: widgets.bank.tabWidget,
             options: amountOptions('deposit'),
+            mayPass: true,
             handler: depositItem,
         },
         {

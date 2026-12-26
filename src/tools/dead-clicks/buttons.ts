@@ -15,6 +15,8 @@ const SENT = [1, 4, 5];
 
 /** Buttons with nothing to do, by interface: each needs its reason here. */
 const NOTHING_TO_DO: Record<number, readonly number[]> = {
+    // Hangman: the letters put together and the word, which are text to read
+    393: [28, 29],
     // "You are in Lumbridge." and the other three, on the canoes' map
     53: [56, 57, 58, 59],
     // The claw's panel in the Evil Twin's room: a lit lamp in a layer that is hidden, and that nothing shows

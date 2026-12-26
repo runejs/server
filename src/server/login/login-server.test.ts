@@ -1,4 +1,7 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { connect } from 'net';
+import { tmpdir } from 'os';
+import { join } from 'path';
 import { ByteBuffer, logger } from '@runejs/common';
 import { portOf } from '../../harness/util/ports';
 import { LoginResponseCode, decodeLogin, launchLoginServer } from './login-server';
@@ -100,8 +103,15 @@ describe('the login server', () => {
     const PASSWORD = 'correct horse battery';
 
     /** One login over a real socket: the handshake, then the block; the first byte of the reply, and every line logged. */
-    const login = async (minimumClientRelease: number | undefined, tail?: number[]) => {
-        const config = { rsaMod: RSA.modulus.toString(), rsaExp: '1', checkCredentials: false, playerSavePath: '', minimumClientRelease };
+    const login = async (minimumClientRelease: number | undefined, tail?: number[], playerSavePath?: string) => {
+        const checkCredentials = playerSavePath !== undefined;
+        const config = {
+            rsaMod: RSA.modulus.toString(),
+            rsaExp: '1',
+            checkCredentials,
+            playerSavePath: playerSavePath ?? '',
+            minimumClientRelease,
+        };
         const server = launchLoginServer({ host: '127.0.0.1', port: 0, config: () => config });
         const logged: string[] = [];
         const spies = (['info', 'warn', 'error'] as const).map(level =>
@@ -152,5 +162,25 @@ describe('the login server', () => {
     it('lets marked and unmarked clients both in with no minimum', async () => {
         expect((await login(undefined)).code).toBe(LoginResponseCode.SUCCESS);
         expect((await login(undefined, releaseTail(26121801))).code).toBe(LoginResponseCode.SUCCESS);
+    });
+
+    it.each([
+        ['half a file', '{ "username": "harness", "passw'],
+        ['an empty one', ''],
+        ['nothing in it', 'null'],
+    ])('lets nobody in, with whatever password, where the save cannot be read: %s', async (_, content) => {
+        const saves = mkdtempSync(join(tmpdir(), 'login-'));
+        try {
+            // Whoever has no save is new, and comes in
+            expect((await login(undefined, undefined, saves)).code).toBe(LoginResponseCode.SUCCESS);
+            const file = join(saves, 'harness.json');
+            writeFileSync(file, content);
+            const { code, logged } = await login(undefined, undefined, saves);
+            expect(code).toBe(LoginResponseCode.PROFILE_UNREADABLE);
+            expect(logged.some(line => line.includes('THE SAVE OF harness CANNOT BE READ'))).toBe(true);
+            expect(readFileSync(file, 'utf8')).toBe(content);
+        } finally {
+            rmSync(saves, { recursive: true, force: true });
+        }
     });
 });

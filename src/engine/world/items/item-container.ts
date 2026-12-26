@@ -1,6 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { hasValueNotNull } from '@engine/util/data';
-import { fromNote, parseItemId, sameData } from '@engine/world/items/item';
+import { MAX_STACK, parseItemId, sameData } from '@engine/world/items/item';
 import { logger } from '@runejs/common';
 import { Subject } from 'rxjs';
 import type { Item } from './item';
@@ -145,6 +145,7 @@ export class ItemContainer {
         return -1;
     }
 
+    /** Puts an item in, on its own stack where it has one. Null, and nothing changed, when it does not fit: no room, or a stack grown too big. */
     public add(item: number | string | Item, fireEvent: boolean = true): { item: Item; slot: number } | null {
         if (typeof item === 'number') {
             item = { itemId: item, amount: 1 } as Item;
@@ -170,6 +171,9 @@ export class ItemContainer {
         if (existingItemIndex !== -1 && (cacheItem.stackable || cacheItem.bankNoteId != null)) {
             // The stack kept is the one in the container, data and all, with the amounts added.
             const existing = this._items[existingItemIndex]!;
+            if (existing.amount + item.amount > MAX_STACK) {
+                return null;
+            }
             const newItem: Item = { ...existing, amount: existing.amount + item.amount };
 
             this.set(existingItemIndex, newItem, false);
@@ -208,6 +212,9 @@ export class ItemContainer {
         if (existingItemIndex !== -1) {
             // The stack kept is the one in the container, data and all, with the amounts added.
             const existing = this._items[existingItemIndex]!;
+            if (existing.amount + item.amount > MAX_STACK) {
+                return null;
+            }
             const newItem: Item = { ...existing, amount: existing.amount + item.amount };
 
             this.set(existingItemIndex, newItem, false);
@@ -322,21 +329,17 @@ export class ItemContainer {
         return weight;
     }
 
+    /** Whether {@link add} would take all of it; or {@link addStacking}, with `everythingStacks`. */
     public canFit(item: Item, everythingStacks: boolean = false): boolean {
         const itemDefinition = findItem(item.itemId);
         if (!itemDefinition) {
             throw new Error(`Item ID ${item.itemId} not found!`);
         }
-        if (itemDefinition.stackable || everythingStacks || fromNote(item) > -1) {
-            if (this.has(item.itemId)) {
-                // using ! here because we know that we have the item in the inventory
-                const invItem = this.items[this.findIndex(item.itemId)]!;
-                return invItem.amount + item.amount <= 2147483647;
-            }
-            return this.hasSpace();
-        } else {
-            return this.getOpenSlotCount() >= item.amount;
+        if (itemDefinition.stackable || everythingStacks || itemDefinition.bankNoteId != null) {
+            const stack = this._items[this.findItemIndex({ itemId: item.itemId, amount: 1, data: item.data })];
+            return stack ? stack.amount + item.amount <= MAX_STACK : this.hasSpace();
         }
+        return this.getOpenSlotCount() >= item.amount;
     }
 
     public get size(): number {

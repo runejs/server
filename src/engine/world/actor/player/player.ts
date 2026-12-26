@@ -39,6 +39,7 @@ import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
+import type { Interruption } from '@engine/world/actor/interruption';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import {
     defaultAppearance,
@@ -46,7 +47,8 @@ import {
     loadPlayerSave,
     loadSettings,
     loadSocial,
-    savePlayerData,
+    playerExists,
+    saveAlone,
 } from '@engine/world/actor/player/player-data';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { Rights } from '@engine/world/actor/player/rights';
@@ -61,6 +63,7 @@ import type { Item } from '@engine/world/items/item';
 import type { ContainerUpdateEvent } from '@engine/world/items/item-container';
 import { ItemContainer, getItemFromContainer } from '@engine/world/items/item-container';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
+import { type ComposedMap, LEVELS } from '@engine/world/map/composed-map';
 import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
@@ -210,11 +213,14 @@ export const holdLostPlayers = (name: string, hold: LostPlayerHold): void => {
 export class Player extends Actor {
     public readonly clientUuid: number;
     public readonly username: string;
-    private readonly shownPlayerOptions = new Set<string>();
+    /** The options on other players that content has given them, each with who gives it. */
+    private readonly shownPlayerOptions = new Map<string, Set<string>>();
     public readonly passwordHash: string;
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
     public readonly numericInputEvent: Subject<number>;
+    /** The names typed into "Enter name:". */
+    public readonly nameInputEvent = new Subject<string>();
     public readonly personalInstance = new WorldInstance(v4());
     public readonly interfaceState = new InterfaceState(this);
     /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */
@@ -243,6 +249,8 @@ export class Player extends Actor {
     public stanceOverride: number[] | null = null;
     /** The item a script shows in the player's right hand, their weapon and shield hidden, by game id; null when none. */
     public shownInHand: number | null = null;
+    /** What the client shows in place of the combat level, as "(skill-N)": a rank in the Games Room; 0 for none. */
+    public skillTotal: number = 0;
     /** Nothing of the player is drawn, for them or anybody else: a script has them out of the picture where they stand. */
     public unseen: boolean = false;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
@@ -282,6 +290,10 @@ export class Player extends Actor {
     private _carryWeight: number;
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
+    /** The map put together from pieces that the client has just been sent, and is yet to hear of the changes on its other floors. */
+    private floorsToTell: ComposedMap | null = null;
+    /** The client was sent a map in this tick. */
+    private mapMoved = false;
     private _arena: PrivateArena | null = null;
     /** Where the player belongs while something has them stand elsewhere in the shared world for a while: a cutscene, a view from afar. */
     public awayFrom: Position | null = null;
@@ -330,6 +342,8 @@ export class Player extends Actor {
         playerChunk.addPlayer(this);
 
         this.outgoingPackets.updateCurrentMapChunk();
+        // The client keeps a script's camera, and any swaying, over a logout. The game sends this at login too (147 of 501 OSRS recordings)
+        this.outgoingPackets.resetCamera();
         this.outgoingPackets.chatboxMessage(this.savedMetadata.welcome ?? 'Welcome to RuneJS.');
 
         for (const item of this.equipment.items) {
@@ -460,6 +474,7 @@ export class Player extends Actor {
                 // A tick at least for what waited on the box about to be shut, which may hold them from then on
                 ((tick === 0 && answering) ||
                     this.lock.has('encounter') ||
+                    this.lock.playingOut ||
                     this.delayManager.isDelayed() ||
                     holds.some(hold => hold.keeps(this))));
         const failed = (error: unknown): void => {
@@ -520,7 +535,7 @@ export class Player extends Actor {
      */
     public async comesToAnEnd(): Promise<void> {
         const answering = this.hasBoxOpen();
-        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.delayManager.isDelayed();
+        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.lock.playingOut || this.delayManager.isDelayed();
         try {
             if (answering) {
                 this.interfaceState.closeAllSlots();
@@ -544,7 +559,7 @@ export class Player extends Actor {
         const holds = [...lostPlayerHolds.values()];
         const goesOn = (tick: number): boolean =>
             (tick < FINISHED_BY_TICKS && holds.some(hold => hold.finishes?.(this))) ||
-            (tick < LINK_DEAD_TICKS && this.delayManager.isDelayed());
+            (tick < LINK_DEAD_TICKS && (this.lock.playingOut || this.delayManager.isDelayed()));
         for (let tick = 0; this._linkDead && goesOn(tick); tick++) {
             await activeWorld.ticks(1);
         }
@@ -605,7 +620,16 @@ export class Player extends Actor {
         if (!this.active) {
             return;
         }
+        const goes = this.takesLeave();
+        this.saveForGood();
+        goes();
+    }
 
+    /**
+     * The first half of a log out: whatever held the player ends, and gives back or takes what it has to, while they are still in the world. Then they are to
+     * be saved, and the second half, which this gives back, has them gone. A server that stops has everybody take their leave, and saves them all once.
+     */
+    public takesLeave(): () => void {
         // Each step is on its own: one that fails must not keep the player's save from being written, nor their slot
         const attempt = (what: string, work: () => void): void => {
             try {
@@ -639,8 +663,10 @@ export class Player extends Actor {
             this.position.level = 0;
         }
 
-        attempt('saving', () => this.save());
+        return () => this.goes(chunk, attempt);
+    }
 
+    private goes(chunk: Chunk, attempt: (what: string, work: () => void) => void): void {
         // NPCs spawned for this player alone leave with them
         for (const npc of activeWorld.npcList) {
             if (npc && npc.instanceId === this.personalInstance.instanceId) {
@@ -670,8 +696,16 @@ export class Player extends Actor {
         this.trackedNpcs = [];
     }
 
-    public save(): void {
-        savePlayerData(this);
+    /** Saves the player, and with them everybody: what they have got of somebody is in both saves then, or in neither (save-files.ts). Whether they were. */
+    public save(): boolean {
+        return activeWorld.saveEverybody().has(this);
+    }
+
+    /** Before they go: there is no next minute for them, so they are saved alone if all of them cannot be. */
+    private saveForGood(): void {
+        if (!this.save()) {
+            saveAlone(this);
+        }
     }
 
     public onNpcKill(npc: Npc) {
@@ -750,14 +784,13 @@ export class Player extends Actor {
         }
     }
 
+    /**
+     * Tells the client of the chunks that have come near. One past the edge of its map is not among them: it is told of when the map has moved on and
+     * reaches it, and not taken for told before.
+     */
     public chunkChanged(chunk: Chunk): void {
-        const nearbyChunks = activeWorld.chunkManager.getSurroundingChunks(chunk);
-        if (this._nearbyChunks.length === 0) {
-            this.sendChunkUpdates(nearbyChunks);
-        } else {
-            const newChunks = nearbyChunks.filter(c1 => this._nearbyChunks.findIndex(c2 => c1.equals(c2)) === -1);
-            this.sendChunkUpdates(newChunks);
-        }
+        const nearbyChunks = activeWorld.chunkManager.getSurroundingChunks(chunk).filter(each => this.outgoingPackets.isOnMap(each));
+        this.sendChunkUpdates(nearbyChunks.filter(each => !this._nearbyChunks.some(known => known.equals(each))));
         this._nearbyChunks = nearbyChunks;
     }
 
@@ -853,9 +886,11 @@ export class Player extends Actor {
             this.metadata.configs?.forEach((value, configId) => this.outgoingPackets.updateClientConfig(configId, value));
         }
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
+        this.mapMoved = regionSent;
         if (regionSent) {
             const { map, cutOut } = this.instance;
-            const pieces = map?.covers(this.position) ? map : cutOut?.pieceAt(this.position) ? cutOut : null;
+            this.floorsToTell = map?.covers(this.position) ? map : null;
+            const pieces = this.floorsToTell ?? (cutOut?.pieceAt(this.position) ? cutOut : null);
             if (pieces) {
                 this.outgoingPackets.sendComposedMap(pieces);
             } else {
@@ -878,13 +913,22 @@ export class Player extends Actor {
 
             this.outgoingPackets.flushQueue();
 
+            if (this.floorsToTell) {
+                this.tellOtherFloors(this.floorsToTell);
+                this.floorsToTell = null;
+            }
+
             if (this.metadata.updateChunk) {
                 const { newChunk, oldChunk } = this.metadata.updateChunk;
                 oldChunk.removePlayer(this);
                 newChunk.addPlayer(this);
                 this.chunkChanged(newChunk);
                 this.metadata.updateChunk = undefined;
+            } else if (this.mapMoved) {
+                // Another map around the same chunk may reach some that the last one did not
+                this.chunkChanged(activeWorld.chunkManager.getChunkForWorldPosition(this.position));
             }
+            this.mapMoved = false;
 
             if (this.metadata.teleporting) {
                 this.metadata.teleporting = undefined;
@@ -977,6 +1021,45 @@ export class Player extends Actor {
     }
 
     /**
+     * The player begins something, by a click of theirs: a box over the chat that waits for nothing, a level-up's, or asks what to make, is
+     * shut, as Lost City's engine shuts it (clearPendingAction, in the handler of each such click), and their weak work ends. Left standing,
+     * the box would have the client write the next line over it, "Click to continue", and over any box after it. Moving an item in the pack
+     * begins nothing, and nor does what the game has the player do by itself. What a thing or a person clicked on ends is said by `interact`,
+     * so such a click gives no reason.
+     */
+    public begins(by?: Interruption): void {
+        if (this.interfaceState.widgetSlots.chatbox?.multi && !this.delayManager.isDelayed()) {
+            this.interfaceState.closeWidget('chatbox');
+        }
+        if (by) {
+            this.interrupt(by);
+        }
+    }
+
+    /** How much work is under way that levels are told after. */
+    private levelsWaitFor = 0;
+    /** How many levels have been gained whose box has not come yet. */
+    private levelsToTell = 0;
+
+    /** Whether a level's box stands, or is about to: two gained at once are told one after the other. */
+    public get hearsOfALevel(): boolean {
+        return this.interfaceState.tellsOfALevel || (this.levelsToTell > 0 && this.levelsWaitFor === 0);
+    }
+
+    /**
+     * Work whose levels are told when all of it is over: the bars hammered at one choosing, and jewellery, for which Lost City's scripts
+     * hold the player fast, so that nothing opens before the last piece.
+     */
+    public async tellsLevelsAfter(work: () => Promise<void>): Promise<void> {
+        this.levelsWaitFor++;
+        try {
+            await work();
+        } finally {
+            this.levelsWaitFor--;
+        }
+    }
+
+    /**
      * Shows something once the player has nothing open in the chat area and no screen: a quest's scroll, a level-up. In
      * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
@@ -991,8 +1074,9 @@ export class Player extends Actor {
      * is closed: a quest's scroll is gone, the game behind it seen, before the level-up opens (FVdWI8uTVH8, 25 May 2007, 5:41). A blow
      * that shuts the scroll brings the level-up with it (zmYEl97Smxs, 21 July 2006, 3:45.4; FZZRg4PFBj8, 16 September 2006, 0:46.0).
      */
-    public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
-        const busy = (): boolean => this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen();
+    public async showWhenFree(show: () => void, { wait, isOfALevel = false }: { wait: 0 | 1; isOfALevel?: boolean }): Promise<void> {
+        const busy = (): boolean =>
+            this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen() || (isOfALevel && this.levelsWaitFor > 0);
         // The turn in which something was last closed: a click between two turns is played in the coming one, but a monster's blow comes
         // before the player's turn, and what it closed was gone by then. The tick queue holds what is due while a screen is open, so it
         // may come out of its wait in the very turn the screen is gone
@@ -1000,6 +1084,9 @@ export class Player extends Actor {
         const closings = this.interfaceState.closed.subscribe(() => {
             closedIn = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
         });
+        if (isOfALevel) {
+            this.levelsToTell++;
+        }
         try {
             if (wait === 0 && this.goesOnFromPause) {
                 // The rest of the script's step first
@@ -1024,6 +1111,9 @@ export class Player extends Actor {
             return;
         } finally {
             closings.unsubscribe();
+            if (isOfALevel) {
+                this.levelsToTell--;
+            }
         }
         show();
     }
@@ -1236,7 +1326,9 @@ export class Player extends Actor {
     public teleport(newPosition: Position, updateRegion: boolean = true, withinArena: boolean = false): boolean {
         // An encounter the player may not leave refuses any teleport out of it: a spell, a ladder, a plugin's
         if (!this.lock.mayStandOn(newPosition)) {
-            this.sendMessage(this.lock.leaveRefusal);
+            if (this.lock.leaveRefusal) {
+                this.sendMessage(this.lock.leaveRefusal);
+            }
             return false;
         }
         // A teleport the arena did not make takes the player out of it, to wherever the teleport goes
@@ -1323,6 +1415,14 @@ export class Player extends Actor {
         this.updateFlags.appearanceUpdateRequired = true;
     }
 
+    /** Shows a number in place of the player's combat level, "(skill-N)", or with 0 the level again. */
+    public showSkillTotal(total: number): void {
+        if (this.skillTotal !== total) {
+            this.skillTotal = total;
+            this.updateFlags.appearanceUpdateRequired = true;
+        }
+    }
+
     /** Takes the player out of the picture where they stand, or puts them back in it: the appearance is sent again. */
     public setUnseen(unseen: boolean): void {
         this.unseen = unseen;
@@ -1341,21 +1441,29 @@ export class Player extends Actor {
         return here.find(({ option }) => this.shownPlayerOptions.has(option)) ?? here[0];
     }
 
-    /** Gives the player an option on other players that is not there from login, or takes it away. */
-    public showPlayerOption(option: string, shown: boolean): void {
+    /**
+     * Gives the player an option on other players that is not there from login, or takes it away. Two places may give the same one, each
+     * for itself (`by`): it is there for as long as either does.
+     */
+    public showPlayerOption(option: string, shown: boolean, by = option): void {
         const playerOption = playerOptions.find(({ option: name }) => name === option);
         if (!playerOption) {
             throw new Error(`There is no player option "${option}".`);
         }
-        if (this.shownPlayerOptions.has(option) === shown) {
-            return;
-        }
+        const givers = this.shownPlayerOptions.get(option) ?? new Set<string>();
+        const wasShown = givers.size > 0;
         if (shown) {
-            this.shownPlayerOptions.add(option);
+            givers.add(by);
+            this.shownPlayerOptions.set(option, givers);
         } else {
-            this.shownPlayerOptions.delete(option);
+            givers.delete(by);
+            if (givers.size === 0) {
+                this.shownPlayerOptions.delete(option);
+            }
         }
-        this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
+        if (wasShown !== givers.size > 0) {
+            this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
+        }
     }
 
     /**
@@ -1432,7 +1540,6 @@ export class Player extends Actor {
             2: { setting: 'splitPrivateChatEnabled', value: !this.settings['splitPrivateChatEnabled'] },
             3: { setting: 'twoMouseButtonsEnabled', value: !this.settings['twoMouseButtonsEnabled'] },
             4: { setting: 'acceptAidEnabled', value: !this.settings['acceptAidEnabled'] },
-            // 5 is house options
             // 6 is unknown, might not even exist
             7: { setting: 'screenBrightness', value: 1 },
             8: { setting: 'screenBrightness', value: 2 },
@@ -1831,6 +1938,21 @@ export class Player extends Actor {
     }
 
     /**
+     * Tells the client what has changed on every floor of a map but the one the player is on, all of it at once: seen from below, a house would else have
+     * its upper rooms as the game's map has them. OSRS does so in the tick after such a map (rsprox 2742 to 2752, eight houses). The client takes a
+     * change to be on the plane it last had the player on, so it is told they are on each, and at last where they are.
+     */
+    private tellOtherFloors(map: ComposedMap): void {
+        for (let level = 0; level < LEVELS; level++) {
+            if (level !== this.position.level) {
+                this.outgoingPackets.placeSelfOn(level);
+                this.sendChunkUpdates(map.cornersOn(level).map(corner => activeWorld.chunkManager.getChunkForWorldPosition(corner)));
+            }
+        }
+        this.outgoingPackets.placeSelfOn(this.position.level);
+    }
+
+    /**
      * Sends chunk updates to notify the client of added & removed location objects
      * @param chunks The chunks to update.
      */
@@ -1984,6 +2106,9 @@ export class Player extends Actor {
     private loadSaveData(): void {
         const playerSave = loadPlayerSave(this.username);
         const firstTimePlayer = playerSave === null;
+        if (firstTimePlayer && playerExists(this.username)) {
+            throw new Error(`${this.username} has a save that cannot be read: nobody new is made in its place.`);
+        }
         this.firstTimePlayer = firstTimePlayer;
 
         if (!firstTimePlayer) {

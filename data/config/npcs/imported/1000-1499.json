@@ -247,8 +247,9 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "80 hitpoints: tip.it, 12 October 2006, and his own in Old School's cache; Lost City 377's 76 does not give his level",
         "skills": {
-            "hitpoints": 76,
+            "hitpoints": 80,
             "attack": 24,
             "strength": 24,
             "defence": 24,
@@ -30387,8 +30388,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30400,7 +30402,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:loar_shade": {
         "cache": {
@@ -30449,6 +30452,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30516,8 +30520,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30529,7 +30534,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:phrin_shade": {
         "cache": {
@@ -30578,6 +30584,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30632,8 +30639,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30645,7 +30653,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:riyl_shade": {
         "cache": {
@@ -30694,6 +30703,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30748,8 +30758,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30761,7 +30772,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:asyn_shade": {
         "cache": {
@@ -30810,6 +30822,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30863,8 +30876,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30876,7 +30890,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:fiyr_shade": {
         "cache": {
@@ -30925,6 +30940,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -42554,8 +42570,9 @@
         },
         "killable": true,
         "respawn_time": 200,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006: 110 hitpoints (tip.it, 12 October 2006, counted 112)",
         "skills": {
-            "hitpoints": 77,
+            "hitpoints": 110,
             "attack": 180,
             "strength": 90,
             "defence": 110,
@@ -42929,8 +42946,9 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 36,
+            "hitpoints": 35,
             "attack": 15,
             "strength": 25,
             "defence": 10,

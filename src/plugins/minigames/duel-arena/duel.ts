@@ -277,6 +277,11 @@ export const accept = (player: Player, stage: 'rules' | 'confirm'): void => {
         return;
     }
     const other = opponentOf(duel, player);
+    if (duel.sides.some(each => isDying(each.player) || !inChallengeArea(each.player.position))) {
+        // Dead or teleported meanwhile: the ring is no way out of either
+        callOff(duel, null);
+        return;
+    }
     sideOf(duel, player).accepted = true;
     if (!sideOf(duel, other).accepted) {
         // On film: video sdZA8TBeCXM, 1 September 2006, at 2:12

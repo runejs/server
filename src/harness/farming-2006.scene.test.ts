@@ -7,6 +7,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { keepJournal } from './util/journal';
 import { quester } from './util/quester';
 
 /**
@@ -150,9 +151,13 @@ describe('farming as it was', () => {
         await q.uses('rs:plant_cure', FALADOR_PARK.ref);
         await time.advance(6);
         expect([q.held('rs:plant_cure'), patch(FALADOR_PARK.object).health]).toEqual([1, 'ill']);
+        const journal = keepJournal(q.me());
         await q.uses('rs:secateurs', FALADOR_PARK.ref);
         await saidUntil(() => patch(FALADOR_PARK.object).health === undefined);
         expect(patch(FALADOR_PARK.object).crop).toBe('oak');
+        // The movement, and its end three ticks on (OSRS 1692, t349 and t352)
+        const [cuts, ends, ...more] = journal.filter(({ what }) => what === 'gesture');
+        expect([cuts.detail, ends.detail, ends.tick - cuts.tick, more]).toEqual([2275, -1, 3, []]);
     }, 300_000);
 
     it('10: a spade clears what has died', async () => {

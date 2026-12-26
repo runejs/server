@@ -160,7 +160,7 @@ describe('Farming and Brewing, click by click', () => {
                 q.give({ 'rs:spade': 1 });
                 q.me().equipment.set(9, { itemId: gameId('rs:leather_gloves'), amount: 1 });
                 // The largest patch is three tiles wide
-                const beside = freeTileAround(q.me(), new Position(x + 1, y + 1, 0), 1, 2)!;
+                const beside = freeTileAround(q.me(), new Position(x + 1, y + 1, 0), 1, 2, 'any')!;
                 await q.goTo(beside);
                 showsAll(q.me());
                 await time.advance(2);

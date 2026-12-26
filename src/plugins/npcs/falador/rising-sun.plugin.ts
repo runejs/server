@@ -73,7 +73,7 @@ const settle = async (player: Player, npc: Npc, deal: Deal): Promise<void> => {
         if (sold === 0) {
             return;
         }
-        player.giveItem({ itemId: gameId('rs:coins'), amount: sold * GLASS_PRICE });
+        giveOrDrop(player, { itemId: gameId('rs:coins'), amount: sold * GLASS_PRICE });
         await dialogue(participants, [barmaid => [Mood.happy, `There you go.`], player => [Mood.happy, `Thanks!`]]);
         return;
     }

@@ -19,7 +19,11 @@ const NONE: Windows = { fullscreen: null, screen: null, tabarea: null, chatbox: 
 
 /** A player's windows with a client that shows what it is given to show. */
 const player = () => {
-    const outgoingPackets = Object.assign(Object.create(OutboundPacketHandler.prototype), { queue: () => undefined });
+    const packetQueue: Buffer[] = [];
+    /** Sent at once, until a test posts for itself. */
+    let holds = false;
+    const queue = ({ packetId }: { packetId: number }) => void (holds && packetQueue.push(Buffer.from([packetId])));
+    const outgoingPackets = Object.assign(Object.create(OutboundPacketHandler.prototype), { queue, packetQueue });
     const state = new InterfaceState({ outgoingPackets, interrupt: () => undefined } as never);
     let shown: Windows | null = NONE;
     const asked = jest.fn(async () => shown);
@@ -28,6 +32,11 @@ const player = () => {
         state,
         asked,
         watch,
+        /** What waits goes out, and from now on only so. */
+        posts: () => {
+            holds = true;
+            packetQueue.length = 0;
+        },
         shows: (windows: Partial<Windows> | null) => (shown = windows && { ...NONE, ...windows }),
         ticks: async (ticks: number) => {
             for (let tick = 0; tick < ticks; tick++) {
@@ -118,6 +127,50 @@ describe('the windows the server has open, held against those the client shows',
         expect(windowFaults()).toEqual({ left: ['210 in chatbox'], lost: [] });
     });
 
+    it('waits for the post: a box opened and shut between two looks, and one a blow shuts that the scene then clears by hand', async () => {
+        const { state, shows, ticks, posts } = player();
+        state.openWidget(249, { slot: 'chatbox' });
+        posts();
+        shows({ chatbox: 249 });
+        await ticks(4);
+        state.closeAllSlots();
+        posts();
+        shows({});
+        await ticks(1);
+        // In the next tick another is opened, sent with it, and shut by a click before anybody looked: nothing open, twice running
+        state.openWidget(166, { slot: 'chatbox', multi: true });
+        posts();
+        shows({ dialogue: 166 });
+        state.closeAllSlots();
+        await ticks(1);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
+        posts();
+        shows({});
+        await ticks(3);
+        // Shut by a blow after the tick's post has gone, and by the scene's hand in the next
+        state.openWidget(275, { slot: 'screen' });
+        posts();
+        shows({ screen: 275 });
+        await ticks(4);
+        await asTheWorldsTick(async () => state.closeAllSlots());
+        await ticks(1);
+        state.closeAllSlots();
+        posts();
+        shows({});
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
+        // One that stays when all has been sent is named as ever
+        state.openWidget(275, { slot: 'screen' });
+        posts();
+        shows({ screen: 275 });
+        await ticks(4);
+        state.closeAllSlots();
+        await ticks(1);
+        posts();
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: ['275 in screen'], lost: [] });
+    });
+
     it("asks the client nothing while the server's windows stay as they are", async () => {
         const { state, asked, ticks } = player();
         await ticks(50);
@@ -187,7 +240,9 @@ describe('the windows the server has open, held against those the client shows',
             tellWindowFaults();
             expect(said).not.toHaveBeenCalled();
             await found();
-            expect(tellWindowFaults).toThrow('399 in screen: opened by nobody, as the server has it');
+            expect(tellWindowFaults).toThrow(
+                '399 in screen: never opened by the server under that number; what it last put there: nothing',
+            );
             expect(said).toHaveBeenCalledWith('WINDOW LEFT: 399 in screen\n');
             process.env.RUNEJS_WINDOW_FAULTS = 'line';
             expect(tellWindowFaults).not.toThrow();
@@ -203,6 +258,17 @@ describe('the windows the server has open, held against those the client shows',
             await ticks(3);
             const here = 'src/harness/util/window-faults\\.test\\.ts:\\d+';
             expect(tellWindowFaults).toThrow(new RegExp(`94 in chatbox: opened by ${here}, shut by ${here}`));
+        });
+
+        it('say what the server last put there, where the client shows another number', async () => {
+            jest.spyOn(process.stdout, 'write').mockReturnValue(true);
+            const { state, shows, ticks } = player();
+            state.openWidget(undefined as never, { slot: 'tabarea', multi: true });
+            shows({ tabarea: 0 });
+            await ticks(4);
+            expect(tellWindowFaults).toThrow(
+                /0 in tabarea: never opened .*; what it last put there: undefined by src\/harness\/util\/window-faults\.test\.ts:\d+/,
+            );
         });
 
         it('are not told of one that is meant to stay', async () => {

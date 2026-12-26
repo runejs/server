@@ -17,6 +17,9 @@ export interface ItemData {
 
 export const ITEM_DATA_FIELDS: readonly (keyof ItemData)[] = ['durability', 'charges'];
 
+/** The most of one item a stack can hold, as the client's int. */
+export const MAX_STACK = 2 ** 31 - 1;
+
 export interface Item {
     itemId: number;
     amount: number;

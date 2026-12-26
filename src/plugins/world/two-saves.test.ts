@@ -7,8 +7,11 @@ import { definePart, exchange, settleExchange } from './two-saves';
 /** The disk of a server that stops after so many writes, or on which one write alone fails, the `fails`th from now. */
 const mockDisk = { left: Number.POSITIVE_INFINITY, fails: -1, saves: {} as Record<string, string> };
 
+/** Who cannot be saved with everybody before an exchange. */
+let mockLeftOut = '';
+jest.mock('@engine/world', () => ({ activeWorld: { saveEverybody: () => ({ has: ({ username }: Player) => username !== mockLeftOut }) } }));
 jest.mock('@engine/world/actor/player/player-data', () => ({
-    savePlayerData: ({ username, inventory, savedMetadata }: Player) => {
+    saveAlone: ({ username, inventory, savedMetadata }: Player) => {
         if (mockDisk.fails-- === 0 || mockDisk.left <= 0) {
             return false;
         }
@@ -49,7 +52,8 @@ definePart('chest', {
 const someone = (username: string, pack: (Item | null)[], savedMetadata: Record<string, unknown> = {}): Player => {
     const inventory = new ItemContainer(28);
     inventory.setAll(Array.from({ length: 28 }, (_, slot) => pack[slot] ?? null));
-    return { username, inventory, savedMetadata } as unknown as Player;
+    const player = { username, inventory, savedMetadata } as unknown as Player;
+    return Object.assign(player, { save: () => Boolean(saved(player)) });
 };
 const saved = (player: Player): Player => {
     mockDisk.saves[player.username] = JSON.stringify({ inventory: player.inventory.items, savedMetadata: player.savedMetadata });
@@ -196,6 +200,14 @@ describe('an exchange between two players', () => {
                 }
             },
         );
+    });
+
+    it.each(['ann', 'bob'])('is not begun where %s cannot be saved before it', name => {
+        mockLeftOut = name;
+        const [who, make] = trades[0];
+        expect(exchange(...who(), make)).toBe(false);
+        mockLeftOut = '';
+        expect(both()).toEqual(AFTER[0]);
     });
 
     it('is undone where the making of it fails', () => {

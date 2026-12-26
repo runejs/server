@@ -4,6 +4,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { World } from '@engine/world/world';
 import { logger } from '@runejs/common';
+import { isOutOfSight } from './out-of-sight';
 
 const itemOnPlayerPacket = (player: Player, packet: PacketData) => {
     const { buffer } = packet;
@@ -41,15 +42,13 @@ const itemOnPlayerPacket = (player: Player, packet: PacketData) => {
     }
 
     const position = otherPlayer.position;
-    const distance = Math.floor(position.distanceBetween(player.position));
 
-    // Too far away
-    if (distance > 16) {
+    if (isOutOfSight(player, position)) {
         return;
     }
 
     // Using an item is on the player's own initiative and interrupts their weak scripts
-    player.interrupt('item');
+    player.begins('item');
     player.actionPipeline.call('item_on_player', player, otherPlayer, position, usedItem, itemWidgetId, itemContainerId);
 };
 

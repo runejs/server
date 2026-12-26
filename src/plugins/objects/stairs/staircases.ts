@@ -27,11 +27,11 @@ export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 4620, 4622, 4625, 4626, 1743, 1744, 1738, 1739,
     1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
     5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155, 4493, 4494, 4495, 4496, 10525, 10526,
-    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281, 5206, 5207,
+    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281, 5206, 5207, 15638,
 ];
 
 /**
- * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province, the Warriors' Guild,
+ * Staircases this cache has that 2004scape gives no landing for (the Fremennik Province,
  * Varrock palace's top floor, Morytania and a few more): rather than going nowhere, they go straight up or down a
  * level from where the player stands, as they did before they had landings.
  */
@@ -153,6 +153,10 @@ export const STAIRCASES: Staircase[] = [
     { id: 1738, at: [2648, 4683, 0], to: [2649, 4685, 1], where: 'Grail castle- ground floor' },
     { id: 1738, at: [3115, 3107, 0], to: [3117, 3107, 1], where: 'Tutorial Church - ground floor' },
     { id: 1738, at: [3221, 3472, 2], to: [3223, 3472, 3], where: 'Varrock castle east tower - level 2' },
+    // The Warriors' Guild's three flights, recorded (OSRS 1698 t3646, 2262 t882 and t996, 3276 t1994 to t3312)
+    { id: 1738, at: [2839, 3537, 0], to: [2840, 3539, 1], where: "Warriors' Guild - level 0" },
+    { id: 1739, at: [2839, 3537, 1], to: [2840, 3539, 2], down: [2841, 3538, 0], where: "Warriors' Guild - level 1" },
+    { id: 15638, at: [2840, 3538, 2], to: [2841, 3538, 1], where: "Warriors' Guild - level 2" },
     { id: 1739, at: [3204, 3207, 1], to: [3205, 3209, 2], down: [3205, 3209, 0], where: 'Lumbridge Castle South - level 1' },
     { id: 1739, at: [3204, 3229, 1], to: [3206, 3229, 2], down: [3205, 3228, 0], where: 'Lumbridge Castle North - level 1' },
     { id: 1739, at: [2572, 3240, 1], to: [2571, 3241, 2], down: [2572, 3242, 0], where: 'Clock Tower - level 1' },

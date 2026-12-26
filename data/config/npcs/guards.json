@@ -210,12 +210,13 @@
             },
             {
                 "suffix": 1,
+                "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
                 "skills": {
                     "hitpoints": 22,
                     "attack": 15,
                     "strength": 15,
                     "defence": 16,
-                    "ranged": 15
+                    "ranged": 26
                 },
                 "offensive_stats": {
                     "speed": 6,
@@ -412,6 +413,8 @@
             },
             {
                 "suffix": 2,
+                "___source": "Lost City 377 (ardougne_guard), which gives the cache's level 20; without it he had the numbers of level 21",
+                "skills": { "attack": 17, "defence": 13 },
                 "cache": {
                     "name": "Guard",
                     "models": [225, 301, 162, 179, 274, 185, 502],

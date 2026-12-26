@@ -20,6 +20,7 @@ const createWalker = () => {
         interrupted$,
         active: true,
         interaction: { hold: jest.fn() },
+        interfaceState: { widgetSlots: {} },
         walkingQueue: { clear: jest.fn(), add, valid: false, runsThisWalk: false },
         _runEnergy: 10000,
         interrupt: jest.fn(),

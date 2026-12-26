@@ -26,6 +26,8 @@ export interface CombatHit {
     unowned?: boolean;
     // No splat is shown of it: a spell that splashed, a shove
     unseen?: boolean;
+    // It put nobody in combat: whoever it struck does not fight back by themselves
+    unnoticed?: boolean;
 }
 
 /**

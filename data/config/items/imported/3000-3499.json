@@ -3308,7 +3308,10 @@
         "tradable": false,
         "weight": 2.267,
         "metadata": {
-            "wikiId": "Bronze_spear"
+            "wikiId": "Bronze_spear",
+            "poison": {
+                "severity": 22
+            }
         },
         "___animations": "not yet watched"
     },
@@ -3363,7 +3366,10 @@
         "tradable": false,
         "weight": 2.267,
         "metadata": {
-            "wikiId": "Iron_spear"
+            "wikiId": "Iron_spear",
+            "poison": {
+                "severity": 22
+            }
         },
         "___animations": "not yet watched"
     },
@@ -3418,7 +3424,10 @@
         "tradable": false,
         "weight": 2.267,
         "metadata": {
-            "wikiId": "Steel_spear"
+            "wikiId": "Steel_spear",
+            "poison": {
+                "severity": 22
+            }
         },
         "___animations": "not yet watched"
     },
@@ -3473,7 +3482,10 @@
         "tradable": false,
         "weight": 1.814,
         "metadata": {
-            "wikiId": "Mithril_spear"
+            "wikiId": "Mithril_spear",
+            "poison": {
+                "severity": 22
+            }
         },
         "___animations": "not yet watched"
     },
@@ -3528,7 +3540,10 @@
         "tradable": false,
         "weight": 2.721,
         "metadata": {
-            "wikiId": "Adamant_spear"
+            "wikiId": "Adamant_spear",
+            "poison": {
+                "severity": 22
+            }
         },
         "___animations": "not yet watched"
     },
@@ -3583,7 +3598,10 @@
         "tradable": false,
         "weight": 2.267,
         "metadata": {
-            "wikiId": "Rune_spear"
+            "wikiId": "Rune_spear",
+            "poison": {
+                "severity": 22
+            }
         },
         "___animations": "not yet watched"
     },
@@ -3634,7 +3652,10 @@
         "tradable": false,
         "weight": 2.267,
         "metadata": {
-            "wikiId": "Dragon_spear"
+            "wikiId": "Dragon_spear",
+            "poison": {
+                "severity": 22
+            }
         },
         "___animations": "not yet watched"
     },

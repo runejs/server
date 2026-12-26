@@ -1,6 +1,9 @@
+import { findShop } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
+import { MAX_STACK } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
+import { sellToShop } from '@plugins/items/shopping/shop-trade';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -8,6 +11,7 @@ import type { Lockstep } from './time';
 /** One thing on the ground and two who come for it in the same tick, from either side: one has it, and there is one of it. */
 describe('one item and two takers', () => {
     const SWORD = gameId('rs:rune_scimitar');
+    const COINS = gameId('rs:coins');
     const AT = { x: 3230, y: 3218 };
     const STEPS = 3;
 
@@ -73,5 +77,26 @@ describe('one item and two takers', () => {
         expect(held(SWORD).sort()).toEqual([0, 1]);
         await time.advanceAll(BACK_AFTER + 2);
         expect(await lying(SWORD)).toHaveLength(1);
+    }, 120_000);
+
+    it('a stack that would grow beyond the most there can be stays where it lies, and what is sold for coins that would, with its owner', async () => {
+        const [player] = players();
+        const spot = new Position(3228, 3219, 0);
+        player.inventory.clear();
+        player.teleport(spot);
+        player.inventory.set(0, { itemId: COINS, amount: MAX_STACK - 1 });
+        player.inventory.set(1, { itemId: SWORD, amount: 1 });
+        scene.world.globalInstance.spawnWorldItem({ itemId: COINS, amount: 2 }, new Position(spot.x + 1, spot.y, 0));
+        await time.advanceAll(3);
+        const coins = (await channels[0].look(4)).groundItems.find(({ id }) => id === COINS)!;
+        await channels[0].click(coins.ref, 'Take');
+        await time.advanceAll(5);
+        expect(player.inventory.amount(COINS)).toBe(MAX_STACK - 1);
+        expect((await channels[0].look(4)).chat.map(({ text }) => text)).toContain(
+            "You don't have enough inventory space to hold that item.",
+        );
+        expect((await channels[0].look(4)).groundItems.filter(({ id }) => id === COINS)).toHaveLength(1);
+        sellToShop(player, findShop('rs:shop/generalshop1')!, SWORD, 1);
+        expect([player.inventory.amount(SWORD), player.inventory.amount(COINS)]).toEqual([1, MAX_STACK - 1]);
     }, 120_000);
 });

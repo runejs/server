@@ -33,11 +33,6 @@
                 "y": 3291,
                 "level": 0
             },
-            "spawn": {
-                "x": 3555,
-                "y": 9701,
-                "level": 3
-            },
             "killedBit": 0,
             "items": ["rs:ahrims_hood", "rs:ahrims_robetop", "rs:ahrims_robeskirt", "rs:ahrims_staff"]
         },
@@ -60,11 +55,6 @@
                 "x": 3573,
                 "y": 3295,
                 "level": 0
-            },
-            "spawn": {
-                "x": 3555,
-                "y": 9716,
-                "level": 3
             },
             "killedBit": 1,
             "items": ["rs:dharoks_helm", "rs:dharoks_platebody", "rs:dharoks_platelegs", "rs:dharoks_axe:0"]
@@ -89,11 +79,6 @@
                 "y": 3282,
                 "level": 0
             },
-            "spawn": {
-                "x": 3535,
-                "y": 9704,
-                "level": 3
-            },
             "killedBit": 2,
             "items": ["rs:guthans_helm", "rs:guthans_platebody", "rs:guthans_chainskirt", "rs:guthans_warspear"]
         },
@@ -116,11 +101,6 @@
                 "x": 3564,
                 "y": 3276,
                 "level": 0
-            },
-            "spawn": {
-                "x": 3549,
-                "y": 9684,
-                "level": 3
             },
             "killedBit": 3,
             "items": ["rs:karils_coif", "rs:karils_leathertop", "rs:karils_leatherskirt", "rs:karils_crossbow"]
@@ -145,11 +125,6 @@
                 "y": 3280,
                 "level": 0
             },
-            "spawn": {
-                "x": 3567,
-                "y": 9685,
-                "level": 3
-            },
             "killedBit": 4,
             "items": ["rs:torags_helm", "rs:torags_platebody", "rs:torags_platelegs", "rs:torags_hammers"]
         },
@@ -172,11 +147,6 @@
                 "x": 3558,
                 "y": 3295,
                 "level": 0
-            },
-            "spawn": {
-                "x": 3575,
-                "y": 9707,
-                "level": 3
             },
             "killedBit": 5,
             "items": ["rs:veracs_helm", "rs:veracs_brassard", "rs:veracs_plateskirt", "rs:veracs_flail"]
@@ -361,11 +331,6 @@
         "chest": {
             "loc": 10284,
             "bit": 16
-        },
-        "hiddenBrotherSpawn": {
-            "x": 3551,
-            "y": 9692,
-            "level": 0
         },
         "notes": "Rooms, ladders, doors (varbits 469-484 = bits 10-25 of varp 452: 0 shows Door [Open], 1 a door without it; the first set right leaves, the second left, each swinging to the set's inactive door, 6713 or 6732, as OSRS's barrows_door_*_r/_l swing to barrows_door_inactive_r/_l), chest (varbit 1394 = bit 16 of varp 453) [435]; ladder landings two tiles west of the ladder [OSRS run]; the hidden brother's tile assumed.",
         "firstDoorVarbit": 469

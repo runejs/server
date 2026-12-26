@@ -353,7 +353,7 @@ export class Skills extends SkillShortcuts {
                         }
                         this.showLevelUpDialogue(skill, finalLevel);
                     },
-                    { wait: 1 },
+                    { wait: 1, isOfALevel: true },
                 );
             }
         }
@@ -379,6 +379,7 @@ export class Skills extends SkillShortcuts {
         player.interfaceState.openWidget(widgetId, {
             slot: 'chatbox',
             multi: true,
+            tellsOfALevel: true,
         });
 
         // 124 high: OSRS recording 3275, every one of its fireworks, and Lost City 377's levelup

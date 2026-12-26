@@ -20,10 +20,12 @@ const knowKeeper = (keeper: string): void => {
 
 /**
  * A player dying in an arena: marked before the respawn moves them, so the arena closes as a death rather than as
- * any other teleport. Runs ahead of the respawn's own death hook.
+ * any other teleport, unless its rules keep them in it. Runs ahead of the respawn's own death hook.
  */
-const dying: playerDeathActionHandler = ({ player }) => {
-    player.arena?.markDying();
+const dying: playerDeathActionHandler = ({ player, rules }) => {
+    if (!rules.staysInArena) {
+        player.arena?.markDying();
+    }
 };
 
 /**

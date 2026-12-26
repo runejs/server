@@ -41,7 +41,9 @@ export const SLEEPERS: Record<string, Sleeper> = {
 const ASLEEP = Object.keys(SLEEPERS);
 
 const NOTICES_WITHIN = 2;
-const STRIKES_AFTER = 2;
+/** The movement it gets up with is broken off two ticks on, and it strikes from the next (Old School's own, by the ticks written down in Lost City). */
+const IS_UP_AFTER = 2;
+const STRIKES_AFTER = 1;
 // UNVERIFIED (CQ-104): the time, Lost City's; nobody recorded one awake
 const STAYS_UP = 50;
 
@@ -89,6 +91,15 @@ const staysUpAWhile = (npc: Npc, asleep: string): void => {
     );
 };
 
+/** A ghost's fading in runs for eight ticks, and no blow is seen over it: it has to be ended, in a tick of its own before the first. */
+const getsUp = async (npc: Npc, awake: string): Promise<void> => {
+    await npc.tickQueue.requestTicks({ ticks: IS_UP_AFTER, type: QueueType.SOFT });
+    if (npc.key === awake && !isDying(npc)) {
+        npc.stopAnimation();
+    }
+    await npc.tickQueue.requestTicks({ ticks: STRIKES_AFTER, type: QueueType.SOFT });
+};
+
 const wake = (npc: Npc, player: Player): void => {
     const asleep = npc.key;
     const { awake, wakes, strays } = SLEEPERS[asleep];
@@ -99,7 +110,7 @@ const wake = (npc: Npc, player: Player): void => {
     npc.playAnimation(wakes);
     npc.face(player, false);
     staysUpAWhile(npc, asleep);
-    npc.tickQueue.requestTicks({ ticks: STRIKES_AFTER, type: QueueType.SOFT }).then(
+    getsUp(npc, awake).then(
         () => {
             if (npc.key === awake && !isDying(npc) && !isDying(player) && player.position.level === npc.position.level) {
                 startCombat(npc, player, npcStrategy(npc));

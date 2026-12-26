@@ -350,9 +350,13 @@ describe('Prince Ali Rescue', () => {
 
     it('lets the player out of the cell, and Keli, back, calls her guards on them', async () => {
         heard.splice(0);
+        const outside = `${OUTSIDE_THE_CELL.x},${OUTSIDE_THE_CELL.y}`;
         await player.click((await prisonDoor()).ref, 'Open');
-        await time.advance(4);
-        expect(at()).toBe(`${OUTSIDE_THE_CELL.x},${OUTSIDE_THE_CELL.y}`);
+        // From where the prince stood, which is his to choose: a few steps to the door, and two ticks held on its tile
+        for (let tick = 0; tick < 10 && at() !== outside; tick++) {
+            await time.advance(1);
+        }
+        expect(at()).toBe(outside);
         expect(heard.map(({ id }) => id)).toContain(71);
 
         for (let tick = 0; tick < 120 && !scene.world.npcList.some(npc => npc?.key === 'rs:lady_keli'); tick++) {

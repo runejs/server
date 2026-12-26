@@ -5,7 +5,6 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
-import { hasLineOfWalk } from '@engine/world/map/line-of-sight';
 import type { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { isDrained } from '@plugins/combat/core/effects';
@@ -33,17 +32,8 @@ const COMES_UP = 111;
 const GRAPHIC_HEIGHT = 92;
 const WITHIN = 3;
 const STAYS_TICKS = 200;
-const TRIES = 10;
 
-const placeFor = (necromancer: Npc): Position | null => {
-    for (let i = 0; i < TRIES; i++) {
-        const tile = freeTileAround(necromancer, necromancer.position, 1, WITHIN);
-        if (tile && hasLineOfWalk(necromancer.position, tile, necromancer.instance)) {
-            return tile;
-        }
-    }
-    return null;
-};
+const placeFor = (necromancer: Npc): Position | null => freeTileAround(necromancer, necromancer.position, 1, WITHIN);
 
 const callUp = async (necromancer: Npc, player: Player, tile: Position): Promise<void> => {
     await activeWorld.ticks(1);

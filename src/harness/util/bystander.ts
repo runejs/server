@@ -23,14 +23,15 @@ export const placeBystander = async (
 ): Promise<{ player: Player; leave: () => void }> => {
     const player = new Player(null!, null!, null!, 0, username, '', false);
     Object.defineProperty(player, 'outgoingPackets', { value: unsent(told) });
+    // Or the world turns them away some ticks on, as one whose client cannot show its newest items
+    player.metadata.clientFeatures = ~0;
     if (!world.registerPlayer(player)) {
         throw new Error('The world is full.');
     }
     await player.init();
     player.interfaceState.closeAllSlots();
-    // Nobody is watching their screen, and nothing of theirs is kept
+    // Nobody is watching their screen
     player.update = () => Promise.resolve();
-    player.save = () => undefined;
     player.settings.autoRetaliateEnabled = false;
     player.teleport(at);
     return {

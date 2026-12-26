@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { Player } from '@engine/world/actor/player/player';
 import { type PlayerSave, saveDirectory } from '@engine/world/actor/player/player-data';
@@ -79,5 +79,24 @@ describe('a place in the world', () => {
         full.mockRestore();
         await scene.login(time);
         expect(free()).toBe(World.MAX_PLAYERS - 1);
+    }, 120_000);
+
+    it('is not given where the save cannot be read: the player is told so, and nothing is written over it', async () => {
+        self().logout();
+        await time.advance(2);
+        const file = join(saveDirectory(), `${scene.username}.json`);
+        const whole = readFileSync(file, 'utf8');
+        const broken = whole.slice(0, whole.length / 2);
+        writeFileSync(file, broken);
+        await expect(scene.login(time)).rejects.toThrow(/profile/i);
+        expect(() => new Player(null!, null!, null!, 0, scene.username, '', false)).toThrow('cannot be read');
+        scene.world.saveEverybody();
+        await time.advance(2);
+        expect(self()).toBeNull();
+        expect(readFileSync(file, 'utf8')).toBe(broken);
+        // Put right by hand, it lets its player in as they were
+        writeFileSync(file, whole);
+        await scene.login(time);
+        expect(self().inventory.amount(995)).toBe(77);
     }, 120_000);
 });

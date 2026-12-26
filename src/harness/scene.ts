@@ -17,6 +17,7 @@ import { type PlayerPlacement, writePlacedSave } from './save';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
+import { tellMisfits, watchMisfits } from './util/misfits';
 import { tellWidgetFaults, watchWidgets } from './util/widget-faults';
 import { tellWindowFaults, watchWindows } from './util/window-faults';
 
@@ -169,6 +170,7 @@ export class Scene {
         }
         watchWidgets();
         watchWindows();
+        watchMisfits();
         return new Scene(harness, options);
     }
 
@@ -385,11 +387,15 @@ export class Scene {
         this.lockstep?.release();
         this.lockstep = null;
         this.harnessWorld = null;
-        // Both are written in the log before either fails the scene
+        // All are written in the log before any fails the scene
         try {
             tellWidgetFaults();
         } finally {
-            tellWindowFaults();
+            try {
+                tellWindowFaults();
+            } finally {
+                tellMisfits();
+            }
         }
     }
 
@@ -420,6 +426,7 @@ export class Scene {
         if (character.linkDead || !inGame) {
             throw new Error(`The client did not reconnect within ${LOGIN_STEP_BUDGET} steps.`);
         }
+        await this.looksNorth(client);
     }
 
     /** The second player's client is lost, `killed` or `frozen` (ClientProcess.lose), and the scene goes on without it. */
@@ -451,6 +458,7 @@ export class Scene {
         for (let step = 0; step < LOGIN_STEP_BUDGET; step++) {
             await time.advance(1);
             if ((await client.call<ClientStatus>('status')).inGame) {
+                await this.looksNorth(client);
                 await time.advance(SETTLE_TICKS);
                 return new PlayerChannel(client);
             }
@@ -499,12 +507,22 @@ export class Scene {
         let status = await this.stepClientUntil(time, index, result => result.gameStatus >= REGION_LOADING, 'received its region');
         for (let ticks = 0; ticks < FIRST_SYNC_TICK_BUDGET; ticks++) {
             if (status.inGame) {
+                await this.looksNorth(this.clientAt(index));
                 return;
             }
             await time.advance(1);
             status = await this.clientAt(index).call<ClientStatus>('status');
         }
         throw new Error(`The client did not enter the game within ${FIRST_SYNC_TICK_BUDGET} ticks of loading its region.`);
+    }
+
+    /**
+     * The client enters the game looking up to ten steps of its compass to either side, by a chance of its own that no seed reaches. What
+     * can be clicked depends on it, and so does how many ticks a scene takes to turn the camera to a thing (`clickInView`): one seed gave
+     * three different worlds.
+     */
+    private async looksNorth(client: ClientProcess): Promise<void> {
+        await client.call('camera', { yaw: 0 });
     }
 
     private async stepClientUntil(

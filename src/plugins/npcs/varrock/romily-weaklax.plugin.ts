@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
 
@@ -54,7 +55,7 @@ const deliver = (player: Player, { pie, left }: Errand): string => {
     if (brought === 0) {
         return `Doesn't look like you have any of the ${left} ${pie} Pies I requested.`;
     }
-    player.giveItem({ itemId: gameId('rs:coins'), amount: brought * Math.floor(findItem(item)!.value * PAYS) });
+    giveOrDrop(player, { itemId: gameId('rs:coins'), amount: brought * Math.floor(findItem(item)!.value * PAYS) });
     if (brought < left) {
         player.savedMetadata.pieErrand = { pie, left: left - brought };
         return `Thank you, if you could bring me the other ${left - brought} that'd be great!`;

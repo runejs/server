@@ -101,6 +101,11 @@ export interface GameServerConfig {
      * check. Set, the cache build may also make a data file up to 256 MiB, as every client with a release id takes.
      */
     minimumClientRelease?: number;
+    /**
+     * The fewest players a lander of Pest Control sails with. Unset: 5, as in 2006. A small server may set less; the creatures are as many
+     * as the players make them.
+     */
+    pestControlMinimumPlayers?: number;
     /** Where players get the current client, named in the update message. */
     clientDownload?: string;
 }

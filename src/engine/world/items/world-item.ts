@@ -16,5 +16,7 @@ export type WorldItem = {
     expires?: number;
     respawns?: number;
     removed?: boolean;
+    /** Called as somebody has it in their pack, by hand or by spell. */
+    onTaken?: (by: Player) => void;
     instance: WorldInstance;
 };

@@ -81,14 +81,14 @@ export const isUnsuspecting = (target: Actor, attacker: Actor): boolean => comba
 
 /**
  * Notes an attack, and with one that landed its damage. One who has left the world is not noted: it would be for good; and one
- * that goes unnoticed is no attacker, though its damage counts.
+ * that goes `unnoticed` is no attacker, though its damage counts.
  */
-export const rememberAttack = (target: Actor, attacker: Actor, damage?: number): void => {
+export const rememberAttack = (target: Actor, attacker: Actor, damage?: number, unnoticed = goesUnnoticed(attacker)): void => {
     if (attacker.hasLeft) {
         return;
     }
     const state = combatStateOf(target);
-    if (!goesUnnoticed(attacker)) {
+    if (!unnoticed) {
         state.attackers.set(attacker, target.tickQueue.currentTick);
         state.lastAttackedTick = target.tickQueue.currentTick;
     }

@@ -10011,11 +10011,12 @@
             "colours": [[11200, 61594]]
         },
         "extends": "rs:dwarf_l11",
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 16,
-            "attack": 12,
-            "strength": 5,
-            "defence": 8
+            "hitpoints": 14,
+            "attack": 8,
+            "strength": 8,
+            "defence": 10
         },
         "offensive_stats": {
             "speed": 5
@@ -10035,10 +10036,10 @@
             "colours": [[4550, 4657], [5784, 3767], [7054, 148], [4515, 148]]
         },
         "extends": "rs:dwarf_l11",
-        "___unverified": "UNVERIFIED (MF-59): OSRS's strength of 5 makes level 10, and the cache says 11. A page of 2006 with this dwarf's stats would settle it.",
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
             "hitpoints": 16,
-            "attack": 8,
+            "attack": 12,
             "strength": 5,
             "defence": 8
         },
@@ -10068,11 +10069,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 16,
+            "hitpoints": 12,
             "attack": 8,
             "strength": 8,
-            "defence": 6
+            "defence": 10
         },
         "offensive_stats": {
             "speed": 5,
@@ -10829,12 +10831,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -11227,12 +11230,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -11431,12 +11435,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -11635,12 +11640,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -12464,11 +12470,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
-            "defence": 16
+            "defence": 18
         },
         "offensive_stats": {
             "speed": 6,
@@ -14919,11 +14926,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 16,
+            "hitpoints": 12,
             "attack": 8,
             "strength": 8,
-            "defence": 6
+            "defence": 8
         },
         "offensive_stats": {
             "speed": 5,

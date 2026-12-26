@@ -27,7 +27,7 @@ describe('taking an item', () => {
         freeSlot = 0;
         Object.assign(harness.player, {
             position: HERE,
-            inventory: { getFirstOpenSlot: () => freeSlot, add: added },
+            inventory: { canFit: () => freeSlot !== -1, add: added },
             outgoingPackets: { sendUpdateSingleWidgetItem: jest.fn() },
         });
         const instance = { despawnWorldItem: jest.fn(() => Object.assign(item, { removed: true })) };

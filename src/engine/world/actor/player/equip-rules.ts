@@ -26,3 +26,22 @@ export const equipRefusals = (player: Player, item: ItemDetails): string[] => {
     }
     return refusals;
 };
+
+/**
+ * Content's own rules on what a player may take off by hand: the lines that refuse it, or undefined to let it be (kegs balanced on the
+ * head, which stay there until they fall).
+ */
+export type UnequipRule = (player: Player, itemId: number) => string[] | undefined;
+
+const unequipRules = new Map<string, UnequipRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setUnequipRule = (name: string, rule: UnequipRule): void => {
+    unequipRules.set(name, rule);
+};
+
+/** The lines every rule that keeps the item on gives; undefined when all let it come off. */
+export const unequipRefusals = (player: Player, itemId: number): string[] | undefined => {
+    const refusals = [...unequipRules.values()].map(rule => rule(player, itemId)).filter(lines => lines !== undefined);
+    return refusals.length > 0 ? refusals.flat() : undefined;
+};

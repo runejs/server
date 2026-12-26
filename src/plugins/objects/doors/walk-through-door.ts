@@ -30,11 +30,19 @@ export const DOOR_SWING_TICKS = 2;
  */
 const ONTO_DOOR_TICKS = 2;
 
+/** The furthest a door's step takes a player: whoever stands further off is at the door no more. */
+const DOOR_REACH = 2;
+
 /**
  * The player's step through a door, on the tick it opens: a walk of one tile whatever their run setting, as all but a handful
- * of the 298 recorded are (OSRS). A script with no step left to take in this tick puts them there instead.
+ * of the 298 recorded are (OSRS). A script with no step left to take in this tick puts them there instead. One who has been
+ * moved elsewhere while the door held them stays where they are.
  */
 export const stepThrough = (player: Player, to: Position): void => {
+    const { x, y, level } = player.position;
+    if (level !== to.level || Math.max(Math.abs(x - to.x), Math.abs(y - to.y)) > DOOR_REACH) {
+        return;
+    }
     if (!player.position.equals(to) && !player.walkingQueue.stepOnto(to)) {
         player.jumpTo(to);
     }

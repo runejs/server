@@ -1,0 +1,953 @@
+{
+    "___source": "What each keeps, and that a set must be whole: Jagex's manual, article 2870 (5 November 2006). Which reward is of which level, and the costume pieces of Halloween 2006: the RuneScape wiki's Costume room as of 24 December 2006. Each line of a list is one thing to keep: any one of its 'wholes' will do, with every item of it.",
+    "___unverified": "UNVERIFIED (MF-133): what a whole set is, item by item. 2009scape's and today's OSRS wiki's lists, as far as the 435 cache has the items: platelegs or a plateskirt for armour that has both; white armour with its gloves and boots; the Moonclan clothes with their hat or helm; the void knights' without the mace. A film of 2006-07 of each set put away would settle it.",
+    "fancy_dress_box": [
+        {
+            "key": "mime",
+            "name": "Mime costume",
+            "picture": "rs:mime_mask",
+            "wholes": [["rs:mime_mask", "rs:mime_top", "rs:mime_legs", "rs:mime_gloves", "rs:mime_boots"]]
+        },
+        {
+            "key": "royal_frog",
+            "name": "Royal frog costume",
+            "picture": "rs:prince_tunic",
+            "wholes": [["rs:prince_tunic", "rs:prince_leggings"], ["rs:princess_blouse", "rs:princess_skirt"]]
+        },
+        {
+            "key": "frog_mask",
+            "name": "Frog mask",
+            "picture": "rs:frog_mask",
+            "wholes": [["rs:frog_mask"]]
+        },
+        {
+            "key": "zombie",
+            "name": "Zombie outfit",
+            "picture": "rs:zombie_shirt",
+            "wholes": [["rs:zombie_mask", "rs:zombie_shirt", "rs:zombie_trousers", "rs:zombie_gloves", "rs:zombie_boots"]]
+        },
+        {
+            "key": "camo",
+            "name": "Camo outfit",
+            "picture": "rs:camo_top",
+            "wholes": [["rs:camo_helmet", "rs:camo_top", "rs:camo_bottoms"]]
+        },
+        {
+            "key": "lederhosen",
+            "name": "Lederhosen outfit",
+            "picture": "rs:lederhosen_top",
+            "wholes": [["rs:lederhosen_hat", "rs:lederhosen_top", "rs:lederhosen_shorts"]]
+        },
+        {
+            "key": "shade_robes",
+            "name": "Shade robes",
+            "picture": "rs:shade_robe",
+            "wholes": [["rs:shade_robe", "rs:shade_robe:548"]]
+        }
+    ],
+    "armour_case": [
+        {
+            "key": "castlewars",
+            "name": "Castlewars armour",
+            "picture": "rs:decorative_armour",
+            "wholes": [
+                ["rs:decorative_helm", "rs:decorative_armour", "rs:decorative_armour:4070", "rs:decorative_shield", "rs:decorative_sword"],
+                [
+                    "rs:decorative_helm:4506",
+                    "rs:decorative_armour:4504",
+                    "rs:decorative_armour:4505",
+                    "rs:decorative_shield:4507",
+                    "rs:decorative_sword:4503"
+                ],
+                [
+                    "rs:decorative_helm:4511",
+                    "rs:decorative_armour:4509",
+                    "rs:decorative_armour:4510",
+                    "rs:decorative_shield:4512",
+                    "rs:decorative_sword:4508"
+                ]
+            ]
+        },
+        {
+            "key": "void_knight",
+            "name": "Void Knight armour",
+            "picture": "rs:void_knight_top",
+            "wholes": [["rs:void_knight_top", "rs:void_knight_robe", "rs:void_knight_gloves"]]
+        },
+        {
+            "key": "rogue",
+            "name": "Rogue armour",
+            "picture": "rs:rogue_top",
+            "wholes": [["rs:rogue_mask", "rs:rogue_top", "rs:rogue_trousers", "rs:rogue_gloves", "rs:rogue_boots"]]
+        },
+        {
+            "key": "broodoo_poison",
+            "name": "Broodoo mask (poison)",
+            "picture": "rs:tribal_mask",
+            "wholes": [["rs:tribal_mask"]]
+        },
+        {
+            "key": "broodoo_disease",
+            "name": "Broodoo mask (disease)",
+            "picture": "rs:tribal_mask:6337",
+            "wholes": [["rs:tribal_mask:6337"]]
+        },
+        {
+            "key": "broodoo_combat",
+            "name": "Broodoo mask (combat)",
+            "picture": "rs:tribal_mask:6339",
+            "wholes": [["rs:tribal_mask:6339"]]
+        },
+        {
+            "key": "rockshell",
+            "name": "Rockshell armour",
+            "picture": "rs:rock_shell_plate",
+            "wholes": [["rs:rock_shell_helm", "rs:rock_shell_plate", "rs:rock_shell_legs", "rs:rock_shell_gloves", "rs:rock_shell_boots"]]
+        },
+        {
+            "key": "spined",
+            "name": "Spined armour",
+            "picture": "rs:spined_body",
+            "wholes": [["rs:spined_helm", "rs:spined_body", "rs:spined_chaps", "rs:spined_gloves", "rs:spined_boots"]]
+        },
+        {
+            "key": "white",
+            "name": "White armour",
+            "picture": "rs:white_platebody",
+            "wholes": [
+                [
+                    "rs:white_full_helm",
+                    "rs:white_platebody",
+                    "rs:white_platelegs",
+                    "rs:white_gloves",
+                    "rs:white_boots",
+                    "rs:white_kiteshield"
+                ],
+                [
+                    "rs:white_full_helm",
+                    "rs:white_platebody",
+                    "rs:white_plateskirt",
+                    "rs:white_gloves",
+                    "rs:white_boots",
+                    "rs:white_kiteshield"
+                ]
+            ]
+        },
+        {
+            "key": "initiate",
+            "name": "Temple Knight initiate armour",
+            "picture": "rs:initiate_hauberk",
+            "wholes": [["rs:initiate_sallet", "rs:initiate_hauberk", "rs:initiate_cuisse"]]
+        },
+        {
+            "key": "proselyte",
+            "name": "Temple Knight proselyte armour",
+            "picture": "rs:proselyte_hauberk",
+            "wholes": [
+                ["rs:proselyte_sallet", "rs:proselyte_hauberk", "rs:proselyte_cuisse"],
+                ["rs:proselyte_sallet", "rs:proselyte_hauberk", "rs:proselyte_tasset"]
+            ]
+        }
+    ],
+    "treasure_chest_1": [
+        {
+            "key": "black_shield_h1",
+            "name": "Black heraldic kiteshield",
+            "picture": "rs:black_shield_h1",
+            "wholes": [["rs:black_shield_h1"]]
+        },
+        {
+            "key": "black_shield_h2",
+            "name": "Black heraldic kiteshield",
+            "picture": "rs:black_shield_h2",
+            "wholes": [["rs:black_shield_h2"]]
+        },
+        {
+            "key": "black_shield_h3",
+            "name": "Black heraldic kiteshield",
+            "picture": "rs:black_shield_h3",
+            "wholes": [["rs:black_shield_h3"]]
+        },
+        {
+            "key": "black_shield_h4",
+            "name": "Black heraldic kiteshield",
+            "picture": "rs:black_shield_h4",
+            "wholes": [["rs:black_shield_h4"]]
+        },
+        {
+            "key": "black_shield_h5",
+            "name": "Black heraldic kiteshield",
+            "picture": "rs:black_shield_h5",
+            "wholes": [["rs:black_shield_h5"]]
+        },
+        {
+            "key": "gold_trimmed_studded",
+            "name": "Gold-trimmed studded leather",
+            "picture": "rs:studded_body_g",
+            "wholes": [["rs:studded_body_g", "rs:studded_chaps_g"]]
+        },
+        {
+            "key": "fur_trimmed_studded",
+            "name": "Fur-trimmed studded leather",
+            "picture": "rs:studded_body_t",
+            "wholes": [["rs:studded_body_t", "rs:studded_chaps_t"]]
+        },
+        {
+            "key": "gold_trimmed_wizard",
+            "name": "Gold-trimmed wizards' robes",
+            "picture": "rs:wizard_robe_g",
+            "wholes": [["rs:wizard_hat_g", "rs:wizard_robe_g", "rs:blue_skirt_g"]]
+        },
+        {
+            "key": "trimmed_wizard",
+            "name": "Trimmed wizards' robes",
+            "picture": "rs:wizard_robe_t",
+            "wholes": [["rs:wizard_hat_t", "rs:wizard_robe_t", "rs:blue_skirt_t"]]
+        },
+        {
+            "key": "trimmed_black",
+            "name": "Trimmed black armour",
+            "picture": "rs:black_platebody_t",
+            "wholes": [
+                ["rs:black_full_helm_t", "rs:black_platebody_t", "rs:black_platelegs_t", "rs:black_kiteshield_t"],
+                ["rs:black_full_helm_t", "rs:black_platebody_t", "rs:black_plateskirt_t", "rs:black_kiteshield_t"]
+            ]
+        },
+        {
+            "key": "gold_trimmed_black",
+            "name": "Gold-trimmed black armour",
+            "picture": "rs:black_platebody_g",
+            "wholes": [
+                ["rs:black_full_helm_g", "rs:black_platebody_g", "rs:black_platelegs_g", "rs:black_kiteshield_g"],
+                ["rs:black_full_helm_g", "rs:black_platebody_g", "rs:black_plateskirt_g", "rs:black_kiteshield_g"]
+            ]
+        },
+        {
+            "key": "wizard_boots",
+            "name": "Wizard boots",
+            "picture": "rs:wizard_boots",
+            "wholes": [["rs:wizard_boots"]]
+        },
+        {
+            "key": "highwayman_mask",
+            "name": "Highwayman mask",
+            "picture": "rs:highwayman_mask",
+            "wholes": [["rs:highwayman_mask"]]
+        },
+        {
+            "key": "blue_beret",
+            "name": "Blue beret",
+            "picture": "rs:blue_beret",
+            "wholes": [["rs:blue_beret"]]
+        },
+        {
+            "key": "black_beret",
+            "name": "Black beret",
+            "picture": "rs:black_beret",
+            "wholes": [["rs:black_beret"]]
+        },
+        {
+            "key": "white_beret",
+            "name": "White beret",
+            "picture": "rs:white_beret",
+            "wholes": [["rs:white_beret"]]
+        }
+    ],
+    "treasure_chest_2": [
+        {
+            "key": "red_boater",
+            "name": "Red straw boater",
+            "picture": "rs:red_boater",
+            "wholes": [["rs:red_boater"]]
+        },
+        {
+            "key": "orange_boater",
+            "name": "Orange straw boater",
+            "picture": "rs:orange_boater",
+            "wholes": [["rs:orange_boater"]]
+        },
+        {
+            "key": "green_boater",
+            "name": "Green straw boater",
+            "picture": "rs:green_boater",
+            "wholes": [["rs:green_boater"]]
+        },
+        {
+            "key": "blue_boater",
+            "name": "Blue straw boater",
+            "picture": "rs:blue_boater",
+            "wholes": [["rs:blue_boater"]]
+        },
+        {
+            "key": "black_boater",
+            "name": "Black straw boater",
+            "picture": "rs:black_boater",
+            "wholes": [["rs:black_boater"]]
+        },
+        {
+            "key": "adamant_shield_h1",
+            "name": "Adamant heraldic kiteshield",
+            "picture": "rs:adamant_shield_h1",
+            "wholes": [["rs:adamant_shield_h1"]]
+        },
+        {
+            "key": "adamant_shield_h2",
+            "name": "Adamant heraldic kiteshield",
+            "picture": "rs:adamant_shield_h2",
+            "wholes": [["rs:adamant_shield_h2"]]
+        },
+        {
+            "key": "adamant_shield_h3",
+            "name": "Adamant heraldic kiteshield",
+            "picture": "rs:adamant_shield_h3",
+            "wholes": [["rs:adamant_shield_h3"]]
+        },
+        {
+            "key": "adamant_shield_h4",
+            "name": "Adamant heraldic kiteshield",
+            "picture": "rs:adamant_shield_h4",
+            "wholes": [["rs:adamant_shield_h4"]]
+        },
+        {
+            "key": "adamant_shield_h5",
+            "name": "Adamant heraldic kiteshield",
+            "picture": "rs:adamant_shield_h5",
+            "wholes": [["rs:adamant_shield_h5"]]
+        },
+        {
+            "key": "gold_trimmed_dragonhide",
+            "name": "Gold-trimmed dragonhide",
+            "picture": "rs:d_hide_body_g",
+            "wholes": [["rs:d_hide_body_g", "rs:d_hide_chaps_g"]]
+        },
+        {
+            "key": "fur_trimmed_dragonhide",
+            "name": "Fur-trimmed dragonhide",
+            "picture": "rs:d_hide_body_t",
+            "wholes": [["rs:d_hide_body_t", "rs:d_hide_chaps_t"]]
+        },
+        {
+            "key": "ranger_boots",
+            "name": "Ranger boots",
+            "picture": "rs:ranger_boots",
+            "wholes": [["rs:ranger_boots"]]
+        },
+        {
+            "key": "trimmed_adamant",
+            "name": "Trimmed adamant armour",
+            "picture": "rs:adam_platebody_t",
+            "wholes": [
+                ["rs:adam_full_helm_t", "rs:adam_platebody_t", "rs:adam_platelegs_t", "rs:adam_kiteshield_t"],
+                ["rs:adam_full_helm_t", "rs:adam_platebody_t", "rs:adam_plateskirt_t", "rs:adam_kiteshield_t"]
+            ]
+        },
+        {
+            "key": "gold_trimmed_adamant",
+            "name": "Gold-trimmed adamant armour",
+            "picture": "rs:adam_platebody_g",
+            "wholes": [
+                ["rs:adam_full_helm_g", "rs:adam_platebody_g", "rs:adam_platelegs_g", "rs:adam_kiteshield_g"],
+                ["rs:adam_full_helm_g", "rs:adam_platebody_g", "rs:adam_plateskirt_g", "rs:adam_kiteshield_g"]
+            ]
+        },
+        {
+            "key": "red_headband",
+            "name": "Red headband",
+            "picture": "rs:red_headband",
+            "wholes": [["rs:red_headband"]]
+        },
+        {
+            "key": "black_headband",
+            "name": "Black headband",
+            "picture": "rs:black_headband",
+            "wholes": [["rs:black_headband"]]
+        },
+        {
+            "key": "brown_headband",
+            "name": "Brown headband",
+            "picture": "rs:brown_headband",
+            "wholes": [["rs:brown_headband"]]
+        }
+    ],
+    "treasure_chest_3": [
+        {
+            "key": "rune_shield_h1",
+            "name": "Rune heraldic kiteshield",
+            "picture": "rs:rune_shield_h1",
+            "wholes": [["rs:rune_shield_h1"]]
+        },
+        {
+            "key": "rune_shield_h2",
+            "name": "Rune heraldic kiteshield",
+            "picture": "rs:rune_shield_h2",
+            "wholes": [["rs:rune_shield_h2"]]
+        },
+        {
+            "key": "rune_shield_h3",
+            "name": "Rune heraldic kiteshield",
+            "picture": "rs:rune_shield_h3",
+            "wholes": [["rs:rune_shield_h3"]]
+        },
+        {
+            "key": "rune_shield_h4",
+            "name": "Rune heraldic kiteshield",
+            "picture": "rs:rune_shield_h4",
+            "wholes": [["rs:rune_shield_h4"]]
+        },
+        {
+            "key": "rune_shield_h5",
+            "name": "Rune heraldic kiteshield",
+            "picture": "rs:rune_shield_h5",
+            "wholes": [["rs:rune_shield_h5"]]
+        },
+        {
+            "key": "gold_trimmed_blue_dragonhide",
+            "name": "Gold-trimmed blue dragonhide",
+            "picture": "rs:d_hide_body_g:7374",
+            "wholes": [["rs:d_hide_body_g:7374", "rs:d_hide_chaps_g:7382"]]
+        },
+        {
+            "key": "fur_trimmed_blue_dragonhide",
+            "name": "Fur-trimmed blue dragonhide",
+            "picture": "rs:d_hide_body_t:7376",
+            "wholes": [["rs:d_hide_body_t:7376", "rs:d_hide_chaps_t:7384"]]
+        },
+        {
+            "key": "enchanted_robes",
+            "name": "Enchanted robes",
+            "picture": "rs:enchanted_top",
+            "wholes": [["rs:enchanted_hat", "rs:enchanted_top", "rs:enchanted_robe"]]
+        },
+        {
+            "key": "robin_hood_hat",
+            "name": "Robin Hood hat",
+            "picture": "rs:robin_hood_hat",
+            "wholes": [["rs:robin_hood_hat"]]
+        },
+        {
+            "key": "trimmed_rune",
+            "name": "Trimmed rune armour",
+            "picture": "rs:rune_platebody_t",
+            "wholes": [
+                ["rs:rune_full_helm_t", "rs:rune_platebody_t", "rs:rune_platelegs_t", "rs:rune_kiteshield_t"],
+                ["rs:rune_full_helm_t", "rs:rune_platebody_t", "rs:rune_plateskirt_t", "rs:rune_kiteshield_t"]
+            ]
+        },
+        {
+            "key": "gold_trimmed_rune",
+            "name": "Gold-trimmed rune armour",
+            "picture": "rs:rune_platebody_g",
+            "wholes": [
+                ["rs:rune_full_helm_g", "rs:rune_platebody_g", "rs:rune_platelegs_g", "rs:rune_kiteshield_g"],
+                ["rs:rune_full_helm_g", "rs:rune_platebody_g", "rs:rune_plateskirt_g", "rs:rune_kiteshield_g"]
+            ]
+        },
+        {
+            "key": "tan_cavalier",
+            "name": "Tan cavalier",
+            "picture": "rs:tan_cavalier",
+            "wholes": [["rs:tan_cavalier"]]
+        },
+        {
+            "key": "dark_cavalier",
+            "name": "Dark cavalier",
+            "picture": "rs:dark_cavalier",
+            "wholes": [["rs:dark_cavalier"]]
+        },
+        {
+            "key": "black_cavalier",
+            "name": "Black cavalier",
+            "picture": "rs:black_cavalier",
+            "wholes": [["rs:black_cavalier"]]
+        },
+        {
+            "key": "pirate_hat",
+            "name": "Pirate hat",
+            "picture": "rs:pirate_s_hat",
+            "wholes": [["rs:pirate_s_hat"]]
+        },
+        {
+            "key": "saradomin_rune",
+            "name": "Saradomin rune armour",
+            "picture": "rs:saradomin_platebody",
+            "wholes": [
+                ["rs:saradomin_full_helm", "rs:saradomin_platebody", "rs:saradomin_platelegs", "rs:saradomin_kiteshield"],
+                ["rs:saradomin_full_helm", "rs:saradomin_platebody", "rs:saradomin_plateskirt", "rs:saradomin_kiteshield"]
+            ]
+        },
+        {
+            "key": "guthix_rune",
+            "name": "Guthix rune armour",
+            "picture": "rs:guthix_platebody",
+            "wholes": [
+                ["rs:guthix_full_helm", "rs:guthix_platebody", "rs:guthix_platelegs", "rs:guthix_kiteshield"],
+                ["rs:guthix_full_helm", "rs:guthix_platebody", "rs:guthix_plateskirt", "rs:guthix_kiteshield"]
+            ]
+        },
+        {
+            "key": "zamorak_rune",
+            "name": "Zamorak rune armour",
+            "picture": "rs:zamorak_platebody",
+            "wholes": [
+                ["rs:zamorak_full_helm", "rs:zamorak_platebody", "rs:zamorak_platelegs", "rs:zamorak_kiteshield"],
+                ["rs:zamorak_full_helm", "rs:zamorak_platebody", "rs:zamorak_plateskirt", "rs:zamorak_kiteshield"]
+            ]
+        },
+        {
+            "key": "gold_plated_rune",
+            "name": "Gold-plated rune armour",
+            "picture": "rs:gilded_platebody",
+            "wholes": [
+                ["rs:gilded_full_helm", "rs:gilded_platebody", "rs:gilded_platelegs", "rs:gilded_kiteshield"],
+                ["rs:gilded_full_helm", "rs:gilded_platebody", "rs:gilded_plateskirt", "rs:gilded_kiteshield"]
+            ]
+        }
+    ],
+    "toy_box": [
+        {
+            "key": "bunny_ears",
+            "name": "Bunny ears",
+            "picture": "rs:bunny_ears",
+            "wholes": [["rs:bunny_ears"]]
+        },
+        {
+            "key": "scythe",
+            "name": "Scythe",
+            "picture": "rs:scythe",
+            "wholes": [["rs:scythe"]]
+        },
+        {
+            "key": "yo_yo",
+            "name": "Yo-yo",
+            "picture": "rs:yo_yo",
+            "wholes": [["rs:yo_yo"]]
+        },
+        {
+            "key": "rubber_chicken",
+            "name": "Rubber chicken",
+            "picture": "rs:rubber_chicken",
+            "wholes": [["rs:rubber_chicken"]]
+        },
+        {
+            "key": "zombie_head",
+            "name": "Zombie head",
+            "picture": "rs:zombie_head",
+            "wholes": [["rs:zombie_head"]]
+        },
+        {
+            "key": "easter_ring",
+            "name": "Easter ring",
+            "picture": "rs:easter_ring",
+            "wholes": [["rs:easter_ring"]]
+        },
+        {
+            "key": "bobble_hat",
+            "name": "Bobble hat",
+            "picture": "rs:bobble_hat",
+            "wholes": [["rs:bobble_hat"]]
+        },
+        {
+            "key": "bobble_scarf",
+            "name": "Bobble scarf",
+            "picture": "rs:bobble_scarf",
+            "wholes": [["rs:bobble_scarf"]]
+        },
+        {
+            "key": "jester_hat",
+            "name": "Jester hat",
+            "picture": "rs:jester_hat",
+            "wholes": [["rs:jester_hat"]]
+        },
+        {
+            "key": "jester_scarf",
+            "name": "Jester scarf",
+            "picture": "rs:jester_scarf",
+            "wholes": [["rs:jester_scarf"]]
+        },
+        {
+            "key": "tri_jester_hat",
+            "name": "Tri jester hat",
+            "picture": "rs:tri_jester_hat",
+            "wholes": [["rs:tri_jester_hat"]]
+        },
+        {
+            "key": "tri_jester_scarf",
+            "name": "Tri jester scarf",
+            "picture": "rs:tri_jester_scarf",
+            "wholes": [["rs:tri_jester_scarf"]]
+        },
+        {
+            "key": "woolly_hat",
+            "name": "Woolly hat",
+            "picture": "rs:woolly_hat",
+            "wholes": [["rs:woolly_hat"]]
+        },
+        {
+            "key": "woolly_scarf",
+            "name": "Woolly scarf",
+            "picture": "rs:woolly_scarf",
+            "wholes": [["rs:woolly_scarf"]]
+        },
+        {
+            "key": "marionette",
+            "name": "Marionette",
+            "picture": "rs:blue_marionette",
+            "wholes": [["rs:blue_marionette"], ["rs:green_marionette"], ["rs:red_marionette"]]
+        },
+        {
+            "key": "jack_lantern_mask",
+            "name": "Jack lantern mask",
+            "picture": "rs:jack_lantern_mask",
+            "wholes": [["rs:jack_lantern_mask"]]
+        },
+        {
+            "key": "skeleton_mask",
+            "name": "Skeleton mask",
+            "picture": "rs:skeleton_mask",
+            "wholes": [["rs:skeleton_mask"]]
+        },
+        {
+            "key": "skeleton_shirt",
+            "name": "Skeleton shirt",
+            "picture": "rs:skeleton_shirt",
+            "wholes": [["rs:skeleton_shirt"]]
+        },
+        {
+            "key": "skeleton_leggings",
+            "name": "Skeleton leggings",
+            "picture": "rs:skeleton_leggings",
+            "wholes": [["rs:skeleton_leggings"]]
+        },
+        {
+            "key": "skeleton_gloves",
+            "name": "Skeleton gloves",
+            "picture": "rs:skeleton_gloves",
+            "wholes": [["rs:skeleton_gloves"]]
+        },
+        {
+            "key": "skeleton_boots",
+            "name": "Skeleton boots",
+            "picture": "rs:skeleton_boots",
+            "wholes": [["rs:skeleton_boots"]]
+        }
+    ],
+    "magic_wardrobe": [
+        {
+            "key": "mystic",
+            "name": "Mystic robes",
+            "picture": "rs:mystic_robe_top",
+            "wholes": [["rs:mystic_hat", "rs:mystic_robe_top", "rs:mystic_robe_bottom", "rs:mystic_gloves", "rs:mystic_boots"]]
+        },
+        {
+            "key": "light_mystic",
+            "name": "Light mystic robes",
+            "picture": "rs:mystic_robe_top:4111",
+            "wholes": [
+                [
+                    "rs:mystic_hat:4109",
+                    "rs:mystic_robe_top:4111",
+                    "rs:mystic_robe_bottom:4113",
+                    "rs:mystic_gloves:4115",
+                    "rs:mystic_boots:4117"
+                ]
+            ]
+        },
+        {
+            "key": "dark_mystic",
+            "name": "Dark mystic robes",
+            "picture": "rs:mystic_robe_top:4101",
+            "wholes": [
+                [
+                    "rs:mystic_hat:4099",
+                    "rs:mystic_robe_top:4101",
+                    "rs:mystic_robe_bottom:4103",
+                    "rs:mystic_gloves:4105",
+                    "rs:mystic_boots:4107"
+                ]
+            ]
+        },
+        {
+            "key": "skeletal",
+            "name": "Skeletal armour",
+            "picture": "rs:skeletal_top",
+            "wholes": [["rs:skeletal_helm", "rs:skeletal_top", "rs:skeletal_bottoms", "rs:skeletal_gloves", "rs:skeletal_boots"]]
+        },
+        {
+            "key": "infinity",
+            "name": "Infinity robes",
+            "picture": "rs:infinity_top",
+            "wholes": [["rs:infinity_hat", "rs:infinity_top", "rs:infinity_bottoms", "rs:infinity_gloves", "rs:infinity_boots"]]
+        },
+        {
+            "key": "splitbark",
+            "name": "Splitbark armour",
+            "picture": "rs:splitbark_body",
+            "wholes": [["rs:splitbark_helm", "rs:splitbark_body", "rs:splitbark_legs", "rs:splitbark_gauntlets", "rs:splitbark_greaves"]]
+        },
+        {
+            "key": "ghostly",
+            "name": "Ghostly robes",
+            "picture": "rs:ghostly_robe",
+            "wholes": [
+                ["rs:ghostly_hood", "rs:ghostly_robe", "rs:ghostly_robe:6108", "rs:ghostly_cloak", "rs:ghostly_gloves", "rs:ghostly_boots"]
+            ]
+        },
+        {
+            "key": "moonclan",
+            "name": "Moonclan armour",
+            "picture": "rs:moonclan_armour",
+            "wholes": [
+                [
+                    "rs:moonclan_hat",
+                    "rs:moonclan_armour",
+                    "rs:moonclan_skirt",
+                    "rs:moonclan_cape",
+                    "rs:moonclan_gloves",
+                    "rs:moonclan_boots"
+                ],
+                [
+                    "rs:moonclan_helm",
+                    "rs:moonclan_armour",
+                    "rs:moonclan_skirt",
+                    "rs:moonclan_cape",
+                    "rs:moonclan_gloves",
+                    "rs:moonclan_boots"
+                ]
+            ]
+        },
+        {
+            "key": "lunar",
+            "name": "Lunar armour",
+            "picture": "rs:lunar_torso",
+            "wholes": [
+                [
+                    "rs:lunar_helm",
+                    "rs:lunar_torso",
+                    "rs:lunar_legs",
+                    "rs:lunar_cape",
+                    "rs:lunar_gloves",
+                    "rs:lunar_boots",
+                    "rs:lunar_amulet",
+                    "rs:lunar_ring"
+                ]
+            ]
+        }
+    ],
+    "cape_rack": [
+        {
+            "key": "obsidian_cape",
+            "name": "Obsidian cape",
+            "picture": "rs:obsidian_cape",
+            "wholes": [["rs:obsidian_cape"]]
+        },
+        {
+            "key": "fire_cape",
+            "name": "Fire cape",
+            "picture": "rs:fire_cape",
+            "wholes": [["rs:fire_cape"]]
+        },
+        {
+            "key": "wilderness_cape",
+            "name": "Wilderness cape",
+            "picture": "rs:team_1_cape",
+            "wholes": [
+                ["rs:team_1_cape"],
+                ["rs:team_2_cape"],
+                ["rs:team_3_cape"],
+                ["rs:team_4_cape"],
+                ["rs:team_5_cape"],
+                ["rs:team_6_cape"],
+                ["rs:team_7_cape"],
+                ["rs:team_8_cape"],
+                ["rs:team_9_cape"],
+                ["rs:team_10_cape"],
+                ["rs:team_11_cape"],
+                ["rs:team_12_cape"],
+                ["rs:team_13_cape"],
+                ["rs:team_14_cape"],
+                ["rs:team_15_cape"],
+                ["rs:team_16_cape"],
+                ["rs:team_17_cape"],
+                ["rs:team_18_cape"],
+                ["rs:team_19_cape"],
+                ["rs:team_20_cape"],
+                ["rs:team_21_cape"],
+                ["rs:team_22_cape"],
+                ["rs:team_23_cape"],
+                ["rs:team_24_cape"],
+                ["rs:team_25_cape"],
+                ["rs:team_26_cape"],
+                ["rs:team_27_cape"],
+                ["rs:team_28_cape"],
+                ["rs:team_29_cape"],
+                ["rs:team_30_cape"],
+                ["rs:team_31_cape"],
+                ["rs:team_32_cape"],
+                ["rs:team_33_cape"],
+                ["rs:team_34_cape"],
+                ["rs:team_35_cape"],
+                ["rs:team_36_cape"],
+                ["rs:team_37_cape"],
+                ["rs:team_38_cape"],
+                ["rs:team_39_cape"],
+                ["rs:team_40_cape"],
+                ["rs:team_41_cape"],
+                ["rs:team_42_cape"],
+                ["rs:team_43_cape"],
+                ["rs:team_44_cape"],
+                ["rs:team_45_cape"],
+                ["rs:team_46_cape"],
+                ["rs:team_47_cape"],
+                ["rs:team_48_cape"],
+                ["rs:team_49_cape"],
+                ["rs:team_50_cape"]
+            ]
+        },
+        {
+            "key": "god_cape",
+            "name": "God cape",
+            "picture": "rs:saradomin_cape",
+            "wholes": [["rs:saradomin_cape"], ["rs:guthix_cape"], ["rs:zamorak_cape"]]
+        }
+    ],
+    "capes_of_accomplishment": [
+        {
+            "key": "attack_cape",
+            "name": "Attack cape",
+            "picture": "rs:attack_cape",
+            "wholes": [["rs:attack_cape", "rs:attack_hood"], ["rs:attack_cape_t", "rs:attack_hood"]]
+        },
+        {
+            "key": "defence_cape",
+            "name": "Defence cape",
+            "picture": "rs:defence_cape",
+            "wholes": [["rs:defence_cape", "rs:defence_hood"], ["rs:defence_cape_t", "rs:defence_hood"]]
+        },
+        {
+            "key": "strength_cape",
+            "name": "Strength cape",
+            "picture": "rs:strength_cape",
+            "wholes": [["rs:strength_cape", "rs:strength_hood"], ["rs:strength_cape_t", "rs:strength_hood"]]
+        },
+        {
+            "key": "hitpoints_cape",
+            "name": "Hitpoints cape",
+            "picture": "rs:hitpoints_cape",
+            "wholes": [["rs:hitpoints_cape", "rs:hitpoints_hood"], ["rs:hitpoints_cape_t", "rs:hitpoints_hood"]]
+        },
+        {
+            "key": "ranged_cape",
+            "name": "Ranged cape",
+            "picture": "rs:ranged_cape",
+            "wholes": [["rs:ranged_cape", "rs:ranged_hood"], ["rs:ranged_cape_t", "rs:ranged_hood"]]
+        },
+        {
+            "key": "prayer_cape",
+            "name": "Prayer cape",
+            "picture": "rs:prayer_cape",
+            "wholes": [["rs:prayer_cape", "rs:prayer_hood"], ["rs:prayer_cape_t", "rs:prayer_hood"]]
+        },
+        {
+            "key": "magic_cape",
+            "name": "Magic cape",
+            "picture": "rs:magic_cape",
+            "wholes": [["rs:magic_cape", "rs:magic_hood"], ["rs:magic_cape_t", "rs:magic_hood"]]
+        },
+        {
+            "key": "runecrafting_cape",
+            "name": "Runecrafting cape",
+            "picture": "rs:runecrafting_cape",
+            "wholes": [["rs:runecrafting_cape", "rs:runecrafting_hood"], ["rs:runecrafting_cape_t", "rs:runecrafting_hood"]]
+        },
+        {
+            "key": "agility_cape",
+            "name": "Agility cape",
+            "picture": "rs:agility_cape",
+            "wholes": [["rs:agility_cape", "rs:agility_hood"], ["rs:agility_cape_t", "rs:agility_hood"]]
+        },
+        {
+            "key": "herblore_cape",
+            "name": "Herblore cape",
+            "picture": "rs:herblore_cape",
+            "wholes": [["rs:herblore_cape", "rs:herblore_hood"], ["rs:herblore_cape_t", "rs:herblore_hood"]]
+        },
+        {
+            "key": "thieving_cape",
+            "name": "Thieving cape",
+            "picture": "rs:thieving_cape",
+            "wholes": [["rs:thieving_cape", "rs:thieving_hood"], ["rs:thieving_cape_t", "rs:thieving_hood"]]
+        },
+        {
+            "key": "crafting_cape",
+            "name": "Crafting cape",
+            "picture": "rs:crafting_cape",
+            "wholes": [["rs:crafting_cape", "rs:crafting_hood"], ["rs:crafting_cape_t", "rs:crafting_hood"]]
+        },
+        {
+            "key": "fletching_cape",
+            "name": "Fletching cape",
+            "picture": "rs:fletching_cape",
+            "wholes": [["rs:fletching_cape", "rs:fletching_hood"], ["rs:fletching_cape_t", "rs:fletching_hood"]]
+        },
+        {
+            "key": "slayer_cape",
+            "name": "Slayer cape",
+            "picture": "rs:slayer_cape",
+            "wholes": [["rs:slayer_cape", "rs:slayer_hood"], ["rs:slayer_cape_t", "rs:slayer_hood"]]
+        },
+        {
+            "key": "construction_cape",
+            "name": "Construction cape",
+            "picture": "rs:construction_cape",
+            "wholes": [["rs:construction_cape", "rs:construction_hood"], ["rs:construction_cape_t", "rs:construction_hood"]]
+        },
+        {
+            "key": "mining_cape",
+            "name": "Mining cape",
+            "picture": "rs:mining_cape",
+            "wholes": [["rs:mining_cape", "rs:mining_hood"], ["rs:mining_cape_t", "rs:mining_hood"]]
+        },
+        {
+            "key": "smithing_cape",
+            "name": "Smithing cape",
+            "picture": "rs:smithing_cape",
+            "wholes": [["rs:smithing_cape", "rs:smithing_hood"], ["rs:smithing_cape_t", "rs:smithing_hood"]]
+        },
+        {
+            "key": "fishing_cape",
+            "name": "Fishing cape",
+            "picture": "rs:fishing_cape",
+            "wholes": [["rs:fishing_cape", "rs:fishing_hood"], ["rs:fishing_cape_t", "rs:fishing_hood"]]
+        },
+        {
+            "key": "cooking_cape",
+            "name": "Cooking cape",
+            "picture": "rs:cooking_cape",
+            "wholes": [["rs:cooking_cape", "rs:cooking_hood"], ["rs:cooking_cape_t", "rs:cooking_hood"]]
+        },
+        {
+            "key": "firemaking_cape",
+            "name": "Firemaking cape",
+            "picture": "rs:firemaking_cape",
+            "wholes": [["rs:firemaking_cape", "rs:firemaking_hood"], ["rs:firemaking_cape_t", "rs:firemaking_hood"]]
+        },
+        {
+            "key": "woodcutting_cape",
+            "name": "Woodcutting cape",
+            "picture": "rs:woodcutting_cape",
+            "wholes": [["rs:woodcutting_cape", "rs:woodcutting_hood"], ["rs:woodcutting_cape_t", "rs:woodcutting_hood"]]
+        },
+        {
+            "key": "farming_cape",
+            "name": "Farming cape",
+            "picture": "rs:farming_cape",
+            "wholes": [["rs:farming_cape", "rs:farming_hood"], ["rs:farming_cape_t", "rs:farming_hood"]]
+        },
+        {
+            "key": "quest_cape",
+            "name": "Quest Point Cape",
+            "picture": "rs:quest_cape",
+            "wholes": [["rs:quest_cape", "rs:quest_hood"]]
+        }
+    ]
+}

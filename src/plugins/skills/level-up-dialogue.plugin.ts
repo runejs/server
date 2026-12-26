@@ -50,20 +50,19 @@ const boxOf = ({ item: first, second, text: words, scale, y }: Unlock): Dialogue
  * the ordinary ones, with the level-up box, and there are no more of them with this one.
  */
 export const handler: widgetInteractionActionHandler = async ({ player, widgetId }) => {
-    player.interfaceState.dismissChatDialogue();
-    const skill = skillByWidget.get(widgetId);
-    if (skill === undefined) {
-        return;
-    }
-    const level = player.skills.getLevel(skill, true);
-    const unlock = unlockAt(skill, level);
-    if (unlock && (!unlock.book || unlock.book === spellbookOf(player)) && !(await dialogue([player], boxOf(unlock)))) {
-        return;
-    }
-    const mastery = level === MASTERY ? masteryOf(skill) : undefined;
-    if (mastery) {
-        await dialogue([player], boxOf(mastery));
-    }
+    await player.interfaceState.readOnAfterALevel(async () => {
+        const skill = skillByWidget.get(widgetId);
+        if (skill === undefined) {
+            return true;
+        }
+        const level = player.skills.getLevel(skill, true);
+        const unlock = unlockAt(skill, level);
+        if (unlock && (!unlock.book || unlock.book === spellbookOf(player)) && !(await dialogue([player], boxOf(unlock)))) {
+            return false;
+        }
+        const mastery = level === MASTERY ? masteryOf(skill) : undefined;
+        return !mastery || dialogue([player], boxOf(mastery));
+    });
 };
 
 export default {

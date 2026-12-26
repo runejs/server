@@ -123,13 +123,14 @@ describe('Scorpion Catcher', () => {
             journal.splice(0);
             await walker.use('Old wall', 'Search', { near: WALL });
             expect(heard("You've found a secret door")).toBe(1);
-            expect(walker.at.x).toBe(2875);
+            // On the room's side of it: the wall is the south of its tile
+            expect([walker.at.x, walker.at.y]).toEqual([WALL.x, WALL.y - 1]);
             await walker.useNpc('Kharid Scorpion', 'Pick-up');
             expect(heard('The scorpion stings you!')).toBe(1);
             expect(ticksOf(journal, 'hurt', 3)).toHaveLength(1);
             await catches(CAGE.empty, CAGE.first);
             await walker.use('Old wall', 'Search', { near: WALL });
-            expect(walker.at.x).toBe(2876);
+            expect([walker.at.x, walker.at.y]).toEqual([WALL.x, WALL.y]);
         },
         PLAY,
     );
@@ -151,12 +152,15 @@ describe('Scorpion Catcher', () => {
         'has the second in the Barbarian Outpost, and the third upstairs in the Monastery',
         async () => {
             await goesTo('outpost');
-            await walker.go(2550, 3570, 2);
+            // Into the hut he runs about in
+            await walker.go(2552, 3569, 0);
             await catches(CAGE.first, CAGE.two);
 
             await goesTo('monastery');
             await walker.talk('Abbot Langley', ['How do I get further into the monastery?', 'Well can I join your order?']);
             await walker.climb('Climb-up', { x: 3057, y: 3483 });
+            // Through the door of the room he is in, to a tile clear of the benches
+            await walker.go(3058, 3487, 0);
             await catches(CAGE.two, CAGE.full);
         },
         PLAY,

@@ -63,9 +63,12 @@ const swing = (player: Player, delay = 0): void => {
 
 /**
  * Item after item until the asked-for amount is made, the bars run out ("You don't have enough iron bars to make
- * any more."), or something interrupts the player. Lost City 377's smithing_anvil, on the OSRS spacing.
+ * any more."), or something interrupts the player. Lost City 377's smithing_anvil, on the OSRS spacing. Levels are told after the last.
  */
-export const forge = async (player: Player, smithable: Smithable, amount: number): Promise<void> => {
+export const forge = (player: Player, smithable: Smithable, amount: number): Promise<void> =>
+    player.tellsLevelsAfter(() => hammer(player, smithable, amount));
+
+const hammer = async (player: Player, smithable: Smithable, amount: number): Promise<void> => {
     swing(player);
     for (let forged = 0; forged < amount; forged++) {
         try {

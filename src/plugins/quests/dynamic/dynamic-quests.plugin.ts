@@ -334,7 +334,7 @@ const nearbyObjects = (record: FrontierRecord): NearbyObject[] => {
 const objectsAround = (centre: Position): NearbyObject[] => {
     const chunk = activeWorld.chunkManager.getChunkForWorldPosition(centre);
     const found: NearbyObject[] = [];
-    for (const area of [chunk, ...activeWorld.chunkManager.getSurroundingChunks(chunk)]) {
+    for (const area of activeWorld.chunkManager.getSurroundingChunks(chunk, 1)) {
         for (const object of area.filestoreLandscapeObjects.values()) {
             if (object.level !== centre.level || Math.max(Math.abs(object.x - centre.x), Math.abs(object.y - centre.y)) > NEARBY_DISTANCE) {
                 continue;

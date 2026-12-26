@@ -5,10 +5,13 @@ import { activeWorld } from '@engine/world';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { hasLineOfWalk } from '@engine/world/map/line-of-sight';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
+import { combatStateOf } from '../../combat/core/combat-state';
 import { turnOn } from '../../combat/core/turn-on';
 import { takePrayerPoints } from '../../combat/prayer/prayers';
 import { doorCloseOffset, swingDoor } from '../../objects/doors/walk-through-door';
@@ -114,12 +117,41 @@ const alive = (npc: Npc | undefined): npc is Npc => Boolean(npc && activeWorld.n
 
 const brotherOfNpc = (key: string): Brother | null => BROTHERS.find(brother => data.brothers[brother].npc === key) ?? null;
 
-/** Raises a brother for the player alone, who is attacked at once. */
-const raise = async (player: Player, brother: Brother, at: Tile, words: string): Promise<void> => {
-    const npc = await activeWorld.spawnNpc(data.brothers[brother].npc, tile(at), 'SOUTH', 0, player.personalInstance, { respawn: false });
+/**
+ * How far from the player, at most, whatever is after them down there comes up: 798 of 809 brothers recorded in OSRS as a sarcophagus was
+ * searched (495 of 505 of them up to revision 230), on every side, never on the player's own tile nor with anything between; and all 68
+ * monsters out of a door.
+ */
+const COMES_WITHIN = 2;
+/** Its first blow, however near it comes up: 1,316 of 1,414 recorded brothers in crypt and tunnel, 30 of 37 monsters out of a door. */
+const STRIKES_AFTER = 3;
+const MONSTER_WANDERS = 2;
+
+const besideThem = ({ position: { x, y, level }, position, personalInstance }: Player): Position => {
+    const free: Position[] = [];
+    for (let dx = -COMES_WITHIN; dx <= COMES_WITHIN; dx++) {
+        for (let dy = -COMES_WITHIN; dy <= COMES_WITHIN; dy++) {
+            const at = new Position(x + dx, y + dy, level);
+            if ((dx || dy) && canStandAt(personalInstance, at) && hasLineOfWalk(position, at, personalInstance)) {
+                free.push(at);
+            }
+        }
+    }
+    return free[Math.floor(random() * free.length)] ?? position.copy();
+};
+
+/** Has something come up beside the player, for them alone, and go for them. */
+const comesUp = async (player: Player, key: string, wanders = 0): Promise<Npc> => {
+    const npc = await activeWorld.spawnNpc(key, besideThem(player), 'SOUTH', wanders, player.personalInstance, { respawn: false });
+    combatStateOf(npc).nextAttackTick = npc.tickQueue.currentTick + STRIKES_AFTER;
+    turnOn(npc, player);
+    return npc;
+};
+
+const raise = async (player: Player, brother: Brother, words: string): Promise<void> => {
+    const npc = await comesUp(player, data.brothers[brother].npc);
     risenOf(player).set(brother, npc);
     npc.overhead(words);
-    turnOn(npc, player);
 };
 
 /** The brothers still standing go back to their rest when the player leaves them. */
@@ -255,7 +287,7 @@ export const searchSarcophagus = async (player: Player, objectId: number): Promi
     if (run.killed.includes(brother) || alive(risenOf(player).get(brother))) {
         return;
     }
-    await raise(player, brother, data.brothers[brother].spawn, data.messages.awake);
+    await raise(player, brother, data.messages.awake);
 };
 
 /** The ladder up from the tunnels leads back to the crypt that hid them. */
@@ -346,12 +378,10 @@ const doorSpawn = async (player: Player, room: number): Promise<void> => {
         const standing = BROTHERS.filter(brother => !run.killed.includes(brother) && !alive(risenOf(player).get(brother)));
         if (standing.length > 0) {
             const brother = standing[Math.floor(random() * standing.length)];
-            const at = player.position;
-            await raise(player, brother, { x: at.x, y: at.y, level: at.level }, data.messages.robbed);
+            await raise(player, brother, data.messages.robbed);
         }
     } else if (out) {
-        const npc = await activeWorld.spawnNpc(out.npc, player.position.clone(), 'SOUTH', 2, player.personalInstance, { respawn: false });
-        turnOn(npc, player);
+        await comesUp(player, out.npc, MONSTER_WANDERS);
     }
 };
 
@@ -472,7 +502,7 @@ export const openChest = async (player: Player): Promise<void> => {
     player.playSound(CHEST_OPEN_SOUND);
     const brother = run.tunnelCrypt;
     if (!run.killed.includes(brother) && !alive(risenOf(player).get(brother))) {
-        await raise(player, brother, data.tunnel.hiddenBrotherSpawn, data.messages.robbed);
+        await raise(player, brother, data.messages.robbed);
     }
 };
 
