@@ -5,6 +5,7 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { projectileLockOn } from '@engine/world/actor/util';
+import { landingAround } from '@engine/world/map/landing';
 import { Position } from '@engine/world/position';
 import { fireProjectile, flightDistance } from '@plugins/combat/core/projectiles';
 import { landByTeleport } from '@plugins/items/teleports/crossing';
@@ -62,6 +63,8 @@ const LANDINGS: [number, number][] = [
     [41, 11],
     [54, 21],
 ].map(([x, y]) => [45 * 64 + x, 75 * 64 + y]);
+/** How far from its spot a player lands, in the mine and back out of it: Lost City 377's, and OSRS recording 70's are a tile off theirs. */
+const LANDS_WITHIN = { inside: 1, outside: 2 };
 
 /** Where a player leaving goes back to, kept with them across logins. */
 const EXIT_KEY = 'essenceMineExit';
@@ -79,13 +82,16 @@ const IMPACT_DELAY = 100;
 const CAST_SOUND = 127;
 const HIT_SOUND = 126;
 const CURSE_SOUND_RADIUS = 10;
-/** `teleport_all`, once, as the portal sends a player out. */
+/** `teleport_all`, once, as a player is out of the portal. */
 const TELEPORT_SOUND = 200;
 /** As 2004scape's `~player_projectile(npc_coord, coord, uid, curse_travel, 31, 31, 61, 16, 0, 128, 5)`. */
 const CURSE_TRAVEL = { startHeight: 31, endHeight: 31, delay: 61, slope: 16, length: 0, offset: 128, step: 5 };
-/** The script's own delays after the curse, in and out of the mine: Lost City 377's p_delay(4) and p_delay(1). */
-const TELEPORT_DELAY = 4;
-const PORTAL_DELAY = 1;
+/**
+ * The ticks from the curse until the player is gone: into the mine as OSRS recording 70 has it (t855 to t859; the Sorceress's Apprentice
+ * does it alike, 1863 t3530 and t3597), out of it in the tick after (70 t1029 to t1030). Lost City 377 has one more each.
+ */
+const GONE_AFTER = 4;
+const OUT_AFTER = 1;
 /**
  * The portal's curse: 2004scape's `~player_projectile(loc_coord, coord, uid, curse_travel, 15, 31, 0, 16, 0, 128, 5)`,
  * flying the 30 cycles its OSRS capture notes.
@@ -94,10 +100,10 @@ const PORTAL_TRAVEL = { startHeight: 15, endHeight: 31, slope: 16, offset: 128, 
 /** The players who see the portal's curse: those within the client's view of it. */
 const VIEW_SIDE = 31;
 
-/** Holds the player for a script's p_delay(n), n + 1 ticks. False if they left the world meanwhile. */
-const held = async (player: Player, n: number): Promise<boolean> => {
+/** Holds the player for so many ticks. False if they left the world meanwhile. */
+const held = async (player: Player, ticks: number): Promise<boolean> => {
     try {
-        await player.delayManager.scriptDelay(n);
+        await player.delayManager.scriptDelay(ticks - 1);
         return true;
     } catch {
         return false;
@@ -106,8 +112,7 @@ const held = async (player: Player, n: number): Promise<boolean> => {
 
 /**
  * A wizard's curse cast on the player, as the recordings show the essence mine's: the incantation, `curse_casting` on
- * the wizard, the curse flying to the player and landing, the two area sounds; then five ticks (Lost City 377's
- * p_delay(4); the recordings show other players cast on, not when they land). False if the player left the world.
+ * the wizard, the curse flying to the player and landing, the two area sounds; then four ticks. False if the player left the world.
  */
 export const castCurseTeleport = async (player: Player, wizard: Npc, incantation: string): Promise<boolean> => {
     player.interfaceState.closeAllSlots();
@@ -118,7 +123,7 @@ export const castCurseTeleport = async (player: Player, wizard: Npc, incantation
     activeWorld.playLocationSound(player.position, instance, HIT_SOUND, 1, CURSE_SOUND_RADIUS, CURSE_SOUND_RADIUS, IMPACT_DELAY);
     fireProjectile(wizard, player, TRAVEL, flightDistance(wizard, player), CURSE_TRAVEL);
     player.playGraphics({ id: IMPACT, height: 124, delay: IMPACT_DELAY });
-    return held(player, TELEPORT_DELAY);
+    return held(player, GONE_AFTER);
 };
 
 /**
@@ -135,7 +140,7 @@ export const teleportToEssenceMine = async (player: Player, wizard: Npc, from: E
         return;
     }
     const [x, y] = LANDINGS[randomBetween(0, LANDINGS.length - 1)];
-    if (landByTeleport(player, new Position(x, y, 0))) {
+    if (landByTeleport(player, landingAround(new Position(x, y, 0), LANDS_WITHIN.inside, player.instance))) {
         arrivalListeners.forEach(listener => listener(player, from));
     }
 };
@@ -147,13 +152,14 @@ export const essenceMineExit = (player: Player): Position => {
 };
 
 /**
- * A portal out: the curse flies from the portal to the player and lands on them, the teleport sound, two ticks, then back
- * where they came from.
+ * A portal out, as recorded (OSRS 70, t1029 and t1030): the line, and the curse flies from the portal to the player; the next tick they
+ * are back where they came from, with the teleport's sound.
  */
 const leave: objectInteractionActionHandler = async ({ player, position }) => {
     if (skillTurnTaken(player, { work: 'essence mine', teleport: { runes: [] } })) {
         return;
     }
+    player.sendMessage('You step through the portal...');
     const portal = new Position(position.x, position.y, position.level);
     for (const viewer of activeWorld.findNearbyPlayers(portal, VIEW_SIDE, player.instance.instanceId)) {
         viewer.outgoingPackets.sendProjectile(
@@ -171,11 +177,12 @@ const leave: objectInteractionActionHandler = async ({ player, position }) => {
         );
     }
     player.playGraphics({ id: IMPACT, height: 124, delay: 30 });
-    player.playSound(TELEPORT_SOUND);
-    if (!(await held(player, PORTAL_DELAY))) {
+    if (!(await held(player, OUT_AFTER))) {
         return;
     }
-    landByTeleport(player, essenceMineExit(player));
+    if (landByTeleport(player, landingAround(essenceMineExit(player), LANDS_WITHIN.outside, player.instance))) {
+        player.playSound(TELEPORT_SOUND);
+    }
 };
 
 export default {
