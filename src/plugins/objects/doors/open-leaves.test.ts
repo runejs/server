@@ -78,6 +78,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [136, 11448],
         [131, 11445],
     ],
+    'quests/family-crest/mine.ts': [2427, 2429, 2430, 2431].map((door): Leaf => [door, 1532]),
     'quests/fight-arena/arena.ts': [[82, 1532]],
     'quests/fight-arena/khazard-guards.ts': [[81, 1532]],
     'quests/haunted-mine/crystals.ts': [
