@@ -99,6 +99,8 @@ describe('a trip on the Fishing Trawler', () => {
     });
 
     it('is boarded over the plank, and left over it again, while the minute runs', async () => {
+        self().teleport(new Position(2676, 3170, 0));
+        await time.advance(3);
         await bucket('rs:bailing_bucket', 'Bail-with');
         await hears("You don't really need to bail yet.");
         await nearest(Id.plank, 'Cross');

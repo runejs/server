@@ -12,66 +12,64 @@ import { Trip } from './trip';
  *
  * UNVERIFIED (MF-173): what he says at sea, which is Lost City's, its small letters after Old School. A film of somebody who talks to him there would settle it.
  */
-const DEPARTS: DialogueTree = [murphy => [Mood.happy, 'Aye aye! Meet me on board the trawler. I just need to get a few things together.']];
+/** On the pier he is the `npc` of an everyday talk (plain-talk.ts). */
+const DEPARTS: DialogueTree = [npc => [Mood.happy, 'Aye aye! Meet me on board the trawler. I just need to get a few things together.']];
 const WHAT_FISH = 'What fish do you catch?';
 const NOT_SAFE = "Your boat doesn't look too safe.";
 const COULD_I_HELP = 'Could I help?';
 
 const whatFish: DialogueTree = [
     player => [Mood.quiz, WHAT_FISH],
-    murphy => [
+    npc => [
         Mood.happy,
         "I get all sorts, anything that lies on the sea bed, you never know what you're going to get until you pull up the net!",
     ],
 ];
 const notSafe: DialogueTree = [
     player => [Mood.confused, NOT_SAFE],
-    murphy => [Mood.bored, "That's because it's not, the darn thing's full of holes."],
+    npc => [Mood.bored, "That's because it's not, the darn thing's full of holes."],
     player => [Mood.quiz, "Oh, so I suppose you can't go out for a while?"],
-    murphy => [
+    npc => [
         Mood.neutral,
         "Oh no, I don't let a few holes stop an experienced sailor like me. I could sail these seas in a barrel, I'll be going out soon enough.",
     ],
 ];
 const couldIHelp: DialogueTree = [
     player => [Mood.neutral, COULD_I_HELP],
-    murphy => [
+    npc => [
         Mood.happy,
         "Well of course you can! I'll warn you though, the seas are merciless and without fishing experience you won't catch much.",
     ],
-    murphy => [Mood.neutral, 'You need a fishing level of 15 or above to catch any fish on the trawler.'],
-    murphy => [Mood.neutral, "On occasions the net rips, so you'll need some rope to repair it."],
-    murphy => [
-        Mood.neutral,
-        "Repairing the net is difficult in the harsh conditions so you'll find it easier with a higher crafting level.",
-    ],
+    npc => [Mood.neutral, 'You need a fishing level of 15 or above to catch any fish on the trawler.'],
+    npc => [Mood.neutral, "On occasions the net rips, so you'll need some rope to repair it."],
+    npc => [Mood.neutral, "Repairing the net is difficult in the harsh conditions so you'll find it easier with a higher crafting level."],
     player => [Mood.quiz, 'Right...ok.'],
-    murphy => [Mood.bored, "There's also a slight problem with leaks."],
+    npc => [Mood.bored, "There's also a slight problem with leaks."],
     player => [Mood.shock, 'Leaks?!'],
-    murphy => [Mood.happy, "Nothing some swamp paste won't fix..."],
+    npc => [Mood.happy, "Nothing some swamp paste won't fix..."],
     player => [Mood.quiz, 'Swamp paste?'],
-    murphy => [Mood.neutral, "Oh, and one more thing... I hope you're a good swimmer?"],
+    npc => [Mood.neutral, "Oh, and one more thing... I hope you're a good swimmer?"],
     options => [
         "Actually, I think I'll leave it.",
-        [player => [Mood.shifty, "Actually, I think I'll leave it."], murphy => [Mood.angry, "Bloomin' land lovers!!!"]],
+        [player => [Mood.shifty, "Actually, I think I'll leave it."], npc => [Mood.angry, "Bloomin' land lovers!!!"]],
         "I'll be fine, let's go.",
         [player => [Mood.happy, "I'll be fine, let's go."], ...DEPARTS],
         "What's swamp paste?",
         [
             player => [Mood.quiz, "What's swamp paste?"],
-            murphy => [Mood.neutral, 'Swamp tar mixed with flour which is then heated over a fire.'],
+            npc => [Mood.neutral, 'Swamp tar mixed with flour which is then heated over a fire.'],
             player => [Mood.quiz, 'Where can I find swamp tar?'],
-            murphy => [Mood.sad, 'Unfortunately the only supply of swamp tar is in the swamps below Lumbridge.'],
+            npc => [Mood.sad, 'Unfortunately the only supply of swamp tar is in the swamps below Lumbridge.'],
         ],
     ],
 ];
 
 const atFirst: DialogueTree = [
     player => [Mood.happy, 'Good day to you Sir.'],
-    murphy => [Mood.happy, 'Well hello my brave adventurer.'],
+    npc => [Mood.happy, 'Well hello my brave adventurer.'],
     player => [Mood.quiz, 'What are you up to?'],
-    murphy => [Mood.neutral, "Getting ready to go fishing of course. There's no time to waste!"],
-    murphy => [
+    npc => [Mood.neutral, "Getting ready to go fishing of course. There's no time to waste!"],
+    npc => [
         Mood.neutral,
         "I've got all the supplies I need from the shop at the end of the pier. They sell good rope, hammers and axes although their bailing buckets aren't too effective.",
     ],
@@ -86,10 +84,10 @@ const atFirst: DialogueTree = [
 ];
 const again: DialogueTree = [
     player => [Mood.happy, 'Hello again Murphy.'],
-    murphy => [Mood.happy, 'Good day to you land lover.\nFancy hitting the high seas again?'],
+    npc => [Mood.happy, 'Good day to you land lover.\nFancy hitting the high seas again?'],
     options => [
         'No thanks, I still feel ill from last time.',
-        [player => [Mood.neutral, 'No thanks, I still feel ill from last time.'], murphy => [Mood.bored, 'Hah! ...Softy.']],
+        [player => [Mood.neutral, 'No thanks, I still feel ill from last time.'], npc => [Mood.bored, 'Hah! ...Softy.']],
         "Yes, let's do it!",
         [player => [Mood.happy, "Yes, let's do it!"], ...DEPARTS],
     ],
