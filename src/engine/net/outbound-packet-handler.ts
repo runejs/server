@@ -13,6 +13,7 @@ import type { WorldItem } from '@engine/world/items/world-item';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
 import { LEVELS, type MapOfPieces, PIECE } from '@engine/world/map/composed-map';
 import { Position } from '@engine/world/position';
+import { FARTHEST_HEARD, LATEST_BEGUN } from '@engine/world/sound/placed-sound';
 import { ByteBuffer, logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { serverConfig } from '@server/game/game-server';
@@ -49,6 +50,9 @@ const OF_THE_MOMENT: ReadonlySet<number> = new Set([
     // The camera's places and shakes; the blinking of a tab; the logout
     ...[253, 234, 255, 88, 181],
 ]);
+
+/** The sounds the log has already told of, that asked for more than the packet of a sound at a tile can hold. */
+const soundsBeyond = new Set<number>();
 
 /**
  * A helper class for sending various network packets back to the game client.
@@ -260,7 +264,8 @@ export class OutboundPacketHandler {
 
     /**
      * Plays a synth at a tile to this player: `plays` (the low three bits, so up to 7) as for {@link playSound}, the
-     * radius in the high four.
+     * radius in the high four. What asks to be heard farther or later than the packet can say is heard as far and as late as it can, and
+     * the log says so once for each sound: written as it is, the client would be sent a 0, and play nothing.
      */
     public playSoundAtPosition(
         soundId: number,
@@ -274,12 +279,19 @@ export class OutboundPacketHandler {
             return;
         }
 
+        if ((radius > FARTHEST_HEARD || delay > LATEST_BEGUN) && !soundsBeyond.has(soundId)) {
+            soundsBeyond.add(soundId);
+            logger.warn(
+                `Sound ${soundId} asks to be heard ${radius} tiles off, ${delay} cycles late: a sound at a tile goes ${FARTHEST_HEARD} tiles and waits ${LATEST_BEGUN} cycles at most.`,
+            );
+        }
+
         const packet = new Packet(9);
         const offset = 0;
         packet.put(offset, 'BYTE');
         packet.put(soundId, 'SHORT');
-        packet.put((plays & 7) + (radius << 4), 'BYTE');
-        packet.put(delay, 'BYTE');
+        packet.put((plays & 7) + (Math.min(radius, FARTHEST_HEARD) << 4), 'BYTE');
+        packet.put(Math.min(delay, LATEST_BEGUN), 'BYTE');
 
         this.queue(packet);
     }
@@ -849,7 +861,8 @@ export class OutboundPacketHandler {
 
     public updateSkill(skillId: number, level: number, exp: number): void {
         const packet = new Packet(34);
-        packet.put(level);
+        // A byte: nobody plays with more, but a scene may give a player thousands of hitpoints to live through it, and past the byte the client had 0
+        packet.put(Math.min(level, 255));
         packet.put(skillId);
         // Experience is kept to the fraction (a hit gives a third of a point to hitpoints); the client shows whole points
         packet.put(Math.floor(exp), 'INT', 'LITTLE_ENDIAN');

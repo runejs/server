@@ -17,6 +17,7 @@ import { type PlayerPlacement, writePlacedSave } from './save';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
+import { tellMisfits, watchMisfits } from './util/misfits';
 import { tellWidgetFaults, watchWidgets } from './util/widget-faults';
 import { tellWindowFaults, watchWindows } from './util/window-faults';
 
@@ -169,6 +170,7 @@ export class Scene {
         }
         watchWidgets();
         watchWindows();
+        watchMisfits();
         return new Scene(harness, options);
     }
 
@@ -385,11 +387,15 @@ export class Scene {
         this.lockstep?.release();
         this.lockstep = null;
         this.harnessWorld = null;
-        // Both are written in the log before either fails the scene
+        // All are written in the log before any fails the scene
         try {
             tellWidgetFaults();
         } finally {
-            tellWindowFaults();
+            try {
+                tellWindowFaults();
+            } finally {
+                tellMisfits();
+            }
         }
     }
 

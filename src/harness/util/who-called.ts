@@ -1,6 +1,6 @@
 /** What only passes a window or a packet on, and is not who wanted it. */
 const PASSES_ON =
-    /src\/(harness\/util\/(who-called|widget-faults|window-faults)|engine\/interface\/interface-state|engine\/net\/outbound-packet-handler)\.ts/;
+    /src\/(harness\/util\/(who-called|widget-faults|window-faults|misfits)|engine\/interface\/interface-state|engine\/net\/outbound-packet-handler)\.ts/;
 /** Whose doing it was: content, a click, or the scene itself. */
 const DOER = /^src\/(plugins|harness|engine\/net\/inbound-packets)\//;
 const DEEP = 40;
