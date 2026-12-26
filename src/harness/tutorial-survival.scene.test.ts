@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import { goToTutorialStep, showTutorialTabs } from '@plugins/tutorial-island/instructions';
 import { Step, tutorialStep } from '@plugins/tutorial-island/progress';
 import type { PlayerChannel } from './player';
@@ -146,6 +147,21 @@ describe('Tutorial Island: the Survival Expert', () => {
         await cook();
         expect([held('rs:burnt_shrimp'), held('rs:shrimps')]).toEqual([1, 1]);
         expect(await instructions()).toContain("Well done, you've just cooked your first RuneScape meal.");
+    });
+
+    it('lights logs that were dropped, too', async () => {
+        await chop();
+        const before = self().skills.firemaking.exp;
+        await player.openTab(INVENTORY);
+        await time.advance(1);
+        await player.click(`item:${self().inventory.findIndex('rs:logs:2511')}`, 'Drop');
+        await until(() => held('rs:logs:2511') === 0);
+        await time.advance(2);
+        const logs = (await player.look(2)).groundItems.find(({ id }) => id === gameId('rs:logs:2511'))!;
+        await player.click(logs.ref, 'Light');
+        await until(() => self().skills.firemaking.exp > before);
+        await time.advance(2);
+        expect((await player.look(2)).groundItems.some(({ id }) => id === gameId('rs:logs:2511'))).toBe(false);
     });
 
     it('answers what the player would hear again', async () => {

@@ -7,6 +7,8 @@ import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import type { WorldItem } from '@engine/world/items/world-item';
+import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import { ASHES_TICKS, canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
@@ -127,20 +129,43 @@ export const chopOak: objectInteractionActionHandler = async ({ player }) => {
     );
 };
 
-export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, usedSlot, usedWithSlot }) => {
-    if (!inTutorial(player)) {
-        return;
+const mayLightAt = (player: Player, tile: Position): boolean => {
+    if (canLightFireAt(player, tile)) {
+        return true;
     }
+    player.sendMessage(`You can't light a fire here.`);
+    return false;
+};
+
+/** A tinderbox on logs in the backpack: dropped where the player stands, then lit (Lost City's tut_light_logs_inv). */
+export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, usedSlot, usedWithSlot }) => {
     const tile = player.position.copy();
-    if (!canLightFireAt(player, tile)) {
-        player.sendMessage(`You can't light a fire here.`);
+    if (!inTutorial(player) || !mayLightAt(player, tile)) {
         return;
     }
     player.removeItem(usedItem.itemId === gameId(LOGS) ? usedSlot : usedWithSlot);
+    await burn(player, tile, () => player.instance.spawnWorldItem(gameId(LOGS), tile, { owner: player, expires: LOGS_LIE_TICKS }));
+};
+
+/** Logs that lie on the ground: Light, or a tinderbox used on them (Lost City's tut_light_logs_ground). */
+export const lightLogsOnGround = async (player: Player, logs: WorldItem): Promise<void> => {
+    const tile = new Position(logs.position.x, logs.position.y, logs.position.level);
+    if (!inTutorial(player) || !mayLightAt(player, tile)) {
+        return;
+    }
+    if (!player.inventory.has(TINDERBOX)) {
+        player.sendMessage('You need a tinderbox to light a fire.');
+        return;
+    }
+    await burn(player, tile, () => logs);
+};
+
+/** The fire itself, which on the island always catches: the logs are on the ground from the first strike. */
+const burn = async (player: Player, tile: Position, logsOnGround: () => WorldItem): Promise<void> => {
     await wait(player, 0);
     player.playAnimation(CREATE_FIRE);
     player.playSound(STRIKE);
-    const logs = player.instance.spawnWorldItem(gameId(LOGS), tile, { owner: player, expires: LOGS_LIE_TICKS });
+    const logs = logsOnGround();
     showInstruction(player, 'Please wait.', [
         '',
         `Your character is now attempting to light the fire.`,
