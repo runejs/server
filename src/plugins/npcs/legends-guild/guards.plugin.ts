@@ -169,7 +169,7 @@ const openGate = async ({ player, object }: ObjectInteractionAction): Promise<vo
 export default {
     pluginId: 'rs:legends_guild_guards',
     hooks: [
-        { type: 'npc_interaction', npcs: GUARDS, options: 'talk-to', walkTo: true, handler: talkToGuard },
+        { type: 'npc_interaction', npcs: GUARDS, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: talkToGuard },
         { type: 'object_interaction', objectIds: [GATES.left, GATES.right], options: 'open', walkTo: true, handler: openGate },
         {
             type: 'object_interaction',
