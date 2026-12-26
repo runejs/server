@@ -86,7 +86,7 @@
             "owner": "Monkey Madness",
             "objects": [4714, 4715, 4716, 4717, 4718, 4719, 4720, 4721, 4722, 4723, 4724, 4725, 4726, 4727, 4746]
         },
-        { "owner": "Haunted Mine", "objects": [4975] },
+        { "owner": "Haunted Mine (built)", "objects": [4975] },
         { "owner": "Creature of Fenkenstrain (recorded of 5166: 'It is a bookcase full of books.')", "objects": [5156, 5166] },
         { "owner": "Ghosts Ahoy", "objects": [5330] },
         { "owner": "The Golem (built)", "objects": [6292] },

@@ -6,6 +6,7 @@ import { areaContains } from '@engine/world/map/area';
 import { setDropRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { CARTS_LEVEL, cartsRun } from './carts';
+import { searchChiselCrate } from './chisel-crate';
 import { WOOL, cutCrystal, keyInLargeDoor, onCrystal, openLargeDoor, stringShard, throughDaythsDoor } from './crystals';
 import { DAYTH, daythIsBeaten, daythIsHit } from './dayth';
 import { dropFungus, pickFungus, takenFromTheMine } from './fungus';
@@ -36,6 +37,7 @@ const Thing = {
     daythsDoor: 4962,
     largeDoors: [4963, 4964],
     crystals: [4926, 4927, 4928],
+    chiselCrate: 4975,
 } as const;
 
 const refs = (ids: number | readonly number[]) => [ids].flat().map(id => `rs:object/${id}` as const);
@@ -141,6 +143,7 @@ export default {
         { type: 'combat_hit', npcs: DAYTH, targets: 'npc', handler: daythIsHit },
         { type: 'npc_defeat', npcs: DAYTH, handler: daythIsBeaten },
         // The crystals
+        click(Thing.chiselCrate, 'search', searchChiselCrate),
         click(Thing.largeDoors, 'open', openLargeDoor),
         { type: 'item_on_object', objectIds: refs(Thing.largeDoors), itemIds: CRYSTAL_KEY, walkTo: true, handler: keyInLargeDoor },
         click(Thing.crystals, 'cut', cutCrystal),
