@@ -49,6 +49,23 @@ describe('Shadow of the Storm', () => {
         walker.me.teleport(new Position(x, y, level));
         await walker.step(4);
     };
+    /** The temple's stairs, the door Dave guards and the room's portal are each out of sight of the next: on foot between them, as a player. */
+    const goesDown = async () => {
+        await walker.go(3491, 3091, 1);
+        await walker.climb('Climb-down');
+    };
+    const goesUp = async () => {
+        await walker.go(2721, 4887, 1);
+        await walker.climb('Climb-up');
+    };
+    const goesIn = async () => {
+        await walker.go(2721, 4909, 1);
+        await walker.use(/portal/i, 'Enter');
+    };
+    const goesOut = async () => {
+        await walker.go(2720, 4886, 1);
+        await walker.use('Portal', 'Enter');
+    };
     const chants = async (order: string[], quiet = 6): Promise<string[]> => {
         await walker.item(SIGIL, 'Chant');
         return walker.outcome([...order], quiet);
@@ -128,10 +145,11 @@ describe('Shadow of the Storm', () => {
     it(
         'has Evil Dave turn away whoever does not look evil, and whoever has a shining sword',
         async () => {
-            await walker.climb('Climb-down');
+            await goesDown();
+            await walker.go(2721, 4907, 1);
             const joins = ['I want to join your group.', "I'm evil!"];
             expect(said(await walker.talk('Evil Dave', [...joins]))).toContain("You don't look evil.");
-            await walker.use('Portal', 'Enter');
+            await goesIn();
             expect(walker.at.level).toBe(0);
             for (const key of ['rs:black_robe', 'rs:black_wizard_hat']) {
                 gives(key);
@@ -195,9 +213,9 @@ describe('Shadow of the Storm', () => {
     it(
         'has the golem tell of a kiln, and the book in the one of the four he means',
         async () => {
-            await walker.use('Portal', 'Enter');
+            await goesOut();
             expect([walker.at.x, walker.at.y, walker.at.level]).toEqual([2721, 4911, 0]);
-            await walker.climb('Climb-up');
+            await goesUp();
             await walker.talk(/clay golem/i, ['Did you see anything happen last night?']);
             expect(stage()).toBe(60);
             const kilns = [
@@ -208,7 +226,10 @@ describe('Shadow of the Storm', () => {
             ];
             const { kiln } = stateOf(walker.me);
             const wrong = (kiln + 1) % kilns.length;
-            const looksIn = ([x, y]: number[]) => walker.use(/kiln/i, 'Look-in', { near: { x, y } });
+            const looksIn = async ([x, y]: number[]) => {
+                await walker.go(x, y, 4);
+                return walker.use(/kiln/i, 'Look-in', { near: { x, y } });
+            };
             expect(said(await looksIn(kilns[wrong]))).toContain('sand and fragments of ancient golems.');
             expect(said(await looksIn(kilns[kiln]))).toContain('You find a book in the kiln.');
             expect(walker.count(BOOK)).toBe(1);
@@ -225,8 +246,8 @@ describe('Shadow of the Storm', () => {
         async () => {
             // The casting of it has a scene of its own
             gives(SIGIL);
-            await walker.climb('Climb-down');
-            await walker.use('Portal', 'Enter');
+            await goesDown();
+            await goesIn();
             const isStage: Record<number, number> = {};
             const notes = async (reached: number) => {
                 await waitsUntil(() => stage() >= reached);
@@ -292,7 +313,7 @@ describe('Shadow of the Storm', () => {
         'has Tanya die outside, and Dave go back once he has given away the sigil of Eric',
         async () => {
             journal.splice(0);
-            await walker.use('Portal', 'Enter');
+            await goesOut();
             await waitsUntil(() => stage() === 100);
             const [cries] = ticksOf(journal, 'sound', Sound.tanya);
             expect(ticksOf(journal, 'line', 'You see Tanya killed by ghosts!')).toEqual([cries + 7]);
@@ -313,7 +334,7 @@ describe('Shadow of the Storm', () => {
         async () => {
             gives('rs:strange_implement');
             journal.splice(0);
-            await walker.climb('Climb-up');
+            await goesUp();
             await waitsUntil(() => ticksOf(journal, 'line', 'You must fight your way against a sandstorm!').length === 1);
             expect(ticksOf(journal, 'sound', Sound.storm)).toHaveLength(1);
             expect(walker.me.interfaceState.screenOverlayWidget).toBe(296);
@@ -343,8 +364,8 @@ describe('Shadow of the Storm', () => {
     it(
         'summons the demon with the words the other way round, who kills Matthew',
         async () => {
-            await walker.climb('Climb-down');
-            await walker.use('Portal', 'Enter');
+            await goesDown();
+            await goesIn();
             expect(walker.me.interfaceState.screenOverlayWidget).toBeNull();
             expect(said(await walker.talk('Matthew', ['Yes.']))).toContain('*gulp*');
             expect(stage()).toBe(110);
@@ -387,7 +408,7 @@ describe('Shadow of the Storm', () => {
             expect(said(await walker.screen())).toContain('10,000 Strength XP');
             await walker.closeScreen();
             expect(golemStateOf(walker.me).clay).toBe(4);
-            await walker.use('Portal', 'Enter');
+            await goesOut();
             expect(walker.at.level).toBe(0);
         },
         PLAY,
