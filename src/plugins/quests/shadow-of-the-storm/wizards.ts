@@ -6,7 +6,7 @@ import { Mood } from '@plugins/quests/mesanim';
 import { stateOf as golemStateOf } from '@plugins/quests/the-golem/stages';
 import type { Room } from './room';
 import type { Name } from './scenes';
-import { MOULD, Stage, drawWords, isBetween, isDone, reach, stageOf, taughtWords } from './stages';
+import { MOULD, Stage, drawWords, isBetween, isDone, reach, sigilsOf, sigilsWanted, stageOf, taughtWords } from './stages';
 
 /**
  * Denath and his disciples in the throne room, but for Matthew. Their talks are Old School's transcript, where the recordings have not got
@@ -381,6 +381,13 @@ const lineOf = (player: Player, name: Name): DialogueTree | undefined => {
     return stageOf(player) >= Stage.demonDead || isDone(player) ? lines.after : undefined;
 };
 
+/**
+ * UNVERIFIED (CQ-110 g): that she is asked for the mould after Denath has gone too, by whoever has lost it and has not sigils enough: without it
+ * the quest could not go on. No source has anybody lose one.
+ */
+const lacksSigils = (player: Player): boolean =>
+    isBetween(player, Stage.denathGone, Stage.eightAgain) && !player.inventory.has(MOULD) && sigilsOf(player) < sigilsWanted(player);
+
 const treeOf = (player: Player, name: Name): DialogueTree | undefined => {
     if (name === 'denath') {
         return ofDenath(player);
@@ -388,6 +395,9 @@ const treeOf = (player: Player, name: Name): DialogueTree | undefined => {
     const before = { jennifer: ofJennifer(player), patrick: ofPatrick(player), eric: ofEric, tanya: ofTanya } as Partial<
         Record<Name, DialogueTree>
     >;
+    if (name === 'jennifer' && lacksSigils(player)) {
+        return [...(lineOf(player, name) ?? []), leadTo(() => [options => [...ofMould([leadTo(givesMould)]), `Never mind.`, []]])];
+    }
     return lineOf(player, name) ?? before[name];
 };
 

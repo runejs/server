@@ -141,6 +141,12 @@ export const missing = (player: Player): number => {
     return [dave === Dave.inRoom, badden === Priest.inRoom, reen === Priest.inRoom, golem === Golem.hasSigil].filter(is => !is).length;
 };
 
+/** Sigils still to be handed out, and the player's own: Dave has had Eric's from the first. */
+export const sigilsWanted = (player: Player): number => {
+    const { badden, reen, golem } = stateOf(player);
+    return [badden < Priest.walksOff, reen < Priest.walksOff, golem < Golem.hasSigil].filter(is => is).length + 1;
+};
+
 export const SILVERLIGHT = 'rs:silverlight';
 /** Silverlight stained black with a mushroom. */
 export const BLACK_SILVERLIGHT = 'rs:silverlight:6745';
