@@ -1,5 +1,5 @@
-import { gameId } from '@engine/config/item-keys';
 import type { QuestJournalHandler } from '@engine/config/quest-config';
+import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text';
 
