@@ -67,7 +67,18 @@ const grind =
     (grindable: (typeof data.grind)[number]) =>
     ({ player, usedItem, usedSlot, usedWithSlot }: ItemOnItemAction): void => {
         const slot = usedItem.itemId === gameId(grindable.item) ? usedSlot : usedWithSlot;
-        setSlot(player, slot, gameId(grindable.product));
+        const stack = player.inventory.items[slot];
+        if (stack && stack.amount > 1) {
+            // One of a stack, as karambwanji are: what it becomes wants a slot of its own
+            if (player.inventory.isFull()) {
+                player.sendMessage("You'll need to free up some inventory space before you can crush that.");
+                return;
+            }
+            player.inventory.set(slot, { itemId: stack.itemId, amount: stack.amount - 1 });
+            player.giveItem(grindable.product);
+        } else {
+            setSlot(player, slot, gameId(grindable.product));
+        }
         player.sendMessage(grindable.message);
         player.playAnimation(data.animations.grind);
         player.playSound(data.sound);

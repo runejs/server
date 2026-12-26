@@ -11,6 +11,7 @@ import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 import * as data from '../../../../data/config/firemaking.json';
+import type { Burnable } from './types';
 
 /** Lost City's 100 + random(100): how long a fire burns, in ticks. Recorded (OSRS), 9,000 of them burn 99 to 198. */
 const FIRE_MIN_TICKS = standsFor(100);
@@ -97,18 +98,33 @@ export const stepOffTheLogs = (player: Player): void => {
     }
 };
 
+/** What burns in a fire of its own, the bones of a jogre: its line, how long it burns, and what lies there after. */
+export const burnItsOwnWay = (
+    player: Player,
+    tile: Position,
+    { whatBurns, fire, ticks, leaves }: NonNullable<Burnable['burnsAs']>,
+): void => {
+    player.sendMessage(`The fire catches and the ${whatBurns} begin to burn.`);
+    burn(player, tile, fire, randomBetween(...ticks), { itemId: gameId(leaves.item), lies: leaves.ticks });
+};
+
+/** The fire, and in the tick after it is gone what is left of it, for everyone. */
+const burn = (player: Player, tile: Position, fireId: number, ticks: number, { itemId, lies }: { itemId: number; lies: number }): void => {
+    const fire: LandscapeObject = { objectId: fireId, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
+    player.playSound('rs:sound/fire_lit');
+    player.face(tile, false);
+    void player.instance.spawnTemporaryGameObject(fire, tile, ticks).then(async () => {
+        await schedule(1);
+        player.instance.spawnWorldItem({ itemId, amount: 1 }, tile, { expires: lies });
+    });
+};
+
 /**
  * The fire on the logs' tile, 'The fire catches and the logs begin to burn.' and fire_lit; it burns 99 to 198 ticks,
  * and leaves ashes for everyone the tick after, as recorded (OSRS, 215 fires), for 50 (Lost City's firemaking_success; the line and sound a tick after the step, as
  * recorded).
  */
 export const lightFire = (player: Player, tile: Position, fireId: number = objectIds.fire): void => {
-    const fire: LandscapeObject = { objectId: fireId, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
     player.sendMessage('The fire catches and the logs begin to burn.');
-    player.playSound('rs:sound/fire_lit');
-    player.face(tile, false);
-    void player.instance.spawnTemporaryGameObject(fire, tile, randomBetween(FIRE_MIN_TICKS, FIRE_MAX_TICKS)).then(async () => {
-        await schedule(1);
-        player.instance.spawnWorldItem({ itemId: gameId('rs:ashes'), amount: 1 }, tile, { expires: ASHES_TICKS });
-    });
+    burn(player, tile, fireId, randomBetween(FIRE_MIN_TICKS, FIRE_MAX_TICKS), { itemId: gameId('rs:ashes'), lies: ASHES_TICKS });
 };

@@ -23,4 +23,15 @@ export type Burnable = {
      * The fire it burns as, when not the ordinary one: coloured logs, which always catch at the first roll.
      */
     colouredFire?: number;
+
+    /**
+     * What is burnt instead of logs, and burns its own way: its fire, how long that burns, and what it leaves in the place of ashes.
+     */
+    burnsAs?: {
+        name: string;
+        whatBurns: string;
+        fire: number;
+        ticks: [least: number, most: number];
+        leaves: { item: string; ticks: number };
+    };
 };

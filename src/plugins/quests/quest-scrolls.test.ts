@@ -64,6 +64,13 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
+    'rs:tai_bwo_wannai_trio': [
+        "You have completed the 'Tai Bwo Wannai Trio' Quest!",
+        '2 Quest Points',
+        '2500 Attack & Strength XP',
+        '5000 Fishing XP',
+        '5000 Cooking XP',
+    ],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
     'rs:waterfall_quest': [
         'You have completed the Waterfall Quest!',
@@ -102,6 +109,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:scorpion_catcher': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
+    'rs:tai_bwo_wannai_trio': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
     'rs:witchs_potion': 400,

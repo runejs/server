@@ -461,7 +461,7 @@
             }
         },
         "karambwanji": {
-            "___unverified": "UNVERIFIED (MF-20, MF-21): 'You catch some karambwanji.' is Lost City 377's pattern; OSRS says 'You catch 14 Karambwanji.', from when the catch grew in 2018. What a player without the quest is told is not known, so nothing is said.",
+            "___unverified": "UNVERIFIED (MF-20, MF-21): 'You catch some karambwanji.' is Lost City 377's pattern; OSRS says 'You catch 14 Karambwanji.', from when the catch grew in 2018. What a player without Tai Bwo Wannai Trio is told is not known, so nothing is said (that quest's fishing.ts).",
             "tool": "rs:small_fishing_net",
             "level": 1,
             "fish": ["rs:raw_shrimp", "rs:raw_karambwanji"],
@@ -477,17 +477,13 @@
             ],
             "firstRoll": 4,
             "period": 6,
-            "animation": 621,
-            "quest": {
-                "id": "rs:tai_bwo_wannai_trio",
-                "stage": "started"
-            }
+            "animation": 621
         },
         "karambwan": {
             "___unverified": "UNVERIFIED (MF-19, MF-20, MF-22): the level's refusal is Lost City 377's sentence for the nets; a try every 5 ticks is its pace for a rod (the recordings are of Leagues, at a boosted 2). What a player without the quest is told is not known, so nothing is said.",
             "tool": "rs:karambwan_vessel:3159",
             "level": 65,
-            "tooLow": "You need at least 65 Fishing to catch these fish.",
+            "tooLow": "You need to be at least level 65 Fishing to catch Karambwan.",
             "fish": ["rs:raw_karambwan"],
             "start": [
                 {
@@ -499,10 +495,6 @@
             "firstRoll": 5,
             "period": 5,
             "animation": 1193,
-            "quest": {
-                "id": "rs:tai_bwo_wannai_trio",
-                "stage": "complete"
-            },
             "vessel": {
                 "loaded": "rs:karambwan_vessel:3159",
                 "empty": "rs:karambwan_vessel",
@@ -1293,7 +1285,8 @@
                 "fish": "karambwan"
             },
             "items": {
-                "rs:karambwan_vessel:3159": "karambwan"
+                "rs:karambwan_vessel:3159": "karambwan",
+                "rs:karambwan_vessel": "You need to load your vessel with a karambwanji to fish here."
             },
             "moves": ""
         },
@@ -1304,7 +1297,8 @@
                 "fish": "karambwan"
             },
             "items": {
-                "rs:karambwan_vessel:3159": "karambwan"
+                "rs:karambwan_vessel:3159": "karambwan",
+                "rs:karambwan_vessel": "You need to load your vessel with a karambwanji to fish here."
             },
             "moves": ""
         },
@@ -1315,7 +1309,8 @@
                 "fish": "karambwan"
             },
             "items": {
-                "rs:karambwan_vessel:3159": "karambwan"
+                "rs:karambwan_vessel:3159": "karambwan",
+                "rs:karambwan_vessel": "You need to load your vessel with a karambwanji to fish here."
             },
             "moves": ""
         },

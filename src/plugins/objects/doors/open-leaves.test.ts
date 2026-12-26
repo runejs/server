@@ -21,6 +21,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [9038, 9040],
         [9039, 9041],
     ],
+    'quests/tai-bwo-wannai-trio/village.ts': [[779, 780]],
     'npcs/al-kharid/shantay-pass.plugin.ts': [[2692, 1541]],
     'npcs/legends-guild/guards.plugin.ts': [
         [2391, 1562],

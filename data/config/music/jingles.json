@@ -55,6 +55,9 @@
         "154": "quest_complete_3",
         "171": "sailing_journey_short",
         "172": "sailing_journey",
+        "188": "tbwt_cooking",
+        "189": "tbwt_fishing",
+        "190": "tbwt_hunting",
         "193": "treasure_hunt_win"
     },
     "levelUp": {

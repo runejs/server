@@ -8,6 +8,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { SkillName } from '@engine/world/actor/skills';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { pickupRefused, staysWithPlayer } from '@plugins/items/item-rules';
@@ -175,6 +176,8 @@ const enchant =
 type SuperheatBar = { level: number; xp: number; ingredients: [string, number][]; missing?: string };
 const superheatBars = show.superheat.bars as unknown as Record<string, SuperheatBar>;
 const smeltsTo = show.superheat.smeltsTo as Record<string, string>;
+/** What the heat only changes: bones. */
+const heats = show.superheat.heats as unknown as Record<string, { to: string; skill: SkillName; xp: number } | undefined>;
 
 /**
  * Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP.
@@ -184,7 +187,7 @@ const smeltsTo = show.superheat.smeltsTo as Record<string, string>;
  */
 const superheat =
     (spell: UtilitySpell) =>
-    ({ player, item }: MagicOnItemAction): void => {
+    ({ player, item, itemSlot }: MagicOnItemAction): void => {
         backToSpellbook(player);
         if (!canCast(player, asCast(spell))) {
             return;
@@ -192,6 +195,14 @@ const superheat =
         const ore = keyOf(item.itemId);
         if (ore === show.superheat.elementalOre.item) {
             player.sendMessage(show.superheat.elementalOre.message);
+            return;
+        }
+        const heated = heats[ore];
+        if (heated) {
+            cast(player, spell, show.superheat.animation, show.superheat.graphic, show.superheat.sound);
+            player.inventory.set(itemSlot, { itemId: gameId(heated.to), amount: 1 });
+            player.skills.addExp(heated.skill, heated.xp);
+            pause(player, 1);
             return;
         }
         let barKey = smeltsTo[ore];

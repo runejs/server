@@ -101,6 +101,10 @@
                 "item": "rs:elemental_ore",
                 "message": "Even this spell is not hot enough to heat this item."
             },
+            "heats": {
+                "___source": "Lost City 289's tbwt_jogre_bones_superheat: Cooking experience, in the place of Smithing's.",
+                "rs:bones_jogre": { "to": "rs:burnt_jogre_bones", "skill": "cooking", "xp": 25 }
+            },
             "smeltsTo": {
                 "rs:copper_ore": "rs:bronze_bar",
                 "rs:tin_ore": "rs:bronze_bar",

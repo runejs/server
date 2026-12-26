@@ -4,7 +4,7 @@ import { QueueType } from '@engine/world/actor/tick-queue';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
 import { statRandom } from '@engine/world/skill-util/stat-random';
-import { lightFire, stepOffTheLogs } from './light-fire';
+import { burnItsOwnWay, lightFire, stepOffTheLogs } from './light-fire';
 import type { Burnable } from './types';
 
 /** human_createfire, with tinderbox_strike: each attempt at the logs. */
@@ -52,7 +52,7 @@ export const attemptToLight = async (player: Player, log: WorldItem, burnable: B
     const tile = new Position(log.position.x, log.position.y, log.position.level);
     if ((nextRoll.get(player) ?? -1) < activeWorld.currentTick) {
         strike(player);
-        player.sendMessage('You attempt to light the logs.');
+        player.sendMessage(`You attempt to light the ${burnable.burnsAs?.name ?? 'logs'}.`);
         nextRoll.set(player, activeWorld.currentTick + FIRST_ROLL_TICKS);
     }
     for (;;) {
@@ -75,5 +75,9 @@ export const attemptToLight = async (player: Player, log: WorldItem, burnable: B
     stepOffTheLogs(player);
     await activeWorld.ticks(1);
     player.skills.addExp('firemaking', burnable.experienceGained);
-    lightFire(player, tile, burnable.colouredFire);
+    if (burnable.burnsAs) {
+        burnItsOwnWay(player, tile, burnable.burnsAs);
+    } else {
+        lightFire(player, tile, burnable.colouredFire);
+    }
 };
