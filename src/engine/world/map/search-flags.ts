@@ -1,6 +1,7 @@
 import { activeWorld } from '@engine/world';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import { type SearchMemory, searchMemory } from './search-memory';
 
 /** The highest map level; a level above it does not exist. */
 const TOP_LEVEL = 3;
@@ -45,10 +46,12 @@ export class SearchFlags {
         private readonly lowestY: number,
         private readonly size: number,
         private readonly level: number,
+        memory: SearchMemory = searchMemory(size),
     ) {
-        this.onLevel = new Int32Array(size * size);
-        this.asCorner = new Int32Array(size * size);
-        this.read = new Uint8Array(size * size);
+        this.onLevel = memory.onLevel;
+        this.asCorner = memory.asCorner;
+        this.read = memory.read;
+        this.read.fill(0, 0, size * size);
     }
 
     /** Whether a step may enter the tile on the walker's level, as tested against `mask`. */
