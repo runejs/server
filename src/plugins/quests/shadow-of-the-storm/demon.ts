@@ -84,7 +84,8 @@ const pulls = async (demon: Npc, player: Player): Promise<void> => {
     // Within the room: his doing, and no way out of it
     player.teleport(new Position(x + PULLED_TO.x, y + PULLED_TO.y, level), false, true);
     player.playGraphics({ id: PULL.arrivesWith.graphic, height: 0, delay: 0 });
-    sounds(player.position, PULL.arrivesWith.sound);
+    // From where he stands (572 t1388)
+    sounds(demon.position, PULL.arrivesWith.sound);
 };
 
 /**

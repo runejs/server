@@ -75,6 +75,21 @@ describe('Shadow of the Storm', () => {
         return walker.outcome([...order], quiet);
     };
     const said = (lines: string[]): string => lines.join(' / ');
+    /** The ticks in which the magic circle is put down and taken away, from now on. */
+    const watchesCircle = (): number[] => {
+        const seen: number[] = [];
+        const { instance } = walker.me;
+        for (const name of ['spawnGameObject', 'despawnGameObject'] as const) {
+            const method = instance[name].bind(instance);
+            instance[name] = (object: Parameters<typeof method>[0]) => {
+                if (object.objectId === 10252) {
+                    seen.push(now());
+                }
+                return method(object);
+            };
+        }
+        return seen;
+    };
     const waitsUntil = async (isSo: () => boolean, ticks = 60) => {
         for (let tick = 0; tick < ticks && !isSo(); tick++) {
             await walker.step();
@@ -288,6 +303,7 @@ describe('Shadow of the Storm', () => {
             expect([stage(), walker.me.camera.active]).toEqual([80, false]);
             cameras.splice(0);
             journal.splice(0);
+            const drawn = watchesCircle();
             const talk = await chants(words(true), 14);
             for (const line of [
                 'A magic circle appears in the floor...',
@@ -307,6 +323,7 @@ describe('Shadow of the Storm', () => {
             const fifth = cameras.filter(({ base }) => base === 1).filter(({ tick }) => tick < circle)[4];
             expect([circle - fifth.tick, fifth.at]).toEqual([6, [2722, 4907, 800]]);
             expect(boom).toBeGreaterThan(circle + 11);
+            expect(drawn).toEqual([circle, circle + 9]);
             expect([stage(), await part(26, 2), walker.me.camera.active]).toEqual([90, 1, false]);
             await walker.take(SIGIL);
             await walker.step(2);
@@ -382,6 +399,7 @@ describe('Shadow of the Storm', () => {
             await walker.item(BLACK, 'Wield');
             await walker.step(2);
             journal.splice(0);
+            const drawn = watchesCircle();
             const talk = await chants(words(false), 1);
             for (const line of [
                 'Agrith Naar Matthew!',
@@ -395,6 +413,7 @@ describe('Shadow of the Storm', () => {
             }
             const [circle] = ticksOf(journal, 'sound', Sound.circle);
             expect(ticksOf(journal, 'sound', Sound.demonComes)).toEqual([circle + 3]);
+            expect(drawn).toEqual([circle, circle + 9]);
             expect(stage()).toBe(120);
         },
         PLAY,

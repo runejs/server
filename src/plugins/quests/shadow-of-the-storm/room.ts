@@ -9,7 +9,7 @@ import type { Direction } from '@engine/world/direction';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
-import { CIRCLE, CLOSING_PORTAL, LOOKS, type Name, PORTAL } from './scenes';
+import { CIRCLE, CIRCLE_LIES, CLOSING_PORTAL, LOOKS, type Name, PORTAL } from './scenes';
 import { SIGIL } from './stages';
 import { walksBy } from './steps';
 
@@ -140,7 +140,10 @@ export class Room {
 
     public drawCircle(): void {
         const { id, at } = CIRCLE;
-        this.arena.instance.spawnGameObject({ objectId: id, ...at, level: LEVEL, type: 10, orientation: 0 });
+        const { instance } = this.arena;
+        const circle: LandscapeObject = { objectId: id, ...at, level: LEVEL, type: 10, orientation: 0 };
+        instance.spawnGameObject(circle);
+        void activeWorld.ticks(CIRCLE_LIES).then(() => this.isOpen && instance.despawnGameObject(circle));
     }
 
     /** The portal as it closes, and the open one once more when the demon has come through. */

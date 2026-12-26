@@ -228,7 +228,7 @@ shout and turn at once. A step must do at least one thing, and may only use one 
 | `forced`    | `true`                                      | only with `walk` or `run` | Take every step as given, through walls, doors and tiles the map refuses, and never put the actor on the last tile: Lost City's `~forcemove`, which "doesnt respect clipping" (content-377 skill_agility/scripts/agility.rs2:123-128). |
 | `cutShort`  | `true`                                      | only with `walk` or `run` | The walk may still be going when the cutscene ends: an actor who runs off while the last words are read, which a quick reader cuts short. |
 | `face`      | Tile or actor reference                     |        | Turn to a tile, or to an actor or the player. |
-| `anim`      | integer or `null`                           | 0 to 65534 | Play an animation (sequence) id; `null` stops the one playing. |
+| `anim`      | integer, `{ id, delay }` or `null`          | `id` 0 to 65534, `delay` 0 to 255 | Play an animation (sequence) id, with `delay` so many client cycles (20 ms) into the tick; `null` stops the one playing. |
 | `gfx`       | `{ id, height?, delay? }`                   | `id` 0 to 65534; `height` and `delay` 0 to 65535, default 0 | A spot animation on the actor. |
 | `hit`       | `{ damage, left, of }`                      | `damage` 0 to 255; `left` 0 or more, not above `of` | A hit splat and the bar over the actor's head, `left` of `of` full, for show: nobody loses hitpoints. |
 | `say`       | string                                      | 1 to 80 characters | Words over the actor's head. The player's own line also shows in their chatbox. |

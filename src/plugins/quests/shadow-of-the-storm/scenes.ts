@@ -44,7 +44,8 @@ export const intoThroneRoom: Cutscene = Cutscene.parse({
 });
 
 const CHANTS_END = { anim: 2880, sound: 1315, heard: 5, glow: 480 };
-export const GOLEM_CHANTS_END = 2885;
+/** He is a little behind the others (572 t1360). */
+const GOLEM_CHANTS_END = { id: 2885, delay: 2 };
 
 /** The end of a ritual, on the third tick after the last word: the seven raise their arms once more in a glow. */
 export const armsRise = (tick: number, names: readonly string[], places: Record<string, { x: number; y: number }>): Step[] => [
@@ -58,6 +59,8 @@ export const armsRise = (tick: number, names: readonly string[], places: Record<
 export const PORTAL = { id: 6282, at: { x: 2719, y: 4883 } };
 export const CLOSING_PORTAL = 10251;
 export const CIRCLE = { id: 10252, at: { x: 2719, y: 4899 } };
+/** So long it lies there, all four times it is on record, whatever is read meanwhile (572 t1150 to 1159 and t1360 to 1369, 3333 t2095 and t2455). */
+export const CIRCLE_LIES = 9;
 const CIRCLE_SOUND = 1313;
 export const COMES_OR_GOES = 482;
 
@@ -105,7 +108,7 @@ const putDown = (tick: number, names: readonly string[]): Step[] =>
 
 const says = (actor: string, emote: string, text: string) => ({ at: 14, dialogue: [{ who: 'npc', actor, emote, text }] });
 
-/** In which tick of it the circle is drawn, Denath's sigil falls, and the portal begins to close: all of it stays when it is over. */
+/** In which tick of it the circle is drawn, Denath's sigil falls, and the portal begins to close; sigil and portal stay so when it is over. */
 export const CIRCLE_DRAWN = 3;
 export const DENATH_IS_GONE = 12;
 export const PORTAL_CLOSES = 16;
@@ -263,6 +266,9 @@ export const demonComes: Cutscene = Cutscene.parse({
     fade: false,
 });
 
+/** The blast lands late in its tick, and he falls with it (572 t1371, 3333 t2465). */
+const AS_IT_LANDS = 30;
+
 /** Matthew dies, and the player owns up: 572 t1370 to 1385. The fight begins in the tick the demon's last words are clicked away. */
 export const matthewDies: Cutscene = Cutscene.parse({
     id: 'storm_matthew_dies',
@@ -289,7 +295,7 @@ export const matthewDies: Cutscene = Cutscene.parse({
             },
         },
         { at: 0, sound: { id: 155 } },
-        { at: 1, actor: 'matthew', say: 'Aaaargh!', anim: 836, gfx: { id: 131, height: 124 } },
+        { at: 1, actor: 'matthew', say: 'Aaaargh!', anim: { id: 836, delay: AS_IT_LANDS }, gfx: { id: 131, height: 124 } },
         { at: 1, sound: { id: 156 } },
         { at: 1, sound: { id: 398 } },
         { at: 1, dialogue: [{ who: 'npc', actor: 'matthew', emote: 'SHOCKED', text: 'Aaaargh!', continue: false }] },
