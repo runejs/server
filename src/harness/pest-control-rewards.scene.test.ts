@@ -9,6 +9,7 @@ import { Conversation } from './util/conversation';
 /** A Void Knight's rewards for commendation points, off the cache's screen: training, his order's top, a pack, and what he refuses. */
 describe("the Void Knights' rewards", () => {
     const SCREEN = 267;
+    const WALK_TICKS = 12;
     const Child = { CONFIRM: 122, STRENGTH: 111, STRENGTH_HUNDRED: 156, TOP: 134, MINERALS: 153 };
 
     let scene: Scene;
@@ -23,7 +24,10 @@ describe("the Void Knights' rewards", () => {
         self().teleport(new Position(knight.position.x, knight.position.y));
         await time.advance(3);
         await player.click(`npc:${knight.worldIndex}`, 'Exchange');
-        await time.advance(3);
+        // He strolls, and has to be walked up to
+        for (let tick = 0; tick < WALK_TICKS && (await player.look(0)).interfaces.screen !== SCREEN; tick++) {
+            await time.advance(1);
+        }
         for (const id of [child, Child.CONFIRM]) {
             await player.click(`widget:${(SCREEN << 16) | id}`);
             await time.advance(2);
