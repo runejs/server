@@ -56,9 +56,6 @@
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
     },
-    "freeze: Pest Control": {
-        "41_41 Void Knights' Outpost": ["object 14367","rs:banker","rs:squire:3796","rs:squire:3798","rs:squire:3799","rs:warrior:1318"]
-    },
     "freeze: Temple Trekking": {
         "32_78": ["rs:zombie:3622"]
     },
@@ -82,6 +79,7 @@
         "45_73 Burthorpe": ["object 1281","rs:bartender:739","rs:soldier"]
     },
     "not traced: nobody has found out what leads there": {
+        "41_41 beside the Void Knights' Outpost": ["rs:warrior:1318"],
         "30_83": ["object 3863"],
         "36_150": ["object 4008"],
         "36_161": ["object 16998","object 16999","object 17000","object 17001","object 17002","object 17003","object 17004","object 17005","object 17006"],

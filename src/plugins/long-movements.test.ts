@@ -21,6 +21,7 @@ const ARENA_WAY = 'the next piece of the way across, and the last or the fall af
 const MAZE_OUT = 'putOut (maze-run.ts), whatever has them thrown out';
 const CUTSCENE = "a cutscene's actor, who goes with it";
 const STANCE = 'not played: a stance, taken back at the end of the ride';
+const UP_FROM_THE_BOARD = 'the match (standUp), however it ends: won, drawn, resigned, the window closed, carried off';
 const NOT_ON_A_PLAYER = 'an NPC or an object plays it';
 
 const ENDS: Record<string, Record<number, string>> = {
@@ -29,6 +30,12 @@ const ENDS: Record<string, Record<number, string>> = {
     'plugins/combat/core/death.ts': { 836: 'player-death.plugin.ts, as they stand again' },
     'plugins/combat/wall-beast.plugin.ts': { 1810: 'its letting go, three ticks on' },
     'plugins/items/toys.plugin.ts': { 1902: 'spun again, put down or fallen, two ticks on' },
+    'plugins/minigames/games-room/match.ts': {
+        1351: UP_FROM_THE_BOARD,
+        1352: UP_FROM_THE_BOARD,
+        1353: UP_FROM_THE_BOARD,
+        1354: UP_FROM_THE_BOARD,
+    },
     'plugins/minigames/rogues-maze/maze-traps.ts': { 1113: MAZE_OUT, 2239: MAZE_OUT, 2241: MAZE_OUT, 2242: MAZE_OUT },
     'plugins/minigames/rogues-maze/maze-ways.plugin.ts': {
         1117: ARENA_WAY,
