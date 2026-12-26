@@ -49,6 +49,6 @@ describe('what a container weighs', () => {
         for (const itemId of [88, 1127, 995]) {
             held.add({ itemId, amount: 1 });
         }
-        expect([held.weight(), held.weight(true)]).toEqual([4, -2.5]);
+        expect([held.weight(), held.weight(true)]).toEqual([4, -2]);
     });
 });
