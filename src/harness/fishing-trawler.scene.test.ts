@@ -270,6 +270,8 @@ describe('a trip on the Fishing Trawler', () => {
         // Swimming is a tile a tick, for one who runs everywhere else too
         self().settings.runEnabled = true;
         self().setRunEnergy(FULL_RUN_ENERGY);
+        // The client has the water before it by then
+        await time.advance(3);
         const { x, y } = self().position;
         await player.walkTo(x - 4, y);
         const swum: number[] = [];
@@ -305,7 +307,8 @@ describe('a trip on the Fishing Trawler', () => {
             expect((await player.map(4)).reachableTiles).toBeGreaterThan(20);
         };
         const sails = async (): Promise<void> => {
-            await until('the boat to be free', () => Trip.underWay === null, 10);
+            // Nobody is counted before the clock of a trip runs, so an empty boat is free after the first five ticks of it
+            await until('the boat to be free', () => Trip.underWay === null, 45);
             await toThePlank();
             await nearest(Id.plank, 'Cross');
             await until('the boat to sail', () => Trip.underWay !== null, 130);
