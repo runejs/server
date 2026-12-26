@@ -16,13 +16,13 @@ import { atFeet, fillPack } from './util/full-pack';
  */
 describe('The Golem, cut short', () => {
     const QUEST = 'rs:the_golem';
+    const GOLEM = 'rs:unnamed_1907';
     const VARP = 437;
     const CONTINUE = 'Click here to continue';
     const INVENTORY_TAB = 3;
     const PLAY = 600_000;
     type Tile = { x: number; y: number; level?: number };
 
-    const BY_GOLEM: Tile = { x: 3486, y: 3092 };
     const BY_BOOKCASE: Tile = { x: 3365, y: 3333 };
     const BOOKCASE: Tile = { x: 3366, y: 3332 };
     const BY_CURATOR: Tile = { x: 3257, y: 3448 };
@@ -71,6 +71,23 @@ describe('The Golem, cut short', () => {
     const puts = async (who: Player, { x, y, level = 0 }: Tile) => {
         who.teleport(new Position(x, y, level));
         await time.advance(3);
+    };
+    /** Puts somebody beside the golem, who strolls about, and has him stay there. */
+    const besidesGolem = async (who: Player) => {
+        const npc = scene.world.npcList.find(each => each?.exists && each.key === GOLEM)!;
+        npc.haltRandomMovement();
+        npc.walkingQueue.clear();
+        const { position, pathfinding } = npc;
+        const taken = [them(), hero.player].filter(each => each !== who).map(each => each.position);
+        const beside = [
+            [0, 1],
+            [-1, 0],
+            [1, 0],
+            [0, -1],
+        ]
+            .map(([dx, dy]) => new Position(position.x + dx, position.y + dy, position.level))
+            .find(tile => pathfinding.canMoveTo(position, tile) && !taken.some(each => each.equals(tile)))!;
+        await puts(who, beside);
     };
     const stands =
         ({ x, y }: Tile) =>
@@ -182,7 +199,7 @@ describe('The Golem, cut short', () => {
         async () => {
             set(1, { trail: 1, clay: 3 });
             carry('rs:soft_clay');
-            await puts(hero.player, BY_GOLEM);
+            await besidesGolem(hero.player);
             await uses('rs:soft_clay', isGolem);
             await readsTo('Damage repaired...');
             await leavesAndComesBack();
@@ -190,7 +207,7 @@ describe('The Golem, cut short', () => {
 
             set(7, OPENED);
             carry('rs:strange_implement', 'rs:golem_program');
-            await puts(hero.player, BY_GOLEM);
+            await besidesGolem(hero.player);
             await uses('rs:strange_implement', isGolem);
             await time.advance(2);
             expect((await varpOf()) & (1 << 15)).not.toBe(0);
@@ -207,7 +224,7 @@ describe('The Golem, cut short', () => {
         async () => {
             set(6, OPENED);
             carry();
-            await puts(hero.player, BY_GOLEM);
+            await besidesGolem(hero.player);
             await hero.clicks('Talk-to', isGolem);
             await readsTo('The demon must be defeated...');
             await walksOff();
@@ -298,6 +315,7 @@ describe('The Golem, cut short', () => {
                 await hero.clicks('Pickpocket', ({ type, name }) => type === 'npc' && name === 'Curator');
                 await readsTo('You steal a tiny key.');
                 expect(held('rs:display_cabinet_key')).toBe(1);
+                await readsOut(1);
             }
             // The words for his skull, and all it takes to write them
             set(7, OPENED);
@@ -322,8 +340,8 @@ describe('The Golem, cut short', () => {
             set(1, { trail: 1, clay: 1 });
             set(2, { trail: 1, clay: 4 }, them());
             carry('rs:soft_clay');
-            await puts(hero.player, BY_GOLEM);
-            await puts(them(), { x: 3486, y: 3093 });
+            await besidesGolem(hero.player);
+            await besidesGolem(them());
             expect([(await sees(hero.channel, isGolem)).name, (await sees(other, isGolem)).name]).toEqual([
                 'Broken clay golem',
                 'Clay golem',
