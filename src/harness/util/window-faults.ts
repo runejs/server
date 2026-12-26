@@ -169,6 +169,15 @@ export const windowFaults = (): { left: string[]; lost: string[] } => ({
     lost: [...lost],
 });
 
+/** The packets that open a window or shut one: 180 shuts all, 185 a dialogue, 56 an overlay, the others open one. */
+const OF_WINDOWS = new Set([56, 84, 118, 180, 185, 195, 208, 237]);
+
+/** Whether the server has still to send the client something of its windows, as when a blow or a click shuts one after the tick's post has gone. */
+const hasToTell = (state: InterfaceState): boolean => {
+    const unsent: Buffer[] = state['player'].outgoingPackets['packetQueue'] ?? [];
+    return unsent.some(([opcode]) => OF_WINDOWS.has(opcode));
+};
+
 const shutOne = (before: Windows | null, now: Windows): boolean =>
     !!before && (Object.keys(now) as Place[]).some(place => before[place] !== null && now[place] === null);
 
@@ -186,6 +195,14 @@ export class WindowWatch {
     public async afterTick(state: InterfaceState | null): Promise<void> {
         const cleared = state && clearedBetweenTicks.delete(state['player'].outgoingPackets);
         const now = state && serverWindows(state);
+        if (now && hasToTell(state)) {
+            // The client cannot know yet, though the server's books be as before: opened and shut between two looks
+            this.before = now;
+            this.still = 0;
+            this.standing = [];
+            this.missing = [];
+            return;
+        }
         if (!now || !this.isAsBefore(now)) {
             const isShut = now && shutOne(this.before, now);
             this.before = now;
@@ -213,7 +230,7 @@ export class WindowWatch {
      */
     public async atTheEnd(state: InterfaceState | null): Promise<void> {
         const now = state && serverWindows(state);
-        if (now && this.still >= STILL_FOR && this.isAsBefore(now)) {
+        if (now && !hasToTell(state) && this.still >= STILL_FOR && this.isAsBefore(now)) {
             (await this.compare(now)).left.forEach(window => left.add(window));
         }
     }
