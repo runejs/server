@@ -1,10 +1,9 @@
-import type { AreaEnterAction } from '@engine/action/pipe/area-enter.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
-import { isFree } from '@plugins/random-events/core/events';
+import { placeTimer } from '@plugins/world/place-timer';
 import { Sound, fallDamage, hurt, keepsFooting, onObstacle, tick, walkOver, walkOverTo } from './obstacles';
 import { GOING_UNDER, SWIMMING, WATERSPLASH } from './shortcut-moves';
 
@@ -75,47 +74,21 @@ const fallsIn = (player: Player): Promise<void> =>
         }
     });
 
-/** The look at each player near the bridge that is now waited for: one who leaves and comes back starts anew. */
-const looks = new WeakMap<Player, symbol>();
-
-const comesNear = async (player: Player): Promise<void> => {
-    const look = Symbol();
-    looks.set(player, look);
-    const isNear = (): boolean => looks.get(player) === look && player.inWorld && areaContains(NEAR_THE_BRIDGE, player.position);
-
-    let wait = FIRST_LOOK;
-    while (isNear()) {
-        await waitFor(wait, isNear);
-        // Lost City's timers wait for whatever holds the player
-        while (isNear() && !isFree(player)) {
-            await tick();
-        }
-        if (!isNear()) {
-            return;
-        }
-        wait = EACH_LOOK;
-        if (!areaContains(BRIDGE, player.position)) {
-            continue;
-        }
-        if (!keepsFooting(player, FOOTING.low, FOOTING.high)) {
-            await fallsIn(player);
-            return;
-        }
-        player.sendMessage('You manage to keep your balance on the bridge.');
-        player.skills.addExp('agility', BALANCE_XP);
+/** Whether whoever is on the bridge now keeps their balance. */
+const crosses = async (player: Player): Promise<number | null> => {
+    if (!areaContains(BRIDGE, player.position)) {
+        return EACH_LOOK;
     }
-};
-
-const waitFor = async (ticks: number, isStill: () => boolean): Promise<void> => {
-    for (let waited = 0; waited < ticks && isStill(); waited++) {
-        await tick();
+    if (!keepsFooting(player, FOOTING.low, FOOTING.high)) {
+        await fallsIn(player);
+        return null;
     }
+    player.sendMessage('You manage to keep your balance on the bridge.');
+    player.skills.addExp('agility', BALANCE_XP);
+    return EACH_LOOK;
 };
 
 export default {
     pluginId: 'rs:cairn_isle_bridge',
-    hooks: [
-        { type: 'area_enter', areas: NEAR_THE_BRIDGE, handler: ({ player }: AreaEnterAction) => void comesNear(player) },
-        { type: 'player_init', handler: ({ player }: { player: Player }) => void comesNear(player) },
-    ],
+    hooks: placeTimer({ from: NEAR_THE_BRIDGE, first: FIRST_LOOK, comes: crosses }),
 } as ContentPlugin;
