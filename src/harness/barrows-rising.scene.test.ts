@@ -108,10 +108,10 @@ describe('what comes up beside a player in the Barrows', () => {
             expect([1, 2]).toContain(away);
             expect(struckAfter).toBe(3);
             if (brother === 'karil') {
-                // As every bolt recorded in OSRS up to May 2025: 13,493
+                // As every bolt recorded in OSRS up to May 2025, 13,493: 38 and 36, of which the client makes four times as much
                 expect(seen.find(({ type, gfxId }) => type === 'message.CreateProjectile' && gfxId === BOLT)).toMatchObject({
-                    startHeight: 38,
-                    endHeight: 36,
+                    startHeight: 152,
+                    endHeight: 144,
                 });
             }
         },
