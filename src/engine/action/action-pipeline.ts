@@ -1,4 +1,4 @@
-import { type ActionHook, PASS } from '@engine/action/hook/action-hook';
+import { type ActionHook, PASS, tellInTurn } from '@engine/action/hook/action-hook';
 import type { Actor } from '@engine/world/actor/actor';
 import { logger } from '@runejs/common';
 
@@ -129,6 +129,12 @@ export class ActionPipeline {
 
         for (const hook of runnableHooks.hooks) {
             if (!hook?.handler) {
+                continue;
+            }
+
+            // One of several that all hear of it: its fault is its own
+            if (hook.multi && !hook.mayPass) {
+                await tellInTurn([hook], runnableHooks.action);
                 continue;
             }
 

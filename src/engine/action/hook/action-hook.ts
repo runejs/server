@@ -1,6 +1,7 @@
 import type { ActionType } from '@engine/action/action-pipeline';
 import type { QuestKey } from '@engine/config/quest-config';
 import { actionHookMap } from '@engine/plugins/loader';
+import { logger } from '@runejs/common';
 
 /**
  * Defines a quest requirement for an action hook.
@@ -27,6 +28,8 @@ export interface ActionHook<A = any, H = any> {
     questRequirement?: QuestRequirement;
     // [optional] The action function to be performed
     handler?: H;
+    /** The plugin the hook is from, as the loader writes it down: whom an error is blamed on. */
+    plugin?: string;
     /**
      * The hook may hand the action on: if its handler returns (or resolves to) {@link PASS}, the next matching hook
      * answers instead, in the pipeline's order (quest-gated first, then by descending `priority`). A spade's dig at
@@ -72,6 +75,42 @@ export const runHooks = <A>(hooks: ActionHook<A, (action: A) => unknown>[], acti
         }
     };
     return [...hooks.slice(0, first).map(hook => hook.handler?.(action)), rest()];
+};
+
+/** A delay or a queue ends with a word, or with nothing, for one who has left or moved on: that is no fault. */
+const blame = ({ type, plugin }: ActionHook, error: unknown): void => {
+    if (error && typeof error !== 'string') {
+        logger.error(`Error handling action ${type} in ${plugin ?? 'a plugin nobody named'}`);
+        logger.error(error);
+    }
+};
+
+/**
+ * Tells every hook of something that all of them hear of (a login, an NPC that comes into the world), in this very turn and without waiting for any. Each is by
+ * itself: a fault in one is logged with its plugin's name, and costs nobody the others.
+ */
+export const tellEach = <A>(hooks: ActionHook<A, (action: A) => unknown>[], action: A): void => {
+    for (const hook of hooks) {
+        try {
+            const answer = hook.handler?.(action);
+            if (answer instanceof Promise) {
+                answer.catch(error => blame(hook, error));
+            }
+        } catch (error) {
+            blame(hook, error);
+        }
+    }
+};
+
+/** The same, but each only once the one before it is done (a blow, a death). */
+export const tellInTurn = async <A>(hooks: ActionHook<A, (action: A) => unknown>[], action: A): Promise<void> => {
+    for (const hook of hooks) {
+        try {
+            await hook.handler?.(action);
+        } catch (error) {
+            blame(hook, error);
+        }
+    }
 };
 
 /**

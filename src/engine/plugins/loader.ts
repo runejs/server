@@ -1,11 +1,11 @@
+import { join } from 'path';
 import type { ActionType } from '@engine/action/action-pipeline';
 import { type ActionHook, sortActionHooks } from '@engine/action/hook/action-hook';
-import { join } from 'path';
 import { activeMods } from '@engine/config/config-handler';
 import { loadPluginFiles } from '@engine/plugins/content-plugin';
-import { serverConfig } from '@server/game/game-server';
 import { Quest } from '@engine/world/actor/player/quest';
 import { logger } from '@runejs/common';
+import { serverConfig } from '@server/game/game-server';
 
 /**
  * A type for describing the plugin action hook map.
@@ -41,6 +41,11 @@ export async function loadPlugins(): Promise<void> {
         serverConfig?.modsBuildDir || join('dist', 'mods'),
     );
 
+    for (const { pluginId, hooks } of plugins ?? []) {
+        for (const hook of hooks ?? []) {
+            hook.plugin = pluginId;
+        }
+    }
     const pluginActionHookList = plugins?.filter(plugin => !!plugin?.hooks)?.map(plugin => plugin.hooks);
 
     if (pluginActionHookList && pluginActionHookList.length !== 0) {

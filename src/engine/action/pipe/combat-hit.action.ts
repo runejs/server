@@ -1,6 +1,6 @@
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, tellInTurn } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
 import type { AttackType, CombatType, Stance } from '@engine/action/pipe/combat-modifier.action';
 import type { Actor, ActorType } from '@engine/world/actor/actor';
@@ -87,9 +87,7 @@ const combatHitActionPipe = async (action: CombatHitAction): Promise<void> => {
             (player === null || questHookFilter(player, hook)),
     );
 
-    for (const hook of hooks) {
-        await hook.handler?.(action);
-    }
+    await tellInTurn(hooks, action);
 };
 
 /**

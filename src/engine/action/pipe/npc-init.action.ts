@@ -1,6 +1,6 @@
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, tellEach } from '@engine/action/hook/action-hook';
 import { stringHookFilter } from '@engine/action/hook/hook-filters';
 import type { Npc } from '@engine/world/actor/npc';
 
@@ -33,13 +33,7 @@ const npcInitActionPipe = ({ npc }: NpcInitAction): void => {
     const actionHooks = getActionHooks<NpcInitActionHook>('npc_init').filter(
         plugin => !plugin.npcs || stringHookFilter(plugin.npcs, npc.key),
     );
-    actionHooks.forEach(actionHook => {
-        if (!actionHook.handler) {
-            return;
-        }
-
-        actionHook.handler({ npc });
-    });
+    tellEach(actionHooks, { npc });
 };
 
 /**

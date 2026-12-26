@@ -1,6 +1,6 @@
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, tellInTurn } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
 import type { NpcDeathAction } from '@engine/action/pipe/npc-death.action';
 import { isPlayer } from '@engine/world/actor/util';
@@ -29,9 +29,7 @@ const npcDyingActionPipe = async (action: NpcDyingAction): Promise<void> => {
             (!hook.npcs || stringHookFilter(hook.npcs, npc.key)) && (killer === null || !isPlayer(killer) || questHookFilter(killer, hook)),
     );
 
-    for (const hook of hooks) {
-        await hook.handler?.(action);
-    }
+    await tellInTurn(hooks, action);
 };
 
 /**
