@@ -208,12 +208,25 @@ describe('a trip on the Fishing Trawler', () => {
         await nearest(Id.catch, 'Inspect');
         await until('the catch', async () => (await screen()).screen === CATCH);
         expect(self().skills.fishing.exp - exp).toBe(46 * fish);
-        const places = Object.values((await player.interfaces()).widgets)
-            .flat()
-            .find(widget => widget?.id === (CATCH << 16) + 75)!;
-        await player.menuPick(places.x + 16, places.y + 16, 'Withdraw 1');
+        const fromTheNet = async (option: string): Promise<void> => {
+            const places = Object.values((await player.interfaces()).widgets)
+                .flat()
+                .find(widget => widget?.id === (CATCH << 16) + 75)!;
+            await player.menuPick(places.x + 16, places.y + 16, option);
+        };
+        expect(fish).toBeGreaterThan(2);
+        await fromTheNet('Withdraw 1');
         await until('a manta ray', () => held('rs:raw_manta_ray') === 1);
-        await player.click(`widget:${(CATCH << 16) | 77}`);
+        // As many as the pack holds; what is left in the net is gone with the window
+        self().inventory.items.forEach(
+            (item, slot) => item || slot % 2 || self().inventory.set(slot, { itemId: gameId('rs:pot'), amount: 1 }),
+        );
+        const room = self().inventory.getOpenSlotCount();
+        await fromTheNet('Withdraw All');
+        await until('the rest of them, or a full pack', () => held('rs:raw_manta_ray') === 1 + Math.min(room, fish - 1));
+        if ((await screen()).screen === CATCH) {
+            await player.click(`widget:${(CATCH << 16) | 77}`);
+        }
         await until('the window shut', async () => (await screen()).screen === null);
         await nearest(Id.catch, 'Inspect');
         expect(await talkThrough(player, time)).toContain("I'd better not steal other people's fish!");

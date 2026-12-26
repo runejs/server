@@ -64,7 +64,7 @@ const plugin: ContentPlugin = {
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: BUCKET.full, options: 'empty', handler: emptyBucket },
         { type: 'object_interaction', objectIds: objects(...Thing.barrels), options: 'climb-on', walkTo: true, handler: climbOnBarrel },
         { type: 'object_interaction', objectIds: objects(Thing.catch), options: 'inspect', walkTo: true, handler: inspectCatch },
-        { type: 'item_interaction', widgets: CATCH, options: ['withdraw 1', 'withdraw all'], handler: takeFromCatch },
+        { type: 'item_interaction', widgets: CATCH, options: ['withdraw-1', 'withdraw-all'], handler: takeFromCatch },
     ],
 };
 

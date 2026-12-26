@@ -62,7 +62,7 @@ export const takeFromCatch: itemInteractionActionHandler = ({ player, itemId, it
     if (!container || there?.itemId !== itemId) {
         return;
     }
-    const wanted = option === 'withdraw all' ? there.amount : 1;
+    const wanted = option === 'withdraw-all' ? there.amount : 1;
     let taken = 0;
     while (taken < wanted && player.giveItem(itemId)) {
         taken++;
