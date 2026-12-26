@@ -165,9 +165,19 @@ describe('Haunted Mine', () => {
             sent.sounds.splice(0);
             journal.splice(0);
             await player.click(`widget:${(BOARD << 16) | START}`);
+            /** When the player themselves sees the board, by the world's tick. */
+            const boards: number[] = [];
+            for (let tick = 0; tick < 11; tick++) {
+                await walker.step();
+                if ((await player.interfaces()).interfaces.screen === BOARD) {
+                    boards.push(scene.world.currentTick);
+                }
+            }
             expect(await walker.outcome([], 3)).toEqual(['Harness I wonder if that cart is anywhere useful now?']);
 
             const [{ tick: start }] = sent.cameras;
+            // Shut for the cart to be seen: t5354 to 5356, and from t5359 on
+            expect(boards.map(tick => tick - start).filter(tick => tick > 0)).toEqual([4, 5]);
             // 1768, t5353 to 5364: each move of the camera by the ticks since START
             expect(
                 sent.cameras.map(({ tick, kind, x, y, height, base, scale }) => [tick - start, kind, x, y, height, base, scale]),
