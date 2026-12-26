@@ -43,7 +43,7 @@ export default {
             options: amountOptions('withdraw'),
             handler: withdraws,
         },
-        { type: 'button', widgetId: CHEST_WINDOW.widgetId, buttonIds: [CHEST_WINDOW.accept, CHEST_WINDOW.accept + 1], handler: accepts },
+        { type: 'button', widgetId: CHEST_WINDOW.widgetId, buttonIds: CHEST_WINDOW.accept, handler: accepts },
         { type: 'player_init', handler: comesBack },
         { type: 'npc_init', npcs: PETE, handler: goesRoundTheClock },
         {
