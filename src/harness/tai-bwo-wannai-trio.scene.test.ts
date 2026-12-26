@@ -23,6 +23,7 @@ describe('Tai Bwo Wannai Trio', () => {
     const TIADECHE = { x: 2911, y: 3116 };
     const TAMAYU = { x: 2844, y: 3043 };
     const JINGLES = { tinsay: 188, tiadeche: 189, tamayu: 190, done: 153 };
+    const Sound = { spear: 2556, beastStrikes: 1262, beastDies: 1263, beastHit: 1264 };
     const Seq = { eats: 829, drinksRum: 1194, wretches: 1196, thinks: 857, lowersPot: 1193 };
 
     let scene: Scene;
@@ -295,6 +296,15 @@ describe('Tai Bwo Wannai Trio', () => {
             expect(pictures.length).toBeLessThanOrEqual(6);
             expect(pictures.slice(1).map((tick, nth) => tick - pictures[nth])).toEqual(pictures.slice(1).map(() => 3));
             expect(ticksOf(journal, 'jingle', JINGLES.tamayu)).toEqual([end + 9]);
+            // The blow one leaves in is heard, and of the first pair nothing after it: only the four thrusts of the end, and the beast's death
+            const heardFrom = (sound: number) => ticksOf(journal, 'sound', sound).filter(tick => tick > end);
+            expect(ticksOf(journal, 'sound', Sound.spear).concat(ticksOf(journal, 'sound', Sound.beastStrikes))).toContain(end);
+            expect([Sound.spear, Sound.beastHit, Sound.beastDies, Sound.beastStrikes].map(heardFrom)).toEqual([
+                [end + 3, end + 6, end + 9, end + 12],
+                [end + 3, end + 6, end + 9],
+                [end + 12],
+                [],
+            ]);
             expect(stateOf(walker.me).tamayu).toBe(4);
             expect([walker.at.x, walker.at.y]).toEqual([2848, 3040]);
         },

@@ -3,7 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { landingAround } from '@engine/world/map/landing';
 import { Position } from '@engine/world/position';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
-import { END_TICKS, endBegins, goesOnFighting, isBlowTick, isLastOfRound } from './arena';
+import { END_TICKS, blowFalls, endBegins, goesOnFighting, isBlowTick, isLastOfRound } from './arena';
 
 /**
  * A hunt of Tamayu's as the player sees it: from six places round the fight, or, when he is armed for it, from up to five of them and then the
@@ -67,6 +67,7 @@ const pictures = async (player: Player, isEndingWell: boolean): Promise<boolean>
     if (!isHere()) {
         return false;
     }
+    blowFalls();
     player.teleport(SEES_END_FROM.copy());
     looks(player, END_CAMERA, LOOKS_AT_END);
     void endBegins();

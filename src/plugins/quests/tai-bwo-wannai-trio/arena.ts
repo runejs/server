@@ -3,18 +3,23 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
+import { Position } from '@engine/world/position';
 
 /**
  * Where Tamayu hunts the Shaikahan, away from the map: one place for everybody who watches. A pair of them strikes every three ticks for as
  * long as the world stands, and a second pair a little to the east plays the end. OSRS 75, t4523 to 4547 and t4599 to 4630, whose movements
  * and sounds these are; tbwt_tamayu.rs2 has a stab for the spear and other cries.
+ *
+ * The first pair fights on during the end, and is not heard there (t4616 to 4628): only by those within three tiles of it, as Lost City has it.
  */
 export const ARENA: Area = { x: 2512, y: 4544, w: 48, h: 64, level: 0 };
 
 const FIGHTERS = { tamayu: 'rs:tamayu:1169', beast: 'rs:the_shaikahan:1173', near: { x: 2523, y: 4567 } };
 const AT_THE_END = { tamayu: 'rs:tamayu:1170', beast: 'rs:the_shaikahan:1173', near: { x: 2541, y: 4565 } };
 
-const Seq = { thrusts: 428, wardsOff: 430, claws: 1199, isHit: 1200, diesAndLies: 1202 };
+// UNVERIFIED (CQ-109 h): the beast does not fall. At the last thrust the recording has its flinch again, with the cry of its death (t4625),
+// and nothing after; Lost City has it fall and lie there (1202). A film of the end from 2004 to 2007 would settle which it was then.
+const Seq = { thrusts: 428, wardsOff: 430, claws: 1199, isHit: 1200 };
 const Sound = {
     spear: 'rs:sound/staff_crush',
     beastStrikes: 'rs:sound/beast_attack',
@@ -34,8 +39,11 @@ export const isLastOfRound = (tick: number = now()): boolean => Math.floor(tick 
 
 const watchers = (): Player[] =>
     activeWorld.playerList.filter((player): player is Player => !!player && areaContains(ARENA, player.position));
+const HEARD_WITHIN = 3;
 const heard = (sound: (typeof Sound)[Exclude<keyof typeof Sound, 'cries'>] | (typeof Sound)['cries'][number]): void =>
-    watchers().forEach(player => player.playSound(sound));
+    watchers()
+        .filter(({ position: { x, y } }) => Math.max(Math.abs(x - FIGHTERS.near.x), Math.abs(y - FIGHTERS.near.y)) <= HEARD_WITHIN)
+        .forEach(player => player.playSound(sound));
 
 /** One of a pair: there are two beasts of the same kind, so by where they stand. */
 const WITHIN = 2;
@@ -45,20 +53,27 @@ const fighter = (key: string, { x, y }: { x: number; y: number }): Npc | undefin
     ) ?? undefined;
 const pairOf = ({ tamayu, beast, near }: typeof FIGHTERS): { tamayu?: Npc; beast?: Npc } => {
     const pair = { tamayu: fighter(tamayu, near), beast: fighter(beast, near) };
+    return pair;
+};
+
+const thrust = ({ tamayu, beast }: ReturnType<typeof pairOf>): void => {
+    tamayu?.playAnimation(Seq.thrusts);
+    beast?.playAnimation(Seq.isHit);
+};
+
+let lastBlow = -1;
+
+/** The blow of this tick, if there is one and it has not fallen yet. Whoever is taken on to the end in it still hears it (t4613). */
+export const blowFalls = (): void => {
+    if (!isBlowTick() || lastBlow === now()) {
+        return;
+    }
+    lastBlow = now();
+    const pair = pairOf(FIGHTERS);
     if (pair.tamayu && pair.beast) {
         pair.tamayu.face(pair.beast.position.copy(), false);
         pair.beast.face(pair.tamayu.position.copy(), false);
     }
-    return pair;
-};
-
-const thrust = ({ tamayu, beast }: ReturnType<typeof pairOf>, isLast = false): void => {
-    tamayu?.playAnimation(Seq.thrusts);
-    beast?.playAnimation(isLast ? Seq.diesAndLies : Seq.isHit);
-};
-
-const blow = (): void => {
-    const pair = pairOf(FIGHTERS);
     if (randomBetween(0, 1) === 0) {
         thrust(pair);
         heard(Sound.spear);
@@ -81,9 +96,7 @@ export const goesOnFighting = async (): Promise<void> => {
     isFighting = true;
     try {
         while (watchers().length) {
-            if (isBlowTick()) {
-                blow();
-            }
+            blowFalls();
             await activeWorld.ticks(1);
         }
     } finally {
@@ -102,6 +115,10 @@ export const END_TICKS = 17;
 
 let endBegan = -1;
 
+const looksAlong = (npc: Npc | undefined, north: number): void => {
+    npc?.face(new Position(npc.position.x, npc.position.y + north, npc.position.level), false);
+};
+
 /** The end, as it begins on this tick: once for all who come to it together. */
 export const endBegins = async (): Promise<void> => {
     if (endBegan === now()) {
@@ -113,7 +130,10 @@ export const endBegins = async (): Promise<void> => {
     for (const { at, says, jingle, kills } of LAST_THRUSTS) {
         await activeWorld.ticks(began + at - now());
         const pair = pairOf(AT_THE_END);
-        thrust(pair, kills);
+        // He to the north and it to the south, each past the other (npc_facesquare, Lost City)
+        looksAlong(pair.tamayu, 1);
+        looksAlong(pair.beast, -8);
+        thrust(pair);
         if (says) {
             pair.tamayu?.say(says);
         }
