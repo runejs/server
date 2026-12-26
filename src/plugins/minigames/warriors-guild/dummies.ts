@@ -159,7 +159,7 @@ const TOKENS = 2;
  * those stars in 140 of 148 recorded cases, all of them of one recording and none at a dummy (OSRS 801). A film would settle it.
  */
 const STUNNED_FOR = 3;
-const STARS = { id: 80, height: 96, delay: 0 };
+const STARS = { id: 80, height: 124, delay: 0 };
 const STUNNED = 'rs:sound/stunned';
 
 /**
