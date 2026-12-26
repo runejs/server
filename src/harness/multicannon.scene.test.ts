@@ -182,7 +182,11 @@ describe('the dwarf multicannon', () => {
         await clickCannon('Fire');
         const seen: Observation[] = [];
         for (let tick = 0; tick < 42; tick++) {
-            giants.forEach(giant => giant.exists && setHitpoints(giant, 35));
+            for (const giant of giants.filter(({ exists }) => exists)) {
+                setHitpoints(giant, 35);
+                // Held where they stand: they would walk up to the player, who stepped back to a tile of chance, and out of the cannon's squares
+                giant.freeze(2);
+            }
             self().skills.setLevel('hitpoints', 99);
             seen.push(...(await time.advance(1)).observations);
         }
