@@ -19,9 +19,8 @@ import { GOLRIES_KEY, PEBBLE, Stage, carries, stageOf, stateOf, update } from '.
  */
 const GOLRIE = 'rs:golrie';
 const GATE_OPEN = 1541;
-// UNVERIFIED (MT-76): recorded at five other doors of the same bars, and at this one by nobody; Lost City has the wooden door's. Settled by the
-// coordinator, 26 December 2026. A recording or a film with sound would prove it
-const GATE_SOUND = 'rs:sound/iron_door_open';
+// UNVERIFIED (MT-76): it sounds as any door does, door_open 62: this very gate is in no recording. 62 is Lost City's, whose same routine and leaf
+// are recorded with it at the Wilderness course's south door. A recording or a film with sound would prove it
 
 /** How far off he hears who is at his gate. */
 const HEARS_WITHIN = 5;
@@ -52,7 +51,7 @@ const throughGate = async (player: Player, gate: LandscapeObject): Promise<void>
             return;
         }
     }
-    await walkThroughDoor(player, gate, GATE_OPEN, entering, { sound: GATE_SOUND });
+    await walkThroughDoor(player, gate, GATE_OPEN, entering);
     if (entering) {
         player.sendMessage('You open the gate and walk through');
     }
