@@ -13,6 +13,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { Fighter } from './util/cut-short';
+import { keepJournal, ticksOf } from './util/journal';
 
 /**
  * Shadow of the Storm cut short: gone at every stage, in the middle of its scenes and of the fight, and from the choice at the end; the
@@ -309,7 +310,16 @@ describe('Shadow of the Storm, cut short', () => {
             // His blow is on its way as he falls, and lands in the player's turn, which comes after his
             queueHit(falling, { source: hero.player, damage: maxHitpointsOf(falling), kind: 'hit', combatType: 'melee', delay: 1 });
             queueHit(hero.player, { source: falling, damage: 0, kind: 'miss', combatType: 'melee', delay: 1 });
+            const journal = keepJournal(hero.player);
+            const sword: number[] = [];
+            const wears = hero.player.equipment.set.bind(hero.player.equipment);
+            hero.player.equipment.set = (...args: Parameters<typeof wears>) => {
+                sword.push(scene.world.currentTick);
+                return wears(...args);
+            };
             await fightsUntil(() => stage() === 124);
+            // The box in the tick of the blow (572 t1419, 3333 t2490), and still there after it
+            expect(ticksOf(journal, 'opens')).toContain(sword[0]);
             await time.advance(1);
             expect(hero.player.interfaceState.widgetOpen('chatbox')).toBeTruthy();
             await talksUntil(() => stage() === 'complete', ['--- More ---', '* Ranged *']);
