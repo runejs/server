@@ -279,7 +279,7 @@ export class World {
 
         logger.info(`Kicking all players...`);
 
-        const everybody = this.playerList.filter(player => player?.active);
+        const everybody = this.playerList.filter(player => player?.inWorld);
         const going = everybody.map(player => player.takesLeave());
         const saved = this.saveEverybody();
         // There is no next minute
@@ -297,7 +297,7 @@ export class World {
     public saveEverybody(): ReadonlySet<Player> {
         const saves = new Map<string, string>();
         const saved = new Set<Player>();
-        for (const player of (this.playerList ?? []).filter(each => each?.active)) {
+        for (const player of (this.playerList ?? []).filter(each => each?.inWorld)) {
             try {
                 saves.set(player.username, saveOf(player));
                 saved.add(player);
