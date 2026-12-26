@@ -1,8 +1,10 @@
 import { gameId } from '@engine/config/item-keys';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import type { Npc } from '@engine/world/actor/npc';
-import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { Position } from '@engine/world/position';
+import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import * as creatures from '@plugins/minigames/pest-control/creatures';
 import { tilesApart } from '@plugins/minigames/pest-control/data';
 import { type PestControlGame, gameOf } from '@plugins/minigames/pest-control/game';
 import { pointsOf } from '@plugins/minigames/pest-control/points';
@@ -259,6 +261,43 @@ describe('Pest Control', () => {
         await time.advance(2);
         expect(gameOf(self())).toBeUndefined();
         expect(self().position).toMatchObject(OUTSIDE);
+    }, 300_000);
+
+    it('has shooters of two looks: the one is after players who never struck it, the other after the Void Knight', async () => {
+        const next = jest.spyOn(creatures, 'nextCreature');
+        const lets = (npc: string, huntsPlayers: boolean) => next.mockReturnValue({ kind: 'torcher', strength: 0, npc, huntsPlayers });
+        const NEAR = 6;
+        const near = (key: string): Npc[] =>
+            game()
+                .living()
+                .map(({ npc }) => npc)
+                .filter(npc => npc.key === key && tilesApart(npc.position, self().position) <= NEAR);
+        try {
+            lets('rs:torcher:3753', false);
+            await sail();
+            // By hand: to a portal is a walk of half a minute, and they are not to be met on the way
+            const [{ position }] = game().portalsLeft();
+            self().teleport(new Position(position.x + 5, position.y + 1), true, true);
+            await until('one of the second look', () => near('rs:torcher:3753').length > 0, 60);
+            const [passer] = near('rs:torcher:3753');
+            for (let tick = 0; tick < 6; tick++) {
+                keepTheKnight();
+                expect(combatStateOf(passer).target).toBe(game().voidKnight);
+                await time.advance(1);
+            }
+            lets('rs:torcher', true);
+            game()
+                .living()
+                .forEach(({ npc }) => dealDamage(npc, { damage: hitpointsOf(npc) }));
+            await until('one of the first look', () => near('rs:torcher').length > 0, 60);
+            const [hunter] = near('rs:torcher');
+            await until('its attention', () => combatStateOf(hunter).target === self(), 4);
+            expect(game().damageOf(self())).toBe(0);
+        } finally {
+            next.mockRestore();
+        }
+        game().leave(self());
+        await time.advance(2);
     }, 300_000);
 
     it('is lost with the Void Knight', async () => {

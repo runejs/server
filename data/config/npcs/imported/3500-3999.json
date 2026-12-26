@@ -6520,6 +6520,7 @@
             "death": 3903
         },
         "combat": {
+            "ignores_tolerance": true,
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
@@ -6619,6 +6620,7 @@
             "death": 3903
         },
         "combat": {
+            "ignores_tolerance": true,
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
@@ -6719,6 +6721,7 @@
             "death": 3903
         },
         "combat": {
+            "ignores_tolerance": true,
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
@@ -6819,6 +6822,7 @@
             "death": 3903
         },
         "combat": {
+            "ignores_tolerance": true,
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
@@ -6919,6 +6923,7 @@
             "death": 3903
         },
         "combat": {
+            "ignores_tolerance": true,
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
@@ -7516,6 +7521,10 @@
             "death": 3881
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 12,
@@ -7670,6 +7679,10 @@
             "death": 3881
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 12,
@@ -7824,6 +7837,10 @@
             "death": 3881
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 12,
@@ -7978,6 +7995,10 @@
             "death": 3881
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 12,
@@ -8131,6 +8152,10 @@
             "death": 3881
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 12,
@@ -8283,6 +8308,10 @@
             "death": 3922
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 12,
@@ -8432,6 +8461,10 @@
             "death": 3922
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 12,
@@ -8582,6 +8615,10 @@
             "death": 3922
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 12,
@@ -8732,6 +8769,10 @@
             "death": 3922
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 12,
@@ -8882,6 +8923,10 @@
             "death": 3922
         },
         "combat": {
+            "aggressive": true,
+            "aggression_radius": 10,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 12,
