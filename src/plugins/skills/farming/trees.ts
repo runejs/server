@@ -233,6 +233,9 @@ export const picksFruit = async (player: Player, object: string): Promise<void> 
     }
 };
 
+/** With the movement ended, which goes on for thirteen: vines cut with this movement and this sound (OSRS recording 1692, t349 to t352). */
+const PRUNED_AFTER = 3;
+
 /** Secateurs: what is ill is well again, and a grown willow gives its branches. */
 export const prunes = async (player: Player, object: string): Promise<void> => {
     const farm = farmOf(player);
@@ -249,9 +252,10 @@ export const prunes = async (player: Player, object: string): Promise<void> => {
         return;
     }
     swings(player, Seq.PRUNES, 'farming_prune');
-    if (!(await takes(player, 2))) {
+    if (!(await takes(player, PRUNED_AFTER))) {
         return;
     }
+    player.stopAnimation();
     if (isIll) {
         cure(farm, object, Date.now());
         shows(player, object);
