@@ -17,6 +17,7 @@ const HELP = 'Brother, I will help thee with this infidel!';
 const OURS = "Oi - that's ours!";
 const WAR_CRY = 'YYEEEEEAAARRRRGGHHHH!!!';
 const SWINGS_WATCHED = 160;
+const INVENTORY_TAB = 3;
 
 describe('NPCs who speak up in a fight', () => {
     let scene: Scene;
@@ -86,10 +87,13 @@ describe('NPCs who speak up in a fight', () => {
             await stands('rs:barbarian_woman', LONGHALL.x, LONGHALL.y + 1),
         ];
         await time.advance(2);
-        const glass = (await player.interfaces()).items.find(({ itemId }) => itemId === gameId('rs:beer_glass'))!;
-        await player.click(glass.ref, 'Use');
+        await player.openTab(INVENTORY_TAB);
         await time.advance(1);
-        await player.click(`object:${BARREL.id}@${BARREL.x},${BARREL.y}`, 'Use');
+        await player.click('item:0', 'Use');
+        await time.advance(1);
+        const barrel = `object:${BARREL.id}@${BARREL.x},${BARREL.y}`;
+        const row = (await player.menuFor(barrel)).menu.find(({ option }) => option.startsWith('Use'))!;
+        await player.click(barrel, row.option);
         await until(() => said.length > 0, 8);
         expect(said.map(({ words }) => words)).toEqual([OURS, OURS, OURS]);
         expect((await player.look(0)).chat.map(({ text }) => text).join(' ')).toContain(
