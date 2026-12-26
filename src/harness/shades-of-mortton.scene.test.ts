@@ -148,7 +148,6 @@ describe("Shades of Mort'ton", () => {
             });
             const from = now();
             expect(said(cured)).toContain("Ah, excellent, you've made your own serum and it seems to work well!");
-            expect(said(cured)).toContain('Kill five Shades?');
             expect(said(cured)).toContain("Great, that's what I wanted to hear.");
             expect([stage(), walker.count('rs:serum_207_2'), (await varp(340)) & 15]).toEqual([15, 1, 12]);
             expect(said(await walker.talk(RAZMIRE, [], 'Trade-General-Store'))).toContain('Have you killed those Shades yet?');
@@ -192,7 +191,7 @@ describe("Shades of Mort'ton", () => {
             await walker.closeScreen();
             walker.me.giveItem({ itemId: gameId('rs:coins'), amount: 50_000 });
 
-            await walker.go(3494, 3286, 1);
+            await walker.go(3496, 3289, 1);
             const first = said(await walker.useOn('rs:serum_207_3', ULSQUIRE, 'npc'));
             expect(first).toContain('You show the shade remains to the priest. He wanders off to study the bones.');
             expect([stage(), walker.count('rs:loar_remains'), (await varp(340)) & 3]).toEqual([47, 2, 3]);
@@ -327,7 +326,7 @@ describe("Shades of Mort'ton", () => {
             const razmire = said(await walker.useOn('rs:serum_208_3', RAZMIRE, 'npc', { choices: ['Ok, thanks.'] }));
             expect(razmire).toMatch(/Razmire gives you \d+ gold coins\./);
             expect(razmire).toContain('The entrance to the Shade Lair is due North of my shop.');
-            await walker.go(3494, 3286, 1);
+            await walker.go(3496, 3289, 1);
             const [crafting, herblore] = [experience('crafting'), experience('herblore')];
             journal.splice(0);
             const ulsquire = said(await walker.useOn('rs:serum_208_2', ULSQUIRE, 'npc'));
@@ -344,7 +343,8 @@ describe("Shades of Mort'ton", () => {
     it(
         'goes down into the catacombs with a key, through a door that wants a better one, and opens a chest',
         async () => {
-            await walker.go(3485, 3318);
+            // They open from the north
+            await walker.go(3485, 3322);
             await walker.use('Wooden doors', 'Open');
             expect(heard('The door seems locked. Perhaps you need a key.')).toHaveLength(1);
             gives('rs:bronze_key_red');

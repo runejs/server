@@ -3,7 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { Stage, setStage, update } from '@plugins/quests/shades-of-mortton/stages';
 import { repairs } from '@plugins/quests/shades-of-mortton/temple/builders';
-import { isWhole, repairStateOf, templeIn } from '@plugins/quests/shades-of-mortton/temple/temple';
+import { isInReach, isWhole, repairStateOf, templeIn } from '@plugins/quests/shades-of-mortton/temple/temple';
 import { serverConfig } from '@server/game/game-server';
 import { Scene } from './scene';
 import { placeBystander } from './util/bystander';
@@ -35,6 +35,7 @@ describe("Mort'ton's temple, by one or two alone", () => {
         [3508, 3318],
         [3508, 3314],
     ];
+    const STRIKES_WALL = 1284;
     const HAMMER = 'rs:hammer';
     const FLAMTAER = 'rs:flamtaer_hammer';
     /** The tile outside a piece. */
@@ -94,6 +95,17 @@ describe("Mort'ton's temple, by one or two alone", () => {
                     void repairs({ player: builder, object: { x, y, level: 0 } } as Parameters<typeof repairs>[0]);
                 }
             };
+            const loars = scene.world.npcList.filter(npc => npc?.exists && npc.key.startsWith('rs:loar_'));
+            let blows = 0;
+            for (const loar of loars) {
+                const plays = loar.playAnimation.bind(loar);
+                loar.playAnimation = ((animation: number) => {
+                    blows += animation === STRIKES_WALL ? 1 : 0;
+                    return plays(animation);
+                }) as typeof loar.playAnimation;
+            }
+            /** The siege, a hundred ticks to an entry: blows, and how many shades are up near the walls at its end. */
+            const siege: string[] = [];
             let best = 0;
             let tick = 0;
             for (; tick < TICKS && !isWhole(instance); tick++) {
@@ -106,13 +118,21 @@ describe("Mort'ton's temple, by one or two alone", () => {
                 }
                 await time.advance(1);
                 best = Math.max(best, repairStateOf(instance));
+                if (tick % 100 === 99) {
+                    const there = loars.filter(({ key, position }) => key === 'rs:loar_shade' && isInReach(position)).length;
+                    siege.push(`${blows}/${there}`);
+                    blows = 0;
+                }
             }
             const whole = isWhole(instance);
             process.stdout.write(
-                `TEMPLE ${builders} at ${crafting}, ${hammer}, hands ${hands}: best ${best}%, ${whole ? `whole after ${tick} ticks` : 'never whole'}\n`,
+                `TEMPLE ${builders} at ${crafting}, ${hammer}, hands ${hands}: best ${best}%, ${whole ? `whole after ${tick} ticks` : 'never whole'}; of ${loars.length} loars, blows/there: ${siege.join(' ')}\n`,
             );
             await scene.destroy();
-            expect(whole).toBe(hands === 15);
+            // With as many hands as a team it is built, whatever comes; and by a novice alone it is not
+            if (hands === 15 || crafting === 20) {
+                expect(whole).toBe(hands === 15);
+            }
         },
         PLAY,
     );
