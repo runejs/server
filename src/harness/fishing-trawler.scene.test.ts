@@ -67,6 +67,7 @@ describe('a trip on the Fishing Trawler', () => {
                 gameId('rs:bailing_bucket'),
             ],
         });
+        await scene.spawnNpc('rs:murphy', { x: 2677, y: 3168 }, 'SOUTH', { respawn: false });
         await scene.spawnNpc('rs:murphy:464', { x: 1885, y: 4825 }, 'SOUTH', { respawn: false });
         await scene.spawnNpc('rs:murphy:466', { x: 1947, y: 4827 }, 'SOUTH', { respawn: false });
         ({ player, time } = await scene.begin());
@@ -82,6 +83,19 @@ describe('a trip on the Fishing Trawler', () => {
     });
     afterAll(async () => {
         await scene.destroy();
+    });
+
+    const talkToMurphy = async (...choices: string[]): Promise<string> => {
+        const murphy = (await player.look(12)).entities.find(({ type, name }) => type === 'npc' && name === 'Murphy')!;
+        await clickInView(player, time, murphy.ref, 'Talk-to');
+        return talkThrough(player, time, choices);
+    };
+
+    it('is told of by Murphy on the pier, who says what one needs for it', async () => {
+        const told = await talkToMurphy('Could I help?', "I'll be fine, let's go.");
+        expect(told).toContain('Well hello my brave adventurer.');
+        expect(told).toContain('You need a fishing level of 15 or above to catch any fish on the trawler.');
+        expect(told).toContain('Aye aye! Meet me on board the trawler. I just need to get a few things together.');
     });
 
     it('is boarded over the plank, and left over it again, while the minute runs', async () => {
@@ -235,6 +249,10 @@ describe('a trip on the Fishing Trawler', () => {
     it('goes down when it is full, and a barrel brings one ashore', async () => {
         self().teleport(new Position(2676, 3170, 0));
         await time.advance(3);
+        // He knows them now
+        const again = await talkToMurphy("Yes, let's do it!");
+        expect(again).toContain('Hello again Murphy.');
+        expect(again).toContain('Aye aye! Meet me on board the trawler.');
         await nearest(Id.plank, 'Cross');
         await until('the boat to sail', () => Trip.underWay !== null, 130);
         await until('the end of the journey', async () => (await screen()).screen === HOW_TO, 25);
@@ -248,9 +266,72 @@ describe('a trip on the Fishing Trawler', () => {
         // Two of these float inside the hull; of the others some are out of a swimmer's reach
         await nearest(Id.barrel, 'Climb-on');
         expect(await talkThrough(player, time)).toContain('You climb onto the floating barrel');
-        await hears('You make it to the shore tired and weary.');
+        await until('the shore', () => self().position.x > 2900, 5);
         expect(self().position).toMatchObject(ASHORE);
+        expect((await player.look(1)).chat.map(({ text }) => text)).toContain('You make it to the shore tired and weary.');
         await time.advance(2);
         expect(before - self().skills.hitpoints.level).toBe(2);
     }, 600_000);
+});
+
+/** Murphy sinks the boat for one who insists, and for nobody else on it. */
+describe('two on the Fishing Trawler, one of whom has had enough', () => {
+    const PIER = { x: 2676, y: 3170 };
+    const PLANK = 2178;
+
+    let scene: Scene;
+    let time: Lockstep;
+    let first: PlayerChannel;
+    let second: PlayerChannel;
+    const one = () => scene.world.findPlayer(scene.username)!;
+    const other = () => scene.world.findPlayer(scene.secondUsername)!;
+    const until = async (what: string, is: () => boolean, ticks: number): Promise<void> => {
+        for (let tick = 0; !is(); tick++) {
+            expect(`${what}, ${tick < ticks ? 'in time' : 'too late'}`).toBe(`${what}, in time`);
+            await time.advance(1);
+        }
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 2979 });
+        scene.placePlayer({ at: PIER });
+        scene.placeSecondPlayer({ at: { x: PIER.x + 1, y: PIER.y } });
+        await scene.spawnNpc('rs:murphy:464', { x: 1888, y: 4825 }, 'SOUTH', { respawn: false });
+        const begun = await scene.begin();
+        ({ time, player: first } = begun);
+        second = begun.second!;
+        await time.advance(2);
+        jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.9999);
+    }, 240_000);
+    afterAll(async () => {
+        jest.restoreAllMocks();
+        await scene.destroy();
+    });
+
+    it('has him go down alone, and the boat sail on with the other', async () => {
+        for (const [channel, who] of [
+            [first, one],
+            [second, other],
+        ] as const) {
+            const plank = (await channel.look(8)).entities.find(({ type, id }) => type === 'object' && id === PLANK)!;
+            await clickInView(channel, time, plank.ref, 'Cross');
+            await until('the deck', () => who().position.level === 1, 10);
+        }
+        await until('the boat to sail', () => Trip.underWay !== null, 110);
+        const trip = Trip.underWay!;
+        expect(trip.players).toHaveLength(2);
+        await time.advance(26);
+        // The lines of how to play lie over the boat
+        await first.click(`widget:${(368 << 16) | 9}`);
+        await time.advance(2);
+        const murphy = (await first.look(12)).entities.find(({ type, name }) => type === 'npc' && name === 'Murphy')!;
+        await clickInView(first, time, murphy.ref, 'Talk-to');
+        const said = await talkThrough(first, time, ["I've had enough, take me back.", 'I insist Murphy, take me back.']);
+        expect(said).toContain('Murphy attempts to sharply turn the large ship.');
+        await until('the wreck', () => one().position.x >= 1920 && one().position.x < 1984, 5);
+        expect(trip.players).toEqual([other()]);
+        expect([Trip.underWay, other().position.x < 1920]).toEqual([trip, true]);
+        await time.advance(30);
+        expect(Trip.underWay).toBe(trip);
+    }, 240_000);
 });
