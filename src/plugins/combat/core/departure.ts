@@ -57,6 +57,9 @@ export const depart = (player: Player): (() => void) => {
 
 export const departuresOf = (actor: Actor): number => combatStateOf(actor).departure?.made ?? 0;
 
+/** Whether they are in the middle of a teleport. */
+export const isTeleporting = (actor: Actor): boolean => combatStateOf(actor).departure?.away === true;
+
 /** Whether nothing can land on them yet: they are teleporting, or arrived this very tick. */
 export const isOutOfReach = (actor: Actor): boolean => {
     const departure = combatStateOf(actor).departure;

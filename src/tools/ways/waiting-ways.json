@@ -69,7 +69,6 @@
     "Nature Spirit, which is not built": ["3516 enter", "5002 walk-here", "5005 climb down", "5005 climb up"],
     "Not traced: a trapdoor Jagex named for the Temple of Ikov, at four places far from it": ["100 open"],
     "Observatory Quest, which is not built": ["2187 climb-down"],
-    "Pest Control, which waits for the end of the freeze": ["14304 cross"],
     "Plague City, which is not built": ["2532 climb-down", "11422 open"],
     "Ratcatchers, which is not built": ["10309 climb-up", "10321 climb-down", "10322 climb-down", "10325 open"],
     "Recipe for Disaster, which is not built": ["12266 go-down", "12266 open", "12389 climb-down"],
@@ -92,17 +91,6 @@
         "4187 climb-down",
         "4187 climb-up"
     ],
-    "The Games Room, which waits for the end of the freeze": [
-        "4629 open",
-        "4633 open",
-        "4636 open",
-        "4637 open",
-        "4640 open",
-        "4643 climb-up",
-        "4645 climb-up",
-        "11196 open",
-        "11197 open"
-    ],
     "The Grand Tree, which is not built": ["1980 open", "1981 open", "2438 open", "2439 open", "2447 climb-up"],
     "The Lost Tribe, which is not built": ["6898 squeeze-through", "6912 squeeze-through"],
     "The Mage Training Arena, which waits for the end of the freeze": ["10721 enter"],
@@ -122,6 +110,5 @@
         "2810 enter",
         "2811 enter"
     ],
-    "Waterfall Quest, which is not built": ["1987 board"],
     "Zogre Flesh Eaters, which is not built": ["6878 climb-over", "6879 climb-over"]
 }

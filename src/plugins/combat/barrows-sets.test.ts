@@ -37,7 +37,10 @@ import { barrowsHitEffects, brothersWeaken, dharokMultiplier } from './barrows-s
 const wearer = (ids: number[]) =>
     ({ type: 'player', equipment: { items: ids.map(itemId => ({ itemId })) }, playGraphics: jest.fn() }) as unknown as Actor;
 const target = () =>
-    ({ type: 'player', equipment: { items: [] }, playGraphics: jest.fn() }) as unknown as Actor & { playGraphics: jest.Mock };
+    ({ type: 'player', equipment: { items: [] }, playGraphics: jest.fn(), playSound: jest.fn() }) as unknown as Actor & {
+        playGraphics: jest.Mock;
+        playSound: jest.Mock;
+    };
 const hit = (combatType: CombatHit['combatType'], damage: number): CombatHit => ({ damage, kind: damage > 0 ? 'hit' : 'miss', combatType });
 
 describe("Dharok's set", () => {
@@ -100,10 +103,13 @@ describe('the procs on a hit', () => {
 
 describe('the brothers themselves, once their blow has beaten the defence', () => {
     /** What the blow shows on the player. */
+    let heard: jest.Mock;
     const swing = async (key: string, combatType: 'ranged' | 'magic', spell?: string) => {
+        const defender = target();
+        heard = defender.playSound;
         const action = {
             attacker: { type: 'npc', key } as unknown as Actor,
-            defender: target() as Actor,
+            defender: defender as Actor,
             combatType,
             spell,
         } as CombatModifierAction;
@@ -116,8 +122,9 @@ describe('the brothers themselves, once their blow has beaten the defence', () =
         rolled = 0;
     });
 
-    it("Karil's shot takes a fifth of the agility, with 401", async () => {
+    it("Karil's shot takes a fifth of the agility, with 401 and a sound of its own", async () => {
         expect(await swing('rs:karil_the_tainted', 'ranged')).toEqual({ id: 401, delay: 0, height: 92 });
+        expect(heard.mock.calls).toEqual([['rs:sound/tainted_shot']]);
         expect(drained).toEqual([['agility', 20]]);
     });
 
@@ -126,6 +133,7 @@ describe('the brothers themselves, once their blow has beaten the defence', () =
         expect(drained).toEqual([]);
         expect(await swing('rs:ahrim_the_blighted', 'magic', 'rs:fire_wave')).toEqual({ id: 400, delay: 0, height: 92 });
         expect(drained).toEqual([['strength', 5]]);
+        expect(heard).not.toHaveBeenCalled();
     });
 
     it('nothing three times in four, nor from anyone else', async () => {

@@ -29,7 +29,7 @@ const CAST = { animation: 1818, graphic: { id: 343, height: 0 }, sound: 'rs:soun
 const TAKES_HOLD = { animation: 1816, graphic: { id: 342, height: 92 }, sound: 'rs:sound/teleport_all' };
 
 /** For each layout, the tile in front of its blockage: layout n closes the 435's object 7142 + n. */
-const BEFORE_THE_BLOCKAGE: Position[] = [
+export const BEFORE_THE_BLOCKAGE: Position[] = [
     new Position(3042, 4810, 0),
     new Position(3027, 4812, 0),
     new Position(3017, 4822, 0),
@@ -59,8 +59,11 @@ const STEPS: [number, number, number][] = [
     [0, 1, 0x20],
 ];
 
-/** The tiles a player can walk to within reach of `from`: the ring's rock has open pockets no one could leave. */
-const walkableAround = (player: Player, from: Position): Position[] => {
+/**
+ * The tiles a player can walk to within reach of `from`: the ring's rock has open pockets no one could leave. Round corners too, and not in a straight line
+ * alone, as Lost City 377 has it: whoever is filmed on 19 June 2006 (above) stands where no straight way leads to the blockage.
+ */
+export const walkableAround = (player: Player, from: Position): Position[] => {
     const reached = new Map([[`${from.x},${from.y}`, from]]);
     for (const { x, y } of reached.values()) {
         for (const [dx, dy, wall] of STEPS) {

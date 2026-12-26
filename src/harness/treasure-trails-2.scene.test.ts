@@ -1,6 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
+import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { spendFavour } from '@plugins/minigames/tai-bwo-cleanup/favour';
 import { type Scroll, isTrailItem, levels } from '@plugins/minigames/treasure-trails/scrolls';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -42,11 +44,12 @@ describe('treasure trails, level 2', () => {
         }
         await clickInView(player, time, thing.ref, option);
     };
-    const talkTo = async (key: string, near: { x: number; y: number }): Promise<void> => {
+    const talkTo = async (key: string, near: { x: number; y: number }): Promise<Npc> => {
         const npc = await spawn(key, near);
         await time.advance(2);
         const seen = (await player.look(8)).entities.find(e => e.type === 'npc' && e.index === npc.worldIndex)!;
         await clickInView(player, time, seen.ref, 'Talk-to');
+        return npc;
     };
     const clickItem = async (item: number, option: string): Promise<void> => {
         await player.openTab(3);
@@ -55,7 +58,8 @@ describe('treasure trails, level 2', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1505 });
-        scene.placePlayer({ at: { x: 3222, y: 3218 } });
+        // Done before they come in: done later, its scroll would lie over everything there is to click
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, quests: { 'rs:jungle_potion': 'complete' } });
         ({ player, time } = await scene.begin());
         await time.advance(3);
     }, 240_000);
@@ -127,6 +131,27 @@ describe('treasure trails, level 2', () => {
         expect(said).toContain('Cheers!');
         expect(said).toContain('The cook has given you another clue scroll!');
         expect(held()).not.toContain(2844);
+    });
+
+    /** The map has them as another NPC, which shows them by a variable: Edmond always, Gabooty once the village is back, and without sticks when he has paid. */
+    it('has Edmond and Gabooty answer as the map has them, whatever form they are seen in', async () => {
+        await setOut(7282, { x: 2568, y: 3333 });
+        await talkTo('rs:unnamed_3213', { x: 2568, y: 3334 });
+        expect(await talkThrough(player, time)).toContain('Edmond has given you a challenge scroll!');
+        expect(held()).toContain(7283);
+
+        const HUT = { x: 2794, y: 3065 };
+        for (const hasPaid of [false, true]) {
+            if (hasPaid) {
+                spendFavour(self(), 'gabooty', 0);
+            }
+            await setOut(7276, { x: HUT.x, y: HUT.y - 1 });
+            const him = await talkTo('rs:unnamed_2519', HUT);
+            expect(self().getMorphedNpcDetails(him)?.key).toBe(hasPaid ? 'rs:gabooty:2521' : 'rs:gabooty');
+            expect(await talkThrough(player, time)).toContain('Gabooty has given you a challenge scroll!');
+            expect(held()).toContain(7277);
+            him.despawn();
+        }
     });
 
     it('gets a sextant, a watch and a chart, and reads where the player stands', async () => {

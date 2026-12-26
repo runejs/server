@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { landingBy } from '@plugins/combat/core/squares';
+import { freeTileAround } from '@plugins/combat/core/squares';
 import { deliveriesOf } from '@plugins/minigames/gnome-restaurant/orders';
 import type { Observation } from './clock';
 import { FrameRecorder } from './frames';
@@ -220,7 +220,7 @@ describe("the gnome restaurant's deliveries", () => {
         // West of the wall about Lumbridge Castle's yard, whose far side is five tiles off: a pilot who landed there stood and shouted till he gave up
         const player = self();
         player.teleport(new Position(3222, 3222, 0));
-        const landings = Array.from({ length: 400 }, () => landingBy(player, player.position, 2, 5)!);
+        const landings = Array.from({ length: 400 }, () => freeTileAround(player, player.position, 2, 5)!);
         const seen = new Set(landings.map(({ x, y }) => `${x},${y}`));
         expect(['3227,3222', '3227,3223', '3227,3224'].filter(tile => seen.has(tile))).toEqual([]);
         expect(seen.size).toBeGreaterThan(30);

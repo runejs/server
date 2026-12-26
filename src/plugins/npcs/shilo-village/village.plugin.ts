@@ -335,7 +335,7 @@ const showYanni: itemOnNpcActionHandler = async ({ player, npc, item }) => {
         }
     }
     player.sendMessage(sale.sold);
-    player.giveItem({ itemId: gameId('rs:coins'), amount: sale.price });
+    giveOrDrop(player, { itemId: gameId('rs:coins'), amount: sale.price });
 };
 
 export default {

@@ -1,6 +1,5 @@
 import type { spawnedItemInteractionHandler } from '@engine/action/pipe/spawned-item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
-import type { ItemDetails } from '@engine/config/item-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { Item } from '@engine/world/items/item';
@@ -13,21 +12,12 @@ const REACH_OUT = 832;
 /** From dropping the pose to the hand, the item and the sound, which come together. */
 const REACH_TICKS = 1;
 
-/** Whether the pack takes it, on its own stack or in a free slot; says so when it is full. */
-const hasRoom = (player: Player, worldItem: WorldItem, itemDetails: ItemDetails): boolean => {
-    const inventory = player.inventory;
-    if (itemDetails.stackable) {
-        const existingItemIndex = inventory.findItemIndex({ itemId: worldItem.itemId, amount: 0, data: worldItem.data });
-        if (existingItemIndex !== -1) {
-            const existingItem = inventory.items[existingItemIndex];
-            // @TODO create new item stack
-            return !existingItem || existingItem.amount + worldItem.amount < 2147483647;
-        }
-    }
-    if (inventory.getFirstOpenSlot() !== -1) {
+/** Whether the pack takes it, on its own stack or in a free slot; says so when it does not. */
+const hasRoom = (player: Player, { itemId, amount, data }: WorldItem): boolean => {
+    if (player.inventory.canFit({ itemId, amount, data })) {
         return true;
     }
-    // On film: video 1Sk9hDUSq9E, 3 January 2007, at 3:48; Lost City 377 the same
+    // On film: video 1Sk9hDUSq9E, 3 January 2007, at 3:48; Lost City 377 the same, for a stack that would grow too big too
     player.sendMessage(`You don't have enough inventory space to hold that item.`);
     return false;
 };
@@ -60,8 +50,8 @@ const take = (player: Player, worldItem: WorldItem): void => {
  * tells them apart (pickup.rs2: pickup_obj_floor where the player stands on the item, pickup_obj_table elsewhere), and so 61 of
  * our OSRS recordings have it (research/WORLD-RULES.md, WR-2; 3128 t1049).
  */
-export const handler: spawnedItemInteractionHandler = async ({ player, worldItem, itemDetails }) => {
-    if (pickupRefused(player, worldItem) || !hasRoom(player, worldItem, itemDetails)) {
+export const handler: spawnedItemInteractionHandler = async ({ player, worldItem }) => {
+    if (pickupRefused(player, worldItem) || !hasRoom(player, worldItem)) {
         return;
     }
     if (!worldItem.instance) {
@@ -77,7 +67,7 @@ export const handler: spawnedItemInteractionHandler = async ({ player, worldItem
             return;
         }
         // Somebody may have been quicker, or something else come into the pack
-        if (worldItem.removed || !hasRoom(player, worldItem, itemDetails)) {
+        if (worldItem.removed || !hasRoom(player, worldItem)) {
             return;
         }
         player.playAnimation(REACH_OUT);
