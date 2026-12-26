@@ -1,6 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
 import { CRANDOR_MAP, dragonquest, gettingMapParts, giveOrDrop, ownsAnywhere } from './stages';
@@ -8,11 +9,11 @@ import { CRANDOR_MAP, dragonquest, gettingMapParts, giveOrDrop, ownsAnywhere } f
 /**
  * The two chests that hold a piece of the map to Crandor, Melzar's (2603, open 2604) and the one behind the Dwarven
  * Mine's magic door (2587, open 2588): Lost City 377's funchest and oraclechest scripts, which are the same but for the
- * piece. Each opens for the player alone, for 300 ticks; searched, it gives its piece to a player looking for the
+ * piece. Each opens for the player alone, for their 300 ticks; searched, it gives its piece to a player looking for the
  * pieces who has neither it nor the whole map, and shuts again.
  */
 
-const OPEN_TICKS = 300;
+const OPEN_TICKS = standsFor(300);
 /** human_openchest and human_closechest. */
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
