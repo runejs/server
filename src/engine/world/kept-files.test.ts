@@ -46,25 +46,34 @@ describe("files of the world's that are kept with the saves", () => {
         jest.mocked(logger.error).mockClear();
     });
 
-    it('are read as the world starts, and never written before', () => {
+    it('are read as they are asked for, before they are ever written', () => {
         mockOnDisk.set(CHEST, '["a hat"]');
+        expect(kept.isKept(CHEST)).toBe(false);
         keep();
-        expect([round(), kept.isKept(CHEST)]).toEqual([{}, false]);
-        expect(mockOnDisk.get(CHEST)).toBe('["a hat"]');
-        kept.readKeptFiles();
-        expect([holds, kept.isKept(CHEST)]).toEqual([['a hat'], true]);
+        expect([holds, kept.isKept(CHEST), round()]).toEqual([['a hat'], true, {}]);
     });
 
-    it('are read at once in a world that runs already', () => {
-        kept.readKeptFiles();
-        mockOnDisk.set(CHEST, '["a hat"]');
+    it("are the last one's who asked for them, read anew", () => {
         keep();
-        expect([holds, kept.isKept(CHEST)]).toEqual([['a hat'], true]);
+        const first = holds;
+        first.push('a hat');
+        round();
+        keep();
+        expect(holds).toEqual(['a hat']);
+        holds.push('a cake');
+        first.push('whatever');
+        expect(round()).toEqual({ [CHEST]: '["a hat","a cake"]' });
+    });
+
+    it('are of one world, and no more kept in the next before they are asked for', () => {
+        keep();
+        holds.push('a hat');
+        kept.forgetKeptFiles();
+        expect([round(), kept.isKept(CHEST)]).toEqual([{}, false]);
     });
 
     it('are written once they have changed, and not again', () => {
         keep();
-        kept.readKeptFiles();
         expect(round()).toEqual({ [CHEST]: '[]' });
         expect(round()).toEqual({});
         holds.push('a cake');
@@ -76,7 +85,6 @@ describe("files of the world's that are kept with the saves", () => {
         mockOnDisk.set(CHEST, 'half a che');
         fails = 'read';
         keep();
-        kept.readKeptFiles();
         fails = undefined;
         expect([round(), kept.isKept(CHEST), mockOnDisk.get(CHEST)]).toEqual([{}, false, 'half a che']);
         expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('CANNOT BE READ'));
@@ -84,7 +92,6 @@ describe("files of the world's that are kept with the saves", () => {
 
     it('are left out where they cannot be written, and are not to be used until they are', () => {
         keep();
-        kept.readKeptFiles();
         round();
         holds.push('a cake');
         fails = 'write';
@@ -96,7 +103,6 @@ describe("files of the world's that are kept with the saves", () => {
 
     it('are not to be used after a round that failed, and are in the next again', () => {
         keep();
-        kept.readKeptFiles();
         round();
         holds.push('a cake');
         round(false);

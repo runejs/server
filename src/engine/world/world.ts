@@ -26,7 +26,7 @@ import { parseScenerySpawns } from '@engine/world/config/scenery-spawns';
 import { TravelLocations } from '@engine/world/config/travel-locations';
 import type { Direction } from '@engine/world/direction';
 import { WorldInstance } from '@engine/world/instances';
-import { filesToWrite, filesWere, readKeptFiles } from '@engine/world/kept-files';
+import { filesToWrite, filesWere, forgetKeptFiles } from '@engine/world/kept-files';
 import { ChunkManager } from '@engine/world/map/chunk-manager';
 import { Position } from '@engine/world/position';
 import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
@@ -166,8 +166,8 @@ export class World {
 
     public async startup(): Promise<void> {
         tidySaves();
+        forgetKeptFiles();
         await loadPlugins();
-        readKeptFiles();
         await loadActionFiles();
         this.spawnGlobalNpcs();
         this.spawnWorldItems();

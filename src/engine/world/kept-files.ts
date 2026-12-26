@@ -21,17 +21,25 @@ interface Keeping extends KeptFile {
     kept: boolean;
 }
 
+/** Those of the world that runs. */
 const files = new Map<string, Keeping>();
-let areRead = false;
 
 const NAMED = /^[a-z0-9-]+\.json$/;
 
-const readOne = (name: string, file: Keeping): void => {
-    file.has = undefined;
-    file.kept = false;
+/**
+ * Has a file in the world's folder of the saves kept with them, and reads it at once, after whatever the server before this one had decided: `read` may ask the
+ * players' saves too. A second under the same name takes the first one's place. It is for the world that runs now: another one begun in the same process, as tests
+ * do, is to be asked anew, so this is called as the thing is first used, or by a hook, and not as a plugin's file is loaded.
+ */
+export const keepWithSaves = (name: string, { read, write }: KeptFile): void => {
+    if (!NAMED.test(name)) {
+        throw new Error(`A file kept with the saves is named in small letters, and .json: not ${name}.`);
+    }
+    const file: Keeping = { read, write, kept: false };
+    files.set(name, file);
     try {
         const content = readFileOfWorld(name);
-        file.read(content);
+        read(content);
         file.has = content;
         file.kept = true;
     } catch (error) {
@@ -40,26 +48,11 @@ const readOne = (name: string, file: Keeping): void => {
     }
 };
 
-/** Has a file in the world's folder of the saves kept with them, under a name nobody else's has. It is read as the world starts, or at once in one that runs. */
-export const keepWithSaves = (name: string, { read, write }: KeptFile): void => {
-    if (!NAMED.test(name)) {
-        throw new Error(`A file kept with the saves is named in small letters, and .json: not ${name}.`);
-    }
-    const file: Keeping = { read, write, kept: false };
-    files.set(name, file);
-    if (areRead) {
-        readOne(name, file);
-    }
-};
+/** For a world that starts: what another one kept is not its. */
+export const forgetKeptFiles = (): void => files.clear();
 
 /** Whether the file was read, and is as it was last written: only then may anything go into what it keeps, or out of it. */
 export const isKept = (name: string): boolean => files.get(name)?.kept === true;
-
-/** For the world as it starts, after the last round of the server before it is finished. */
-export const readKeptFiles = (): void => {
-    areRead = true;
-    files.forEach((file, name) => readOne(name, file));
-};
 
 /** What is to go into the round that is written now: those that have changed since the last. One that cannot be made is left out. */
 export const filesToWrite = (): Map<string, string> => {

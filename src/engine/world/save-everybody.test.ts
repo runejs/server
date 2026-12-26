@@ -1,6 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
-import { isKept, keepWithSaves, readKeptFiles } from './kept-files';
+import { isKept, keepWithSaves } from './kept-files';
 import { ManualTickDriver } from './tick-driver';
 import { World } from './world';
 
@@ -78,7 +78,6 @@ describe("everybody's save", () => {
     it("has the world's own files with it, by themselves where nobody is, and says so to who keeps them when it failed", () => {
         let holds = 'a cake';
         keepWithSaves('party-chest.json', { read: () => undefined, write: () => holds });
-        readKeptFiles();
         comes('ann', 'a sword');
         world.saveEverybody();
         expect(mockWritten).toEqual([{ ann: 'ann with a sword', 'party-chest.json': 'a cake' }]);
