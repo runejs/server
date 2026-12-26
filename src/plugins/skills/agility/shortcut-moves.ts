@@ -117,11 +117,14 @@ export const squeezePipe = async (player: Player, dx: number, dy: number, squeez
     }
 };
 
+/** Ten client cycles into a scramble it begins, and is heard: so 8 of 9 recorded (OSRS 1463 and 739 at Trollheim, 2950 at Waterbirth and Shilo Village). */
+const SCRAMBLES_AFTER = 10;
+
 /** A cliffside scramble: across the rocks to `to` in one climb (1148) lasting `ticks`, as Trollheim's easy one. */
 export const scramble = async (player: Player, to: Position, ticks: number): Promise<void> => {
     const [dx, dy] = towards(player.position, to);
-    player.playAnimation({ id: Seq.CLIMB_ROCKS, delay: 10 });
-    player.playSound(Sound.CLIMBING_LOOP, ticks);
+    player.playAnimation({ id: Seq.CLIMB_ROCKS, delay: SCRAMBLES_AFTER });
+    player.playSound(Sound.CLIMBING_LOOP, ticks, SCRAMBLES_AFTER);
     player.exactMove(to, ticks * CYCLES, directionOf(dx, dy));
     await pDelay(ticks - 1);
 };
