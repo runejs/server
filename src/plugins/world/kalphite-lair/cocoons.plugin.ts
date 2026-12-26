@@ -11,9 +11,11 @@ import { bursts, cocoonsNear } from './cocoons';
  * the first, eight ticks between them; the cocoon opens (1174) and is heard (556), the worker hatches (1188) on its very tile, is two tiles
  * before it a tick later, and the cocoon closes (1175) after four.
  *
- * One blow in twenty is Lost City 377's (kalphite_queen.rs2), and the recordings bear it out: 77 of 1,866 set them off, one in 24.2, where 93 would be
- * looked for and 9 either way are chance. Not taken from it: that all burst at once, and in her first form only below 175 hitpoints; 17 times
- * recorded there before she had lost 80.
+ * Not taken from Lost City 377 (kalphite_queen.rs2): that all burst at once, and in her first form only below 175 hitpoints; 17 times recorded there
+ * before she had lost 80.
+ *
+ * UNVERIFIED (SQ-15): one blow in twenty, which is Lost City's. Recorded are 77 of 1,866, one in 24.2; one in twenty would give 93, and 9 either way are
+ * chance. Some thousands of blows more on record would settle it.
  */
 const QUEENS = ['rs:kalphite_queen', 'rs:kalphite_queen:1160'];
 const ONE_BLOW_IN = 20;
