@@ -180,6 +180,9 @@ describe('the dwarf multicannon', () => {
             sends(from, dx, dy, ...rest);
         });
         await clickCannon('Fire');
+        // A shot of the click's own ticks is not among those listened to
+        const loaded = ballsIn(self());
+        balls.length = 0;
         const seen: Observation[] = [];
         for (let tick = 0; tick < 42; tick++) {
             for (const giant of giants.filter(({ exists }) => exists)) {
@@ -194,7 +197,7 @@ describe('the dwarf multicannon', () => {
         // It turns every tick, and shoots at each of the two but once a round
         expect(heard(TURN_SOUND).length).toBeGreaterThan(36);
         expect(heard(FIRE_SOUND).length).toBeGreaterThanOrEqual(7);
-        expect(30 - ballsIn(self())).toBe(heard(FIRE_SOUND).length);
+        expect(loaded - ballsIn(self())).toBe(heard(FIRE_SOUND).length);
         expect([balls.length, balls.every(Boolean)]).toEqual([heard(FIRE_SOUND).length, true]);
         const hits = seen.filter(({ type, index }) => type === 'npc.hit' && giants.some(giant => giant.worldIndex === index));
         expect(new Set(hits.map(({ index }) => index)).size).toBe(2);
