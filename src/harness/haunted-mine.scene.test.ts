@@ -20,6 +20,7 @@ describe('Haunted Mine', () => {
     const PLAY = 1_200_000;
 
     const Sound = { pick: 2581, overCart: 2453, points: 1612, cartAway: 1602, valve: 1541, lift: 1610 } as const;
+    const SPLASH = 68;
     const Moves = { pickpocket: 881, overCart: 840, crawls: 844, climbs: 828 } as const;
     /** Bits of varp 383, as the 435 cache's varbits have them. */
     const Bit = { b: 1, a: 2, c: 3, d: 4, j: 7, unlocked: 9, water: 10, near: 11, far: 12, key: 21 } as const;
@@ -289,6 +290,45 @@ describe('Haunted Mine', () => {
             ).toEqual([fell + 5]);
             expect(heard('The water soaks your tinderbox!')).toBe(true);
             expect([walker.count('rs:tinderbox'), walker.count('rs:damp_tinderbox')]).toEqual([0, 1]);
+        },
+        PLAY,
+    );
+
+    it(
+        'goes up again from the bank, as recorded, and not from further off',
+        async () => {
+            const UP = { near: { x: 2726, y: 4456 }, quiet: 6 };
+            await walker.go(2722, 4450);
+            journal.splice(0);
+            await walker.use('Lift', 'Go up in', UP);
+            // 1846 t5571
+            expect(where()).toEqual([2722, 4450]);
+            expect(journal.filter(({ what }) => what === 'line')).toEqual([]);
+
+            await walker.go(2725, 4452);
+            journal.splice(0);
+            sent.graphics.splice(0);
+            await walker.use('Lift', 'Go up in', UP);
+            expect(where()).toEqual([2807, 4493]);
+            const steps = journal.filter(({ what }) => what === 'step');
+            const [{ tick: first }] = steps;
+            // 1846 t5577 to 5580, and up in the next
+            expect(steps.map(({ tick, detail }) => [tick - first, detail])).toEqual([
+                [0, '2725,4453'],
+                [1, '2725,4454'],
+                [2, '2725,4455'],
+                [3, '2725,4456'],
+            ]);
+            expect(ticksOf(journal, 'sound', Sound.lift).map(tick => tick - first)).toEqual([1]);
+            expect(sent.graphics.filter(({ id }) => id === SPLASH).map(({ tick, x, y }) => [tick - first, x, y])).toEqual([
+                [1, 2725, 4453],
+            ]);
+
+            // And down again, without water in its works
+            journal.splice(0);
+            await walker.use('Lift', 'Go down in', { near: { x: 2807, y: 4492 }, quiet: 6 });
+            expect(heard('The lift descends further into the mines...')).toBe(true);
+            expect(where()).toEqual([2725, 4452]);
         },
         PLAY,
     );

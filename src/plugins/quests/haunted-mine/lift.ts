@@ -193,9 +193,10 @@ export const goDown: objectInteractionActionHandler = async ({ player }) => {
     stopListening();
 };
 
-export const goUp: objectInteractionActionHandler = async ({ player }) => {
-    // Too far round the water to reach it: nothing at all, as Lost City saw it in Old School
-    if (!player.position.withinInteractionDistance(LANDING, OUT_OF_THE_WATER)) {
+/** Up again, from the bank (1846, t5576 to 5581). */
+export const goUp: objectInteractionActionHandler = async ({ player, position }) => {
+    // Too far round the water to reach it: nothing at all (1846 t5571, from 2722,4450)
+    if (!player.position.withinInteractionDistance(position, OUT_OF_THE_WATER)) {
         return;
     }
     const stopListening = ashoreIfTheyLeave(player);
