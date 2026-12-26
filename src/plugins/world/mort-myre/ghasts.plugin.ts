@@ -8,7 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { getItemOptions } from '@engine/world/items/item';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { inCombat, isDying } from '@plugins/combat/core/combat-state';
-import { dealDamage } from '@plugins/combat/core/hits';
+import { dealDamage, showBlock } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
@@ -30,6 +30,7 @@ const PEACE_TICKS = 26;
 const HELD_UP_TICKS = 5;
 const TURNED_AWAY_TICKS = 10;
 const ROT_CHANCE = 3 / 10;
+const HURTS_AFTER = 1;
 const ATTACK = 1093;
 /** Both the player's own, in the tick of the blow, the rot's with its line: all 111 blows and 20 rotten foods in 16 of OSRS's recordings (rsprox 1149, 1638, 1875). */
 const ATTACK_SOUND = 'rs:sound/ghast_attack';
@@ -97,6 +98,8 @@ const setUpon = (ghast: Npc, player: Player): void => {
     player.interfaceState.closeAllSlots();
     ghast.playAnimation(ATTACK);
     player.playSound(ATTACK_SOUND);
+    // The player blocks each of its blows, that miss, rot or hurt: 91 of 93 in 23 of OSRS's recordings
+    showBlock(player);
     if (random() >= ROT_CHANCE) {
         ghast.say('OOooooohhh');
         player.sendMessage('An attacking Ghast just misses you.');
@@ -105,8 +108,8 @@ const setUpon = (ghast: Npc, player: Player): void => {
     ghast.say('Oouuaarrr!');
     if (!rotFood(player)) {
         player.sendMessage('A supernatural force draws energy from you.');
-        // Nobody's blow: it starts no fight
-        dealDamage(player, { damage: randomBetween(1, 3) });
+        // Nobody's blow: it starts no fight. The hitpoints go a tick after it (20 of 20)
+        dealDamage(player, { damage: randomBetween(1, 3), delay: HURTS_AFTER });
     }
 };
 
