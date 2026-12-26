@@ -334,11 +334,15 @@ describe('Goblin Diplomacy', () => {
         moves.mockRestore();
         // The dyed mail lies where the plain one lay, and the dye's place is empty (wsmyzUKOY14, 2:48 and 2:51)
         const slotOf = (key: string) => server().inventory.findIndex(id(key));
+        const drips = jest.spyOn(server(), 'playSound');
         for (const colour of ['orange', 'blue']) {
             const [dye, mail] = [slotOf(`rs:${colour}_dye`), slotOf('rs:goblin_mail')];
             expect(await useOnItem(`rs:${colour}_dye`, 'rs:goblin_mail')).toContain(`You dye the goblin armour ${colour}.`);
             expect([slotOf(`rs:${colour}_goblin_mail`), server().inventory.items[dye]]).toEqual([mail, null]);
         }
+        // Each drips once: CZ0g7pr1-9g (7 October 2006), 3:44 and 3:47
+        expect(drips.mock.calls.map(([sound]) => sound)).toEqual(['rs:sound/drip_liquid', 'rs:sound/drip_liquid']);
+        drips.mockRestore();
         expect([held('rs:goblin_mail'), held('rs:orange_goblin_mail'), held('rs:blue_goblin_mail')]).toEqual([1, 1, 1]);
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:orange_dye'), held('rs:blue_dye')]).toEqual([0, 0, 0, 0]);
         await player.click(`item:${server().inventory.findIndex(id('rs:goblin_mail'))}`, 'Wear');

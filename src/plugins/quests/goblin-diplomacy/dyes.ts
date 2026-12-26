@@ -13,7 +13,11 @@ export const YELLOW_DYE = 'rs:yellow_dye';
 export const BLUE_DYE = 'rs:blue_dye';
 export const ORANGE_DYE = 'rs:orange_dye';
 
-/** The dyed mail lies where the plain one lay, whichever of the two was used on the other: wsmyzUKOY14 (2013), 2:48 and 2:51. */
+/**
+ * The dyed mail lies where the plain one lay, whichever of the two was used on the other: wsmyzUKOY14 (2013), 2:48 and 2:51. It drips as it is
+ * dyed: 2392 fits the sound of CZ0g7pr1-9g (7 October 2006) at 224.04 and 227.10 seconds, the ticks of its two lines, and nowhere else about; OSRS
+ * sends it too (1694 t1001, t1724). A cape is dyed without a sound (OSRS 90 t5351).
+ */
 const dyeMail =
     (product: string, colour: string): itemOnItemActionHandler =>
     ({ player, usedItem, usedSlot, usedWithSlot }) => {
@@ -22,6 +26,7 @@ const dyeMail =
         player.inventory.set(mail, { itemId: gameId(product), amount: 1 });
         // A video of 25 May 2007 (FVdWI8uTVH8, 2:33), 2004scape and Lost City 377; OSRS says "goblin mail"
         player.sendMessage(`You dye the goblin armour ${colour}.`);
+        player.playSound('rs:sound/drip_liquid');
     };
 
 const pair = (item1: string, item2: string, handler: itemOnItemActionHandler): ItemOnItemActionHook => ({

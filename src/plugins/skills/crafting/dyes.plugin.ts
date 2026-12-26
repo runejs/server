@@ -6,7 +6,8 @@ import type { ItemOnItemActionHook, itemOnItemActionHandler } from '@engine/acti
  * processmessage). On a cape: the cape in the dye's colour, below.
  *
  * The player mixes them, by a movement of its own for each pair (4348 to 4350, `mixing_dyes`): recorded for orange and green (OSRS 90 t5349,
- * 3198 t6731), without a sound. The cache of May 2006 has none of the three; they came with Aggie's stirring (4352), of the same frames.
+ * 3198 t6731), without a sound; so on a film of
+ * 7 October 2006 too (CZ0g7pr1-9g, 221.4 seconds: the cauldron beside it bubbles on, and nothing more). The cache of May 2006 has none of the three; they came with Aggie's stirring (4352), of the same frames.
  */
 const mix =
     (product: string, colour: string, animation: number): itemOnItemActionHandler =>
