@@ -15,6 +15,7 @@ import { clickInView } from './util/click-in-view';
  */
 describe('a click with a level-up box open', () => {
     const TREE = 1276;
+    const AT = { x: 3222, y: 3218 };
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -45,7 +46,8 @@ describe('a click with a level-up box open', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 177 });
-        scene.placePlayer({ at: { x: 3230, y: 3240 } });
+        scene.spawnObject({ id: TREE, at: { x: AT.x, y: AT.y + 3 } });
+        scene.placePlayer({ at: AT });
         ({ player, time } = await scene.begin());
         await time.advance(2);
         await player.openTab(3);
@@ -109,7 +111,7 @@ describe('a click with a level-up box open', () => {
     });
 
     it('comes up again for the next level, with nothing left of the one before', async () => {
-        self().teleport(new Position(3230, 3240, 0));
+        self().teleport(new Position(AT.x, AT.y, 0));
         await levelUp();
         expect(await box()).toBe(177);
     });
