@@ -78,9 +78,10 @@ const unfinished = (): Round[] => {
     }
 };
 
+const beingWritten = (file: string): string => `${file}.new`;
 const putInPlace = (file: string, content: string): void => {
-    writeFileSync(`${file}.new`, content);
-    renameSync(`${file}.new`, file);
+    writeFileSync(beingWritten(file), content);
+    renameSync(beingWritten(file), file);
 };
 
 /**
@@ -214,6 +215,8 @@ export const tidySaves = (): void => {
         return;
     }
     finishSaves();
+    // A round it was still deciding
+    removeQuietly(beingWritten(deciding()));
     const waiting = new Set(unfinished().flatMap(round => keptIn(round).map(kept => besideIt(kept, round))));
     for (const folder of [saveDirectory(), join(saveDirectory(), WORLD)].filter(existsSync)) {
         readdirSync(folder)
