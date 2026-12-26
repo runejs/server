@@ -22,21 +22,29 @@ interface DoorConfig {
  */
 const GRATE = { open: 69, close: 68 };
 
-/**
- * The members' gates: iron_door_open, as OSRS records the one at 2933,3320, south of Taverley (cap1551 t97). Lost City
- * has them grate.
- */
-// UNVERIFIED (CW-18): shutting them is not recorded; iron_door_close is the pair of the sound they open with. A recording
-// of one shut would settle it.
+/** iron_door_open and iron_door_close, as OSRS records the trolls' cells (739 t3599, t3601). */
 const IRON_DOOR = { open: 71, close: 70 };
 
+/**
+ * The members' gates open with iron_door_open and shut with grate_close, as OSRS records the one south of Taverley
+ * (469 t1485, t1489; 1551 t97). Lost City has them grate both ways.
+ */
+const MEMBERS_GATE = { open: 71, close: 68 };
+
 /** bigdoor_open, as OSRS records the Slayer Tower's doors (cap1044 t114), and its pair. */
-// UNVERIFIED (CW-19): shutting them is not recorded. A recording of it would settle the sound.
+// UNVERIFIED (CW-19): shutting the tower's is not recorded; Draynor Manor's front doors, which open alike, shut so (OSRS, 100 t15440). A
+// recording of the tower's would settle it
 const BIG_DOOR = { open: 46, close: 45 };
 
-/** creakydoor_open, as OSRS records Port Phasmatys' kind of door (376 t5199), and its pair. */
-// UNVERIFIED (MT-42): shutting it is not recorded. A recording of it would settle the sound.
+/** creakydoor_open, as OSRS records Port Phasmatys' kind of door, and creakydoor_close (376 t5199, 378 t1879). */
 const CREAKY_DOOR = { open: 56, close: 49 };
+
+/**
+ * nicedoor_open and nicedoor_close, as OSRS records the Goblin Village's double doors, both ways (3243 t3608, t3610), and the "nicely
+ * fitted" doors (poshdoor) opened wherever they still stand (1441, 1694, 3247, 3252). Varrock's palace had them too in 2006; it has been
+ * given doors of its own since, with a sound of their own. Fenkenstrain's castle has it too, both ways (369 t1603, t1659).
+ */
+const NICE_DOOR = { open: 81, close: 80 };
 
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
@@ -62,6 +70,7 @@ export const doors: DoorConfig[] = [
         closed: 1533,
         open: 1534,
         hinge: 'RIGHT',
+        sounds: NICE_DOOR,
     },
     {
         closed: 1516,
@@ -119,17 +128,20 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
-        // The barred double doors by the Barbarian Outpost and under the Heroes' Guild, and West Ardougne's double doors
+        // The barred double doors by the Barbarian Outpost and under the Heroes' Guild, and West Ardougne's double doors (prisondoor):
+        // iron_door_open, as OSRS records them under Taverley (3250 t1866). Lost City has them grate
+        // UNVERIFIED (MT-72): shutting them is not recorded; iron_door_close is the pair, as at the trolls' cells. A recording of one
+        // shut would settle it
         closed: 1544,
         open: 1545,
         hinge: 'LEFT',
-        sounds: GRATE,
+        sounds: IRON_DOOR,
     },
     {
         closed: 1542,
         open: 1543,
         hinge: 'RIGHT',
-        sounds: GRATE,
+        sounds: IRON_DOOR,
     },
     {
         closed: 2546,
@@ -239,11 +251,13 @@ export const doors: DoorConfig[] = [
         closed: 12446,
         open: 12447,
         hinge: 'LEFT',
+        sounds: NICE_DOOR,
     },
     {
         closed: 12448,
         open: 12449,
         hinge: 'RIGHT',
+        sounds: NICE_DOOR,
     },
     {
         closed: 13001,
@@ -256,6 +270,38 @@ export const doors: DoorConfig[] = [
         open: 5245,
         hinge: 'RIGHT',
         sounds: CREAKY_DOOR,
+    },
+    {
+        // Fenkenstrain's castle, five of its doors as recorded (OSRS cap369 t1597 to t1714). They open before his quest too: he can be
+        // pickpocketed inside by who has not begun it (the wiki's Transcript:Creature of Fenkenstrain, rev 15407230)
+        closed: 5183,
+        open: 5187,
+        hinge: 'LEFT',
+        sounds: NICE_DOOR,
+    },
+    {
+        closed: 5186,
+        open: 5188,
+        hinge: 'RIGHT',
+        sounds: NICE_DOOR,
+    },
+    {
+        // The outpost by West Ardougne, as recorded (OSRS cap1034 t2334, t2844). Making History begins with Jorral, who is inside
+        closed: 10262,
+        open: 10263,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 10264,
+        open: 10265,
+        hinge: 'RIGHT',
+    },
+    {
+        // The outpost's inner door
+        // UNVERIFIED (CW-126): its swing and sound, the ordinary door's, as it is in no recording. A recording of it opened would settle it
+        closed: 10260,
+        open: 10261,
+        hinge: 'RIGHT',
     },
     {
         // Draynor Manor's panelled doors (the 2006 rework's; 2004Scape has none). As an OSRS recording has five of
@@ -301,13 +347,13 @@ export const doors: DoorConfig[] = [
         closed: 1596,
         open: 1560,
         hinge: 'LEFT',
-        sounds: IRON_DOOR,
+        sounds: MEMBERS_GATE,
     },
     {
         closed: 1597,
         open: 1561,
         hinge: 'RIGHT',
-        sounds: IRON_DOOR,
+        sounds: MEMBERS_GATE,
     },
     {
         // Falador's houses and the farms south of it, from the 2006 rework: Jagex's names pair them (24056 and 24055, 24057
@@ -497,6 +543,8 @@ export default {
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
+                'rs:object/10260',
+                'rs:object/10261',
                 'rs:object/5126',
                 'rs:object/5128',
                 'rs:object/11470',

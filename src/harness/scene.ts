@@ -385,8 +385,12 @@ export class Scene {
         this.lockstep?.release();
         this.lockstep = null;
         this.harnessWorld = null;
-        tellWidgetFaults();
-        tellWindowFaults();
+        // Both are written in the log before either fails the scene
+        try {
+            tellWidgetFaults();
+        } finally {
+            tellWindowFaults();
+        }
     }
 
     private serverPlayer(username: string = HARNESS_USERNAME): Player | null {

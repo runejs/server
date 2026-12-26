@@ -1,3 +1,5 @@
+import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -14,6 +16,7 @@ describe('the order of the monastery', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let abbot: Npc;
     const self = () => scene.world.findPlayer(scene.username)!;
     const go = async (x: number, y: number, level = 0): Promise<void> => {
         self().teleport(self().position.copy().setX(x).setY(y).setLevel(level));
@@ -52,7 +55,7 @@ describe('the order of the monastery', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 113 });
         // By the eastern ladder, where he stands in the world; nobody is by the western one
-        await scene.spawnNpc('rs:abbot_langley', { x: 3058, y: 3485 }, 'SOUTH');
+        abbot = (await scene.spawnNpc('rs:abbot_langley', { x: 3058, y: 3485 }, 'SOUTH')) as Npc;
         scene.placePlayer({ at: { x: 3056, y: 3485 }, skills: { prayer: 30, hitpoints: 50 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -67,6 +70,30 @@ describe('the order of the monastery', () => {
         expect(await click('Abbot Langley', 'Talk-to', JOIN)).toContain('you are not devout enough.');
         expect(await click('Ladder', 'Climb-up', ['Oh, sorry.'])).toContain('Only members of our order can go up there.');
         expect(self().position.level).toBe(0);
+    });
+
+    it('has the abbot see who climbs his ladder from five tiles off, whichever way, and not from six', async () => {
+        const { x, y } = self().position;
+        for (const [dx, dy, sees] of [
+            [5, 0, true],
+            [-5, 0, true],
+            [0, 5, true],
+            [6, 0, false],
+            [-6, 0, false],
+        ] as const) {
+            abbot.teleport(new Position(x + dx, y + dy));
+            await time.advance(1);
+            const heard = await click('Ladder', 'Climb-up', ['Oh, sorry.']);
+            expect([dx, dy, self().position.x - x, self().position.y - y, heard.includes('Only members of our order')]).toEqual([
+                dx,
+                dy,
+                0,
+                0,
+                sees,
+            ]);
+        }
+        abbot.teleport(new Position(3058, 3485));
+        await time.advance(1);
     });
 
     it('is closed at the other ladder too, with nobody by', async () => {

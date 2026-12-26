@@ -24,6 +24,9 @@ import { freeTileAround } from '@plugins/combat/core/squares';
  *   wiki, 2007).
  * - Confusion moves the player somewhere near.
  *
+ * UNVERIFIED (CB-86): Discord's and Madness's graphics, heights and sounds, recorded after June 2025 alone (3886 and 3889, revision 235). A film
+ * of 2005 to 2007 with sound would settle them.
+ *
  * UNVERIFIED (NS-63a): how often each comes, Discord's three kinds, Madness and Confusion one turn in five each, is
  * 2009scape's. OSRS made Confusion rarer in 2018, without a number. A 2005-07 video of a long fight would settle it.
  */

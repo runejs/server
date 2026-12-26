@@ -27,7 +27,7 @@ export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 4620, 4622, 4625, 4626, 1743, 1744, 1738, 1739,
     1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
     5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155, 4493, 4494, 4495, 4496, 10525, 10526,
-    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281,
+    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281, 5206, 5207,
 ];
 
 /**
@@ -40,6 +40,11 @@ export const STRAIGHT_UP_OR_DOWN_IDS = [1738, 1739, 1740];
 export const STAIRCASES: Staircase[] = [
     // The Ectofuntus: up to its bone grinder, and round and down to the pool of ectoplasm. Recorded (OSRS 1846 t6117 and t6171,
     // 377 t21, t57, t992 and t1009), but for the topmost flight, which is the Shortest Path data's, as are all of these
+    // OSRS recording 369 (t3400 up the eastern one, t3594 down the western)
+    { id: 5206, at: [3537, 3551, 0], to: [3537, 3554, 1], where: "Fenkenstrain's castle, west" },
+    { id: 5206, at: [3559, 3551, 0], to: [3559, 3554, 1], where: "Fenkenstrain's castle, east" },
+    { id: 5207, at: [3537, 3552, 1], to: [3537, 3549, 0], where: "Fenkenstrain's castle, west" },
+    { id: 5207, at: [3559, 3552, 1], to: [3559, 3549, 0], where: "Fenkenstrain's castle, east" },
     { id: 5280, at: [3666, 3518, 0], by: { dx: 0, dy: 5, dlevel: 1 }, where: 'the Ectofuntus - level 0' },
     { id: 5281, at: [3666, 3520, 1], by: { dx: 0, dy: -5, dlevel: -1 }, where: 'the Ectofuntus - level 1' },
     { id: 5263, at: [3689, 9887, 3], to: [3688, 9888, 2], where: 'the pool of slime - level 3' },

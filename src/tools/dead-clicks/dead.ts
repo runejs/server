@@ -2,7 +2,7 @@ import { findNpc, findObject, itemMap, npcDefinition } from '@engine/config/conf
 import type { NpcDetails } from '@engine/config/npc-config';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
-import { type Answer, itemAnswer, npcAnswer, objectAnswer, pinnedObjectIds } from './answers';
+import { type Answer, groundItemAnswer, itemAnswer, npcAnswer, objectAnswer, pinnedObjectIds } from './answers';
 import type { Tile } from './places';
 
 /** An option on an object, NPC or item, by where the cache has it, and whether anything answers it. */
@@ -132,4 +132,18 @@ export const itemOptions = (): (Omit<Option, 'later'> & { key: string; id: numbe
                       ]
                     : [],
             ),
+        );
+
+/** Every item's options as it lies on the ground, but Take, which every item has. */
+export const groundItemOptions = (): (Omit<Option, 'later'> & { key: string })[] =>
+    Object.values(itemMap)
+        .filter(item => !item.key.endsWith(':noted'))
+        .flatMap(item =>
+            (item.groundOptions ?? []).flatMap((given, index) => {
+                const asked =
+                    real(given) && given.toLowerCase() !== 'take'
+                        ? groundItemAnswer(item.gameId, index + 1, isFirst(item.groundOptions!, index))
+                        : undefined;
+                return asked ? [{ ...asked, index, name: item.name ?? item.key, key: item.key }] : [];
+            }),
         );

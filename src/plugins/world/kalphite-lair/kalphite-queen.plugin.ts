@@ -14,6 +14,7 @@ import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { setPhase } from '@plugins/combat/core/boss';
+import { endFightsWith } from '@plugins/combat/core/call-off';
 import { combatStateOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { queueHit, showBlock } from '@plugins/combat/core/hits';
 import { flightDistance, flightTicks, projectileOrigin } from '@plugins/combat/core/projectiles';
@@ -33,9 +34,9 @@ import { protectsFrom, takePrayerPoints } from '@plugins/combat/prayer/prayers';
  *   and a player praying against the style takes nothing (LC 377). A spine that does damage takes a prayer point.
  * - Her first form's death is no death: she lets go of who she fights, it plays four ticks after the last blow
  *   (FALLS_AFTER), and four ticks on its shell
- *   cracks open (1159 with 1187) and she rises from it (1181) in her second form, whole again, attacking thirteen ticks
- *   after that (the recording: the crack at D+4, her first blow at D+17). The second form dies as any NPC does, and she
- *   comes back in her first.
+ *   cracks open (1159 with 1187) and she rises from it (1181) in her second form, whole again. While she rises she takes no
+ *   step and cannot be attacked; fourteen ticks after the crack both sides may strike (RISES_FOR). The second form dies as
+ *   any NPC does, and she comes back in her first.
  *
  * Her head icons are the cache's; they show her defence bonuses, not an immunity (NS-61). The worker eggs are not
  * built: how often they hatch has no source (NS-61).
@@ -145,7 +146,12 @@ const CRACK_OPEN = 1187;
 const CRACK_OPEN_SOUND = 552;
 const RISING = 1181;
 const SHELL_TICKS = 3;
-const FIRST_ATTACK_AFTER_RISING = 13;
+/**
+ * From the crack to her first blow, left alone: 14 ticks in 20 of 20 changes of form (OSRS, recording 96, revision 227). No player's shot
+ * left sooner in the 50 of 96 and 1757 (227), clicked on as she was from the ninth tick on, and she took no step. The one change recorded
+ * after June 2025 (3276, revision 234) has 13.
+ */
+const RISES_FOR = 14;
 const CHANGE_SOUND_RADIUS = 20;
 
 const chebyshev = (a: Position, b: Position): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -304,12 +310,14 @@ const change = async (npc: Npc): Promise<void> => {
     npc.playAnimation(RISING);
     // This runs as a world tick completes, so she shows rising on the next one
     const risesAt = npc.tickQueue.currentTick + 1;
-    combatStateOf(npc).nextAttackTick = risesAt + FIRST_ATTACK_AFTER_RISING;
-    changing.delete(npc);
+    combatStateOf(npc).nextAttackTick = risesAt + RISES_FOR;
+    npc.freeze(RISES_FOR + 1);
     await schedule(SHELL_TICKS);
     if (shell.exists) {
         shell.despawn();
     }
+    await schedule(RISES_FOR - SHELL_TICKS);
+    changing.delete(npc);
 };
 
 const defeated: npcDefeatActionHandler = ({ npc, spare }) => {
@@ -321,6 +329,8 @@ const defeated: npcDefeatActionHandler = ({ npc, spare }) => {
         return;
     }
     spare();
+    // Nobody who fought her strikes again by themselves, not when she has risen either: all clicked on her anew (50 of 50 in OSRS, revision 227)
+    endFightsWith(npc);
     changing.add(npc);
     void change(npc);
 };

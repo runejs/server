@@ -222,7 +222,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     if (travel !== undefined) {
         fireProjectile(npc, target, travel, distance, profile);
     }
-    // The spell's sounds, as a player's cast plays them: the cast now, the hit or the fail as it lands
+    // The spell's sounds, as a player's cast plays them: the cast now, the hit or the fail as it lands, but for the gods' below
     playAttackSound(npc, target, spell.sounds?.cast, attack.soundRadius);
 
     // An attack's own max hit over its spell's (the Bandos spiritual mage's Earth Wave hits up to 17, not 15)
@@ -232,13 +232,23 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     if (wasted) {
         hit.accurate = false;
     }
-    playAttackSound(target, target, hit.accurate ? spell.sounds?.hit : spell.sounds?.fail, attack.impactSoundRadius, landingCycles);
+    // The gods' spells fly nowhere: seen after their own 64 cycles from any distance, and heard at once, a miss with the god's own sound. OSRS
+    // of the Mage Arena's mages (3344, 4155) and Zamorak's (1463): 207 misses and 23 hits, every one
+    const heardAtOnce = spell.sounds?.monsterFail !== undefined;
+    const impactDelay = spell.graphics.impactDelay ?? landingCycles;
+    playAttackSound(
+        target,
+        target,
+        hit.accurate ? spell.sounds?.hit : (spell.sounds?.monsterFail ?? spell.sounds?.fail),
+        attack.impactSoundRadius,
+        heardAtOnce ? 0 : landingCycles,
+    );
     if (!hit.accurate) {
         hit.splat = false;
         // As high as a hit's impact: 5,372 recorded on a player, of every caster but two dragons of 2017
-        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: IMPACT_HEIGHT });
+        target.playGraphics({ id: SPLASH_GRAPHIC, delay: impactDelay, height: IMPACT_HEIGHT });
     } else {
-        target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
+        target.playGraphics({ id: spell.graphics.impact, delay: impactDelay, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
         applySpellEffects(npc, target, spell, attack.whenLowered === 'stacks');
         if (spell.maxHit === undefined) {
             hit.splat = false;
@@ -277,14 +287,8 @@ export const areaTargets = (npc: Npc, target: Actor, attack: NpcAttackConfig): A
     }
     const radius = attack.area;
     const around = activeWorld
-        .findNearbyPlayers(npc.position, radius * 2 + footprintOf(npc) + 1, npc.instance.instanceId)
-        .filter(
-            player =>
-                player !== target &&
-                player.position.level === npc.position.level &&
-                !isDying(player) &&
-                distanceToFootprint(player, npc) <= radius,
-        );
+        .findNearbyPlayers(npc.position, (radius + footprintOf(npc)) * 2 + 1, npc.instance.instanceId)
+        .filter(player => player !== target && !isDying(player) && distanceToFootprint(player, npc) <= radius);
     return [target, ...around];
 };
 
