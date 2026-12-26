@@ -325,6 +325,11 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Whether the client's map, as it was last sent, reaches the chunk: nothing there can be told of otherwise. */
+    public isOnMap(chunk: Chunk): boolean {
+        return this.onClientMap((chunk.position.x + 6) * 8, (chunk.position.y + 6) * 8) !== null;
+    }
+
     public clearChunk(chunk: Chunk): void {
         const at = this.onClientMap((chunk.position.x + 6) * 8, (chunk.position.y + 6) * 8);
         if (!at) {

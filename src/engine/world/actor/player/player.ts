@@ -282,6 +282,8 @@ export class Player extends Actor {
     private _carryWeight: number;
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
+    /** The client was sent a map in this tick. */
+    private mapMoved = false;
     private _arena: PrivateArena | null = null;
     /** Where the player belongs while something has them stand elsewhere in the shared world for a while: a cutscene, a view from afar. */
     public awayFrom: Position | null = null;
@@ -750,14 +752,13 @@ export class Player extends Actor {
         }
     }
 
+    /**
+     * Tells the client of the chunks that have come near. One past the edge of its map is not among them: it is told of when the map has moved on and
+     * reaches it, and not taken for told before.
+     */
     public chunkChanged(chunk: Chunk): void {
-        const nearbyChunks = activeWorld.chunkManager.getSurroundingChunks(chunk);
-        if (this._nearbyChunks.length === 0) {
-            this.sendChunkUpdates(nearbyChunks);
-        } else {
-            const newChunks = nearbyChunks.filter(c1 => this._nearbyChunks.findIndex(c2 => c1.equals(c2)) === -1);
-            this.sendChunkUpdates(newChunks);
-        }
+        const nearbyChunks = activeWorld.chunkManager.getSurroundingChunks(chunk).filter(each => this.outgoingPackets.isOnMap(each));
+        this.sendChunkUpdates(nearbyChunks.filter(each => !this._nearbyChunks.some(known => known.equals(each))));
         this._nearbyChunks = nearbyChunks;
     }
 
@@ -853,6 +854,7 @@ export class Player extends Actor {
             this.metadata.configs?.forEach((value, configId) => this.outgoingPackets.updateClientConfig(configId, value));
         }
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
+        this.mapMoved = regionSent;
         if (regionSent) {
             const { map, cutOut } = this.instance;
             const pieces = map?.covers(this.position) ? map : cutOut?.pieceAt(this.position) ? cutOut : null;
@@ -884,7 +886,11 @@ export class Player extends Actor {
                 newChunk.addPlayer(this);
                 this.chunkChanged(newChunk);
                 this.metadata.updateChunk = undefined;
+            } else if (this.mapMoved) {
+                // Another map around the same chunk may reach some that the last one did not
+                this.chunkChanged(activeWorld.chunkManager.getChunkForWorldPosition(this.position));
             }
+            this.mapMoved = false;
 
             if (this.metadata.teleporting) {
                 this.metadata.teleporting = undefined;

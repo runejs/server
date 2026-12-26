@@ -29,9 +29,10 @@ export class Tile {
 }
 
 /**
- * How many chunks either way of a player's own their client is kept in step with.
+ * How many chunks either way of a player's own their client is kept in step with, as far as its map goes (Lost City 377, BuildArea.rebuildZones: seven by
+ * seven zones). The client draws some 25 tiles far: what is told of nearer than that alone is seen to change as one walks up to it.
  */
-export const SURROUNDING_CHUNK_RADIUS = 2;
+export const SURROUNDING_CHUNK_RADIUS = 3;
 
 export interface MapRegion {
     objects: LandscapeObject[];
@@ -156,15 +157,15 @@ export class ChunkManager {
         }
     }
 
-    public getSurroundingChunks(chunk: Chunk): Chunk[] {
+    public getSurroundingChunks(chunk: Chunk, radius: number = SURROUNDING_CHUNK_RADIUS): Chunk[] {
         const chunks: Chunk[] = [];
 
         const mainX = chunk.position.x;
         const mainY = chunk.position.y;
         const level = chunk.position.level;
 
-        for (let x = mainX - SURROUNDING_CHUNK_RADIUS; x <= mainX + SURROUNDING_CHUNK_RADIUS; x++) {
-            for (let y = mainY - SURROUNDING_CHUNK_RADIUS; y <= mainY + SURROUNDING_CHUNK_RADIUS; y++) {
+        for (let x = mainX - radius; x <= mainX + radius; x++) {
+            for (let y = mainY - radius; y <= mainY + radius; y++) {
                 chunks.push(this.getChunk({ x, y, level }));
             }
         }
