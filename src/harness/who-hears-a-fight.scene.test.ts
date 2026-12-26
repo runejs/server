@@ -172,7 +172,7 @@ describe('who hears a fight', () => {
     it.each([
         ['an infernal mage: whom it strikes alone', 'rs:infernal_mage', [155, 156, 227], false],
         ['Ahrim: everybody near', 'rs:ahrim_the_blighted', [162, 163, 119, 121, 127, 126, 3011, 3010, 227], true],
-        ['Dagannoth Prime: everybody near', 'rs:dagannoth_prime', [213, 214, 227], true],
+        ['Dagannoth Prime: everybody near', 'rs:dagannoth_prime', [213, 1072, 227], true],
         ['a wallasalki: everybody near', 'rs:wallasalki', [213, 214, 227], true],
     ] as const)(
         "lets a monster's spell be heard by its kind, cast and landing: %s",
