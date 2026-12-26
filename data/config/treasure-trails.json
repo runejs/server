@@ -1262,7 +1262,8 @@
                     "y": 3467,
                     "level": 0
                 },
-                "waitsFor": "rs:waterfall_quest"
+                "waitsFor": "rs:waterfall_quest",
+                "takenBy": "Almera's raft, once she has been asked how one can help, and a rope over the rock"
             },
             {
                 "scroll": 2813,

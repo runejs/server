@@ -107,6 +107,8 @@ export const swimToRock: objectInteractionActionHandler = async ({ player, objec
     );
 };
 
+/** Round the rock's east, where the rope has the player end. */
+const BY_THE_TREE = at(2513, 3468);
 const THROWS_ROPE = 774;
 const ROPE_FLIES = { id: 67, delay: 3 };
 const ROPED_ROCK = 1997;
@@ -141,7 +143,8 @@ export const ropeOnRock: itemOnObjectActionHandler = async ({ player, object }) 
                 void activeWorld.ticks(PIECES + 2 - piece).then(() => instance.despawnGameObject(rope));
             }
             await walkOver(player, 0, object.y + 1 - player.position.y);
-            await walkOver(player, 1, -1);
+            const { position } = player;
+            await walkOver(player, BY_THE_TREE.x - position.x, BY_THE_TREE.y - position.y);
             player.overrideStance(null);
         }),
     );
