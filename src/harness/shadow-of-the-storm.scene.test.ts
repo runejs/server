@@ -72,6 +72,9 @@ describe('Shadow of the Storm', () => {
     };
     const chants = async (order: string[], quiet = 6): Promise<string[]> => {
         await walker.item(SIGIL, 'Chant');
+        // Nothing holds the player at the menu, which comes in the tick after and is drawn in the next
+        await waitsUntil(() => !!walker.me.interfaceState.widgetOpen('chatbox'), 6);
+        await walker.step();
         return walker.outcome([...order], quiet);
     };
     const said = (lines: string[]): string => lines.join(' / ');
@@ -400,7 +403,7 @@ describe('Shadow of the Storm', () => {
             await walker.step(2);
             journal.splice(0);
             const drawn = watchesCircle();
-            const talk = await chants(words(false), 1);
+            const talk = await chants(words(false), 3);
             for (const line of [
                 'Agrith Naar Matthew!',
                 'How dare you summon me?',

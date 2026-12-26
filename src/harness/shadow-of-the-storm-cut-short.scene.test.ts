@@ -391,7 +391,9 @@ describe('Shadow of the Storm, cut short', () => {
             };
             await chants();
             expect(player.lock.logoutRefusal()).toBeNull();
-            await new Conversation(hero.channel, time).click('Caldar');
+            const talk = new Conversation(hero.channel, time);
+            await talk.until('Caldar');
+            await talk.answer('Caldar');
             await until(() => player.lock.has('cutscene'), 4);
             expect(player.lock.logoutRefusal()).not.toBeNull();
             await until(atMenu, 6);
