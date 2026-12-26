@@ -88,8 +88,8 @@ describe('the Agility Pyramid', () => {
         self().teleport(new Position(x, y, level));
         await time.advance(3);
     };
-    /** Every sound the client is sent, from the moment it is cleared: kept by wrapping the clock's advance. */
-    let heard: Array<{ type: string; soundId?: number }> = [];
+    /** Every sound the client is sent and every animation of the player's own, from the moment it is cleared: kept by wrapping the clock's advance. */
+    let heard: Array<{ type: string; soundId?: number; id?: number }> = [];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 89 });
@@ -98,7 +98,9 @@ describe('the Agility Pyramid', () => {
         const advance = time.advance.bind(time);
         time.advance = async (ticks?: number) => {
             const result = await advance(ticks);
-            heard.push(...(result.observations as typeof heard).filter(o => o.type.startsWith('message.PlaySound')));
+            heard.push(
+                ...(result.observations as typeof heard).filter(o => o.type.startsWith('message.PlaySound') || o.type === 'self.animation'),
+            );
             return result;
         };
         await time.advance(2);
@@ -137,6 +139,29 @@ describe('the Agility Pyramid', () => {
             const expected = SOUNDS['stone' in step ? 'stone' : step.click];
             const played = heard.filter(o => o.type === 'message.PlaySound').map(o => o.soundId);
             expect([played, JSON.stringify(step)]).toEqual([expect.arrayContaining(expected), JSON.stringify(step)]);
+        }
+    });
+
+    it('is crossed back from the other end of each, by the object there, and never walked through first', async () => {
+        for (const { click, at, stand, to, animations } of [
+            // The three that did not answer: the end of a ledge, the end of a plank, and the start of a gap
+            { click: 10887, at: [3360, 2831], stand: [3359, 2832, 1], to: '3363,2832,1', animations: [752, 758] },
+            { click: 10867, at: [3365, 2835], stand: [3365, 2835, 3], to: '3370,2835,3', animations: [] },
+            { click: 10863, at: [3357, 2836], stand: [3357, 2836, 2], to: '3357,2841,2', animations: [3057, 3058] },
+            // A low wall from its far side, which took the player back through it and over again
+            { click: 10865, at: [3354, 2849], stand: [3355, 2850, 1], to: '3355,2848,1', animations: [840] },
+        ] as { click: number; at: number[]; stand: [number, number, number]; to: string; animations: number[] }[]) {
+            await put(...stand);
+            heard = [];
+            const object = (await player.look(8)).entities.find(
+                entity => entity.type === 'object' && entity.id === click && entity.at.x === at[0] && entity.at.y === at[1],
+            )!;
+            await clickInView(player, time, object.ref, 'Cross').catch(() => clickInView(player, time, object.ref, 'Climb-over'));
+            await waitAt(to);
+            await time.advance(4);
+            expect([click, where()]).toEqual([click, to]);
+            const seen = heard.filter(o => o.type === 'self.animation').map(o => o.id);
+            expect([click, seen.filter(id => animations.includes(id as number))]).toEqual([click, animations]);
         }
     });
 
