@@ -447,6 +447,8 @@ const keepTime = async (): Promise<void> => {
             for (const cannon of [...here.cannons.values()]) {
                 if (activeWorld.currentTick >= cannon.goneAt) {
                     takeAway(cannon);
+                    // UNVERIFIED (CW-129): told in a talk and behind a window too: Lost City 377's plain timer waits for them, as five others of
+                    // its do that OSRS records going on. A recording of it with either open would settle it
                     activeWorld.findPlayer(cannon.owner)?.sendMessage('Your cannon has decayed.');
                 } else if (cannon.facing !== null) {
                     turn(cannon, cannon.facing);
