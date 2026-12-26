@@ -290,7 +290,7 @@
         "npc": "rs:malak",
         "spawn_x": 3497,
         "spawn_y": 3478,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -353,7 +353,7 @@
         "npc": "rs:unnamed_2020",
         "spawn_x": 3503,
         "spawn_y": 3477,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

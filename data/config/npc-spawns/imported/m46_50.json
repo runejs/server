@@ -10,14 +10,14 @@
         "npc": "rs:shop_keeper:530",
         "spawn_x": 2947,
         "spawn_y": 3217,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:shop_assistant:531",
         "spawn_x": 2948,
         "spawn_y": 3217,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

@@ -10,7 +10,7 @@ import { Position } from '@engine/world/position';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { readDefinitions, readPack } from '../npc-combat-import';
-import { type ItemExclusion, type ItemPlacementFacts, itemExclusionOf, itemMeant, itemRenamed } from './classify';
+import { type ItemExclusion, type ItemPlacementFacts, isObjectNow, itemExclusionOf, itemMeant, itemRenamed } from './classify';
 import { type Placement, floorFlagsOf, readPlacements } from './placements';
 import { type Provenance, placementKey, provenances } from './provenance';
 
@@ -134,6 +134,7 @@ const main = async (): Promise<void> => {
         const key = itemIdMap[placement.id] ?? null;
         const sourceModel = props.model ? models.get(props.model) : undefined;
         const facts: ItemPlacementFacts = {
+            objectNow: isObjectNow(placement.id, placement),
             nameSource,
             name435,
             sameModel: sourceModel !== undefined && sourceModel === in435?.model,
@@ -201,13 +202,15 @@ const main = async (): Promise<void> => {
 };
 
 const reasonOf = (exclusion: ItemExclusion): string =>
-    exclusion.reason === 'id'
-        ? 'id is another item, or none, in 435'
-        : exclusion.reason === 'floor'
-          ? "on a floor the 435 map blocks and the source's does not"
-          : exclusion.reason === 'key'
-            ? 'no registry key'
-            : 'near a hand-placed spawn of the same item';
+    exclusion.reason === 'object'
+        ? 'an object of the 435 map, shown at some stages of its quest'
+        : exclusion.reason === 'id'
+          ? 'id is another item, or none, in 435'
+          : exclusion.reason === 'floor'
+            ? "on a floor the 435 map blocks and the source's does not"
+            : exclusion.reason === 'key'
+              ? 'no registry key'
+              : 'near a hand-placed spawn of the same item';
 
 const summarise = (rows: Row[], imported: number): string => {
     const counts = new Map<string, number>();

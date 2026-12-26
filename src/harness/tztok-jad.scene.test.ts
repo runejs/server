@@ -132,5 +132,16 @@ describe('TzTok-Jad', () => {
         const left = hitpointsOf(jad);
         await time.advance(10);
         expect(hitpointsOf(jad)).toBe(left);
+        // At the player they heal each other, five at a time, now and then in place of a blow
+        came.forEach(healer => setHitpoints(healer, 10));
+        const heard = jest.spyOn(self().outgoingPackets, 'playSound');
+        const all = (): number => came.reduce((sum, healer) => sum + hitpointsOf(healer), 0);
+        await time.advance(80);
+        const heals = heard.mock.calls.filter(([id]) => id === 167).length;
+        heard.mockRestore();
+        expect(heals).toBeGreaterThan(3);
+        // Their own mending by the minute is a point each at most
+        expect(all() - 40 - 5 * heals).toBeGreaterThanOrEqual(0);
+        expect(all() - 40 - 5 * heals).toBeLessThanOrEqual(4);
     }, 240_000);
 });

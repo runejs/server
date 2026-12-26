@@ -59,14 +59,14 @@
         "npc": "rs:unnamed_3317",
         "spawn_x": 2445,
         "spawn_y": 4430,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:unnamed_3315",
         "spawn_x": 2446,
         "spawn_y": 4427,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -80,7 +80,7 @@
         "npc": "rs:unnamed_3316",
         "spawn_x": 2448,
         "spawn_y": 4428,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

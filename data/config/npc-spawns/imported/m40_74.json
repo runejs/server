@@ -31,7 +31,7 @@
         "npc": "rs:freaky_forester",
         "spawn_x": 2599,
         "spawn_y": 4775,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

@@ -101,8 +101,12 @@ describe("the beekeeper's hive", () => {
         }
         await press(BUILD);
         await talk.until("That's perfect! I'll get some bees moved in immediately.", 4);
+        const moves = jest.spyOn(me(), 'playAnimation');
         await talk.through([]);
         await until(inTheWorld, 6);
+        // human_castteleport
+        expect(moves.mock.calls.map(([animation]) => animation)).toContain(714);
+        moves.mockRestore();
         expect(me().position.equals(FIELD)).toBe(true);
         expect(me().inventory.amount(gameId('rs:flax'))).toBe(20);
         expect(eventWith(me())).toBeUndefined();

@@ -38,7 +38,7 @@
         "npc": "rs:chancy",
         "spawn_x": 2929,
         "spawn_y": 3222,
-        "movement_radius": 3,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
