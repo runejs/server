@@ -4,6 +4,7 @@ import { MinimapState } from '@engine/net/outbound-packet-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random } from '@engine/util/rng';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
+import type { CameraSpeed } from '@engine/world/actor/player/camera';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
@@ -26,7 +27,7 @@ import { SMOKE_SOUND, puffOfSmoke } from './core/smoke';
  * What the old man says there, the score and what is said of a wrong post are on a film of 26 December 2006 (DT9S5P2wWbc).
  *
  * UNVERIFIED (MR-70): what the old man says as he comes, which is his word before the maze; what Tilt and Flippa say to one who asks what
- * to do; and how much they hurt. That the camera sways while one plays (both wikis) is not built: nobody says how.
+ * to do; and how much they hurt.
  */
 const KEY = 'pinball';
 const OLD_MAN = 'rs:mysterious_old_man';
@@ -51,6 +52,32 @@ const POSTS = [
 ];
 const Seq = { FLASHES: 4005, STILL: 4006, TAGS: 832, FLIES_BACK: 1157, TILT_SWINGS: 4008, FLIPPA_SWINGS: 4007 };
 const NEXT_POST_TICKS = 2;
+
+/**
+ * The camera is not the player's while they play: every ten ticks it is somewhere else about the table, looking at the middle of it from
+ * ten tiles off, and glides on from there ("the angle of the camera shifts automatically during the course of the minigame", the
+ * RuneScape wiki, 12 January 2007; Old School took it out on 8 November 2018, so no recording has it).
+ *
+ * Measured on the film of 26 December 2006, on fourteen stills four seconds apart, by where the five posts stand on each: all of them look
+ * at the tile the player lands on, to a tenth of a tile; which of them follow on each other and which don't leaves ten ticks and nothing
+ * else; and each glide begins on the middle of a tile and goes a unit a client cycle along each axis.
+ *
+ * UNVERIFIED (MR-70): that which comes next is left to chance, and that these six are all but one or two there are; the heights, to some
+ * fifteen units. The same film at more stills a second would settle it.
+ */
+const CAMERA_MOVES_TICKS = 10;
+const CAMERA_HEIGHT = 1080;
+const MIDDLE_HEIGHT = 80;
+const GLIDES: { from: [x: number, y: number]; towards: [x: number, y: number] }[] = [
+    { from: [1965, 5038], towards: [1968, 5037] },
+    { from: [1974, 5037], towards: [1977, 5040] },
+    { from: [1980, 5054], towards: [1983, 5051] },
+    { from: [1962, 5041], towards: [1965, 5038] },
+    { from: [1961, 5044], towards: [1961, 5041] },
+    { from: [1961, 5046], towards: [1961, 5043] },
+];
+const AT_ONCE: CameraSpeed = { base: 100, scale: 100 };
+const A_UNIT_A_CYCLE: CameraSpeed = { base: 1, scale: 0 };
 
 const START = new Position(1972, 5046, 0);
 const BESIDE_START = new Position(1973, 5046, 0);
@@ -92,6 +119,23 @@ const lightsAnother = (player: Player, game: Game, last?: number): void => {
     const others = POSTS.map((_, place) => place).filter(place => place !== last);
     game.flashing = others[Math.floor(random() * others.length)];
     setPost(player, game.flashing, true);
+};
+
+const hasWon = ({ score }: Game): boolean => score === TAGS_WANTED;
+
+/** The camera goes about the table until they have won; it is theirs again with the tenth post. */
+const swingsAbout = async (stay: Stay, game: Game): Promise<void> => {
+    const { camera } = stay.player;
+    let last: (typeof GLIDES)[number] | undefined;
+    while (!hasWon(game)) {
+        const glide = oneOf(GLIDES.filter(each => each !== last));
+        last = glide;
+        const at = ([x, y]: [x: number, y: number]) => ({ x, y, height: CAMERA_HEIGHT });
+        camera.moveTo(at(glide.from), AT_ONCE);
+        camera.lookAt({ x: START.x, y: START.y, height: MIDDLE_HEIGHT }, AT_ONCE);
+        camera.moveTo(at(glide.towards), A_UNIT_A_CYCLE);
+        await stay.ticks(CAMERA_MOVES_TICKS);
+    }
 };
 
 const talks = (player: Player, npc: string, tree: DialogueTree): Promise<boolean> => dialogue([player, { npc, key: 'troll' }], tree);
@@ -148,9 +192,13 @@ addRandomEvent(
                             player.playSound(SMOKE_SOUND.comes);
                             man.despawn();
                         }
-                    });
+                        return swingsAbout(stay, game);
+                    })
+                    // It ends with the stay
+                    .catch(() => undefined);
                 await leaves.next(stay);
             } finally {
+                player.camera.reset();
                 interfaceState.closeScreenOverlayWidget(WINDOW);
                 outgoingPackets.setMinimapState(MinimapState.NORMAL);
             }
@@ -185,8 +233,9 @@ const tags: objectInteractionActionHandler = async ({ player, object }) => {
         player.sendMessage('Wrong! Your score has been reset.');
     }
     showsScore(player, game);
-    if (game.score === TAGS_WANTED) {
+    if (hasWon(game)) {
         game.flashing = undefined;
+        player.camera.reset();
         player.sendMessage('Congratulations, you have won!');
         player.sendMessage('You may now leave the game area.');
         return;
@@ -225,7 +274,7 @@ const goesOut: objectInteractionActionHandler = async ({ player }) => {
     if (!stay || !game || game.busy) {
         return;
     }
-    if (game.score === TAGS_WANTED) {
+    if (hasWon(game)) {
         leaves.does(player, KEY, undefined);
     } else {
         await knockedBack(stay, game);
@@ -238,7 +287,7 @@ const talksToTroll = (player: Player, troll: string): void => {
         void talks(
             player,
             troll,
-            game.score === TAGS_WANTED
+            hasWon(game)
                 ? [
                       player => [Mood.quiz, "So...I'm free to go now, right?"],
                       troll => [Mood.neutral, 'Yer, get going. We get break now.'],
