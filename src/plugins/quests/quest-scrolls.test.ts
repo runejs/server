@@ -65,6 +65,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
+    // Lost City's title, by an undated picture (CQ-111 k)
+    'rs:shades_of_mortton': ["'Shades of Mort'ton' Quest Complete!", '3 Quest Points', '2,000 Crafting XP', '2,000 Herblore XP'],
     'rs:shadow_of_the_storm': ['You have completed Shadow of the Storm!', '1 quest point', 'Darklight sword', '10,000 Strength XP'],
     'rs:tai_bwo_wannai_trio': [
         "You have completed the 'Tai Bwo Wannai Trio' Quest!",
@@ -109,6 +111,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:romeo_and_juliet': 200,
     'rs:rune_mysteries': 260,
     'rs:scorpion_catcher': 260,
+    'rs:shades_of_mortton': 260,
     'rs:shadow_of_the_storm': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
@@ -161,6 +164,7 @@ const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_3': [
         'rs:romeo_and_juliet',
         'rs:rune_mysteries',
+        'rs:shades_of_mortton',
         'rs:sheep_shearer',
         'rs:shield_of_arrav',
         'rs:vampire_slayer',

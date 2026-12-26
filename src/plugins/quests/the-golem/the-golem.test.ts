@@ -4,7 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { QuestKey } from '@engine/config/quest-config';
 import { wrapText } from '@engine/util/strings';
 import type { Player } from '@engine/world/actor/player/player';
-import { layOut } from '@plugins/items/books/book-reader';
+import { BOOK_FONT, LINE_WIDTH, layOut } from '@plugins/items/books/book-reader';
 import * as notes from '../../../../data/config/varmens-notes.json';
 import { THE_GOLEM_JOURNAL } from './journal';
 import { askOfStatuette } from './museum';
@@ -66,7 +66,7 @@ describe('The Golem', () => {
     });
 
     it('has the first two pages of the notes line for line as recorded', () => {
-        const [left, right] = layOut(notes.pages.slice(0, 1), line => wrapText(line, 202, 497));
+        const [left, right] = layOut(notes.pages.slice(0, 1), line => wrapText(line, LINE_WIDTH, BOOK_FONT));
         // OSRS 3333, tick 715
         expect([...left, ...right]).toEqual([
             'Septober 19:',

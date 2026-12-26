@@ -5,7 +5,7 @@ import type { QuestKey } from '@engine/config/quest-config';
 import { seedRandom, unseedRandom } from '@engine/util/rng';
 import { wrapText } from '@engine/util/strings';
 import type { Player } from '@engine/world/actor/player/player';
-import { layOut } from '@plugins/items/books/book-reader';
+import { BOOK_FONT, LINE_WIDTH, layOut } from '@plugins/items/books/book-reader';
 import * as diary from '../../../../data/config/diary-of-herbi-flax.json';
 import { METALS, TRIMS, findsIn } from './chests';
 import { dosesIn, holding } from './doses';
@@ -57,7 +57,7 @@ describe("Shades of Mort'ton", () => {
     });
 
     it("begins every one of the diary's openings on the left, with the lines of the first as recorded", () => {
-        const openings = diary.pages.map(page => layOut([page], line => wrapText(line, 202, 497)));
+        const openings = diary.pages.map(page => layOut([page], line => wrapText(line, LINE_WIDTH, BOOK_FONT)));
         expect(openings.every(({ length }) => length <= 2)).toBe(true);
         // OSRS 1846, t7163
         const [left, right] = openings[0].map(lines => lines.map(line => line.replace(/<[^>]*>/g, '').trim()));

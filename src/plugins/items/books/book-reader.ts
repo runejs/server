@@ -17,9 +17,12 @@ export const PREVIOUS_PAGE = 64;
 export const NEXT_PAGE = 66;
 const PREVIOUS_LAYER = 65;
 const NEXT_LAYER = 67;
-/** The width of a page's lines, and the font they are drawn in. */
-const LINE_WIDTH = 202;
-const BOOK_FONT = 497;
+/**
+ * The width of a page's lines, and the font they are drawn in: of the books recorded line by line (OSRS 1846, t7163; 3333, t715) the widest line
+ * has 198, and "grabbing Razmire didn't know", of 201, is broken.
+ */
+export const LINE_WIDTH = 200;
+export const BOOK_FONT = 497;
 const LINES_PER_PAGE = LEFT_LINES.length;
 
 /**

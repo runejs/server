@@ -98,11 +98,15 @@ export default {
             journalHandler: MORTTON_JOURNAL,
             varps: mortonVarps,
             onComplete: {
+                /**
+                 * UNVERIFIED (CQ-111 k): the title and the two lines. The title is Lost City's, by an undated picture; OSRS has "You have completed
+                 * Shades of Mort'ton!" today. A dated picture of the scroll would settle it.
+                 */
                 questCompleteWidget: {
-                    title: "You have completed Shades of Mort'ton!",
+                    title: "'Shades of Mort'ton' Quest Complete!",
                     rewardText: ['2,000 Crafting XP', '2,000 Herblore XP'],
                     itemId: gameId('rs:silver_key_purple'),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     // OSRS 1846, t10424
                     jingle: 'rs:quest_complete_3',
                 },
