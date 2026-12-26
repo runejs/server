@@ -9,6 +9,9 @@ import { shortcutUser } from './util/use-shortcut';
  * The agility shortcuts of 2005 and 2006 that OSRS was recorded using, each from where a player comes to it: where it
  * lands them and what it pays.
  */
+/** The fall off a rock face. */
+const CLIMB_FALL = 739;
+
 describe('the 2005 and 2006 agility shortcuts', () => {
     let scene: Scene;
     let shortcut: ReturnType<typeof shortcutUser>['shortcut'];
@@ -263,6 +266,42 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         }
         self().skills.setLevel('agility', 99);
         expect(slipped).toBe(true);
+    });
+
+    /** What comes of an obstacle one does not keep one's feet on, each by its ticks from the fall. */
+    const slips = async (from: [number, number], id: number, at: [number, number], ends: string): Promise<string[]> => {
+        const footing = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.999);
+        try {
+            await user.put(from);
+            const journal = keepJournal(user.self());
+            await user.use(id, at, 'Climb');
+            const fall = () => journal.find(({ what, detail }) => what === 'gesture' && detail === CLIMB_FALL);
+            for (let tick = 0; tick < 25 && !fall(); tick++) {
+                await time.advance(1);
+            }
+            await time.advance(6);
+            expect(user.where()).toBe(ends);
+            return journal.map(({ tick, what, detail }) => `${tick - fall()!.tick} ${what} ${detail}`);
+        } finally {
+            footing.mockRestore();
+        }
+    };
+
+    it("slides back down Cairn Isle's rocks as recorded, hurt twice", async () => {
+        const exp = user.self().skills.agility.exp;
+        // OSRS 73 t2811 to t2817: two steps up, and back at the foot with the fall in the tick after
+        const hurt = await slips([2795, 2979], 2231, [2794, 2979], '2795,2979,0');
+        expect(hurt).toEqual(expect.arrayContaining(['-2 step 2794,2979', '-1 step 2793,2979', '0 sound 2493']));
+        expect(hurt.filter(each => / hurt /.test(each)).map(each => each.split(' ')[0])).toEqual(['2', '2']);
+        expect(user.self().skills.agility.exp).toBe(exp);
+    });
+
+    it("falls back from Trollheim's very easy rocks, hurt two ticks on", async () => {
+        const exp = user.self().skills.agility.exp;
+        const hurt = await slips([2886, 3683], 3803, [2885, 3683], '2888,3683,0');
+        expect(hurt).toContain('0 sound 2493');
+        expect(hurt.filter(each => / hurt /.test(each)).map(each => each.split(' ')[0])).toEqual(['2']);
+        expect(user.self().skills.agility.exp).toBe(exp);
     });
 
     it("climbs over Cairn Isle's rock slide", async () => {
