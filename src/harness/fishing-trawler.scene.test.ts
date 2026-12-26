@@ -1,0 +1,223 @@
+import { gameId } from '@engine/config/item-keys';
+import { SeededRandomSource } from '@engine/util/rng';
+import { Position } from '@engine/world/position';
+import { Trip } from '@plugins/minigames/fishing-trawler/trip';
+import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import { talkThrough } from './talk';
+import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+
+/** The Fishing Trawler through the client, alone: over the plank, the minute, the leaks, the bucket and the net, home with a catch; and once to the bottom. */
+describe('a trip on the Fishing Trawler', () => {
+    const Id = { plank: 2178, planksBack: 2179, leak: 2167, net: 2164, ripped: 2172, up: 2174, down: 2175, barrel: 2159, catch: 2166 };
+    const JOURNEY = 299;
+    const STATUS = 366;
+    const HOW_TO = 368;
+    const CATCH = 367;
+    const ASHORE = { x: 3026, y: 3156 };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let dice: jest.SpyInstance;
+    const said: string[] = [];
+    const self = () => scene.world.findPlayer(scene.username)!;
+    const held = (key: string): number => self().inventory.amount(gameId(key));
+    const trip = (): Trip => Trip.underWay!;
+
+    const listen = (observations: Observation[]): void =>
+        void said.push(...observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message)));
+    const until = async (what: string, is: () => boolean | Promise<boolean>, ticks = 40): Promise<number> => {
+        for (let tick = 0; tick <= ticks; tick++) {
+            if (await is()) {
+                return tick;
+            }
+            listen((await time.advance(1)).observations);
+        }
+        throw new Error(`Not in ${ticks} ticks: ${what}. Last said: ${said.slice(-3).join(' | ')}`);
+    };
+    const hears = (line: string, ticks?: number): Promise<number> => until(line, () => said.includes(line), ticks);
+    const see = async (id: number) => (await player.look(14)).entities.filter(each => each.type === 'object' && each.id === id);
+    const nearest = async (id: number, option: string): Promise<void> => {
+        const { x, y } = self().position;
+        const [first] = (await see(id)).sort((a, b) => Math.hypot(a.at.x - x, a.at.y - y) - Math.hypot(b.at.x - x, b.at.y - y));
+        expect(first).toBeDefined();
+        said.length = 0;
+        await clickInView(player, time, first.ref, option);
+    };
+    const bucket = async (key: string, option: string): Promise<void> => {
+        said.length = 0;
+        await player.openTab(3);
+        await player.click(`item:${self().inventory.findIndex(gameId(key))}`, option);
+    };
+    const screen = async () => (await player.look(0)).interfaces;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 2978 });
+        scene.placePlayer({
+            at: { x: 2676, y: 3170 },
+            skills: { fishing: 99, crafting: 99, hitpoints: 30 },
+            inventory: [{ itemId: gameId('rs:swamp_paste'), amount: 50 }, gameId('rs:rope'), gameId('rs:bailing_bucket')],
+        });
+        await scene.spawnNpc('rs:murphy:464', { x: 1885, y: 4825 }, 'SOUTH', { respawn: false });
+        await scene.spawnNpc('rs:murphy:466', { x: 1947, y: 4827 }, 'SOUTH', { respawn: false });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 240_000);
+
+    beforeEach(() => {
+        // Nothing comes of any chance but where a test asks for it
+        dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.9999);
+    });
+    afterEach(() => {
+        dice.mockRestore();
+    });
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is boarded over the plank, and left over it again, while the minute runs', async () => {
+        await bucket('rs:bailing_bucket', 'Bail-with');
+        await hears("You don't really need to bail yet.");
+        await nearest(Id.plank, 'Cross');
+        await until('the deck', () => self().position.level === 1);
+        expect(self().position.x).toBeLessThanOrEqual(2673);
+        await nearest(Id.planksBack, 'Cross');
+        await until('the pier', () => self().position.level === 0 && self().position.x > 2673);
+    });
+
+    it('sails a minute after somebody is aboard: the journey, how to play, and the boat at sea', async () => {
+        await time.advance(3);
+        await nearest(Id.plank, 'Cross');
+        await until('the deck', () => self().position.level === 1);
+        const waited = await until('the boat to sail', () => Trip.underWay !== null, 110);
+        expect(waited).toBeGreaterThan(95);
+        expect((await screen()).screen).toBe(JOURNEY);
+        await until('the end of the journey', async () => (await screen()).screen === HOW_TO, 25);
+        expect(self().savedPosition).toMatchObject(ASHORE);
+        expect(self().interfaceState.screenOverlayWidget).toBe(STATUS);
+        const { widgets } = await player.interfaces();
+        expect(
+            Object.values(widgets)
+                .flat()
+                .filter(({ visible, text }) => visible && text)
+                .map(({ text }) => text),
+        ).toEqual(expect.arrayContaining(['Okay', 'Nothing', '10 mins']));
+        // Its own cross
+        await player.click(`widget:${(HOW_TO << 16) | 9}`);
+        await until('the lines shut', async () => (await screen()).screen === null);
+    }, 240_000);
+
+    it('has a leak that lets water in, and is filled with paste', async () => {
+        dice.mockReturnValue(0);
+        await until('the leaks', () => trip().condition.water > 0, 60);
+        dice.mockReturnValue(0.9999);
+        const leaks = await see(Id.leak);
+        expect(leaks).toHaveLength(4);
+        await nearest(Id.leak, 'Fill');
+        await until('a leak less', async () => (await see(Id.leak)).length === 3);
+        expect(held('rs:swamp_paste')).toBe(49);
+        for (let left = 3; left > 0; left--) {
+            await nearest(Id.leak, 'Fill');
+            await until('a leak less', async () => (await see(Id.leak)).length === left - 1);
+        }
+        const { water } = trip().condition;
+        await time.advance(10);
+        expect(trip().condition.water).toBe(water);
+        expect(held('rs:swamp_paste')).toBe(46);
+    }, 240_000);
+
+    it('has its net looked at up the ladder, and mended with rope when it is ripped', async () => {
+        await nearest(Id.up, 'Climb-up');
+        await until('the deck', () => self().position.level === 1);
+        if (!trip().netIsRipped) {
+            await nearest(Id.net, 'Inspect');
+            await hears('The net is not damaged.');
+            dice.mockReturnValue(0);
+            await hears('The net has ripped!', 12);
+            dice.mockReturnValue(0.9999);
+        }
+        await nearest(Id.ripped, 'Inspect');
+        // At level 99 it holds always
+        await hears('You manage to fix the net.');
+        expect([held('rs:rope'), trip().netIsRipped]).toEqual([0, false]);
+        expect((await see(Id.net)).length).toBe(1);
+        await nearest(Id.down, 'Climb-down');
+        await until('the hold', () => self().position.level === 0);
+    }, 240_000);
+
+    it('is the flooded boat once it has thirty of water in it, and the dry one again when all is bailed out', async () => {
+        dice.mockReturnValue(0);
+        await until('the flood', () => self().position.x > 1984, 80);
+        dice.mockReturnValue(0.9999);
+        while ((await see(Id.leak)).length > 0) {
+            const { length } = await see(Id.leak);
+            await nearest(Id.leak, 'Fill');
+            await until('a leak less', async () => (await see(Id.leak)).length < length);
+        }
+        const { water } = trip().condition;
+        await bucket('rs:bailing_bucket', 'Bail-with');
+        await hears('You fill your bucket with water.');
+        await until('the bucket', () => held('rs:bailing_bucket:585') === 1);
+        expect(trip().condition.water).toBe(water - 1);
+        await bucket('rs:bailing_bucket:585', 'Empty');
+        await hears('You tip the water over the side.');
+        await until('the empty bucket', () => held('rs:bailing_bucket') === 1);
+        // The rest of it, which is the same over again
+        while (trip().condition.water > 0) {
+            trip().bail();
+        }
+        await until('the dry boat', () => self().position.x < 1984, 10);
+    }, 240_000);
+
+    it('comes home after ten minutes, with a share of the catch in the net on board', async () => {
+        dice.mockReturnValue(0.09);
+        await until('some fish', () => trip().condition.fish >= 5 || trip().condition.water > 20, 60);
+        dice.mockReturnValue(0.9999);
+        await hears('Murphy turns the boat towards shore.', 1000);
+        const { fish } = trip().condition;
+        await until('the pier', () => Trip.underWay === null, 30);
+        expect(Math.max(Math.abs(self().position.x - 2668), Math.abs(self().position.y - 3162))).toBeLessThanOrEqual(4);
+        expect(self().interfaceState.screenOverlayWidget).toBeNull();
+        expect(fish).toBeGreaterThan(0);
+
+        // The net is on the boat's deck
+        self().teleport(new Position(2668, 3170, 1));
+        await time.advance(3);
+        dice.mockReturnValue(0);
+        const { exp } = self().skills.fishing;
+        await nearest(Id.catch, 'Inspect');
+        await until('the catch', async () => (await screen()).screen === CATCH);
+        expect(self().skills.fishing.exp - exp).toBe(46 * fish);
+        const places = Object.values((await player.interfaces()).widgets)
+            .flat()
+            .find(widget => widget?.id === (CATCH << 16) + 75)!;
+        await player.menuPick(places.x + 16, places.y + 16, 'Withdraw 1');
+        await until('a manta ray', () => held('rs:raw_manta_ray') === 1);
+        await player.click(`widget:${(CATCH << 16) | 77}`);
+        await until('the window shut', async () => (await screen()).screen === null);
+        await nearest(Id.catch, 'Inspect');
+        expect(await talkThrough(player, time)).toContain("I'd better not steal other people's fish!");
+    }, 600_000);
+
+    it('goes down when it is full, and a barrel brings one ashore', async () => {
+        dice.mockReturnValue(0.9999);
+        await until('the boat to sail', () => Trip.underWay !== null, 130);
+        await until('the end of the journey', async () => (await screen()).screen === HOW_TO, 25);
+        await player.click(`widget:${(HOW_TO << 16) | 9}`);
+        dice.mockReturnValue(0);
+        await until('the wreck', () => self().position.x < 1984 && self().position.x >= 1920, 300);
+        dice.mockReturnValue(0.9999);
+        expect([Trip.underWay, self().interfaceState.screenOverlayWidget]).toEqual([null, null]);
+        const { hitpoints } = self().skills;
+        const before = hitpoints.level;
+        await nearest(Id.barrel, 'Climb-on');
+        expect(await talkThrough(player, time)).toContain('You climb onto the floating barrel');
+        await hears('You make it to the shore tired and weary.');
+        expect(self().position).toMatchObject(ASHORE);
+        await time.advance(2);
+        expect(before - self().skills.hitpoints.level).toBe(2);
+    }, 600_000);
+});
