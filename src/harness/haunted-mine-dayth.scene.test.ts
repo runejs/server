@@ -174,6 +174,9 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             }
             expect(fled).toBeGreaterThanOrEqual(3);
             expect(chased).toBe(0);
+            // Every call brings something, wherever the player stands: a silent one would leave ten ticks and more between two (1768, t5921 to 6005)
+            const brought = since(from, CALLS);
+            expect(brought.slice(1).filter((tick, n) => tick - brought[n] > 9)).toEqual([]);
             // Each flight from fading to coming back, by its way: 14 to 18 ticks recorded, 11 to 17 by the six places
             const [fades, comes] = [since(from, [Sound.fades]), since(from, [Sound.back])];
             const flights = fades.map(tick => comes.find(back => back > tick)! - tick);
