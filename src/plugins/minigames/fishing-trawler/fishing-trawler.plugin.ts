@@ -2,10 +2,11 @@ import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import { widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { plainTalk } from '@plugins/npcs/talk/plain-talk';
+import { setNoEventsRule } from '@plugins/random-events/core/events';
 import { CATCH, inspectCatch, takeFromCatch } from './catch';
 import { atTheHelm, onThePier } from './murphy';
 import { planks } from './pier';
-import { Murphy, Thing } from './places';
+import { Murphy, Thing, isByTheWreck, isOnBoard } from './places';
 import { BUCKET, bailWith, climbShipsLadder, emptyBucket, fillLeak, inspectNet, pasteOnLeak, ropeOnNet } from './work';
 import { climbOnBarrel } from './wreck';
 
@@ -15,6 +16,9 @@ import { climbOnBarrel } from './wreck';
  */
 const objects = (...ids: number[]): ObjectRef[] => ids.map((id): ObjectRef => `rs:object/${id}`);
 const NETS = objects(...Thing.nets, ...Thing.rippedNets);
+
+// Nobody comes for those at sea or in the water; while the boat waits at the pier they do (Lost City 377, macro_events.rs2, from film 7-gUR40Nr8M)
+setNoEventsRule('fishing-trawler', player => isOnBoard(player) || isByTheWreck(player));
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:fishing_trawler',

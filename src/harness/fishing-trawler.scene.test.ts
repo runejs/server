@@ -41,9 +41,10 @@ describe('a trip on the Fishing Trawler', () => {
     const hears = (line: string, ticks?: number): Promise<number> => until(line, () => said.includes(line), ticks);
     const see = async (id: number) => (await player.look(14)).entities.filter(each => each.type === 'object' && each.id === id);
     const nearest = async (id: number, option: string): Promise<void> => {
+        // The client draws what the server has a tick later
+        await until(`${id} in sight`, async () => (await see(id)).length > 0, 5);
         const { x, y } = self().position;
         const [first] = (await see(id)).sort((a, b) => Math.hypot(a.at.x - x, a.at.y - y) - Math.hypot(b.at.x - x, b.at.y - y));
-        expect(first).toBeDefined();
         said.length = 0;
         await clickInView(player, time, first.ref, option);
     };
@@ -152,6 +153,8 @@ describe('a trip on the Fishing Trawler', () => {
         dice.mockReturnValue(0);
         await until('the flood', () => self().position.x > 1984, 80);
         dice.mockReturnValue(0.9999);
+        expect(self().position.level).toBe(0);
+        await time.advance(2);
         while ((await see(Id.leak)).length > 0) {
             const { length } = await see(Id.leak);
             await nearest(Id.leak, 'Fill');

@@ -100,11 +100,6 @@ const refuseOil: itemInteractionActionHandler = async ({ player }) => {
     await dialogue([player], [player => [Mood.confused, `You know... I'd really rather not.`]]);
 };
 
-/** The Fishing Trawler is not built, and nowhere else is there anything to bail (Lost City 377, the OSRS wiki). */
-const bail: itemInteractionActionHandler = ({ player }) => {
-    player.sendMessage("You don't really need to bail yet.");
-};
-
 /*
  * Quest items that lie about in the world, in the hands of a player who has not done, or not begun, the quest: what Lost City 377
  * says then. The rest comes with each quest.
@@ -146,7 +141,6 @@ const plugin: ContentPlugin = {
         { ...inInventory, itemIds: TABLET, options: 'break', handler: breakTablet },
         { ...inInventory, itemIds: 'rs:swamp_toad', options: 'remove-legs', handler: pullLegsOff },
         { ...inInventory, itemIds: 'rs:blamish_oil', options: 'drink', handler: refuseOil },
-        { ...inInventory, itemIds: 'rs:bailing_bucket', options: 'bail-with', handler: bail },
         { ...inInventory, itemIds: 'rs:panning_tray', options: 'search', handler: searchTray },
         { ...inInventory, itemIds: 'rs:shaman_robe', options: 'search', handler: searchRobe },
         { ...inInventory, itemIds: 'rs:pigeon_cage', options: 'open', handler: openCage },
