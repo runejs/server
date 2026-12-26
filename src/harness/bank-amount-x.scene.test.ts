@@ -115,6 +115,32 @@ describe('Deposit X and Withdraw X', () => {
         expect(held(COINS)).toEqual([MAX_STACK, 490]);
     });
 
+    /** What the client has in the place of the side tabs, and in the tab chosen. */
+    const side = async (tab: number): Promise<[number | null, number | null]> => {
+        await player.openTab(tab);
+        await time.advance(1);
+        const shown = ((await player.interfaces()).widgets.tabArea ?? []).filter(({ visible }) => visible);
+        return [(await player.look(0)).interfaces.tabArea, shown.length ? shown[0].id >> 16 : null];
+    };
+
+    it('leave the pack and what is worn out of the side tabs while the deposit box is open', async () => {
+        const PACK = 3;
+        const WORN = 4;
+        await start([{ itemId: COINS, amount: 500 }], []);
+        await openBox();
+        expect([await side(PACK), await side(WORN)]).toEqual([
+            [null, null],
+            [null, null],
+        ]);
+        self().interfaceState.closeAllSlots();
+        await time.advance(2);
+        expect([await side(PACK), await side(WORN)]).toEqual([
+            [null, widgets.inventory.widgetId],
+            [null, widgets.equipment.widgetId],
+        ]);
+        expect((await player.look(0)).inventory.map(({ id, amount }) => [id, amount])).toEqual([[COINS, 500]]);
+    });
+
     it('work in the deposit box', async () => {
         await start([{ itemId: COINS, amount: 500 }], []);
         await openBox();
