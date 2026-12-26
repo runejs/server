@@ -152,6 +152,8 @@ describe('the Mage Training Arena', () => {
         return q.told(8);
     };
 
+    const overlay = async (): Promise<number> => (await player.interfaces()).interfaces.walkable ?? -1;
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2334, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: OUTSIDE, skills: { magic: 32 } });
@@ -214,7 +216,7 @@ describe('the Mage Training Arena', () => {
         q.give({ 'rs:law_rune': 100, 'rs:air_rune': 100 });
         expect(await enters()).toContain(ENTERED);
         expect(at()).toEqual([...maze().arrive, maze().level]);
-        expect((await player.interfaces()).walkable).toBe(THEATRE_PANEL);
+        expect(await overlay()).toBe(THEATRE_PANEL);
         const moves = solve(maze(), maze().statue)!.length;
         const before = { laws: q.held('rs:law_rune'), exp: q.me().skills.get('magic').exp };
         const said = await solvesMaze();
@@ -275,12 +277,12 @@ describe('the Mage Training Arena', () => {
         expect(at()).toEqual([3363, 3316, 0]);
         await time.advance(2);
         expect(statue.removed).toBe(true);
-        expect((await player.interfaces()).walkable).toBeNull();
+        expect(await overlay()).toBe(-1);
         await enters();
         const [another] = statues();
         await q.goTo(OUTSIDE);
         expect(another.removed).toBe(true);
-        expect((await player.interfaces()).walkable).toBeNull();
+        expect(await overlay()).toBe(-1);
     }, 240_000);
 
     it('has the hat tell its points, and lose them all as it is destroyed', async () => {
