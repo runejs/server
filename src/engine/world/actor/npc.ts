@@ -270,7 +270,7 @@ export class Npc extends Actor {
 
     /**
      * Whether the NPC may skip its turn while no player is near (World.worldTick): one of the map's own NPCs, in the
-     * open world (the global instance), doing nothing but wander. Anything else keeps its turn wherever it is: a
+     * open world (the global instance), doing nothing but wander of its own accord. Anything else keeps its turn wherever it is: a
      * scripted NPC (a cast member, a cutscene's actor, one a script placed), one in a private instance, one in a fight
      * or a conversation, one delayed, or one with any other work queued (dying, a respawn, a script waiting on a
      * tick).
@@ -285,6 +285,7 @@ export class Npc extends Actor {
     public get mayPause(): boolean {
         return (
             !this.scripted &&
+            !this.sent &&
             this.instanceId === activeWorld.globalInstance.instanceId &&
             !this.interaction.active &&
             !this.minded &&
