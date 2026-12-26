@@ -21,6 +21,7 @@ import { Mood } from '@plugins/quests/mesanim';
 import * as data from '../../../../data/config/fishing.json';
 import { FULL_PACK_SOUND } from '../full-pack';
 import { type BigFish, landed } from './big-fish';
+import { mayFishAt } from './spot-rules';
 
 /**
  * Fishing, at the spots of 2006: net and bait at sea, lure and bait in rivers, cage and harpoon, big net and harpoon,
@@ -211,7 +212,7 @@ export type Try = (player: Player, tool: string) => void;
  * `period` ticks until the player does something else, the spot moves on, or the tool, the bait or the room runs out.
  */
 const fish = (player: Player, spot: Npc, method: Method, atTry?: Try): Promise<void> | void => {
-    if (!ready(player, method)) {
+    if (!mayFishAt(player, spot) || !ready(player, method)) {
         return;
     }
     const where = spot.position.copy();

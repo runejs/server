@@ -1,3 +1,4 @@
+import type { Player } from '@engine/world/actor/player/player';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import * as data from '../../../../data/config/cooking.json';
 
@@ -28,6 +29,8 @@ export interface Food {
         burnt?: string | null;
         notOnFire?: string;
         notOnRange?: string;
+        /** To a cook below its level, where that is not the usual line. */
+        tooLow?: string;
     };
 }
 
@@ -46,6 +49,19 @@ export const cookableKeys = (): string[] => Object.keys(foods);
 export const cookingSourceIds = (): number[] => [...fires, ...ranges];
 
 export const foodFor = (key: string): Food | undefined => foods[key];
+
+/** Asks a cook who knows of another way with this food which it is to be: the other, the usual one, or null for neither. */
+export type CooksChoice = (player: Player, usual: Food) => Promise<Food | null>;
+
+const choices = new Map<string, CooksChoice>();
+
+/** Has whoever cooks this food asked first, in the place of anybody asked before. */
+export const setCooksChoice = (key: string, choice: CooksChoice): void => {
+    choices.set(key, choice);
+};
+
+export const chosenFood = async (player: Player, key: string, usual: Food): Promise<Food | null> =>
+    (await choices.get(key)?.(player, usual)) ?? (choices.has(key) ? null : usual);
 
 export const sourceOf = (objectId: number): CookingSource | null => (ranges.has(objectId) ? 'range' : fires.has(objectId) ? 'fire' : null);
 
@@ -99,7 +115,7 @@ export const cookingRefusal = (food: Food, source: CookingSource, level: number,
     const needed = food.level ?? 1;
     if (level < needed) {
         // Recorded: 'You need a Cooking level of 80 to cook a shark.' (r224_234/cap3270)
-        return `You need a Cooking level of ${needed} to cook ${withArticle(cookedName.toLowerCase())}.`;
+        return food.messages?.tooLow ?? `You need a Cooking level of ${needed} to cook ${withArticle(cookedName.toLowerCase())}.`;
     }
     return null;
 };

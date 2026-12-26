@@ -25957,7 +25957,20 @@
             {
                 "itemKey": "rs:bones",
                 "frequency": "always",
-                "amount": 1
+                "amount": 1,
+                "questRequirement": {
+                    "questId": "rs:tai_bwo_wannai_trio",
+                    "stages": [0, 1, 2]
+                }
+            },
+            {
+                "itemKey": "rs:shaikahan_bones",
+                "frequency": "always",
+                "amount": 1,
+                "questRequirement": {
+                    "questId": "rs:tai_bwo_wannai_trio",
+                    "stages": [3, 4, 5, "complete"]
+                }
             }
         ],
         "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): bones. The OSRS wiki has Shaikahan bones instead, once Tai Bwo Wannai Trio is begun"

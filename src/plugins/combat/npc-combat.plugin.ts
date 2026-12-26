@@ -5,6 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
 import { startHunting } from './core/hunt';
+import { isMeekTowards } from './core/meek';
 import { npcDetailsOf } from './core/npc-details';
 import { callOffRetreat, isRetreating, retreat, shouldRetreat } from './core/retreat';
 import { npcStrategy, retaliationDelay } from './core/strategies/npc';
@@ -63,7 +64,7 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
         retreat(npc, source);
         return;
     }
-    if (!combat.retaliates || !readyToRetaliate(npc)) {
+    if (!combat.retaliates || isMeekTowards(npc, source) || !readyToRetaliate(npc)) {
         return;
     }
     npc.haltRandomMovement();

@@ -13,6 +13,7 @@ import {
     type CookingSource,
     type Food,
     LUMBRIDGE_RANGE,
+    chosenFood,
     cookableKeys,
     cookingLines,
     cookingOdds,
@@ -135,8 +136,8 @@ const asked = (key: string): SelectableItem => ({ itemId: gameId(key), itemName:
 export const useOnSource: itemOnObjectActionHandler = async ({ player, item, object, position }) => {
     const source = sourceOf(object.objectId);
     const key = findItem(item.itemId)?.key;
-    const food = key ? foodFor(key) : undefined;
-    if (!source || !food) {
+    const usual = key ? foodFor(key) : undefined;
+    if (!source || !usual) {
         return;
     }
     const lumbridge = object.objectId === LUMBRIDGE_RANGE;
@@ -145,6 +146,10 @@ export const useOnSource: itemOnObjectActionHandler = async ({ player, item, obj
         return;
     }
 
+    const food = await chosenFood(player, key!, usual);
+    if (!food) {
+        return;
+    }
     const cookedName = food.cooked ? (findItem(food.cooked)?.name ?? '') : '';
     const refusal = cookingRefusal(food, source, player.skills.getLevel(Skill.COOKING), cookedName);
     if (refusal) {

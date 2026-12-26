@@ -649,7 +649,7 @@
             "gauntlets": [24, 290]
         },
         "rs:raw_karambwan": {
-            "___source": "Cooked poorly, as everyone does until Tinsay teaches them after Tai Bwo Wannai Trio: OSRS recording cap75 (the line, 80 experience) and the wiki's Poison karambwan (level, roll). Item 3146 was called 'Cooked karambwan' until February 2007. Cooking one thoroughly (3144, level 30, 190 experience) comes with that quest.",
+            "___source": "Cooked poorly, as everyone does until Tiadeche teaches them after Tai Bwo Wannai Trio: OSRS recording cap75 (the line, 80 experience) and the wiki's Poison karambwan (level, roll). Item 3146 was called 'Cooked karambwan' until February 2007. Cooked thoroughly it is 3144, for 190 experience (Jagex's manual of 2006), at the same roll (Lost City 289): asked by that quest's karambwan.ts.",
             "___unverified": "UNVERIFIED (CK-84): the line for a burnt one is the recorded one for other fish. A recording would settle it.",
             "cooked": "rs:cooked_karambwan:3146",
             "burnt": "rs:burnt_karambwan",
@@ -659,6 +659,66 @@
             "messages": {
                 "cooked": "You cook the karambwan. It looks very dodgy.",
                 "burnt": "You accidentally burn the karambwan."
+            }
+        },
+        "rs:cooked_karambwan": {
+            "___source": "Lost City 289's cooking.rs2.",
+            "messages": {
+                "notOnFire": "You cannot cook that again; it's already cooked.",
+                "notOnRange": "You cannot cook that again; it's already cooked."
+            }
+        },
+        "rs:cooked_karambwan:3146": {
+            "messages": {
+                "notOnFire": "You cannot cook that again; it's already cooked.",
+                "notOnRange": "You cannot cook that again; it's already cooked."
+            }
+        },
+        "rs:bones_jogre": {
+            "___source": "Lost City 289's cooking_generic, as the rest of a jogre's bones; the line of those marinated is recorded (OSRS cap75 t4297).",
+            "cooked": "rs:bones_jogre",
+            "level": 1,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": { "cooked": "You heat the bones, but they don't look any different." }
+        },
+        "rs:burnt_jogre_bones": {
+            "cooked": "rs:burnt_jogre_bones",
+            "level": 1,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": { "cooked": "You heat the bones, but they don't look any different." }
+        },
+        "rs:pasty_jogre_bones:3131": {
+            "cooked": "rs:marinated_j_bones:3133",
+            "level": 30,
+            "experience": 100,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You marinate the burnt bones perfectly.",
+                "tooLow": "You need a Cooking level of 30 to cook jogre bones covered in raw karambwanji paste."
+            }
+        },
+        "rs:pasty_jogre_bones": {
+            "cooked": "rs:marinated_j_bones",
+            "level": 30,
+            "experience": 100,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You marinate the burnt bones perfectly.",
+                "tooLow": "You need a Cooking level of 30 to cook burnt jogre bones covered in raw karambwanji paste."
+            }
+        },
+        "rs:marinated_j_bones": {
+            "messages": {
+                "notOnFire": "The jogre bones are already marinated!\nThey don't need any more cooking.",
+                "notOnRange": "The jogre bones are already marinated!\nThey don't need any more cooking."
+            }
+        },
+        "rs:marinated_j_bones:3133": {
+            "messages": {
+                "notOnFire": "The jogre bones are already marinated!\nThey don't need any more cooking.",
+                "notOnRange": "The jogre bones are already marinated!\nThey don't need any more cooking."
             }
         },
         "rs:burnt_karambwan": {

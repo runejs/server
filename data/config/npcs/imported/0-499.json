@@ -8390,7 +8390,7 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones_big",
+                "itemKey": "rs:bones_jogre",
                 "frequency": "always",
                 "amount": 1
             },
@@ -11039,10 +11039,23 @@
             {
                 "itemKey": "rs:bones_monkey_normal",
                 "frequency": "always",
-                "amount": 1
+                "amount": 1,
+                "questRequirement": {
+                    "questId": "rs:tai_bwo_wannai_trio",
+                    "stages": [0, 1, 2, "complete"]
+                }
+            },
+            {
+                "itemKey": "rs:monkey_corpse",
+                "frequency": "always",
+                "amount": 1,
+                "questRequirement": {
+                    "questId": "rs:tai_bwo_wannai_trio",
+                    "stages": [3, 4, 5]
+                }
             }
         ],
-        "drop_source": "tip.it, 12 October 2006, and Lost City 377 (mm_normal_monkey_bones): a monkey's own bones. Left out: the paw tip.it has besides, which no other source of the time has"
+        "drop_source": "tip.it, 12 October 2006, and Lost City 377 (mm_normal_monkey_bones): a monkey's own bones, but its corpse while Tai Bwo Wannai Trio runs (Lost City 289, recorded in OSRS cap75 t4680). Left out: the paw tip.it has besides, which no other source of the time has"
     },
     "rs:black_unicorn": {
         "cache": {
