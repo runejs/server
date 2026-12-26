@@ -27,6 +27,8 @@ describe('Jungle Potion', () => {
     let journal: Entry[];
 
     const stage = async () => (await player.varp(VARP)).value;
+    /** The villagers who come back stand there as somebody of level 1 until they are seen. */
+    const HARMLESS = 1;
     const isAboutTheVillage = ({ x, y }: { x: number; y: number }): boolean =>
         x > 2730 && x < 2900 && ((y > 2990 && y < 3150) || (y > 9450 && y < 9550));
     const toTrufitus = () => walker.go(HUT.x, HUT.y, 1);
@@ -52,7 +54,9 @@ describe('Jungle Potion', () => {
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
         // The jungle's spiders and tribesmen and the jogres of the cave are not what is tried here: a bite shuts the box that is open
-        for (const npc of scene.world.npcList.filter(each => each?.exists && each.combatLevel > 0 && isAboutTheVillage(each.position))) {
+        for (const npc of scene.world.npcList.filter(
+            each => each?.exists && each.combatLevel > HARMLESS && isAboutTheVillage(each.position),
+        )) {
             npc.despawn();
         }
     }, 240_000);
@@ -137,6 +141,7 @@ describe('Jungle Potion', () => {
             await walker.use('Fungus covered Cavern wall', 'Search');
             expect(await stage()).toBe(10);
             await identifies('rs:herb:1533', 'rs:rogues_purse');
+            await walker.go(2830, 9520, 1);
             await walker.use('Hand holds', 'Climb');
             expect([walker.at.x, walker.at.y]).toEqual([2823, 3120]);
         },
