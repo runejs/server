@@ -37,6 +37,7 @@ const ENDS: Record<string, Record<number, string>> = {
         1122: ARENA_WAY,
         1123: MAZE_OUT,
     },
+    'plugins/npcs/draynor/bank-robbery/market-fight.ts': { 836: CUTSCENE },
     'plugins/npcs/draynor/bank-robbery/tape.ts': { 836: CUTSCENE, 1816: CUTSCENE },
     'plugins/objects/levers/lever-teleport.ts': { 714: ENDED_AS_THEY_LAND },
     'plugins/objects/obelisks/wilderness-obelisks.ts': { 3945: ENDED_AS_THEY_LAND },
@@ -63,7 +64,7 @@ const ENDS: Record<string, Record<number, string>> = {
 };
 
 /** The names a movement's number goes by in our code: its own, or that of what it stands in. */
-const NAMES_A_MOVEMENT = /seq|anim|moves|hand_over|other_way|handholds|fall|swing|grab|^hold$|release/i;
+const NAMES_A_MOVEMENT = /seq|anim|moves|hand_over|other_way|handholds|fall|swing|grab|^hold$|release|death/i;
 /** What a cutscene's script calls to have an actor move. */
 const MOVES_AN_ACTOR = /^anim$/;
 
