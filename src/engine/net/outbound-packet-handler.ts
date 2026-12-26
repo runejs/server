@@ -435,6 +435,11 @@ export class OutboundPacketHandler {
         return reached ? { offsetX, offsetY } : null;
     }
 
+    /** Whether the map the client has reaches a tile: what lies beyond cannot be named to it. */
+    public reaches({ x, y }: { x: number; y: number }): boolean {
+        return this.onClientMap(x, y) !== null;
+    }
+
     /**
      * Names the tile that the next packet is about. False, with nothing sent, when it is beyond the map the client has: then the
      * next packet must not be sent either. That happens to a player teleported this tick, who still has the map of before. The
