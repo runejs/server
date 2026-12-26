@@ -25,6 +25,20 @@ describe('a player with a window open', () => {
     });
 });
 
+describe('a player at nothing', () => {
+    it.each([
+        ['who is dying', true],
+        ['whose death has not begun yet, as at a login after one cut short', false],
+    ])('%s is given no hitpoint back, however long it lasts', async (_, dying) => {
+        const player = createCombatActor('player');
+        player.actor.skills.setLevel('hitpoints', 0);
+        combatStateOf(player.actor).dying = dying;
+        startRegeneration(player.actor);
+        await player.advance(320);
+        expect(hitpointsOf(player.actor)).toBe(0);
+    });
+});
+
 describe('a hurt NPC', () => {
     const left = async (key: string, ticks: number) => {
         const npc = createCombatActor('npc', key);

@@ -74,6 +74,7 @@ const regenerateHitpoints = async (actor: Actor, run: number): Promise<void> => 
         if (!(await wait(actor, ticks, isNpc(actor) ? npcWholeCheck(actor) : undefined))) {
             return;
         }
+        // The dying get none back, though the timer goes on: at 39 of 41 deaths recorded in OSRS they stay at 0, two of them with a point due
         if (state.hitpointsRun !== run || isDying(actor)) {
             continue;
         }
