@@ -60,17 +60,17 @@ const asCast = (spell: UtilitySpell): CombatSpell =>
     }) as CombatSpell;
 
 /** The cast as it shows: the caster's animation, the graphic over them, the sound. */
-const castLook = (player: Player, animation: number, graphic: number, sound: string | number): void => {
+const castLook = (player: Player, animation: number, graphic: number, sound: string | number, soundDelay = 0): void => {
     player.playAnimation(animation);
     player.playGraphics({ id: graphic, height: CAST_HEIGHT });
-    player.playSound(sound);
+    player.playSound(sound, 1, soundDelay);
 };
 
 /** A spell cast: its runes spent, its XP given, and its look. */
-const cast = (player: Player, spell: UtilitySpell, animation: number, graphic: number, sound: string | number): void => {
+const cast = (player: Player, spell: UtilitySpell, animation: number, graphic: number, sound: string | number, soundDelay = 0): void => {
     consumeRunes(player, asCast(spell));
     player.skills.addExp('magic', spell.experience);
-    castLook(player, animation, graphic, sound);
+    castLook(player, animation, graphic, sound, soundDelay);
 };
 
 /**
@@ -109,7 +109,7 @@ const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): bo
 
 /** Low and High Level Alchemy: the item into four or six tenths of its value in coins. */
 const alchemy =
-    (spell: UtilitySpell, share: number, look: { animation: number; graphic: number; sound: number }, pDelay: number) =>
+    (spell: UtilitySpell, share: number, look: { animation: number; graphic: number; sound: number; soundDelay: number }, pDelay: number) =>
     ({ player, item, itemSlot }: MagicOnItemAction): void => {
         backToSpellbook(player);
         if (!canCast(player, asCast(spell)) || !enoughLeftWith(player, spell, item.itemId)) {
@@ -129,7 +129,7 @@ const alchemy =
         }
         const value = findItem(item.itemId)?.value ?? 0;
         const coins = Math.max(Math.floor((value * share) / 10), 1);
-        cast(player, spell, look.animation, look.graphic, look.sound);
+        cast(player, spell, look.animation, look.graphic, look.sound, look.soundDelay);
         if (item.amount > 1) {
             player.inventory.set(itemSlot, { ...item, amount: item.amount - 1 });
         } else {
