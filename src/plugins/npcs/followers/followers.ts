@@ -1,6 +1,7 @@
 import { activeWorld } from '@engine/world';
-import type { Npc } from '@engine/world/actor/npc';
+import { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { tileBeside } from '@plugins/random-events/core/visitors';
 import { logger } from '@runejs/common';
 
@@ -21,9 +22,14 @@ interface Following {
 const following = new WeakMap<Player, Following>();
 const owners = new WeakMap<Npc, Player>();
 
+/** Whether they have one, or one is just coming. */
+export const hasFollower = (player: Player): boolean => following.has(player);
 export const followerOf = (player: Player): Npc | undefined => following.get(player)?.npc;
 export const ownerOf = (npc: Npc): Player | undefined => owners.get(npc);
 export const isTheirs = (player: Player, npc: Npc): boolean => followerOf(player) === npc;
+
+/** Nobody strikes one, not its player either, nor with a spell. */
+setAttackRule('followers', (_, target) => (target instanceof Npc && owners.has(target) ? '' : undefined));
 
 /** What followed them when they left the world, by its key. */
 export const savedFollower = (player: Player): string | undefined => player.savedMetadata[SAVED] as string | undefined;
