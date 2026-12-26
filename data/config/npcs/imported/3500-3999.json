@@ -3210,7 +3210,8 @@
             "aggression_radius": 3,
             "sounds": {
                 "attack": 790,
-                "defend": 789
+                "defend": 789,
+                "death": 787
             }
         },
         "drop_table": [
@@ -3298,7 +3299,8 @@
             "aggression_radius": 3,
             "sounds": {
                 "attack": 790,
-                "defend": 789
+                "defend": 789,
+                "death": 787
             }
         },
         "drop_table": [
@@ -3386,7 +3388,8 @@
             "aggression_radius": 3,
             "sounds": {
                 "attack": 790,
-                "defend": 789
+                "defend": 789,
+                "death": 787
             }
         },
         "drop_table": [
@@ -12918,15 +12921,15 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 433,
+            "defend": 434,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2566,
+                "attack": 2517,
                 "defend": 513,
                 "death": 512
             }

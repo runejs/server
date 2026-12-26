@@ -175,7 +175,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:fire_giant",
+        "npc": "rs:fire_giant:1586",
         "spawn_x": 3244,
         "spawn_y": 9369,
         "movement_radius": 3,
@@ -224,7 +224,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:fire_giant",
+        "npc": "rs:fire_giant:1584",
         "spawn_x": 3252,
         "spawn_y": 9359,
         "movement_radius": 3,

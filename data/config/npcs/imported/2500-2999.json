@@ -20025,10 +20025,14 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "animation": 2776, "sound": 605, "sound_radius": 10, "weight": 1 }
+            ],
+            "death_heard": 10,
             "sounds": {
-                "attack": 1616,
-                "defend": 1620,
-                "death": 1619
+                "attack": 605,
+                "defend": 607,
+                "death": 606
             }
         },
         "drop_table": [
@@ -20655,7 +20659,7 @@
                     "animation": 2854,
                     "sound": 213,
                     "sound_radius": 10,
-                    "impact_sound": 214,
+                    "impact_sound": 1072,
                     "miss_sound": 227,
                     "impact_sound_radius": 10,
                     "attack_range": 10,

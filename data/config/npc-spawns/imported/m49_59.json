@@ -1,20 +1,20 @@
 [
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:1587",
         "spawn_x": 3139,
         "spawn_y": 3818,
         "movement_radius": 3,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:1587",
         "spawn_x": 3140,
         "spawn_y": 3805,
         "movement_radius": 3,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:4688",
         "spawn_x": 3141,
         "spawn_y": 3826,
         "movement_radius": 3,

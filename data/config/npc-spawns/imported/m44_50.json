@@ -14,7 +14,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:1588",
         "spawn_x": 2827,
         "spawn_y": 3246,
         "movement_radius": 3,
@@ -35,7 +35,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:1587",
         "spawn_x": 2834,
         "spawn_y": 3242,
         "movement_radius": 3,

@@ -1,6 +1,6 @@
 [
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:1587",
         "spawn_x": 2636,
         "spawn_y": 9528,
         "movement_radius": 3,
@@ -21,7 +21,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:4688",
         "spawn_x": 2642,
         "spawn_y": 9518,
         "movement_radius": 3,
@@ -42,14 +42,14 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:1588",
         "spawn_x": 2646,
         "spawn_y": 9484,
         "movement_radius": 3,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:1587",
         "spawn_x": 2647,
         "spawn_y": 9487,
         "movement_radius": 3,
@@ -70,7 +70,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:fire_giant",
+        "npc": "rs:fire_giant:1586",
         "spawn_x": 2655,
         "spawn_y": 9480,
         "movement_radius": 3,
@@ -126,7 +126,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:fire_giant",
+        "npc": "rs:fire_giant:1584",
         "spawn_x": 2664,
         "spawn_y": 9482,
         "movement_radius": 3,
@@ -147,7 +147,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:fire_giant",
+        "npc": "rs:fire_giant:1586",
         "spawn_x": 2667,
         "spawn_y": 9496,
         "movement_radius": 3,

@@ -15,7 +15,7 @@ import type { Lockstep } from './time';
 const AT = { x: 3222, y: 3218 };
 const FAMILIES: [name: string, key: string, hitpoints: number, attack: number, death: number][] = [
     ['a White Knight', 'rs:white_knight:3349', 52, 406, 836],
-    ['a barbarian with an axe', 'rs:barbarian:3246', 24, 395, 836],
+    ['a barbarian with an axe', 'rs:barbarian:3246', 24, 2067, 836],
     ['a barbarian with a sword', 'rs:barbarian:3247', 18, 390, 836],
     ['a barbarian with a spear', 'rs:barbarian:3261', 18, 429, 836],
     ['a barbarian archer', 'rs:barbarian:3259', 24, 426, 836],

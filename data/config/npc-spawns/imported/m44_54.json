@@ -1,6 +1,6 @@
 [
     {
-        "npc": "rs:ice_giant",
+        "npc": "rs:ice_giant:3072",
         "spawn_x": 2817,
         "spawn_y": 3514,
         "movement_radius": 5,
@@ -21,7 +21,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:ice_giant",
+        "npc": "rs:ice_giant:4686",
         "spawn_x": 2824,
         "spawn_y": 3510,
         "movement_radius": 5,

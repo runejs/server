@@ -140,7 +140,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:moss_giant",
+        "npc": "rs:moss_giant:1588",
         "spawn_x": 3167,
         "spawn_y": 9879,
         "movement_radius": 3,

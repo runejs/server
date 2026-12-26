@@ -127,7 +127,7 @@
         "44_77 the pyramid": ["rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
         "45_58 the ice path": ["rs:ice_wolf:1951","rs:ice_wolf:1952","rs:ice_wolf:1953","rs:ice_wolf:1954","rs:ice_wolf:1955","rs:ice_wolf:1956"],
         "45_77 the pyramid": ["rs:mummy:1962","rs:mummy:1963"],
-        "50_146 the smoky well": ["rs:dust_devil","rs:fire_elemental","rs:fire_giant","rs:pyrefiend","rs:pyrefiend:1634"],
+        "50_146 the smoky well": ["rs:dust_devil","rs:fire_elemental","rs:fire_giant","rs:fire_giant:1584","rs:fire_giant:1586","rs:pyrefiend","rs:pyrefiend:1634"],
         "51_146 the smoky well": ["rs:fire_elemental","rs:fire_giant","rs:pyrefiend","rs:pyrefiend:1634","rs:pyrefiend:1635","rs:pyrefiend:1636"]
     },
     "quest: Elemental Workshop I": {
