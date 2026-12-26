@@ -9,11 +9,12 @@ import { Scene } from './scene';
 import { placeBystander } from './util/bystander';
 
 /**
- * What one builder alone, and two, come to at Mort'ton's temple with all its shades about: by the sources, for whom it takes a team (tip.it,
- * 22 August 2006), and with the hands the server's config can give them. They build without a pause, always at the piece that stands lowest,
- * with their things filled up and nobody to fight for them: more than players do. The clicks are shades-of-mortton's.
+ * What one builder alone, and a few, come to at Mort'ton's temple with its shades about, of whom the swamp keeps all but four or five away:
+ * by the sources it takes a team (tip.it, 22 August 2006). Here with the hands the server's config can give them, too. They build without a
+ * pause, always at the piece that stands lowest, with their things filled up and nobody to fight for them: more than players do. The clicks
+ * are shades-of-mortton's.
  */
-describe("Mort'ton's temple, by one or two alone", () => {
+describe("Mort'ton's temple, by one alone and by a few", () => {
     const PLAY = 1_800_000;
     /** Ten minutes and a half. */
     const TICKS = 1050;
@@ -49,6 +50,9 @@ describe("Mort'ton's temple, by one or two alone", () => {
         { crafting: 20, hammer: HAMMER, builders: 1, hands: 1 },
         { crafting: 60, hammer: HAMMER, builders: 1, hands: 1 },
         { crafting: 84, hammer: FLAMTAER, builders: 1, hands: 1 },
+        { crafting: 20, hammer: HAMMER, builders: 2, hands: 1 },
+        { crafting: 20, hammer: HAMMER, builders: 3, hands: 1 },
+        { crafting: 20, hammer: HAMMER, builders: 4, hands: 1 },
         { crafting: 60, hammer: HAMMER, builders: 2, hands: 1 },
         { crafting: 84, hammer: FLAMTAER, builders: 2, hands: 1 },
         { crafting: 20, hammer: HAMMER, builders: 1, hands: 15 },
@@ -68,8 +72,8 @@ describe("Mort'ton's temple, by one or two alone", () => {
             const { time } = await scene.begin();
             const me = scene.world.findPlayer(scene.username)!;
             const all: Player[] = [me];
-            if (builders === 2) {
-                const { player } = await placeBystander(scene.world, 'builder', first);
+            for (let nth = 2; nth <= builders; nth++) {
+                const { player } = await placeBystander(scene.world, `builder${nth}`, first);
                 player.skills.setLevel('crafting', crafting);
                 player.giveItem({ itemId: gameId(hammer), amount: 1 });
                 all.push(player);
@@ -130,7 +134,7 @@ describe("Mort'ton's temple, by one or two alone", () => {
             );
             await scene.destroy();
             // With as many hands as a team it is built, whatever comes; and by a novice alone it is not
-            if (hands === 15 || crafting === 20) {
+            if (hands === 15 || (crafting === 20 && builders === 1)) {
                 expect(whole).toBe(hands === 15);
             }
         },

@@ -7,8 +7,11 @@ import { LOAR_SHADE, LOAR_SHADOW, rise, setErrand, standsUp } from '@plugins/wor
 import { SHADES_GO_TO, isInReach, isStruck, stands } from './temple';
 
 /**
- * What the temple is to the Loars of Mort'ton: mortton_shades.rs2, and OSRS 1846. While anything of it stands they come from all over the town,
- * rise by it, and strike its walls, three blows and a rest, until nothing is left or somebody fights them. 1,982 such blows are recorded.
+ * What the temple is to the Loars of Mort'ton: mortton_shades.rs2, and OSRS 1846. While anything of it stands they make for it from all over
+ * the town, rise by it, and strike its walls, three blows and a rest, until nothing is left or somebody fights them. 1,982 such blows are recorded.
+ *
+ * Of the twenty-five only the four or five that live on the temple's side get there: the 435 map has a swamp between, with one bridge at
+ * x 3506, and they go straight on and stop at its bank. OSRS has since laid open ground there (x 3501 to 3503), so 1846 has fifteen at the walls.
  */
 const STRIKES = 1284;
 const DEMOLISH = { sound: 'rs:sound/demolish_1', heardWithin: 5 } as const;
