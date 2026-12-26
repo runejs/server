@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:crate",
+        "spawn_x": 3305,
+        "spawn_y": 3500,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crate",
+        "spawn_x": 3310,
+        "spawn_y": 3499,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crate",
+        "spawn_x": 3307,
+        "spawn_y": 3507,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crate",
+        "spawn_x": 3303,
+        "spawn_y": 3506,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crate",
+        "spawn_x": 3298,
+        "spawn_y": 3514,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:crate",
+        "spawn_x": 3315,
+        "spawn_y": 3515,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

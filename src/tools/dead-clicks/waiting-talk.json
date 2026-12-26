@@ -145,7 +145,6 @@
         "rs:vestri talk-to"
     ],
     "Garden of Tranquillity, which is not built": ["rs:bernald talk-to", "rs:ellamaria talk-to"],
-    "Gertrude's Cat, which is not built": ["rs:gertrude talk-to", "rs:gertrude_s_cat talk-to", "rs:varrock_shilop talk-to"],
     "Ghosts Ahoy, which is not built": [
         "rs:ghost_banker talk-to",
         "rs:ghost_captain talk-to",
