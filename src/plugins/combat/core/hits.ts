@@ -151,13 +151,13 @@ export const dealDamage = (
  * The target's block, shown as the attack is made: at once for a blow, and `clientDelay` client cycles on for anything that
  * flies, when it comes in. Recorded: 12,344 of 12,467 delayed blocks carry their projectile's own landing cycle, and an NPC
  * struck hand to hand blocks undelayed in the tick of the swing, its hit a tick later. Not shown while the target is
- * animating this tick already: an attack outranks a block.
+ * animating this tick already: an attack outranks a block. A blow may have a player do something of its own in its place.
  */
-export const showBlock = (target: Actor, clientDelay = 0): void => {
+export const showBlock = (target: Actor, clientDelay = 0, instead?: number): void => {
     if (target.updateFlags.animation !== null) {
         return;
     }
-    const block = blockAnimationOf(target);
+    const block = isPlayer(target) && instead !== undefined ? instead : blockAnimationOf(target);
     if (block !== undefined) {
         target.playAnimation({ id: block, delay: clientDelay });
     }

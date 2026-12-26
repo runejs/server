@@ -393,11 +393,18 @@ const feverTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
  * and nothing under Protect from Melee; it reaches every other player beside the horror as well (the OSRS wiki). How
  * often is recorded: without the icon 188 attacks of 190 were howls (OSRS 4053, 3279); with it 211 of 457 (75, 76), so
  * that then the howl is one of its attacks, half of them, and has to hit as a kick does: its config's. The next attack
- * comes four ticks on either way, and the harm in the tick of the howl.
+ * comes four ticks on either way, and the harm in the tick of the howl. Whoever it hurts holds their head in that tick
+ * (108 howls of 108: 1846, 4053, 3279); with the icon they cover their ears in place of a block (90 of 95 that brought a
+ * hit: 75, 76; the config's `target_animation`).
+ *
+ * UNVERIFIED (CB-94): that those beside the horror hold their heads as its target does: every recorder was the target. A
+ * recording or a film of two players at one horror would settle it.
  */
 const CAVE_HORRORS = keysOf('rs:cave_horror');
 const HOWL = 4237;
 const HOWL_SOUND = 497;
+/** steam_head_play. */
+const HOLDS_THEIR_HEAD = 2835;
 const howlTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     if (!isPlayer(target) || wears(target, 'rs:witchwood_icon')) {
         return;
@@ -410,6 +417,7 @@ const howlTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
         playFightSound(near, HOWL_SOUND);
         for (const player of near) {
             const damage = protectsFrom(player, 'melee') ? 0 : Math.floor(baseLevelOf(player, 'hitpoints') / 10);
+            player.playAnimation(HOLDS_THEIR_HEAD);
             dealDamage(player, { damage, source: npc });
         }
     });
@@ -436,7 +444,8 @@ interface Gaze {
     // Of current levels: Attack, Strength, Ranged and Magic; Defence and Prayer; Agility
     drains: { offence: number; defence: number; agility: number };
     sound: number;
-    // On the player, as the banshee's screech makes their ears bleed
+    // On the player, as the banshee's screech makes their ears bleed (Jagex's name for it, and Lost City 377; in the seven recordings with
+    // banshees everybody wears what protects them, and shows their own block)
     playerAnimation?: number;
 }
 const GAZE_TICKS = 4;

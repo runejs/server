@@ -1,4 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
+import { equipmentIndex } from '@engine/config/item-config';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { STILL_FROZEN } from '@plugins/combat/core/frozen';
@@ -171,6 +172,46 @@ describe('Slayer monsters', () => {
         self().skills.setLevel('hitpoints', 80);
         expect(await struckBy('rs:cave_horror')).toBe(8);
         expect(await struckBy('rs:fever_spider')).toBe(10);
+    });
+
+    it.each([
+        ['holds their head at each howl of a cave horror', undefined, 2835, [4237]],
+        [
+            'covers their ears at each howl when they wear the icon, and blocks its other blows',
+            'rs:witchwood_icon',
+            4434,
+            [4234, 4235, 4237],
+        ],
+    ])('has a player who %s', async (_, icon, moves, attacks) => {
+        const HOWL = 4237;
+        const UNARMED_BLOCK = 424;
+        const { turnOn } = await import('@plugins/combat/core/turn-on');
+        const { autoRetaliateEnabled } = self().settings;
+        self().settings.autoRetaliateEnabled = false;
+        self().inventory.clear();
+        self().equipment.clear();
+        if (icon) {
+            self().equipment.set(equipmentIndex('neck'), { itemId: id(icon), amount: 1 });
+        }
+        const at = new Position(self().position.x + 1, self().position.y, 0);
+        const horror = await scene.world.spawnNpc('rs:cave_horror', at, 'WEST', 0, self().instance, { respawn: false });
+        turnOn(horror, self());
+        const its = new Map<number, number>();
+        const own = new Map<number, number>();
+        for (let turn = 0; turn < 20; turn++) {
+            self().skills.setLevel('hitpoints', 80);
+            for (const { type, tick, index, animation, id: movement } of (await time.advance(4)).observations) {
+                if (type === 'npc.animation' && index === horror.worldIndex) its.set(tick, Number(animation));
+                if (type === 'self.animation') own.set(tick, Number(movement));
+            }
+        }
+        horror.despawn();
+        self().settings.autoRetaliateEnabled = autoRetaliateEnabled;
+        await time.advance(2);
+        expect([...new Set(its.values())].sort()).toEqual(attacks);
+        expect([...its].map(([tick]) => [tick, own.get(tick)])).toEqual(
+            [...its].map(([tick, attack]) => [tick, attack === HOWL ? moves : UNARMED_BLOCK]),
+        );
     });
 
     it('spares a player in Slayer gloves the eighth', async () => {
