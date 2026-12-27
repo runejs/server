@@ -18,6 +18,8 @@ const CORNER = 5;
 /** From how far behind it a click still leads straight on to it, and not around. */
 const BEHIND = 3;
 const MOST_PRODS = 500;
+/** Longer than it takes one to go its own way again: whoever has not come out of a corner by then is held in it. */
+const WAITS_FOR = 45;
 const keyOf = ([x, y]: Tile): string => `${x},${y}`;
 
 /** Whether a sheep can go from a tile to the next, asked of the map once each. */
@@ -86,6 +88,7 @@ export const drives = async (
     const can = stepsOf(sheep);
     let heading = -1;
     let prods = 0;
+    let waited = 0;
     for (let tries = 0; tries < 2 * MOST_PRODS && prods < MOST_PRODS; tries++) {
         const { x, y } = sheep.position;
         if (isThere([x, y])) {
@@ -93,9 +96,13 @@ export const drives = async (
         }
         const way = nextWay(sheep, can, isThere, heading);
         if (!way) {
+            if (++waited > WAITS_FOR) {
+                throw new Error(`The sheep is in a corner: at ${x},${y}`);
+            }
             await walker.step();
             continue;
         }
+        waited = 0;
         heading = WAYS.indexOf(way);
         if (!standsBehind([x, y], way, walker.at)) {
             // It may have gone on when they get there: then they look again
@@ -112,4 +119,29 @@ export const drives = async (
         }
     }
     throw new Error(`The sheep never got there in ${prods} prods: at ${sheep.position.x},${sheep.position.y}`);
+};
+
+/**
+ * The same with whichever of a flock can be got there, the nearest first: one that slips into a corner is left there, as a player would leave
+ * it, until the world puts it back on its own tile. Gives back which it was, and how many prods that one took.
+ */
+export const drivesOneOf = async (
+    walker: Walker,
+    player: PlayerChannel,
+    time: Lockstep,
+    flock: Npc[],
+    isThere: (tile: Tile) => boolean,
+): Promise<{ sheep: Npc; from: Position; prods: number }> => {
+    const failures: string[] = [];
+    const away = ({ position }: Npc): number => position.distanceBetween(walker.me.position);
+    for (const sheep of [...flock].sort((one, other) => away(one) - away(other))) {
+        await walker.go(sheep.position.x, sheep.position.y, 4);
+        const from = sheep.position.copy();
+        try {
+            return { sheep, from, prods: await drives(walker, player, time, sheep, isThere) };
+        } catch (error) {
+            failures.push(String(error));
+        }
+    }
+    throw new Error(`None of the flock got there: ${failures.join('; ')}`);
 };

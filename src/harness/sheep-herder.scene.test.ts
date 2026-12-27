@@ -5,7 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
 import type { Lockstep } from './time';
-import { drives } from './util/herd';
+import { drives, drivesOneOf } from './util/herd';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
 
@@ -136,14 +136,8 @@ describe('Sheep Herder', () => {
     it.each(FLOCKS.map((flock, kind) => [nameOf(flock), flock, kind] as const))(
         'drives %s to the gate, a tile a prod, feeds it in the pen and burns its bones (3, 4, 10 to 13)',
         async (name, flock, kind) => {
-            const { x, y } = those(flock)[0].position;
-            await walker.go(x, y, 4);
-            const sheep = those(flock).sort(
-                (one, other) => one.position.distanceBetween(walker.me.position) - other.position.distanceBetween(walker.me.position),
-            )[0];
             journal.splice(0);
-            const from = sheep.position.copy();
-            const prods = await drives(walker, player, time, sheep, isBeforeGate);
+            const { sheep, from, prods } = await drivesOneOf(walker, player, time, those(flock), isBeforeGate);
             expect(prods).toBeGreaterThanOrEqual(Math.abs(from.x - 2593) + Math.abs(from.y - 3361) - 12);
             expect(ticksOf(journal, 'gesture', Moves.prods).length).toBeGreaterThan(0);
             expect(ticksOf(journal, 'sound', Sound.cattleprod)).toEqual(ticksOf(journal, 'gesture', Moves.prods));
@@ -174,7 +168,7 @@ describe('Sheep Herder', () => {
             await walker.step(4);
             expect([falls, penned.exists, walker.count('rs:sheep_feed')]).toEqual([[Moves.falls], false, 1]);
             await walker.take(flock.bones);
-            expect(await page()).toContain('Now I must\nincinerate its bones.');
+            expect(await page()).toContain('Now I must incinerate its bones.');
 
             journal.splice(0);
             await walker.useOn(flock.bones, 'Incinerator', 'object');
