@@ -140,9 +140,6 @@
     "quest: Fishing Contest": {
         "44_154 under White Wolf Mountain": ["rs:captain_ninto","rs:dwarf:120","rs:holoy"]
     },
-    "quest: Hazeel Cult": {
-        "40_151 the cult's cave, and the Clock Tower's rats": ["rs:alomone","rs:clivet","rs:dungeon_rat","rs:hazeel_cultist","rs:rat"]
-    },
     "quest: Heroes' Quest": {
         "42_148 the lava eels' pool": ["object 2630"],
         "43_49 Scarface Pete's mansion": ["rs:grip","rs:guard_dog","rs:pirate_guard"],

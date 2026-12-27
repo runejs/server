@@ -159,17 +159,7 @@
         "rs:unnamed_1687 talk-to",
         "rs:velorina talk-to"
     ],
-    "Hazeel Cult, which is not built": [
-        "rs:alomone talk-to",
-        "rs:butler_jones talk-to",
-        "rs:ceril_carnillean talk-to",
-        "rs:claus_the_chef talk-to",
-        "rs:clivet talk-to",
-        "rs:guard:887 talk-to",
-        "rs:hazeel_cultist talk-to",
-        "rs:henryeta_carnillean talk-to",
-        "rs:philipe_carnillean talk-to"
-    ],
+    "Hazeel Cult: he stands for some seconds out of his coffin, and no source has a word he says to a click": ["rs:hazeel talk-to"],
     "Heroes' Quest, which is not built": ["rs:garv talk-to", "rs:grip talk-to", "rs:grubor talk-to", "rs:trobert talk-to"],
     "Holy Grail, which is not built": [
         "rs:black_knight_titan talk-to",

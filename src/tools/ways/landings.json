@@ -203,6 +203,11 @@
         "from": [[2655, 9874, 0]],
         "at": [[2664, 9876, 0]]
     },
+    "The sewers under Ardougne, by the raft at Clivet's, as far as the valves are right (Hazeel Cult)": {
+        "in": "src/plugins/quests/hazeel-cult/sewers.ts",
+        "from": [[2567, 9680, 0]],
+        "at": [[2578, 9687, 0], [2593, 9694, 0], [2599, 9712, 0], [2616, 9725, 0], [2606, 9692, 0]]
+    },
     "The rooms of the random events, each a copy of this ground or shared, until the player has done what is wanted there": {
         "in": "src/plugins/random-events",
         "at": [

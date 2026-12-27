@@ -117,6 +117,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [4963, 1522],
         [4964, 1523],
     ],
+    'quests/hazeel-cult/mansion.ts': [[2854, 2855]],
     'quests/lost-city/way-to-zanaris.ts': [[2406, 10363]],
     'quests/pirates-treasure/food-store.ts': [[2069, 2070]],
     'quests/priest-in-peril/drezels-cell.ts': [[3463, 3464]],

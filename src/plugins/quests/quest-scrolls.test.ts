@@ -51,6 +51,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:goblin_diplomacy': ['You have completed the Goblin Diplomacy Quest!', '5 Quest Points', '200 Crafting XP', 'A gold bar'],
     // Without the picture's last line, "Access to Tarn's lair", which is younger than our cache (14 March 2007)
     'rs:haunted_mine': ['You have completed the Haunted Mine Quest!', '2 Quest Points', '22,000 Strength XP'],
+    // Kept 10 February 2007
+    'rs:hazeel_cult': ['You have completed the Hazeel Cult Quest!', '1 Quest Point', '2000 Coins', '1500 Thieving XP'],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     // Kept 5 February 2007
     'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
@@ -124,6 +126,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:fight_arena': 260,
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
+    'rs:hazeel_cult': 250,
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
@@ -174,6 +177,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (GC-11): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',
+        // UNVERIFIED (CQ-118): nobody has heard it
+        'rs:hazeel_cult',
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',
