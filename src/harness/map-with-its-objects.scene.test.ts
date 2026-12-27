@@ -37,7 +37,10 @@ describe('a map comes with what has changed on it', () => {
         instance.spawnGameObject({ objectId: TREE, x: x + 2, y, level, type: 10, orientation: 0 } as LandscapeObject);
         instance.spawnWorldItem(BONES, new Position(x + 1, y, level));
     };
-    const seen = async (): Promise<string[]> => (await player.look(6)).entities.map(({ id, at: { x, y } }) => `${id} ${x},${y}`);
+    const seen = async (): Promise<string[]> => {
+        const { entities, groundItems } = await player.look(6);
+        return [...entities, ...groundItems].map(({ id, at: { x, y } }) => `${id} ${x},${y}`);
+    };
     const changesAt = ({ x, y }: Position): string[] => [`${TREE} ${x + 2},${y}`, `${BONES} ${x + 1},${y}`];
     const isNewMap = ({ type }: { type: string }): boolean => type === 'message.LoadStandardRegion';
 
