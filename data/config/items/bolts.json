@@ -438,6 +438,7 @@
         }
     },
     "rs:bronze_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:bronze_bolts_base",
         "examine": "Bronze crossbow bolts.",
         "tradable": true,
@@ -579,6 +580,7 @@
         }
     },
     "rs:opal_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:opal_bolts_base",
         "examine": "Great if you have a crossbow!",
         "tradable": true,
@@ -653,6 +655,7 @@
         }
     },
     "rs:blurite_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:blurite_bolts_base",
         "examine": "Blurite crossbow bolts.",
         "tradable": false,
@@ -727,6 +730,7 @@
         }
     },
     "rs:jade_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:jade_bolts_base",
         "examine": "Enchanted Jade tipped Blurite Crossbow Bolts.",
         "tradable": false,
@@ -804,6 +808,7 @@
         }
     },
     "rs:iron_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:iron_bolts_base",
         "examine": "Iron crossbow bolts.",
         "tradable": true,
@@ -878,6 +883,7 @@
         }
     },
     "rs:silver_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:silver_bolts_base",
         "examine": "Silver crossbow bolts.",
         "tradable": true,
@@ -952,6 +958,7 @@
         }
     },
     "rs:steel_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:steel_bolts_base",
         "examine": "Steel crossbow bolts.",
         "tradable": true,
@@ -1026,6 +1033,7 @@
         }
     },
     "rs:mithril_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:mithril_bolts_base",
         "examine": "Mithril crossbow bolts.",
         "tradable": true,
@@ -1100,6 +1108,7 @@
         }
     },
     "rs:sapphire_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:sapphire_bolts_base",
         "examine": "Sapphire tipped Mithril crossbow bolts.",
         "tradable": true,
@@ -1177,6 +1186,7 @@
         }
     },
     "rs:emerald_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:emerald_bolts_base",
         "examine": "Emerald tipped Mithril crossbow bolts.",
         "tradable": true,
@@ -1254,6 +1264,7 @@
         }
     },
     "rs:adamant_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "examine": "Adamantite crossbow bolts.",
         "tradable": true,
         "weight": 0,
@@ -1362,6 +1373,7 @@
         }
     },
     "rs:runite_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:runite_bolts_base",
         "examine": "Runite crossbow bolts.",
         "tradable": true,
@@ -1436,6 +1448,7 @@
         }
     },
     "rs:onyx_bolt": {
+        "___unverified": "UNVERIFIED (CB-110): how hard it hits is the OSRS wiki's number of today. Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so in 2006 it was less. A table or a film of 2006 with the hits of a known player would settle it.",
         "extends": "rs:onyx_bolts_base",
         "examine": "Onyx tipped Runite crossbow bolts.",
         "tradable": true,

@@ -96,7 +96,10 @@
         },
         "rs:gem_drop_table": {
             "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomjewel]; members; the ring of wealth: out of 65 for 128, the script's own (Jagex's manual, 2161: it \"increases the chance of getting a rare drop\"); Legends' Quest is taken as not done (no mega-rare gems). By hand: the talisman is chaos below ground and nature above it (the script's coordz(coord) > 6400, where the killer stands; so the OSRS wiki, and Jagex's manual of 2 November 2006 names droppers of both that live so)",
-            "denserFor": { "worn": "rs:ring_of_wealth", "outOf": 65 },
+            "denserFor": {
+                "worn": "rs:ring_of_wealth",
+                "outOf": 65
+            },
             "drops": [
                 {
                     "itemKey": "rs:uncut_sapphire",
@@ -566,6 +569,96 @@
                     "frequency": "always",
                     "amount": 20,
                     "amountMax": 59
+                }
+            ]
+        },
+        "rs:rare_seed_drop_table": {
+            "source": "Nechryael's seeds: the twelve of the OSRS wiki's page before its rework (revision 2427100, 23 August 2016), in the shares they have with it today (fetched 2026-12-18), without the potato cactus and the snape grass, which came later",
+            "drops": [
+                {
+                    "itemKey": "rs:toadflax_seed",
+                    "frequency": "216/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:irit_seed",
+                    "frequency": "148/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:belladonna_seed",
+                    "frequency": "143/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:poison_ivy_seed",
+                    "frequency": "103/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:avantoe_seed",
+                    "frequency": "101/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:cactus_seed",
+                    "frequency": "96/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:kwuarm_seed",
+                    "frequency": "69/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:snapdragon_seed",
+                    "frequency": "46/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:cadantine_seed",
+                    "frequency": "32/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:lantadyme_seed",
+                    "frequency": "23/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:dwarf_weed_seed",
+                    "frequency": "14/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:torstol_seed",
+                    "frequency": "9/1000",
+                    "amount": 1,
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:two_herb_drops": {
+            "source": "Two drops that fall together: \"Herbs(1-2)\" with the dark beast (tip.it, 12 October 2006). UNVERIFIED (CB-111): that they are two rolls and not two of a kind. A film of two falling would settle it",
+            "drops": [
+                {
+                    "table": "rs:herb_drop_table",
+                    "frequency": "always"
+                },
+                {
+                    "table": "rs:herb_drop_table",
+                    "frequency": "always"
                 }
             ]
         }

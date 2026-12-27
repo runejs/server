@@ -1,12 +1,13 @@
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Mood } from '@plugins/quests/mesanim';
+import { understandsGhosts } from '../morytania/ghostspeak';
 import { plainTalk } from '../talk/plain-talk';
 
 /**
- * Jorral of the outpost, and Blanin and Dron of Rellekka, to somebody who has not begun Making History: OSRS's transcripts, each one's own. Whether to hear
+ * Jorral of the outpost, Blanin and Dron of Rellekka, and Melina and Droalak of Port Phasmatys, to somebody who has not begun Making History: OSRS's transcripts, each one's own. Whether to hear
  * more is the quest's to ask; so is that those without its levels are sent off at the second box.
  *
- * UNVERIFIED (MF-188): that OSRS's words are those of 2006, and the faces. A film of 2006 of any of them would settle them.
+ * UNVERIFIED (MF-188, MF-191): that OSRS's words are those of 2006, and the faces. A film of 2006 of any of them would settle them.
  */
 export default {
     pluginId: 'rs:before_making_history',
@@ -27,6 +28,12 @@ export default {
             player => [Mood.happy, `Good day.`],
             npc => [Mood.happy, `Good day to you ${appearance.gender === 1 ? "ma'am" : 'sir'}.`],
         ]),
+        plainTalk('rs:melina:2935', [npc => [Mood.sad, `Leave me be.`]]),
+        plainTalk('rs:droalak:2938', player =>
+            understandsGhosts(player)
+                ? [npc => [Mood.sad, `Please, leave me alone.`], player => [Mood.neutral, `Your loss!`]]
+                : [npc => [Mood.neutral, `wooo wooo`]],
+        ),
         plainTalk('rs:dron', [player => [Mood.neutral, `Excuse me..`], npc => [Mood.angry, `Leave me or I'll destroy you!`]]),
     ],
 } satisfies ContentPlugin;

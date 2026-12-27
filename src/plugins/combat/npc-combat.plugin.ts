@@ -67,7 +67,6 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     if (!combat.retaliates || isMeekTowards(npc, source) || !readyToRetaliate(npc)) {
         return;
     }
-    npc.haltRandomMovement();
     const strategy = npcStrategy(npc);
     // Hit by someone it would not keep after, beyond its max range from home: it flees from them rather than giving
     // chase. OSRS capture (research MOVEMENT.md, n=1: an Outlaw hit from about 8 tiles off its spawn fled four

@@ -367,3 +367,12 @@ describe('every imported monster', () => {
         expect(dropped.filter(item => wished.test(item))).toEqual([]);
     });
 });
+
+/** Though Jagex named 397 to 399 black_demon_: every ordinary black demon recorded has the other three (OSRS 90, 91, 788, 1102, 3285, 4053). */
+it.each([
+    ['rs:black_demon', { attack: 400, defend: 404, death: 403 }],
+    ['rs:black_demon:677', { attack: 400, defend: 404, death: 403 }],
+    ['rs:greater_demon', { attack: 397, defend: 399, death: 398 }],
+])('%s sounds like its kind', (key, sounds) => {
+    expect(configOf(key).combat?.sounds).toEqual(sounds);
+});

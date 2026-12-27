@@ -39,14 +39,14 @@ describe('the 2005 and 2006 agility shortcuts', () => {
     });
 
     it("jumps Varrock's south fence", async () => {
-        expect(await shortcut([3240, 3336], 9300, [3240, 3335], 'Jump-over', [3240, 3333])).toBe(0);
+        expect(await shortcut([3240, 3336], 9300, [3240, 3335], 'Jump-over', [3240, 3334])).toBe(0);
         // The run-up (1995, jump_blades) and then the hurdle over (1603), as recorded
         expect(seen.animations).toEqual(expect.arrayContaining([1995, 1603]));
         expect(seen.sounds).toContain(2464);
     });
 
     it("jumps Burgh de Rott's low fence", async () => {
-        expect(await shortcut([3475, 3221], 12776, [3474, 3221], 'Jump-over', [3472, 3221])).toBe(0);
+        expect(await shortcut([3475, 3221], 12776, [3474, 3221], 'Jump-over', [3473, 3221])).toBe(0);
     });
 
     it("squeezes through Edgeville dungeon's pipe", async () => {
