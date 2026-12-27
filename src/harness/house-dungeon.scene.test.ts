@@ -174,6 +174,9 @@ describe('the dungeon under a house', () => {
             'If you remove this ladder you may be unable to access the room above.',
             'Really remove it?',
         );
+        // The room above by the ladder: the way down goes with it as well
+        await declines(Id.ladder.oak, 'Remove-room', basement, 'Remove the throne room?');
+        expect(house().rooms.some(({ kind }) => kind === 'throne_room')).toBe(true);
         expect(below('oubliette').pieces.ladder).toBe('oak_ladder');
     });
 

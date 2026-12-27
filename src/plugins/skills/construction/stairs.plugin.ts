@@ -218,7 +218,7 @@ const removeOther: objectInteractionActionHandler = async ({ player }) => {
  * A trapdoor and the ladder under it lead one way, and are asked nothing first; the warning is for one that leads there: a treasure room below a throne room has none
  * (OSRS, rsprox 2864 ticks 531, 1101 and 1209).
  *
- * UNVERIFIED (MF-180): that the ladder takes away the room above without a warning, which nobody has recorded. A recording of it would settle it.
+ * UNVERIFIED (MF-180): that the ladder's warns too, of the room above, in the trapdoor's words. Nobody has recorded it; a recording would settle it.
  */
 const removeThrough =
     (by: number): objectInteractionActionHandler =>
@@ -229,7 +229,7 @@ const removeThrough =
             player.sendMessage(ONLY_BUILDING);
             return;
         }
-        if (by < 0 && throughHatch(home.house, here)) {
+        if (throughHatch(home.house, here)) {
             const line = `${WARNING} If you remove this room you may be unable to access the basement from the ground floor.`;
             if (!(await dialogue([player], [text => line]))) {
                 return;
