@@ -57,13 +57,24 @@ describe('the Fremennik to an outerlander', () => {
         ['rs:yrsa', 2, 'Our customs forbid it.'],
         ['rs:blanin', 2, 'Good day to you sir.'],
         ['rs:dron', 2, `Leave me or I'll destroy you!`],
-        ['rs:svidi', 5, 'Okay, okay.'],
     ] as [string, number, string][])(
         '%s has %d boxes to say',
         async (key, boxes, last) => {
             const said = await people.talk(key);
             expect(said).toHaveLength(boxes);
             expect(said.at(-1)).toContain(last);
+        },
+        PLAY,
+    );
+
+    it(
+        'Svidi in the wood, where a black unicorn goes for whoever comes near and a blow ends a talk',
+        async () => {
+            await people.aloneWith('rs:svidi');
+            const said = await people.talk('rs:svidi');
+            expect(people.setUpon.map(npc => npc.key)).toEqual([]);
+            expect(said).toHaveLength(5);
+            expect(said.at(-1)).toContain('Okay, okay.');
         },
         PLAY,
     );
