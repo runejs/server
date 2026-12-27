@@ -56,24 +56,6 @@ describe('NPCs who speak up in a fight', () => {
         await scene.destroy();
     });
 
-    it('has nobody mind a glass filled at any other barrel', async () => {
-        self().teleport(new Position(FREE_BARREL.x, FREE_BARREL.y - 1, 0));
-        await time.advance(3);
-        await player.openTab(INVENTORY_TAB);
-        await time.advance(1);
-        await player.click('item:0', 'Use');
-        await time.advance(1);
-        const barrel = `object:${FREE_BARREL.id}@${FREE_BARREL.x},${FREE_BARREL.y}`;
-        const row = (await player.menuFor(barrel)).menu.find(({ option }) => option.startsWith('Use'))!;
-        await player.click(barrel, row.option);
-        const written = await writesDown(time, 4);
-        expect(written.map(([, what]) => what)).toEqual(['2609', 'moves 827']);
-        expect((await player.look(0)).chat.map(({ text }) => text)).toContain('You fill the glass with beer.');
-        expect(self().inventory.items[0]?.itemId).toBe(gameId('rs:beer'));
-        expect(said).toEqual([]);
-        self().inventory.set(0, { itemId: gameId('rs:beer_glass'), amount: 1 });
-    });
-
     it('has every idle warrior within five tiles help one who is struck, once', async () => {
         const struck = await stands('rs:al_kharid_warrior', PALACE.x + 1, PALACE.y);
         const near = [
@@ -95,6 +77,25 @@ describe('NPCs who speak up in a fight', () => {
         await until(() => false, 12);
         expect(said).toHaveLength(2);
         [struck, ...near].forEach(warrior => warrior.despawn());
+    });
+
+    it('has nobody mind a glass filled at any other barrel', async () => {
+        said.length = 0;
+        self().teleport(new Position(FREE_BARREL.x, FREE_BARREL.y - 1, 0));
+        await time.advance(3);
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click('item:0', 'Use');
+        await time.advance(1);
+        const barrel = `object:${FREE_BARREL.id}@${FREE_BARREL.x},${FREE_BARREL.y}`;
+        const row = (await player.menuFor(barrel)).menu.find(({ option }) => option.startsWith('Use'))!;
+        await player.click(barrel, row.option);
+        const written = await writesDown(time, 4);
+        expect(written.map(([, what]) => what)).toEqual(['2609', 'moves 827']);
+        expect((await player.look(0)).chat.map(({ text }) => text)).toContain('You fill the glass with beer.');
+        expect(self().inventory.items[0]?.itemId).toBe(gameId('rs:beer'));
+        expect(said).toEqual([]);
+        self().inventory.set(0, { itemId: gameId('rs:beer_glass'), amount: 1 });
     });
 
     it('has the barbarians come for whoever holds a glass to their beer', async () => {
