@@ -38,12 +38,25 @@ describe('a new player and the skill tutors', () => {
         await clickInView(player, time, seen.ref, option);
         await time.advance(2);
     };
+    /** Again, when they have strolled off to where nobody gets at them before the click. */
+    const answers = async (key: string, option: string, beside?: { x: number; y: number }): Promise<void> => {
+        for (let tries = 0; tries < 6; tries++) {
+            await choose(key, option, beside);
+            for (let tick = 0; tick < 10; tick++) {
+                if ((await conversation.text()).length > 0) {
+                    return;
+                }
+                await time.advance(1);
+            }
+        }
+        throw new Error(`${key} never answered`);
+    };
     const talk = async (key: string, choices: string[], beside?: { x: number; y: number }): Promise<string> => {
-        await choose(key, 'Talk-to', beside);
+        await answers(key, 'Talk-to', beside);
         return (await conversation.through(choices, 200)).join(' ');
     };
     const claim = async (key: string): Promise<string> => {
-        await choose(key, 'Claim');
+        await answers(key, 'Claim');
         return (await conversation.through([], 60)).join(' ');
     };
     const still = async (name: string): Promise<void> => {

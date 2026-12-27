@@ -4,7 +4,7 @@ import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { setPhase } from '@plugins/combat/core/boss';
-import { inCombat, isDying } from '@plugins/combat/core/combat-state';
+import { combatStateOf, inCombat, isDying } from '@plugins/combat/core/combat-state';
 import { byItself } from '@plugins/npcs/by-itself';
 import { showZeds, snoresInSleep } from '@plugins/npcs/snoring';
 
@@ -41,7 +41,8 @@ const keepsWatch = async (npc: Npc, asleep: string, awake: string): Promise<void
         if (isDying(npc)) {
             continue;
         }
-        const wanted = inCombat(npc, DOZES_OFF_AFTER) ? awake : asleep;
+        // Or after somebody already whose hand he felt in his pocket
+        const wanted = inCombat(npc, DOZES_OFF_AFTER) || combatStateOf(npc).target ? awake : asleep;
         if (npc.key !== wanted) {
             setPhase(npc, wanted);
         }

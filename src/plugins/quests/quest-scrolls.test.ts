@@ -13,6 +13,14 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
     'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 coins'],
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
+    // UNVERIFIED (CB-106): Lost City's; a picture kept 5 February 2007 is known, and not at hand
+    'rs:death_plateau': [
+        'You have completed the Death Plateau Quest!',
+        '1 Quest Point',
+        '3000 Attack XP',
+        'Steel claws',
+        'Ability to make claws',
+    ],
     'rs:demon_slayer': ['You have completed the Demon Slayer Quest!', '3 Quest Points', 'Silverlight'],
     'rs:dorics_quest': ["You have completed Doric's Quest!", '1 Quest Point', '1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
     'rs:dragon_slayer': [
@@ -47,6 +55,13 @@ const SCROLLS: { [questId: string]: string[] } = {
         'Access to Tunnel shortcut',
     ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
+    // Kept 30 March 2007
+    'rs:tree_gnome_village': [
+        'You have completed the Tree Gnome Village Quest!',
+        '2 Quest Points',
+        '11,450 Attack XP',
+        'Gnome Amulet of Protection',
+    ],
     // Kept 4 February 2007
     'rs:the_grand_tree': [
         'You have completed the Grand Tree Quest!',
@@ -120,6 +135,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:temple_of_ikov': ['Temple of Ikov Quest completed for Armadyl!', '1 Quest Point', '10,500 Ranged XP', '8,000 Fletching XP'],
     // Kept 10 February 2007
     'rs:tribal_totem': ['You have completed the Tribal Totem Quest!', '1 Quest Point', '1775 Thieving XP', 'Swordfish'],
+    // Lost City's note: a picture kept 8 November 2005 (salmoneus.net)
+    'rs:troll_stronghold': ['You have completed\\nTroll Stronghold!', '1 Quest Point', 'A Law Talisman'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
     'rs:waterfall_quest': [
         'You have completed the Waterfall Quest!',
@@ -146,6 +163,7 @@ const SCROLLS: { [questId: string]: string[] } = {
 const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
+    'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
@@ -162,6 +180,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:monks_friend': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
+    'rs:tree_gnome_village': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
@@ -183,6 +202,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
     'rs:tribal_totem': 260,
+    'rs:troll_stronghold': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
     'rs:witchs_house': 180,
@@ -202,6 +222,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (MF-193): nobody has heard it
         'rs:clock_tower',
         'rs:cooks_assistant',
+        // UNVERIFIED (CB-106): nobody has heard it
+        'rs:death_plateau',
         'rs:demon_slayer',
         'rs:dorics_quest',
         'rs:dragon_slayer',
@@ -238,8 +260,12 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
         'rs:the_restless_ghost',
+        // UNVERIFIED (CQ-120): nobody has heard it
+        'rs:tree_gnome_village',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',
+        // UNVERIFIED (CB-107): nobody has heard it
+        'rs:troll_stronghold',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],
