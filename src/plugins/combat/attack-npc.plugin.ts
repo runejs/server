@@ -74,8 +74,8 @@ const retaliate: combatHitActionHandler = ({ hit, source, target }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:attack_npc',
     hooks: [
-        // "Fight" is the bosses' attack option (General Graardor and his sergeants)
-        { type: 'npc_interaction', options: ['attack', 'fight'], walkTo: false, handler: attack },
+        // "Fight" is the bosses' attack option (General Graardor and his sergeants), "Shoot" the target's under the desert
+        { type: 'npc_interaction', options: ['attack', 'fight', 'shoot'], walkTo: false, handler: attack },
         { type: 'combat_hit', targets: 'player', sources: 'npc', handler: retaliate },
     ],
 };

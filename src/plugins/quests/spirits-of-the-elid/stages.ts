@@ -81,6 +81,10 @@ export const reaches = (player: Player, stage: number): void => {
 
 export const BALLAD = 'rs:ballad';
 export const ROBE_TOP = 'rs:robe_of_elidinis';
+export const ROBE_BOTTOMS = 'rs:robe_of_elidinis:6787';
+export const TORN_TOP = 'rs:torn_robe';
+export const TORN_BOTTOMS = 'rs:torn_robe:6789';
+export const SHOES = 'rs:shoes';
 export const KNIFE = 'rs:knife';
 export const SOLE = 'rs:sole';
 export const STATUETTE = 'rs:statuette:6785';

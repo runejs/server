@@ -654,19 +654,7 @@
     "Sheep Herder, which is not built": ["rs:councillor_halgrive talk-to", "rs:farmer_brumty talk-to"],
     "Shilo Village, which is not built": ["rs:mosol_rei talk-to"],
     "Skippy and the Mogres, which is not built": ["rs:unnamed_2795 talk-to"],
-    "Spirits of the Elid, which is not built": [
-        "rs:awusah_the_mayor talk-to",
-        "rs:genie:3022 talk-to",
-        "rs:ghaslor_the_elder talk-to",
-        "rs:habibah talk-to",
-        "rs:hallak talk-to",
-        "rs:meskhenet talk-to",
-        "rs:nardah_banker talk-to",
-        "rs:nirrie talk-to",
-        "rs:shiratti_the_custodian talk-to",
-        "rs:tirrie talk-to",
-        "rs:zahra talk-to"
-    ],
+    "A banker, who has yet to be given his talk": ["rs:nardah_banker talk-to"],
     "Swan Song, which is not built": [
         "rs:arnold_lydspor talk-to",
         "rs:devin_mendelberg talk-to",
