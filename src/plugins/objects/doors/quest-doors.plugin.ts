@@ -129,8 +129,6 @@ const QUEST_DOORS: QuestDoor[] = [
         refuses: ({ player }) => answers(player, ['rs:garv'], 7, [npc => [Mood.angry, `Oi! Where do you think you're going pal?`]]),
     },
     { objects: [2628], refuses: 'This door seems to be locked...' },
-    // The Grand Tree: the trapdoor among its roots
-    { objects: [2446], refuses: `The trapdoor won't open!` },
     // Tree Gnome Village: General Khazard's stronghold, whose wall the ballista has not struck
     { objects: [2184], refuses: 'The door is locked from the inside.', opens: { from: 'beyond', leaf: 1532 } },
     {

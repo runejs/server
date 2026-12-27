@@ -348,6 +348,20 @@ const onToolOnSpot = ({ player, npc, item }: ItemOnNpcAction) => {
  * rolls are their own, so they shift nothing else in a seeded world.
  */
 const moveRoll = streamOf('fishing-spots');
+
+/**
+ * What is heard at the tile a spot leaves, and from how many tiles away: twice in that tick (OSRS, 361 of 436 moves seen from near by).
+ *
+ * UNVERIFIED (MT-85): that it was so in 2006. The cache has the sound by that name, in the fishing skill's own row (2600 to 2603), but Lost City
+ * 377 has its spots move in silence. A film of the time, with the game's sound, by a fisher whose spot moves off would settle it.
+ */
+const SPLASH = 'rs:sound/fish_swim';
+const SPLASH_HEARD = 5;
+const splashes = ({ position, instance }: Npc): void => {
+    for (let time = 0; time < 2; time++) {
+        activeWorld.playLocationSound(position, instance.instanceId, SPLASH, 1, SPLASH_HEARD, SPLASH_HEARD);
+    }
+};
 const spotNpcs = new Set<Npc>();
 
 const occupied = (tile: Position): boolean => [...spotNpcs].some(other => other.exists && other.position.equals(tile));
@@ -364,6 +378,7 @@ const wander = async (npc: Npc, moves: number[][]): Promise<void> => {
             const to = free[rollBetween(moveRoll, 0, free.length - 1)];
             await npc.tickQueue.requestTicks({ ticks: data.move.delayTicks, pausable: true });
             if (npc.exists && !occupied(to)) {
+                splashes(npc);
                 npc.teleport(to);
             }
         }

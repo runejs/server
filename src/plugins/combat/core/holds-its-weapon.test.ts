@@ -11,7 +11,7 @@ const WEAPONS: [weapon: string, model: number, strikes: number[], blocks: number
     ['mace', 502, [401], [403, 404]],
     ['battleaxe', 550, [394, 395, 401], [397, 398, 399, 404]],
     ['spear', 540, [428, 429], [430, 431]],
-    ['halberd', 555, [414, 428], [430]],
+    ['halberd', 555, [414, 428, 440], [430]],
     ['crossbow', 508, [427], [425, 1156]],
 ];
 

@@ -5,7 +5,7 @@ import { Position } from '@engine/world/position';
 
 describe('an item on the ground as it goes', () => {
     const newPlayer = (name: string) => {
-        const player = { name, outgoingPackets: { removeWorldItem: jest.fn() }, equals: (other: unknown) => other === player };
+        const player = { name, outgoingPackets: { removeWorldItem: jest.fn() }, isSamePerson: (other: unknown) => other === player };
         return player;
     };
     const seenBy = (...players: object[]): WorldInstance => {

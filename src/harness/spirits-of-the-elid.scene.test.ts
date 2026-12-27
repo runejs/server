@@ -87,7 +87,7 @@ describe('Spirits of the Elid', () => {
                 await walker.talk('Awusah the Mayor', [
                     'I am an adventurer in search of quests.',
                     'Any idea how you got this curse?',
-                    'Yes.',
+                    'Ok I will have a look around and see what I can do.',
                 ])
             ).join(' ');
             expect(told).toContain('Our town seems to have come under a curse');

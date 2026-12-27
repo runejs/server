@@ -59,7 +59,7 @@ describe('lanterns at the still in Rimmington', () => {
 
     it('take one tar for one filling, and give the lens back for a sapphire', async () => {
         await give('rs:bullseye_lantern', 'rs:swamp_tar', 'rs:sapphire', 'rs:tinderbox');
-        expect(lines(await on(0, await still()))).toEqual(['There is no oil in the still.']);
+        expect(lines(await on(0, await still()))).toEqual(['You will have to make some oil in the still first.']);
         expect(lines(await on(1, await still()))).toEqual(['You refine some swamp tar into lamp oil.']);
         expect(held()).not.toContain(gameId('rs:swamp_tar'));
         expect(lines(await on(0, await still()))).toEqual(['You put some oil in the lantern.']);

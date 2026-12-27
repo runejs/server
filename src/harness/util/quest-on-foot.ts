@@ -137,6 +137,10 @@ export const questOnFoot = (
             if (npc && !menu) {
                 await play().player.camera('left', 20);
             }
+            // Strolled off so far that no turn of the camera has them in the picture: over to them, as a player goes
+            if (npc && !menu && tries % 8 === 7) {
+                await walk({ x: npc.at.x, y: npc.at.y }).catch(() => undefined);
+            }
             await play().time.advance(2);
         }
         throw new Error(`${name} never came within the player's reach for ${option}, seen from ${at()}.`);

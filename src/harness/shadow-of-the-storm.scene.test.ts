@@ -133,7 +133,7 @@ describe('Shadow of the Storm', () => {
     it(
         'begins with Father Reen, who has found the sword',
         async () => {
-            const talk = await walker.talk('Father Reen', ['Yes.']);
+            const talk = await walker.talk('Father Reen', ["That's me!"]);
             expect(said(talk)).toContain('Now, do you recognise this sword?');
             expect(said(talk)).toContain('Reen hands you a shining silver sword.');
             expect(said(talk)).toContain('You should go to Uzer and find Badden at once.');
