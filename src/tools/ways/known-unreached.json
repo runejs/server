@@ -25,7 +25,6 @@
         "41_48": ["rs:jungle_spider"],
         "41_51 Ardougne Zoo": ["rs:grizzly_bear","rs:unicorn"],
         "42_53": ["object 1281"],
-        "42_76 the temple under Uzer": ["rs:ghost"],
         "43_69 the crystals under Mort Ridge": ["object 4927","object 4928"],
         "43_70 the pools of Mort Ridge's mine": ["object 4932","object 4933"],
         "43_71 walled off in Mort Ridge's mine": ["object 4979","object 4980","rs:rat"],
@@ -64,11 +63,8 @@
     "freeze: Temple Trekking": {
         "32_78": ["rs:zombie:3622"]
     },
-    "freeze: the Games Room": {
-        "34_77 under Burthorpe": ["rs:rachael"]
-    },
     "freeze: the Ranging Guild's tower, and Hemenster's contest": {
-        "41_53 Ranging Guild": ["object 1308","rs:tower_advisor","rs:tower_advisor:685","rs:tower_advisor:686","rs:tower_advisor:687"]
+        "41_53 Ranging Guild": ["object 1308"]
     },
     "freeze: Trouble Brewing and its island": {
         "33_79": ["rs:fever_spider","rs:zombie_pirate","rs:zombie_pirate:2838","rs:zombie_pirate:2839","rs:zombie_pirate:2840","rs:zombie_pirate:2841","rs:zombie_pirate:2842","rs:zombie_swab","rs:zombie_swab:2844","rs:zombie_swab:2845","rs:zombie_swab:2846","rs:zombie_swab:2847","rs:zombie_swab:2848"]
@@ -111,9 +107,6 @@
         "59_47 Mos Le'Harmless's east": ["object 9034","object 9036"],
         "59_147 Mos Le'Harmless's caves": ["rs:cave_horror:4354","rs:cave_horror:4355","rs:cave_horror:4356"]
     },
-    "quest: Clock Tower": {
-        "40_150 the thieves' cave, and the Clock Tower's cellars": ["rs:dungeon_rat:224","rs:rat"]
-    },
     "quest: Creature of Fenkenstrain": {
         "54_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"],
         "55_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"]
@@ -136,7 +129,7 @@
         "42_154 Elemental Workshop": ["rs:air_elemental","rs:earth_elemental","rs:fire_elemental","rs:water_elemental"]
     },
     "quest: Fairytale I - Growing Pains": {
-        "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320","rs:fungi:3345"]
+        "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320"]
     },
     "quest: Fishing Contest": {
         "44_154 under White Wolf Mountain": ["rs:captain_ninto","rs:dwarf:120","rs:holoy"]
@@ -159,7 +152,6 @@
     },
     "quest: Icthlarin's Little Helper": {
         "50_145 under Sophanem": ["object 6552","rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
-        "51_43 Sophanem": ["object 2644","rs:linen_worker","rs:locust","rs:plague_frog"],
         "51_143 under Sophanem": ["rs:mummy:2015","rs:mummy:2016","rs:mummy:2017","rs:mummy:2018","rs:mummy:2019"]
     },
     "quest: In Search of the Myreque": {
@@ -218,8 +210,7 @@
     "quest: Recipe for Disaster": {
         "38_68 the Evil Chicken's lair": ["object 11946","object 11947","object 11948","object 11949","object 11950","object 11951","object 11952","object 11953","object 11954","object 11955","object 11956","object 11963","object 11964","rs:baby_black_dragon","rs:black_dragon"],
         "46_148 the mogres' sea bed": ["rs:crab:3421","rs:crab:3424","rs:mudskipper","rs:mudskipper:3423"],
-        "47_85": ["rs:big_snake"],
-        "48_154 Evil Dave's cellar": ["rs:giant_rat","rs:Giant_rat"]
+        "47_85": ["rs:big_snake"]
     },
     "quest: Regicide": {
         "33_48 Port Tyras": ["rs:trader_crewmember","rs:trader_crewmember:4654"],
