@@ -143,19 +143,24 @@ describe('herblore', () => {
     it.each([
         ['rs:toadflax', 'rs:unfinished_potion:5942', 'rs:yew_roots', 'rs:antidote_plus_4', 68, 155],
         ['rs:irit_leaf', 'rs:unfinished_potion:5951', 'rs:magic_roots', 'rs:antidote_plus_plus_4', 79, 177.5],
-    ])('makes four doses of milk, %s and roots, at the level for it', async (herb, unfinished, roots, potion, level, experience) => {
-        give(id('rs:coconut_milk'), id(herb), id(roots));
-        trainedTo(self(), 'herblore', level - 1);
-        await useOn(id(herb), id('rs:coconut_milk'));
-        expect([count(id(herb)), count(id(unfinished))]).toEqual([1, 0]);
-        trainedTo(self(), 'herblore', level);
-        await useOn(id(herb), id('rs:coconut_milk'));
-        expect(count(id(unfinished))).toBe(1);
-        const before = xp();
-        await useOn(id(roots), id(unfinished));
-        expect([count(id(potion)), count(id(roots)), count(id(unfinished))]).toEqual([1, 0, 0]);
-        expect(xp() - before).toBeCloseTo(experience);
-    });
+        ['rs:cactus_spine', 'rs:unfinished_potion:5936', 'rs:red_spiders_eggs', 'rs:weapon_poison_plus', 73, 165],
+        ['rs:nightshade', 'rs:unfinished_potion:5939', 'rs:poisonivy_berries', 'rs:weapon_poison_plus_plus', 82, 190],
+    ])(
+        'makes of coconut milk, %s and what goes with it, at the level for it,',
+        async (herb, unfinished, roots, potion, level, experience) => {
+            give(id('rs:coconut_milk'), id(herb), id(roots));
+            trainedTo(self(), 'herblore', level - 1);
+            await useOn(id(herb), id('rs:coconut_milk'));
+            expect([count(id(herb)), count(id(unfinished))]).toEqual([1, 0]);
+            trainedTo(self(), 'herblore', level);
+            await useOn(id(herb), id('rs:coconut_milk'));
+            expect(count(id(unfinished))).toBe(1);
+            const before = xp();
+            await useOn(id(roots), id(unfinished));
+            expect([count(id(potion)), count(id(roots)), count(id(unfinished))]).toEqual([1, 0, 0]);
+            expect(xp() - before).toBeCloseTo(experience);
+        },
+    );
 
     it.each([
         ['rs:antidote_plus', 30],
