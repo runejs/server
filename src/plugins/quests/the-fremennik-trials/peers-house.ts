@@ -330,7 +330,7 @@ const studies =
     };
 
 /** The mural's window: its middle, and the eight disks round it, the last two of which it lacks at first. */
-const MURAL = { widgetId: 376, middle: 1, disks: [9, 10, 11, 12, 13, 14, 15, 16] } as const;
+const MURAL = { widgetId: 376, middle: 0, disks: [8, 9, 10, 11, 12, 13, 14, 15] } as const;
 const DISK_THERE = { item: 'rs:red_disk', size: 116 } as const;
 const DISK_MISSING = { item: 'rs:red_disk:3716', size: 116 } as const;
 const MIDDLE_MISSING = { item: 'rs:unnamed_3717', size: 10 } as const;

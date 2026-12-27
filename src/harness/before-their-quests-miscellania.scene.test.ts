@@ -116,6 +116,9 @@ describe('the two islands to a new Fremennik', () => {
         async () => {
             const { thieving } = self().skills;
             self().skills.setExp('thieving', self().skills.getExpForLevel(99));
+            // Nobody to see it
+            scene.world.npcList.forEach(npc => npc?.key.startsWith('rs:skraeling') && npc.despawn());
+            scene.world.npcList.find(npc => npc?.key === 'rs:greengrocer:1394')!.despawn();
             await put(2517, 3863);
             const before = thieving.exp;
             await walker.use('Veg stall', 'Steal-from', { near: { x: 2517, y: 3862 } });
@@ -142,14 +145,8 @@ describe('the two islands to a new Fremennik', () => {
             self().giveItem('rs:lobster_pot');
             await put(2579, 3847);
             const before = walker.chat.length;
-            const spot = (await player.look(8)).entities.find(
-                ({ type, name, options }) => type === 'npc' && name === 'Fishing spot' && options.includes('Cage'),
-            )!;
-            await player.click(spot.ref, 'Cage');
             const GIVEN = 'You catch a lobster and give it to Fisherman Frodi.';
-            for (let waited = 0; waited < 120 && !walker.chat.slice(before).includes(GIVEN); waited++) {
-                await time.advance(1);
-            }
+            await walker.useNpc('Fishing spot', 'Cage', { near: { x: 2576, y: 3850 } });
             expect(walker.chat.slice(before)).toContain(GIVEN);
             expect(walker.count('rs:raw_lobster')).toBe(0);
         },

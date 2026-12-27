@@ -14,7 +14,8 @@ import { SWENSEN } from './swensen';
  * The maze under Swensen's house, of eight rooms: one portal in each of seven leads on, every other to one of twenty places by chance, and by
  * the ropes one is out of it. viking_hallifred.rs2.
  */
-const HEARS = 5;
+/** As far as he strolls from where any of the ways out sets one down: Lost City looks five tiles for him, and has nobody hear of it from farther. */
+const HEARS = 9;
 const at = (x: number, y: number): Position => new Position(x, y, 0);
 const IN_THE_MAZE = at(2631, 10004);
 const UP_THE_LADDER = at(2644, 3658);
