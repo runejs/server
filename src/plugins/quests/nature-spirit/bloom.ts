@@ -12,7 +12,7 @@ import { FUNGUS, PEAR, STEM, Stage, USED_SPELL, isInSwamp, stageOf, stepsOn } fr
 /**
  * The swamp made to blossom, with Filliman's scroll and with the blessed sickle: quest_druidspirit.rs2; the sickle's as recorded too (OSRS 1638
  * t4252, 1698 t7908 to 7986: the movement ten cycles on, the light over the player and the sound; a tick later all eight tiles about them, what
- * blossoms, and the prayer it takes).
+ * blossoms with a sound for each, and the prayer it takes).
  */
 export const LOG = { bare: 3508, blossoming: 3509 } as const;
 export const BRANCH = { bare: 3510, blossoming: 3511 } as const;
@@ -26,7 +26,8 @@ const Sound = {
     pears: 'rs:sound/bloom_pears',
     pick: 'rs:sound/pick',
 } as const;
-const SOUND_DELAY = 30;
+/** How often each is played, and at once: 1638 t4252 and t4253, and 17 and 18 of them in all recordings. */
+const PLAYS = { cast: 35, blossom: 30 };
 const SPELL = { movement: { id: 811, delay: 30 }, light: { height: 30, delay: 46 }, on: [LOG] };
 const SICKLE = { movement: { id: 1100, delay: 10 }, light: { height: 150, delay: 15 }, on: [LOG, BRANCH, BUSH] };
 const OVER_PLAYER = { id: 264, height: 200, delay: 30 };
@@ -56,13 +57,12 @@ const blossoms = (
                 const { object } = activeWorld.findObjectAtLocation(player, kind.bare, at);
                 if (object && (!isAny || random() < 0.5)) {
                     isAny = true;
-                    player.playSound(kind === LOG ? Sound.mushroom : Sound.pears, 1, SOUND_DELAY);
+                    player.playSound(kind === LOG ? Sound.mushroom : Sound.pears, PLAYS.blossom);
                     void showStage(instance, object, kind.blossoming, BLOSSOMS_FOR);
                 }
             }
         }
     }
-    player.playSound(Sound.cast, 1, SOUND_DELAY);
     return isAny;
 };
 
@@ -81,6 +81,7 @@ export const castsScroll = async ({ player, itemId, itemSlot }: ItemInteractionA
         return;
     }
     player.playAnimation(SPELL.movement);
+    player.playSound(Sound.cast, PLAYS.cast);
     if (!blossoms(player, SPELL.on, SPELL.light)) {
         player.sendMessage('There is no suitable material to be affected in this area.');
         return;
@@ -101,6 +102,7 @@ export const castsSickle = async ({ player }: ItemInteractionAction): Promise<vo
         return;
     }
     player.playAnimation(SICKLE.movement);
+    player.playSound(Sound.cast, PLAYS.cast);
     player.playGraphics(OVER_PLAYER);
     if (!(await waitsThere(player, 0))) {
         return;

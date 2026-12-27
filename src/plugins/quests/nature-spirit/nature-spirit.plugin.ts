@@ -42,7 +42,11 @@ export default {
             journalHandler: SPIRIT_JOURNAL,
             varps: spiritVarps,
             onComplete: {
-                /** Word for word salmoneus.net's picture, kept 5 February 2007. */
+                /**
+                 * Word for word salmoneus.net's picture, kept 5 February 2007.
+                 *
+                 * UNVERIFIED (CQ-113): its jingle, the first of the three that quests have: no recording or film with sound has this one's end.
+                 */
                 questCompleteWidget: {
                     title: 'You have completed the Nature Spirit Quest!',
                     rewardText: ['3000 Crafting XP', '2000 Hitpoints XP', '2000 Defence XP'],

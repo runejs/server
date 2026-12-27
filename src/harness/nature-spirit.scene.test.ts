@@ -278,7 +278,7 @@ describe('Nature Spirit', () => {
                 await walker.step(3);
                 const [cast] = ticksOf(journal, 'gesture', 1100).slice(-1);
                 expect(ticksOf(journal, 'graphic', 264).slice(-1)).toEqual([cast]);
-                expect(ticksOf(journal, 'sound', Sound.cast).slice(-1)).toEqual([cast + 1]);
+                expect(ticksOf(journal, 'sound', Sound.cast).slice(-1)).toEqual([cast]);
                 expect(walker.me.skills.prayer.level).toBeLessThan(50);
                 expect(walker.me.skills.prayer.level).toBeGreaterThanOrEqual(43);
                 await walker.use(3513, 'Pick').catch(() => undefined);
