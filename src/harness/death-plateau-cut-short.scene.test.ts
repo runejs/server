@@ -249,6 +249,14 @@ describe('Death Plateau, cut short', () => {
                 await lays(ball, stones[index]);
             }
             expect(at()[0]).toBe(Stage.hasIou);
+
+            // They lie there for whoever laid them, also once they have been away: the last one opens it
+            set(Stage.hasCombination);
+            const [last] = balls;
+            carries([last]);
+            await leavesAndComesBack();
+            await lays(last, stones[0]);
+            expect(at()[0]).toBe(Stage.unlockedDoor);
         },
         PLAY,
     );

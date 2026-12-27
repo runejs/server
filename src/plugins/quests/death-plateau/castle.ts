@@ -70,7 +70,7 @@ const BALLS_LIE = 1000;
 const lies = (player: Player, itemKey: string, [x, y]: [number, number]): boolean =>
     player.instance
         .getTileModifications(new Position(x, y, 0))
-        .mods.worldItems.some(({ itemId, owner, removed }) => itemId === gameId(itemKey) && !removed && (!owner || owner === player));
+        .mods.worldItems.some(({ itemId, owner, removed }) => itemId === gameId(itemKey) && !removed && (!owner || owner.equals(player)));
 
 export const placesBall: itemOnObjectActionHandler = ({ player, object, item }) => {
     const ball = Object.keys(ORDER).find(key => gameId(key) === item.itemId);
