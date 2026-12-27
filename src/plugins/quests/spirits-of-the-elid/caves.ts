@@ -70,7 +70,7 @@ export const ropeOnRoot = async ({ player }: ItemOnObjectAction): Promise<void> 
         return;
     }
     await onObstacle(player, async () => {
-        await walkOverTo(player, BY_THE_ROOT.x, BY_THE_ROOT.y);
+        await walkOverTo(player, BY_THE_ROOT);
         await climbsIn(player);
     });
 };
