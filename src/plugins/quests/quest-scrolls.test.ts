@@ -38,6 +38,13 @@ const SCROLLS: { [questId: string]: string[] } = {
         '2,175 Thieving XP',
     ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
+    // Kept 30 March 2007
+    'rs:tree_gnome_village': [
+        'You have completed the Tree Gnome Village Quest!',
+        '2 Quest Points',
+        '11,450 Attack XP',
+        'Gnome Amulet of Protection',
+    ],
     // Kept 4 February 2007
     'rs:the_grand_tree': [
         'You have completed the Grand Tree Quest!',

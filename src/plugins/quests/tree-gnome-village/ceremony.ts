@@ -34,7 +34,8 @@ const TREE = { id: 1294, at: new Position(2543, 3168, 0), holdsOrbs: 333, stirs:
 const TICKS_TO_TREE = 3;
 const TICKS_TO_WORDS = 4;
 
-const CAMERA = { x: 2532, y: 3170, height: 1430 };
+/** Fitted to twelve points of the picture, within two pixels or three: six people's feet, four corners of the fence and two lamps. */
+const CAMERA = { x: 2534, y: 3170, height: 1140 };
 const LOOKS_AT = { x: 2545, y: 3170, height: 0 };
 const SWINGS: CameraSpeed = { base: 5, scale: 10 };
 
