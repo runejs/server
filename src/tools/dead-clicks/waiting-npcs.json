@@ -19,12 +19,6 @@
         "rs:unnamed_1876 trade"
     ],
     "OSRS has \"Nothing interesting happens.\" here too: he sells camels in The Feud only": ["rs:ali_the_camel_man trade"],
-    "Sheep Herder, which is not built (rune-js-quests)": [
-        "rs:unnamed_292 prod",
-        "rs:unnamed_293 prod",
-        "rs:unnamed_294 prod",
-        "rs:unnamed_295 prod"
-    ],
     "Castle Wars, which is not built": ["rs:lanthus trade-with"],
     "The Wise Old Man's small tasks, which are not built: the thing under his bed": ["rs:bed kick"],
     "Fishing Contest, which is not built": [

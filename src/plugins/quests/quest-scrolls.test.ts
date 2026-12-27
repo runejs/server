@@ -85,6 +85,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:rune_mysteries': ['You have completed the Rune Mysteries Quest!', '1 Quest Point', 'Runecrafting skill', 'Air talisman'],
     // Kept 8 November 2007
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
+    // UNVERIFIED (MF-194): Lost City's; salmoneus.net's picture of it, kept on 13 February 2007, has not been looked at
+    'rs:sheep_herder': ['You have completed the Sheep Herder Quest!', '4 Quest Points', '3,100 Coins'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
     // Kept 27 October 2007
@@ -144,6 +146,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:scorpion_catcher': 260,
     'rs:shades_of_mortton': 260,
     'rs:shadow_of_the_storm': 260,
+    'rs:sheep_herder': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:tai_bwo_wannai_trio': 260,
@@ -190,6 +193,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
+        // UNVERIFIED (MF-194): nobody has heard it
+        'rs:sheep_herder',
         // UNVERIFIED (CQ-117): nobody has heard it
         'rs:temple_of_ikov',
         'rs:the_golem',
