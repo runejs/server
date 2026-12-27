@@ -57,8 +57,8 @@ const jumpAcross = async ({ player, object }: ObjectInteractionAction): Promise<
 
 /** The broken bridge, edged along westward as recorded (cap90 t4543 to t4553), and eastward as its mirror. */
 const BRIDGE = { west: 4615, east: 4616 };
-/** As the client counts it, in whole points (55,160 to 55,166). */
-const BRIDGE_XP = 6;
+/** The recorded player had 6 (55,160 to 55,166), in a League that gives twelve times the ordinary. */
+const BRIDGE_XP = 0.5;
 const WESTWARD = { stance: scriptedStance(755, 754, 755), out: 758 };
 const EASTWARD = { stance: scriptedStance(757, 756, 757), out: 759 };
 const crossBridge = async ({ player, object }: ObjectInteractionAction): Promise<void> => {

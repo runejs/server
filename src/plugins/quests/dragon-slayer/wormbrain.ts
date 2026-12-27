@@ -26,7 +26,8 @@ import {
  * reason to (not looking for the pieces, not told of the goblin by Oziach, or holding his piece already).
  */
 
-// UNVERIFIED (CQ-49): his talk, OSRS's with other faces by Lost City. The 10,000 coins are in every guide of 2005 and 2006. A film
+// UNVERIFIED (CQ-49): his talk, OSRS's (recording 323, t4667 to 4672) with the goblin's own faces: Old School's human ones are for a head it
+// has made anew, and ours is still the goblin of 2006. The 10,000 coins are in every guide of 2005 and 2006. A film
 // of the talk would settle it.
 type Label = 'inFor' | 'zoo' | 'map' | 'forgetIt' | 'kill' | 'pay' | 'acceptPay' | 'story' | 'start';
 

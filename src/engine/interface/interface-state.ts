@@ -21,7 +21,8 @@ export type TabType =
 
 export type GameInterfaceSlot = 'full' | 'screen' | 'chatbox' | 'tabarea';
 
-export const tabIndex: { [key: string]: number } = {
+/** The side tabs by the client's own numbers, as `defaultPlayerTabWidgets` fills them: the seventh is an empty place. */
+export const tabIndex = {
     combat: 0,
     skills: 1,
     quests: 2,
@@ -32,8 +33,8 @@ export const tabIndex: { [key: string]: number } = {
     friends: 8,
     ignores: 9,
     logout: 10,
-    emotes: 11,
-    settings: 12,
+    settings: 11,
+    emotes: 12,
     music: 13,
 };
 

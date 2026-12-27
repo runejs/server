@@ -71,6 +71,44 @@ describe('what a blow does as it lands', () => {
     });
 });
 
+/** Whom content is told of as a monster is brought to nothing: a quest's foe counts for them, spares them, or is whole again. */
+describe('whose a defeat is', () => {
+    const called = (username: string) => Object.assign(createCombatActor('player').actor, { username });
+    const beater = async (...blows: (Pick<PendingHit, 'source'> & { kind?: PendingHit['kind'] })[]) => {
+        const monster = createCombatActor('npc', 'rs:goblin').actor;
+        monster.skills.setLevel('hitpoints', 2 * blows.length);
+        Object.assign(combatStateOf(monster), { maxHitpoints: 100 });
+        for (const { source, kind = 'hit' } of blows) {
+            await land(monster, { source, damage: 2, kind, delay: 0 });
+        }
+        const [[, { killer }]] = (monster.actionPipeline.call as jest.Mock).mock.calls.filter(([event]) => event === 'npc_defeat');
+        return (killer as { username: string } | null)?.username ?? null;
+    };
+    const [one, other] = [called('one'), called('other')];
+
+    it("is the striker's", async () => {
+        expect(await beater({ source: one }, { source: one }, { source: other })).toBe('other');
+    });
+
+    it('is of whoever struck last where poison or a ring of recoil ends it', async () => {
+        expect(await beater({ source: one }, { source: null, kind: 'poison' })).toBe('one');
+        expect(await beater({ source: one }, { source: one }, { source: other }, { source: null })).toBe('other');
+    });
+
+    it('is of whom it fights when nobody has struck it at all', async () => {
+        const monster = createCombatActor('npc', 'rs:goblin').actor;
+        monster.skills.setLevel('hitpoints', 2);
+        combatStateOf(monster).target = one;
+        await land(monster, { source: null, damage: 2, kind: 'hit', delay: 0 });
+        expect((monster.actionPipeline.call as jest.Mock).mock.calls.find(([event]) => event === 'npc_defeat')?.[1].killer).toBe(one);
+        expect(await beater({ source: null })).toBeNull();
+    });
+
+    it("is nobody's when the striker has left the world with the shot in the air", async () => {
+        expect(await beater({ source: Object.assign(called('gone'), { hasLeft: true }) })).toBeNull();
+    });
+});
+
 describe("damage that is nobody's", () => {
     const toldOf = async (options: DamageOptions) => {
         const player = createCombatActor('player');
