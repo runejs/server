@@ -19,6 +19,7 @@ const MIDDLE = 2649;
 const LAVA_SPLASH = 69;
 const SPLASH_DELAY = 46;
 const LAVA = new Position(MIDDLE, 9827, 0);
+const LEDGE = new Position(2648, 9826, 0);
 const HISS = 'rs:sound/lava_bridge';
 /** human_walk_logbalance_stumble. */
 const TOTTERS = 764;
@@ -46,7 +47,7 @@ const givesWay = async (player: Player): Promise<void> => {
     if (isDying(player)) {
         return;
     }
-    player.teleport(new Position(LAVA.x - 1, LAVA.y - 1, LAVA.level));
+    player.teleport(LEDGE.copy());
     await pDelay(0);
     player.sendMessage('Good thing that lava was shallow!');
 };
