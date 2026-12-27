@@ -23,7 +23,7 @@ import { keyOnGate, openGate, searchKeyCrate, talkToGolrie } from './golrie';
 import { talkToHadley } from './hadley';
 import { talkToHudon } from './hudon';
 import { WATERFALL_JOURNAL } from './journal';
-import { boardRaft, climbTree, getInBarrel, openLedgeDoor, ropeOnRock, ropeOnTree, swimToRock } from './river';
+import { boardRaft, climbTree, getInBarrel, openLedgeDoor, ropeOnRock, ropeOnTree, swimFromTheBank, swimToRock } from './river';
 import { AMULET, BOOK, FALLS_KEY, GOLRIES_KEY, PEBBLE, QUEST_ID, ROPE, URN, fallsVarps } from './stages';
 import { openChest, pebbleOnTombstone, readTombstone, searchChest, searchCoffin, shutChest } from './tomb';
 
@@ -46,6 +46,7 @@ const Thing = {
     chest: 1994,
     openChest: 1995,
     rock: 1996,
+    bank: 10283,
     fallsCrate: 1999,
     wayOut: 2000,
     fallsDoor: 2002,
@@ -114,6 +115,7 @@ export default {
         // The river
         click(Thing.raft, 'board', boardRaft),
         click(Thing.rock, 'swim to', swimToRock, { approachRange: FROM_AFAR }),
+        click(Thing.bank, 'swim', swimFromTheBank),
         useOn(Thing.rock, ROPE, ropeOnRock, { approachRange: FROM_AFAR }),
         click(Thing.tree, 'climb', climbTree, { scriptArriveDelay: true }),
         useOn(Thing.tree, ROPE, ropeOnTree),

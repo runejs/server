@@ -29,8 +29,8 @@
     },
     {
         "npc": "rs:ogre_trader:875",
-        "spawn_x": 2506,
-        "spawn_y": 3021,
+        "spawn_x": 2513,
+        "spawn_y": 3034,
         "movement_radius": 2,
         "face": "SOUTH"
     },

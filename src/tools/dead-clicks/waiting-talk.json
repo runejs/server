@@ -400,7 +400,6 @@
         "rs:jailer talk-to"
     ],
     "Observatory Quest, which is not built": ["rs:goblin_guard talk-to"],
-    "Pest Control, which is not built": ["rs:squire:3796 talk-to", "rs:squire:3798 talk-to", "rs:squire:3799 talk-to"],
     "Plague City, which is not built": [
         "rs:bravek talk-to",
         "rs:edmond talk-to",
