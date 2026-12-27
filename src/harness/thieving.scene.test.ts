@@ -397,8 +397,9 @@ describe('thieving', () => {
         const leaf: { open?: number; shut?: number } = {};
         const ofLeaf = (spy: jest.SpyInstance) => spy.mock.calls.some(([object]) => object.objectId === 9566);
         const watch = scene.world.tickComplete.subscribe(() => {
-            leaf.open ??= ofLeaf(set) ? now() : undefined;
-            leaf.shut ??= ofLeaf(taken) ? now() : undefined;
+            // The clock has gone on by then: what was done in this tick was done in the one before it
+            leaf.open ??= ofLeaf(set) ? now() - 1 : undefined;
+            leaf.shut ??= ofLeaf(taken) ? now() - 1 : undefined;
         });
         await clickObject(9565, 3014, 3182, 'Pick-lock');
         for (let tick = 0; tick < 300 && self().position.y === 3181; tick++) {
