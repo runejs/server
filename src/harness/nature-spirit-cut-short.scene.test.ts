@@ -80,6 +80,7 @@ describe('Nature Spirit, cut short', () => {
         expect(done()).toBe(true);
     };
     const isHeld = () => hero.stands().held;
+    const isTalking = () => !!hero.player.interfaceState.widgetOpen('chatbox');
     const isHeldOrDone = () => isHeld() || stage() === Stage.stonesWorked;
     const leavesAndComesBack = async () => {
         await hero.isTakenOut();
@@ -197,7 +198,7 @@ describe('Nature Spirit, cut short', () => {
             update(hero.player, { onNatureStone: true, onSpiritStone: true });
             await put(BEFORE_THE_GROTTO);
             await enters();
-            await talksUntil(() => !hero.player.interfaceState.widgetOpen('chatbox') && stage() === Stage.shownFungus, ['Ok, thanks.']);
+            await until(isTalking);
             await put(FAITH);
             await hero.clicks('Talk-to', named(/filliman/i, 'Talk-to'));
             await talksUntil(isHeldOrDone, [PUZZLE]);
@@ -206,7 +207,7 @@ describe('Nature Spirit, cut short', () => {
             if (stage() === Stage.shownFungus) {
                 await put(BEFORE_THE_GROTTO);
                 await enters();
-                await time.advance(2);
+                await until(isTalking);
                 await put(FAITH);
                 await hero.clicks('Talk-to', named(/filliman/i, 'Talk-to'));
                 await talksUntil(() => stage() === Stage.stonesWorked, [PUZZLE]);
@@ -299,6 +300,7 @@ describe('Nature Spirit, cut short', () => {
             await time.advance(2);
             dealDamage(ghast, { damage: 60, source: them() });
             await until(() => !ghast.exists, 20);
+            // Nobody's: Lost City wants both of one and the same
             expect([stage(), stage(them())]).toEqual([Stage.filledPouch, Stage.filledPouch]);
 
             const another = await scene.world.spawnNpc('rs:ghast', new Position(3426, 3338, 0), 'SOUTH', 0, null, { respawn: false });

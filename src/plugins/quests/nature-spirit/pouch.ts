@@ -7,7 +7,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { type AttackRule } from '@plugins/combat/core/attack-rules';
-import { combatStateOf, topDamageDealer } from '@plugins/combat/core/combat-state';
+import { isUnsuspecting } from '@plugins/combat/core/combat-state';
 import { asItFalls } from '@plugins/combat/core/death';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { EMPTY_POUCH, FILLED_POUCH, FUNGUS, ONE_GHAST, PEAR, STEM, Stage, isDone, stageOf, stepsOn } from './stages';
@@ -73,7 +73,8 @@ const COUNTED: Record<number, string> = {
  */
 export const ghastFalls = (action: NpcDyingAction): void => {
     const { npc, killer } = action;
-    if (!killer || !isPlayer(killer) || topDamageDealer(combatStateOf(npc)) !== killer) {
+    // The killer is who did the most; and somebody else may have struck it last
+    if (!killer || !isPlayer(killer) || isUnsuspecting(npc, killer)) {
         return;
     }
     asItFalls(action, () => {
