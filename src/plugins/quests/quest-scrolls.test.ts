@@ -156,6 +156,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:monks_friend': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
+    'rs:tree_gnome_village': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
