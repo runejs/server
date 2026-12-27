@@ -73,7 +73,7 @@
         "npc: Greetings. What wisdom do you seek?": ["neutral", "1757 t16849"]
     },
     "minigames/pyramid-plunder/game.ts": {
-        "npc: You've had your five minutes of plundering. Now be off with you!": ["neutral", "549 t1555"]
+        "npc: You've had your five minutes of plundering. Now be off with you!": ["neutral", "545 t8787"]
     },
     "minigames/pyramid-plunder/talk.ts": {
         "npc: You shouldn't have that thing in the first place, thief!": ["angry", "552 t12190"],
@@ -96,6 +96,37 @@
         "player: Yes, show me the money.": ["happy", "1788 t5800"],
         "npc: You wanna sell that mate?": ["happy", "1788 t5797"],
         "npc: Cheers mate!": ["happy", "1788 t5801"]
+    },
+    "minigames/treasure-trails/tools.plugin.ts": {
+        "npc: You have to walk to the correct spot, so that your coordinates are exactly the same as the values written on the clue scroll.": [
+            "neutral",
+            "2597 t2453"
+        ],
+        "player: Can you teach me to solve treasure trail clues?": ["quiz", "2597 t2450"],
+        "player: Thanks, I'll see you later.": ["confused", "2597 t2460"],
+        "npc: Welcome back! How can I help you today?": ["happy", "2597 t2449"],
+        "player: Ahoy there!": ["happy", "2597 t2583"],
+        "npc: Ahoy!": ["happy", "2597 t2585"],
+        "player: I'm trying to learn how to be a navigator.": ["neutral", "2597 t2586"],
+        "npc: Well, you've come to the right place, m'hearty! What do you need to know?": ["happy", "2597 t2587"],
+        "player: The professor said that I need to have a sextant. Do you know where I can get one?": ["neutral", "2597 t2588"],
+        "npc: Hmm. I used to use a sextant when I was a young fella.": ["neutral", "2597 t2589"],
+        "player: Do you still have it?": ["neutral", "2597 t2590"],
+        "npc: Aye.": ["neutral", "2597 t2591"],
+        "player: Could I have it?": ["neutral", "2597 t2592"],
+        "player: Don't you still need it?": ["confused", "2597 t2606"],
+        "npc: I can tell from the taste of the sea spray where I am, m'hearty!": ["happy", "2597 t2614"],
+        "player: Wow!": ["happy", "2597 t2617"],
+        "player: Hello.": ["happy", "2597 t2736"],
+        "npc: Hello, traveller, how can I help?": ["happy", "2597 t2737"],
+        "npc: I don't know if I can help you there.": ["sad", "2597 t2739"],
+        "player: The professor from the Observatory says that I need a watch.": ["neutral", "2597 t2740"],
+        "npc: Ah, that I can help you with. I've been tinkering with this new idea of a watch and made a few. The problem is the villagers don't see the point as they have the Clock Tower!": [
+            "neutral",
+            "2597 t2741"
+        ],
+        "player: Can I have one?": ["neutral", "2597 t2742"],
+        "npc: You can have this one! It's the display model.": ["happy", "2597 t2743"]
     },
     "minigames/warriors-guild/catapult.ts": {
         "npc: Watch out! You'll need to equip the shield as soon as you're on the target spot else you could get hit! Speak to me to get one, and make sure both your hands are free to equip it.": [
@@ -125,8 +156,76 @@
         ],
         "npc: I don't have time to talk right now! Ali Morrisane is paying me to hand out these flyers.": ["neutral", "3172 t786"]
     },
+    "npcs/al-kharid/shantay.plugin.ts": {
+        "player: I'll pay the fine.": ["neutral", "323 t2986"],
+        "npc: Okay then..., you'll need access to your bank.": ["neutral", "323 t2987"],
+        "player: No thanks, you're not having my money.": ["neutral", "323 t2495"],
+        "npc: Very well, I grow tired of you, you'll be taken to a new jail in Port Sarim.": ["neutral", "323 t3211"],
+        "npc: You have a choice. You can either pay five gold pieces or... You can be transported to a maximum security prison in Port Sarim.": [
+            "neutral",
+            "323 t2498"
+        ],
+        "npc: Will you pay the five gold pieces?": ["neutral", "323 t2503"],
+        "player: Yes, okay.": ["neutral", "323 t1790"],
+        "npc: Good, I see that you have come to your senses.": ["neutral", "323 t1791"],
+        "npc: You don't have that kind of cash on you I see.": ["neutral", "323 t2808"],
+        "npc: But perhaps you have some in your bank? Or would you prefer the maximum security prison in Port Sarim.": [
+            "neutral",
+            "323 t2811"
+        ],
+        "npc: Which is it going to be?": ["neutral", "323 t3206"],
+        "npc: Great Effendi, now please try to keep the peace.": ["neutral", "323 t1793"],
+        "player: I am definitely an outlaw, prepare to die!": ["neutral", "323 t1604"],
+        "npc: Ha, very funny.....": ["neutral", "323 t1605"],
+        "player: What is this place?": ["neutral", "323 t873"],
+        "npc: This is the pass of Shantay. I guard this area with my men. I am responsible for keeping this pass open and repaired.": [
+            "neutral",
+            "323 t874"
+        ],
+        "npc: My men and I prevent outlaws from getting out of the desert. And we stop the inexperienced from a dry death in the sands. Which would you say you were?": [
+            "neutral",
+            "323 t875"
+        ],
+        "player: I am a little inexperienced.": ["neutral", "323 t1444"],
+        "npc: Can I recommend that you purchase a full waterskin and a knife! These items will no doubt save your life. A waterskin will keep water from evaporating in the desert.": [
+            "neutral",
+            "323 t1445"
+        ],
+        "npc: And a keen woodsman with a knife can extract the juice from a cactus. Before you go into the desert, it's advisable to wear desert clothes. It's very hot in the desert and you'll surely cook if you wear armour.": [
+            "neutral",
+            "323 t1446"
+        ],
+        "npc: To keep the pass bandit free, we charge a small toll of five gold pieces. You can buy a desert pass from me, just ask me to open the shop. You can also use our free banking services by clicking on the chest.": [
+            "neutral",
+            "323 t1447"
+        ],
+        "player: Er, neither, I'm an adventurer.": ["neutral", "323 t1081"],
+        "npc: Great, I have just the thing for the desert adventurer. I sell desert clothes which will keep you cool in the heat of the desert. I also sell waterskins so that you won't die in the desert.": [
+            "neutral",
+            "323 t1082"
+        ],
+        "npc: A waterskin and a knife help you survive from the juice of a cactus. Use the chest to store your items, we'll take them to the bank. It's hot in the desert, you'll bake in all that armour.": [
+            "neutral",
+            "323 t1083"
+        ],
+        "npc: To keep the pass open we ask for 5 gold pieces. And we give you a Shantay Pass, just ask to see what I sell to buy one.": [
+            "neutral",
+            "323 t1084"
+        ],
+        "player: Why do I have to pay to go into the desert?": ["neutral", "323 t1286"],
+        "npc: Effendi, you insult me! I am not interested in making a profit from you! I merely seek to cover my expenses in keeping this pass open.": [
+            "neutral",
+            "323 t1290"
+        ],
+        "npc: There is repair work to carry out and also the men's wages to consider. For the paltry sum of 5 Gold pieces, I think we offer a great service.": [
+            "neutral",
+            "323 t1295"
+        ],
+        "player: Can I see what you have to sell please?": ["neutral", "323 t821"],
+        "npc: Absolutely Effendi!": ["neutral", "323 t822"]
+    },
     "npcs/ardougne/shopkeeper-talk.plugin.ts": {
-        "player: No thanks.": ["neutral", "3216 t2106"]
+        "player: No thanks.": ["neutral", "424 t17332"]
     },
     "npcs/barbarian-village/litara.plugin.ts": {
         "npc: Hello there. You look lost, are you okay?": ["happy", "1858 t29021"]
@@ -140,6 +239,34 @@
             "3211 t269"
         ],
         "npc: And make sure you tidy up after yourself!": ["angry", "3211 t271"]
+    },
+    "npcs/before-their-quests/a-fairy-tale.plugin.ts": {
+        "npc: Hmm, interesting, there appears to be a human trying to talk to me. Is it aware that cows can't talk I wonder? Maybe if I just ignore it, it might go away.": [
+            "neutral",
+            "424 t12506"
+        ],
+        "npc: 'Ello, sugar. I'm afraid I can't gossip right now, I've got a cake in the oven.": ["happy", "424 t17578"]
+    },
+    "npcs/before-their-quests/dig-site.plugin.ts": {
+        "player: Hello.": ["neutral", "328 t1588"]
+    },
+    "npcs/before-their-quests/ghosts-ahoy.plugin.ts": {
+        "npc: Woooo wooo wooooo woooo": ["neutral", "1846 t6271"],
+        "player: Hi there. Why do you still bother having ships here? I mean - you're dead, what use are they to you?": [
+            "quiz",
+            "1846 t6275"
+        ],
+        "npc: We keep ships because we still need trade in Phasmatys. Every trader that comes to Phasmatys is made to worship the Ectofuntus, so that the Ectopower doesn't run out.": [
+            "neutral",
+            "1846 t6277"
+        ]
+    },
+    "npcs/before-their-quests/merlins-crystal.plugin.ts": {
+        "player: Who are you?": ["neutral", "3249 t1230"],
+        "player: Good day.": ["neutral", "3249 t1268"]
+    },
+    "npcs/before-their-quests/one-small-favour.plugin.ts": {
+        "npc: You looking at me? I don't see nobody else here!": ["angry", "3241 t7923"]
     },
     "npcs/burthorpe/rogues-den-people.plugin.ts": {
         "npc: You know it's sometimes funny how things work out, I lose some gold but find an item, or I lose an item and find some gold... no-one ever knows what's gone where ya know.": [
@@ -180,8 +307,12 @@
         ],
         "npc: Excellent! Wear that cape with pride my friend.": ["happy", "3129 t1408"]
     },
+    "npcs/desert/ali-the-dyer.plugin.ts": {
+        "player: I don't think I have all the ingredients yet.": ["confused", "3198 t2955"],
+        "player: Can you make dyes for me please?": ["quiz", "1694 t1364"]
+    },
     "npcs/desert/shopkeeper-talk.plugin.ts": {
-        "player: No thanks.": ["neutral", "3216 t2106"],
+        "player: No thanks.": ["neutral", "424 t17332"],
         "player: Hello.": ["neutral", "331 t6414"],
         "npc: What can I do for you?": ["quiz", "331 t6524"],
         "player: What do you have for sale?": ["quiz", "331 t6526"],
@@ -334,6 +465,9 @@
             "465 t10388"
         ]
     },
+    "npcs/fremennik/shopkeeper-talk.plugin.ts": {
+        "player: No thanks.": ["neutral", "2972 t3128"]
+    },
     "npcs/gnome-stronghold/restaurant-folk.plugin.ts": {
         "player: Hello, what are you doing here, so far from home?": ["quiz", "3250 t9368"],
         "npc: I'm enjoyn' the local hoschpitalieee. hee hee.": ["happy", "3250 t9369"],
@@ -359,12 +493,37 @@
         "player: Yes, please.": ["neutral", "3131 t7328"],
         "player: No, thanks.": ["neutral", "3131 t7264"]
     },
+    "npcs/karamja/jiminua.plugin.ts": {
+        "player: Yes please. What are you selling?": ["happy", "2972 t3147"],
+        "player: No thanks.": ["neutral", "2972 t3128"]
+    },
     "npcs/karamja/saniboch.plugin.ts": {
         "player: Can I go through that door please?": ["quiz", "1102 t171"],
         "npc: Most certainly, but I must charge you the sum of 875 coins first.": ["neutral", "1102 t172"]
     },
     "npcs/later-shops/shopkeeper-talk.plugin.ts": {
         "npc: Do you want to buy some garden plants?": ["happy", "3150 t8092"],
+        "player: No thanks.": ["neutral", "3187 t2397"],
+        "npc: Yeah, you stay out of trouble.": ["neutral", "3187 t2398"],
+        "player: What have you got?": ["quiz", "3187 t1958"],
+        "npc: But if you're after something a bit fancier, a bit more sophisticated, there's the bone crossbow and dagger.": [
+            "neutral",
+            "3187 t1960"
+        ],
+        "npc: These are specially good for getting your prey unawares, but you're not going to get the best out of them unless you've been taught the special technique.": [
+            "neutral",
+            "3187 t1961"
+        ],
+        "npc: So, you interested?": ["quiz", "3187 t1962"],
+        "player: What is this special technique?": ["quiz", "3187 t2157"],
+        "npc: Special aiming technique. If you hit an enemy with it their defence will get weaker so you can hit them again!": [
+            "neutral",
+            "3187 t2158"
+        ],
+        "player: Why are you whispering?": ["quiz", "3187 t2429"],
+        "player: Why not?": ["quiz", "3187 t2431"],
+        "npc: Isn't it like that where you come from?": ["quiz", "3187 t2433"],
+        "player: No, on the surface weapon-making is considered a noble profession.": ["neutral", "3187 t2434"],
         "player: Oh my poor bank, how will I store all those?!": ["quiz", "3241 t9952"],
         "npc: Find Hirko in Keldagrim, he also sells crossbow parts and I'm sure he has something you can use to store bolts in.": [
             "happy",
@@ -400,7 +559,7 @@
         "npc: Very well. Come back if you change your mind.": ["neutral", "3241 t750"]
     },
     "npcs/morytania/ghost-shopkeeper.plugin.ts": {
-        "player: No thanks.": ["neutral", "3216 t2106"]
+        "player: No thanks.": ["neutral", "424 t17332"]
     },
     "npcs/port-khazard/fight-arena.plugin.ts": {
         "player: Hello.": ["neutral", "1694 t6292"],
@@ -528,13 +687,16 @@
         "player: Nice day for it.": ["happy", "3249 t605"],
         "npc: I suppose it is.": ["neutral", "3249 t606"]
     },
+    "npcs/tyras-camp/quartermaster.plugin.ts": {
+        "player: No thanks.": ["neutral", "2972 t3128"]
+    },
     "npcs/varrock/blue-moon-inn.plugin.ts": {
         "npc: What can I do yer for?": ["quiz", "1723 t12401"],
         "player: A glass of your finest ale please.": ["happy", "1723 t12404"],
         "npc: No problemo. That'll be 2 coins.": ["happy", "1723 t12405"]
     },
     "npcs/varrock/east-gate-guard.plugin.ts": {
-        "npc: Please don't disturb me, I've got to keep any eye out for suspicious individuals.": ["neutral", "3218 t3784"]
+        "npc: Please don't disturb me, I've got to keep any eye out for suspicious individuals.": ["neutral", "1663 t5820"]
     },
     "npcs/varrock/head-chef.plugin.ts": {
         "player: May I have another hood for my cape, please?": ["quiz", "3129 t295"],
@@ -545,6 +707,11 @@
             "sad",
             "3129 t1288"
         ]
+    },
+    "npcs/varrock/horvik.plugin.ts": {
+        "npc: Hello, do you need any help?": ["happy", "1663 t2722"],
+        "player: No thanks. I'm just looking around.": ["happy", "1663 t2724"],
+        "npc: Well, come and see me if you're ever in need of armour!": ["happy", "1663 t2725"]
     },
     "npcs/varrock/lowe.plugin.ts": {
         "player: No, I prefer to bash things close up.": ["neutral", "3131 t9922"]
@@ -561,7 +728,14 @@
         "npc: Come back if you need any.": ["neutral", "3219 t4420"]
     },
     "npcs/varrock/tea-seller.plugin.ts": {
-        "npc: Greetings! Are you in need of refreshment?": ["happy", "1693 t3950"]
+        "npc: Greetings! Are you in need of refreshment?": ["happy", "1663 t3160"],
+        "player: What are you selling?": ["neutral", "1663 t3315"],
+        "npc: Only the most delicious infusion of the leaves of the tea plant. Grown in the exotic regions of this world. Buy yourself a cup !": [
+            "happy",
+            "1663 t3316"
+        ],
+        "player: No thanks.": ["neutral", "1663 t3376"],
+        "npc: Well, if you're sure. You know where to come if you do!": ["happy", "1663 t3377"]
     },
     "npcs/varrock/thessalia.plugin.ts": {
         "player: No, thank you.": ["neutral", "3219 t8904"],
@@ -575,7 +749,38 @@
         "npc: You may not pass through this door without paying the trading tax.": ["neutral", "86 t10340"],
         "player: So how much is the tax?": ["quiz", "86 t10341"],
         "npc: The cost is one diamond.": ["neutral", "86 t10342"],
-        "player: Okay...": ["neutral", "86 t10345"]
+        "player: Okay...": ["neutral", "86 t10345"],
+        "player: What happened to the old man who used to be the doorman?": ["quiz", "424 t12849"],
+        "npc: You mean my father? He went into retirement, I've taken over the family business instead.": ["neutral", "424 t12851"],
+        "player: Your father! But you don't look anything like him!": ["shock", "424 t12852"],
+        "npc: No, fortunately for me I inherited my good looks from my mother.": ["happy", "424 t12853"]
+    },
+    "npcs/zanaris/market-folk.plugin.ts": {
+        "npc: This fairy ring will take you out of Zanaris. It leads to the place known as Al Kharid in your realm. Once passed you can not return this way.": [
+            "neutral",
+            "424 t13836"
+        ],
+        "npc: Before leaving make sure that you have fully sampled the delights of our marketplace.": ["neutral", "424 t13842"],
+        "player: I think I'll stay down here a bit longer.": ["neutral", "424 t13847"],
+        "npc: As you wish.": ["neutral", "424 t13848"],
+        "player: Yes, I'm ready to leave.": ["neutral", "424 t13989"],
+        "player: Alas, I have no cabbages either...": ["sad", "424 t13200"],
+        "npc: Pity be that, I want badly do.": ["sad", "424 t13201"],
+        "npc: Buying cabbage am I, not have such thing where I from. Will pay money much handsome for wondrous object, cabbage you called.": [
+            "neutral",
+            "424 t13197"
+        ],
+        "npc: Say I 100 gold coins each fair price to be giving yes?": ["neutral", "424 t13199"]
+    },
+    "npcs/zanaris/shopkeeper-talk.plugin.ts": {
+        "npc: Dragon swords! Here, Dragon swords! Straight from Frenaskrae!": ["neutral", "424 t13049"],
+        "player: Yes please!": ["happy", "424 t13057"],
+        "player: No thanks, I'm just browsing.": ["neutral", "424 t13052"],
+        "npc: Selling ruby rings! The best deals on rings in over twenty four hundred planes of existence!": ["neutral", "424 t13666"],
+        "player: I'm interested in these deals.": ["neutral", "424 t13676"],
+        "npc: Aha! A connoisseur! Check out these beauties!": ["neutral", "424 t13677"],
+        "player: No thanks, just browsing.": ["neutral", "424 t13670"],
+        "npc: Fair enough.": ["neutral", "424 t13671"]
     },
     "objects/furniture/furniture.plugin.ts": {
         "player: Ow! There's something sharp in there!": ["sad", "3179 t13948"],
@@ -736,6 +941,9 @@
     },
     "skills/construction/jester.plugin.ts": {
         "npc: Have you had enough fun for now?": ["quiz", "2742 t602"]
+    },
+    "skills/farming/gardeners.plugin.ts": {
+        "player: Can you sell me something?": ["quiz", "3030 t4110"]
     },
     "skills/runecrafting/abyss-inner.plugin.ts": {
         "player: Hello there.": ["neutral", "1693 t4007"],
