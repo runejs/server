@@ -47,6 +47,43 @@ describe('ammunition', () => {
         expect(idle.map(({ key }) => key)).toEqual(['rs:mith_grapple:9419']);
     });
 
+    /** Jagex's manual, article 2733 (autumn 2006): the metal a tip goes on, and the crossbow that fires "up to" it. */
+    it.each([
+        ['bronze', 1, ['opal']],
+        ['blurite', 16, ['jade']],
+        ['iron', 26, ['pearl']],
+        ['steel', 31, ['topaz']],
+        ['mithril', 36, ['emerald', 'sapphire']],
+        ['adamant', 46, ['ruby', 'diamond']],
+        ['rune', 61, ['dragon', 'onyx']],
+    ])('with a gem on a bolt of %s needs level %i, as its crossbow does', (metal, level, gems) => {
+        const crossbow = items.find(({ key }) => key === `rs:${metal}_crossbow` || key === `rs:${metal}_c_bow`);
+        expect([metal, crossbow && levelOf(crossbow)]).toEqual([metal, level]);
+        for (const gem of gems) {
+            const [clean, enchanted] = [`${gem} bolts`, `${gem} bolts (e)`].map(name =>
+                items.find(item => item.name.toLowerCase() === name),
+            );
+            expect([gem, clean && levelOf(clean), enchanted && levelOf(enchanted)]).toEqual([gem, level, level]);
+            const strengthOf = (item?: ItemDetails) => item?.equipmentData?.skillBonuses?.ranged_strength;
+            expect([gem, strengthOf(clean)]).toEqual([gem, strengthOf(enchanted)]);
+        }
+    });
+
+    /** Jagex's manual, article 2001 (autumn 2006): level and attack bonus. */
+    it.each([
+        ['javelin', [5, 8, 12, 17, 24, 38]],
+        ['dart', [3, 4, 5, 8, 11, 15]],
+        ['knife', [4, 5, 8, 11, 15, 25]],
+        ['thrownaxe', [4, 5, 8, 12, 17, 26]],
+    ])('thrown as a %s has the levels and bonuses of 2006', (kind, bonuses) => {
+        const ours = ['Bronze', 'Iron', 'Steel', 'Mithril', 'Adamant', 'Rune'].map(
+            // The cache's own slip: "Adamnt thrownaxe"
+            metal => byName(`${metal} ${kind}`) ?? byName(`${metal.replace('ant', 'nt')} ${kind}`),
+        );
+        expect(ours.map(item => item && levelOf(item))).toEqual([1, 1, 5, 20, 30, 40]);
+        expect(ours.map(item => item?.equipmentData?.offensiveBonuses?.ranged)).toEqual(bonuses);
+    });
+
     it('flies as itself', () => {
         const plain = items.filter(item => isAmmunition(item) && !item.metadata?.projectile).map(({ key }) => key);
         expect(plain).toEqual(['rs:mith_grapple:9419']);
