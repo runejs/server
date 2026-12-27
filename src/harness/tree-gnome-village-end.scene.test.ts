@@ -7,6 +7,7 @@ import {
     ORBS,
     QUEST_ID,
     Stage,
+    WARLORD,
     isFriendOfGnomes,
     stageOf,
 } from '@plugins/quests/tree-gnome-village/stages';
