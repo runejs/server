@@ -1,4 +1,5 @@
 import type { CombatHitAction } from '@engine/action/pipe/combat-hit.action';
+import { equipmentIndex } from '@engine/config/item-config';
 import { PlayerLock } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -29,7 +30,10 @@ jest.mock('@plugins/items/teleports/crossing', () => ({
 
 const wearerAt = (position: Position, hitpoints: number, { most = 99, ring = RING, teleblock = 0 } = {}) => {
     const said: string[] = [];
-    const items: ({ itemId: number } | null)[] = [{ itemId: ring }];
+    const RING_FINGER = equipmentIndex('ring');
+    const items: ({ itemId: number } | null)[] = [];
+    items[RING_FINGER] = { itemId: ring };
+    const pack: number[] = [];
     const player = {
         type: 'player',
         username: 'wearer',
@@ -41,7 +45,10 @@ const wearerAt = (position: Position, hitpoints: number, { most = 99, ring = RIN
         lock: new PlayerLock(),
         tickQueue: { currentTick: 100 },
         equipment: { items, remove: (slot: number) => (items[slot] = null) },
-        getEquippedItem: () => items[0],
+        getEquippedItem: () => items[RING_FINGER],
+        removeFirstItem: () => {
+            pack.pop();
+        },
         equipmentChanged: jest.fn(),
         interfaceState: { closeAllSlots: jest.fn() },
         interrupt: jest.fn(),
@@ -62,7 +69,11 @@ const wearerAt = (position: Position, hitpoints: number, { most = 99, ring = RIN
         }
     };
     const saved = () => player.position.equals(LUMBRIDGE);
-    return { player, said, struck, saved, worn: () => items[0] !== null };
+    const takesOff = (): void => {
+        items[RING_FINGER] = null;
+        pack.push(ring);
+    };
+    return { player, said, struck, saved, pack, takesOff, worn: () => items[RING_FINGER] !== null };
 };
 
 beforeEach(() => {
@@ -91,6 +102,13 @@ describe('the ring of life', () => {
         expect(world.waited).toBe(3);
         expect(wearer.said).toEqual(['Your Ring of Life saves you and is destroyed in the process.']);
         expect(wearer.player.playAnimation).toHaveBeenNthCalledWith(1, 714);
+    });
+
+    it('is gone too for one who takes it off on the way', async () => {
+        const wearer = wearerAt(VARROCK, 9);
+        world.onTick = wearer.takesOff;
+        await wearer.struck();
+        expect([wearer.saved(), wearer.worn(), wearer.pack]).toEqual([true, false, []]);
     });
 
     it('is asked by a hit of nothing too, and not by poison', async () => {
