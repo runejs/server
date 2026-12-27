@@ -83,6 +83,8 @@
                         }
                     },
                     "impact": 181,
+                    "impact_sound": 1266,
+                    "miss_sound": 227,
                     "impact_height": 124,
                     "weight": 1,
                     "max_hit": 7
@@ -92,7 +94,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 151,
-                "defend": 1266,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -187,6 +189,8 @@
                         }
                     },
                     "impact": 181,
+                    "impact_sound": 1266,
+                    "miss_sound": 227,
                     "impact_height": 124,
                     "weight": 1,
                     "max_hit": 7
@@ -196,7 +200,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 151,
-                "defend": 1266,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1429,17 +1433,18 @@
             "magic": 4,
             "ranged": 16
         },
+        "___animations": "OSRS recordings: 172 blows, all 401 and heard as 2547, 29 blocks with 388, and 1979 eight times of eight as the recorder struck one",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 401,
+            "defend": 388,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2547,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -12152,8 +12157,8 @@
             "ranged": 72
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -12162,8 +12167,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2500,
+                "defend": 15,
                 "death": 512
             }
         }
