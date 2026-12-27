@@ -1,8 +1,9 @@
 import type { NpcInteractionAction, npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, leadTo } from '@engine/world/actor/dialogue';
 import type { Position } from '@engine/world/position';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
+import { CATS_FOR_SALE, aboutCats, sellsCat } from '../cats/selling';
 
 /**
  * West Ardougne's townsfolk who talk the same to everyone, by the plan's order, the moods from Lost City 377's scripts:
@@ -17,8 +18,8 @@ import { Mood } from '@plugins/quests/mesanim';
  * - The mourners in their headquarters (369, 371): mourner.rs2, as before Biohazard. One sets upon whoever is not
  *   dressed as a doctor; to a doctor's gown he talks of a stew that nobody has poisoned yet, as in Lost City.
  * - The mourner by Edmond's house in East Ardougne (718): Plague City's mourner.rs2, as before the quest.
- * - The civilians (785, 786, 787): Transcript:Civilian (rev 14965417) = civilian.rs2. Selling them a cat is not here: no cat
- *   is to be had before Gertrude's Cat is built.
+ * - The civilians (785, 786, 787): Transcript:Civilian (rev 14965417) = civilian.rs2. Selling them a cat: selling.ts,
+ *   with the cats.
  * - The clerk (713): Transcript:Clerk (rev 15094857), before Plague City, = clerk.rs2.
  * - Nurse Sarah (373): Transcript:Nurse Sarah (rev 15031673), standard dialogue, = nurse_sarah.rs2.
  * - The training camp guard (344): no transcript (Transcript:Guard is Falador's), so Lost City 377's
@@ -200,8 +201,6 @@ const talkToSickMourner: npcInteractionActionHandler = async ({ player, npc }) =
     turnOn(npc, player);
 };
 
-const NO_CATS = player => [Mood.neutral, `No, you're right, you don't see many around.`];
-
 const CIVILIANS: Record<string, DialogueTree> = {
     'rs:civilian': [
         player => [Mood.happy, `Hello there.`],
@@ -211,7 +210,7 @@ const CIVILIANS: Record<string, DialogueTree> = {
             Mood.neutral,
             `Oh, It's those mice! They're everywhere! What I really need is a cat. But they're hard to come by nowadays.`,
         ],
-        NO_CATS,
+        leadTo(aboutCats),
     ],
     'rs:civilian:786': [
         player => [Mood.happy, `Hi there.`],
@@ -220,14 +219,14 @@ const CIVILIANS: Record<string, DialogueTree> = {
         civilian => [Mood.bored, `Chasing mice as usual! It's all I seem to do nowadays.`],
         player => [Mood.neutral, `You must waste a lot of time?`],
         civilian => [Mood.neutral, `Yes, but what can you do? It's not like there's many cats around here!`],
-        NO_CATS,
+        leadTo(aboutCats),
     ],
     'rs:civilian:787': [
         player => [Mood.happy, `Hello there.`],
         civilian => [Mood.neutral, `I'm a bit busy to talk right now, sorry.`],
         player => [Mood.neutral, `Why? What are you doing?`],
         civilian => [Mood.angry, `Trying to kill these mice! What I really need is a cat!`],
-        NO_CATS,
+        leadTo(aboutCats),
     ],
 };
 
@@ -283,6 +282,7 @@ export default {
         answers('rs:mourner:369', talkToSickMourner),
         answers('rs:mourner:371', ({ player }) => player.sendMessage(`The mourner doesn't feel like talking.`)),
         ...Object.entries(CIVILIANS).map(([civilian, tree]) => hook(civilian, tree, 'civilian')),
+        { type: 'item_on_npc', npcs: Object.keys(CIVILIANS), itemIds: CATS_FOR_SALE, walkTo: true, handler: sellsCat },
         hook('rs:clerk', CLERK, 'clerk'),
         hook('rs:nurse_sarah', NURSE, 'nurse'),
     ],
