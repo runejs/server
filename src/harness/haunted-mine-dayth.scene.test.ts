@@ -195,13 +195,15 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             expect(flights.length).toBeGreaterThanOrEqual(3);
             expect(flights.filter(ticks => ticks < 11 || ticks > 18)).toEqual([]);
             // The blow, and a tick on his fall and the box together (t6008, 6009): he does not wait for it to be read
-            const said = await walker.outcome();
+            await walker.outcome();
             const boxes = sent.strings.filter(({ text }) => text.includes('killing strike')).map(({ tick }) => tick);
             expect(boxes).toHaveLength(1);
             // He does not fade at the blow that kills him, a tick before the box
             expect(sent.sounds.filter(({ id, tick }) => id === Sound.fades && tick >= boxes[0] - 1)).toEqual([]);
             expect(sent.sounds.filter(({ id }) => id === Sound.falls).map(({ tick }) => tick)).toEqual(boxes);
-            expect(said).toContain('As you make the killing strike, the machinery within the room falls silent.');
+            // As it was sent: a pickaxe on its way when he falls still lands, and shuts the box as any blow does (gone in its own tick at t6009)
+            const inTheBox = sent.strings.filter(({ tick }) => tick === boxes[0]).map(({ text }) => text);
+            expect(inTheBox.join(' ')).toContain('As you make the killing strike, the machinery within the room falls silent.');
             expect(await stage()).toBe(9);
             const silent = scene.world.currentTick;
             await walker.step(15);
