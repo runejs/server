@@ -1,4 +1,5 @@
 import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { Position } from '@engine/world/position';
 
 /**
  * The ladders between the surface and the dungeons, caves and sewers that lie 6400 tiles north of it in the map, as
@@ -32,9 +33,8 @@ const CLIMB_DOWN_ANIMATION = 827;
  */
 const CLIMB_TICKS = 1;
 
-const climb = async ({ player }: ObjectInteractionAction, offsetY: number, animation: number): Promise<void> => {
-    const destination = player.position.clone();
-    destination.y += offsetY;
+const climb = async ({ player }: ObjectInteractionAction, offsetY: number, animation: number, lands?: Position): Promise<void> => {
+    const destination = lands?.copy() ?? new Position(player.position.x, player.position.y + offsetY, player.position.level);
     player.playAnimation(animation);
     await player.delayManager.applyDelay(CLIMB_TICKS);
     player.teleport(destination);
@@ -44,7 +44,14 @@ export const enterDungeon: objectInteractionActionHandler = details => climb(det
 
 export const reachDownIntoDungeon: objectInteractionActionHandler = details => climb(details, DUNGEON_OFFSET_Y, CLIMB_UP_ANIMATION);
 
-export const exitDungeon: objectInteractionActionHandler = details => climb(details, -DUNGEON_OFFSET_Y, CLIMB_UP_ANIMATION);
+/** Out of Varrock's sewers one stands beside the manhole and not on it (OSRS 3275 t21610). */
+const VARROCK_SEWERS = { ladder: { x: 3237, y: 9858 }, lands: new Position(3236, 3458, 0) };
+
+export const exitDungeon: objectInteractionActionHandler = details => {
+    const { ladder, lands } = VARROCK_SEWERS;
+    const isVarrocks = details.position.x === ladder.x && details.position.y === ladder.y;
+    return climb(details, -DUNGEON_OFFSET_Y, CLIMB_UP_ANIMATION, isVarrocks ? lands : undefined);
+};
 
 export default {
     pluginId: 'rs:dungeon_ladders',

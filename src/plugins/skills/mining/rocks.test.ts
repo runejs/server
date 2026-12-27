@@ -178,7 +178,10 @@ const VEIN = 24;
 /** The stone's own colour in the rock models that have one to recolour. */
 const STONES = [10299, 37];
 /** The three shapes, each modelled with a vein and, in some stones, without. */
-const SHAPES: Record<number, number> = { 3184: 0, 9528: 0, 3183: 1, 9526: 1, 3195: 2, 9527: 2 };
+const SHAPES: Record<number, number> = { 3184: 0, 9528: 0, 3183: 1, 9526: 1, 3195: 2, 9527: 2, 4906: 0, 4907: 1, 4908: 2 };
+/** The veins in the Abandoned Mine's walls: the colour their models have the ore in, and the one the empty three have there. */
+const WALL_VEIN = 22464;
+const BARE_WALL = 7851;
 
 /** Objects with a "Mine" option that stand on the map and are not mined for ore here, and why. */
 const NOT_ORE: Record<string, number[]> = {
@@ -193,9 +196,6 @@ const NOT_ORE: Record<string, number[]> = {
     'Tears of Guthix': [6669, 6670, 6671],
     'Between a Rock...': [5989, 5990, 5991],
     'Darkness of Hallowvale': [17962],
-    'Mineral veins of no known ore': [
-        4977, 4978, 4979, 4980, 4981, 4982, 4983, 4985, 4986, 4987, 4988, 4989, 4990, 4991, 4992, 4993, 12942, 12943,
-    ],
 };
 
 describe("the cache's rocks", () => {
@@ -210,8 +210,8 @@ describe("the cache's rocks", () => {
             const { recolorToFind, recolorToReplace, objectModels } = object.rendering ?? {};
             const colour = (from: number) => recolorToReplace?.[recolorToFind?.indexOf(from) ?? -1];
             mineable.set(id, {
-                vein: colour(VEIN),
-                stone: STONES.map(colour).find(found => found !== undefined),
+                vein: colour(VEIN) ?? colour(WALL_VEIN),
+                stone: STONES.map(colour).find(found => found !== undefined) ?? (colour(WALL_VEIN) && BARE_WALL),
                 shape: objectModels?.length === 1 ? SHAPES[objectModels[0]] : undefined,
             });
         } catch {

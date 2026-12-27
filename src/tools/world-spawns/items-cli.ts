@@ -11,7 +11,7 @@ import { ManualTickDriver } from '@engine/world/tick-driver';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { readDefinitions, readPack } from '../npc-combat-import';
 import { type ItemExclusion, type ItemPlacementFacts, isObjectNow, itemExclusionOf, itemMeant, itemRenamed } from './classify';
-import { type Placement, floorFlagsOf, readPlacements } from './placements';
+import { type Placement, floorShutSince, readPlacements } from './placements';
 import { type Provenance, placementKey, provenances } from './provenance';
 
 /**
@@ -33,8 +33,6 @@ import { type Provenance, placementKey, provenances } from './provenance';
  */
 
 const GENERATED_DIR = 'imported';
-/** A map tile's blocked floor flag, in the source's maps as in the 435's. */
-const FLOOR_BLOCKED = 1;
 /** The source engine's respawn when an object's config gives none (Lost City's ObjType.respawnrate). */
 const DEFAULT_RESPAWN_TICKS = 100;
 
@@ -106,9 +104,7 @@ const main = async (): Promise<void> => {
     npcSpawns.length = 0;
     itemSpawns.length = 0;
     const world = await activateGameWorld(new ManualTickDriver());
-    const sourceFloor = floorFlagsOf(source);
-    const floorChanged = ({ x, y, level }: Placement): boolean =>
-        world.chunkManager.getTile(new Position(x, y, level)).blocked && (sourceFloor(x, y, level) & FLOOR_BLOCKED) === 0;
+    const floorChanged = floorShutSince(source, world.chunkManager);
 
     const definitions = readDefinitions(source, 'obj');
     const items435 = Js5Store.open(sourceCacheDir).groupFiles(2, 10);

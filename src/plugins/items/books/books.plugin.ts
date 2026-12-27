@@ -28,10 +28,17 @@ const RECIPE_BOOKS: Record<string, IndexedBook> = {
 
 const readRecipeBook: itemInteractionActionHandler = ({ player, itemDetails }) => openIndexedBook(player, RECIPE_BOOKS[itemDetails.key]);
 
+interface Book {
+    title: string;
+    pages: string[];
+    /** Each of its texts begins an opening of its own. */
+    byOpening?: boolean;
+}
+
 /** The books of data/config/books.json, each with its source. */
 const readBook: itemInteractionActionHandler = ({ player, itemDetails }) => {
-    const { title, pages } = books[itemDetails.key as keyof typeof books];
-    openBook(player, title, pages);
+    const { title, pages, byOpening }: Book = books[itemDetails.key as keyof typeof books];
+    openBook(player, title, pages, { byOpening });
 };
 
 const OLD_JOURNAL = 'rs:old_journal';

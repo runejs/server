@@ -1,6 +1,8 @@
 {
     "Built on fix/water-and-sand, not merged yet": ["rs:bucket_of_sand empty"],
-    "The clockwork cat, which follows whoever lets it go as a kitten does: kittens do not follow yet": ["rs:toy_cat release"],
+    "Fluffs' kitten, which lies on the ground only once somebody has died with it: no source has what its \"Use\" did there, and the crate has another": [
+        "rs:fluffs_kitten use (on the ground)"
+    ],
     "The admins' tool, no player's": ["rs:rotten_potato mash", "rs:rotten_potato slice"],
     "An odd cocktail, which came of mixing before 7 August 2006: nobody can make one any more": [
         "rs:odd_cocktail empty",
@@ -33,7 +35,6 @@
         "rs:red_monkey talk-to",
         "rs:teleport_crystal_1 activate",
         "rs:ana_in_a_barrel look",
-        "rs:demonic_sigil chant",
         "rs:silvthrill_rod:7637 look-at"
     ],
     "A pet fish: what is said is OSRS's, of its own kind of pet; how playing and feeding look is not known": [
@@ -67,8 +68,6 @@
         "rs:burnt_diary read",
         "rs:cadarn_lineage read",
         "rs:crystal_of_seren read",
-        "rs:demonic_tome read",
-        "rs:diary:3395 read",
         "rs:diary:3846 read",
         "rs:dwarven_lore read",
         "rs:eastern_discovery read",

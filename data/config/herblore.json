@@ -418,6 +418,82 @@
             "message": "You put the Toadflax into the vial of water."
         },
         {
+            "___source": "Jagex's manual, article 1941 (2 November 2006): levels, herbs, roots and experience, in coconut milk instead of water. Four doses, where others give three: the RuneScape wiki, 30 December 2008, and OSRS, whose game is that of August 2007.",
+            "___unverified": "UNVERIFIED (MF-181): the lines, which are the recorded ones of other potions with these herbs and roots in them. A film or a recording of one made would settle them.",
+            "name": "unf_antidote_plus",
+            "ingredient": "rs:toadflax",
+            "solvent": "rs:coconut_milk",
+            "product": "rs:unfinished_potion:5942",
+            "level": 68,
+            "xp": 0.0,
+            "message": "You put the Toadflax into the coconut milk."
+        },
+        {
+            "name": "4doseantidote_plus",
+            "ingredient": "rs:yew_roots",
+            "solvent": "rs:unfinished_potion:5942",
+            "product": "rs:antidote_plus_4",
+            "level": 68,
+            "xp": 155.0,
+            "message": "You mix the yew roots into your potion."
+        },
+        {
+            "name": "unf_antidote_plus_plus",
+            "ingredient": "rs:irit_leaf",
+            "solvent": "rs:coconut_milk",
+            "product": "rs:unfinished_potion:5951",
+            "level": 79,
+            "xp": 0.0,
+            "message": "You put the Irit Leaf into the coconut milk."
+        },
+        {
+            "name": "4doseantidote_plus_plus",
+            "ingredient": "rs:magic_roots",
+            "solvent": "rs:unfinished_potion:5951",
+            "product": "rs:antidote_plus_plus_4",
+            "level": 79,
+            "xp": 177.5,
+            "message": "You mix the magic roots into your potion."
+        },
+        {
+            "___source": "Jagex's manual, article 1941 (2 November 2006): levels, ingredients and experience, in coconut milk instead of water. One vial, not doses: the 435's own items.",
+            "___unverified": "UNVERIFIED (MF-182): the lines, after the recorded ones of other potions. A film or a recording of one made would settle them.",
+            "name": "unf_weapon_poison_plus",
+            "ingredient": "rs:cactus_spine",
+            "solvent": "rs:coconut_milk",
+            "product": "rs:unfinished_potion:5936",
+            "level": 73,
+            "xp": 0.0,
+            "message": "You put the cactus spine into the coconut milk."
+        },
+        {
+            "name": "weapon_poison_plus",
+            "ingredient": "rs:red_spiders_eggs",
+            "solvent": "rs:unfinished_potion:5936",
+            "product": "rs:weapon_poison_plus",
+            "level": 73,
+            "xp": 165.0,
+            "message": "You mix the red spiders' eggs into your potion."
+        },
+        {
+            "name": "unf_weapon_poison_plus_plus",
+            "ingredient": "rs:nightshade",
+            "solvent": "rs:coconut_milk",
+            "product": "rs:unfinished_potion:5939",
+            "level": 82,
+            "xp": 0.0,
+            "message": "You put the nightshade into the coconut milk."
+        },
+        {
+            "name": "weapon_poison_plus_plus",
+            "ingredient": "rs:poisonivy_berries",
+            "solvent": "rs:unfinished_potion:5939",
+            "product": "rs:weapon_poison_plus_plus",
+            "level": 82,
+            "xp": 190.0,
+            "message": "You mix the poison ivy berries into your potion."
+        },
+        {
             "name": "unf_snapdragon_potion",
             "ingredient": "rs:snapdragon",
             "solvent": "rs:vial:water",
@@ -560,6 +636,15 @@
             "message": "You grind down the ashes."
         }
     ],
+    "pours": {
+        "___source": "What comes in doses and is not drunk: poured together and out like a potion (Lost City 289's decant_potion.enum; the 435 has Empty on every one).",
+        "of": [
+            ["rs:olive_oil_4", "rs:olive_oil_3", "rs:olive_oil_2", "rs:olive_oil_1"],
+            ["rs:sacred_oil_4", "rs:sacred_oil_3", "rs:sacred_oil_2", "rs:sacred_oil_1"],
+            ["rs:serum_207_4", "rs:serum_207_3", "rs:serum_207_2", "rs:serum_207_1"],
+            ["rs:serum_208_4", "rs:serum_208_3", "rs:serum_208_2", "rs:serum_208_1"]
+        ]
+    },
     "animations": {
         "mix": 363,
         "grind": 364

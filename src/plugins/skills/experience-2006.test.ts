@@ -57,6 +57,10 @@ describe("experience as Jagex's manual has it", () => {
     it.each([
         ['rs:superantipoison_3', 48, 106.3],
         ['rs:weapon_poison', 60, 137.5],
+        ['rs:antidote_plus_4', 68, 155],
+        ['rs:antidote_plus_plus_4', 79, 177.5],
+        ['rs:weapon_poison_plus', 73, 165],
+        ['rs:weapon_poison_plus_plus', 82, 190],
     ])('%s: Herblore %d, %d experience', (product, level, xp) => {
         const brews = Object.values(herblore)
             .filter(Array.isArray)

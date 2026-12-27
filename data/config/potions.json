@@ -58,7 +58,29 @@
     "rs:super_restore": {
         "doses": [3024, 3026, 3028, 3030],
         "message": "You drink some of your super restore potion.",
-        "heal": [["attack", 8, 25], ["defence", 8, 25], ["strength", 8, 25], ["ranged", 8, 25], ["magic", 8, 25], ["prayer", 8, 25], ["herblore", 8, 25], ["thieving", 8, 25], ["crafting", 8, 25], ["runecrafting", 8, 25], ["mining", 8, 25], ["smithing", 8, 25], ["fishing", 8, 25], ["cooking", 8, 25], ["firemaking", 8, 25], ["woodcutting", 8, 25], ["fletching", 8, 25], ["agility", 8, 25], ["slayer", 8, 25], ["farming", 8, 25], ["construction", 8, 25]]
+        "heal": [
+            ["attack", 8, 25],
+            ["defence", 8, 25],
+            ["strength", 8, 25],
+            ["ranged", 8, 25],
+            ["magic", 8, 25],
+            ["prayer", 8, 25],
+            ["herblore", 8, 25],
+            ["thieving", 8, 25],
+            ["crafting", 8, 25],
+            ["runecrafting", 8, 25],
+            ["mining", 8, 25],
+            ["smithing", 8, 25],
+            ["fishing", 8, 25],
+            ["cooking", 8, 25],
+            ["firemaking", 8, 25],
+            ["woodcutting", 8, 25],
+            ["fletching", 8, 25],
+            ["agility", 8, 25],
+            ["slayer", 8, 25],
+            ["farming", 8, 25],
+            ["construction", 8, 25]
+        ]
     },
     "rs:zamorak_brew": {
         "doses": [2450, 189, 191, 193],
@@ -82,6 +104,18 @@
         "doses": [2448, 181, 183, 185],
         "message": "You drink some of your super antipoison potion.",
         "cure_poison": 20
+    },
+    "rs:antidote_plus": {
+        "___source": "Nine minutes: the RuneScape wiki, 30 December 2008, and OSRS. UNVERIFIED (MF-181): the line, which is recorded of an antidote++ and an antipoison; a film or a recording of this one drunk would settle it.",
+        "doses": [5943, 5945, 5947, 5949],
+        "message": "You drink some of your antipoison potion.",
+        "cure_poison": 30
+    },
+    "rs:antidote_plus_plus": {
+        "___source": "Twelve minutes: the RuneScape wiki, 30 December 2008, and recorded in OSRS, 1,190 to 1,204 ticks four times. The line is recorded too: 34 drinks that left a resistance to venom, which of these potions this one alone gives (wt/mf-tools/mine/antidote_drunk.py).",
+        "doses": [5952, 5954, 5956, 5958],
+        "message": "You drink some of your antipoison potion.",
+        "cure_poison": 40
     },
     "rs:antifire_potion": {
         "doses": [2452, 2454, 2456, 2458],

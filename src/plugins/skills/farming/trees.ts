@@ -69,6 +69,12 @@ const slotOf = ({ usedItem, usedSlot, usedWithSlot }: ItemOnItemAction, item: st
 const keysOf = ({ usedItem, usedWithItem }: ItemOnItemAction): string[] =>
     [usedItem, usedWithItem].map(({ itemId }) => findItem(itemId)!.key);
 
+/** Two seeds that the lines call trees, though their names do not (OSRS, recorded 24 times). */
+const AS_TREES = new Map([
+    ['rs:magic_seed', 'Magic Tree seed'],
+    ['rs:spirit_seed', 'Spirit Tree seed'],
+]);
+
 const sowsInPot = (used: ItemOnItemAction): void => {
     const { player } = used;
     const seed = keysOf(used).find(key => SEEDS.has(key))!;
@@ -80,7 +86,7 @@ const sowsInPot = (used: ItemOnItemAction): void => {
     player.inventory.set(slot, left > 0 ? { itemId: gameId(seed), amount: left } : null);
     setSlot(player, slotOf(used, POT_OF_SOIL), crops.get(SEEDS.get(seed)!)!.pot!.sown);
     const name = nameOf(seed);
-    const asTree = name.includes('tree') || !name.endsWith(' seed') ? name : name.replace(/ seed$/, ' tree seed');
+    const asTree = AS_TREES.get(seed) ?? (name.includes('tree') || !name.endsWith(' seed') ? name : name.replace(/ seed$/, ' tree seed'));
     player.sendMessage([`You sow ${aOrAn(asTree)} in the plantpot.`, 'It needs watering before it will grow.']);
 };
 
@@ -91,13 +97,14 @@ const watersPot = (used: ItemOnItemAction): void => {
     const sown = keys.find(key => SOWN.has(key))!;
     const left = CANS.indexOf(can);
     if (left === 0) {
-        player.sendMessage('Your watering can is empty.');
+        // OSRS 127, t15008
+        player.sendMessage('You need to fill the watering can first.');
         return;
     }
     const { pot, seed } = crops.get(SOWN.get(sown)!)!;
     setSlot(player, slotOf(used, can), CANS[left - 1]);
     setSlot(player, slotOf(used, sown), pot!.watered);
-    player.sendMessage(`You water the ${nameOf(seed)}.`);
+    player.sendMessage(`You water the ${AS_TREES.get(seed)?.toLowerCase() ?? nameOf(seed)}.`);
 };
 
 /** What is used on what, in the pack. */

@@ -73,3 +73,30 @@ describe('where a map object is registered', () => {
         expect(found(chunks, 1)).toBeNull();
     });
 });
+
+describe('the floor of a tile', () => {
+    const WATER = 1;
+    const BRIDGE = 2;
+    const tileUnder = (ground: number, above: number) => {
+        const chunks = new ChunkManager();
+        const levels = [0, 1, 2, 3].map(() => Array.from({ length: 64 }, () => new Array(64).fill(0)));
+        levels[0][48][20] = ground;
+        levels[1][48][20] = above;
+        chunks.regionMap.set('55,151', { objects: [], mapFile: { tileSettings: levels } } as never);
+        return chunks.getTile(new Position(3568, 9684, 0));
+    };
+
+    it("is its own where nothing goes over it, and the bridge's where one does: open over water, shut where the bridge is", () => {
+        expect(tileUnder(WATER, 0).blocked).toBe(true);
+        expect(tileUnder(WATER, BRIDGE).blocked).toBe(false);
+        expect(tileUnder(0, BRIDGE | WATER).blocked).toBe(true);
+        expect(tileUnder(0, BRIDGE | WATER).bridge).toBe(false);
+    });
+
+    it('is known to the first who asks, of a square that nobody has loaded', () => {
+        const settings = [0, 1, 2, 3].map(() => Array.from({ length: 64 }, () => new Array(64).fill(WATER)));
+        getMapFile.mockReset().mockReturnValue({ tileSettings: settings });
+        getLandscapeFile.mockReset().mockReturnValue({ landscapeObjects: [] });
+        expect(new ChunkManager().getTile(new Position(3200, 3200, 0)).blocked).toBe(true);
+    });
+});

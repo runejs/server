@@ -44,7 +44,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
     'objects/doors/quest-doors.plugin.ts': [
-        [2861, 1532],
         [3747, 1535],
         [3745, 1532],
         [3746, 1532],
@@ -135,6 +134,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     ],
     'quests/prince-ali-rescue/jail-door.ts': [[2881, 1541]],
     'quests/scorpion-catcher/scorpions.ts': [[2117, 1631]],
+    'quests/shades-of-mortton/catacombs.ts': [4106, 4107, 4108, 4109].map((door): Leaf => [door, 4110]),
     'quests/shield-of-arrav/black-arm-hideout.ts': [[2399, 1532]],
     'quests/shield-of-arrav/phoenix-hideout.ts': [
         [2397, 1532],
@@ -155,6 +155,13 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'travel/al-kharid-toll-gate.plugin.ts': [
         [2882, 1562],
         [2883, 1563],
+    ],
+    'quests/witchs-house/garden.ts': [[2863, 1532]],
+    'quests/witchs-house/house.ts': [
+        [2861, 1532],
+        [2862, 1532],
+        [2865, 1562],
+        [2866, 1563],
     ],
     'tutorial-island/tutorial-island.plugin.ts': [3014, 3017, 3018, 3019, 3024, 3025, 3026].map((door): Leaf => [door, 1532]),
     'world/gu-tanoth/gu-tanoth.plugin.ts': [
@@ -222,6 +229,13 @@ const OTHERWISE = new Map<string, string>([
     ['3209 3210', TURNED_WALL],
     ['2607 1563', `${NO_SUCH_COLOUR}; hung on the outer post, as on zmYEl97Smxs (21 July 2006), 1:42`],
     ['2608 1562', `${NO_SUCH_COLOUR}; hung on the outer post, as its other leaf on zmYEl97Smxs`],
+    ...[4107, 4108, 4109].map((door): [string, string] => [
+        `${door} 4110`,
+        "the cache has one open leaf for the shades' catacombs (shadelair_doorinac), which is their bronze door's",
+    ]),
+    // UNVERIFIED (CQ-114): these two, which no film here shows open
+    ['2865 1562', `the shock gates have no open leaf of their own; Lost City 377 has the plain gate's`],
+    ['2866 1563', `the shock gates have no open leaf of their own; Lost City 377 has the plain gate's`],
     ['3783 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
     ['3786 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
 ]);

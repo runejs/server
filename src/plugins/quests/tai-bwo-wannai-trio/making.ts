@@ -33,6 +33,8 @@ const POISONOUS_PASTE = 'rs:karambwan_paste:3153';
 const KARAMBWANS = [RAW_KARAMBWAN, 'rs:cooked_karambwan', 'rs:cooked_karambwan:3146'];
 
 const Seq = { slicesBanana: 1192, stuffsBottle: 1195 };
+/** Recorded with the slicing (OSRS 75, t1013). */
+const BANANA_SLICED = 'rs:sound/banana_slicing';
 
 /** What cuts a banana, and would skin a monkey: a knife, and every weapon that stabs or slashes. */
 const BLADE_STYLES: WeaponStyle[] = ['dagger', 'slash_sword', 'halberd', 'spear'];
@@ -98,6 +100,7 @@ const makes = (player: Player, { from, into, says, animation }: Made): void => {
 const slicesBanana = (player: Player): void => {
     if (take(player, [BANANA])) {
         player.playAnimation(Seq.slicesBanana);
+        player.playSound(BANANA_SLICED);
         player.sendMessage('You deftly chop the bananas into slices.');
         give(player, [SLICES]);
     }

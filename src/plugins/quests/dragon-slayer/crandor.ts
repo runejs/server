@@ -26,7 +26,8 @@ import { DRAGON_COMPLETE, QUEST_ID, Stage, dragonquest, stateOf, updateState } f
 
 /** Down the rock opening (0_44_150_17_58) and up the rope (0_44_50_17_57). */
 const UNDER_THE_OPENING = new Position(2833, 9658, 0);
-const BY_THE_OPENING = new Position(2833, 3257, 0);
+/** Both times it is recorded (OSRS 1106 t2678). */
+const BY_THE_OPENING = new Position(2834, 3258, 0);
 /** inactivesecretdoor2, the secret wall swung open. */
 const OPEN_WALL = 1588;
 /** The gates swung open: the right gate's leaf (loc_1563) and the left's (loc_1562). */

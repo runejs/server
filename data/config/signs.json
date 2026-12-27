@@ -130,6 +130,14 @@
             "lines": [
                 "You search the footsteps more closely. You can see that there are five sets of footprints. One set of footprints seems lighter than the others. The four other footsteps were made by heavier people with boots."
             ]
+        },
+        {
+            "objects": [4066],
+            "option": "search",
+            "lines": [
+                "You inspect the signpost more closely. You see nothing wrong with it initially, but after some time you notice teeth marks in the wood..it looks like  several people have tried eating the post."
+            ],
+            "___source": "Mort'ton: Lost City 289 (quest_mortton.rs2), by a picture of it; the two spaces are the picture's"
         }
     ],
     "scrolls": [
@@ -172,7 +180,6 @@
     ],
     "left": [
         { "objects": [3742], "owner": "Death Plateau: the camera shows its trolls (Lost City 377, quest_death.rs2)" },
-        { "objects": [4066], "owner": "Shades of Mort'ton, by Jagex's name (mortton_signpost)" },
         { "objects": [6849], "owner": "Zogre Flesh Eaters, by Jagex's name (zogre_signpost)" },
         { "objects": [12750], "owner": "In Aid of the Myreque, by Jagex's name (burgh_inn_wall_plaque)" },
         { "objects": [13873], "owner": "Temple Trekking, which it stands in" },

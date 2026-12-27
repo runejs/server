@@ -95,6 +95,142 @@ export const MISPLACED: readonly { id: number; at: { x: number; y: number; level
 ];
 
 /**
+ * The giants whose tile is one of their other looks': the source has every one as the first of its kind (fire 110, ice 111, moss 112, hill 117), and
+ * the 435 cache has them in several, some with a sword or a club. Each tile's is the one that stands on it in OSRS's recordings, up to ten
+ * times of ten and at least twice as often as any other. A giant that no recording passes stays the source's.
+ *
+ * UNVERIFIED (CB-98): that 2006 had the same look on the same tile. A film of 2005 to 2007 at one of these places would settle it.
+ */
+const GIANTS: readonly { id: number; becomes: number; at: readonly (readonly [x: number, y: number, level: number])[] }[] = [
+    {
+        id: 110,
+        becomes: 1584,
+        at: [
+            [2628, 9543, 2],
+            [2634, 9577, 2],
+            [2635, 9562, 2],
+            [2643, 9563, 2],
+            [2664, 9482, 0],
+            [3252, 9359, 0],
+        ],
+    },
+    {
+        id: 110,
+        becomes: 1586,
+        at: [
+            [2630, 9551, 2],
+            [2640, 9566, 2],
+            [2655, 9480, 0],
+            [2667, 9496, 0],
+            [3244, 9369, 0],
+        ],
+    },
+    { id: 111, becomes: 3072, at: [[2817, 3514, 0]] },
+    {
+        id: 111,
+        becomes: 4686,
+        at: [
+            [2804, 3507, 0],
+            [2824, 3510, 0],
+            [2978, 3956, 0],
+        ],
+    },
+    {
+        id: 112,
+        becomes: 1587,
+        at: [
+            [2636, 9528, 0],
+            [2640, 9583, 0],
+            [2647, 9487, 0],
+            [2647, 9554, 0],
+            [2673, 9592, 0],
+            [2680, 9544, 0],
+            [2692, 3204, 0],
+            [2695, 3216, 0],
+            [2834, 3242, 0],
+            [3139, 3818, 0],
+            [3140, 3805, 0],
+        ],
+    },
+    {
+        id: 112,
+        becomes: 1588,
+        at: [
+            [2554, 3401, 0],
+            [2646, 9484, 0],
+            [2648, 9537, 0],
+            [2654, 9587, 0],
+            [2680, 9594, 0],
+            [2682, 9573, 0],
+            [2691, 3215, 0],
+            [2827, 3246, 0],
+            [3167, 9879, 0],
+        ],
+    },
+    {
+        id: 112,
+        becomes: 4688,
+        at: [
+            [2642, 9518, 0],
+            [2659, 9548, 0],
+            [2699, 3212, 0],
+            [3141, 3826, 0],
+        ],
+    },
+    {
+        id: 117,
+        becomes: 4689,
+        at: [
+            [2369, 3401, 0],
+            [2548, 3147, 0],
+            [2905, 9732, 0],
+            [3099, 9832, 0],
+            [3117, 9843, 0],
+        ],
+    },
+    {
+        id: 117,
+        becomes: 4690,
+        at: [
+            [2371, 3398, 0],
+            [2372, 3401, 0],
+            [2507, 3149, 0],
+            [2907, 9735, 0],
+            [3100, 9836, 0],
+            [3122, 9844, 0],
+        ],
+    },
+    {
+        id: 117,
+        becomes: 4691,
+        at: [
+            [2902, 9736, 0],
+            [3107, 9835, 0],
+            [3110, 9845, 0],
+        ],
+    },
+    {
+        id: 117,
+        becomes: 4692,
+        at: [
+            [2372, 3395, 0],
+            [3113, 9831, 0],
+            [3117, 9835, 0],
+        ],
+    },
+    {
+        id: 117,
+        becomes: 4693,
+        at: [
+            [2369, 3394, 0],
+            [2913, 9741, 0],
+            [3106, 9827, 0],
+            [3116, 9832, 0],
+        ],
+    },
+];
+
+/**
  * The source's placements the game had moved by 2006-07, each with where it went and the source: placed there instead
  * (an NPC by the source's id, from the tile the source gives it). `becomes` names the 435 NPC that stood there instead,
  * where a rework replaced it (it keeps the source's wander); `wander` is how far it wanders by then, where the source
@@ -112,6 +248,12 @@ export const MOVED_BY_2006: readonly {
     /** What is not proven about it, carried into the spawn file as its `___unverified` note. */
     unverified?: string;
 }[] = [
+    {
+        id: 875,
+        from: { x: 2506, y: 3021, level: 0 },
+        to: { x: 2513, y: 3034, level: 0 },
+        source: "Gu'Tanoth's food counter stands at 2506,3023 in the 377's map and at 2513,3036 in the 435's, and its trader behind it (the OSRS wiki's Ogre trader has him at 2513,3034)",
+    },
     {
         id: 171,
         from: { x: 2390, y: 9810, level: 0 },
@@ -294,6 +436,15 @@ export const MOVED_BY_2006: readonly {
         to: { x: 2783, y: 4456, level: 0 },
         source: "The Haunted Mine: the cart on the short rail by Treus Dayth's crate stands on it, not a tile off its end, where nothing calls it (OSRS recording 1768, t5899)",
     },
+    ...GIANTS.flatMap(({ id, becomes, at }) =>
+        at.map(([x, y, level]) => ({
+            id,
+            from: { x, y, level },
+            to: { x, y, level },
+            becomes,
+            source: "the giant of this look stands here in OSRS's recordings (plans/server/review/fights-never-named.md)",
+        })),
+    ),
 ];
 
 /**

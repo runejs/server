@@ -7,16 +7,20 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { getItemOptions } from '@engine/world/items/item';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
-import { inCombat, isDying } from '@plugins/combat/core/combat-state';
+import { setPhase } from '@plugins/combat/core/boss';
+import { endFightsWith } from '@plugins/combat/core/call-off';
+import { combatStateOf, inCombat, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage, showBlock } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { takeFromStack } from '@plugins/npcs/al-kharid/shantay.plugin';
+import { type Star, flies } from '@plugins/quests/nature-spirit/stars';
 
 /**
  * Mort Myre's ghasts, unseen until a druid pouch shows one. A ghast sets upon a player within five tiles and in sight who
  * is not fighting, and three times in ten (Lost City 377's ghast.rs2, and Mod Ash of OSRS, 2022) it rots a piece of the
  * food they carry, or takes 1 to 3 hitpoints from one with none; else it just misses. Then it lets go, and no ghast touches
- * that player for 26 ticks. What a player without Nature Spirit meets: the pouch, and so the ghast that can be seen and
- * fought (1053), belong to that quest.
+ * that player for 26 ticks. One who carries a filled druid pouch it cannot harm: the pouch makes it be seen, and it may be fought (OSRS 1638,
+ * t4387 and t4472; the quest Nature Spirit teaches it).
  *
  * UNVERIFIED (GH-3): that they go round water, and turn away for a while when it holds them up. Lost City lets them cross
  * blocked ground, which no NPC here can yet.
@@ -37,6 +41,16 @@ const ATTACK_SOUND = 'rs:sound/ghast_attack';
 const ROT_SOUND = 'rs:sound/food_rot';
 const ROTTEN_FOOD = 'rs:rotten_food';
 const PIE_DISH = 'rs:pie_dish';
+
+const POUCH = 'rs:druid_pouch:2958';
+const EMPTY_POUCH = 'rs:druid_pouch';
+const SEEN = 'rs:ghast:1053';
+const SHOWN_AFTER = 2;
+/** UNVERIFIED (CB-92): that it is unseen again after so long is Lost City's; neither of the two recorded lived so long. */
+const SEEN_FOR = 500;
+const DRAWN_OUT = { id: 269, height: 124, delay: 90 };
+const STAR: Star = { height: 43, landsAt: 31, delay: 51, slope: 16, flight: { lands: 90 }, offset: 64 };
+const APPEARS_SOUND = 'rs:sound/ghast_appear';
 
 /**
  * What rots: all that can be eaten, and two of Lost City's list that cannot. UNVERIFIED (GH-1): Lost City names 134 foods,
@@ -93,13 +107,50 @@ const rotFood = (player: Player): boolean => {
     return true;
 };
 
+const isStill = (ghast: Npc, key: string): boolean => ghast.exists && ghast.key === key && !isDying(ghast);
+
+/** Seen two ticks after the pouch has drawn it out, whole, and at peace with everybody until it is struck. */
+const isShown = async (ghast: Npc): Promise<void> => {
+    await activeWorld.ticks(SHOWN_AFTER);
+    if (!isStill(ghast, GHAST)) {
+        return;
+    }
+    setPhase(ghast, SEEN);
+    setHitpoints(ghast, maxHitpointsOf(ghast));
+    await activeWorld.ticks(SEEN_FOR);
+    if (isStill(ghast, SEEN)) {
+        endFightsWith(ghast);
+        combatStateOf(ghast).target = null;
+        ghast.interaction.cancel();
+        setPhase(ghast, GHAST);
+    }
+};
+
+/** What a filled pouch does with one that sets upon its bearer: no blow is struck, and one of what it holds is gone. */
+const isDrawnOut = (ghast: Npc, player: Player): void => {
+    ghast.playGraphics(DRAWN_OUT);
+    flies(STAR, player.position, ghast.position, ghast.instance, ghast);
+    player.playSound(APPEARS_SOUND);
+    player.sendMessage('The druid pouch makes the Ghast visible.');
+    takeFromStack(player, POUCH, 1);
+    if (!player.inventory.has(POUCH)) {
+        player.sendMessage('You have nothing left in your druid pouch!');
+        giveOrDrop(player, { itemId: gameId(EMPTY_POUCH), amount: 1 });
+    }
+    void isShown(ghast);
+};
+
 const setUpon = (ghast: Npc, player: Player): void => {
     lastAttacked.set(player, player.tickQueue.currentTick);
     player.interfaceState.closeAllSlots();
     ghast.playAnimation(ATTACK);
-    player.playSound(ATTACK_SOUND);
     // The player blocks each of its blows, that miss, rot or hurt: 91 of 93 in 23 of OSRS's recordings
     showBlock(player);
+    if (player.inventory.has(POUCH)) {
+        isDrawnOut(ghast, player);
+        return;
+    }
+    player.playSound(ATTACK_SOUND);
     if (random() >= ROT_CHANCE) {
         ghast.say('OOooooohhh');
         player.sendMessage('An attacking Ghast just misses you.');

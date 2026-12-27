@@ -6421,7 +6421,159 @@
                 "walk": 1085
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 22,
+            "strength": 22,
+            "defence": 18,
+            "ranged": 0,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 1087,
+            "defend": 1088,
+            "death": 1089
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "falls_after": 2,
+            "sounds": {
+                "attack": 433,
+                "defend": 435,
+                "death": 434
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:iron_mace",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_kiteshield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "3/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "33/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "21/128",
+                "amount": 18,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "26/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tinderbox",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:eye_of_newt",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"quest_druidspirit/scripts/ghast.rs2\" [ai_queue3,ghast_vis], transcribed by hand",
+        "___source": "rune-js-combat, 26 December 2026: Jagex's cache, Lost City 377 and tip.it (12 October 2006) alike; speed, movements, sounds and the fall by OSRS 1638, t4387 to 4513. It does not set upon anybody by itself (CB-92)."
     },
     "rs:ulizius": {
         "cache": {

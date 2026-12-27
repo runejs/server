@@ -141,6 +141,8 @@ describe.each([
     /** The ticks after the click in which they were told, and in which they came to stand beside him. */
     let told = 0;
     let beside = 0;
+    /** Whom they fought, in any of those ticks: a first blow may be his last. */
+    const fought = new Set<string>();
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 74 });
@@ -155,6 +157,10 @@ describe.each([
             seen.push(...observations);
             told ||= messages(observations).some(message => message === refusal) ? tick : 0;
             beside ||= distanceToFootprint(self, delrith) === 1 ? tick : 0;
+            const { target } = scene.truth().player.combat;
+            if (target) {
+                fought.add(target);
+            }
         }
     }, 180_000);
 
@@ -163,15 +169,14 @@ describe.each([
     });
 
     it(refusal ? 'is refused with the game words, once they stand beside him' : 'is a fight', () => {
-        const target = scene.truth().player.combat.target;
         if (refusal) {
             expect(messages(seen)).toContain(refusal);
-            expect(target).toBeNull();
+            expect([...fought]).toEqual([]);
             // They go up to him first
             expect(beside).toBeGreaterThan(1);
             expect(told).toBe(beside);
         } else {
-            expect(target).toBe('rs:delrith');
+            expect([...fought]).toEqual(['rs:delrith']);
             expect(seen.some(observation => observation.type === 'npc.hit')).toBe(true);
         }
         expect(delrith.worldIndex).toBeGreaterThan(0);

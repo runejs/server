@@ -1,4 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -38,9 +40,17 @@ describe.each([
             expect((await player.animation(id)).exists).toBe(true);
         }
         const target = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
+        setHitpoints(npc, 50);
         await player.click(target.ref, 'Attack');
-        const fight = await time.until({ observation: 'npc.animation', where: { animation: expected.death }, maxTicks: 80 });
-        const seen = fight.observations;
+        const seen: Observation[] = [];
+        // More than one blow can take, till it has struck once: by some dice the first is its death
+        const struck = () => seen.some(({ type, animation }) => type === 'npc.animation' && animation === expected.attack);
+        for (let tick = 0; tick < 40 && !struck(); tick++) {
+            setHitpoints(npc, 50);
+            seen.push(...(await time.advance(1)).observations);
+        }
+        setHitpoints(npc, 1);
+        seen.push(...(await time.until({ observation: 'npc.animation', where: { animation: expected.death }, maxTicks: 80 })).observations);
         expect(seen.some(observation => observation.type === 'npc.animation' && observation.animation === expected.attack)).toBe(true);
         expect(seen.some(observation => observation.type === 'message.PlaySound' && observation.soundId === expected.sound)).toBe(true);
         expect(seen.some(observation => observation.type === 'npc.animation' && observation.animation === expected.death)).toBe(true);

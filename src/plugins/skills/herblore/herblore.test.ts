@@ -20,4 +20,19 @@ describe('what the herblore data names', () => {
         expect(potions['rs:combat_potion'].doses[1]).toBe(gameId(combat.product));
         expect(herblore.grind.find(row => row.product === 'rs:goat_horn_dust')!.item).toBe('rs:desert_goat_horn');
     });
+
+    it('the antidotes come of coconut milk, four doses each, and hold for nine minutes and twelve', () => {
+        const made = ['rs:antidote_plus', 'rs:antidote_plus_plus'].map(potion => {
+            const last = herblore.brews.find(brew => brew.product === `${potion}_4`)!;
+            const first = herblore.brews.find(brew => brew.product === last.solvent)!;
+            const { doses, cure_poison } = potions[potion as 'rs:antidote_plus'];
+            expect(doses).toEqual([4, 3, 2, 1].map(left => gameId(`${potion}_${left}`)));
+            // A turn of the poison is thirty ticks, eighteen seconds
+            return [first.solvent, first.ingredient, last.ingredient, last.level, (cure_poison * 18) / 60];
+        });
+        expect(made).toEqual([
+            ['rs:coconut_milk', 'rs:toadflax', 'rs:yew_roots', 68, 9],
+            ['rs:coconut_milk', 'rs:irit_leaf', 'rs:magic_roots', 79, 12],
+        ]);
+    });
 });

@@ -29,6 +29,9 @@ describe("Tai Bwo Wannai's cleanup", () => {
     let talk: Conversation;
     let dice: jest.SpyInstance;
     const said: string[] = [];
+    /** TBCU_tribesman and TBCU_mosquito */
+    const TRIBESMAN_CRIES = 1281;
+    const MOSQUITO_STRIKES = 1271;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = (): Tile => [self().position.x, self().position.y];
     const amountOf = (key: string): number =>
@@ -213,19 +216,49 @@ describe("Tai Bwo Wannai's cleanup", () => {
         const { object } = scene.world.findObjectAtLocation(self(), 9010, new Position(2808, 3075, 0));
         dice.mockReturnValueOnce(0.5).mockReturnValueOnce(0.3);
         const glides = jest.spyOn(self(), 'exactMove');
+        const placed = jest.spyOn(self().outgoingPackets, 'playSoundAtPosition');
+        const cries = (): unknown[] => placed.mock.calls.filter(([id]) => id === TRIBESMAN_CRIES);
         void surprise(self(), object!);
         await until('the line', () => said.length > 0);
         expect(said).toEqual(['You disturb a tribesman hiding in the jungle.']);
         // Straight back from the bush, still facing it: OSRS 1858 t19380, at this very bush
         expect(glides.mock.calls).toEqual([[expect.objectContaining({ x: 2810, y: 3075 }), 49, Glide.WEST, false, 34]]);
         glides.mockRestore();
-        await time.advance(4);
+        // TBCU_tribesman as he sets upon the player, two ticks after the line
+        await time.advance(1);
+        expect(cries()).toHaveLength(0);
+        await time.advance(1);
+        expect(cries()).toHaveLength(1);
+        placed.mockRestore();
+        await time.advance(2);
         const [tribesman] = scene.world.findNpcsByKey('rs:tribesman:2497');
         expect(tribesman?.exists).toBe(true);
         dealDamage(tribesman, { source: self(), damage: 99 });
         await until('thanks', () => said.length > 1);
         expect(said[1]).toBe('You get favour for killing a threat to the village.');
         expect(cleanupOf(self()).points).toBeGreaterThan(before);
+    });
+
+    it('has mosquitoes heard as they strike', async () => {
+        await goTo(2809, 3075);
+        const { surprise } = jest.requireActual<typeof import('@plugins/minigames/tai-bwo-cleanup/surprises')>(
+            '@plugins/minigames/tai-bwo-cleanup/surprises',
+        );
+        const { object } = scene.world.findObjectAtLocation(self(), 9010, new Position(2808, 3075, 0));
+        dice.mockReturnValueOnce(0.5).mockReturnValueOnce(0.68);
+        const own = jest.spyOn(self().outgoingPackets, 'playSound');
+        void surprise(self(), object!);
+        await until('the line', () => said.length > 0);
+        expect(said).toEqual(['You disturb a giant mosquito nest.']);
+        const buzzes = (): unknown[] => own.mock.calls.filter(([id]) => id === MOSQUITO_STRIKES);
+        await time.advance(1);
+        expect(buzzes()).toHaveLength(0);
+        await time.advance(1);
+        expect(buzzes()).toHaveLength(1);
+        own.mockRestore();
+        ['rs:large_mosquito', 'rs:mosquito_swarm', 'rs:mosquito_swarm:2495']
+            .flatMap(key => scene.world.findNpcsByKey(key))
+            .forEach(npc => npc.despawn());
     });
 
     it('lets one who has helped into the grove for a hundred sticks, and out again for nothing', async () => {

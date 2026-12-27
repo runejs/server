@@ -93,4 +93,10 @@ describe('the flags a route search reads', () => {
         expect(flags().open(3203, 3204, 0x1280120)).toBe(true);
         expect(flags().cornerOpen(3203, 3204, 0x1280120)).toBe(true);
     });
+
+    it('refuses the ground under a bridge that is blocked itself, whatever lies below it', () => {
+        settings[1][3][4] = BRIDGE | BLOCKED;
+        expect(flags().open(3203, 3204, 0x1280120)).toBe(false);
+        expect(flags().cornerOpen(3203, 3204, 0x1280108)).toBe(false);
+    });
 });

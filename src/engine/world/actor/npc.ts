@@ -279,7 +279,7 @@ export class Npc extends Actor {
 
     /**
      * Whether the NPC may skip its turn while no player is near (World.worldTick): one of the map's own NPCs, in the
-     * open world (the global instance), doing nothing but wander. Anything else keeps its turn wherever it is: a
+     * open world (the global instance), doing nothing but wander of its own accord. Anything else keeps its turn wherever it is: a
      * scripted NPC (a cast member, a cutscene's actor, one a script placed), one in a private instance, one in a fight
      * or a conversation, one delayed, or one with any other work queued (dying, a respawn, a script waiting on a
      * tick).
@@ -294,6 +294,7 @@ export class Npc extends Actor {
     public get mayPause(): boolean {
         return (
             !this.scripted &&
+            !this.sent &&
             this.instanceId === activeWorld.globalInstance.instanceId &&
             !this.interaction.active &&
             !this.minded &&
@@ -333,14 +334,31 @@ export class Npc extends Actor {
         return x !== this.position.x || y !== this.position.y ? this.initialPosition.copy().setX(x).setY(y) : null;
     }
 
+    /** Whether it has been told to go off, and has not taken its first step: until then it does not think better of it. */
+    private setsOff = false;
+
     /** Has it wander off in its next turn, any way that is open, and not when the chance comes: one that is let out, or flees. */
     public wanderOff(): void {
         for (let tries = 0; tries < WAYS_TRIED; tries++) {
             this.wanderTo = this.somewhereToWander();
             if (this.wanderTo && this.pathfinding.naiveStep(this.position, this.wanderTo)) {
+                this.setsOff = true;
                 return;
             }
         }
+    }
+
+    /** Whether a script has sent it where it is wandering to: it goes there seen or not. */
+    private sent = false;
+
+    /**
+     * Has it wander over to a tile, however far from its home: the game's `npc_walk` on one that goes its own ways. It goes as it
+     * wanders, straight on and held where something is in the way, and may think better of it, so whoever wants it there says so again.
+     */
+    public wanderTowards(tile: Position): void {
+        this.wanderTo = tile.copy();
+        this.sent = true;
+        this.initiateRandomMovement();
     }
 
     /**
@@ -350,6 +368,7 @@ export class Npc extends Actor {
     private get wandersNow(): boolean {
         const { instanceId } = this.instance;
         return (
+            this.sent ||
             instanceId !== activeWorld.globalInstance.instanceId ||
             activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, instanceId).length !== 0
         );
@@ -384,16 +403,20 @@ export class Npc extends Actor {
         }
 
         if (this.wandersNow) {
-            if (random() < WANDER_CHANCE) {
+            if (!this.setsOff && random() < WANDER_CHANCE) {
                 this.wanderTo = this.somewhereToWander();
+                this.sent = false;
             }
             const step = this.wanderTo ? this.pathfinding.naiveStep(this.position, this.wanderTo) : null;
+            // If its way is shut after all it chooses anew, when the chance comes
+            this.setsOff = false;
             if (step) {
                 this.walkingQueue.clear();
                 this.walkingQueue.valid = true;
                 this.walkingQueue.add(step.x, step.y);
             } else if (this.wanderTo?.equals(this.position)) {
                 this.wanderTo = null;
+                this.sent = false;
             }
         }
 

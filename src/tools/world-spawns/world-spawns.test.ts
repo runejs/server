@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
+import { ChunkManager } from '@engine/world/map/chunk-manager';
 import {
     ADDED_BY_2006,
     STANDS_STILL,
@@ -13,7 +14,7 @@ import {
     placedBy2006,
     wanderOf,
 } from './classify';
-import { floorFlagsOf, parseNpcSection, parseSection } from './placements';
+import { floorFlagsOf, floorShutSince, parseNpcSection, parseSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
     it("are read from a map square's NPC section, local z as y", () => {
@@ -105,6 +106,35 @@ describe("the source's floor flags", () => {
             writeFileSync(join(source, 'maps', 'm47_52.jm2'), map.join('\n'));
             const flags = floorFlagsOf(source);
             expect([flags(3049, 3384, 0), flags(3049, 3384, 1), flags(3010, 3331, 0), flags(3200, 3200, 0)]).toEqual([1, 2, 0, 0]);
+        } finally {
+            rmSync(source, { recursive: true, force: true });
+        }
+    });
+
+    it("say whether a floor is shut since, asked of the layer the 435 map has there: a bridge's where it has one, and else the ground's", () => {
+        const source = mkdtempSync(join(tmpdir(), 'floor-flags-'));
+        try {
+            mkdirSync(join(source, 'maps'));
+            const [BLOCKED, BRIDGE] = [1, 2];
+            // By their tiles' x: the seat of Sir Ren Itchood, a bridge shut since, a bridge gone since from over water, ground shut since, open ground
+            const now: [ground: number, above: number][] = [
+                [0, BRIDGE | BLOCKED],
+                [0, BRIDGE | BLOCKED],
+                [BLOCKED, 0],
+                [BLOCKED, 0],
+                [0, 0],
+            ];
+            const then = ['1 0 0: h10 f3', '1 1 0: f2', '0 2 0: f1', '1 2 0: f2', '0 3 0: f4'];
+            writeFileSync(join(source, 'maps', 'm38_77.jm2'), ['==== MAP ====', ...then].join('\n'));
+            const chunks = new ChunkManager();
+            const tileSettings = [0, 1, 2, 3].map(() => Array.from({ length: 64 }, () => new Array<number>(64).fill(0)));
+            now.forEach(([ground, above], x) => {
+                tileSettings[0][x][0] = ground;
+                tileSettings[1][x][0] = above;
+            });
+            chunks.regionMap.set('38,77', { objects: [], mapFile: { tileSettings } } as never);
+            const isShut = floorShutSince(source, chunks);
+            expect(now.map((_, x) => isShut({ x: 38 * 64 + x, y: 77 * 64, level: 0 }))).toEqual([false, true, false, true, false]);
         } finally {
             rmSync(source, { recursive: true, force: true });
         }
@@ -217,6 +247,11 @@ describe('a placement the game moved by 2006', () => {
         expect(placedBy2006({ id: 458, x: 3000, y: 3000, level: 0 })).toEqual({ id: 458, x: 3000, y: 3000, level: 0 });
         // A rework's own NPC in place of 2004scape's, which it was
         expect(placedBy2006({ id: 296, x: 2958, y: 3511, level: 0 })).toMatchObject({ id: 4493, was: 296, x: 2957, y: 3513 });
+        // A giant of another look on the same tile, and the source's own where no recording passes
+        const giant = { id: 110, x: 2664, y: 9482, level: 0 };
+        expect(placedBy2006(giant)).toMatchObject({ ...giant, id: 1584, was: 110 });
+        const unseen = { id: 110, x: 3046, y: 10341, level: 0 };
+        expect(placedBy2006(unseen)).toEqual(unseen);
         // Stopped wandering: a new tile, and the source's wander
         expect(placedBy2006({ id: 286, x: 3110, y: 3367, level: 2 })).toMatchObject({ id: 286, x: 3111, y: 3367, wander: 0 });
         // Where she was, turned to the lectern

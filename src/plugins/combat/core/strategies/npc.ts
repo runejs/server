@@ -12,12 +12,12 @@ import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } f
 import {
     BREATH_BACKS_OFF,
     BREATH_CLOSES_IN,
-    boltIsDue,
     breathe,
     breatheFromAfar,
     breathesByPlace,
     breathesFrom,
     breathesThisTurn,
+    mustBreatheFromAfar,
 } from '../dragonfire';
 import { applySpellEffects, drainStat } from '../effects';
 import { type PendingHit, queueHit, showBlock } from '../hits';
@@ -311,7 +311,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
         combatStateOf(npc).breathMode = 'range';
     }
     const keepingDistance = (target: Actor): boolean =>
-        breathRange !== undefined && (combatStateOf(npc).breathMode === 'range' || boltIsDue(npc, target));
+        breathRange !== undefined && (combatStateOf(npc).breathMode === 'range' || mustBreatheFromAfar(npc, target));
     const attackAnimations = details?.combatAnimations?.attack;
     const animations = Array.isArray(attackAnimations) ? attackAnimations : attackAnimations !== undefined ? [attackAnimations] : [];
 
@@ -417,10 +417,12 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 if (breathesByPlace(npc)) {
                     state.breathMode = withinMeleeReach(npc, target) ? 'melee' : 'range';
                     breathesFrom(npc, state.breathMode === 'range');
+                } else if (mustBreatheFromAfar(npc, target)) {
+                    state.breathMode = 'range';
                 }
                 if (state.breathMode === 'range') {
                     breatheFromAfar(npc, target);
-                    if (random() < BREATH_CLOSES_IN) {
+                    if ((breathesByPlace(npc) || withinMeleeReach(npc, target)) && random() < BREATH_CLOSES_IN) {
                         state.breathMode = 'melee';
                     }
                     return;

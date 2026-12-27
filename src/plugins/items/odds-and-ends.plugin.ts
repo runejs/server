@@ -22,9 +22,7 @@ const OTHER_VIALS = [
     ...[4, 3, 2, 1].flatMap(doses => [`rs:olive_oil_${doses}`, `rs:sacred_oil_${doses}`]),
     'rs:plant_cure',
     ...[4, 3, 2, 1].flatMap(doses =>
-        ['relicym_s_balm', 'antidote_plus', 'antidote_plus_plus', 'compost_potion', 'guthix_balance', 'serum_207', 'serum_208'].map(
-            vial => `rs:${vial}_${doses}`,
-        ),
+        ['relicym_s_balm', 'compost_potion', 'guthix_balance', 'serum_207', 'serum_208'].map(vial => `rs:${vial}_${doses}`),
     ),
     'rs:cat_antipoison',
     'rs:coconut_milk',
@@ -122,14 +120,6 @@ const openCage: itemInteractionActionHandler = ({ player }) => {
     player.sendMessage("The pigeons don't want to leave");
 };
 
-/** quest_druidspirit.rs2, before Nature Spirit. */
-const fillPouch: itemInteractionActionHandler = async ({ player, itemId }) => {
-    await dialogue([player], [item => [itemId, "You've not been told how to use this item yet."]]);
-};
-const castBloom: itemInteractionActionHandler = ({ player }) => {
-    player.sendMessage('You need to be blessed before you can cast this spell.');
-};
-
 const inInventory = { type: 'item_interaction', widgets: widgets.inventory } as const;
 
 const plugin: ContentPlugin = {
@@ -144,8 +134,6 @@ const plugin: ContentPlugin = {
         { ...inInventory, itemIds: 'rs:panning_tray', options: 'search', handler: searchTray },
         { ...inInventory, itemIds: 'rs:shaman_robe', options: 'search', handler: searchRobe },
         { ...inInventory, itemIds: 'rs:pigeon_cage', options: 'open', handler: openCage },
-        { ...inInventory, itemIds: 'rs:druid_pouch', options: 'fill', handler: fillPouch },
-        { ...inInventory, itemIds: 'rs:silver_sickle_b', options: 'cast-bloom', handler: castBloom },
     ],
 };
 

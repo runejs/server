@@ -1,6 +1,7 @@
 /**
  * The game of hangman: a word, the letters found, and how far the figure is built. "If you guess incorrectly, the game builds up until the puppet gets
- * hung"; a letter at a time, or up to five at once (Jagex's manual, article 2565, 28 August 2006), of which one that is wrong shows none (the game book).
+ * hung"; a letter at a time, or up to five at once (Jagex's manual, article 2565, 28 August 2006), "if they think they know the word, but if they guess incorrectly
+ * no letters will be revealed" (the game book).
  */
 export const MOST_LETTERS = 5;
 /** The figure's forms, from the bare one to the hanged (the cache's ten; "Oh no! He's been hanged!"). */
@@ -44,13 +45,26 @@ export class Hangman {
         return this.found.has(letter);
     }
 
-    /** Whether all of these are in the word: only then are they shown, and otherwise the figure grows. */
-    public guess(letters: string[]): boolean {
-        if (letters.every(letter => this.word.includes(letter))) {
-            letters.forEach(letter => this.found.add(letter));
+    /** Whether a letter is in the word: it is shown then, and otherwise the figure grows. */
+    public guess(letter: string): boolean {
+        if (this.word.includes(letter)) {
+            this.found.add(letter);
             return true;
         }
         this.form++;
         return false;
+    }
+
+    /**
+     * Whether these are the letters the word wants, all of them and no other. Nothing comes of it if they are not, for the figure either (OSRS, rsprox 2747 to 2751:
+     * 21 wrong tries, among them the N alone of YA__LLE, and none at all).
+     */
+    public solve(letters: string[]): boolean {
+        const wanted = new Set([...this.word].filter(letter => !this.found.has(letter)));
+        if (new Set(letters).size !== wanted.size || !letters.every(letter => wanted.has(letter))) {
+            return false;
+        }
+        letters.forEach(letter => this.found.add(letter));
+        return true;
     }
 }

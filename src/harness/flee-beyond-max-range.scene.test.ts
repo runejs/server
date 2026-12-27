@@ -73,7 +73,9 @@ describe.each([
             let hit = false;
             for (let tick = 0; tick < 30; tick++) {
                 const seen = (await time.advance(1)).observations;
-                hit ||= seen.some(o => o.type === 'npc.hit' && (o as { index?: number }).index === goblin.worldIndex);
+                // A spell that splashes shows no hit, and sends it off all the same
+                hit ||=
+                    isRetreating(goblin) || seen.some(o => o.type === 'npc.hit' && (o as { index?: number }).index === goblin.worldIndex);
                 if (hit) {
                     trail.push({ x: goblin.position.x, y: goblin.position.y, retreating: isRetreating(goblin) });
                 }

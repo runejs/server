@@ -109,6 +109,15 @@ export const keepsAnything = ({ kept = {} }: OwnedRoom, spot?: string): boolean 
 export const roomAt = (house: OwnedHouse, { x, y, level }: Place): OwnedRoom | undefined =>
     house.rooms.find(room => room.x === x && room.y === y && room.level === level);
 
+export const THRONE_ROOM = 'throne_room';
+export const OUBLIETTE = 'oubliette';
+/** The room at the other end of a throne room's trapdoor, or of the ladder under it: none where there is another below or above. */
+export const throughHatch = (house: OwnedHouse, { kind, ...place }: OwnedRoom): OwnedRoom | undefined => {
+    const [by, wanted] = kind === THRONE_ROOM ? [-1, OUBLIETTE] : [1, THRONE_ROOM];
+    const other = kind === THRONE_ROOM || kind === OUBLIETTE ? roomAt(house, { ...place, level: place.level + by }) : undefined;
+    return other?.kind === wanted ? other : undefined;
+};
+
 export const kindOf = ({ kind }: OwnedRoom): RoomKind => rooms.get(kind)!;
 
 /** Whether a room there would leave the house no longer and no wider than may be. */
