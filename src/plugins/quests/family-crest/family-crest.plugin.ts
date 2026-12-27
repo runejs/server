@@ -1,4 +1,5 @@
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { PlayerInitAction } from '@engine/action/pipe/player-init.action';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
@@ -13,6 +14,7 @@ import { talkToDimintheis } from './dimintheis';
 import { ANTIPOISON, antipoisonOnJohnathon, talkToJohnathon } from './johnathon';
 import { FAMILY_CREST_JOURNAL } from './journal';
 import { DOORS, LEVER_IDS, openDoor, pullLever } from './mine';
+import { putsPiecesRight } from './pieces';
 import { PIECES, QUEST_ID, STEEL_GAUNTLETS, crestVarps, update } from './stages';
 
 const JOHNATHON = 'rs:johnathon';
@@ -52,6 +54,7 @@ export default {
         }),
     ],
     hooks: [
+        { type: 'player_init', handler: ({ player }: PlayerInitAction) => putsPiecesRight(player) },
         ...classicTalkHooks('rs:dimintheis', QUEST_ID, talkToDimintheis),
         ...classicTalkHooks('rs:caleb', QUEST_ID, talkToCaleb),
         ...classicTalkHooks('rs:man:663', QUEST_ID, talkToAvan),
