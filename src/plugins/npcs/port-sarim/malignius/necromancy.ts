@@ -69,7 +69,8 @@ const rises = async (malignius: Npc, at: Position, { npc: key, cries, sound, fal
     const dead = await activeWorld.spawnNpc(key, at, 'SOUTH', 0, instance, { respawn: false });
     dead.say(cries);
     heardAt(instance, at, sound);
-    await waits(dead, STANDS_FOR);
+    // It is raised in the middle of a tick, and its own first turn, from which it counts, is in the next
+    await waits(dead, STANDS_FOR - 1);
     dead.follow(malignius);
     await waits(dead, FALLS_AFTER - STANDS_FOR);
     dead.playAnimation(falls);

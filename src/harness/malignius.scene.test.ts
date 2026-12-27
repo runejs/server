@@ -135,9 +135,11 @@ describe('Malignius Mortifer', () => {
             return passed;
         };
         const lines = await conversation.through(['Where can I get clothes like those?']);
+        // The box is shut with the spell, and the mushroom's own comes two ticks on
+        await conversation.until('MMMmmph!');
+        await time.advance(14);
         time.advance = advance;
         expect(lines.join(' ')).toContain('stop bothering me?');
-        expect(lines).toContain('MMMmmph!');
         expect(unseen.mock.calls).toEqual([[true], [false]]);
         const during = seen.slice(from);
         const tickOf = (type: string, field: string, value: number): number =>
