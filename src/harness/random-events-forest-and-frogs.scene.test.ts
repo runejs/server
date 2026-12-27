@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/config-handler';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { Npc } from '@engine/world/actor/npc';
-import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { bringEvent, eventOver, eventWith } from '@plugins/random-events/core/events';
@@ -13,6 +14,7 @@ import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet } from './util/full-pack';
 import { leaveRoom } from './util/leave-room';
+import { tabsOpen } from './util/tabs-open';
 import { walkOnFoot } from './util/walk-on-foot';
 
 /**
@@ -109,7 +111,7 @@ describe('the forester and the frogs', () => {
 
     it('is a forester who wants a pheasant, and lets the player out by the portal with a piece of his clothes', async () => {
         const tails = await hunt();
-        expect(me().sidebarWidget(SidebarTab.INVENTORY)).not.toBeNull();
+        expect(me().sidebarWidget(tabIndex.inventory)).not.toBeNull();
         await clickInView(player, time, `object:${PORTAL}`, 'Enter');
         await talk.until("Bring me the raw pheasant when you're done.", 20);
         me().giveItem(gameId('rs:rune_scimitar'));
@@ -192,12 +194,14 @@ describe('the forester and the frogs', () => {
         ]);
         await time.advance(3);
         expect(me().savedMetadata.npcTransformation).toBe(FROG);
-        expect([SidebarTab.INVENTORY, SidebarTab.SETTINGS].map(tab => me().sidebarWidget(tab))).toEqual([null, null]);
-        expect(me().sidebarWidget(SidebarTab.MUSIC)).not.toBeNull();
+        // All that a frog has, on the film of 14 June 2006 (qWXGTYFe12s)
+        const few = [tabIndex.friends, tabIndex.ignores, tabIndex.logout, tabIndex.music];
+        expect(await tabsOpen(player)).toEqual(few);
         // A logout is no way out, nor does it bring the frogs again
         await scene.relog(time);
         await time.advance(3);
         expect(me().savedMetadata.npcTransformation).toBe(FROG);
+        expect(await tabsOpen(player)).toEqual(few);
         const royal = about('rs:frog:2470')[0];
         await clickNpc(royal, 'Talk-to');
         await talk.until('Have you come to apologize for ignoring me?', 20);
