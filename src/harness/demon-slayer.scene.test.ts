@@ -396,12 +396,16 @@ describe('Demon Slayer', () => {
         const { npc: shown } = await npcInReach('Sir Prysin', 'Talk-to');
         const sword = record('rs:sir_prysin');
         const stood: string[] = [];
+        const lookedAtHim: string[] = [];
         const advance = time.advance.bind(time);
         const turns = jest.spyOn(time, 'advance').mockImplementation(async ticks => {
             const advanced = await advance(ticks);
             // As the client has been shown it: between ticks the server is already on to the next
             const seen = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.name === 'Sir Prysin');
             stood.push(`${seen?.at.x},${seen?.at.y} ${server().position.x},${server().position.y}`);
+            if (server().metadata.faceActor) {
+                lookedAtHim.push(stood[stood.length - 1]);
+            }
             return advanced;
         });
         const jump = jest.spyOn(server(), 'teleport');
@@ -419,6 +423,8 @@ describe('Demon Slayer', () => {
             '3204,3470 3205,3472',
             '3204,3469 3204,3470',
         ]);
+        // His look is let go as the talk begins, and what the case is opened with holds none (t10047-10075)
+        expect(lookedAtHim.filter(each => each.endsWith(' 3204,3470'))).toEqual([]);
         expect(jump).not.toHaveBeenCalled();
         jump.mockRestore();
         // Recording 1843, t10053-10066

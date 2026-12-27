@@ -31,8 +31,8 @@ describe('Tai Bwo Wannai Trio', () => {
     const LOG = 2332;
     const TAMAYU = { x: 2844, y: 3043 };
     const JINGLES = { tinsay: 188, tiadeche: 189, tamayu: 190, done: 153 };
-    const Sound = { spear: 2556, beastStrikes: 1262, beastDies: 1263, beastHit: 1264 };
-    const Seq = { eats: 829, drinksRum: 1194, wretches: 1196, thinks: 857, lowersPot: 1193 };
+    const Sound = { spear: 2556, beastStrikes: 1262, beastDies: 1263, beastHit: 1264, bananaSliced: 1261 };
+    const Seq = { eats: 829, drinksRum: 1194, wretches: 1196, thinks: 857, lowersPot: 1193, slices: 1192 };
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -313,6 +313,8 @@ describe('Tai Bwo Wannai Trio', () => {
             }
             journal.splice(0);
             await walker.combine('rs:knife', 'rs:banana');
+            expect(ticksOf(journal, 'sound', Sound.bananaSliced)).toEqual(ticksOf(journal, 'gesture', Seq.slices));
+            expect(ticksOf(journal, 'sound', Sound.bananaSliced)).toHaveLength(1);
             await walker.combine('rs:sliced_banana', 'rs:karamjan_rum');
             expect([walker.count('rs:sliced_banana'), walker.count('rs:karamjan_rum:3164')]).toEqual([0, 1]);
 
@@ -354,6 +356,7 @@ describe('Tai Bwo Wannai Trio', () => {
                 pictures.push(now());
                 moves(...args);
             };
+            const turns = jest.spyOn(walker.me, 'face');
             const said = await walker.talk('Tamayu', ['When will you succeed?', 'Yes'], 'Talk-to');
             const after = await walker.outcome([], 27);
             const words = [...said, ...after].join(' ');
@@ -363,6 +366,9 @@ describe('Tai Bwo Wannai Trio', () => {
             expect(pictures.map(tick => tick - pictures[0])).toEqual([0, 4, 8, 12, 16, 20]);
             expect(camera.active).toBe(false);
             expect(Math.abs(walker.at.x - TAMAYU.x)).toBeLessThan(12);
+            // After the hunt they are turned to where he stands, once, and not kept looking at him
+            expect(turns.mock.lastCall?.[0]).toBeInstanceOf(Position);
+            turns.mockRestore();
 
             gives('rs:agility_potion_4');
             expect((await walker.useOn('rs:agility_potion_4', 'Tamayu', 'npc', { quiet: 6 })).join(' ')).toContain(

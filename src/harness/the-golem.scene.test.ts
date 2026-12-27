@@ -493,6 +493,8 @@ describe('The Golem', () => {
             const experience = () => (['crafting', 'thieving'] as const).map(skill => walker.me.skills.get(skill).exp);
             const before = experience();
             journal.splice(0);
+            // Else he may stroll off with his skull open, and it shuts, after its eleven ticks, before one is beside him again
+            scene.world.npcList.find(npc => npc?.key === 'rs:unnamed_1907')!.haltRandomMovement();
             await onGolem('rs:strange_implement');
             expect(await onGolem('rs:golem_program')).toEqual([
                 'Clay golem New instructions... Updating program...',

@@ -9,6 +9,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { writesDown } from './util/listen';
 import { oneByOne } from './util/one-by-one';
 import { quester } from './util/quester';
 
@@ -201,13 +202,31 @@ describe('Farming and Brewing, click by click', () => {
         judged();
     }, 240_000);
 
+    it.each([
+        ['yew', 'a yew tree seed', 'yew seed'],
+        ['magic', 'a Magic Tree seed', 'magic tree seed'],
+        ['spirit', 'a Spirit Tree seed', 'spirit tree seed'],
+    ])('sows and waters the seed of a %s tree in a pot, as recorded', async (tree, sown, watered) => {
+        q.give({ [`rs:${tree}_seed`]: 1, 'rs:plant_pot:5354': 1, 'rs:gardening_trowel': 1, 'rs:watering_can': 1, 'rs:watering_can_1': 1 });
+        await q.uses(`rs:${tree}_seed`, itemRef('rs:plant_pot:5354'));
+        expect(await q.told(2)).toContain(`You sow ${sown} in the plantpot.`);
+        const seedling = `rs:${tree}_seedling`;
+        await q.uses('rs:watering_can', itemRef(seedling));
+        expect(await q.told(2)).toEqual(['You need to fill the watering can first.']);
+        await q.uses('rs:watering_can_1', itemRef(seedling));
+        expect(await q.told(2)).toEqual([`You water the ${watered}.`]);
+    });
+
     it('makes a scarecrow, from the sack to the flower patch, and fills a can', async () => {
         const { x, y } = { x: 3014, y: 3296 };
         q.give({ 'rs:empty_sack': 1, 'rs:bronze_spear': 1, 'rs:watermelon': 1 });
         // On the bale's side of the fence: from the tiles beyond it there is no way to the bale
         await q.goTo({ x, y: y - 2 });
         await q.uses('rs:empty_sack', `object:8713@${x},${y}`);
-        await until(() => q.held('rs:hay_sack') === 1, 15);
+        const written = await writesDown(time, 8);
+        expect(written.map(([, what]) => what)).toEqual(expect.arrayContaining(['moves 832', '2584:10']));
+        expect(q.held('rs:hay_sack')).toBe(1);
+        expect((await player.look(0)).chat.map(({ text }) => text)).toContain('You fill the sack with straw.');
         await q.uses('rs:bronze_spear', itemRef('rs:hay_sack'));
         await until(() => q.held('rs:hay_sack:6058') === 1, 5);
         await q.uses('rs:watermelon', itemRef('rs:hay_sack:6058'));

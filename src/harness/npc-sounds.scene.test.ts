@@ -10,7 +10,7 @@ import { Scene } from './scene';
  * 513, in 469 recorded ticks to none with 516; the maze's skeleton strikes with a sword (3eX72hQ7-PU, 24:28 on); the bloodworm's are the leech's (604/603), recorded;
  * the wall beast's its own (893/896), not its grab's swipe. The rest are recorded, or Lost City 377's (the mountain
  * troll, the thrower's block and death): plans/server/review/sounds-missing.md, "Monsters without their sounds". Each
- * is heard dying as well. The Weaponsmaster's block (23) is on film: XUJMpARk6BI, 26 February 2013, from 7:00 on, 83 times.
+ * is heard dying as well. A Black Guard's block (15, Jagex's "steel") is recorded too. The Weaponsmaster's block (23) is on film: XUJMpARk6BI, 26 February 2013, from 7:00 on, 83 times.
  */
 const AT = { x: 3222, y: 3218 };
 
@@ -26,7 +26,7 @@ describe.each([
     ['a mountain troll', 'rs:mountain_troll', 'Mountain Troll', [861], 868, 866],
     ['a thrower troll', 'rs:thrower_troll', 'Thrower Troll', [871], 868, 866],
     ['a jogre', 'rs:jogre', 'Jogre', [449], 451, 450],
-    ['a Black Guard', 'rs:black_guard', 'Black Guard', [417], 419, 418],
+    ['a Black Guard', 'rs:black_guard', 'Black Guard', [417], 15, 418],
     ['a dagannoth that shoots', 'rs:dagannoth', 'Dagannoth', [1623], 1622, 1621],
     ['a skeletal wyvern, with its bite or its tail', 'rs:skeletal_wyvern', 'Skeletal Wyvern', [769, 773], 771, 770],
 ])('%s', (_name, key, name, attacks, hit, death) => {

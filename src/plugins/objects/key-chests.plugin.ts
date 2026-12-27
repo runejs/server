@@ -17,6 +17,8 @@ const HALF = 'rs:half_of_a_key';
 const OTHER_HALF = 'rs:half_of_a_key:987';
 const HALVES = [HALF, OTHER_HALF] as const;
 const CRYSTAL_KEY = 'rs:crystal_key';
+/** Recorded as they are joined (OSRS 1149, t2631). */
+const HALVES_JOIN = 'rs:sound/glass_break';
 const OPENS = 536;
 const OPEN_TICKS = standsFor(2);
 
@@ -178,6 +180,7 @@ const joinHalves: itemOnItemActionHandler = ({ player }) => {
     }
     player.giveItem(CRYSTAL_KEY);
     player.sendMessage('You join the two halves of the key together.');
+    player.playSound(HALVES_JOIN);
 };
 
 export default {

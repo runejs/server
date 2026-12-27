@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
+import { takeItems } from '@plugins/travel/fare';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -52,6 +53,13 @@ describe("a house's kitchen", () => {
         // Nothing till something is taken, and then a sound to it
         expect(await home.hears(() => home.use(13567, 'Search'))).toEqual([]);
         expect(await home.hears(() => home.choose('Tea Leaves'))).toEqual([{ id: PICK, delay: 0 }]);
+        await home.use(13567, 'Search');
+        await home.choose('Pot of Flour');
+        expect(home.held('rs:pot_of_flour')).toBe(1);
+        await home.says('You take some flour.');
+        // Of the tea leaves nothing was said
+        expect((await home.chat()).filter(line => line.startsWith('You take'))).toHaveLength(1);
+        takeItems(home.self, gameId('rs:pot_of_flour'), 1);
         expect(
             ['rs:kettle', 'rs:teapot:7714', 'rs:porcelain_cup:7732', 'rs:beer_glass:7742', 'rs:pie_dish', 'rs:tea_leaves'].map(key =>
                 home.held(key),

@@ -398,14 +398,18 @@
             "tips": "rs:pearl_bolt_tips",
             "count": 6,
             "level": 41,
-            "xp": 3.2
+            "xp": 3.2,
+            "animation": 4470,
+            "sound": "rs:sound/chisel"
         },
         {
             "gem": "rs:oyster_pearls",
             "tips": "rs:pearl_bolt_tips",
             "count": 24,
             "level": 41,
-            "xp": 3.2
+            "xp": 3.2,
+            "animation": 4470,
+            "sound": "rs:sound/chisel"
         },
         {
             "gem": "rs:red_topaz",

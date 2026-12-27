@@ -10,12 +10,12 @@ import { LIGHT_SOURCES, litLight } from './light-sources';
 
 /**
  * Candles, torches, lamps and lanterns (light-sources.ts) lit with a tinderbox and put out again, for no experience (Jagex's
- * Knowledge Base, article 2192, 2 November 2006). The lines and the lantern's sound are recorded in OSRS (captures 75, 101, 1108, 1698,
+ * Knowledge Base, article 2192, 2 November 2006). The lines and the sound of a lantern and of the helmet's lamp are recorded in OSRS (captures 75, 101, 1108, 1698,
  * 1843, 3015, 3308 and 4053); a torch is lit without a sound.
  */
 const TINDERBOX = 'rs:tinderbox';
 const TORCH = 'rs:unlit_torch';
-const LANTERN_LIT = 'rs:sound/skill_light_candle';
+const LAMP_LIT = 'rs:sound/skill_light_candle';
 /** The Fishing Platform, whose crossing wets the tinderbox (Lost City 377's light_source.rs2). */
 const PLATFORM: Area = { x: 2760, y: 3271, w: 45, h: 57 };
 
@@ -38,8 +38,8 @@ const light: itemOnItemActionHandler = ({ player, usedItem, usedWithItem, usedSl
     if (source.lights) {
         player.sendMessage(source.lights);
     }
-    if (source.called === 'lantern') {
-        player.playSound(LANTERN_LIT);
+    if (['lantern', 'helmet'].includes(source.called)) {
+        player.playSound(LAMP_LIT);
     }
     lightChanged(player);
 };

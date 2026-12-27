@@ -47,8 +47,9 @@ describe("a house's games room", () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2565 });
-        scene.placePlayer({ at: { x: 2953, y: 3224 } });
-        scene.placeSecondPlayer({ at: { x: 2954, y: 3224 } });
+        const skills = { attack: 80, strength: 80 };
+        scene.placePlayer({ at: { x: 2953, y: 3224 }, skills });
+        scene.placeSecondPlayer({ at: { x: 2954, y: 3224 }, skills });
         const begun = await scene.begin();
         player = begun.player;
         friend = begun.second!;
@@ -154,11 +155,19 @@ describe("a house's games room", () => {
         expect([winner.held(COINS) - before, winner.held(KEY), prize()]).toEqual([500, 0, undefined]);
     });
 
-    it('takes up to five letters at once, hangs the figure in the end, and sets it up anew', async () => {
+    it('takes up to five letters at once for the whole word, which spares the figure, hangs it in the end, and sets it up anew', async () => {
         await host.use(Id.machine, 'Activate');
         await time.advance(6);
         await openBoard(host);
         await host.press(Id.board, Id.guess);
+        const said: string[] = [];
+        const guessing = (await figure(host))!;
+        const npc = scene.world.npcList.find(each => each?.exists && each.worldIndex === guessing.index)!;
+        const { say } = npc;
+        npc.say = (line: string) => {
+            said.push(line);
+            say.call(npc, line);
+        };
         const heard = await guest.hears(async () => {
             for (const letter of 'QQXJZVK') {
                 await press(host, letter);
@@ -166,10 +175,21 @@ describe("a house's games room", () => {
         });
         // poh_select and poh_wrong, for all about: a letter twice is no use, and a sixth is one too many
         expect(heard.map(({ id }) => id)).toEqual([970, 990, 970, 970, 970, 970, 990]);
-        await host.press(Id.board, Id.guess);
-        await time.advance(1);
-        expect(await word(host)).toMatch(/^_+$/);
-        for (let wrong = 2; wrong < FORMS; wrong++) {
+        // A word guessed wrongly: poh_wrong again, for all about, and a tick later the figure says whose it was; it is not built up, and the word is not told anew
+        const [form, told] = [(await figure(host))!.id, (await host.chat()).filter(line => line.startsWith('Hangman word')).length];
+        const overheads: string[] = [];
+        const wrongly = await guest.hears(async () => {
+            await host.press(Id.board, Id.guess);
+            overheads.push(
+                ...(await time.advance(1)).observations.filter(({ type }) => type === 'npc.chat').map(({ text }) => String(text)),
+            );
+        });
+        expect(wrongly.map(({ id }) => id)).toEqual([990]);
+        expect(said.concat(overheads)).toContain(`${host.self.displayName} guessed wrongly.`);
+        expect((await figure(host))!.id).toBe(form);
+        expect((await host.chat()).filter(line => line.startsWith('Hangman word'))).toHaveLength(told);
+        expect((await player.look(0)).interfaces.chatbox).not.toBe(Id.board);
+        for (let wrong = 1; wrong < FORMS; wrong++) {
             await openBoard(host);
             await press(host, 'Q');
         }
@@ -183,12 +203,12 @@ describe("a house's games room", () => {
     });
 
     it('has a stone struck in turns too, with a sound of its own for a blow out of turn', async () => {
-        await host.settle([{ kind: 'games_room', ...ROOM, turn: 0, pieces: { stone: 'marble_attack_stone' } }]);
+        await host.settle([{ kind: 'games_room', ...ROOM, turn: 0, pieces: { stone: 'clay_attack_stone' } }]);
         void visit(guest.self, homeOf(host.self)!, () => true);
         await time.advance(4);
         await host.standIn(ROOM, { x: 3, y: 4 });
         await guest.standIn(ROOM, { x: 4, y: 5 });
-        await host.use(13394, 'Set-up');
+        await host.use(13393, 'Set-up');
         await host.until(async () => (await host.chat()).includes('You activate the stone.'), 8);
         const hit = async (who: AtHome): Promise<void> => {
             const stone = (await channelOf(who).look(15)).entities.find(({ type, name }) => type === 'npc' && name === 'Combat stone')!;
@@ -199,6 +219,19 @@ describe("a house's games room", () => {
         await hit(guest);
         expect((await guest.hears(() => hit(guest))).filter(({ id }) => id === 990)).toHaveLength(1);
         expect(await guest.chat()).toContain("You've just had your turn.");
+        // Till it shatters: the other reads whose blow it was
+        const shattered = async (who: AtHome): Promise<boolean> => (await who.chat()).includes('You shatter the stone!');
+        let [striker, other] = [host, guest];
+        for (let blows = 0; blows < 60; blows++) {
+            await hit(striker);
+            if (await shattered(striker)) {
+                break;
+            }
+            [striker, other] = [other, striker];
+        }
+        expect(await shattered(striker)).toBe(true);
+        expect(await other.chat()).toContain(`${striker.self.displayName} has shattered the stone!`);
+        expect(await shattered(other)).toBe(false);
     });
 
     it('has ten hoops for each of them, thrown from where they stand, and a board of who scores what', async () => {

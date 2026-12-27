@@ -5,14 +5,16 @@ import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { writesDown } from './util/listen';
 
 /**
  * Those who say something as they fight, met as a player meets them: a warrior struck in Al Kharid's palace, whose brothers come to help
- * (on film, 19 December 2006), and the barbarians, for their beer (OSRS 3211 t2368 to t2371).
+ * (on film, 19 December 2006), and the barbarians, for their beer (OSRS 3211 t2368 to t2371); nobody else's beer is minded (t2703).
  */
 const PALACE = { x: 3293, y: 3172 };
 const LONGHALL = { x: 3081, y: 3437 };
 const BARREL = { id: 11590, x: 3081, y: 3436 };
+const FREE_BARREL = { id: 364, x: 3099, y: 3281 };
 const HELP = 'Brother, I will help thee with this infidel!';
 const OURS = "Oi - that's ours!";
 const WAR_CRY = 'YYEEEEEAAARRRRGGHHHH!!!';
@@ -75,6 +77,25 @@ describe('NPCs who speak up in a fight', () => {
         await until(() => false, 12);
         expect(said).toHaveLength(2);
         [struck, ...near].forEach(warrior => warrior.despawn());
+    });
+
+    it('has nobody mind a glass filled at any other barrel', async () => {
+        said.length = 0;
+        self().teleport(new Position(FREE_BARREL.x, FREE_BARREL.y - 1, 0));
+        await time.advance(3);
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click('item:0', 'Use');
+        await time.advance(1);
+        const barrel = `object:${FREE_BARREL.id}@${FREE_BARREL.x},${FREE_BARREL.y}`;
+        const row = (await player.menuFor(barrel)).menu.find(({ option }) => option.startsWith('Use'))!;
+        await player.click(barrel, row.option);
+        const written = await writesDown(time, 4);
+        expect(written.map(([, what]) => what)).toEqual(['2609', 'moves 827']);
+        expect((await player.look(0)).chat.map(({ text }) => text)).toContain('You fill the glass with beer.');
+        expect(self().inventory.items[0]?.itemId).toBe(gameId('rs:beer'));
+        expect(said).toEqual([]);
+        self().inventory.set(0, { itemId: gameId('rs:beer_glass'), amount: 1 });
     });
 
     it('has the barbarians come for whoever holds a glass to their beer', async () => {

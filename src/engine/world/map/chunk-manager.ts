@@ -75,10 +75,9 @@ export class ChunkManager {
             // Check for a bridge tile above the active tile
             const tileAboveSettings = regionSettings[tileLevel + 1][tileX][tileY];
             if ((tileAboveSettings & 0x2) === 2) {
-                // Set this tile as walkable if the tile above is a bridge -
-                // This is because the maps are stored with bridges being one level
-                // above where their collision maps need to be
-                tileSettings = 0;
+                // Bridges are stored one level above where they are walked, so it is the bridge's own floor that counts here, blocked or
+                // not, and never the water under it (the client's Landscape.createRegion marks a bridge's blocked tile a level down)
+                tileSettings = tileAboveSettings & 0x1;
             }
         }
 

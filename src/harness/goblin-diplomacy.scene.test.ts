@@ -291,6 +291,13 @@ describe('Goblin Diplomacy', () => {
             stirs.push(`${animation} at ${aggie.position.x},${aggie.position.y}`);
             play(animation);
         });
+        // She goes to her cauldron first, eight ticks at the most, and stirs it on the tick after
+        const hasStirred = async (times: number): Promise<void> => {
+            for (let tick = 0; tick < 10 && stirs.length < times; tick++) {
+                await time.advance(1);
+            }
+            expect(stirs).toHaveLength(times);
+        };
         // Round her menu and back to it: where the leaves grow, then another colour
         let said = await talkTo('Aggie', [
             'Can you make dyes for me please?',
@@ -304,6 +311,7 @@ describe('Goblin Diplomacy', () => {
         expect(said).toContain('Red, yellow and blue. Which one would you like?');
         expect(said).toContain('3 lots of redberries and 5 coins to you.');
         expect(said).toContain('Aggie produces a red bottle and hands it to you.');
+        await hasStirred(1);
         said = await talkTo('Aggie', [
             'What could you make for me?',
             'What do you need to make yellow dye?',
@@ -311,19 +319,21 @@ describe('Goblin Diplomacy', () => {
         ]);
         expect(said).toContain("I can make red, yellow and blue dyes. If you'd like some, just bring me the appropriate ingredients.");
         expect(said).toContain('Aggie produces a yellow bottle and hands it to you.');
-        // With the player on her way to the cauldron: she goes round them
-        aggie.teleport(new Position(3087, 3260, 0));
-        await goTo({ x: 3086, y: 3259, level: 0 });
+        await hasStirred(2);
+        // In the nook behind her cauldron, with the player in its one way out: she is put on their very tile (OSRS 3198 t6708)
+        aggie.haltRandomMovement();
+        aggie.teleport(new Position(3083, 3259, 0));
+        await goTo({ x: 3084, y: 3259, level: 0 });
         said = await useOnNpc('rs:woad_leaf', 'Aggie');
         expect(said).toContain('Aggie produces a blue bottle and hands it to you.');
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:blue_dye')]).toEqual([1, 1, 1]);
         // Each stirred from beside the cauldron, wherever she had wandered to
-        await time.advance(8);
-        expect(stirs).toHaveLength(3);
-        // The three tiles recorded, or its other corner when the player stands on all her ways to them
+        await hasStirred(3);
         for (const stir of stirs) {
-            expect(['4352 at 3086,3259', '4352 at 3086,3258', '4352 at 3085,3259', '4352 at 3084,3259']).toContain(stir);
+            const [x, y] = stir.split(' at ')[1].split(',').map(Number);
+            expect([stir.split(' ')[0], Math.max(Math.abs(x - 3085), Math.abs(y - 3258))]).toEqual(['4352', 1]);
         }
+        expect(stirs[2]).toBe('4352 at 3084,3259');
         expect([held('rs:redberries'), held('rs:onion'), held('rs:woad_leaf'), held('rs:coins')]).toEqual([0, 0, 0, 15]);
     }, 180_000);
 
