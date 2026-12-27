@@ -98,7 +98,9 @@ describe('Elemental Workshop I, cut short', () => {
         'has every machine as it was left, after a logout',
         async () => {
             set(Stage.started, ALL_ON);
+            await time.advance(2);
             const before = (await hero.channel.varp(299)).value;
+            expect(before).not.toBe(0);
             await leavesAndComesBack();
             expect(stateOf(hero.player)).toMatchObject(ALL_ON);
             expect((await hero.channel.varp(299)).value).toBe(before);
