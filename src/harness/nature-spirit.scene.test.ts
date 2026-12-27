@@ -219,11 +219,9 @@ describe('Nature Spirit', () => {
             expect(heard('The stone seems to absorb the used spell scroll.')).toHaveLength(1);
             expect([walker.count('rs:mort_myre_fungi'), walker.count('rs:a_used_spell'), await varp(308)]).toEqual([0, 0, 3]);
 
-            // From beside the stone of faith nothing comes of it, and nothing is lost
+            // Away from the stone of faith nothing comes of it, and nothing is lost
             await walker.go(3440, 3337);
-            await entersGrotto(['Ok, thanks.']);
-            await walker.go(3441, 3335);
-            const wrong = said(await walker.talk(FILLIMAN, ["I think I've solved the puzzle!"]));
+            const wrong = said(await entersGrotto(["I think I've solved the puzzle!"]));
             expect(wrong).toContain("Hmm, something still doesn't seem right.");
             expect(stage()).toBe(Stage.shownFungus);
             await walker.go(3440, 3335);
@@ -248,9 +246,9 @@ describe('Nature Spirit', () => {
             expect(changed).toContain('Hmmm, good, the transformation is complete.');
             expect(ticksOf(journal, 'sound', Sound.change)).toHaveLength(1);
             expect(stage()).toBe(Stage.transformed);
-            const [spirit] = scene.world.findNpcsByKey('rs:nature_spirit');
-            expect(spirit.instance).toBe(walker.me.personalInstance);
             expect(said(await searchesWater(['Ok, thanks.']))).toContain('No sorry, not yet!');
+            const spirit = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:nature_spirit');
+            expect(spirit?.instance).toBe(walker.me.personalInstance);
             gives('rs:silver_sickle');
             const blessed = said(await searchesWater());
             expect(blessed).toContain('Your sickle has been blessed!');

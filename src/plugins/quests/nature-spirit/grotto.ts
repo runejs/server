@@ -84,7 +84,13 @@ const starsFly = (from: From[], to: Position, player: Player): void =>
 
 /** The spirit each player has called. */
 const called = new WeakMap<Player, Npc>();
+/** The world's tick in which each goes, unless somebody is talking with him. */
+const goesAt = new WeakMap<Npc, number>();
 const isBusy = new WeakSet<Npc>();
+
+const stays = (spirit: Npc): void => {
+    goesAt.set(spirit, activeWorld.currentTick + STANDS_FOR);
+};
 
 const goes = (player: Player): void => {
     const spirit = called.get(player);
@@ -95,8 +101,7 @@ const goes = (player: Player): void => {
 };
 
 const goesInTime = async (player: Player, spirit: Npc): Promise<void> => {
-    await schedule(STANDS_FOR);
-    while (isBusy.has(spirit)) {
+    while (isBusy.has(spirit) || activeWorld.currentTick < goesAt.get(spirit)!) {
         await schedule(1);
     }
     if (called.get(player) === spirit) {
@@ -113,6 +118,7 @@ const calls = async (player: Player, looks: string, within = COMES_WITHIN): Prom
     const at = freeTileAround(player, player.position, 1, within) ?? player.position;
     const spirit = await activeWorld.spawnNpc(looks, at.copy(), 'SOUTH', 0, player.personalInstance, { respawn: false });
     called.set(player, spirit);
+    stays(spirit);
     spirit.face(player);
     player.playSound(APPEARS);
     void goesInTime(player, spirit);
@@ -142,14 +148,12 @@ export const leavesGrotto = async ({ player }: ObjectInteractionAction): Promise
     player.teleport(OUTSIDE.copy());
 };
 
-/** What goes on between two boxes: the player stands and watches, and he does not go. False when it has been cut short. */
-const watches = async (player: Player, spirit: Npc, scene: () => Promise<boolean>): Promise<boolean> => {
+/** What goes on between two boxes: the player stands and watches. False when it has been cut short. */
+const watches = async (player: Player, scene: () => Promise<boolean>): Promise<boolean> => {
     const hold = player.lock.hold('cutscene');
-    isBusy.add(spirit);
     try {
         return await scene();
     } finally {
-        isBusy.delete(spirit);
         hold.release();
     }
 };
@@ -161,7 +165,7 @@ const ofTheSickle = (player: Player): DialogueTree => [
         `Where would I get a silver sickle?`,
         [
             player => [Mood.neutral, `Where would I get a silver sickle?`],
-            spirit => [
+            filliman => [
                 Mood.neutral,
                 `You could make one yourself if you're artisan enough. I've heard of a distant sandy place where you can buy the mould that you require, it's similar in many respects to the creating of a holy symbol.`,
             ],
@@ -170,13 +174,16 @@ const ofTheSickle = (player: Player): DialogueTree => [
         `What will you do to the silver sickle?`,
         [
             player => [Mood.neutral, `What will you do to the silver sickle?`],
-            spirit => [Mood.neutral, `Why, I will give it my blessings so that the very swamp in which you stand will blossom and bloom!`],
+            filliman => [
+                Mood.neutral,
+                `Why, I will give it my blessings so that the very swamp in which you stand will blossom and bloom!`,
+            ],
             leadTo(ofTheSickle),
         ],
         `How can a blessed sickle help me to defeat the Ghasts?`,
         [
             player => [Mood.neutral, `How can a blessed sickle help me to defeat the Ghasts?`],
-            spirit => [
+            filliman => [
                 Mood.neutral,
                 `My blessings will entice nature to bloom in Mort Myre! And then with natures harvest you can fill a druids pouch and release the Ghasts from their torment.`,
             ],
@@ -192,7 +199,7 @@ const ofTheGhasts = (player: Player): DialogueTree => [
         `How do I get to attack the Ghasts?`,
         [
             player => [Mood.neutral, `How do I get to attack the Ghasts?`],
-            spirit => [
+            filliman => [
                 Mood.neutral,
                 `Go forth and with the sickle make the swamp bloom. Collect natures bounty to fill a druids pouch. So armed will the Ghasts be bound to you until, you flee or they are defeated.`,
             ],
@@ -201,7 +208,7 @@ const ofTheGhasts = (player: Player): DialogueTree => [
         `What's this pouch for?`,
         [
             player => [Mood.neutral, `What's this pouch for?`],
-            spirit => [
+            filliman => [
                 Mood.neutral,
                 `It is for collecting natures bounty, once it contains the blossomed items of the swamp, it will make the Ghasts appear and you can then attack them.`,
             ],
@@ -210,7 +217,7 @@ const ofTheGhasts = (player: Player): DialogueTree => [
         `What can I do with this sickle?`,
         [
             player => [Mood.neutral, `What can I do with this sickle?`],
-            spirit => [
+            filliman => [
                 Mood.neutral,
                 `You may use it wisely within the area of Mort Myre to affect natures balance and bring forth a bounty of natures harvest. Once collected into the druid pouch will the Ghast be apparent.`,
             ],
@@ -219,7 +226,7 @@ const ofTheGhasts = (player: Player): DialogueTree => [
         `I've lost my sickle.`,
         [
             player => [Mood.neutral, `I've lost my sickle!`],
-            spirit => [
+            filliman => [
                 Mood.neutral,
                 `If you should lose the blessed sickle, simply bring another to my altar of nature and refresh it in the grotto waters.`,
             ],
@@ -246,7 +253,7 @@ const isChanged = async (player: Player, spirit: Npc): Promise<void> => {
         return;
     }
     const at = spirit.position;
-    const isSeen = await watches(player, spirit, async () => {
+    const isSeen = await watches(player, async () => {
         if (!(await waitsThere(player, 0))) {
             return false;
         }
@@ -261,6 +268,7 @@ const isChanged = async (player: Player, spirit: Npc): Promise<void> => {
             return false;
         }
         spirit.changeType(NATURE_SPIRIT);
+        stays(spirit);
         stepsOn(player, Stage.enteredGrotto, Stage.transformed);
         return true;
     });
@@ -302,7 +310,7 @@ const blessesSickle = async (player: Player, spirit: Npc): Promise<void> => {
     if (!isHeardOut || !hasSickle || !spirit.exists) {
         return;
     }
-    const isBlessed = await watches(player, spirit, async () => {
+    const isBlessed = await watches(player, async () => {
         starsFly(FOR_THE_SICKLE, player.position, player);
         if (!(await waitsThere(player, 1))) {
             return false;
@@ -365,7 +373,7 @@ const endsIt = async (player: Player, spirit: Npc): Promise<void> => {
         return;
     }
     const at = spirit.position;
-    const isSeen = await watches(player, spirit, async () => {
+    const isSeen = await watches(player, async () => {
         if (!(await waitsThere(player, 0))) {
             return false;
         }
@@ -399,7 +407,7 @@ const endsIt = async (player: Player, spirit: Npc): Promise<void> => {
     void player.showWhenFree(() => void saysFarewell(player), { wait: 0 });
 };
 
-const talkToSpirit = async (player: Player, spirit: Npc): Promise<void> => {
+const answers = async (player: Player, spirit: Npc): Promise<void> => {
     const stage = stageOf(player);
     if (isDone(player)) {
         player.sendMessage('This spirit seems to be busy.');
@@ -430,6 +438,16 @@ const talkToSpirit = async (player: Player, spirit: Npc): Promise<void> => {
         if (isHeardOut && isThrough) {
             await endsIt(player, spirit);
         }
+    }
+};
+
+/** He does not go from before one who talks with him. */
+const talkToSpirit = async (player: Player, spirit: Npc): Promise<void> => {
+    isBusy.add(spirit);
+    try {
+        await answers(player, spirit);
+    } finally {
+        isBusy.delete(spirit);
     }
 };
 
