@@ -212,8 +212,11 @@ describe('Lost City', () => {
             await time.advance(1);
         }
         expect(living('rs:shamus')).toBeUndefined();
-        // Off at once, and any way: not along the row he comes out on, as Lost City sends him
-        expect(roamed[2]).not.toEqual([3139, 3211]);
+        // Off, and any way: not along the row he comes out on, as Lost City sends him. At once, but for the one in eight a tick that has him
+        // choose anew: a way that is shut then holds him till he chooses again (CQ-91)
+        const off = roamed.findIndex(([x, y]) => x !== 3139 || y !== 3211);
+        expect(off).toBeGreaterThanOrEqual(0);
+        expect(off).toBeLessThan(40);
         expect(roamed.some(([, y]) => y !== 3211)).toBe(true);
     }, 300_000);
 
