@@ -33,6 +33,7 @@ describe('ice arrows', () => {
         return seen;
     };
     const shots = (seen: Observation[]) => seen.filter(({ type, id }) => type === 'self.animation' && id === SHOOT).length;
+    const said = (seen: Observation[]) => seen.filter(({ type }) => type === 'message.ReceiveChatboxMessage').map(({ message }) => message);
     const attack = async (): Promise<void> => {
         const { ref } = (await player.look(8)).entities.find(({ type, name }) => type === 'npc' && name === 'Goblin')!;
         await player.click(ref, 'Attack');
@@ -61,7 +62,7 @@ describe('ice arrows', () => {
         await attack();
         const seen = await watch(6);
         expect(shots(seen)).toBe(0);
-        expect(seen.map(({ text }) => text)).toContain("Your bow isn't powerful enough for those arrows.");
+        expect(said(seen)).toContain("Your bow isn't powerful enough for those arrows.");
         expect(me().getEquippedItem('quiver')?.amount).toBe(50);
     }, 120_000);
 
@@ -84,6 +85,6 @@ describe('ice arrows', () => {
         const seen = await watch(12);
         expect(me().getEquippedItem('quiver')?.itemId).toBe(RUNE_ARROW);
         expect(shots(seen)).toBe(0);
-        expect(seen.filter(({ text }) => text === REFUSED).length).toBe(1);
+        expect(said(seen).filter(line => line === REFUSED).length).toBe(1);
     }, 120_000);
 });
