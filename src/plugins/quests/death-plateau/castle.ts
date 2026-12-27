@@ -93,12 +93,14 @@ export const placesBall: itemOnObjectActionHandler = ({ player, object, item }) 
 };
 
 const EQUIPMENT_ROOM_LEAF = 3744;
+/** From inside it opens to anybody: whoever slipped in behind somebody else has no other way out. */
 export const opensEquipmentRoom: objectInteractionActionHandler = async ({ player, object }) => {
-    if (stageOf(player) < Stage.unlockedDoor) {
+    const entering = onDoorAxis(player, object);
+    if (entering && stageOf(player) < Stage.unlockedDoor) {
         player.sendMessage('The door is locked.');
         return;
     }
-    await walkThroughDoor(player, object, EQUIPMENT_ROOM_LEAF, onDoorAxis(player, object), { sound: NICE_DOOR });
+    await walkThroughDoor(player, object, EQUIPMENT_ROOM_LEAF, entering, { sound: NICE_DOOR });
 };
 
 /** Somebody by the door speaks up: whether they were there, and heard out. */

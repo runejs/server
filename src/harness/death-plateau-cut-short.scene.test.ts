@@ -253,6 +253,23 @@ describe('Death Plateau, cut short', () => {
     );
 
     it(
+        'keeps the equipment room shut to whoever has not unlocked it, and nobody in it',
+        async () => {
+            const DOOR = 3743;
+            const lines = told(hero.player);
+            set(Stage.notStarted);
+            await put(new Position(2894, 3565, 0));
+            await hero.clicks('Open', isObject(DOOR));
+            await until(() => lines.includes('The door is locked.'));
+            expect(hero.player.position.y).toBeLessThan(3567);
+            await put(new Position(2894, 3569, 0));
+            await hero.clicks('Open', isObject(DOOR));
+            await until(() => hero.player.position.y < 3567);
+        },
+        PLAY,
+    );
+
+    it(
         'gives again what was lost: the certificate, the boots, the map',
         async () => {
             carries();
