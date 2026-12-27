@@ -132,7 +132,8 @@ describe('Tree Gnome Village, to the first orb', () => {
             expect(await at()).toEqual([Stage.seeksTrackers, 4, 4]);
             await walker.go(2502, 3262, 2);
             expect(said(await walker.talk('Tracker gnome 1'))).toContain('height coordinate.');
-            await walker.go(2524, 3255, 1);
+            // Through the door of the house he is held in, up to his bars
+            await walker.go(2524, 3256);
             expect(said(await walker.talk('Tracker gnome 2'))).toContain('y coordinate.');
             expect(await at()).toEqual([Stage.seeksTrackers, 4, 7]);
         },

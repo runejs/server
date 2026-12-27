@@ -31,6 +31,12 @@ describe('Tree Gnome Village, cut short', () => {
     /** The second player, whose client can be lost and opened again. */
     let hero: Fighter;
     const said = (lines: string[]): string => lines.join(' / ');
+    /** The walker knows no way by the loose railing: up to it, and through, either way. */
+    const throughRailing = async (way: 'in' | 'out') => {
+        await walker.go(2515, way === 'in' ? 3160 : 3161);
+        await walker.use('Loose Railing', 'Squeeze-through', { near: { x: 2515, y: 3161 } });
+        expect(walker.at.y).toBe(way === 'in' ? 3161 : 3160);
+    };
     const one = (key: string) => ({ itemId: gameId(key), amount: 1 });
 
     beforeAll(async () => {
@@ -57,6 +63,7 @@ describe('Tree Gnome Village, cut short', () => {
         'puts the orbs under a player whose pack is full, and gives them again once they are lost',
         async () => {
             walker.me.setQuestProgress(QUEST_ID, Stage.returnedOrb);
+            await throughRailing('out');
             await walker.go(2457, 3299, 3);
             await walker.fight('Khazard warlord');
             expect(said(await walker.outcome())).toContain('You search his satchel and find the orbs of protection.');
@@ -80,7 +87,7 @@ describe('Tree Gnome Village, cut short', () => {
         async () => {
             await walker.go(2504, 3194, 1);
             await walker.talk('Elkoy', ['Yes please.']);
-            await walker.use('Loose Railing', 'Squeeze-through', { near: { x: 2515, y: 3161 } });
+            await throughRailing('in');
             await walker.go(BY_BOLREN.x, BY_BOLREN.y, 1);
             // The orbs are taken as the tree has them, and the thanks begin: gone from them a tick later
             const { interfaceState } = walker.me;
@@ -141,6 +148,7 @@ describe('Tree Gnome Village, cut short', () => {
         async () => {
             const [montai] = scene.world.findNpcsByKey(MONTAI);
             await walker.closeScreen();
+            await throughRailing('out');
             await walker.go(2526, 3216, 3);
             expect(montai.exists).toBe(true);
             const { outgoingPackets, tickQueue } = walker.me;
