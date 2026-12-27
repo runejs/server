@@ -2,13 +2,14 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { setDarkness } from '@engine/interface/fade';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
-import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
 import { STANDARD_LOOK, type TeleportLook } from '@plugins/buttons/magic-teleports.plugin';
@@ -203,7 +204,7 @@ addRandomEvent(
             ...MENAGERIE.map(([npc, x, y]) => ({ npc, at: new Position(x, y, 0), face: 'SOUTH' as const, roams: ROAMS })),
         ],
         // There has to be room for a key
-        shuts: [SidebarTab.SETTINGS, SidebarTab.EMOTES, SidebarTab.MUSIC],
+        shuts: [tabIndex.settings, tabIndex.emotes],
         takenBack: [PRISON_KEY],
         // OSRS, rsprox 555 tick 6023 and 4067 tick 5051
         beginsAfter: 0,
