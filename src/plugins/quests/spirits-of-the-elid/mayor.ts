@@ -1,6 +1,6 @@
 import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { type DialogueTree, dialogue, execute, leadTo, titled } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { isWoman } from '@plugins/random-events/core/manners';
@@ -14,7 +14,15 @@ import { STATUETTE, Stage, carries, isDone, reaches, stageOf } from './stages';
  */
 export const MAYOR = 'rs:awusah_the_mayor';
 
-const goesOn = (player: Player): DialogueTree => [player => [Mood.neutral, "I'm sorry to hear of your plight, but I must be going."]];
+const MUST_GO = "I'm sorry to hear of your plight, but I must be going.";
+const goesOn = (player: Player): DialogueTree => [player => [Mood.neutral, MUST_GO]];
+
+/**
+ * UNVERIFIED (SE-K): the two answers are the player's own next lines, as in the quests whose start is on film: The Restless Ghost (12 December 2006)
+ * and Black Knights' Fortress (2007). OSRS asks "Start the Spirits of the Elid quest?" here, as it does before every quest since some later year. A
+ * film of 2006 or 2007 of the start would settle it.
+ */
+const WILL_LOOK = 'Ok I will have a look around and see what I can do.';
 
 const aboutTheCurse = (player: Player): DialogueTree => [
     options => [
@@ -38,19 +46,18 @@ const aboutTheCurse = (player: Player): DialogueTree => [
                 Mood.shifty,
                 'Well we think it was because we were negligent in our duty to protect a priest of Saradomin. He came to us a few weeks ago from the north and we welcomed him into our town. He taught us much of the wisdom of Saradomin. Then about a week ago, we found him dead by the river. It seems unlikely that it is coincidence we were then cursed. If you look around the town you might be able to find out more.',
             ],
-            options =>
-                titled('Start the Spirits of the Elid quest?', [
-                    'Yes.',
-                    [
-                        execute(() => reaches(player, Stage.started)),
-                        player => [Mood.happy, 'Ok I will have a look around and see what I can do.'],
-                        mayor => [Mood.happy, 'Good luck to you.'],
-                    ],
-                    'No.',
-                    goesOn(player),
-                ]),
+            options => [
+                WILL_LOOK,
+                [
+                    execute(() => reaches(player, Stage.started)),
+                    player => [Mood.happy, WILL_LOOK],
+                    mayor => [Mood.happy, 'Good luck to you.'],
+                ],
+                MUST_GO,
+                goesOn(player),
+            ],
         ],
-        "I'm sorry to hear of your plight, but I must be going.",
+        MUST_GO,
         goesOn(player),
     ],
 ];

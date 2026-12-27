@@ -271,6 +271,13 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
             expect(held(VESSEL)).toBe(0);
             await leavesAndComesBack();
             expect([held(VESSEL), stateOf(hero.player).tiadeche]).toEqual([1, Tiadeche.wantsKarambwan]);
+            // And walked off from the first box of it
+            await besides('rs:unnamed_2483');
+            await usesOn(VESSEL, 'Tiadeche');
+            await talksUntil(() => held(VESSEL) === 0);
+            hero.player.interfaceState.closeAllSlots();
+            await time.advance(2);
+            expect(held(VESSEL)).toBe(1);
 
             // The whole banana: walked off from what he says of it
             set(3, { tinsay: Tinsay.wantsRum });

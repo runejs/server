@@ -13,7 +13,7 @@ const SCROLL = 220;
 /** The 435's scroll has twelve lines, yellow where no colour is given. */
 const SCROLL_LINES = 12;
 
-const showScroll = (player: Player, text: string[], colour?: string): void => {
+export const showScroll = (player: Player, text: string[], colour?: string): void => {
     for (let line = 0; line < SCROLL_LINES; line++) {
         const words = text[line] ?? '';
         player.modifyWidget(SCROLL, { childId: line + 1, text: words && colour ? `<col=${colour}>${words}</col>` : words });

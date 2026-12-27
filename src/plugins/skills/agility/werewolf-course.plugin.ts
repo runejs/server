@@ -315,10 +315,10 @@ const trainer = ({ player }: NpcInteractionAction): void => {
 
 /**
  * What the trainer by the ladder says over his head, one line every twelve ticks whatever the player does (R1858: t15928, t15940,
- * t16012, t16024 and t16036, all on one count). The lines are the OSRS wiki's transcript of him; two of them are in the recording.
+ * t16012, t16024 and t16036; R1849: fourteen from t7443 to t7839, all on one count). All three lines are recorded.
  */
-// UNVERIFIED (CW-55): that each line is as likely as the others. Of the five recorded, four are the last and one the first. A
-// recording of somebody standing by him for some minutes would settle it.
+// UNVERIFIED (CW-55): that each line is as likely as the others. Of the nineteen recorded, four are the first, four the second and eleven the
+// last, which even odds give now and then. A longer recording beside him would settle it.
 const REMINDERS = [
     'Remember - no stick, no agility bonus!',
     "Bring me the stick when you've finished the course!",

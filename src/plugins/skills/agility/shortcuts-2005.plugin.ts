@@ -99,8 +99,8 @@ const jumpTwo =
 
 /**
  * The dungeon pipes (Edgeville 51, Taverley 70): through in two squeezes of three tiles each, ten XP at the end. A player who
- * gets stuck still comes through and is paid, hurt as they come out (recorded in Taverley's, cap1437 t146), though never at
- * six hitpoints or fewer (the OSRS wiki).
+ * gets stuck still comes through and is paid, hurt as they come out (recorded in Taverley's, cap1437 t146, and in Edgeville's,
+ * cap95 t5814 for 6 and cap550 t29615 for 5), though never at six hitpoints or fewer (the OSRS wiki).
  */
 // UNVERIFIED (CW-33): the odds of sticking are OSRS's (Jagex's, by its wiki's charts), as are Cairn Isle's below. That either
 // could fail in 2006 is not shown: a page or video of that year with a failure would settle it.
