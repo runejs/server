@@ -32,20 +32,7 @@
         "rs:rantz talk-to",
         "rs:scarg talk-to"
     ],
-    "Biohazard, which is not built": [
-        "rs:chancy talk-to",
-        "rs:chancy:339 talk-to",
-        "rs:da_vinci talk-to",
-        "rs:da_vinci:337 talk-to",
-        "rs:guidor talk-to",
-        "rs:guidor_s_wife talk-to",
-        "rs:hops talk-to",
-        "rs:hops:341 talk-to",
-        "rs:jerico talk-to",
-        "rs:kilron talk-to",
-        "rs:king_lathas talk-to",
-        "rs:omart talk-to"
-    ],
+    "Biohazard, which is not built": ["rs:guidor talk-to"],
     "Cabin Fever, which is not built": [
         "rs:bill_teach talk-to",
         "rs:bill_teach:3157 talk-to",
@@ -136,14 +123,7 @@
         "rs:unnamed_3145 talk-to",
         "rs:unnamed_3146 talk-to"
     ],
-    "Fishing Contest, which is not built": [
-        "rs:austri talk-to",
-        "rs:big_dave talk-to",
-        "rs:bonzo talk-to",
-        "rs:joshua talk-to",
-        "rs:unnamed_226 talk-to",
-        "rs:vestri talk-to"
-    ],
+    "Fishing Contest, which is not built": ["rs:big_dave talk-to", "rs:bonzo talk-to", "rs:joshua talk-to", "rs:unnamed_226 talk-to"],
     "Garden of Tranquillity, which is not built": ["rs:bernald talk-to", "rs:ellamaria talk-to"],
     "Ghosts Ahoy, which is not built": [
         "rs:ghost_banker talk-to",
@@ -161,20 +141,15 @@
     ],
     "Hazeel Cult, which is not built": [
         "rs:alomone talk-to",
-        "rs:butler_jones talk-to",
-        "rs:ceril_carnillean talk-to",
         "rs:claus_the_chef talk-to",
         "rs:clivet talk-to",
-        "rs:guard:887 talk-to",
         "rs:hazeel_cultist talk-to",
-        "rs:henryeta_carnillean talk-to",
-        "rs:philipe_carnillean talk-to"
+        "rs:henryeta_carnillean talk-to"
     ],
-    "Heroes' Quest, which is not built": ["rs:garv talk-to", "rs:grip talk-to", "rs:grubor talk-to", "rs:trobert talk-to"],
+    "Heroes' Quest, which is not built": ["rs:grip talk-to", "rs:trobert talk-to"],
     "Holy Grail, which is not built": [
         "rs:black_knight_titan talk-to",
         "rs:fisherman talk-to",
-        "rs:galahad talk-to",
         "rs:grail_maiden talk-to",
         "rs:king_percival talk-to",
         "rs:peasant talk-to",
@@ -357,8 +332,6 @@
     ],
     "Legends' Quest, which is not built": [
         "rs:irvig_senay talk-to",
-        "rs:jungle_forester talk-to",
-        "rs:jungle_forester:402 talk-to",
         "rs:radimus_erkle talk-to",
         "rs:ranalph_devere talk-to",
         "rs:san_tojalon talk-to",
@@ -523,11 +496,8 @@
     ],
     "Pest Control, which is not built": ["rs:squire:3796 talk-to", "rs:squire:3798 talk-to", "rs:squire:3799 talk-to"],
     "Plague City, which is not built": [
-        "rs:alrena talk-to",
-        "rs:billy_rehnison talk-to",
         "rs:bravek talk-to",
         "rs:edmond talk-to",
-        "rs:jethick talk-to",
         "rs:martha_rehnison talk-to",
         "rs:milli_rehnison talk-to",
         "rs:ted_rehnison talk-to",
@@ -652,7 +622,7 @@
         "rs:kent talk-to",
         "rs:unnamed_697 talk-to"
     ],
-    "Sheep Herder, which is not built": ["rs:councillor_halgrive talk-to", "rs:farmer_brumty talk-to"],
+    "Sheep Herder, which is not built": ["rs:farmer_brumty talk-to"],
     "Shilo Village, which is not built": ["rs:mosol_rei talk-to"],
     "Skippy and the Mogres, which is not built": ["rs:unnamed_2795 talk-to"],
     "Spirits of the Elid, which is not built": [
@@ -776,7 +746,6 @@
     ],
     "The Grand Tree, which is not built": [
         "rs:foreman talk-to",
-        "rs:glough talk-to",
         "rs:shipyard_worker talk-to",
         "rs:shipyard_worker:39 talk-to",
         "rs:shipyard_worker:675 talk-to"
@@ -810,7 +779,6 @@
         "rs:al_shabim talk-to",
         "rs:ana talk-to",
         "rs:female_slave talk-to",
-        "rs:irena talk-to",
         "rs:male_slave talk-to",
         "rs:mercenary_captain talk-to",
         "rs:mine_cart_driver talk-to",
@@ -860,22 +828,17 @@
         "rs:city_guard talk-to",
         "rs:enclave_guard talk-to",
         "rs:gorad talk-to",
-        "rs:grew talk-to",
         "rs:mad_skavid talk-to",
-        "rs:og talk-to",
-        "rs:ogre_chieftain talk-to",
         "rs:ogre_guard:858 talk-to",
         "rs:ogre_guard:859 talk-to",
         "rs:ogre_guard:860 talk-to",
-        "rs:ogre_guard:861 talk-to",
         "rs:ogre_shaman talk-to",
         "rs:scared_skavid talk-to",
         "rs:skavid:865 talk-to",
         "rs:skavid:866 talk-to",
         "rs:skavid:867 talk-to",
         "rs:skavid:868 talk-to",
-        "rs:toban talk-to",
-        "rs:watchtower_wizard talk-to"
+        "rs:toban talk-to"
     ],
     "Zogre Flesh Eaters, which is not built": [
         "rs:grish talk-to",
