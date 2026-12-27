@@ -10,7 +10,7 @@ import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { WATCH_DISTANCE } from '@engine/world/world';
 import { inMultiwayArea } from '@plugins/combat/core/areas';
 import { callOffFight } from '@plugins/combat/core/call-off';
-import { startCombat } from '@plugins/combat/core/combat-loop';
+import { onFightStart, startCombat } from '@plugins/combat/core/combat-loop';
 import { combatStateOf, inCombat, isDying, underAttackBy } from '@plugins/combat/core/combat-state';
 import { setNpcAttackRule } from '@plugins/combat/core/npc-attacks';
 import { npcDetailsOf } from '@plugins/combat/core/npc-details';
@@ -83,12 +83,20 @@ const setsUponFoe = (npc: Npc): void => {
     if (foes.length === 0 || !isWatched(npc)) {
         return;
     }
-    const foe = pick(foes);
-    startCombat(npc, foe, npcStrategy(npc));
-    // Refused, as one who is held up is, he wanders on: nothing else would set him going again
-    if (combatStateOf(npc).target === foe) {
-        npc.haltRandomMovement();
-    }
+    startCombat(npc, pick(foes), npcStrategy(npc));
+};
+
+/** How often a fighter is asked whether anybody is still there to see him. */
+const LOOKED_AT_EVERY = 10;
+
+/** Leaves the fight off once nobody is near, whether he can get at his foe or not: he would go after him for good. */
+const whileWatched = async (npc: Npc, foe: Npc): Promise<void> => {
+    do {
+        await waits(npc, LOOKED_AT_EVERY);
+        if (!isWatched(npc)) {
+            callOffFight(npc, foe);
+        }
+    } while (combatStateOf(npc).target === foe);
 };
 
 const heardAbout = ({ position, instance }: Actor, sound: number | undefined, clientDelay = 0): void => {
@@ -100,12 +108,8 @@ const heardAbout = ({ position, instance }: Actor, sound: number | undefined, cl
 /** A gnome's arrow, which strikes with a sound of its own; undefined for who fights hand to hand. */
 const arrowOf = (npc: Npc) => npcDetailsOf(npc)?.combat?.attacks?.find(({ type }) => type === 'ranged')?.projectile?.profile;
 
-const strikes: npcAttackActionHandler = ({ npc, target, replace }) => {
+const strikes: npcAttackActionHandler = ({ npc, target }) => {
     if (!areFoes(npc, target)) {
-        return;
-    }
-    if (!isWatched(npc)) {
-        replace(() => callOffFight(npc, target));
         return;
     }
     heardAbout(npc, npcSoundsOf(npc).attack);
@@ -134,6 +138,13 @@ const isStruck: combatHitActionHandler = async ({ source, target }) => {
         );
     }
 };
+
+onFightStart('gnome-battlefield', (attacker, target) => {
+    if (areFoes(attacker, target)) {
+        // Fallen, there is nothing to leave off
+        whileWatched(attacker as Npc, target as Npc).catch(() => undefined);
+    }
+});
 
 // A gnome shoots at a trooper from beside him too, 33 times of 33, where a player that near is struck by some of them
 setNpcAttackRule('gnome-battlefield', (npc, target, attack) => !isGnome(npc) || !areFoes(npc, target) || attack.type === 'ranged');

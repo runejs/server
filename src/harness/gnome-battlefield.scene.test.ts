@@ -4,12 +4,13 @@ import type { Actor } from '@engine/world/actor/actor';
 import { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { onFightStart } from '@plugins/combat/core/combat-loop';
 import { combatStateOf, hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { distanceToFootprint } from '@plugins/combat/core/reach';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { clickInView } from './util/click-in-view';
 
 /**
  * The battle north of the Tree Gnome Village with its own people, as the recordings of it have it (plans/server/review/place-battlefield.md): watched from
@@ -37,7 +38,7 @@ describe("the gnomes' battlefield", () => {
     let tick = 0;
     const begun: { who: Npc; tiles: number }[] = [];
     const blows: { tick: number; who: Npc; movement: number }[] = [];
-    const cries: { who: Npc; line: string; withABlow: boolean }[] = [];
+    const cries: { tick: number; who: Npc; line: string }[] = [];
     const heard: Sound[] = [];
     const fallen: { at: Position; left: number }[] = [];
 
@@ -50,19 +51,12 @@ describe("the gnomes' battlefield", () => {
 
     /** A tick of the battle, with what is seen and heard of it written down. */
     const plays = async (): Promise<void> => {
-        const before = new Map(fighters().map(npc => [npc, combatStateOf(npc).target]));
         const falling = fighters().filter(isDying);
         const { observations } = await time.advance(1);
         tick++;
         for (const { type, soundId, delay, radius } of observations) {
             if (type === 'message.PlaySoundAtPosition') {
                 heard.push({ tick, id: Number(soundId), delay: Number(delay), radius: Number(radius) });
-            }
-        }
-        for (const npc of fighters()) {
-            const { target } = combatStateOf(npc);
-            if (isFighter(target) && !before.get(npc) && combatStateOf(target).target !== npc) {
-                begun.push({ who: npc, tiles: tilesBetween(npc, target) });
             }
         }
         for (const npc of falling) {
@@ -87,10 +81,16 @@ describe("the gnomes' battlefield", () => {
             }
             return moves.call(this, animation);
         });
+        // Asked as he turns on his foe: by the end of the tick either may have stepped
+        onFightStart('gnome-battlefield-scene', (who, foe) => {
+            if (isFighter(who) && isFighter(foe) && !combatStateOf(who).attackers.has(foe)) {
+                begun.push({ who, tiles: distanceToFootprint(who, foe) });
+            }
+        });
         const says = Npc.prototype.say;
         jest.spyOn(Npc.prototype, 'say').mockImplementation(function (this: Npc, line) {
             if (isFighter(this)) {
-                cries.push({ who: this, line, withABlow: blows.some(blow => blow.who === this && blow.tick === tick) });
+                cries.push({ tick, who: this, line });
             }
             return says.call(this, line);
         });
@@ -108,7 +108,7 @@ describe("the gnomes' battlefield", () => {
 
     it('begins between a gnome and a trooper one or two tiles apart, and mostly by the gnome', () => {
         expect(begun.length).toBeGreaterThan(10);
-        expect(begun.filter(({ tiles }) => tiles > 2)).toEqual([]);
+        expect(begun.map(({ tiles }) => tiles).filter(tiles => tiles > 2)).toEqual([]);
         expect(begun.filter(({ who }) => !isTrooper(who)).length).toBeGreaterThan(begun.length / 2);
     });
 
@@ -151,7 +151,8 @@ describe("the gnomes' battlefield", () => {
         const [troopers, gnomes] = [cries.filter(({ who }) => isTrooper(who)), cries.filter(({ who }) => !isTrooper(who))];
         expect(gnomes.length).toBeGreaterThan(0);
         expect(troopers.length).toBeGreaterThan(0);
-        expect(gnomes.every(({ line, withABlow }) => CRIES.includes(line) && withABlow)).toBe(true);
+        const withABlow = (cry: (typeof cries)[number]) => blows.some(({ who, tick }) => who === cry.who && tick === cry.tick);
+        expect(gnomes.every(cry => CRIES.includes(cry.line) && withABlow(cry))).toBe(true);
         expect(troopers.every(({ line }) => TROOPERS_CRIES.includes(line))).toBe(true);
     });
 
@@ -192,16 +193,23 @@ describe("the gnomes' battlefield", () => {
     it('lets the player strike a trooper who has a fight already, and the kill and the bones are theirs', async () => {
         const before = self.skills.attack.exp + self.skills.strength.exp + self.skills.defence.exp;
         let trooper: Npc | undefined;
-        while (!trooper) {
+        for (let tries = 0; tries < 200 && !trooper; tries++) {
             await plays();
-            trooper = fighters().find(
-                npc => isTrooper(npc) && !isDying(npc) && isFighter(combatStateOf(npc).target) && tilesBetween(npc, self) <= 8,
-            );
+            // One who can be clicked where he stands now: they fall, and step behind one another
+            const { entities } = await player.look(8);
+            for (const npc of fighters().filter(each => isTrooper(each) && !isDying(each) && isFighter(combatStateOf(each).target))) {
+                const ref = entities.find(({ index }) => index === npc.worldIndex)?.ref;
+                const menu = ref && (await player.menuFor(ref).catch(() => null));
+                if (ref && menu?.options.includes('Attack')) {
+                    await player.click(ref, 'Attack');
+                    trooper = npc;
+                    break;
+                }
+            }
         }
-        const { ref } = (await player.look(12)).entities.find(
-            ({ id, at }) => id === trooper.id && at.x === trooper.position.x && at.y === trooper.position.y,
-        )!;
-        await clickInView(player, time, ref, 'Attack');
+        if (!trooper) {
+            throw new Error('nobody to strike in two hundred ticks');
+        }
         for (let i = 0; i < 100 && trooper.exists; i++) {
             await plays();
         }
@@ -220,6 +228,10 @@ describe("the gnomes' battlefield", () => {
             await plays();
         }
         expect(blows).toEqual([]);
-        expect(fighters().filter(npc => combatStateOf(npc).target)).toEqual([]);
+        expect(
+            fighters()
+                .filter(npc => combatStateOf(npc).target || npc.interaction.active)
+                .map(({ key }) => key),
+        ).toEqual([]);
     }, 300_000);
 });
