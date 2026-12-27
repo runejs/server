@@ -118,7 +118,8 @@ const goesHunting = async (player: Player, npc: Npc): Promise<void> => {
     const isLast = isArmed(player);
     const isBack = await seesHunt(player, npc.position.copy(), isLast, () => to(player, Tamayu.done));
     if (isBack && !isLast) {
-        player.face(npc);
+        // Turned to him once: nothing holds the player's look any more (75, t4548)
+        player.face(npc.position.copy());
         await saysMore(player, howItWent(player));
     }
 };

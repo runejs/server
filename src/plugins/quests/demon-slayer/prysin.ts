@@ -260,7 +260,8 @@ const goToTheCase = async (player: Player, npc: Npc): Promise<void> => {
         player.teleport(PLAYER_AT_CASE);
         await activeWorld.ticks(1);
     }
-    player.face(npc);
+    // Turned to him once: nothing holds the player's look while he opens the case (1843, t10051-10075)
+    player.face(PRYSIN_AT_CASE);
 };
 
 /**

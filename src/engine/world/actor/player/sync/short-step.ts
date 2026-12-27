@@ -7,6 +7,12 @@ export interface Standing {
     instance: WorldInstance;
 }
 
+const isWithin = (tiles: number, seen: Standing | null, { position, instance }: Standing): boolean =>
+    seen !== null &&
+    seen.instance === instance &&
+    seen.position.level === position.level &&
+    Math.max(Math.abs(seen.position.x - position.x), Math.abs(seen.position.y - position.y)) <= tiles;
+
 /** How far a script may put a player for the clients to walk them there. */
 const WALKED_WITHIN = 2;
 
@@ -18,8 +24,14 @@ const WALKED_WITHIN = 2;
  *
  * The scripts' other word, `p_telejump`, which appears however near, is `Player.appearAt`.
  */
-export const isShortStep = (seen: Standing | null, { position, instance }: Standing): boolean =>
-    seen !== null &&
-    seen.instance === instance &&
-    seen.position.level === position.level &&
-    Math.max(Math.abs(seen.position.x - position.x), Math.abs(seen.position.y - position.y)) <= WALKED_WITHIN;
+export const isShortStep = (seen: Standing | null, now: Standing): boolean => isWithin(WALKED_WITHIN, seen, now);
+
+/** As far as the client of 2006 can be told of a new tile without putting the player there at once (Actor.method787). */
+const GLIDED_WITHIN = 8;
+
+/**
+ * Whether the clients may be left to glide a player to another tile by themselves. Told to have them appear there as well, they put them on the far tile
+ * at once and slide them back to the near one in the cycles before the glide begins: the leaper of a stepping stone was seen over the water, back, and
+ * across. Today's game sends one and the same glide either way (741, 749, 840, 1603), so its client makes nothing of it.
+ */
+export const isGlided = (seen: Standing | null, now: Standing): boolean => isWithin(GLIDED_WITHIN, seen, now);

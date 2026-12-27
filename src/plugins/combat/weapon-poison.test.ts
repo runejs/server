@@ -1,8 +1,11 @@
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import type { ItemDetails } from '@engine/config/item-config';
+import { gameId } from '@engine/config/item-keys';
+import { Filestore } from '@runejs/filestore';
 import * as poisonedWeapons from '../../../data/config/poisoned-weapons.json';
 import { RANGED_POISON_PENALTY, poisonDamage, venomOf } from './core/poison';
+import { WEAPONS } from './weapon-poison.plugin';
 
 const ITEMS = join(__dirname, '../../../data/config/items');
 type Entry = { metadata?: Record<string, unknown>; variations?: (Entry & { suffix: string })[] };
@@ -28,4 +31,33 @@ describe('a poisoned weapon', () => {
         const beats = forms.slice(0, 3).map(form => firstBeat(form, byHand ? 0 : RANGED_POISON_PENALTY));
         expect(beats).toEqual(byHand ? [4, 5, 6] : [2, 3, 4]);
     });
+});
+
+/** Poisoned things of the 435 that nothing clean stands behind. */
+const NOTHING_CLEAN: Record<string, [number, string][]> = {
+    '(p)': [
+        [818, 'Poisoned dart(p)'],
+        [1235, 'Poisoned dagger(p)'],
+    ],
+    '(p+)': [[5684, 'Poison dagger(p+)']],
+    '(p++)': [[5702, 'Poison dagger(p++)']],
+};
+const LAST_ITEM = 9925;
+
+describe('weapon poison', () => {
+    it.each(Object.keys(NOTHING_CLEAN).map((mark, strength) => [mark, strength] as const))(
+        'has a way to every weapon the cache has with a %s behind its name',
+        (mark, strength) => {
+            const { itemStore } = new Filestore('cache', { xteas: {} }).configStore;
+            const named = Array.from({ length: LAST_ITEM + 1 }, (_, id) => id).flatMap(id => {
+                const { name, widgetOptions } = itemStore.getItem(id) ?? {};
+                return name?.endsWith(mark) && widgetOptions?.includes('Wield') ? [[id, name] as const] : [];
+            });
+            // The count, so that a cache that does not read fails here and not in silence
+            expect(named.length).toBeGreaterThan(50);
+            const reached = new Set([...WEAPONS.values()].map(({ forms }) => gameId(forms[strength])));
+            expect(named.filter(([id]) => !reached.has(id))).toEqual(NOTHING_CLEAN[mark]);
+            expect([...reached].filter(id => !named.some(([each]) => each === id))).toEqual([]);
+        },
+    );
 });

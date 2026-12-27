@@ -21,7 +21,7 @@ import { watchHouses } from './visits';
  * "Banish"; the hanged one has "Reset"), and its window (393) is in the chatbox, a guess at a time. The words, the turns, the sounds and the tick between a
  * guess and its answer are recorded (OSRS, rsprox 2747 to 2751); "Hangman word:" is on a film of 2006-07 too (SlF81mtidlA, 1:45).
  *
- * UNVERIFIED (MF-156): that a turn waits only for others who have guessed in the same game, and all of a game that is lost, which nobody has recorded: that
+ * UNVERIFIED (MF-156): that a sixth letter put to others, or one twice, sounds as a wrong word; that a turn waits only for others who have guessed in the same game, and all of a game that is lost, which nobody has recorded: that
  * the word is told as he hangs. A film or a recording would settle both.
  */
 const MACHINE = piecesOf('games_room', 'game').find(({ key }) => key === 'hangman')!.objects;
@@ -30,7 +30,7 @@ const FIGURES = Array.from({ length: FORMS }, (_, form) => (form === 0 ? 'rs:han
 const BOARD = 393;
 const ALPHABET = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const Child = { GUESS: 27, GUESSED: 28, WORD: 29, HOW: 31 } as const;
-/** poh_select and poh_wrong: a guess is heard by who makes it, a letter put to others or refused by all about them. */
+/** poh_select and poh_wrong: a letter guessed is heard by who guesses it, one put to others and a word guessed wrongly by all about them. */
 const Sound = { SELECT: 970, WRONG: 990 };
 const HEARD = 5;
 
@@ -134,18 +134,22 @@ const closeBoard = (player: Player): void => {
     }
 };
 
-const guess = async (player: Player, home: Home, now: Played, letters: string[]): Promise<void> => {
+/** Guesses one letter, or with several the whole word. */
+const guess = async (player: Player, home: Home, now: Played, letters: string | string[]): Promise<void> => {
     const { game, turns, figure } = now;
     closeBoard(player);
     if (now.answering || !turns.mayGo(player)) {
         return;
     }
     turns.goes(player);
-    if (!game.guess(letters)) {
+    const isWrongWord = typeof letters !== 'string' && !game.solve(letters);
+    if (typeof letters === 'string' && !game.guess(letters)) {
         figure.changeType(FIGURES[game.form]);
     }
-    // The word itself has its jingle alone
-    if (!game.won) {
+    if (isWrongWord) {
+        heard(player, Sound.WRONG);
+    } else if (!game.won) {
+        // The word itself has its jingle alone
         player.playSound(Sound.SELECT);
     }
     now.answering = true;
@@ -162,6 +166,8 @@ const guess = async (player: Player, home: Home, now: Played, letters: string[])
     } else if (game.lost) {
         tellAll(home, `Hangman word: ${game.word}!`);
         endGame(home, 'hangman');
+    } else if (isWrongWord) {
+        figure.say(`${player.displayName} guessed wrongly.`);
     } else {
         tellWord(home, now);
     }
@@ -182,7 +188,7 @@ const click: buttonActionHandler = async ({ player, buttonId }) => {
         if (!picked) {
             together.set(player, []);
             player.outgoingPackets.toggleWidgetVisibility(BOARD, Child.HOW, false);
-        } else if (picked.length > 0) {
+        } else {
             await guess(player, home, now, picked);
         }
         return;
@@ -190,7 +196,7 @@ const click: buttonActionHandler = async ({ player, buttonId }) => {
     const letter = ALPHABET[buttonId];
     if (!picked) {
         if (!now.game.knows(letter)) {
-            await guess(player, home, now, [letter]);
+            await guess(player, home, now, letter);
         }
     } else if (now.game.knows(letter) || picked.includes(letter) || picked.length === MOST_LETTERS) {
         heard(player, Sound.WRONG);

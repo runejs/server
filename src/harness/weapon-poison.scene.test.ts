@@ -124,17 +124,26 @@ describe('each weapon poison on each kind of weapon', () => {
         await scene.destroy();
     });
 
-    // The plain kind did not know the bolts, the white dagger, the black spear and the like by the names their poisoned forms have
+    // The plain kind on those whose poisoned form is not named after the clean one as the others' are: none of them took any until 27 December 2026
     it.each([
-        [PLAIN, 'rs:mithril_bolt', 5, 'rs:mithril_bolts_p', 'You poison some bolts.'],
-        [PLAIN, 'rs:black_spear', 1, 'rs:black_spear_p', 'You poison a spear.'],
-        [PLAIN, 'rs:white_dagger', 1, 'rs:white_dagger_p', 'You poison the dagger.'],
-        [EXTRA, 'rs:bronze_dart', 5, 'rs:bronze_dart_p_plus', 'You poison some darts.'],
-        [EXTRA, 'rs:rune_arrow', 5, 'rs:rune_arrow_p_plus', 'You poison some arrows.'],
-        [SUPER, 'rs:rune_javelin', 5, 'rs:rune_javelin_p_plus_plus', 'You poison the javelins.'],
-        [SUPER, 'rs:dragon_dagger', 1, 'rs:dragon_dagger:p++', 'You poison the dagger.'],
-    ])('%s on %s', async (poison, weapon, amount, poisoned, line) => {
+        [PLAIN, 'rs:black_dart', 'rs:black_dart_p', 'You poison some darts.'],
+        [PLAIN, 'rs:black_spear', 'rs:black_spear_p', 'You poison a spear.'],
+        [PLAIN, 'rs:white_dagger', 'rs:white_dagger_p', 'You poison the dagger.'],
+        [PLAIN, 'rs:bone_dagger', 'rs:bone_dagger_p', 'You poison the dagger.'],
+        [PLAIN, 'rs:blurite_bolt', 'rs:blurite_bolts_p', 'You poison some bolts.'],
+        [PLAIN, 'rs:iron_bolt', 'rs:iron_bolts_p', 'You poison some bolts.'],
+        [PLAIN, 'rs:steel_bolt', 'rs:steel_bolts_p', 'You poison some bolts.'],
+        [PLAIN, 'rs:mithril_bolt', 'rs:mithril_bolts_p', 'You poison some bolts.'],
+        [PLAIN, 'rs:adamant_bolt', 'rs:addy_bolts_p', 'You poison some bolts.'],
+        [PLAIN, 'rs:runite_bolt', 'rs:runite_bolts_p', 'You poison some bolts.'],
+        [PLAIN, 'rs:silver_bolt', 'rs:silver_bolts_p', 'You poison some bolts.'],
+        [EXTRA, 'rs:bronze_dart', 'rs:bronze_dart_p_plus', 'You poison some darts.'],
+        [EXTRA, 'rs:rune_arrow', 'rs:rune_arrow_p_plus', 'You poison some arrows.'],
+        [SUPER, 'rs:rune_javelin', 'rs:rune_javelin_p_plus_plus', 'You poison the javelins.'],
+        [SUPER, 'rs:dragon_dagger', 'rs:dragon_dagger:p++', 'You poison the dagger.'],
+    ])('%s on %s', async (poison, weapon, poisoned, line) => {
         const { inventory } = scene.world.findPlayer(scene.username)!;
+        const amount = /_(arrow|bolt|dart|javelin)$/.test(weapon) ? 5 : 1;
         inventory.clear();
         inventory.add({ itemId: gameId(weapon), amount });
         inventory.add({ itemId: gameId(poison), amount: 1 });
@@ -144,12 +153,16 @@ describe('each weapon poison on each kind of weapon', () => {
             expect.objectContaining({ itemId: gameId(poisoned), amount }),
             expect.objectContaining({ itemId: VIAL, amount: 1 }),
         ]);
-        // One that is poisoned takes no more of it
-        inventory.set(1, { itemId: gameId(SUPER), amount: 1 });
+    });
+
+    it.each([PLAIN, EXTRA, SUPER])('%s does nothing to one that is poisoned already', async poison => {
+        const { inventory } = scene.world.findPlayer(scene.username)!;
+        inventory.clear();
+        inventory.add({ itemId: BRONZE_DAGGER_P, amount: 1 });
+        inventory.add({ itemId: gameId(poison), amount: 1 });
         await time.advance(1);
         expect(messages(await useOn(player, time, 1, 0))).toContain('Nothing interesting happens.');
-        expect(inventory.items[0]?.itemId).toBe(gameId(poisoned));
-        expect(inventory.items[1]?.itemId).toBe(gameId(SUPER));
+        expect(inventory.items.filter(Boolean).map(item => item!.itemId)).toEqual([BRONZE_DAGGER_P, gameId(poison)]);
     });
 });
 

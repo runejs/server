@@ -217,6 +217,11 @@ describe('a placement the game moved by 2006', () => {
         expect(placedBy2006({ id: 458, x: 3000, y: 3000, level: 0 })).toEqual({ id: 458, x: 3000, y: 3000, level: 0 });
         // A rework's own NPC in place of 2004scape's, which it was
         expect(placedBy2006({ id: 296, x: 2958, y: 3511, level: 0 })).toMatchObject({ id: 4493, was: 296, x: 2957, y: 3513 });
+        // A giant of another look on the same tile, and the source's own where no recording passes
+        const giant = { id: 110, x: 2664, y: 9482, level: 0 };
+        expect(placedBy2006(giant)).toMatchObject({ ...giant, id: 1584, was: 110 });
+        const unseen = { id: 110, x: 3046, y: 10341, level: 0 };
+        expect(placedBy2006(unseen)).toEqual(unseen);
         // Stopped wandering: a new tile, and the source's wander
         expect(placedBy2006({ id: 286, x: 3110, y: 3367, level: 2 })).toMatchObject({ id: 286, x: 3111, y: 3367, wander: 0 });
         // Where she was, turned to the lectern

@@ -31,8 +31,8 @@ export const Sound = {
     SWING_ACROSS: 2494,
     BALANCING_LEDGE: 2451,
     CLIMB_WALL: 2453,
-    // UNVERIFIED (MT-64), heard in no recording and on no film: jump_no_land by Lost City 377 alone.
-    JUMP_NO_LAND: 2467,
+    /** jump2, from pillar to pillar: 56 of 56 jumps recorded (OSRS 75 t13517, 1863 t2539); Lost City 377 has jump_no_land there. */
+    PILLAR_JUMP: 2462,
     /** As one lands who fell into lava (OSRS cap449 t365). */
     SIZZLE: 2412,
     CLIMBING_LOOP: 2454,

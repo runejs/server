@@ -31,6 +31,7 @@ const createFletcher = (level: number, items: [key: string, amount: number][]) =
     const chat: string[] = [];
     const boxes: string[] = [];
     const sounds: unknown[] = [];
+    const movements: unknown[] = [];
     /** The box with two items: its widget, the two and the text. */
     const twoItems = { widget: 0, items: [] as number[], text: [] as string[] };
     const player = {
@@ -51,7 +52,7 @@ const createFletcher = (level: number, items: [key: string, amount: number][]) =
         },
         sendMessage: (text: string, box?: boolean) => (box ? boxes : chat).push(text),
         playSound: (sound: unknown) => sounds.push(sound),
-        playAnimation: jest.fn(),
+        playAnimation: (movement: unknown) => movements.push(movement),
         removeFirstItem: (itemId: number) => (slots[slots.findIndex(item => item?.itemId === itemId)] = null),
         giveItem: (item: number | string | { itemId: number; amount: number }) => {
             slots.push(typeof item === 'object' ? item : { itemId: typeof item === 'string' ? gameId(item) : item, amount: 1 });
@@ -65,7 +66,7 @@ const createFletcher = (level: number, items: [key: string, amount: number][]) =
         ).find(({ items: pairs }) => pairs.some(pair => (pair.item1 === a && pair.item2 === b) || (pair.item1 === b && pair.item2 === a)))!;
         void hook.handler({ player: player as unknown as Player, usedItem: { itemId: a }, usedWithItem: { itemId: b } });
     };
-    return { use, chat, boxes, sounds, twoItems };
+    return { use, chat, boxes, sounds, movements, twoItems };
 };
 
 describe("what a fletcher below the level is told (Lost City 377's skill_fletching; review fletching)", () => {
@@ -116,6 +117,18 @@ describe("what a fletcher below the level is told (Lost City 377's skill_fletchi
         ]);
         fletcher.use('rs:feather', 'rs:iron_bolts_unf');
         expect(fletcher.boxes).toEqual(['You need a Fletching level of 39 to make iron bolts.']);
+    });
+});
+
+describe('bolt tips', () => {
+    it('are chiselled of a pearl with a movement of its own (OSRS 70 t2816)', () => {
+        const fletcher = createFletcher(41, [
+            ['rs:chisel', 1],
+            ['rs:oyster_pearl', 1],
+        ]);
+        fletcher.use('rs:chisel', 'rs:oyster_pearl');
+        expect([fletcher.movements, fletcher.sounds]).toEqual([[4470], ['rs:sound/chisel']]);
+        expect(fletcher.chat).toEqual(['You use your chisel to fletch small bolt tips.']);
     });
 });
 

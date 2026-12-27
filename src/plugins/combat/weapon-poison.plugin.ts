@@ -12,9 +12,9 @@ import * as poisonedWeapons from '../../../data/config/poisoned-weapons.json';
  *
  * UNVERIFIED (MF-182): that the stronger kinds are said to be put on in the plain one's words. A film or a recording of one would settle it.
  */
-const POISONS = ['rs:weapon_poison', 'rs:weapon_poison_plus', 'rs:weapon_poison_plus_plus'];
+export const POISONS = ['rs:weapon_poison', 'rs:weapon_poison_plus', 'rs:weapon_poison_plus_plus'];
 /** Each weapon that can be poisoned, with its (p), (p+) and (p++). */
-const WEAPONS = new Map(
+export const WEAPONS = new Map(
     Object.entries(poisonedWeapons.forms).map(([clean, forms]) => [gameId(clean), { clean, forms: forms.slice(0, POISONS.length) }]),
 );
 const VIAL = 229;

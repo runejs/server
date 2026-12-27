@@ -21,8 +21,12 @@ interface Creature {
     first?: string;
     fights: string;
     sound?: string;
+    /** Heard as it sets upon the player, two ticks later: by them alone, or about it where it is `aloud`. */
+    strikes?: { sound: string; aloud?: boolean };
     line: string;
 }
+/** Of any nest, 9 of 9 recorded. */
+const BUZZES = { sound: 'tbcu_mosquito' };
 const GRAVE = 'You disturb the grave of a Broodoo victim - an entity appears before you.';
 const NEST = 'You disturb a giant mosquito nest.';
 const CREATURES: Creature[] = [
@@ -37,6 +41,7 @@ const CREATURES: Creature[] = [
         odds: 21,
         first: 'rs:tribesman:2496',
         fights: 'rs:tribesman:2497',
+        strikes: { sound: 'tbcu_tribesman', aloud: true },
         line: 'You disturb a tribesman hiding in the jungle.',
     },
     {
@@ -46,9 +51,9 @@ const CREATURES: Creature[] = [
         sound: 'tbcu_snake',
         line: 'A snake strikes by surprise.',
     },
-    { odds: 8, fights: 'rs:large_mosquito', line: NEST },
-    { odds: 7, fights: 'rs:mosquito_swarm', sound: 'tbcu_mosquito_3', line: NEST },
-    { odds: 6, fights: 'rs:mosquito_swarm:2495', sound: 'tbcu_mosquito_3', line: NEST },
+    { odds: 8, fights: 'rs:large_mosquito', strikes: BUZZES, line: NEST },
+    { odds: 7, fights: 'rs:mosquito_swarm', sound: 'tbcu_mosquito_3', strikes: BUZZES, line: NEST },
+    { odds: 6, fights: 'rs:mosquito_swarm:2495', sound: 'tbcu_mosquito_3', strikes: BUZZES, line: NEST },
     { odds: 4, first: 'rs:broodoo_victim:2502', fights: 'rs:broodoo_victim:2503', sound: 'tbcu_broodoo', line: GRAVE },
     { odds: 3, first: 'rs:broodoo_victim', fights: 'rs:broodoo_victim:2499', sound: 'tbcu_broodoo', line: GRAVE },
     { odds: 2, first: 'rs:broodoo_victim:2500', fights: 'rs:broodoo_victim:2501', sound: 'tbcu_broodoo', line: GRAVE },
@@ -71,6 +76,7 @@ const TOTAL = CREATURES.reduce((sum, { odds }) => sum + odds, ROCK.odds);
 const STEPS_BACK = { id: 2390, delay: 30 };
 const GLIDES = { from: 34, to: 49 };
 const SHOWN_FOR = 2;
+const HEARD = 10;
 
 /** Everything that comes out of the jungle, by the form it fights in: what counts as a threat to the village. */
 export const THREATS = CREATURES.map(({ fights }) => fights);
@@ -92,7 +98,7 @@ const lingers = async (creature: Npc): Promise<void> => {
     }
 };
 
-const burstOut = async (player: Player, bush: LandscapeObject, { first, fights, sound, line }: Creature): Promise<void> => {
+const burstOut = async (player: Player, bush: LandscapeObject, { first, fights, sound, strikes, line }: Creature): Promise<void> => {
     const stoodAt = player.position.copy();
     const { instance } = player;
     player.sendMessage(line);
@@ -111,6 +117,11 @@ const burstOut = async (player: Player, bush: LandscapeObject, { first, fights, 
     void lingers(creature);
     await schedule(SHOWN_FOR);
     if (creature.exists && player.inWorld) {
+        if (strikes?.aloud) {
+            activeWorld.playLocationSound(creature.position, instance.instanceId, `rs:sound/${strikes.sound}`, 1, HEARD);
+        } else if (strikes) {
+            player.playSound(`rs:sound/${strikes.sound}`);
+        }
         turnOn(creature, player, first ? { as: fights } : {});
     }
 };

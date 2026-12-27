@@ -194,9 +194,9 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
 
     it('has no spell hurt them', async () => {
         q.give({ [TOKEN]: 100, 'rs:air_rune': 50, 'rs:mind_rune': 50 });
-        await goesIn();
-        // The spell alone, and no blow in return for the cyclops's own
+        // The spell alone, and no blow in return for the cyclops's own: from before they are in, for one may strike at the door
         q.me().settings.autoRetaliateEnabled = false;
+        await goesIn();
         const said: string[] = [];
         let casts = 0;
         for (let tries = 0; tries < 20 && casts < 4; tries++) {

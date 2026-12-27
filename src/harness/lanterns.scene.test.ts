@@ -79,6 +79,8 @@ describe('lanterns at the still in Rimmington', () => {
         await give('rs:mining_helmet:5014', 'rs:tinderbox');
         expect(lines(await on(1, 'item:0'))).toEqual(['You need a Firemaking level of at least 65 to light this.']);
         trainedTo(self(), 'firemaking', 65);
-        expect(lines(await on(1, 'item:0'))).toEqual(["You light the helmet's lamp."]);
+        const lit = await on(1, 'item:0');
+        expect(lines(lit)).toEqual(["You light the helmet's lamp."]);
+        expect(lit.some(({ type, soundId }) => type === 'message.PlaySound' && soundId === LIT_SOUND)).toBe(true);
     });
 });
