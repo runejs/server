@@ -13,7 +13,8 @@ import { Mood } from '@plugins/quests/mesanim';
  * to 10346): the message, the step through and the door's sound in one tick. The other answers are the OSRS wiki's and 2009scape's,
  * which agree to the word with each other, and with the recording where it goes.
  *
- * UNVERIFIED (CQ-88): those other answers, and the faces. A film of 2006 or 2007 at the doors would settle them.
+ * What he says of his father, the tax asked and the four choices are in recording 424 (t12849 to 12979), words and faces. UNVERIFIED (CQ-88):
+ * what follows the three choices beside "Okay...", and "Okay..." without a diamond. A film or a recording of them would settle it.
  */
 const GATE_KEEPER = 'rs:gate_keeper';
 const LEAVES = { left: 12045, right: 12047, leftOpen: 12046, rightOpen: 12048 };
@@ -72,7 +73,7 @@ const talkToGateKeeper = async ({ player, npc }: NpcInteractionAction): Promise<
         [
             player => [Mood.quiz, `What happened to the old man who used to be the doorman?`],
             keeper => [Mood.neutral, `You mean my father? He went into retirement, I've taken over the family business instead.`],
-            player => [Mood.confused, `Your father! But you don't look anything like him!`],
+            player => [Mood.shock, `Your father! But you don't look anything like him!`],
             keeper => [Mood.happy, `No, fortunately for me I inherited my good looks from my mother.`],
         ],
     );

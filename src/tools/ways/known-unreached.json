@@ -50,6 +50,7 @@
         "52_47": ["object 2670"],
         "52_49": ["object 2670"],
         "52_52": ["object 1281"],
+        "52_149 the target one shoots at in the caves of the Elid": ["rs:unnamed_3049"],
         "58_54": ["rs:rat"]
     },
     "Death Plateau's equipment room and the ladder in it: its door opens to who has set the stone balls": {
@@ -241,9 +242,6 @@
         "45_145 Rashiliyia's tomb": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],
         "45_146 Ah Za Rhoon": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],
         "45_148 Rashiliyia's tomb": ["rs:rat","rs:spider","rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"]
-    },
-    "quest: Spirits of the Elid": {
-        "52_145 under Nardah": ["rs:desert_snake"]
     },
     "quest: Swan Song": {
         "36_56 south of Piscatoris": ["object 1281","object 1309","object 14902","object 14903","object 14904","object 14905","object 14906","object 14907","object 14913","object 14914"],

@@ -18,14 +18,16 @@ import { SHAMUS, Stage, setStage, stageOf } from './stages';
  *
  * He is off at once, any way, and off again somewhere else before he gets there; caught, he stands till he is gone. So on ycZSArj7FPE
  * (26 June 2013; 3:26 to 3:39, west and back east), _Vly6Ed2PlE (2:08, east) and twice on N1KQVyVwFyA (1:50 and 2:23, south). Lost City
- * always sends him ten tiles east, and has him walk on as he talks.
+ * always sends him ten tiles east, and has him walk on as he talks. OSRS recording 3175 (t399 to t499) has him alone for a whole outing: four tiles
+ * east, back past the tree and nine north-west, a stand of seven ticks, a few tiles more, eighteen ticks still; caught, he stands, and he is gone
+ * a hundred ticks after he came, in the middle of the talk.
  */
 const HOME = new Position(3139, 3211, 0);
 /**
  * How far from there he goes: his wanderrange in Lost City 377's cache.
  *
- * UNVERIFIED (CQ-91): how far he means to go in one stretch, and that he turns off as often as any wandering NPC. On the films he is
- * caught, or turns, after two, three and six tiles. A longer film of him left alone would settle it.
+ * UNVERIFIED (CQ-91): that it is as far as that: in recording 3175 he is nine tiles off at most. He turns and stands there as any wandering NPC does.
+ * Several outings of his, recorded, would settle it.
  */
 const ROAMS = 15;
 const STAYS_TICKS = 100;
@@ -125,7 +127,7 @@ const parts = (player: Player, npc: Npc): Parts<Label> => {
             execute(() => setStage(player, Stage.spokenToShamus)),
             ...disappears,
         ],
-        // UNVERIFIED (CQ-83): his answer to this choice: Lost City's. A film of it would settle it.
+        // OSRS recording 3175 (t593 to t595), words and face
         unsure: () => [
             player => [Mood.confused, `I'm not sure.`],
             shamus => [

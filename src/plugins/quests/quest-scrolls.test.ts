@@ -122,6 +122,15 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     // UNVERIFIED (CQ-114): Lost City's, after a picture of 8 September 2006 that nobody here has seen; so are its size and jingle
     'rs:witchs_house': ["You have completed the Witches' House Quest!", '4 Quest Points', '6,325 Hitpoints XP'],
+    // UNVERIFIED (SE-J): OSRS recording 1788 (t5539). Salmoneus kept a picture of the time (complete.gif of SpiritsOfElid, 10 February 2007), which nobody here has seen
+    'rs:spirits_of_the_elid': [
+        'You have completed Spirits of the Elid!',
+        '2 Quest Points',
+        '8,000 Prayer XP',
+        '1,000 Thieving XP',
+        '1,000 Magic XP',
+        "Access to Nardah's Shrine",
+    ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
 };
 
@@ -157,6 +166,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:shadow_of_the_storm': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
+    // UNVERIFIED (SE-J): nobody has seen it
+    'rs:spirits_of_the_elid': 260,
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
     'rs:tribal_totem': 260,
@@ -204,6 +215,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
+        // OSRS recording 1788, t5539
+        'rs:spirits_of_the_elid',
         // UNVERIFIED (CQ-117): nobody has heard it
         'rs:temple_of_ikov',
         'rs:the_golem',
