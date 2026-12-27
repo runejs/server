@@ -340,14 +340,25 @@ describe("Shades of Mort'ton", () => {
             expect(ticksOf(journal, 'sound', Sound.doors)).toEqual([unlocked + 1]);
             await walker.use('Solid steel door', 'Open', { near: { x: 3493, y: 9712 } });
             expect(heard('You need a key to open this door.')).toHaveLength(1);
+            // The chests of a metal lie behind a door of it
+            const within = { near: { x: 3479, y: 9723 } };
+            await walker.go(3479, 9723);
+            await walker.use('Solid bronze door', 'Open', within);
+            expect([walker.at.x, heard('You open the ominous tomb door.').length]).toEqual([3478, 1]);
+            // Its two shades set upon whoever comes in, and a blow shuts the box
+            for (const shade of scene.world.npcList.filter(npc => npc?.key.startsWith('rs:phrin_') && npc.position.x < 3479)) {
+                shade.kill(false);
+            }
             const stands = watchesOpenChest();
-            await walker.use('Bronze Chest', 'Open', { near: { x: 3475, y: 9726 } });
+            const found = said(await walker.use('Bronze Chest', 'Open', { near: { x: 3475, y: 9726 } }));
             await walker.step(5);
             // And t15278 to 15282
             expect(stands).toEqual([stands[0], stands[0] + 4]);
-            const found = said(await walker.outcome([], 4));
             expect(walker.count('rs:bronze_key_red')).toBe(0);
-            expect(found + JSON.stringify(walker.chat)).toMatch(/doses of swamp paste/);
+            expect(found).toMatch(/doses of swamp paste/);
+            await walker.go(3478, 9723);
+            await walker.use('Solid bronze door', 'Open', within);
+            expect([walker.at.x, heard('You walk back through the ominous door.').length]).toEqual([3479, 1]);
             await walker.go(3493, 9725, 1);
             await walker.use('Solid bronze door', 'Open', { near: { x: 3493, y: 9726 } });
             expect(walker.at).toEqual({ x: 3485, y: 3322, level: 0 });
