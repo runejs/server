@@ -35,7 +35,8 @@ describe("Pyramid Plunder's guards", () => {
     /** Fights it by hand until it is gone, never the worse for it. */
     const fights = async (npc: Npc, name: string): Promise<void> => {
         luck = undefined;
-        await walker.useNpc(name, 'Attack', { quiet: 1 });
+        // The walker would wait for somebody who is struck all the time to come to rest
+        await walker.useNpc(name, 'Attack', { quiet: 0 });
         for (let tick = 0; tick < 200 && npc.exists; tick++) {
             await time.advance(1);
             self().skills.setLevel('hitpoints', 99);
@@ -127,7 +128,10 @@ describe("Pyramid Plunder's guards", () => {
             self().teleport(new Position(x + 1, y + 2, 0));
             await time.advance(3);
             luck = GOES_WRONG;
-            await walker.use('Grand Gold Chest', 'Search');
+            await walker.use('Grand Gold Chest', 'Search', { quiet: 0 });
+            for (let tick = 0; tick < 10 && !awake([SCARABS]); tick++) {
+                await time.advance(1);
+            }
             const swarm = awake([SCARABS]);
             expect(swarm).toBeDefined();
             await fights(swarm!, 'Scarab swarm');

@@ -43,8 +43,8 @@ describe('Pyramid Plunder', () => {
     let time: Lockstep;
     let walker: Walker;
     let journal: Entry[];
-    let luck = COMES_OFF;
-    let dice: jest.SpyInstance;
+    /** Unset, chance has its way: a guard steps off the player's tile by it, and with one fixed draw always the same way, wall or none. */
+    let luck: number | undefined = COMES_OFF;
     /** What the tomb's guards do, and the ticks of the sarcophagi's beat. */
     const moves: { tick: number; key: string; id: number }[] = [];
     const beats: number[] = [];
@@ -56,6 +56,23 @@ describe('Pyramid Plunder', () => {
     const at = () => [walker.at.x, walker.at.y, walker.at.level];
     const bits = async (varp: number, from: number, count: number): Promise<number> =>
         ((await player.varp(varp)).value >>> from) & ((1 << count) - 1);
+    /** Stands there among whoever strikes, and is none the worse for it. */
+    const endures = async (ticks: number): Promise<void> => {
+        for (let tick = 0; tick < ticks; tick++) {
+            await time.advance(1);
+            self().skills.setLevel('hitpoints', 99);
+        }
+    };
+    /** Opens the chest a step or two away, and says it once the scarabs are there: the walker would wait for a player who is bitten every tick to come to rest. */
+    const wakesScarabs = async (): Promise<void> => {
+        self().skills.setLevel('hitpoints', 99);
+        luck = GOES_WRONG;
+        await walker.use('Grand Gold Chest', 'Search', { quiet: 0 });
+        for (let tick = 0; tick < 10 && !guards().includes(SCARABS); tick++) {
+            await time.advance(1);
+        }
+        luck = undefined;
+    };
     const page = (): Entry[] => {
         journal.splice(0);
         return journal;
@@ -101,7 +118,11 @@ describe('Pyramid Plunder', () => {
             }
             animateGameObject.call(instance, object, animation);
         };
-        dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockImplementation(() => luck);
+        const { next } = SeededRandomSource.prototype;
+        jest.spyOn(SeededRandomSource.prototype, 'next').mockImplementation(function (this: SeededRandomSource) {
+            const drawn = next.call(this);
+            return luck ?? drawn;
+        });
     }, 240_000);
     beforeEach(() => {
         luck = COMES_OFF;
@@ -294,17 +315,15 @@ describe('Pyramid Plunder', () => {
 
             self().teleport(new Position(CHAMBERS[1].chest[0] + 1, CHAMBERS[1].chest[1] + 2, 0));
             await time.advance(3);
-            luck = GOES_WRONG;
             page();
-            const hitpoints = self().skills.hitpoints.level;
-            await walker.use('Grand Gold Chest', 'Search');
+            await wakesScarabs();
             const hand = first('gesture', Seq.AT_IT);
             expect(from(hand, 'hurt')[0]).toBe(0);
             expect(ticksOf(journal, 'hurt').length).toBeGreaterThan(0);
-            expect(journal.find(({ what }) => what === 'hurt')!.detail).toBe(Math.floor(hitpoints / 20));
+            expect(journal.find(({ what }) => what === 'hurt')!.detail).toBe(Math.floor(99 / 20));
             expect(ticksOf(journal, 'experience', 'thieving')).toEqual([]);
             expect(guards()).toEqual([SCARABS]);
-            await time.advance(10);
+            await endures(12);
             const bites = moves.filter(({ tick, id }) => id === Seq.BITES && tick > hand).map(({ tick }) => tick - hand);
             expect(moves.filter(({ id }) => id === Seq.SPINS).map(({ tick }) => tick - hand)).toContain(0);
             expect(bites[0]).toBeGreaterThanOrEqual(4);
@@ -331,26 +350,29 @@ describe('Pyramid Plunder', () => {
             luck = 0;
             page();
             await walker.use('Sarcophagus', 'Open', { quiet: 2 });
-            await time.advance(12);
+            await endures(6);
+            luck = undefined;
+            await endures(10);
             const mummy = guards();
             expect(mummy).toHaveLength(1);
             expect(MUMMIES).toContain(mummy[0]);
             const strikes = moves.filter(({ key, id }) => key === mummy[0] && id === Seq.MUMMY_STRIKES).map(({ tick }) => tick);
-            expect(strikes[0] - first('gesture', Seq.LID)).toBe(8);
+            // Three ticks after it stands there, or some more where it has to step aside first
+            expect(strikes[0] - first('gesture', Seq.LID)).toBeGreaterThanOrEqual(8);
 
             self().teleport(new Position(1975, 4461, 0));
             await time.advance(3);
-            luck = GOES_WRONG;
-            await walker.use('Grand Gold Chest', 'Search', { quiet: 2 });
+            await wakesScarabs();
             expect(guards()).toHaveLength(2);
-            await time.advance(6);
+            await endures(10);
             const since = now() - 1;
-            await time.advance(8);
+            await endures(8);
             for (const id of [Seq.MUMMY_STRIKES, Seq.BITES]) {
                 expect(moves.filter(move => move.id === id && move.tick > since).length).toBeGreaterThan(0);
             }
             walker.chat.splice(0);
-            await walker.useNpc('Scarab swarm', 'Attack');
+            await walker.useNpc('Scarab swarm', 'Attack', { quiet: 0 });
+            await endures(6);
             expect(walker.chat).not.toContain("I'm already under attack.");
             luck = COMES_OFF;
         },
