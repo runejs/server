@@ -6,6 +6,7 @@ import { statRandom } from '@engine/world/skill-util/stat-random';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { endFightsWith } from '@plugins/combat/core/call-off';
 import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { loseBlowsOnTheWay } from '@plugins/combat/core/departure';
 import { bestPickaxe } from '@plugins/skills/mining/pickaxes';
 import { type ElidState, stateOf, update } from './stages';
 
@@ -99,21 +100,30 @@ setAttackRule('spirits-of-the-elid-target', (player, target) => {
 /** From the arrow that hits it until it is down (OSRS 1788, t5249 and t5251). */
 const FALLS_AFTER = 1;
 
-/** Its one hitpoint gone, whoever shot it shoots no more, and two ticks later it is down for them; it stands for the next who comes. */
-export const targetIsHit: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
+const comesDown = async (player: Player): Promise<void> => {
+    falling.add(player);
+    try {
+        await player.delayManager.scriptDelay(FALLS_AFTER);
+        player.sendMessage('You manage to shoot down the target.');
+        await waterFlows(player, 'rangingChannel');
+    } catch {
+        // Gone from the world meanwhile: they shoot again
+    } finally {
+        falling.delete(player);
+    }
+};
+
+/**
+ * Its one hitpoint gone, whoever shot it shoots no more, an arrow still in the air brings nothing (the one of t5248), and two ticks later it is down for them. It stands
+ * for the next who comes, and is nobody's.
+ */
+export const targetIsHit: npcDefeatActionHandler = ({ npc, killer, spare }) => {
     spare();
     setHitpoints(npc, 1);
     endFightsWith(npc);
+    loseBlowsOnTheWay(npc);
     combatStateOf(npc).attackers.clear();
-    if (!killer || !isPlayer(killer) || stateOf(killer).rangingChannel || falling.has(killer)) {
-        return;
-    }
-    falling.add(killer);
-    try {
-        await killer.delayManager.scriptDelay(FALLS_AFTER);
-        killer.sendMessage('You manage to shoot down the target.');
-        await waterFlows(killer, 'rangingChannel');
-    } finally {
-        falling.delete(killer);
+    if (killer && isPlayer(killer) && !stateOf(killer).rangingChannel && !falling.has(killer)) {
+        void comesDown(killer);
     }
 };

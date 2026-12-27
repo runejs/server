@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { underAttackBy } from '@plugins/combat/core/combat-state';
 import {
     type ElidState,
     QUEST_ID,
@@ -262,6 +263,8 @@ describe('Spirits of the Elid', () => {
             expect(shots.filter(tick => tick > down - 2)).toEqual([]);
             expect([lines['The water flows into the hole.'] - down, lines[WHIRR] - down]).toEqual([0, 3]);
             expect([target.position.x, target.position.y, target.skills.hitpoints.level]).toEqual([3379, 9556, 1]);
+            // Free for the next who comes
+            expect(underAttackBy(target)).toEqual([]);
         },
         PLAY,
     );
