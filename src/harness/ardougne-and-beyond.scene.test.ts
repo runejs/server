@@ -139,3 +139,50 @@ describe('a mourner in West Ardougne', () => {
         expect(said).toContain('She must be mad coming over here voluntarily.');
     });
 });
+
+/** The men and women who are townsfolk by name alone: West Ardougne's, shut in by the plague, and the werewolves of Canifis. */
+describe('men and women with words of their own', () => {
+    const { npcs, talkTo } = crowd(131, {
+        outsider: 'rs:man:728',
+        shutIn: 'rs:woman:354',
+        kingTyras: 'rs:man:351',
+        mourners: 'rs:woman:353',
+        toughLife: 'rs:woman:360',
+        werewolf: 'rs:woman:1027',
+    });
+
+    it('has West Ardougne ask to be let out, or to be let alone', async () => {
+        expect(await talkTo(npcs.outsider)).toContain('An outsider! Can you get me out of this hell hole?');
+        expect(await talkTo(npcs.shutIn)).toContain('People from the outside shut us in like animals.');
+        expect(await talkTo(npcs.mourners)).toContain("They won't even let me send a letter out to my family.");
+    });
+
+    it('has them answer what they are asked of the plague', async () => {
+        const cursed = await talkTo(npcs.kingTyras, ['Why, what has he done?']);
+        expect(cursed).toContain('Curse King Tyras.');
+        expect(cursed).toContain('leaving us to clear up the pieces.');
+        const tough = await talkTo(npcs.toughLife, ['Yes, living in a plague city must be hard.']);
+        expect(tough).toContain('Life is tough.');
+        expect(tough).toContain("I'm perfectly healthy, not gonna infect anyone.");
+    });
+
+    it('has a werewolf of Canifis snub whoever speaks to her, before a word is said', async () => {
+        const snubs = [
+            'If I were as ugly as you I would not dare to show my face in public!',
+            'Out of my way, punk.',
+            'Hmm... you smell strange...',
+            'Leave me alone.',
+            "Don't talk to me again if you value your life!",
+            'Get lost!',
+            "I don't have anything to give you so leave me alone, mendicant.",
+            'Have you no manners?',
+            "I don't have time for this right now.",
+            'I have no interest in talking to a pathetic meat bag like yourself.',
+        ];
+        for (let time = 0; time < 3; time++) {
+            const heard = await talkTo(npcs.werewolf);
+            expect(snubs.filter(snub => heard.includes(snub))).toHaveLength(1);
+            expect(heard).not.toContain("how's it going?");
+        }
+    });
+});
