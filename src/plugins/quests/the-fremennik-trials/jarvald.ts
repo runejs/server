@@ -130,8 +130,8 @@ export const greetsTribe = async (player: Player, npc: Npc): Promise<boolean> =>
                               [
                                   player => [Mood.neutral, `I picked up this, I was wondering if you could tell me about it...`],
                                   ...parts.flatMap(
-                                      ([item, called, says]): DialogueTree => [
-                                          item_ => [gameId(item), `You show Jarvald the ${called}...`],
+                                      ([part, called, says]): DialogueTree => [
+                                          item => [gameId(part), `You show Jarvald the ${called}...`],
                                           jarvald => [Mood.neutral, says],
                                       ],
                                   ),

@@ -81,10 +81,9 @@ describe('the fishing data', () => {
         expect(stray).toEqual([]);
     });
 
-    it("has a water for every spot to move about, but for Miscellania's and the karambwans' own, which stay", () => {
+    it("has a water for every spot to move about, but for the karambwans' own, which stay", () => {
         // 1175 is a karambwanji spot nothing spawns, in no recording either
         expect(spots.filter(spot => !(spot.moves in moves)).map(({ npc }) => npc.split(':').pop())).toEqual([
-            '1399',
             '1175',
             '1176',
             '1177',

@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { fremennikName } from '@plugins/quests/the-fremennik-trials/stages';
@@ -12,6 +13,7 @@ import { Walker } from './util/walker/walker';
 describe('the two islands to a new Fremennik', () => {
     const PLAY = 240_000;
     const COINS = 'rs:coins';
+    const PIER = { x: 2580, y: 3853 };
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -143,10 +145,13 @@ describe('the two islands to a new Fremennik', () => {
         'gives what is caught there to Fisherman Frodi',
         async () => {
             self().giveItem('rs:lobster_pot');
-            await put(2579, 3847);
+            // On the pier, beside whichever of the four is nearest by now: they move about
+            await put(PIER.x, PIER.y);
+            const away = ({ position: { x, y } }: Npc): number => Math.abs(x - PIER.x) + Math.abs(y - PIER.y);
+            const [nearest] = scene.world.npcList.filter(npc => npc?.key === 'rs:fishing_spot:1399').sort((a, b) => away(a) - away(b));
             const before = walker.chat.length;
             const GIVEN = 'You catch a lobster and give it to Fisherman Frodi.';
-            await walker.useNpc('Fishing spot', 'Cage', { near: { x: 2576, y: 3850 } });
+            await walker.useNpc('Fishing spot', 'Cage', { near: nearest.position });
             expect(walker.chat.slice(before)).toContain(GIVEN);
             expect(walker.count('rs:raw_lobster')).toBe(0);
         },
