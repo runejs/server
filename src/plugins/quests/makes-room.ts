@@ -17,6 +17,9 @@ const ASIDE = [
 /**
  * Has whoever stands on a tile step off it, to a free one beside it, before a script sets somebody there: of two on one tile the client draws
  * only the one it knew first. Settles once a player among them has stepped; the others do so in their next turn.
+ *
+ * For somebody who stands and speaks, not for a monster that will fight: that steps off by itself, and the game leaves the player where they are
+ * (Count Draynor on the film 67aR5-_INcU, 28 November 2006, 1:14.9 to 1:16.2).
  */
 export const makesRoomAt = async (tile: Position, { instance }: Player): Promise<void> => {
     const { instanceId } = instance;

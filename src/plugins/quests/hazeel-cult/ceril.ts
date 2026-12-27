@@ -304,7 +304,10 @@ export const talkToCeril = async ({ player, npc }: NpcInteractionAction): Promis
     }
 };
 
-/** What was in the cupboard is held under his nose, and Jones is led away: Ceril's end. */
+/**
+ * What was in the cupboard is held under his nose, and Jones is led away: Ceril's end. UNVERIFIED (CQ-118): ours, that it is reached with that,
+ * though the thanks after it are not heard out; in Lost City whoever leaves then has nothing.
+ */
 export const provesIt = async (player: Player): Promise<void> => {
     const found = await dialogue(
         [player],
@@ -318,7 +321,13 @@ export const provesIt = async (player: Player): Promise<void> => {
     if (!found || !ceril || !jones) {
         return;
     }
-    const isCleared = await dialogue(
+    let isLedAway = false;
+    const isOver = evenIfTheyLeave(player, () => {
+        if (isLedAway) {
+            goesFrom(player, Stage.gaveOrFound, 'complete');
+        }
+    });
+    await dialogue(
         [player, { npc: ceril, key: 'ceril' }, { npc: jones, key: 'jones' }, { npc: GUARD, key: 'guard' }],
         [
             ceril => [Mood.angry, `What do you want now you scoundrel?`],
@@ -351,6 +360,7 @@ export const provesIt = async (player: Player): Promise<void> => {
             ],
             guard => [Mood.neutral, `Now now. Come along quietly. There'll be no revenge where YOU'RE going - Port Sarim Jail.`],
             execute(() => {
+                isLedAway = true;
                 if (jones.exists) {
                     // For everybody, until another comes
                     jones.kill();
@@ -369,8 +379,6 @@ export const provesIt = async (player: Player): Promise<void> => {
             player => [Mood.happy, `Thank you Lord Ceril.`],
             ceril => [Mood.happy, `No, no, thank YOU! Feel free to stop by anytime adventurer!`],
         ],
-    );
-    if (isCleared) {
-        goesFrom(player, Stage.gaveOrFound, 'complete');
-    }
+    ).catch(() => false);
+    isOver();
 };

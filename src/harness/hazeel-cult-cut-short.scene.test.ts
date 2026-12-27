@@ -213,6 +213,14 @@ describe('Hazeel Cult, cut short', () => {
             expect(upstairs()).toHaveLength(0);
             // Another has his place
             await until(() => upstairs().length === 1, 200);
+
+            // Once he is led away it is proven, though the thanks are not heard out
+            set(Stage.gaveOrFound, 'ceril');
+            const coins = held(COINS);
+            await search('It looks like I am indebted to you');
+            expect(stage()).toBe(Stage.gaveOrFound);
+            await leavesAndComesBack();
+            expect([isDone(hero.player), held(COINS) - coins]).toEqual([true, 2000]);
         },
         PLAY,
     );
