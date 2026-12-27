@@ -24,7 +24,7 @@ const BESIDE_RIFT: Record<string, Position> = {
     'Blood rift': new Position(3026, 4834, 0),
     'Cosmic rift': new Position(3027, 4838, 0),
     'Law rift': new Position(3050, 4839, 0),
-    'Death rift': new Position(3050, 4838, 0),
+    'Death rift': new Position(3051, 4837, 0),
 };
 const said = (observations: Observation[]) =>
     observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
