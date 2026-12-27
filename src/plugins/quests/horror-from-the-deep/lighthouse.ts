@@ -75,7 +75,7 @@ export const searchesBookcase: objectInteractionActionHandler = async ({ player 
     const takes = (...books: string[]): DialogueTree => [
         execute(() => {
             if (player.inventory.getOpenSlotCount() < books.length) {
-                player.sendMessage(`You don't have enough space to take ${books.length > 1 ? 'all three' : 'that'}.`);
+                player.sendMessage(`You do not have enough room to take ${books.length > 1 ? 'all three' : 'that'}.`);
                 return;
             }
             for (const book of books) {
