@@ -376,5 +376,7 @@ export const talkToHarold: npcInteractionActionHandler = async ({ player, npc })
 };
 
 export const offersHaroldADrink: itemOnNpcActionHandler = async ({ player, npc }) => {
-    await goesOnWith(player, npc, await speaks(player, npc, goesOn => offersDrink(player, goesOn)));
+    // Whoever has only now heard what he likes says hello first, by this way too
+    const talk = stageOf(player) === Stage.knowsHisWeakness ? greets : offersDrink;
+    await goesOnWith(player, npc, await speaks(player, npc, goesOn => talk(player, goesOn)));
 };
