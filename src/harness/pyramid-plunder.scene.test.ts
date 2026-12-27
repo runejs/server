@@ -2,8 +2,9 @@ import { gameId } from '@engine/config/item-keys';
 import { SeededRandomSource } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
+import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
-import { LASTS_TICKS, OUTSIDE, chamberIn } from '@plugins/minigames/pyramid-plunder/game';
+import { LASTS_TICKS, OUTSIDE, TOMB, chamberIn } from '@plugins/minigames/pyramid-plunder/game';
 import { MUMMIES, SCARABS } from '@plugins/minigames/pyramid-plunder/guards';
 import { CHAMBERS } from '@plugins/minigames/pyramid-plunder/rooms';
 import type { PlayerChannel } from './player';
@@ -44,8 +45,12 @@ describe('Pyramid Plunder', () => {
     /** The ticks of these from the tick of a line on. */
     const from = (tick: number, what: Entry['what'], detail?: number | string): number[] =>
         ticksOf(journal, what, detail).map(each => each - tick);
-    const guards = () =>
-        [SCARABS, ...MUMMIES].flatMap(key => activeWorld.findNpcsByKey(key, self().instance.instanceId)).filter(npc => npc.exists);
+    /** Whoever was woken in the tomb, by key: the same mummies walk another pyramid too. */
+    const guards = (): string[] =>
+        [SCARABS, ...MUMMIES]
+            .flatMap(key => activeWorld.findNpcsByKey(key, self().instance.instanceId))
+            .filter(npc => npc.exists && areaContains(TOMB, npc.position))
+            .map(({ key }) => key);
     const plunder = (): number =>
         self().inventory.items.filter(item => item && ![gameId('rs:lockpick'), gameId('rs:shark')].includes(item.itemId)).length;
 
@@ -75,6 +80,8 @@ describe('Pyramid Plunder', () => {
         async () => {
             await walker.use('City gate', 'Open');
             expect(walker.at.y).toBeLessThan(2810);
+            // He stands behind the pyramid
+            await walker.go(3290, 2787, 1);
             const told = (await walker.useNpc('Tarik', 'Talk-to', { choices: ['How did you injure yourself?'], quiet: 6 })).join(' ');
             expect(told).toContain("I've been investigating that pyramid over there.");
             expect(told).toContain('Each subsequent room requires an extra 10 levels of thieving skill to enter.');
@@ -87,12 +94,13 @@ describe('Pyramid Plunder', () => {
         async () => {
             const EMPTY = ['1968,4450,3', '1934,4450,2', '1968,4420,2'];
             const found: string[] = [];
-            for (const [x, y] of [
-                [3288, 2799],
-                [3293, 2794],
-                [3288, 2789],
-                [3283, 2794],
-            ]) {
+            for (const [x, y, before] of [
+                [3288, 2799, [3288, 2801]],
+                [3293, 2794, [3295, 2794]],
+                [3288, 2789, [3288, 2788]],
+                [3283, 2794, [3282, 2794]],
+            ] as [number, number, [number, number]][]) {
+                await walker.go(...before);
                 page();
                 await walker.use('An anonymous looking door', 'Search', { near: { x, y }, quiet: 8 });
                 const begun = first('line', 'You use your thieving skills to search the stone panel.');
@@ -250,27 +258,34 @@ describe('Pyramid Plunder', () => {
             luck = GOES_WRONG;
             page();
             const hitpoints = self().skills.hitpoints.level;
-            await walker.use('Grand Gold Chest', 'Search', { quiet: 1 });
+            await walker.use('Grand Gold Chest', 'Search');
             const hand = first('gesture', Seq.AT_IT);
             expect(from(hand, 'hurt')[0]).toBe(0);
             expect(ticksOf(journal, 'hurt').length).toBeGreaterThan(0);
             expect(journal.find(({ what }) => what === 'hurt')!.detail).toBe(Math.floor(hitpoints / 20));
             expect(ticksOf(journal, 'experience', 'thieving')).toEqual([]);
-            expect(guards().map(({ key }) => key)).toEqual([SCARABS]);
+            expect(guards()).toEqual([SCARABS]);
             await time.advance(10);
             expect(ticksOf(journal, 'hurt').filter(tick => tick > hand)[0] - hand).toBeGreaterThanOrEqual(4);
+
+            // They stay behind
+            luck = COMES_OFF;
+            const [onwardX, onwardY] = CHAMBERS[1].doors[TRUE_DOOR];
+            await walker.use('Tomb Door', 'Pick-lock', { near: { x: onwardX, y: onwardY }, quiet: 6 });
+            expect(at()).toEqual([...CHAMBERS[2].arrive, 0]);
+            expect(guards()).toEqual([]);
         },
         PLAY,
     );
 
     it(
-        'asks whoever wants to leave whether they are sure, and leaves the scarabs behind',
+        'asks whoever wants to leave whether they are sure',
         async () => {
-            luck = COMES_OFF;
+            await walker.use('Tomb Door', 'Leave Tomb', { choices: ["Ah, I think I'll stay a little longer."] });
+            expect(at().slice(0, 2)).not.toEqual([OUTSIDE.x, OUTSIDE.y]);
             await walker.use('Tomb Door', 'Leave Tomb', { choices: ["Yes, I'm out of here."], quiet: 5 });
             expect(at()).toEqual([OUTSIDE.x, OUTSIDE.y, 0]);
             expect(chamberIn(self())).toBeUndefined();
-            expect(guards()).toEqual([]);
             expect((await player.look(0)).interfaces.walkable).not.toBe(WINDOW);
             expect(await bits(VARPS.rest, 14, 8)).toBe(0);
         },
@@ -290,8 +305,7 @@ describe('Pyramid Plunder', () => {
             expect(over - begun).toBeGreaterThanOrEqual(LASTS_TICKS - 1);
             expect(over - begun).toBeLessThanOrEqual(LASTS_TICKS + 1);
             expect(at()).toEqual([OUTSIDE.x, OUTSIDE.y, 0]);
-            expect((await walker.screen()).join(' ')).toContain("You've had your five minutes of plundering.");
-            await walker.closeScreen();
+            expect((await walker.outcome()).join(' ')).toContain("You've had your five minutes of plundering.");
         },
         PLAY,
     );
