@@ -87,7 +87,7 @@ describe("Gertrude's Cat", () => {
         'has Fluffs scratch, and want milk, and then only a sardine with doogle leaves',
         async () => {
             await goesTo('fence');
-            await walker.use('Fence', 'Climb-over', { near: { x: 3305, y: 3493 } });
+            await walker.use('Broken fence', 'Climb-over', { near: { x: 3305, y: 3493 } });
             await walker.climb('Climb-up', { x: 3310, y: 3509 });
             expect(walker.at.level).toBe(1);
             const hitpoints = walker.me.skills.hitpoints.level;

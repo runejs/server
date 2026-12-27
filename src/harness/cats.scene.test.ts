@@ -8,7 +8,7 @@ import { lifeOf } from '@plugins/npcs/cats/life';
 import { followerOf } from '@plugins/npcs/followers/followers';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { dialogueLine } from './talk';
+import { dialogueLine, talkUntil } from './talk';
 import type { Lockstep } from './time';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
@@ -102,6 +102,9 @@ describe('a kitten of one’s own', () => {
                 expect(cat().position.distanceBetween(walker.me.position)).toBeLessThan(3);
                 const kittens = scene.world.findNearbyNpcs(walker.me.position, 31).filter(({ key }) => key === cat().key);
                 expect(kittens).toHaveLength(1);
+                // And stays there, while they stand: it does not go back for where they came from
+                await time.advance(12);
+                expect(cat().position.distanceBetween(walker.me.position)).toBeLessThan(3);
             }
         },
         PLAY,
@@ -201,9 +204,10 @@ describe('a kitten of one’s own', () => {
                 await time.advance(1);
             }
             expect(isCried()).toBe(true);
+            const cried = cries.find(({ words }) => words === 'Miaow!')!.tick;
+            await talkUntil(player, time, interfaces => dialogueLine(interfaces, "I think it's hungry!") !== undefined, [], 6);
             // Said two ticks after the cry (recorded)
-            await time.advance(2);
-            expect(dialogueLine(await player.interfaces(), "I think it's hungry!")).toBeDefined();
+            expect(ticksOf(journal, 'opens').at(-1)! - cried).toBe(2);
             await walker.outcome();
 
             Object.assign(lifeOf(walker.me), { hunger: 0, growth: 119 });

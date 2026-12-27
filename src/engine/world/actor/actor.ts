@@ -84,6 +84,7 @@ export abstract class Actor {
     public readonly metadata: Partial<ActorMetadata> = {};
 
     public pathfinding: Pathfinding = new Pathfinding(this);
+    /** The tile they last stepped from, which whoever follows them makes for; the one west of them where they were put down, by a teleport. */
     public lastMovementPosition: Position;
 
     protected _instance: WorldInstance | null = null;
@@ -154,7 +155,14 @@ export abstract class Actor {
         this.walkingQueue.clear();
         this.metadata['lastPosition'] = this.position.copy();
         this.position = newPosition;
+        this.isPutDown();
         this.metadata.teleporting = true;
+    }
+
+    /** Nobody who follows them goes back to where they were before (Lost City 377's engine, PathingEntity.ts, teleport: lastStepX). */
+    protected isPutDown(): void {
+        const { x, y, level } = this.position;
+        this.lastMovementPosition = new Position(x - 1, y, level);
     }
 
     public clearBonuses(): void {
