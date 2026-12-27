@@ -225,6 +225,37 @@ describe('a kitten of one’s own', () => {
     );
 
     it(
+        'is lonely, says so, and in the end goes without a word',
+        async () => {
+            walker.me.giveItem('rs:pet_kitten:1557');
+            await walker.item('rs:pet_kitten:1557', 'Drop');
+            await time.advance(3);
+            listens();
+            journal.splice(0);
+            Object.assign(lifeOf(walker.me), { growth: 50, hunger: 0, lonely: 39 });
+            await talkUntil(
+                player,
+                time,
+                interfaces => dialogueLine(interfaces, 'I think it wants some attention.') !== undefined,
+                [],
+                170,
+            );
+            const { tick: cried } = cries.find(({ words }) => words === 'Purr...')!;
+            // A tick later than of its hunger (OSRS 3219, t15728 to t15731)
+            expect(ticksOf(journal, 'opens').at(-1)! - cried).toBe(3);
+            await walker.outcome();
+
+            cries.splice(0);
+            Object.assign(lifeOf(walker.me), { hunger: 0, lonely: 49 });
+            for (let tick = 0; tick < 200 && followerOf(walker.me); tick++) {
+                await time.advance(1);
+            }
+            expect([heard('Your kitten got lonely and ran off.'), !!followerOf(walker.me), cries]).toEqual([1, false, []]);
+        },
+        PLAY,
+    );
+
+    it(
         'runs away for good when it is chased off, and when it is left hungry',
         async () => {
             await walker.item('rs:pet_kitten:1556', 'Drop');

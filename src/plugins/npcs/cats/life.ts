@@ -41,8 +41,8 @@ export const beginsAnew = (player: Player): void => {
 
 const PAW = 2663;
 
-/** What the player says of it comes two ticks after its cry. */
-const SAID_AFTER = 2;
+/** What the player says of it comes so long after its cry, each of them recorded alike (OSRS 3219, five of its hunger, three of its being lonely). */
+const SAID_AFTER = { hungry: 2, lonely: 3 };
 const says = (npc: Npc, words: string, movement?: number): void => {
     npc.say(words);
     if (movement !== undefined) {
@@ -52,8 +52,8 @@ const says = (npc: Npc, words: string, movement?: number): void => {
 
 const isBusy = (player: Player): boolean => player.lock.locked || player.interfaceState.hasModalOpen();
 
-const thinks = async (player: Player, mood: string, words: string): Promise<void> => {
-    await activeWorld.ticks(SAID_AFTER);
+const thinks = async (player: Player, about: keyof typeof SAID_AFTER, mood: string, words: string): Promise<void> => {
+    await activeWorld.ticks(SAID_AFTER[about]);
     if (!player.hasLeft && catOf(player) && !isBusy(player)) {
         await dialogue([player], [player => [mood, words]]);
     }
@@ -64,13 +64,22 @@ export const isLost = (player: Player): void => {
     partWith(player);
     beginsAnew(player);
 };
-const runsOff = async (player: Player, npc: Npc, line: string): Promise<void> => {
+/** The hungry one cries, and is gone as the line comes. */
+const runsOffForFood = async (player: Player, npc: Npc): Promise<void> => {
     npc.say('Meow!');
-    await activeWorld.ticks(SAID_AFTER);
+    await activeWorld.ticks(SAID_AFTER.hungry);
     if (!player.hasLeft && followerOf(player)) {
-        player.sendMessage(line);
+        player.sendMessage('Your kitten has run away to look for food.');
         isLost(player);
     }
+};
+/**
+ * The lonely one goes without a cry, in the tick of the line (OSRS 3219, t21803). What the player says after it there, "Oh no, the kitten has run off!" and "It
+ * must have been feeling lonely.", is left out: Lost City 377 has neither (GC-14).
+ */
+const runsOffLonely = (player: Player): void => {
+    player.sendMessage('Your kitten got lonely and ran off.');
+    isLost(player);
 };
 
 const growsUp = async (player: Player, npc: Npc, { next }: Kind, cry: string, line: string): Promise<void> => {
@@ -112,21 +121,21 @@ export const turnPasses = async (player: Player, npc: Npc, kind: Kind): Promise<
     life.hunger++;
     life.lonely++;
     if (life.hunger >= HUNGER.leaves) {
-        await runsOff(player, npc, 'Your kitten has run away to look for food.');
+        await runsOffForFood(player, npc);
     } else if (life.lonely >= LONELY.leaves) {
-        await runsOff(player, npc, 'Your kitten got lonely and ran off.');
+        runsOffLonely(player);
     } else if (life.hunger === HUNGER.really) {
         says(npc, 'Meeeoooow!', PAW);
-        await thinks(player, Mood.sad, "I think it's really hungry!");
+        await thinks(player, 'hungry', Mood.sad, "I think it's really hungry!");
     } else if (life.hunger === HUNGER.wants) {
         says(npc, 'Miaow!');
-        await thinks(player, Mood.sad, "I think it's hungry!");
+        await thinks(player, 'hungry', Mood.sad, "I think it's hungry!");
     } else if (life.lonely === LONELY.really) {
         says(npc, 'Meeeeeeoow...', PAW);
-        await thinks(player, Mood.neutral, "I think it's feeling lonely.");
+        await thinks(player, 'lonely', Mood.neutral, "I think it's feeling lonely.");
     } else if (life.lonely === LONELY.wants) {
         says(npc, 'Purr...');
-        await thinks(player, Mood.neutral, 'I think it wants some attention.');
+        await thinks(player, 'lonely', Mood.neutral, 'I think it wants some attention.');
     } else {
         npc.say('Meow!');
     }
