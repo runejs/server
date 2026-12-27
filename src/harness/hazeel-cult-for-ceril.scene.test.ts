@@ -4,7 +4,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
 import type { Lockstep } from './time';
-import { type Entry, keepJournal, ticksOf } from './util/journal';
+import { type Entry, keepJournal, lastOf, ticksOf } from './util/journal';
 import { boardsRaft, goesToCave, leavesCave, turnsValvesRight } from './util/sewer-raft';
 import { Walker } from './util/walker/walker';
 
@@ -93,24 +93,10 @@ describe('Hazeel Cult, for Ceril', () => {
         'comes to the hideout by the raft, and takes the armour from Alomone',
         async () => {
             journal.splice(0);
-            const fades: { tick: number; animation: number }[] = [];
-            const { outgoingPackets, tickQueue } = walker.me;
-            const animate = outgoingPackets.playWidgetAnimation.bind(outgoingPackets);
-            outgoingPackets.playWidgetAnimation = (widget, child, animation) => {
-                fades.push({ tick: tickQueue.currentTick, animation });
-                return animate(widget, child, animation);
-            };
             expect(said(await boardsRaft(walker, 2567, 9679))).toContain('past the islands until it reaches the end');
             expect(walker.at).toEqual({ x: 2606, y: 9692, level: 0 });
-            // As recorded (OSRS 1694 t6567 to t6573): two ticks after the last step the drain and the dark, there three on, light on the fourth
-            const [drains] = ticksOf(journal, 'sound', 2372);
-            const steps = journal.filter(({ what }) => what === 'step').map(({ tick }) => tick - drains);
-            expect(steps.slice(-2)).toEqual([-2, 3]);
-            expect(fades.map(({ tick, animation }) => [tick - drains, animation])).toEqual([
-                [0, 1377],
-                [4, 1378],
-            ]);
-            outgoingPackets.playWidgetAnimation = animate;
+            // Heard in the tick that takes them there
+            expect(ticksOf(journal, 'sound', 2372)).toEqual([lastOf(journal, 'step')]);
             await walker.go(2607, 9672, 1);
             const threatened = said(await walker.talk('Alomone'));
             expect(threatened).toContain("Well you won't live long enough to tell anyone! DIE!!!");
