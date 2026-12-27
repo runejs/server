@@ -1,6 +1,8 @@
 import { mkdtempSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
+import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -16,7 +18,10 @@ process.env.RUNEJS_DQ_STAGING = mkdtempSync(join(tmpdir(), 'dq-staging-'));
  * was, and neither the knight nor the first player. Beaten, the copy yields, the player fades back, and the defeat
  * beat is spoken by the shared Romeo, who never changed.
  */
-describe('a quest fight in an arena', () => {
+describe.each([
+    ['by a blow', false],
+    ["by the player's ring of recoil, which is nobody's blow", true],
+])('a quest fight in an arena, won %s', (_, byRecoil) => {
     const QUEST = 'dq:harness_arena';
 
     let scene: Scene;
@@ -71,6 +76,15 @@ describe('a quest fight in an arena', () => {
     it('beaten, the knight yields: the player fades back and Romeo speaks the defeat beat', async () => {
         const knight = (await npcsSeenBy(player)).find(npc => npc.name === 'Black Knight')!;
         await player.click(knight.ref, 'Attack');
+        if (byRecoil) {
+            // Shut in till it is over, the player would never get out of a fight that ends without them
+            const foe = scene.world.npcList[Number(knight.ref.split(':')[1])]!;
+            for (let tick = 0; tick < 60 && combatStateOf(foe).damageLog.size === 0; tick++) {
+                await time.advance(1);
+            }
+            setHitpoints(foe, 1);
+            dealDamage(foe, { damage: 1, recoil: true });
+        }
         await chat.until('Enough! I yield.', 300);
 
         expect(self().arena).toBeFalsy();
