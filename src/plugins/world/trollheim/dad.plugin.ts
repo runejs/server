@@ -21,9 +21,8 @@ import { mayAttackNpc } from '@plugins/combat/core/npc-rules';
 import { npcMeleeRoll, resolveMelee } from '@plugins/combat/core/rolls';
 import { playerStrategy } from '@plugins/combat/core/strategies/player';
 import { standDown, turnOn } from '@plugins/combat/core/turn-on';
-import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
-import { BEAT_DAD, Stage, comesTo } from '@plugins/quests/troll-stronghold/stages';
+import { BEAT_DAD, Stage, comesTo, hasMark, marks } from '@plugins/quests/troll-stronghold/stages';
 import { Glide } from '@plugins/skills/agility/obstacles';
 import { logger } from '@runejs/common';
 
@@ -96,16 +95,59 @@ const fight = (dad: Npc, player: Player): void => {
     watch(dad, player).catch(error => logger.error('Error watching over the fight with Dad', error));
 };
 
+/** Where another of him comes, and for how long: longer only for a fight that is not over. */
+const COMES_AT = new Position(2912, 3613, 0);
+const STAYS = 1000;
+const awaited = new WeakSet<Player>();
+
+const goesAgain = async (dad: Npc): Promise<void> => {
+    await schedule(STAYS);
+    while (dad.exists && (challengers.has(dad) || isDying(dad))) {
+        await schedule(1);
+    }
+    if (dad.exists) {
+        dad.despawn();
+    }
+};
+
+/**
+ * One of him who fights nobody else: there is another for whoever comes while he is at it, or dead (quest_troll.rs2, at either end of the
+ * arena), or a single challenger would hold up everybody's quest.
+ */
+export const dadFor = async (player: Player): Promise<Npc | undefined> => {
+    if (awaited.has(player)) {
+        return undefined;
+    }
+    const { instanceId } = player.instance;
+    const dads = activeWorld.findNpcsByKey(DAD, instanceId).filter(dad => dad.exists && !isDying(dad));
+    const free = dads.find(dad => challengers.get(dad) === player) ?? dads.find(dad => !challengers.has(dad));
+    if (free) {
+        return free;
+    }
+    awaited.add(player);
+    try {
+        const another = await activeWorld.spawnNpc(DAD, COMES_AT.copy(), 'SOUTH', 5, player.instance, { respawn: false });
+        void goesAgain(another);
+        return another;
+    } finally {
+        awaited.delete(player);
+    }
+};
+
 /** He sets upon whoever would leave his arena without having beaten him (the arena's doors, trollheim.plugin.ts). */
-export const dadSetsUpon = (player: Player): void => {
-    const dad = npcNear(player, DAD, SPECTATORS_WITHIN);
-    if (dad && !player.savedMetadata[BEAT_DAD]) {
+export const dadSetsUpon = async (player: Player): Promise<void> => {
+    if (player.savedMetadata[BEAT_DAD]) {
+        return;
+    }
+    const dad = await dadFor(player);
+    if (dad) {
+        marks(player, 'tookUpHisChallenge');
         fight(dad, player);
     }
 };
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
-    if (challengers.has(npc) || player.savedMetadata[BEAT_DAD]) {
+    if (challengers.has(npc) || player.savedMetadata[BEAT_DAD] || hasMark(player, 'tookUpHisChallenge')) {
         player.sendMessage("He doesn't seem interested in talking right now.");
         return;
     }
@@ -128,11 +170,12 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         ],
     );
     if (accepted) {
+        marks(player, 'tookUpHisChallenge');
         fight(npc, player);
     }
 };
 
-/** Struck without a word, he takes it for a challenge, and the blow waits until he has said so. */
+/** Struck without a word, he takes it for a challenge, and the blow waits until he has said so; the first time only. */
 const attack: npcInteractionActionHandler = async ({ player, npc }) => {
     if (challengers.get(npc) !== player) {
         const refusal = mayNotFight(player, npc);
@@ -140,8 +183,11 @@ const attack: npcInteractionActionHandler = async ({ player, npc }) => {
             player.sendMessage(refusal);
             return;
         }
-        if (!(await dialogue([player, { npc, key: 'dad' }], [dad => [Mood.happy, 'Tiny human brave. Dad squish!']]))) {
-            return;
+        if (!hasMark(player, 'tookUpHisChallenge')) {
+            marks(player, 'tookUpHisChallenge');
+            if (!(await dialogue([player, { npc, key: 'dad' }], [dad => [Mood.happy, 'Tiny human brave. Dad squish!']]))) {
+                return;
+            }
         }
         fight(npc, player);
     }

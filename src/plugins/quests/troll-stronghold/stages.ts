@@ -22,6 +22,7 @@ const MARKS = {
     freedEadgar: 0,
     knowsTheBack: 1,
     enteredStronghold: 2,
+    tookUpHisChallenge: 3,
     wasToldByDad: 4,
 } as const;
 type Mark = keyof typeof MARKS;

@@ -201,8 +201,15 @@ export const triesKeyOnCell: itemOnObjectActionHandler = async action => {
     player.sendMessage("This key doesn't open this door.");
 };
 
+/** On their way out already: whoever unlocks the cell meanwhile frees him too, and he walks on. */
+const walking = new WeakSet<Npc>();
+
 /** A tick after he is told, to his door, through it, and off to the way out in the south; back in his cell when his time has come. */
 const walksFree = async (prisoner: Npc, { toDoor, away }: Cell, opensDoor: () => void): Promise<void> => {
+    if (walking.has(prisoner)) {
+        return;
+    }
+    walking.add(prisoner);
     const arrives = async ([x, y]: Tile): Promise<void> => {
         for (let tick = 0; tick < 40 && prisoner.exists && (prisoner.position.x !== x || prisoner.position.y !== y); tick++) {
             await activeWorld.ticks(1);

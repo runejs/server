@@ -15,6 +15,7 @@ import {
     isDone,
     stageOf,
 } from '@plugins/quests/troll-stronghold/stages';
+import { dadFor, dadSetsUpon } from '@plugins/world/trollheim/dad.plugin';
 import type { EntityView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -159,6 +160,33 @@ describe('Troll Stronghold, cut short', () => {
     );
 
     it(
+        'has a Dad for each of two who come at once, and one of them goes again',
+        async () => {
+            const other = scene.world.findPlayer(scene.username)!;
+            const dads = () => scene.world.findNpcsByKey('rs:dad').filter(({ exists }) => exists);
+            other.skills.setLevel('hitpoints', 2000);
+            other.teleport(new Position(2908, 3608, 0));
+            questAt(other, QUEST_ID, Stage.started);
+            await dadSetsUpon(other);
+            const [first] = dads();
+            questAt(hero.player, QUEST_ID, Stage.started, { wasToldByDad: true });
+            await put(IN_ARENA);
+            await hero.clicks('Open', isObject(3785, 3786));
+            await until(async () => (await box()).includes('No human pass through arena without defeating Dad!'));
+            expect(dads()).toHaveLength(2);
+            const [, second] = dads();
+            expect([combatStateOf(first).target, combatStateOf(second).target]).toEqual([other, hero.player]);
+            other.teleport(BY_DENULTH.copy());
+            await put(new Position(2894, 3619, 0));
+            await until(() => dads().every(dad => combatStateOf(dad).target === null));
+            // The next who comes finds one free, and no third
+            expect(await dadFor(hero.player)).toBe(first);
+            expect(dads()).toHaveLength(2);
+        },
+        PLAY,
+    );
+
+    it(
         'has each key of whoever carries it, while it is wanted and not had',
         async () => {
             const [prison, godrics] = [gameId(PRISON_KEY), gameId(CELL_KEYS.godric)];
@@ -243,6 +271,35 @@ describe('Troll Stronghold, cut short', () => {
             await put(BY_CELLS);
             await hero.clicks('Unlock', isObject(EADGARS_CELL));
             await until(() => hasMark(hero.player, 'freedEadgar'));
+        },
+        PLAY,
+    );
+
+    it(
+        'lets a prisoner on his way out walk on, though his cell is unlocked again behind him',
+        async () => {
+            const lines = told(hero.player);
+            await until(() => !!npcOf('rs:godric'), 130);
+            const godric = npcOf('rs:godric');
+            questAt(hero.player, QUEST_ID, Stage.enteredPrison);
+            carries(CELL_KEYS.godric);
+            await put(BY_CELLS);
+            await hero.clicks('Unlock', isObject(GODRICS_CELL));
+            await until(() => godric.position.x >= 2832);
+            // Somebody else's turn, as soon as the lock has fallen to
+            questAt(hero.player, QUEST_ID, Stage.enteredPrison);
+            carries(CELL_KEYS.godric);
+            hero.player.interfaceState.closeAllSlots();
+            await until(async () => {
+                await hero.clicks('Unlock', isObject(GODRICS_CELL));
+                return lines.filter(line => line === 'You unlock the cell door.').length === 2;
+            });
+            const way: number[] = [];
+            for (let tick = 0; tick < 60 && godric.exists; tick++) {
+                way.push(godric.position.y);
+                await time.advance(1);
+            }
+            expect([godric.exists, way.every((y, step) => step === 0 || y <= way[step - 1])]).toEqual([false, true]);
         },
         PLAY,
     );

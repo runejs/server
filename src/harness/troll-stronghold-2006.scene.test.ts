@@ -210,10 +210,10 @@ describe('the trolls, as they were in 2006', () => {
 
         it('gives up where he stands before he is dead, and is not fought again', async () => {
             await beside();
+            // His challenge has been taken up already: he says no more about it
             await click('Attack');
-            await chat.until('Tiny human brave. Dad squish!');
-            await goOn();
-            await time.advance(2);
+            await time.advance(3);
+            expect(combatStateOf(dad()).target).toBe(self());
             setHitpoints(dad(), 19);
             dealDamage(dad(), { source: self(), damage: 5 });
             await chat.until('Stop! You win. Not hurt Dad.');

@@ -7,7 +7,7 @@ import { Mood } from '@plugins/quests/mesanim';
 import { Stage, hasMark, marks } from '@plugins/quests/troll-stronghold/stages';
 import { CLIMBING, Glide, Sound, glide, hurt, keepsFooting, onObstacle, pDelay, walkOver } from '@plugins/skills/agility/obstacles';
 import { Seq, directionOf } from '@plugins/skills/agility/shortcut-moves';
-import { dadSetsUpon } from './dad.plugin';
+import { dadFor, dadSetsUpon } from './dad.plugin';
 import { NEEDS_A_REASON, wantsStage } from './trolls-quest';
 
 /**
@@ -154,7 +154,7 @@ const arenaDoor = async ({ player, object }: ObjectInteractionAction): Promise<v
     const onAxis = onDoorAxis(player, object);
     // From inside the arena, north to the pass
     if (ARENA_DOORS.exit.includes(object.objectId) && !onAxis && wantsStage(player, Stage.beatDad)) {
-        dadSetsUpon(player);
+        await dadSetsUpon(player);
         await dadCalls(player);
         return;
     }
@@ -165,6 +165,9 @@ const arenaDoor = async ({ player, object }: ObjectInteractionAction): Promise<v
     // Once, to whoever comes in
     if (ARENA_DOORS.entrance.includes(object.objectId) && !hasMark(player, 'wasToldByDad')) {
         marks(player, 'wasToldByDad');
+        if (wantsStage(player, Stage.beatDad)) {
+            await dadFor(player);
+        }
         await dadCalls(player);
     }
 };
