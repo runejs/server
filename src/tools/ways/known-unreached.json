@@ -63,9 +63,6 @@
     "freeze: Temple Trekking": {
         "32_78": ["rs:zombie:3622"]
     },
-    "freeze: the Ranging Guild's tower, and Hemenster's contest": {
-        "41_53 Ranging Guild": ["object 1308"]
-    },
     "freeze: Trouble Brewing and its island": {
         "33_79": ["rs:fever_spider","rs:zombie_pirate","rs:zombie_pirate:2838","rs:zombie_pirate:2839","rs:zombie_pirate:2840","rs:zombie_pirate:2841","rs:zombie_pirate:2842","rs:zombie_swab","rs:zombie_swab:2844","rs:zombie_swab:2845","rs:zombie_swab:2846","rs:zombie_swab:2847","rs:zombie_swab:2848"]
     },
