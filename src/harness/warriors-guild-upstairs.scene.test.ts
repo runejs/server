@@ -5,6 +5,7 @@ import { FULL_RUN_ENERGY } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { DEFENCE_POSTER_WINDOW, SHOTS, defenceOf } from '@plugins/minigames/warriors-guild/catapult';
 import { kegsOf } from '@plugins/minigames/warriors-guild/kegs';
 import { kegTokens, tokensEarned } from '@plugins/minigames/warriors-guild/tokens';
@@ -177,6 +178,26 @@ describe("the Warriors' Guild's first floor", () => {
         expect([q.me().isItemEquipped(gameId(SHIELD)), q.held(SHIELD)]).toEqual([false, 1]);
         await player.openTab(3);
     }, 900_000);
+
+    it('gives whoever dies on the target with the shield up their pack and their logout button back', async () => {
+        const tabs = async (): Promise<number[]> => (await player.look(0)).interfaces.tabs;
+        await q.goTo(BESIDE_IT);
+        const before = await tabs();
+        // Three dearer things are kept, and the shield is not
+        q.give({ [SHIELD]: 1, 'rs:rune_scimitar': 3 });
+        await nextShot();
+        await q.goTo(TARGET);
+        await q.clicksItem(SHIELD, 'Wield');
+        await q.until(() => q.me().isItemEquipped(gameId(SHIELD)), 4);
+        await time.advance(1);
+        expect((await tabs()).length).toBeLessThan(before.length);
+        dealDamage(q.me(), { damage: 99 });
+        await q.until(() => q.me().position.level === 0, 12);
+        await time.advance(2);
+        expect([q.me().isItemEquipped(gameId(SHIELD)), q.held(SHIELD), q.held('rs:rune_scimitar')]).toEqual([false, 0, 3]);
+        expect(await tabs()).toEqual(before);
+        await player.openTab(3);
+    }, 300_000);
 
     it("has a poster of the catapult's shots on the wall", async () => {
         await q.goTo({ x: 2840, y: 3541, level: 1 });

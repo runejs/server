@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { SeededRandomSource } from '@engine/util/rng';
 import { FULL_RUN_ENERGY } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { setCatch } from '@plugins/minigames/fishing-trawler/log-book';
 import { Trip } from '@plugins/minigames/fishing-trawler/trip';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -55,6 +56,12 @@ describe('a trip on the Fishing Trawler', () => {
         await player.click(`item:${self().inventory.findIndex(gameId(key))}`, option);
     };
     const screen = async () => (await player.look(0)).interfaces;
+    const fromTheNet = async (option: string): Promise<void> => {
+        const places = Object.values((await player.interfaces()).widgets)
+            .flat()
+            .find(widget => widget?.id === (CATCH << 16) + 75)!;
+        await player.menuPick(places.x + 16, places.y + 16, option);
+    };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2978 });
@@ -229,12 +236,6 @@ describe('a trip on the Fishing Trawler', () => {
         await nearest(Id.catch, 'Inspect');
         await until('the catch', async () => (await screen()).screen === CATCH);
         expect(self().skills.fishing.exp - exp).toBe(46 * fish);
-        const fromTheNet = async (option: string): Promise<void> => {
-            const places = Object.values((await player.interfaces()).widgets)
-                .flat()
-                .find(widget => widget?.id === (CATCH << 16) + 75)!;
-            await player.menuPick(places.x + 16, places.y + 16, option);
-        };
         expect(fish).toBeGreaterThan(2);
         await fromTheNet('Withdraw 1');
         await until('a manta ray', () => held('rs:raw_manta_ray') === 1);
@@ -252,6 +253,27 @@ describe('a trip on the Fishing Trawler', () => {
         await nearest(Id.catch, 'Inspect');
         expect(await talkThrough(player, time)).toContain("I'd better not steal other people's fish!");
     }, 600_000);
+
+    it('has what is left of the catch in the net again for one who was gone from the world in front of it', async () => {
+        self().inventory.clear();
+        setCatch(self(), 4);
+        dice.mockReturnValue(0);
+        await nearest(Id.catch, 'Inspect');
+        await until('the catch', async () => (await screen()).screen === CATCH);
+        await fromTheNet('Withdraw 1');
+        await until('a manta ray', () => held('rs:raw_manta_ray') === 1);
+        const { exp } = self().skills.fishing;
+        await scene.relog(time);
+        await nearest(Id.catch, 'Inspect');
+        await until('the rest of the catch', async () => (await screen()).screen === CATCH);
+        await fromTheNet('Withdraw All');
+        await until('all four', () => held('rs:raw_manta_ray') === 4);
+        await until('the window shut', async () => (await screen()).screen === null);
+        // Drawn once, and learnt from once
+        expect(self().skills.fishing.exp).toBe(exp);
+        await nearest(Id.catch, 'Inspect');
+        expect(await talkThrough(player, time)).toContain("I'd better not steal other people's fish!");
+    }, 300_000);
 
     it('goes down when it is full, and a barrel brings one ashore', async () => {
         // He knows them now

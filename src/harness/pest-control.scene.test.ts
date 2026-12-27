@@ -344,4 +344,29 @@ describe('Pest Control', () => {
         await readOn('The Void Knight was killed, another of our Order has fallen and that Island is lost.');
         expect(pointsOf(self())).toBe(points);
     }, 300_000);
+
+    it.each([
+        ['in the game', false],
+        ['as it has just ended', true],
+    ])(
+        'takes nothing from one whom the server stops as they fall, %s',
+        async (_, hasEnded) => {
+            await sail();
+            dealDamage(self(), { damage: 99 });
+            await time.advance(1);
+            if (hasEnded) {
+                game().end('lost');
+                await time.advance(1);
+            }
+            expect([isDying(self()), gameOf(self()) === undefined]).toEqual([true, hasEnded]);
+            // As a server that stops does with everybody
+            self().logout();
+            await scene.login(time);
+            await time.advance(12);
+            expect(isDying(self())).toBe(false);
+            expect(self().position).toMatchObject(OUTSIDE);
+            expect([held('rs:hammer'), self().getEquippedItem('main_hand')?.itemId]).toEqual([1, gameId('rs:rune_scimitar')]);
+        },
+        300_000,
+    );
 });

@@ -153,11 +153,21 @@ const TABS_GONE = [
     tabIndex.settings,
 ];
 
+/** Whose tabs are gone. */
+const tabless = new WeakSet<Player>();
+
 /** The shield is held up: its window takes the place of what is worn. */
 export const shieldUp: equipmentChangeActionHandler = ({ player }) => {
     showDefence(player);
+    tabless.add(player);
     TABS_GONE.forEach(tab => player.outgoingPackets.sendTabWidget(tab, null));
     player.outgoingPackets.sendTabWidget(tabIndex.equipment, SHIELD_WINDOW);
+};
+
+const givesTabsBack = (player: Player): void => {
+    if (tabless.delete(player)) {
+        [...TABS_GONE, tabIndex.equipment].forEach(tab => player.setSidebarWidget(tab, player.sidebarWidget(tab)));
+    }
 };
 
 const lowerShield = (player: Player): void => {
@@ -168,12 +178,15 @@ const lowerShield = (player: Player): void => {
     void player.equipmentEvent(gameId(SHIELD), 'unequip', 'off_hand');
     giveOrDrop(player, { itemId: gameId(SHIELD), amount: 1 });
     player.playSound('rs:sound/equip_shield');
-    [...TABS_GONE, tabIndex.equipment].forEach(tab => player.setSidebarWidget(tab, player.sidebarWidget(tab)));
     player.equipmentChanged();
 };
 
 /** Off the target it comes down by itself, whichever way they went. */
-export const leavesTarget: areaLeaveActionHandler = ({ player }) => lowerShield(player);
+export const leavesTarget: areaLeaveActionHandler = ({ player }) => {
+    lowerShield(player);
+    // Those of one who died there too, who has no shield on any more
+    givesTabsBack(player);
+};
 
 const JUMPS_TO = new Position(2843, 3546, FLOOR);
 /** Whoever has no shield up jumps clear, a step in the tick of the line (recorded, OSRS 2262 t904), and is told off for it. */
