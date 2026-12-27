@@ -53,17 +53,6 @@ const answers = async (player: Player, keys: string[], within: number, tree: Dia
 
 /** p_delay(3), between the two lines of the mourners' gate. */
 const MOURNERS_GATE_TICKS = 4;
-const STUMBLE_BACK = 846;
-const [TERROR_FROM, TERROR_TO] = [30, 56];
-const NORTH = 0;
-
-/** The gate to Lucien's guardian: whoever comes without his pendant is thrown back a step. */
-const terror = ({ player }: ObjectInteractionAction): void => {
-    const { x, y, level } = player.position;
-    player.sendMessage('As you reach to open the door a great terror overcomes you!');
-    player.playAnimation({ id: STUMBLE_BACK, delay: TERROR_FROM });
-    player.exactMove(new Position(x, y - 1, level), TERROR_TO, NORTH, false, TERROR_FROM);
-};
 
 const QUEST_DOORS: QuestDoor[] = [
     // Dwarf Cannon: Nulodion's
@@ -149,25 +138,6 @@ const QUEST_DOORS: QuestDoor[] = [
         refuses: ({ player }) => answers(player, ['rs:garv'], 7, [npc => [Mood.angry, `Oi! Where do you think you're going pal?`]]),
     },
     { objects: [2628], refuses: 'This door seems to be locked...' },
-    // Temple of Ikov: the house by McGrubor's Wood, Lucien's in Varrock, and the two gates of the dungeon
-    {
-        objects: [99],
-        refuses: ({ player }) => {
-            player.sendMessage('The door is locked.');
-            player.playSound(LOCKED);
-        },
-    },
-    { objects: [102], refuses: `The door won't open. No one seems to be in.` },
-    {
-        objects: [94, 95],
-        refuses: terror,
-        opens: { from: 'door', leaf: { left: 94, right: 95, leftOpen: 1562, rightOpen: 1563 }, sound: GRATE },
-    },
-    {
-        objects: [89, 90],
-        refuses: says([text => `The door won't open!`]),
-        opens: { from: 'beyond', leaf: { left: 89, right: 90, leftOpen: 1562, rightOpen: 1563 }, sound: GRATE },
-    },
     // The Grand Tree: the trapdoor among its roots
     { objects: [2446], refuses: `The trapdoor won't open!` },
     // Tree Gnome Village: General Khazard's stronghold, whose wall the ballista has not struck

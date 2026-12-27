@@ -85,6 +85,8 @@ const SCROLLS: { [questId: string]: string[] } = {
         '5000 Fishing XP',
         '5000 Cooking XP',
     ],
+    // Kept 11 November 2007, of whoever did it for Armadyl
+    'rs:temple_of_ikov': ['Temple of Ikov Quest completed for Armadyl!', '1 Quest Point', '10,500 Ranged XP', '8,000 Fletching XP'],
     // Kept 10 February 2007
     'rs:tribal_totem': ['You have completed the Tribal Totem Quest!', '1 Quest Point', '1775 Thieving XP', 'Swordfish'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
@@ -132,6 +134,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:tai_bwo_wannai_trio': 260,
+    'rs:temple_of_ikov': 250,
     'rs:tribal_totem': 250,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
@@ -170,6 +173,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
+        // UNVERIFIED (CQ-117): nobody has heard it
+        'rs:temple_of_ikov',
         'rs:the_golem',
         'rs:the_restless_ghost',
         // UNVERIFIED (CQ-116): nobody has heard it
@@ -227,7 +232,7 @@ describe('the quest scrolls', () => {
         // Where the player had a choice: as for one who has made none
         const nobody = { getQuest: () => ({ metadata: {} }) } as unknown as Player;
         const rewards = typeof rewardText === 'function' ? rewardText(nobody) : rewardText;
-        expect([questScrollTitle(quest), questScrollPoints(quest), ...rewards]).toEqual(lines);
+        expect([questScrollTitle(quest, nobody), questScrollPoints(quest), ...rewards]).toEqual(lines);
     });
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {

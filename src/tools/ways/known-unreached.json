@@ -242,12 +242,6 @@
         "36_56 south of Piscatoris": ["object 1281","object 1309","object 14902","object 14903","object 14904","object 14905","object 14906","object 14907","object 14913","object 14914"],
         "36_57 Piscatoris": ["object 14921","rs:arnold_lydspor","rs:fishing_spot:3848","rs:skeleton_mage:3851"]
     },
-    "quest: Temple of Ikov": {
-        "41_153": ["rs:scorpion","rs:skeleton:93"],
-        "41_154": ["rs:guardian_of_armadyl","rs:guardian_of_armadyl:275","rs:lesser_demon","rs:skeleton:92","rs:skeleton:93"],
-        "42_153": ["rs:ice_spider"],
-        "49_54 Lucien's house": ["rs:lucien","rs:rat"]
-    },
     "quest: The Dig Site": {
         "52_152 under the Dig Site": ["object 17385","rs:doug_deeping","rs:skeleton"],
         "52_153 under the Dig Site": ["object 17385","rs:doug_deeping","rs:skeleton"]

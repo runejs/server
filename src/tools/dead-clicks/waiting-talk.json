@@ -696,13 +696,6 @@
         "rs:unnamed_3829 talk-to",
         "rs:unnamed_3832 talk-to"
     ],
-    "Temple of Ikov, which is not built": [
-        "rs:guardian_of_armadyl talk-to",
-        "rs:guardian_of_armadyl:275 talk-to",
-        "rs:lucien talk-to",
-        "rs:lucien:273 talk-to",
-        "rs:winelda talk-to"
-    ],
     "The Champions' Challenge, which is not built": ["rs:larxus talk-to"],
     "The Curse of Zaros, which is not built": [
         "rs:unnamed_2381 talk-to",
