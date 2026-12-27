@@ -42,6 +42,9 @@ const LANDINGS: { id: number; at: [x: number, y: number, level: number]; to: [x:
     { id: 5264, at: [3668, 9888, 3], to: [3654, 3519, 0] },
     // phasmatys_brewery_ladder: up behind the Green Ghost's bar, on the one side from which its trapdoor is opened, by the cache
     { id: 7433, at: [3682, 9962, 0], to: [3681, 3497, 0] },
+    // contact_ladder and its top, in Sophanem: up on one side and out on the other, and so down (OSRS 331 t10505 and t13549)
+    { id: 1747, at: [3283, 2755, 0], to: [3283, 2754, 1] },
+    { id: 1746, at: [3283, 2755, 1], to: [3283, 2756, 0] },
     // jewellersladder: up over Grum's shop in Port Sarim (Lost City 377, quest_arthur.rs2; the Lady of the Lake waits there
     // in Merlin's Crystal)
     { id: 60, at: [3013, 3244, 0], to: [3013, 3245, 1] },
@@ -64,8 +67,11 @@ const LANDINGS: { id: number; at: [x: number, y: number, level: number]; to: [x:
     { id: 11741, at: [3050, 3355, 2], to: [3050, 3356, 1] },
 ];
 
-/** Ladders whose climb down is the reach too, as recorded (cap4101 t9067). */
-const REACH_DOWN_IDS = [11741, 11742];
+/**
+ * Ladders whose climb down is the reach too, as recorded of each, and never otherwise: those of
+ * Falador's rebuilding (OSRS 4101 t9067, 3241 t2486), of the mill north of Lumbridge (1718 t2175 and t2179), and the jail's trapdoor (465 t3364).
+ */
+const REACH_DOWN_IDS = [11728, 11741, 11742, 12965, 12966, 9560];
 
 const landingAt = (id: number, at: Position): Position | null => {
     const landing = LANDINGS.find(
