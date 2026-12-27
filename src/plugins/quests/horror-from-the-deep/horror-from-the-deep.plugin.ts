@@ -103,12 +103,12 @@ export default {
             journalHandler: HORROR_JOURNAL,
             varps: horrorVarps,
             onComplete: {
-                /** As on pictures of 14 December 2008 and 18 March 2013. The casket's place too. UNVERIFIED (HD-10): its size, Lost City 289's, and the jingle, which nobody has heard. */
+                /** As on pictures of 14 December 2008 and 18 March 2013, the casket's size and place too. UNVERIFIED (HD-10): that it was so in 2006, and the jingle, which nobody has heard. */
                 questCompleteWidget: {
                     title: 'You have survived the Horror From The Deep!',
                     rewardText: ['4662 XP in each of: Ranged,', 'Magic, Strength'],
                     itemId: gameId(CASKET),
-                    modelZoom: 225,
+                    modelZoom: 220,
                     modelDown: 20,
                     jingle: 'rs:quest_complete_1',
                 },

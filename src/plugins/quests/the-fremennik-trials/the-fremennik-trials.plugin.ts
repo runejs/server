@@ -153,7 +153,7 @@ export default {
             journalHandler: FREMENNIK_TRIALS_JOURNAL,
             varps: trialsVarps,
             onComplete: {
-                /** As it was in June 2008 and in March 2013, its second "the" too. UNVERIFIED (FT-19): that it was so in 2006, and the jingle. */
+                /** As it was in June 2008 and in March 2013, its second "the" and the helm's place too. UNVERIFIED (FT-19): that it was so in 2006, and the jingle. */
                 questCompleteWidget: {
                     title: 'You have completed the The Fremennik Trials Quest!',
                     pointsText: '3 Quest Points, 2.8k XP in:',

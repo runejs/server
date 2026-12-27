@@ -160,7 +160,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
     'rs:hazeel_cult': 260,
-    'rs:horror_from_the_deep': 225,
+    'rs:horror_from_the_deep': 220,
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
@@ -191,6 +191,12 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:waterfall_quest': 260,
     'rs:witchs_house': 180,
     'rs:witchs_potion': 400,
+};
+
+/** How many pixels lower than on every other scroll it stands, measured the same way beside the two quests' pictures of March 2013. */
+const PICTURES_LOWER: { [questId: string]: number } = {
+    'rs:horror_from_the_deep': 20,
+    'rs:the_fremennik_trials': 40,
 };
 
 /**
@@ -300,6 +306,13 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
         expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget?.modelZoom).toBe(size);
+    });
+
+    it('have their picture where the screenshot has it', () => {
+        const lower = quests.flatMap(({ id, onComplete: { questCompleteWidget } }) =>
+            questCompleteWidget?.modelDown ? [[id, questCompleteWidget.modelDown]] : [],
+        );
+        expect(Object.fromEntries(lower)).toEqual(PICTURES_LOWER);
     });
 
     it('open with the jingle of their quest', () => {
