@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { PluginHook } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import { Position as Tile } from '@engine/world/position';
@@ -86,7 +87,7 @@ const HEADS_FLIGHT: Flight = { from: 35, to: 0, delay: 14, slope: 16, length: -2
 // UNVERIFIED (MT-64), heard in no recording and on no film: attach_handle, lost_pickaxe by Lost City 377 alone.
 const LOST_SOUND = 'rs:sound/lost_pickaxe';
 
-/** How a thing flies from the player to a tile, by a projectile's numbers. */
+/** How a thing flies from somebody to a tile, by a projectile's numbers. */
 export interface Flight {
     from: number;
     to: number;
@@ -97,12 +98,12 @@ export interface Flight {
     step: number;
 }
 
-/** Shows a thing flying from the player to a tile, to all who are near. Gives the client cycles until it lands. */
-export const fliesTo = (player: Player, lands: Position, graphic: number, flight: Flight): number => {
-    const from = player.position;
+/** Shows a thing flying from somebody to a tile, to all who are near. Gives the client cycles until it lands. */
+export const fliesTo = (thrower: Actor, lands: Position, graphic: number, flight: Flight): number => {
+    const from = thrower.position;
     const distance = Math.max(Math.abs(lands.x - from.x), Math.abs(lands.y - from.y));
     const cycles = flight.delay + flight.length + distance * flight.step;
-    for (const viewer of activeWorld.findNearbyPlayers(from, 32, player.instance.instanceId)) {
+    for (const viewer of activeWorld.findNearbyPlayers(from, 32, thrower.instance.instanceId)) {
         viewer.outgoingPackets.sendProjectile(
             from,
             lands.x - from.x,

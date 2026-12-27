@@ -77,7 +77,7 @@ describe('people with a few words', () => {
         rusty: 'rs:rusty',
         jeff: 'rs:jeff',
         gardener: 'rs:gardener:3234',
-        guard: 'rs:guard:2704',
+        guard: 'rs:guard:2705',
         rolad: 'rs:rolad',
     });
 

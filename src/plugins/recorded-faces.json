@@ -648,6 +648,9 @@
         "npc: Of courssse you may... I have very little ussse for it nowadaysss...": ["neutral", "321 t3831"],
         "player: Uh... Thanks, I guess.": ["confused", "321 t3832"]
     },
+    "npcs/port-sarim/malignius/malignius.plugin.ts": {
+        "npc: Oi - stop waving your items at me!": ["angry", "465 t11089"]
+    },
     "npcs/talk/mages.plugin.ts": {
         "player: Who are you?": ["quiz", "469 t1938"],
         "player: Ok, I was going anyway.": ["neutral", "469 t1881"],
@@ -655,8 +658,7 @@
         "player: No, I think I'll stay for a bit.": ["neutral", "469 t1943"],
         "npc: Actually, that wasn't an invitation. I've tried being polite, now we'll do it the hard way!": ["angry", "469 t1944"],
         "player: Zamorak curse that mage!": ["angry", "469 t1946"],
-        "player: Actually, I guess he already has!": ["laugh", "469 t1948"],
-        "npc: Oi - stop waving your items at me!": ["angry", "465 t11089"]
+        "player: Actually, I guess he already has!": ["laugh", "469 t1948"]
     },
     "npcs/talk/members-folk.plugin.ts": {
         "player: Hello.": ["neutral", "3250 t2326"],
