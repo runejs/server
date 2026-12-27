@@ -83,6 +83,12 @@ describe('Clock Tower, cut short', () => {
         const { options } = await channel.menuFor(lies.ref);
         await channel.click(lies.ref, options.find(option => option.startsWith(using ? 'Use' : 'Take'))!);
     };
+    /** Seen gone first: for a moment the client still has the one that was taken. */
+    const comesBack = async (key: string) => {
+        const lies = async () => (await hero.channel.look(12)).groundItems.some(({ id }) => id === gameId(key));
+        await until(async () => !(await lies()), 6);
+        await until(lies, COMES_BACK + 10);
+    };
     const boxSays = (channel: PlayerChannel, text: string) => until(async () => (await box(channel)).includes(text));
     const uses = async (who: Fighter, option: string, at: Position) => {
         await who.clicks(option, ({ type, at: { x, y } }) => type === 'object' && x === at.x && y === at.y);
@@ -147,10 +153,7 @@ describe('Clock Tower, cut short', () => {
             // Cool for them now: no box any more
             await reachesFor(hero.channel, 'rs:black_cog');
             await until(() => held('rs:black_cog') === 1);
-            await until(
-                async () => (await hero.channel.look(12)).groundItems.some(({ id }) => id === gameId('rs:black_cog')),
-                COMES_BACK + 10,
-            );
+            await comesBack('rs:black_cog');
 
             // And read to its end, the box itself hands it over
             set(Stage.looksForCogs);
@@ -160,10 +163,7 @@ describe('Clock Tower, cut short', () => {
             await time.advance(1);
             await new Conversation(hero.channel, time).click(CONTINUE);
             await until(() => held('rs:black_cog') === 1);
-            await until(
-                async () => (await hero.channel.look(12)).groundItems.some(({ id }) => id === gameId('rs:black_cog')),
-                COMES_BACK + 10,
-            );
+            await comesBack('rs:black_cog');
         },
         PLAY,
     );
@@ -208,10 +208,7 @@ describe('Clock Tower, cut short', () => {
             await until(() => held('rs:red_cog') + held('rs:red_cog', them()) > 0);
             await time.advance(4);
             expect(held('rs:red_cog') + held('rs:red_cog', them())).toBe(1);
-            await until(
-                async () => (await hero.channel.look(12)).groundItems.some(({ id }) => id === gameId('rs:red_cog')),
-                COMES_BACK + 10,
-            );
+            await comesBack('rs:red_cog');
         },
         PLAY,
     );
@@ -223,7 +220,8 @@ describe('Clock Tower, cut short', () => {
             await put(BY_THE_LEVERS, them());
             await uses(hero, 'Open', GATE);
             await until(isOpen, 8);
-            const opened = scene.world.currentTick;
+            // Seen when the tick it opened in is over
+            const opened = scene.world.currentTick - 1;
             expect(spawnedOn(CAGE_LEVER)).toContain(Loc.cageLeverPulled);
             await time.advance(2);
             const seen = (await friend.channel.look(12)).entities.filter(({ type }) => type === 'object').map(({ id }) => id);
