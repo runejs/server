@@ -126,8 +126,9 @@ const ropeswing = ({ player, object, position }: ObjectInteractionAction) => {
             return;
         }
         player.instance.animateGameObject(object, Seq.ROPE_ANIMATION);
-        await glide(player, Seq.ROPESWING, 20, step(player, way.dx, way.dy), 45, 70, way.direction, 0);
-        player.playSound(Sound.SWING_ACROSS);
+        // Off fifteen cycles sooner than on the other ropes, and heard as they leave (OSRS recordings 75, 1102 and 1863, 7 of 7)
+        player.playSound(Sound.SWING_ACROSS, 1, 5);
+        await glide(player, Seq.ROPESWING, 5, step(player, way.dx, way.dy), 30, 55, way.direction, 0);
         player.skills.addExp('agility', XP.ropeswing);
     });
 };
