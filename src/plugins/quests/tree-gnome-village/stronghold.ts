@@ -24,10 +24,12 @@ export const DOOR = 2184;
 export const WALL = 2185;
 export const CHEST = { shut: 2183, open: 2182 } as const;
 const LEAF = 1532;
+/** UNVERIFIED (CQ-120): Lost City's own note of what it should be; it plays an ordinary door. */
+const DOOR_SOUND = 'rs:sound/bigdoor_open';
 
 export const opensDoor = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     if (player.position.y > object.y) {
-        await walkThroughDoor(player, object, LEAF, false);
+        await walkThroughDoor(player, object, LEAF, false, { sound: DOOR_SOUND });
         return;
     }
     if (stageOf(player) >= Stage.seeksTrackers) {
@@ -42,6 +44,8 @@ const WITHIN = new Position(2509, 3254, 0);
 /** human_walk_crumbledwall. */
 const OVER_THE_WALL = 839;
 const [SETS_OFF, LANDS] = [30, 100];
+/** UNVERIFIED (CQ-120): as over sixty recorded steps over other crumbled walls; nobody has recorded this one, and Lost City has it silent. */
+const OVER_SOUND = { id: 'rs:sound/climb_wall', delay: 40 } as const;
 const HEARS_THEM_WITHIN = { below: 4, above: 5 } as const;
 
 /** He speaks to whoever comes in for the first time, and goes for them. */
@@ -85,6 +89,7 @@ export const climbsWall = async ({ player, object }: ObjectInteractionAction): P
         }
         await makesRoomAt(WITHIN, player);
         player.playAnimation(OVER_THE_WALL);
+        player.playSound(OVER_SOUND.id, 1, OVER_SOUND.delay);
         player.exactMove(WITHIN.copy(), LANDS, Glide.NORTH, false, SETS_OFF);
         await pDelay(3);
         isOver = true;

@@ -14,7 +14,7 @@ import { LOCAL_GNOME } from './stages';
  * more, the three orbs with the King from the eighth, and from the eleventh the tree with them on its branches, again and again. Lost City's
  * script agrees on every tick, but has no camera, no movement of the tree, and the gnomes the other way round.
  *
- * UNVERIFIED (CQ-120): that all this was so in 2006: the picture is Old School's. A film of 2006 or 2007 would settle it.
+ * UNVERIFIED (CQ-120): that all this was so in 2006: the picture is Old School's; and that it is silent, which is Lost City's alone. A film of 2006 or 2007 would settle it.
  */
 const PLAYER_STANDS = new Position(2542, 3170, 0);
 const KING_STANDS = new Position(2542, 3169, 0);
