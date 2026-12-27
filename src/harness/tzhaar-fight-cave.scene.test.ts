@@ -342,6 +342,29 @@ describe('the TzHaar Fight Cave', () => {
         expect([outside(), isDying(self()), self().inventory.has(SWORD), tokkul()]).toEqual([true, false, true, 12]);
     }, 300_000);
 
+    // Jad is gone seven ticks after the last blow, and they are taken out three later: a death takes seven
+    it.each([4, 8])(
+        'takes nothing from one who falls %i ticks after he has beaten TzTok-Jad, and pays him the cape',
+        async after => {
+            await goIn();
+            await fightTo(1);
+            caveRunOf(self())!.wave = LAST_WAVE - 1;
+            await fightTo(LAST_WAVE);
+            dealDamage(monsters().find(({ key }) => key === JAD)!, { damage: 1000, source: self() });
+            await time.advance(after);
+            dealDamage(self(), { damage: 5000, unowned: true, atOnce: true });
+            await time.advance(1);
+            expect(isDying(self())).toBe(true);
+            for (let tick = 0; tick < 20 && caveRunOf(self()); tick++) {
+                await time.advance(1);
+            }
+            await time.advance(6);
+            expect([caveRunOf(self()), outside(), isDying(self())]).toEqual([undefined, true, false]);
+            expect([self().inventory.has(SWORD), tokkul(), self().inventory.amount(gameId('rs:fire_cape'))]).toEqual([true, 8032, 1]);
+        },
+        300_000,
+    );
+
     it('lays the cape at the feet of one who has no room for it, outside', async () => {
         await goIn();
         await fightTo(1);

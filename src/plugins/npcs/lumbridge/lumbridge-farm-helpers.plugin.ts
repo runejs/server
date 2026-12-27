@@ -1,6 +1,12 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { Emote, dialogue, goto } from '@engine/world/actor/dialogue';
 
+/**
+ * Millie Miller at Mill Lane Mill.
+ *
+ * UNVERIFIED (RW-1): "RuneScape", three times, where Old School has "Gielinor": 2009scape puts its own server's name there. A film of 2006
+ * would settle it.
+ */
 const millieDialogue: npcInteractionActionHandler = async details =>
     dialogue(
         [details.player, { npc: details.npc, key: 'millie' }],
@@ -22,7 +28,7 @@ const millieDialogue: npcInteractionActionHandler = async details =>
                     player => [Emote.WONDERING, `What is this place?`],
                     millie => [
                         Emote.HAPPY,
-                        `This is Mill Lane Mill. Millers of the finest flour in Gielinor, ` +
+                        `This is Mill Lane Mill. Millers of the finest flour in RuneScape, ` +
                             `and home to the Miller family for many generations.`,
                     ],
                     millie => [Emote.GENERIC, `We take grain from the field nearby and mill into flour.`],
@@ -35,7 +41,7 @@ const millieDialogue: npcInteractionActionHandler = async details =>
                         Emote.GENERIC,
                         `Making flour is pretty easy. First of all you need to get some grain. ` +
                             `You can pick some from wheat fields. There is one just outside the Mill, but there are ` +
-                            `many others scattered across Gielinor.`,
+                            `many others scattered across RuneScape.`,
                     ],
                     millie => [
                         Emote.GENERIC,
@@ -44,7 +50,7 @@ const millieDialogue: npcInteractionActionHandler = async details =>
                     player => [Emote.WONDERING, `Then I bring my wheat here?`],
                     millie => [
                         Emote.GENERIC,
-                        `Yes, or one of the other mills in Gielinor. They all work the same way. ` +
+                        `Yes, or one of the other mills in RuneScape. They all work the same way. ` +
                             `Just take your grain to the top floor of the mill (up two ladders, there are three floors ` +
                             `including this one) and then place some`,
                     ],

@@ -13,6 +13,7 @@
     "A charter ship: the crew takes players aboard, not the gangplank": [
         "17392 cross",
         "17394 cross",
+        "17396 cross",
         "17398 cross",
         "17400 cross",
         "17402 cross",
@@ -96,8 +97,11 @@
     "The trapdoor over the western ladder out of Ikov's dungeon: no source has it opened from above": ["6278 open"],
     "The Champions' Challenge, which waits for the end of the freeze": ["10558 open"],
     "The Eyes of Glouphrie, which is not built": ["17269 walk-across", "17282 operate"],
-    "The Feud, which is not built": ["6238 open", "6240 open", "6242 climb-up", "6244 climb-up", "6261 climb-up"],
-    "The Grand Tree, which is not built": ["1980 open", "1981 open", "2438 open", "2439 open", "2447 climb-up"],
+    "The Feud, which is not built": ["6238 open", "6240 open"],
+    "The Grand Tree's ways out of its trunk, upstairs, nameless and never shut: one walks through, and no script has anything for them": [
+        "1980 open",
+        "1981 open"
+    ],
     "The Lost Tribe, which is not built": ["6898 squeeze-through", "6912 squeeze-through"],
     "The Slug Menace, which is not built": ["18168 open", "18230 climb-up", "18463 enter", "18463 push"],
     "The Tourist Trap, which is not built": ["2700 walk-through"],

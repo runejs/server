@@ -29,18 +29,18 @@ const LAP: Lap[] = [
     { click: 10868, at: [3375, 2845, 1], option: 'Cross', from: [3375, 2845, 1], to: [3375, 2840, 1], xp: 56.4 },
     { stone: [3375, 2836, 1], behind: [3375, 2837], to: [3375, 2834], xp: 12 },
     { click: 10882, at: [3370, 2831, 1], option: 'Cross', from: [3372, 2832, 1], to: [3367, 2832, 1], xp: 56.4 },
-    { click: 10886, at: [3362, 2831, 1], option: 'Cross', from: [3363, 2832, 1], to: [3359, 2832, 1], xp: 52 },
+    { click: 10886, at: [3362, 2831, 1], option: 'Cross', from: [3364, 2832, 1], to: [3359, 2832, 1], xp: 52 },
     { click: 10857, at: [3356, 2833, 1], option: 'Climb-up', from: [3357, 2832, 1], to: [3356, 2835, 2], xp: 0 },
     { click: 10884, at: [3356, 2837, 2], option: 'Cross', from: [3357, 2836, 2], to: [3357, 2841, 2], xp: 56.4 },
     { click: 10859, at: [3356, 2847, 2], option: 'Jump', from: [3357, 2846, 2], to: [3357, 2849, 2], xp: 22 },
     { click: 10861, at: [3360, 2849, 2], option: 'Cross', from: [3359, 2849, 2], to: [3364, 2849, 2], xp: 56.4 },
     { stone: [3368, 2849, 2], behind: [3367, 2849], to: [3370, 2849], xp: 12 },
-    { click: 10860, at: [3372, 2839, 2], option: 'Cross', from: [3372, 2840, 2], to: [3372, 2836, 2], xp: 52 },
+    { click: 10860, at: [3372, 2839, 2], option: 'Cross', from: [3372, 2841, 2], to: [3372, 2836, 2], xp: 52 },
     { click: 10865, at: [3370, 2833, 2], option: 'Climb-over', from: [3371, 2834, 2], to: [3369, 2834, 2], xp: 8 },
     { click: 10859, at: [3364, 2833, 2], option: 'Jump', from: [3366, 2834, 2], to: [3363, 2834, 2], xp: 22 },
     { click: 10857, at: [3358, 2835, 2], option: 'Climb-up', from: [3359, 2834, 2], to: [3358, 2837, 3], xp: 0 },
     { click: 10865, at: [3358, 2839, 3], option: 'Climb-over', from: [3358, 2838, 3], to: [3358, 2840, 3], xp: 8 },
-    { click: 10888, at: [3358, 2843, 3], option: 'Cross', from: [3359, 2843, 3], to: [3359, 2847, 3], xp: 52 },
+    { click: 10888, at: [3358, 2843, 3], option: 'Cross', from: [3359, 2842, 3], to: [3359, 2847, 3], xp: 52 },
     { click: 10859, at: [3370, 2841, 3], option: 'Jump', from: [3370, 2843, 3], to: [3370, 2840, 3], xp: 22 },
     { click: 10868, at: [3370, 2835, 3], option: 'Cross', from: [3370, 2835, 3], to: [3365, 2835, 3], xp: 56.4 },
     { click: 10857, at: [3360, 2837, 3], option: 'Climb-up', from: [3361, 2836, 3], to: [3041, 4695, 2], xp: 0 },
@@ -261,7 +261,7 @@ describe('the Agility Pyramid', () => {
     it('is crossed back from the other end of each, by the object there, and never walked through first', async () => {
         for (const { click, at, stand, to, animations } of [
             // The three that did not answer: the end of a ledge, the end of a plank, and the start of a gap
-            { click: 10887, at: [3360, 2831], stand: [3359, 2832, 1], to: '3363,2832,1', animations: [752, 758] },
+            { click: 10887, at: [3360, 2831], stand: [3359, 2832, 1], to: '3364,2832,1', animations: [752, 758] },
             { click: 10867, at: [3365, 2835], stand: [3365, 2835, 3], to: '3370,2835,3', animations: [] },
             { click: 10863, at: [3357, 2836], stand: [3357, 2836, 2], to: '3357,2841,2', animations: [3057, 3058] },
             // A low wall from its far side, which took the player back through it and over again

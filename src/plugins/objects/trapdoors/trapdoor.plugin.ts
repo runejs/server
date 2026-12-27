@@ -155,6 +155,8 @@ const climbDown: objectInteractionActionHandler = async ({ player, object }) => 
 const climbOut: objectInteractionActionHandler = async ({ player }) => {
     player.playAnimation(CLIMB_UP_ANIMATION);
     await player.delayManager.applyDelay(CLIMB_TICKS);
+    // As one is up (OSRS 321 t3965, t4097)
+    player.sendMessage('You climb up the ladder.');
     player.teleport(OUT_BY_THE_BANK.copy());
 };
 

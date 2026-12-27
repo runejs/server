@@ -125,5 +125,24 @@
             "COMBAT||The various combat rings have different restrictions on the weapons that can be used in them. No equipment can be worn in the boxing ring except for boxing gloves (although boxers may fight bare-fisted if they wish). Any weapons can be used in the fencing ring, but no armour of any kind can be worn. There are no restrictions in the combat ring. There are similarly no restrictions for the ranging pedestals, but since the combatants are separated only ranged weapons will be effective! The balance beam allows only one weapon, the pugel stick, and fighting on the beam is a test of agility as well as combat!||The combat rings are enchanted so that players cannot kill one another; the loser is simply ejected from the ring and healed.",
             "PRIZES||If the games room has a prize chest, and the house owner has put money in it, then the winner of any of these games will be given a key to the chest so that they can claim their prize!"
         ]
+    },
+    "rs:glough_s_journal": {
+        "___source": "Lost City 377's gloughs_journal.rs2; its openings run on in the middle of a sentence, and so here.",
+        "title": "Journal",
+        "pages": [
+            "<col=ff0000>The migration failed!</col>||After spending half a century hiding underground you would think that the great migration would have improved life on RuneScape for tree gnomes. However, rather than the great liberation promised to us by King Healthorg at the end of the last age, we have been forced to live in hiding, up trees or in the gnome maze, laughed at and mocked by man. Living in constant fear of human aggression, we are in a no better situation now than when we lived in the caves! Change must come|soon!||<col=ff0000>They must be stopped!</col>||Today I heard of three more gnomes slain by Khazard's human troops for fun, I can't control my anger! Humanity seems to have acquired a level of arrogance comparable to that of Zamorak, killing and pillaging at will! We are small and at heart not warriors but something must be done! We will pick up arms and go forth into the human world! We will defend ourselves and we will pursue justice for all gnomes who fell at the hands of humans!||<col=ff0000>Gaining support.</col>||Some of the local gnomes seem strangely deluded about humans, many actually believe that humans are not all naturally evil but instead vary from person to person. This sort of talk could be the end for the tree gnomes and I must continue to convince my fellow gnome folk the cold truth about these human creatures! How they will not stop until all gnome life is destroyed! Unless we can destroy them first!"
+        ]
+    },
+    "rs:translation_book": {
+        "___source": "Lost City 377's translation_book.rs2, opening by opening.",
+        "title": "Gnome-English Translation",
+        "byOpening": true,
+        "pages": [
+            "Gnome-English|Translation||written by Anita||This text contains the ancient Gnome words I have managed to translate thus far.|||-A-|arpos: rocks|ando: gate|andra: city|ataris: cow||-C-|cef: threat|cheray: lazy|Cinqo: King|cretor: bucket",
+            "-E-|eis: me|es: a|et: and|eto: will||-G-|gandius: jungle|Gal: All|gentis: leaf|gutus: banana|gomondo: branch||-H-|har: old|harij: harpoon|hewo: grass||-I|ip: you|imindus: quest|irno: translate",
+            "|-K-|kar: no|kai: boat|ko: sail||-L-|lauf: eye|laquinay: common sense|lemanto: man|lemantolly: stupid man|lovos: gave||-M-|meso: came|meriz: kill|mina: time(s)|mos: coin|mi: I|mond: seal||-P-",
+            "por: long|prit: with|priw: tree|pro: to||-Q-|Qui: guard|Quir: guardian||-R-|rentos: agility||-S-|sarko: Begone|sind: big||-T-|ta: the|tuzo: open||-U-|Undri: lands",
+            "Umesco: Soul"
+        ]
     }
 }

@@ -1,10 +1,10 @@
-import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { numberHookFilter, questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
+import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
 import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
-import { findItem } from '@engine/config/config-handler';
+import { findItem, widgets } from '@engine/config/config-handler';
 import type { ItemDetails } from '@engine/config/item-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
@@ -15,7 +15,7 @@ import { logger } from '@runejs/common';
 export interface ItemInteractionActionHook extends ActionHook<ItemInteractionAction, itemInteractionActionHandler> {
     // A single game item ID or a list of item IDs that this action applies to.
     itemIds?: ItemRef | ItemRef[];
-    // A single UI widget ID or a list of widget IDs that this action applies to.
+    // The windows that this action applies to: the pack alone unless it names any.
     widgets?: { widgetId: number; containerId: number } | { widgetId: number; containerId: number }[];
     // A single option name or a list of option names that this action applies to.
     options?: string | string[];
@@ -102,6 +102,9 @@ const itemInteractionActionPipe = (
                     return false;
                 }
             }
+        } else if (widgetId !== widgets.inventory.widgetId || containerId !== widgets.inventory.containerId) {
+            // One that names no window is for a thing in the pack, and whether it is there has been asked
+            return false;
         }
 
         if (plugin.options !== undefined) {

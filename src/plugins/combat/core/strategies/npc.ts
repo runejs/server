@@ -176,6 +176,11 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
                 sendHit(target, hit);
                 return;
             }
+            if (attack.asABlow) {
+                sendHit(target, await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit ?? 0), attack), 'magic', 0));
+                showBlock(target, 0);
+                return;
+            }
             const distance = flightDistance(npc, target);
             const profile = attack.projectile?.profile ?? SPELL;
             const landing = flightCycles(profile, distance);

@@ -95,10 +95,13 @@ const climbDown = async ({ player }: ObjectInteractionAction): Promise<void> => 
     player.sendMessage('... and enter a dimly lit cavern area.');
 };
 
-const climbUp = ({ player }: ObjectInteractionAction): void => {
+/** The last line comes the tick after one is up (OSRS 1723, 3202, 3275, four of four). */
+const climbUp = async ({ player }: ObjectInteractionAction): Promise<void> => {
     player.sendMessage('You climb up the ladder.');
     player.playAnimation(CLIMB_UP_ANIMATION);
     player.teleport(BESIDE_TRAPDOOR);
+    await player.delayManager.scriptDelay(0);
+    player.sendMessage("You leave the HAM Fanatics' Camp.");
 };
 
 const tryJailDoor = ({ player }: ObjectInteractionAction): void => {

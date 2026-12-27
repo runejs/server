@@ -59,10 +59,15 @@ export const atDigSpot = (at: { x: number; y: number; level: number }): boolean 
 /** Each player's gardener while he is about. */
 const gardeners = new WeakMap<Player, Npc>();
 
+/** Those he is on his way to: two digs may reach the server together, and he takes a moment to be there. */
+const awaiting = new WeakSet<Player>();
+
 const gardenerOf = (player: Player): Npc | undefined => {
     const gardener = gardeners.get(player);
     return gardener?.exists && !isDying(gardener) ? gardener : undefined;
 };
+
+const isAttacked = (player: Player): boolean => awaiting.has(player) || gardenerOf(player) !== undefined;
 
 const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
@@ -83,15 +88,25 @@ const watchGardener = async (gardener: Npc, player: Player): Promise<void> => {
     }
 };
 
+const spawnsGardener = async (player: Player): Promise<Npc> => {
+    const { x, y, level } = player.position;
+    awaiting.add(player);
+    try {
+        // South of the player: SInMQzx1K1I (15 May 2007) 6:29.4, his shout and his first blow together
+        const gardener = await activeWorld.spawnNpc(GARDENER, new Position(x, y - 1, level), 'NORTH', 0, player.personalInstance, {
+            respawn: false,
+        });
+        gardeners.set(player, gardener);
+        return gardener;
+    } finally {
+        awaiting.delete(player);
+    }
+};
+
 const gardenerComes = async (player: Player): Promise<void> => {
     swingSpade(player);
     updateState(player, { gardenerCame: true });
-    const { x, y, level } = player.position;
-    // South of the player: SInMQzx1K1I (15 May 2007) 6:29.4, his shout and his first blow together
-    const gardener = await activeWorld.spawnNpc(GARDENER, new Position(x, y - 1, level), 'NORTH', 0, player.personalInstance, {
-        respawn: false,
-    });
-    gardeners.set(player, gardener);
+    const gardener = await spawnsGardener(player);
     gardener.say('First moles, now this! Take this, vandal!');
     // The yellow arrow over him until he dies: videos of 15 May and 18 November 2007 (SInMQzx1K1I, vR0OxHCkSeg)
     player.outgoingPackets.showNpcHintIcon(gardener);
@@ -129,7 +144,7 @@ export const digWithSpade: itemInteractionActionHandler = async ({ player }) => 
     if (!atDigSpot(player.position)) {
         return PASS;
     }
-    switch (digOutcome(stageOf(player), stateOf(player).gardenerCame, gardenerOf(player) !== undefined)) {
+    switch (digOutcome(stageOf(player), stateOf(player).gardenerCame, isAttacked(player))) {
         case 'flowers':
             player.sendMessage('It seems a shame to dig up these nice flowers for no reason.');
             return;
