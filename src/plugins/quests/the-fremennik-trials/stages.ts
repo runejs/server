@@ -22,8 +22,49 @@ export type Trial = 'manni' | 'olaf' | 'sigmund' | 'sigli' | 'swensen' | 'peer' 
 /** Taken on, and won: what stands between the two is each trial's own. */
 export type TrialState = 'started' | 'won';
 
+export type Ingredient = 'rock' | 'cabbage' | 'potato' | 'onion';
+export enum LyreStep {
+    begun = 1,
+    /** Lalli has named the other human who had wool off him. */
+    heardLalli = 2,
+    /** Askeladden has given them a rock like the one he sold. */
+    hasRock = 3,
+    /** The rock did not do it, but a hungry troll may trade for soup. */
+    shownRock = 4,
+    madeSoup = 5,
+}
+
+/** By whom the player has got to in Sigmund's chain, each of whom has named the next. */
+export enum TradeStep {
+    started = 1,
+    sailor,
+    olaf,
+    yrsa,
+    brundt,
+    sigli,
+    skulgrimen,
+    fisherman,
+    swensen,
+    peer,
+    thorvald,
+    manni,
+    thora,
+}
+
 export interface TrialsState {
     trials: Partial<Record<Trial, TrialState>>;
+    /** Manni's: the strange object hisses in the pipe, the keg holds beer without alcohol, the salesman has told of it. */
+    crackerInPipe?: boolean;
+    hasWeakBeer?: boolean;
+    knowsSalesman?: boolean;
+    /** Olaf's: how far they are with Lalli, what is in his pot, and whether Olaf has said how an epic is written. */
+    lyre?: LyreStep;
+    soup?: Ingredient[];
+    knowsOfEpic?: boolean;
+    /** Sigmund's, Sigli's and Peer's. */
+    trade?: TradeStep;
+    hasBeatenDraugen?: boolean;
+    riddle?: number;
     /** The two halves of the name they are given at the end. */
     name?: [number, number];
 }
@@ -71,3 +112,17 @@ export const fremennikName = (player: Player): string => {
     update(player, { name });
     return `${FIRST_HALVES[name[0]]}${SECOND_HALVES[name[1]]}`;
 };
+
+/** Brother or sister, to those of the tribe. */
+export const sibling = (player: Player): string => (player.appearance.gender === 0 ? 'brother' : 'sister');
+
+export const lyreStep = (player: Player): LyreStep | undefined => stateOf(player).lyre;
+/** Never back. */
+export const reachesStep = (player: Player, step: LyreStep): void => {
+    if ((lyreStep(player) ?? 0) < step) {
+        update(player, { lyre: step });
+    }
+};
+
+/** In the pack or in the bank. */
+export const owns = (player: Player, key: string): boolean => player.inventory.has(key) || player.bank.has(key);

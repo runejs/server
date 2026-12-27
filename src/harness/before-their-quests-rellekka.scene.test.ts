@@ -50,7 +50,7 @@ describe('the Fremennik to an outerlander', () => {
         ['rs:olaf_the_bard', 2, 'I am busy composing an epic.'],
         ['rs:peer_the_seer', 1, 'I have no interest in talking to you just now outerlander.'],
         ['rs:sigli_the_huntsman', 1, 'go and speak to the Chieftain.'],
-        ['rs:sigmund_the_merchant', 2, 'without the express permission of the chieftain.'],
+        ['rs:sigmund_the_merchant', 4, 'In the longhall, outerlander.'],
         ['rs:skulgrimen', 2, 'Against our beliefs.'],
         ['rs:swensen_the_navigator', 4, 'This is our way.'],
         ['rs:thorvald_the_warrior', 1, 'I have nothing to say to the likes of you.'],

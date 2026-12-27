@@ -99,6 +99,15 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     // Kept 11 November 2007, of whoever did it for Armadyl
     'rs:temple_of_ikov': ['Temple of Ikov Quest completed for Armadyl!', '1 Quest Point', '10,500 Ranged XP', '8,000 Fletching XP'],
+    // Not among those screenshots: pictures of June 2008 and March 2013, the same. The double "the" is the game's
+    'rs:the_fremennik_trials': [
+        'You have completed the The Fremennik Trials Quest!',
+        '3 Quest Points, 2.8k XP in:',
+        'Strength, Defence, Attack,',
+        'Hitpoints, Fishing, Thieving,',
+        'Agility, Crafting, Fletching,',
+        'Woodcutting',
+    ],
     // Kept 10 February 2007
     'rs:tribal_totem': ['You have completed the Tribal Totem Quest!', '1 Quest Point', '1775 Thieving XP', 'Swordfish'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
@@ -148,6 +157,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:shield_of_arrav': 260,
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
+    'rs:the_fremennik_trials': 260,
     'rs:tribal_totem': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
@@ -192,6 +202,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shadow_of_the_storm',
         // UNVERIFIED (CQ-117): nobody has heard it
         'rs:temple_of_ikov',
+        // UNVERIFIED (FT-19): nobody has heard it
+        'rs:the_fremennik_trials',
         'rs:the_golem',
         'rs:the_restless_ghost',
         // UNVERIFIED (CQ-116): nobody has heard it

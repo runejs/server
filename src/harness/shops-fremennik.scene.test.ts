@@ -1,7 +1,3 @@
-import { findQuest } from '@engine/config/config-handler';
-import type { PlayerQuest } from '@engine/config/quest-config';
-import { questMap } from '@engine/plugins/loader';
-import type { Quest } from '@engine/world/actor/player/quest';
 import { type ShopVisit, visitShops } from './util/shop-visits';
 
 const QUEST = 'rs:the_fremennik_trials';
@@ -70,25 +66,29 @@ const visits: ShopVisit[] = [
     },
 ];
 
-visitShops('the Fremennik lands', 142, visits, ({ self, trade }) => {
-    it("has Rellekka's keepers sell to Fremenniks alone, once the server has The Fremennik Trials", async () => {
-        expect(findQuest(QUEST)).toBeNull();
-        questMap[QUEST] = { id: QUEST } as Quest;
-        try {
-            for (const [keeper, refusal, title] of [
-                ['rs:fish_monger', 'Only Fremenniks may purchase fish here.', 'Fremennik Fish Monger'],
-                ['rs:yrsa', 'Only Fremenniks may buy clothes here.', "Yrsa's Accoutrements"],
-            ]) {
-                self().quests = self().quests.filter(({ questId }) => questId !== QUEST);
+visitShops(
+    'the Fremennik lands',
+    142,
+    visits,
+    ({ self, trade }) => {
+        it.each([
+            ['rs:fish_monger', 'Only Fremenniks may purchase fish here.', 'Fremennik Fish Monger'],
+            ['rs:fur_trader:1316', 'Only Fremenniks may purchase furs here.', 'Fremennik Fur Trader'],
+            ['rs:thora_the_barkeep', 'Only Fremenniks may buy drinks here.', 'Rellekka Longhall Bar'],
+            ['rs:skulgrimen', 'Only Fremenniks may purchase weapons and armour here.', "Skulgrimen's Battle Gear"],
+            ['rs:yrsa', 'Only Fremenniks may buy clothes here.', "Yrsa's Accoutrements"],
+            ['rs:sigmund_the_merchant', 'Only Fremenniks may buy goods here.', 'Sigmund the Merchant'],
+        ])('are shut to an outerlander by %s, who says so', async (keeper, refusal, title) => {
+            const trials = self().getQuest(QUEST);
+            Object.assign(trials, { progress: 0, complete: false });
+            try {
                 const refused = await trade(keeper);
                 expect(refused.messages).toContain(refusal);
                 expect(refused.screen).not.toContain(title);
-                self().quests.push({ questId: QUEST, progress: 'complete', complete: true } as unknown as PlayerQuest);
-                expect((await trade(keeper)).screen).toContain(title);
+            } finally {
+                Object.assign(trials, { progress: 'complete', complete: true });
             }
-        } finally {
-            self().quests = self().quests.filter(({ questId }) => questId !== QUEST);
-            delete questMap[QUEST];
-        }
-    });
-});
+        });
+    },
+    [QUEST],
+);

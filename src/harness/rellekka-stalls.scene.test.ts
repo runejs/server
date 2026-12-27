@@ -1,9 +1,5 @@
-import { findQuest } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import type { PlayerQuest } from '@engine/config/quest-config';
-import { questMap } from '@engine/plugins/loader';
 import type { Npc } from '@engine/world/actor/npc';
-import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { standDown } from '@plugins/combat/core/turn-on';
@@ -32,6 +28,7 @@ describe("Rellekka's market stalls", () => {
     let monger: Npc;
     let guard: Npc;
     const self = () => scene.world.findPlayer(scene.username)!;
+    const isFremennik = (complete: boolean) => Object.assign(self().getQuest(QUEST), { progress: complete ? 'complete' : 0, complete });
     const lines = () => said.mock.calls.map(([line]) => String(line)).filter(line => !line.includes('music track'));
     const lootOf = (id: number) => thieving.stalls.find(({ object }) => object === `rs:object/${id}`)!.loot;
     const total = () => self().inventory.items.filter(Boolean).length;
@@ -60,6 +57,7 @@ describe("Rellekka's market stalls", () => {
         guard = await scene.spawnNpc('rs:market_guard', { x: PARKED.x, y: PARKED.y }, 'SOUTH', { respawn: false });
         scene.placePlayer({ at: { x: 2641, y: 3673 }, skills: { thieving: 34, hitpoints: 99 } });
         ({ player, time } = await scene.begin());
+        isFremennik(true);
         await time.advance(2);
         said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
     }, 180_000);
@@ -132,9 +130,8 @@ describe("Rellekka's market stalls", () => {
         await bring(monger, PARKED);
     });
 
-    it('is only for those who have done The Fremennik Trials, once the server has the quest', async () => {
-        expect(findQuest(QUEST)).toBeNull();
-        questMap[QUEST] = { id: QUEST } as Quest;
+    it('is only for those who have done The Fremennik Trials, and says so to the others', async () => {
+        isFremennik(false);
         // Out of the fight with the guard, and at the level throughout, so that only the quest can stop it
         await time.advance(12);
         try {
@@ -146,12 +143,11 @@ describe("Rellekka's market stalls", () => {
                 'The fishmonger is staring at you suspiciously. You cannot steal from his stall while he distrusts you.',
             ]);
             expect(await standsAs(FISH)).toContain(FISH.id);
-            self().quests.push({ questId: QUEST, progress: 'complete', complete: true } as unknown as PlayerQuest);
+            isFremennik(true);
             await stealFrom(FISH);
             expect(total()).toBe(1);
         } finally {
-            self().quests = self().quests.filter(({ questId }) => questId !== QUEST);
-            delete questMap[QUEST];
+            isFremennik(true);
         }
     });
 });
