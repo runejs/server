@@ -13,11 +13,10 @@ import { AS_SEEN, STRANGER, standsForSome, talkToStranger } from './stranger';
 offersHints();
 
 const object = (objectId: number) => `rs:object/${objectId}` as const;
-const PIPE = 41;
 /** From how far off the pipe is used, over the water before it (the OSRS wiki's Wall Pipe). */
 const PIPE_REACH = 3;
 /** UNVERIFIED (MF-195): that Search and Use from further off do nothing at all there, "Nothing interesting happens.", is left out: a walk is taken instead. */
-const pipe = { objectIds: object(PIPE), walkTo: true, approachRange: PIPE_REACH } as const;
+const pipe = { objectIds: 'rs:object/41', walkTo: true, approachRange: PIPE_REACH } as const;
 const stairs = { type: 'object_interaction', walkTo: true } as const;
 const [DOWN, UP] = [
     [55, 57],
