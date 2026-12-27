@@ -37,7 +37,7 @@ import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
-import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
+import { getVarbitMorphIndex, isForm, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Interruption } from '@engine/world/actor/interruption';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
@@ -1917,7 +1917,8 @@ export class Player extends Actor {
     }
 
     /**
-     * Returns the morphed NPC details for a specific player based on his client settings
+     * Returns the morphed NPC details for a specific player based on his client settings: none for one that has no other forms, and none
+     * while this player is shown nobody there
      * @param originalNpc
      */
     public getMorphedNpcDetails(originalNpc: Npc) {
@@ -1938,7 +1939,8 @@ export class Player extends Actor {
             return null;
         }
 
-        return findNpc(originalNpc.childrenIds[morphIndex]);
+        const form = originalNpc.childrenIds[morphIndex];
+        return isForm(form) ? findNpc(form) : null;
     }
 
     public equals(player: Player): boolean {

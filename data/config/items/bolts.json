@@ -68,7 +68,7 @@
                 "skill_bonuses": {
                     "strength": 0,
                     "prayer": 0,
-                    "ranged_strength": 28,
+                    "ranged_strength": 14,
                     "magic_damage": 0
                 }
             }
@@ -120,7 +120,7 @@
                 "equipment_slot": "quiver",
                 "requirements": {
                     "skills": {
-                        "ranged": 46
+                        "ranged": 36
                     }
                 },
                 "offensive_bonuses": {
