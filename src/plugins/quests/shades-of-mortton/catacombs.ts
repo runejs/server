@@ -3,7 +3,6 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { isDying } from '@plugins/combat/core/combat-state';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { KEYS, METALS, TRIMS, keyOf } from './chests';
@@ -61,14 +60,10 @@ export const goesIn = async ({ player }: ObjectInteractionAction | ItemOnObjectA
     }
 };
 
+/** The script has them step onto the door's own tile first, which the shut door keeps them from: all that is seen of it is the wait. */
 const goesOut = async (player: Player): Promise<void> => {
-    if (!player.position.equals(WAY_OUT)) {
-        player.walkingQueue.clear();
-        player.walkingQueue.add(WAY_OUT.x, WAY_OUT.y);
-    }
-    // The script waits for the step, whether there is one to take or not
-    await activeWorld.ticks(1);
-    if (!player.inWorld || isDying(player) || !player.position.equals(WAY_OUT)) {
+    player.walkingQueue.clear();
+    if (!(await waitsThere(player, 0))) {
         return;
     }
     player.sendMessage('You make your way back out of the Shade tombs.');
