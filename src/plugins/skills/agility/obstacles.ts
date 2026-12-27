@@ -51,6 +51,9 @@ const STUMBLE = 764;
 
 /** Glide directions, as the client takes them (2004Scape's ^exact_north and friends). */
 export const Glide = { NORTH: 0, EAST: 1, SOUTH: 2, WEST: 3 } as const;
+/** The way of a glide that is so many tiles off: north or south, if it is that way at all. */
+export const directionOf = (dx: number, dy: number): (typeof Glide)[keyof typeof Glide] =>
+    dy > 0 ? Glide.NORTH : dy < 0 ? Glide.SOUTH : dx > 0 ? Glide.EAST : Glide.WEST;
 
 /** One server tick. */
 export const tick = (): Promise<void> => activeWorld.ticks(1);
