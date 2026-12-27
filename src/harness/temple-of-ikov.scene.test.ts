@@ -362,10 +362,17 @@ describe('Temple of Ikov, for Armadyl', () => {
                 throw new Error(`${error.message}; ${standing()}`);
             });
             journal.splice(0);
-            const [staff] = (await player.look(10)).groundItems.filter(({ id }) => id === gameId(STAFF));
-            await player.click(staff.ref, 'Take');
-            await walker.outcome([], 3);
-            expect([heard('You decide not to steal the staff').length, walker.count(STAFF)]).toEqual([1, 0]);
+            const refused = () => heard('You decide not to steal the staff').length;
+            // A Guardian who strolls may be in the way for a while: clicked again, as anybody would
+            for (let tries = 0; tries < 10 && refused() === 0; tries++) {
+                const [staff] = (await player.look(10)).groundItems.filter(({ id }) => id === gameId(STAFF));
+                await player.click(staff.ref, 'Take');
+                await walker.outcome([], 3);
+            }
+            if (refused() === 0) {
+                throw new Error(`Nobody told off for the staff from ${walker.at.x},${walker.at.y}; ${standing()}`);
+            }
+            expect([refused(), walker.count(STAFF)]).toEqual([1, 0]);
         },
         PLAY,
     );
