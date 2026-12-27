@@ -279,7 +279,9 @@ describe('Troll Stronghold, cut short', () => {
         'lets a prisoner on his way out walk on, though his cell is unlocked again behind him',
         async () => {
             const lines = told(hero.player);
-            await until(() => !!npcOf('rs:godric'), 130);
+            // The one freed before this may still be on his way out, and his lock not have fallen to
+            await until(() => npcOf('rs:godric')?.position.x < 2831 && npcOf('rs:godric').position.y > 10074, 130);
+            await time.advance(16);
             const godric = npcOf('rs:godric');
             questAt(hero.player, QUEST_ID, Stage.enteredPrison);
             carries(CELL_KEYS.godric);
