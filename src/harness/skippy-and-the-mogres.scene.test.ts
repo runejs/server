@@ -55,7 +55,9 @@ describe('Skippy and the Mogres', () => {
     const until = async (text: string) => {
         for (let n = 0; n < 60; n++) {
             const shown = await box();
-            const found = shown.find(each => each.text === text);
+            // A choice or a button by itself, and what is said over however many lines
+            const said = shown.map(each => each.text).join(' ');
+            const found = shown.find(each => each.text === text) ?? (said.includes(text) ? shown[0] : undefined);
             if (found) {
                 return found;
             }
@@ -136,7 +138,7 @@ describe('Skippy and the Mogres', () => {
             await chooses('Who are (Dramatic pause) THEY?');
             await until(`Mudskippers!`);
             expect(at(skippy)).not.toBe(from);
-            await until("It's the extra sheep tranquilizers that gives it");
+            await until("It's the extra sheep tranquilizers that gives it that added kick!");
             await shut();
             expect(await state()).toBe(0);
         },
@@ -148,7 +150,7 @@ describe('Skippy and the Mogres', () => {
         async () => {
             carries();
             await click('Sober-Up');
-            await until('You know, I could shock him out of it if I could find');
+            await until('You know, I could shock him out of it if I could find some cold water...');
             await shut();
 
             carries('rs:bucket_of_water');
@@ -212,7 +214,7 @@ describe('Skippy and the Mogres', () => {
         'waits for his tea, drinks it, and has a hangover four ticks later',
         async () => {
             await click('Talk-to');
-            await until(`Well, I'm still wet, still cold and still waiting on that`);
+            await until(`Well, I'm still wet, still cold and still waiting on that nettle tea.`);
             await shut();
 
             carries('rs:nettle_tea');
@@ -276,7 +278,7 @@ describe('Skippy and the Mogres', () => {
             await shut();
             carries('rs:bucket_of_water', 'rs:forlorn_boot');
             await click('Sober-Up');
-            await until(`I think he's sober enough. And I don't want to use`);
+            await until(`I think he's sober enough. And I don't want to use another bucket of water.`);
             await shut();
             await walker.item('rs:forlorn_boot', 'Use');
             await click('Use');
