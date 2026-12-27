@@ -39,7 +39,7 @@ export interface ActionHook<A = any, H = any> {
      */
     mayPass?: boolean;
     /**
-     * [optional] For clicks on NPCs and scenery: the hook is asked before every other, those gated on a quest among them, and
+     * [optional] For clicks on NPCs and scenery, and items used on scenery: the hook is asked before every other, those gated on a quest among them, and
      * the rest get the click, as if it were not there, only if it answers {@link PASS}. For something that can befall any
      * NPC or crate whatever else it does: it passes at once (not by a promise) when the click is none of its business.
      */
