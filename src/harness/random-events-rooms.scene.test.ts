@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/config-handler';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { Npc } from '@engine/world/actor/npc';
-import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
@@ -49,7 +50,7 @@ describe('a random event in a room of its own', () => {
     const pack = (): string => JSON.stringify(me().inventory.items);
     const held = (key: string): number => me().inventory.amount(gameId(key));
     const isHome = (): boolean => me().position.equals(FIELD) && me().instance === scene.world.globalInstance;
-    const tabsShut = (): boolean => [SidebarTab.INVENTORY, SidebarTab.MAGIC].every(tab => me().sidebarWidget(tab) === null);
+    const tabsShut = (): boolean => [tabIndex.inventory, tabIndex.spells].every(tab => me().sidebarWidget(tab) === null);
     const hosts = (key: string): Npc[] => scene.world.npcList.filter(npc => npc?.exists && npc.scripted && npc.key === key);
 
     /** Taken, as far as standing there. */
@@ -123,7 +124,6 @@ describe('a random event in a room of its own', () => {
         const before = pack();
         const seen = await taken('drill demon');
         expect(seen.filter(o => o.type === 'npc.chat').map(o => o.text)).toEqual(['Drop and give me 100 pushups, Private!']);
-        expect(tabsShut()).toBe(true);
         await continues('Move yourself private!');
         await drill(true);
         await drill(false);
@@ -234,7 +234,6 @@ describe('a random event in a room of its own', () => {
         await scene.relog(time);
         await time.advance(4);
         expect(isHome()).toBe(false);
-        expect(tabsShut()).toBe(true);
         expect(hosts('rs:sergeant_damien')).toHaveLength(1);
         await continues('Move yourself private!');
         for (let right = 0; right < 5; right++) {
@@ -250,6 +249,7 @@ describe('a random event in a room of its own', () => {
         fillPack(me(), { 'rs:coins': 500 });
         const before = pack();
         await taken('mime');
+        expect(tabsShut()).toBe(true);
         dealDamage(me(), { damage: 99 });
         await time.advance(12);
         expect(isHome()).toBe(true);

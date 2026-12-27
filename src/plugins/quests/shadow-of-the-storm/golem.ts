@@ -140,7 +140,7 @@ const inTheStorm = (player: Player): DialogueTree => [
 /** From the wizards' coming until the demon is dead; before and after he has what his own quest gives him to say. */
 export const talkToGolem: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);
-    if (stage < Stage.started || isDone(player)) {
+    if (stage < Stage.started || stage >= Stage.demonDead || isDone(player)) {
         return PASS;
     }
     return talkToHelper(player, npc, 'golem', stage >= Stage.denathGone ? inTheStorm(player) : friendlyFace(player));

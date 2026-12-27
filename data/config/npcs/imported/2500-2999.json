@@ -1806,6 +1806,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -1816,6 +1817,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -1829,6 +1831,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -1980,6 +2004,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -1990,6 +2015,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2003,6 +2029,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2154,6 +2202,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2164,6 +2213,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2177,6 +2227,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2240,6 +2312,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2250,6 +2323,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2263,6 +2337,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2326,6 +2422,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2336,6 +2433,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2349,6 +2447,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2500,6 +2620,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2510,6 +2631,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2523,6 +2645,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2586,6 +2730,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2596,6 +2741,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2609,6 +2755,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },

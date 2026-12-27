@@ -37,7 +37,7 @@ import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
-import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
+import { getVarbitMorphIndex, isForm, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Interruption } from '@engine/world/actor/interruption';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
@@ -165,22 +165,6 @@ export const defaultPlayerTabWidgets = () => [
  */
 const SONGS_FROM_THE_START: readonly number[] = [0, 400, 547, 321, 62, 466, 621];
 
-export enum SidebarTab {
-    COMBAT,
-    SKILL,
-    QUEST,
-    INVENTORY,
-    EQUIMENT,
-    PRAYER,
-    MAGIC,
-    FRIENDS,
-    IGNORE,
-    LOGOUT,
-    SETTINGS,
-    EMOTES,
-    MUSIC,
-}
-
 export { Rights };
 
 /**
@@ -279,7 +263,7 @@ export class Player extends Actor {
     /** A client took this character up again since its last update: what was sent while it was gone went nowhere. */
     private cameBack = false;
     private readonly logoutListeners = new Set<() => void>();
-    private readonly sidebarWidgets = new Map<SidebarTab, number | null>();
+    private readonly sidebarWidgets = new Map<number, number | null>();
     private readonly _outgoingPackets: OutboundPacketHandler;
     private readonly _equipment: ItemContainer;
     private _rights: Rights;
@@ -299,6 +283,8 @@ export class Player extends Actor {
     private appearsAtOnce = false;
     /** The client was sent a map in this tick. */
     private mapMoved = false;
+    /** Whether that map was put together from pieces. */
+    private mapHasPieces = false;
     private _arena: PrivateArena | null = null;
     /** Where the player belongs while something has them stand elsewhere in the shared world for a while: a cutscene, a view from afar. */
     public awayFrom: Position | null = null;
@@ -892,11 +878,13 @@ export class Player extends Actor {
         }
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
         this.mapMoved = regionSent;
+        this.mapHasPieces = false;
         if (regionSent) {
             const { map, cutOut } = this.instance;
             this.floorsToTell = map?.covers(this.position) ? map : null;
             const pieces = this.floorsToTell ?? (cutOut?.pieceAt(this.position) ? cutOut : null);
             if (pieces) {
+                this.mapHasPieces = true;
                 this.outgoingPackets.sendComposedMap(pieces);
             } else {
                 this.outgoingPackets.updateCurrentMapChunk();
@@ -934,6 +922,12 @@ export class Player extends Actor {
                 this.chunkChanged(activeWorld.chunkManager.getChunkForWorldPosition(this.position));
             }
             this.mapMoved = false;
+            // What has changed on the map goes out in the tick of the map, or a door left open is seen shut for a tick. It goes after the sync,
+            // which tells the client the floor it is on. A map of pieces is a tick ahead of it, as in OSRS (57 recordings: of what came in those
+            // two ticks, 6,669 changes of 7,165 in that of an ordinary map, 83,257 of 85,466 in the one after a map of pieces).
+            if (!this.mapHasPieces) {
+                this.outgoingPackets.flushQueue();
+            }
 
             if (this.metadata.teleporting) {
                 this.metadata.teleporting = undefined;
@@ -1219,7 +1213,7 @@ export class Player extends Actor {
      * What a side tab holds, as content last set it: what a cutscene that hid the tabs puts back. The login's tabs, the
      * combat tab's attack styles and the spellbook all go through {@link setSidebarWidget}.
      */
-    public sidebarWidget(sidebarId: SidebarTab): number | null {
+    public sidebarWidget(sidebarId: number): number | null {
         return this.sidebarWidgets.get(sidebarId) ?? null;
     }
 
@@ -1228,7 +1222,7 @@ export class Player extends Actor {
      * @param sidebarId The sidebar to change.
      * @param widgetId The widget to insert into the sidebar.
      */
-    public setSidebarWidget(sidebarId: SidebarTab, widgetId: number | null): void {
+    public setSidebarWidget(sidebarId: number, widgetId: number | null): void {
         this.sidebarWidgets.set(sidebarId, widgetId || null);
         this.outgoingPackets.sendTabWidget(sidebarId, widgetId || null);
 
@@ -1917,7 +1911,8 @@ export class Player extends Actor {
     }
 
     /**
-     * Returns the morphed NPC details for a specific player based on his client settings
+     * Returns the morphed NPC details for a specific player based on his client settings: none for one that has no other forms, and none
+     * while this player is shown nobody there
      * @param originalNpc
      */
     public getMorphedNpcDetails(originalNpc: Npc) {
@@ -1938,11 +1933,20 @@ export class Player extends Actor {
             return null;
         }
 
-        return findNpc(originalNpc.childrenIds[morphIndex]);
+        const form = originalNpc.childrenIds[morphIndex];
+        return isForm(form) ? findNpc(form) : null;
     }
 
     public equals(player: Player): boolean {
         return this.worldIndex === player.worldIndex && this.username === player.username && this.clientUuid === player.clientUuid;
+    }
+
+    /**
+     * Whether it is the same person, though they may have logged in again since: every login has a slot in the world and an object of its
+     * own, so what is kept of a player longer than that (whose a thing on the ground is) must be asked so.
+     */
+    public isSamePerson(player: Player): boolean {
+        return this.username === player.username;
     }
 
     private inventoryUpdated(event: ContainerUpdateEvent): void {
@@ -2019,7 +2023,7 @@ export class Player extends Actor {
             worldMods.spawnedObjects?.forEach(object => chunkUpdateItems.push({ object, type: 'ADD' }));
 
             worldMods.worldItems?.forEach(worldItem => {
-                if (!worldItem.owner || worldItem.owner.equals(this)) {
+                if (!worldItem.owner || worldItem.owner.isSamePerson(this)) {
                     chunkUpdateItems.push({ worldItem, type: 'ADD' });
                 }
             });

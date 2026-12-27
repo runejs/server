@@ -6259,6 +6259,11 @@
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 70
+                }
+            },
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -6288,7 +6293,8 @@
             },
             "___projectile": "travel: OSRS recordings, with Karil's firing animation. UNVERIFIED (FD-12): launch, as the other bolts of the 377 cache",
             "breaks": "always"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-104): the level to wear it, from Old School's cache; the crossbow that alone fires it needs the same 70 (Jagex's manual, 2733). A page or film of 2006 that names it would settle it"
     },
     "rs:bolt_rack:stack_2": {
         "cache": {
@@ -7249,7 +7255,7 @@
             "equipment_slot": "quiver",
             "requirements": {
                 "skills": {
-                    "ranged": 1
+                    "ranged": 5
                 }
             },
             "offensive_bonuses": {
@@ -7280,7 +7286,7 @@
                 "travel": 242
             }
         },
-        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both. (CB-104): the level to wear them, from Old School's cache, and nowhere told in 2006"
     },
     "rs:bronze_brutal:stack_2": {
         "cache": {
@@ -7458,7 +7464,7 @@
             "equipment_slot": "quiver",
             "requirements": {
                 "skills": {
-                    "ranged": 1
+                    "ranged": 10
                 }
             },
             "offensive_bonuses": {
@@ -7489,7 +7495,7 @@
                 "travel": 242
             }
         },
-        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both. (CB-104): the level to wear them, from Old School's cache, and nowhere told in 2006"
     },
     "rs:iron_brutal:stack_2": {
         "cache": {
@@ -7663,7 +7669,7 @@
             "equipment_slot": "quiver",
             "requirements": {
                 "skills": {
-                    "ranged": 5
+                    "ranged": 15
                 }
             },
             "offensive_bonuses": {
@@ -7694,7 +7700,7 @@
                 "travel": 242
             }
         },
-        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both. (CB-104): the level to wear them, from Old School's cache, and nowhere told in 2006"
     },
     "rs:steel_brutal:stack_2": {
         "cache": {
@@ -7856,7 +7862,7 @@
             "equipment_slot": "quiver",
             "requirements": {
                 "skills": {
-                    "ranged": 10
+                    "ranged": 20
                 }
             },
             "offensive_bonuses": {
@@ -7887,7 +7893,7 @@
                 "travel": 242
             }
         },
-        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both. (CB-104): the level to wear them, from Old School's cache, and nowhere told in 2006"
     },
     "rs:black_brutal:stack_2": {
         "cache": {
@@ -8065,7 +8071,7 @@
             "equipment_slot": "quiver",
             "requirements": {
                 "skills": {
-                    "ranged": 20
+                    "ranged": 23
                 }
             },
             "offensive_bonuses": {
@@ -8096,7 +8102,7 @@
                 "travel": 242
             }
         },
-        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both. (CB-104): the level to wear them, from Old School's cache, and nowhere told in 2006"
     },
     "rs:mithril_brutal:stack_2": {
         "cache": {
@@ -8274,7 +8280,7 @@
             "equipment_slot": "quiver",
             "requirements": {
                 "skills": {
-                    "ranged": 30
+                    "ranged": 33
                 }
             },
             "offensive_bonuses": {
@@ -8305,7 +8311,7 @@
                 "travel": 242
             }
         },
-        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both. (CB-104): the level to wear them, from Old School's cache, and nowhere told in 2006"
     },
     "rs:adamant_brutal:stack_2": {
         "cache": {
@@ -8483,7 +8489,7 @@
             "equipment_slot": "quiver",
             "requirements": {
                 "skills": {
-                    "ranged": 40
+                    "ranged": 43
                 }
             },
             "offensive_bonuses": {
@@ -8514,7 +8520,7 @@
                 "travel": 242
             }
         },
-        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both. (CB-104): the level to wear them, from Old School's cache, and nowhere told in 2006"
     },
     "rs:rune_brutal:stack_2": {
         "cache": {

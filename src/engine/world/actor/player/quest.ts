@@ -84,6 +84,8 @@ export class Quest {
      * after every stage change; nothing about them is saved but the quest's own state.
      */
     public varps?: QuestVarps;
+    /** The stages of a miniquest, which has no journal to tell them by: what it shows at each is checked (varbits:check). */
+    public stages?: readonly number[];
 
     public constructor(options: {
         id: string;
@@ -95,6 +97,7 @@ export class Quest {
         onComplete: QuestCompletion;
         questTabText?: string;
         varps?: QuestVarps;
+        stages?: readonly number[];
     }) {
         this.id = options.id;
         this.questTabId = options.questTabId;
@@ -105,5 +108,6 @@ export class Quest {
         this.journalHandler = options.journalHandler;
         this.onComplete = options.onComplete;
         this.varps = options.varps;
+        this.stages = options.stages;
     }
 }

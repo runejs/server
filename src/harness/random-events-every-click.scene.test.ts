@@ -147,13 +147,15 @@ describe('the random events, click by click', () => {
             ['Glass Box', 1131],
         ] as const) {
             await tries(name, async () => {
-                // Four of them right, by luck, and they are home
-                if (inTheWorld()) {
-                    await taken('mime');
-                    await talk.until("You need to copy the mime's performance", 8);
-                    await talk.answer('Click here to continue');
+                // Four of them right, by luck, and they are home: before this one, or as it is waited for
+                for (let round = 0; round < 2 && !isOpen('chatbox', 188); round++) {
+                    if (inTheWorld()) {
+                        await taken('mime');
+                        await talk.until("You need to copy the mime's performance", 8);
+                        await talk.answer('Click here to continue');
+                    }
+                    await until(() => isOpen('chatbox', 188) || inTheWorld(), 40);
                 }
-                await until(() => isOpen('chatbox', 188), 40);
                 await talk.answer(name);
                 const { observations } = await time.advance(2);
                 expect(observations.filter(({ type }) => type === 'self.animation').map(({ id }) => Number(id))).toContain(emote);

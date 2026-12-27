@@ -4,7 +4,7 @@ import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
-import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { depart } from '@plugins/combat/core/departure';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
@@ -12,7 +12,7 @@ import { Mood } from '@plugins/quests/mesanim';
 import { addRandomEvent, eventOver, isFree, mayBeVisited } from './core/events';
 import { isWoman, tells } from './core/manners';
 import { oneOf, single } from './core/rewards';
-import { SHUT, addRoom, awaited, sendTo, stayIn } from './core/rooms';
+import { addRoom, awaited, sendTo, stayIn } from './core/rooms';
 import { SMOKE_SOUND, puffOfSmoke } from './core/smoke';
 import { type Visit, appears, bringCaller, visitorTicks, whileThere } from './core/visitors';
 
@@ -198,8 +198,6 @@ const frogland = addRoom({
     looks: 'rs:frog:2473',
     // In the same second, on the film
     givesAtOnce: true,
-    // Friends, ignores, logout and music are all a frog has
-    shuts: [...SHUT.filter(tab => tab !== SidebarTab.MUSIC), SidebarTab.SETTINGS],
     plays: async stay => {
         await sorry.next(stay);
         stay.player.playGraphics({ ...CHANGED, delay: 0 });

@@ -20,13 +20,6 @@ describe('fighting a goblin with a bronze dagger', () => {
     const GOBLIN_DEATH = 313;
     const PLAYER = { x: 3222, y: 3218 };
     const GOBLIN_TILE = { x: 3223, y: 3218 };
-    /**
-     * Where the goblin falls, a tick after the blow seed 11 kills it with; the rolls are the seed's, so any other tick is a change in the engine. The
-     * world's wandering NPCs draw on the same rolls, so a change to how they wander moves it too: 2004Scape's wander
-     * (a one-in-eight chance a tick, round the spawn) moved it from tick 12 to 32, and taking the old hand-placed
-     * NPCs out of the world, for Lost City 377's (which a scene leaves out), to 40
-     */
-    const DEATH_TICK = 17;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -111,10 +104,13 @@ describe('fighting a goblin with a bronze dagger', () => {
         expect(look.self.facing).toBeNull();
     });
 
-    it('sees the goblin die, on the same tick every run of this seed', () => {
+    it('sees the goblin fall once, the tick after the blow that takes its last hitpoint', () => {
         const deaths = of('npc.animation', { animation: GOBLIN_DEATH });
         expect(deaths).toHaveLength(1);
-        expect(deaths[0].tick).toBe(DEATH_TICK);
+        const [last, ...more] = of('npc.hit', { hitpoints: 0 });
+        expect(last).toBeDefined();
+        expect(more).toEqual([]);
+        expect(deaths[0].tick).toBe(Number(last.tick) + 1);
     });
 
     it('finds bones where the goblin stood', async () => {

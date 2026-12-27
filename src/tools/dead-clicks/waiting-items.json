@@ -56,7 +56,13 @@
     "Monkey Madness, which is not built": ["rs:monkey_dentures listen", "rs:monkey_talisman hold"],
     "Troll Romance, which is not built: the slope to ride down": ["rs:sled:4084 ride"],
     "The Underground Pass, which is not built": ["rs:ibans_staff check"],
-    "Nettle tea: what is said as a bowl of it is emptied is not known": ["rs:nettle_tea empty", "rs:nettle_water empty"],
+    "Nettle tea: what is said as a bowl or cup of it is emptied is not known": [
+        "rs:cup_of_tea:4242 empty",
+        "rs:cup_of_tea:4243 empty",
+        "rs:nettle_tea empty",
+        "rs:nettle_tea:4240 empty",
+        "rs:nettle_water empty"
+    ],
     "Books of a house's shelves, which hold them for whoever has done their quest or has once had them: neither can be before the quest or the place is built": [
         "rs:arena_book read",
         "rs:battered_book read",
@@ -76,7 +82,6 @@
         "rs:edern_s_journal read",
         "rs:embalming_manual read",
         "rs:ghrim_s_book read",
-        "rs:glough_s_journal read",
         "rs:goblin_symbol_book read",
         "rs:herman_s_book read",
         "rs:history_of_iban read",
@@ -86,7 +91,6 @@
         "rs:prifddinas_history read",
         "rs:shamans_tome read",
         "rs:the_great_divide read",
-        "rs:translation read",
-        "rs:translation_book read"
+        "rs:translation read"
     ]
 }
