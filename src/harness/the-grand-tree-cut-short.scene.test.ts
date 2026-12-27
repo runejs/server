@@ -47,6 +47,7 @@ describe('The Grand Tree, cut short', () => {
     const WITH_ERRDO = new Position(2465, 3500, 3);
     const WITH_ANITA = new Position(2390, 3514, 1);
     const AT_SHIPYARD = new Position(2944, 3041, 0);
+    const IN_SHIPYARD = new Position(2946, 3041, 0);
     const ON_DOCKS = new Position(2998, 3043, 0);
     const BEFORE_GATE = new Position(2461, 3381, 0);
     const ON_TOWER = new Position(2486, 3465, 2);
@@ -209,6 +210,10 @@ describe('The Grand Tree, cut short', () => {
             await hero.clicks('Search', isObject(2435));
             await readsUntil("You don't have enough space to hold the journal.");
             expect([stage(), held(GLOUGHS_JOURNAL)]).toEqual([Stage.heardPrisoner, 0]);
+            // A tick after the hands, and there to be opened again
+            await hero.clicks('Close', isObject(2435));
+            await time.advance(4);
+            await hero.clicks('Open', isObject(2434));
 
             set(Stage.heardOfKey);
             await talksTo('Anita', WITH_ANITA, "You can't carry anymore.");
@@ -285,8 +290,30 @@ describe('The Grand Tree, cut short', () => {
             await hero.isStruckAt();
             expect(worker.key).toBe('rs:shipyard_worker');
             expect(where()[0]).toBe(AT_SHIPYARD.x);
+            // He holds them up again, though he fights them
+            hero.heal();
+            await hero.clicks('Open', isObject(2438));
+            await until(() => hero.player.interfaceState.chatboxWidget !== null, 6);
+            hero.heal();
+            await time.advance(4);
+            expect(where()[0]).toBe(AT_SHIPYARD.x);
             await put(WITH_KING);
             await until(() => worker.key === 'rs:shipyard_worker:675');
+        },
+        PLAY,
+    );
+
+    it(
+        'lets anybody out of the shipyard, whom a ship may have brought',
+        async () => {
+            set(Stage.notStarted);
+            await put(AT_SHIPYARD);
+            await hero.clicks('Open', isObject(2438));
+            await until(() => hero.player.interfaceState.chatboxWidget !== null);
+            expect(await box()).toContain('The gate is locked.');
+            await put(IN_SHIPYARD);
+            await hero.clicks('Open', isObject(2438));
+            await until(() => where()[0] < IN_SHIPYARD.x);
         },
         PLAY,
     );

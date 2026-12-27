@@ -128,26 +128,42 @@ const holdsUp = (answers: (answer: Answer) => void): DialogueTree => [
     ],
 ];
 
-/** Himself again once it is over, if he has not been killed: then he comes back as himself. */
+/** Whom the man at the gate has been set upon last, while he is another for it. */
+const angeredBy = new WeakMap<Npc, Player>();
+
+/** Himself again once it is over, if he has not been killed: then he comes back as himself. Set upon another meanwhile, he is theirs. */
 const setsUpon = async (worker: Npc, player: Player): Promise<void> => {
     if (!turnOn(worker, player, { as: FIGHTS_AS })) {
         return;
     }
+    angeredBy.set(worker, player);
     do {
         await activeWorld.ticks(1);
     } while (worker.exists && !isDying(worker) && combatStateOf(worker).target === player);
+    if (angeredBy.get(worker) !== player) {
+        return;
+    }
+    angeredBy.delete(worker);
     if (worker.exists && !isDying(worker)) {
         standDown(worker, player, { as: GATE_WORKER });
     }
 };
 
+/** The man at the gate, whoever he fights just then. */
+const gateMan = (player: Player): Npc | undefined => {
+    const workers = [GATE_WORKER, FIGHTS_AS].map(key => nearestTo(player.position, player, key, SEES_WITHIN));
+    return workers.find(worker => worker && (worker.key === GATE_WORKER || angeredBy.has(worker)));
+};
+
 export const opensGate = async (action: ObjectInteractionAction): Promise<void> => {
     const { player, object } = action;
-    if (stageOf(player) < Stage.outOfPrison) {
+    // Out by it anybody may, whom a charter ship brought say, though Lost City locks it from within as well
+    const isOutside = player.position.x < object.x;
+    if (isOutside && stageOf(player) < Stage.outOfPrison) {
         await dialogue([player], [text => `The gate is locked.`]);
         return;
     }
-    const worker = player.position.x < object.x ? nearestTo(player.position, player, GATE_WORKER, SEES_WITHIN) : undefined;
+    const worker = isOutside ? gateMan(player) : undefined;
     if (!worker) {
         await passesGate(action);
         return;

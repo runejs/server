@@ -107,7 +107,7 @@ export default {
         { ...clicked, objectIds: [object(GATE.left), object(GATE.right)], options: 'open', handler: opensGate },
         { ...clicked, objectIds: object(CUPBOARD.shut), options: 'open', scriptArriveDelay: true, handler: opensCupboard },
         { ...clicked, objectIds: object(CUPBOARD.open), options: 'search', handler: searchesCupboard },
-        { ...clicked, objectIds: object(CUPBOARD.open), options: 'shut', scriptArriveDelay: true, handler: shutsCupboard },
+        { ...clicked, objectIds: object(CUPBOARD.open), options: 'close', scriptArriveDelay: true, handler: shutsCupboard },
         { ...clicked, objectIds: object(CHEST.shut), options: 'open', handler: triesChest },
         {
             type: 'item_on_object',

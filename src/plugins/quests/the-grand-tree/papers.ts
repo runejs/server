@@ -3,7 +3,7 @@ import { showScroll } from '@plugins/items/books/papers.plugin';
 
 /**
  * What the papers say: scroll.rs2. Hazelmere's is so on salmoneus.net's picture (kept on 4 February 2007), the plans on the runeweb picture that
- * Lost City names (11 September 2006). The book and Glough's journal are with the other books (books.json).
+ * Lost City names (11 September 2006). UNVERIFIED (CQ-119): the lumber order, Lost City's alone; a picture of it would settle it. The book and Glough's journal are with the other books (books.json).
  */
 const HAZELMERES = [
     '',
