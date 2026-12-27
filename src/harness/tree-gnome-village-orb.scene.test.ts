@@ -1,3 +1,4 @@
+import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Elkoy } from '@plugins/quests/tree-gnome-village/elkoy';
@@ -195,6 +196,11 @@ describe('Tree Gnome Village, to the first orb', () => {
             expect([walker.count(ORB), ...(await at())]).toEqual([1, Stage.foundOrb, 6, 7]);
             await walker.use('Open chest', 'Search', { near: { x: 2506, y: 3259 } });
             expect(ticksOf(journal, 'line', 'You search the chest, but find nothing.')).toHaveLength(1);
+            await walker.use('Open chest', 'Close', { near: { x: 2506, y: 3259 } });
+            expect([ticksOf(journal, 'gesture', 535).length, ticksOf(journal, 'sound', soundId('rs:sound/chest_close')).length]).toEqual([
+                1, 1,
+            ]);
+            expect(await walker.seen('Closed chest', 'object', { near: { x: 2506, y: 3259 } })).toBeDefined();
         },
         PLAY,
     );
