@@ -106,6 +106,7 @@ const balance = async (player: Player): Promise<void> => {
     }
 };
 
+const NEEDS_HANDS_FREE = 'To balance kegs you will need your head and hands free!';
 const wearsAnything = (player: Player): boolean =>
     (['main_hand', 'off_hand', 'hands'] as const).some(slot => player.getEquippedItem(slot)) ||
     (kegsOf(player) === 0 && player.getEquippedItem('head') !== null);
@@ -119,7 +120,7 @@ export const pickUpKeg: objectInteractionActionHandler = async ({ player, object
         return;
     }
     if (wearsAnything(player)) {
-        await dialogue([player], [text => `To balance kegs you will need your head and hands free!`]);
+        await dialogue([player], [text => NEEDS_HANDS_FREE]);
         return;
     }
     await onTheirTurn(player);
@@ -131,6 +132,11 @@ export const pickUpKeg: objectInteractionActionHandler = async ({ player, object
     await player.delayManager.scriptDelay(PICKED_UP_AFTER - 1);
     if (kegsOf(player) !== before) {
         // Those up already came down meanwhile
+        return;
+    }
+    if (wearsAnything(player)) {
+        // Put on while the first was lifted: the keg would take its place on the head, and it would be gone
+        await dialogue([player], [text => NEEDS_HANDS_FREE]);
         return;
     }
     const kegs = [...(heads.get(player) ?? []), object.objectId];

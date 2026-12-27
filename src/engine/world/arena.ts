@@ -4,6 +4,7 @@ import { WorldInstance } from '@engine/world/instances';
 import { type Area, type MoreChunks, areaContains, chunksAround } from '@engine/world/map/area';
 import { cutOut } from '@engine/world/map/composed-map';
 import { Position } from '@engine/world/position';
+import { logger } from '@runejs/common';
 import type { Subscription } from 'rxjs';
 import { v4 } from 'uuid';
 
@@ -148,9 +149,26 @@ class PrivateArena implements Arena {
         return position.copy();
     }
 
+    /**
+     * Not out of a death: one who is dying there would die outside, where a death costs what any does, and the arena's own is over. The death
+     * takes them out itself; one that does not, for they come back to life inside, is waited for.
+     */
     public close(): void {
+        if (this.player.lock.has('death')) {
+            this.closeAfterDeath().catch(error => logger.error('Error closing an arena after a death', error));
+            return;
+        }
         if (this.leave('closed')) {
             this.player.teleport(this.start);
+        }
+    }
+
+    private async closeAfterDeath(): Promise<void> {
+        while (this.open && this.player.lock.has('death')) {
+            await activeWorld.ticks(1);
+        }
+        if (this.open) {
+            this.close();
         }
     }
 
