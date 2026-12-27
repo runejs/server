@@ -149,6 +149,20 @@ describe("a house's party games", () => {
         const before = host.self.skills.hitpoints.exp;
         await host.use(Id.clay, 'Set-up');
         await says('You activate the stone.', 8);
+        // Neither arrows nor spells
+        wear(HAND, 'rs:shortbow');
+        await player.click((await npc('Combat stone'))!.ref, 'Hit');
+        await says('You can only use melee attacks on the stone.', 8);
+        for (const rune of ['air', 'mind']) {
+            host.self.giveItem({ itemId: gameId(`rs:${rune}_rune`), amount: 10 });
+        }
+        await player.openTab(Tab.SPELLS);
+        await time.advance(1);
+        await player.click(`widget:${(SPELLBOOK << 16) | 0}`);
+        await player.click((await npc('Combat stone'))!.ref, 'Cast');
+        await says("You can't attack this npc.", 8);
+        expect(host.held('rs:mind_rune')).toBe(10);
+        wear(HAND, 'rs:rune_scimitar');
         const looks = new Set<number>();
         for (let blow = 0; blow < 120 && !(await host.chat()).includes('You shatter the stone!'); blow++) {
             const stone = (await npc('Combat stone'))!;

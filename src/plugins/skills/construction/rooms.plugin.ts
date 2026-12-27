@@ -34,8 +34,9 @@ import { whileLoading } from './visits';
  * Building a room on, by the hotspot in a doorway, and taking one away: the menu of the 435's interface 402, the room to be shown in outline and turned,
  * and the house put together anew around the player (OSRS, cap1102 ticks 10804 to 10810).
  *
- * UNVERIFIED (MF-117): the refusals, and "Remove the parlour?", are 2009scape's: Jagex's manual (article 2556) only says that one is asked. A film of
- * 2006-07 with the chatbox in it would settle them.
+ * "Remove the oubliette?" and "Room deleted!" are recorded too (rsprox 2857 tick 71, 2864 ticks 534 and 1209).
+ *
+ * UNVERIFIED (MF-117): the refusals are 2009scape's. A film of 2006-07 with the chatbox in it would settle them.
  */
 const ROOM_MENU = 402;
 /** The menu has the prices in yellow that the player can pay, by its own sums on what this varp holds. */
@@ -101,6 +102,7 @@ export const removeRoom = async (player: Player, home: Home, room: OwnedRoom, st
     }
     house.rooms.splice(house.rooms.indexOf(room), 1);
     pieces.forEach(piece => takeBack(player, piece));
+    player.sendMessage('Room deleted!');
     await whileLoading(player, () => {
         home.compose();
         if (stand && !home.roomOf(player.position)) {
