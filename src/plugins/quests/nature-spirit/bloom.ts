@@ -5,6 +5,7 @@ import { random, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { showStage, stageStillThere } from '@plugins/objects/staged-object';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { FUNGUS, PEAR, STEM, Stage, USED_SPELL, isInSwamp, stageOf, stepsOn } from './stages';
@@ -17,7 +18,8 @@ import { FUNGUS, PEAR, STEM, Stage, USED_SPELL, isInSwamp, stageOf, stepsOn } fr
 export const LOG = { bare: 3508, blossoming: 3509 } as const;
 export const BRANCH = { bare: 3510, blossoming: 3511 } as const;
 export const BUSH = { bare: 3512, blossoming: 3513 } as const;
-const BLOSSOMS_FOR = 25;
+/** Gone the 24th tick after, where nobody picks it (71 recorded). */
+const BLOSSOMS_FOR = standsFor(25);
 
 const SHOWS = 263;
 const Sound = {
@@ -33,37 +35,47 @@ const SICKLE = { movement: { id: 1100, delay: 10 }, light: { height: 150, delay:
 const OVER_PLAYER = { id: 264, height: 200, delay: 30 };
 const PRAYER_COSTS: [number, number] = [1, 7];
 
+type Kind = typeof LOG | typeof BRANCH | typeof BUSH;
+
+/** Clockwise from the north. */
+const ROUND = [
+    [0, 1],
+    [1, 1],
+    [1, 0],
+    [1, -1],
+    [0, -1],
+    [-1, -1],
+    [-1, 0],
+    [-1, 1],
+] as const;
+
 /**
- * Has whatever may blossom on the eight tiles do so, and says whether anything did.
- *
- * UNVERIFIED (CQ-113): the first always, every other one time in two: Lost City's own guess. Of several recorded casts in another swamp none did
- * anything (1698), of one in Mort Myre both logs (1638). A recording of many casts there would settle it.
+ * Which of the bare wood round the player blossoms, in the order it is come to: the first log for certain, everything else one time in two. So
+ * 228 casts of Old School (recordings 365, 1108, 1441, 1635, 1638 and 1639): the first log 211 of 211, other logs 210 of 401, branches 55 of
+ * 111, bushes 6 of 18; and five casts beside branch and bush alone gave nothing. Lost City guessed the first of anything.
  */
-const blossoms = (
-    player: Player,
-    kinds: (typeof LOG | typeof BRANCH | typeof BUSH)[],
-    light: { height: number; delay: number },
-): boolean => {
+export const drawsBlossoms = (bare: Kind[]): boolean[] => {
+    const sure = bare.indexOf(LOG);
+    return bare.map((_, nth) => nth === sure || random() < 0.5);
+};
+
+/** Has the bare wood on the eight tiles blossom, and says whether any did. */
+const blossoms = (player: Player, kinds: Kind[], light: { height: number; delay: number }): boolean => {
     const { position, instance } = player;
-    let isAny = false;
-    for (let dx = -1; dx <= 1; dx++) {
-        for (let dy = -1; dy <= 1; dy++) {
-            if (dx === 0 && dy === 0) {
-                continue;
-            }
-            const at = new Position(position.x + dx, position.y + dy, position.level);
-            instance.playGraphic(at, SHOWS, light.height, light.delay);
-            for (const kind of kinds) {
-                const { object } = activeWorld.findObjectAtLocation(player, kind.bare, at);
-                if (object && (!isAny || random() < 0.5)) {
-                    isAny = true;
-                    player.playSound(kind === LOG ? Sound.mushroom : Sound.pears, PLAYS.blossom);
-                    void showStage(instance, object, kind.blossoming, BLOSSOMS_FOR);
-                }
-            }
-        }
-    }
-    return isAny;
+    const bare = ROUND.flatMap(([dx, dy]) => {
+        const at = new Position(position.x + dx, position.y + dy, position.level);
+        instance.playGraphic(at, SHOWS, light.height, light.delay);
+        return kinds.flatMap(kind => {
+            const { object } = activeWorld.findObjectAtLocation(player, kind.bare, at);
+            return object ? [{ kind, object }] : [];
+        });
+    });
+    const blossom = drawsBlossoms(bare.map(({ kind }) => kind));
+    bare.filter((_, nth) => blossom[nth]).forEach(({ kind, object }) => {
+        player.playSound(kind === LOG ? Sound.mushroom : Sound.pears, PLAYS.blossom);
+        void showStage(instance, object, kind.blossoming, BLOSSOMS_FOR);
+    });
+    return blossom.includes(true);
 };
 
 /** The scroll: good for one time that something comes of it. */
