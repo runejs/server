@@ -322,7 +322,7 @@ describe("Pirate's Treasure", () => {
         expect(said).toContain("Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please.");
         expect(quest().metadata.employed).toBe(2);
         await player.click((await objectAt('Door', BACK_ROOM_DOOR_AT, 'Open')).ref, 'Open');
-        expect(await talkThrough(player, time, [], 40)).toContain('Can you put your apron on before going in there, please?');
+        expect(await talkThrough(player, time, [], 40)).toContain('Can you put your white apron on before going in there, please?');
         expect(server().position.x).toBeGreaterThanOrEqual(BACK_ROOM_DOOR_AT.x);
         await itemOption('rs:white_apron', 'Wear');
         await time.advance(2);

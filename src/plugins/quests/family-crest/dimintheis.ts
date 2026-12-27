@@ -107,7 +107,8 @@ const rich = (): DialogueTree => [
     player => [Mood.happy, `You're rich then? Can I have some money?`],
     dimintheis => [
         Mood.angry,
-        `Gah! Lousy Beggar! Your sort is what's ruining this great land! Why don't you just go and get a job if you need the money so badly?`,
+        // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has "Beggar" and "the money"
+        `Gah! Lousy beggar! Your sort is what's ruining this great land! Why don't you just go and get a job if you need money so badly?`,
     ],
 ];
 

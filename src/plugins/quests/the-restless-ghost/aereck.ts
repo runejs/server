@@ -23,7 +23,8 @@ const whoIsSaradomin: DialogueTree = [
             player => [Mood.neutral, `Oh, sorry. I'm not from this world.`],
             aereck => [Mood.shock, `...`],
             aereck => [Mood.neutral, `That's... strange.`],
-            aereck => [Mood.neutral, `I thought things not from this world were all slime and tenticles.`],
+            // UNVERIFIED (CQ-121): "you know" and "tentacles" are both games', so of August 2007, the stops Old School's; Lost City 377 has "were all slime and tenticles."
+            aereck => [Mood.neutral, `I thought things not from this world were all... You know. Slime and tentacles.`],
             options => [
                 `You don't understand. This is a computer game!`,
                 [

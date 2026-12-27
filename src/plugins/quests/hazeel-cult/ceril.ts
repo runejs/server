@@ -29,7 +29,8 @@ const isRobbed = (player: Player): DialogueTree => [
             player => [Mood.quiz, `Have they taken much?`],
             ceril => [
                 Mood.angry,
-                `They first broke in months ago and stole a suit of armour. The strange thing is that they've broken in four more times since but taken nothing.`,
+                // UNVERIFIED (CQ-121): RuneScape's transcript (Old School's quest is a later one); Lost City 377 has "four more times"
+                `They first broke in months ago and stole a suit of armour. The strange thing is that they've broken in four times since but taken nothing.`,
             ],
             player => [Mood.quiz, `And you are...?`],
             ceril => [
