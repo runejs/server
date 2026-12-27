@@ -641,6 +641,21 @@ describe('an interaction', () => {
                 expect(harness.clearFaceActor).toHaveBeenCalledTimes(1);
             });
 
+            it('should last its tick though the action interrupts, as a window opening does', async () => {
+                const run = jest.fn(() => harness.interrupted.next('movement'));
+                harness.interaction.start({
+                    target: { kind: 'actor', actor: { ...other, position: new Position(3201, 3200, 0) } as Actor },
+                    run,
+                });
+
+                await harness.advance(1);
+                expect(run).toHaveBeenCalledTimes(1);
+                expect(harness.clearFaceActor).not.toHaveBeenCalled();
+
+                await harness.advance(1);
+                expect(harness.clearFaceActor).toHaveBeenCalledTimes(1);
+            });
+
             it('should not end the look of an interaction that the action began', async () => {
                 const next = { size: 1, position: new Position(3201, 3200, 0) } as Actor;
                 const run = jest.fn(() => {

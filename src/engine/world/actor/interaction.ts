@@ -234,7 +234,10 @@ export class Interaction {
         this.current = null;
         this.reached = false;
         this.plannedFor = null;
-        this.releaseFace();
+        // What the action does itself, opening a window among it, cuts short nothing that is over with the next turn anyhow
+        if (this.lookEnds === null) {
+            this.releaseFace();
+        }
     }
 
     public get active(): boolean {
