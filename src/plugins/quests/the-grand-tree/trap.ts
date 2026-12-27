@@ -114,7 +114,25 @@ const setsDemonOn = async (player: Player, glough: Npc): Promise<void> => {
     }
 };
 
-export const springsTrap = async (player: Player): Promise<void> => {
+/**
+ * Whoever clicks his words away is told off, and is up on the platform again: the next time they come down he begins anew.
+ *
+ * UNVERIFIED (CQ-121): his line is in both games, so of August 2007; that they are moved, Old School's alone; that a blow which ends the talk does
+ * the same is ours.
+ */
+const callsBack = async (player: Player, glough: Npc, foot: Position, platform: Position): Promise<void> => {
+    const isBelow = (): boolean => player.inWorld && !isDying(player) && player.position.withinInteractionDistance(foot, LETS_GO_BEYOND);
+    if (!isBelow() || !glough.exists) {
+        return;
+    }
+    await dialogue([player, { npc: glough, key: 'glough' }], [glough => [Mood.angry, `Pay attention when I'm talking to you!`]]);
+    if (isBelow()) {
+        goes(glough);
+        player.teleport(platform.copy());
+    }
+};
+
+export const springsTrap = async (player: Player, platform: Position): Promise<void> => {
     player.sendMessage('You can hear footsteps approaching.');
     const glough = await comesDown(player);
     const foot = player.position.copy();
@@ -147,7 +165,9 @@ export const springsTrap = async (player: Player): Promise<void> => {
             player => [Mood.angry, `What makes you think I'll let you get away with it?`],
         ])) &&
         (await dialogue([player, { npc: glough, key: 'glough', minds: 'no' }], [glough => [Mood.laugh, `Fool...meet my little friend!`]]));
-    if (isHeard && glough.exists) {
+    if (!isHeard) {
+        await callsBack(player, glough, foot, platform);
+    } else if (glough.exists) {
         await setsDemonOn(player, glough);
     }
 };

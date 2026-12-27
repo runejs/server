@@ -6,11 +6,12 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
 
 /**
  * The Abyss's inner ring. Its rifts (the 435's 7129-7141, "Exit-through") lead to their altars with no talisman
- * (OSRS wiki: Abyss); the cosmic rift needs Lost City, and the law and death rifts quests not yet built; the blood and soul
+ * (OSRS wiki: Abyss); the cosmic, law and death rifts need their quests and say so, and the law rift takes no weapons; the blood and soul
  * rifts say "A strange power blocks your exit." (wiki: Transcript:Blood rift, historical). The Dark mage stands at the
  * centre (wiki: 3039, 4834) and repairs worn pouches, in the bank too, and replaces a lost Abyssal book. A tiara put
  * on in the Abyss keeps its layout: both live in varp 491 (varbits 607-619 and 625).
@@ -22,6 +23,8 @@ const BESIDE_RIFT: Record<string, Position> = {
     'Air rift': new Position(3049, 4826, 0),
     'Blood rift': new Position(3026, 4834, 0),
     'Cosmic rift': new Position(3027, 4838, 0),
+    'Law rift': new Position(3050, 4839, 0),
+    'Death rift': new Position(3051, 4837, 0),
 };
 const said = (observations: Observation[]) =>
     observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
@@ -70,7 +73,19 @@ describe('the Abyss, inner ring', () => {
         expect(at()).toEqual({ x: 2841, y: 4830 });
     });
 
-    it('keeps the blood rift shut, and the cosmic rift without Lost City', async () => {
+    const boxText = async () => (await new Conversation(player, time).text()).join(' ');
+    /** Clicks a rift and gives what its box says, or nothing where it lets the player through. */
+    const answers = async (name: string): Promise<string> => {
+        self().interfaceState.closeAllSlots();
+        await time.advance(1);
+        await player.click((await rift(name))!.ref, 'Exit-through');
+        for (let tick = 0; tick < 15 && !(await boxText()) && at().x > 3000; tick++) {
+            await time.advance(1);
+        }
+        return boxText();
+    };
+
+    it('keeps the blood rift shut', async () => {
         const blood = (await rift('Blood rift'))!;
         await player.click(blood.ref, 'Exit-through');
         const seen: Observation[] = [];
@@ -78,14 +93,27 @@ describe('the Abyss, inner ring', () => {
             seen.push(...(await time.advance(1)).observations);
         }
         expect(said(seen)).toContain('A strange power blocks your exit.');
+    });
 
-        const cosmic = (await rift('Cosmic rift'))!;
-        await player.click(cosmic.ref, 'Exit-through');
-        for (let tick = 0; tick < 15; tick++) {
-            await time.advance(1);
-        }
+    it.each([
+        ['Cosmic rift', 'Lost City'],
+        ['Law rift', 'Troll Stronghold'],
+        ['Death rift', "Mourning's End Part II"],
+    ])('says at the %s which quest it wants', async (name, quest) => {
+        expect(await answers(name)).toContain(`You must complete ${quest} before you can enter this rift.`);
         expect(at().x).toBeGreaterThan(3000);
         expect(at().y).toBeLessThan(4900);
+    });
+
+    it('takes nobody with a weapon to holy Entrana, and whoever has none', async () => {
+        self().getQuest('rs:troll_stronghold').complete = true;
+        self().inventory.add({ itemId: id('rs:bronze_dagger'), amount: 1 });
+        expect(await answers('Law rift')).toContain('NO WEAPONS OR ARMOUR are permitted on holy Entrana AT ALL.');
+        expect(at().y).toBeLessThan(4900);
+        self().inventory.remove(self().inventory.findIndex(id('rs:bronze_dagger')));
+        await answers('Law rift');
+        const { entrances } = altars.get('law')!;
+        expect(entrances.some(entrance => entrance.equals(self().position))).toBe(true);
     });
 
     it('takes one who has been to Zanaris through the cosmic rift, to the cosmic altar', async () => {

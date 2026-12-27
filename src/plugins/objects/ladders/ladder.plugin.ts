@@ -181,6 +181,9 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/18322',
     'rs:object/10493',
     'rs:object/10494',
+    // Pollnivneach's, in four of its houses, the same way by the same data. UNVERIFIED (MF-192): nobody has recorded one. A recording would settle it
+    'rs:object/6260',
+    'rs:object/6261',
     // fairy_ladder_wind_up and fairy_ladder_wind_down, in Zanaris' mill. UNVERIFIED (CQ-89): nobody has recorded them; they are taken
     // to be the same ladders as the others. A recording would settle it.
     'rs:object/12112',

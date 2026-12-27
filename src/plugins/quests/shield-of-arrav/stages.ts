@@ -60,12 +60,18 @@ const BLACK_ARM_UNIT = 100;
 /** The progress number for the two stages, while the quest is under way. */
 export const progressFor = ({ phoenix, blackArm }: Gangs): number => blackArm * BLACK_ARM_UNIT + phoenix;
 
-/** The two stages a progress number holds; a completed quest is complete on the route it was finished by. */
+/**
+ * The two stages a progress number holds; a completed quest is complete on the route it was finished by. Straven once took the report from
+ * Black Arms too, and there are saves of players in both gangs: they are Phoenixes, as 377 has it, which asks for that gang first everywhere
+ * and finishes the quest as one of them. What they carry they keep, and with both halves they need nobody still.
+ */
 export const gangsFor = (progress: number | 'complete', completedAs: Gang | undefined): Gangs => {
     if (progress === 'complete') {
         return completedAs === 'blackArm' ? { phoenix: 0, blackArm: BlackArm.complete } : { phoenix: Phoenix.complete, blackArm: 0 };
     }
-    return { phoenix: progress % BLACK_ARM_UNIT, blackArm: Math.floor(progress / BLACK_ARM_UNIT) };
+    const [phoenix, blackArm] = [progress % BLACK_ARM_UNIT, Math.floor(progress / BLACK_ARM_UNIT)];
+    const isInBoth = phoenix >= Phoenix.joined && blackArm >= BlackArm.joined;
+    return { phoenix, blackArm: isInBoth ? BlackArm.notStarted : blackArm };
 };
 
 export const gangsOf = (player: Player): Gangs => {

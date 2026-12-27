@@ -129,9 +129,10 @@ const willHelp = (player: Player, leads: () => void): DialogueTree =>
         ...(player.inventory.getOpenSlotCount() < ROOM_FOR_BOTH
             ? [king => [Mood.neutral, `Hmm. Looks like you can't carry anymore. Put a couple of things down and come back to me.`]]
             : [
-                  item => [BARK, `The king has given you a sample of bark.`, FLAT],
+                  // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has "has given you" here and with the book
+                  item => [BARK, `The king shows you a sample of bark.`, FLAT],
                   king => [Mood.neutral, `The mage only talks in the old tongue, you'll need this.`],
-                  item => [TRANSLATIONS, `The king has given you a translation book.`, THICK],
+                  item => [TRANSLATIONS, `The king shows you a translation book.`, THICK],
                   player => [Mood.quiz, `What is it?`],
                   king => [
                       Mood.neutral,

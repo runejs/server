@@ -254,9 +254,17 @@ describe('The Grand Tree, from the wreck of the glider', () => {
             expect(await at()).toEqual([Stage.searchesRoots, 150]);
             const nth = Number(walker.me.getQuest(QUEST_ID).metadata.root);
             expect(nth).toBeGreaterThan(0);
-            // Another first, which has nothing
-            await walker.use('Root', 'Search', { near: { x: 2467, y: nth === 10 ? 9890 : 9896 } });
-            expect(walker.chat.slice(-3).join()).toMatch(/don't find anything|nothing/);
+            // Every other first, each of which can be walked up to and searched, and has nothing
+            const others = new Set(ROOTS_AT.filter(at => at !== ROOTS_AT[nth]));
+            expect(others.size).toBe(14);
+            for (const at of others) {
+                const [x, y] = at.split(',').map(Number);
+                await walker.go(x, y, 2);
+                walker.chat.splice(0);
+                await walker.use('Root', 'Search', { near: { x, y } });
+                expect([at, walker.chat.join()]).toEqual([at, expect.stringMatching(/don't find anything|nothing/)]);
+            }
+            expect([walker.count(ROCK), ...(await at())]).toEqual([0, Stage.searchesRoots, 150]);
             const [x, y] = ROOTS_AT[nth].split(',').map(Number);
             await walker.go(x, y, 2);
             expect(said(await walker.use('Root', 'Search', { near: { x, y } }))).toContain("You've found a Daconia Rock!");

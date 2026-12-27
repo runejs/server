@@ -59,11 +59,12 @@ const offersFlight = (flies: () => void): DialogueTree => [
         `Take me to Karamja please!`,
         [
             player => [Mood.happy, `Take me to Karamja please!`],
-            pilot => [Mood.happy, `OK! You're the boss!\nHold on tight, it'll be a rough ride!`],
+            // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has "OK! You're the boss!" and "a rough ride!"
+            pilot => [Mood.happy, `Okay, you're the boss!\nHold on tight, it'll be a rough ride.`],
             execute(flies),
         ],
         `Not anywhere for now!`,
-        [player => [Mood.neutral, `Not anywhere for now!`], pilot => [Mood.neutral, `OK. I'll be here for when you're ready.`]],
+        [player => [Mood.neutral, `Not anywhere for now!`], pilot => [Mood.neutral, `Okay. I'll be here for when you're ready.`]],
     ],
 ];
 
