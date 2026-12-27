@@ -18,8 +18,14 @@ import { lifeOf } from './life';
  *
  * UNVERIFIED (GC-24): that it was called in 2006 word for word, and when: here in the ticks Lost City has. A film with a cat hunting would
  * settle it.
+ *
+ * "Like ordinary rats, your cat will hunt clockwork mice", and "will also destroy them" (2580).
+ *
+ * UNVERIFIED (GC-34): that a mouse has a rat's odds, is told of as one when it gets away, says nothing itself, and counts neither as food nor for the
+ * medal. A film of a cat set on one would settle it.
  */
 const RAT = 'Rat';
+const MOUSE = 'rs:toy_mouse';
 const WITHIN = 10;
 const ONE_IN = { kitten: 10, cat: 2 };
 export const MEDAL_RATS = 100;
@@ -33,7 +39,7 @@ const farOff = ({ position: a }: Player, { position: b }: Npc): number => Math.m
 const nearestRat = (player: Player): Npc | undefined =>
     activeWorld
         .findNearbyNpcs(player.position, WITHIN * 2 + 1, player.instance.instanceId)
-        .filter(npc => npc.name === RAT && npc.combatLevel === 1 && npc.exists && !isDying(npc))
+        .filter(npc => (npc.key === MOUSE || (npc.name === RAT && npc.combatLevel === 1)) && npc.exists && !isDying(npc))
         .sort((one, other) => farOff(player, one) - farOff(player, other))[0];
 
 export const chases = async (player: Player, cat: Npc, { age }: Kind): Promise<void> => {
@@ -58,7 +64,10 @@ export const chases = async (player: Player, cat: Npc, { age }: Kind): Promise<v
         if (!isTheirs(player, cat) || !rat.exists) {
             return;
         }
-        rat.say('Eek!');
+        const isMouse = rat.key === MOUSE;
+        if (!isMouse) {
+            rat.say('Eek!');
+        }
         player.playSound(Sound.RAT_HIT);
         if (!hasLineOfWalk(player.position, rat.position, player.instance)) {
             player.sendMessage('Your cat cannot get to its prey.');
@@ -73,7 +82,12 @@ export const chases = async (player: Player, cat: Npc, { age }: Kind): Promise<v
             player.sendMessage('The rat manages to get away!');
             return;
         }
-        rat.kill();
+        if (isMouse) {
+            // Broken, and nothing of it is left to wind up again
+            rat.despawn();
+        } else {
+            rat.kill();
+        }
         await activeWorld.ticks(3);
         if (!isTheirs(player, cat)) {
             return;
@@ -81,6 +95,9 @@ export const chases = async (player: Player, cat: Npc, { age }: Kind): Promise<v
         cat.say('MeeeoooooW!');
         player.playSound(Sound.PROUD);
         player.forceChat('Hey well done puss, you got it!');
+        if (isMouse) {
+            return;
+        }
         const life = lifeOf(player);
         life.rats = Math.min(MEDAL_RATS, life.rats + 1);
         // "They will also eat any rats they catch" (2580)

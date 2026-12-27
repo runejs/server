@@ -169,6 +169,25 @@ describe('a kitten of one’s own', () => {
     );
 
     it(
+        'breaks a clockwork mouse, which is no rat',
+        async () => {
+            const mouse = await scene.world.spawnNpc('rs:toy_mouse', new Position(walker.at.x + 3, walker.at.y, 0), 'SOUTH', 0, null, {
+                respawn: false,
+            });
+            await time.advance(1);
+            listens();
+            const before = lifeOf(walker.me).rats;
+            const dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+            await interacts('Chase-Vermin.');
+            await time.advance(6);
+            dice.mockRestore();
+            expect([mouse.exists, lifeOf(walker.me).rats]).toEqual([false, before]);
+            expect(cries.map(({ words }) => words)).toContain('MeeeoooooW!');
+        },
+        PLAY,
+    );
+
+    it(
         'is there again after a logout, and is hungry, grows up and is taken up again',
         async () => {
             await scene.relog(time);
