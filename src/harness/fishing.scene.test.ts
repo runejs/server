@@ -167,16 +167,25 @@ describe('fishing', () => {
         expect(await chat()).toEqual(expect.arrayContaining(['You attempt to catch a Lobster.', 'You catch a lobster.']));
     });
 
-    it("moves Rimmington's spots along their stretch of water while someone is by", async () => {
+    it("moves Rimmington's spots along their stretch of water while someone is by, each heard as it goes by whoever is near", async () => {
         await put(2988, 3176);
+        const NEAR = 5;
         const spots = () =>
             activeWorld.npcList.filter(npc => npc?.key === 'rs:fishing_spot:325').map(npc => `${npc!.position.x},${npc!.position.y}`);
+        const isNear = (tile: string) => {
+            const [x, y] = tile.split(',').map(Number);
+            return Math.max(Math.abs(x - self().position.x), Math.abs(y - self().position.y)) <= NEAR;
+        };
         const before = spots();
-        // Looked at along the way: over so long a spot may well be back where it began
-        const seen: string[][] = [];
-        for (let hundred = 0; hundred < 11; hundred++) {
-            await time.advance(100);
+        // Looked at in every tick: over so long a spot may well be back where it began
+        const seen = [before];
+        for (let tick = 0; tick < 1100; tick++) {
+            const { observations } = await time.advance(1);
             seen.push(spots());
+            const [was, is] = seen.slice(-2);
+            const gone = was.filter((tile, spot) => tile !== is[spot] && isNear(tile));
+            const splashes = observations.filter(({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === 2601);
+            expect([tick, splashes.length]).toEqual([tick, 2 * gone.length]);
         }
         const water = (fishing.moves.rimmington as number[][]).map(([x, y]) => `${x},${y}`);
         expect(seen.flat().every(tile => water.includes(tile))).toBe(true);

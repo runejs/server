@@ -203,8 +203,8 @@ addRandomEvent(
             { npc: PETE, at: new Position(2089, 4428, 0), face: 'NORTH' },
             ...MENAGERIE.map(([npc, x, y]) => ({ npc, at: new Position(x, y, 0), face: 'SOUTH' as const, roams: ROAMS })),
         ],
-        // There has to be room for a key
-        shuts: [tabIndex.settings, tabIndex.emotes],
+        // The spells alone are gone, and there again soon after they are home (the film of 13 July 2006, A3Yc6gQjo1I)
+        shuts: [tabIndex.spells],
         takenBack: [PRISON_KEY],
         // OSRS, rsprox 555 tick 6023 and 4067 tick 5051
         beginsAfter: 0,

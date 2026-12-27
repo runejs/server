@@ -15,9 +15,10 @@ import { BOOT, BUCKET, CURE, QUEST_ID, Stage, TEAS, WATER, stageOf } from './sta
 
 /**
  * What is said to Skippy and by him. The water, the tea and the cure are OSRS recording 3299's, their faces too (t17372 to t17454); he walks on under it all.
+ * The talk afterwards is recording 468's, words and faces (t872 to t884).
  *
- * UNVERIFIED (MF-187): what the recording does not show, by OSRS's transcripts alone: his tale, the talk of whoever comes without what he waits for, the
- * recipe, the talk afterwards, "Sober-Up" at one who is wet already, and the faces to all of it; that a cup is kept by him like the bowl, which the recording has gone with
+ * UNVERIFIED (MF-187): what the recordings do not show, by OSRS's transcripts alone: his tale, the talk of whoever comes without what he waits for, the
+ * recipe, "Sober-Up" at one who is wet already, and the faces to all of it; that a cup is kept by him like the bowl, which 3299 has gone with
  * the tea; and that "strumbled", which only one of the two wikis has so, is a slip. A recording or a film of any of it would settle that part.
  */
 const RECIPE_KNOWN_FROM = 'rs:plague_city';
@@ -320,27 +321,27 @@ const hisTale: DialogueTree = [
 ];
 
 const afterwards: DialogueTree = [
-    player => [Mood.neutral, `Hey, Skippy.`],
+    player => [Mood.happy, `Hey, Skippy.`],
     skippy => [Mood.happy, `Hey you!`],
     player => [Mood.quiz, `How do I annoy the Mogres again?`],
     skippy => [
         Mood.neutral,
         `Go south to Mudskipper Point and lob a Fishing Explosive into the sea. You can grab them from the Slayer masters.`,
     ],
-    player => [Mood.quiz, `Thanks! So, what are you going to do now?`],
+    player => [Mood.neutral, `Thanks! So, what are you going to do now?`],
     skippy => [
-        Mood.neutral,
+        Mood.happy,
         `Well, I was planning on continuing my hobby of wandering up and down this bit of coastline, bellowing random threats and throwing bottles.`,
     ],
-    skippy => [Mood.quiz, `And you?`],
+    skippy => [Mood.happy, `And you?`],
     player => [
-        Mood.neutral,
+        Mood.happy,
         `I was planning on wandering up and down the landscape, bugging people to see if they had mindblowingly dangerous quests for me to undertake.`,
     ],
-    skippy => [Mood.neutral, `Well, good luck with that!`],
-    player => [Mood.neutral, `You too!`],
-    skippy => [Mood.neutral, `Weirdo...`],
-    player => [Mood.neutral, `Loony...`],
+    skippy => [Mood.happy, `Well, good luck with that!`],
+    player => [Mood.happy, `You too!`],
+    skippy => [Mood.shifty, `Weirdo...`],
+    player => [Mood.shifty, `Loony...`],
 ];
 
 export const talkToSkippy: npcInteractionActionHandler = async ({ player, npc }) => {
