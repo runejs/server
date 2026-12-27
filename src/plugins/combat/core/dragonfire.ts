@@ -200,6 +200,9 @@ export const breatheFromAfar = (npc: Npc, player: Player): void => {
  * of Jagex's of 2024: keeping its distance it breathes, and half the time closes in; up close a metal dragon goes back to its distance
  * one time in eight, then breathes or bites as any dragon does. Iron and steel dragons are recorded breathing both ways at a player
  * beside them (OSRS: 9 flying, 13 near).
+ *
+ * A metal dragon never closes in on a player who is not beside it already (dragon.rs2: "metal dragons never switch to melee if you are out of
+ * range"; recorded breathing at players two, three and four tiles off): sent to bite one it could not get at, it stood idle for good.
  */
 export const BREATH_CLOSES_IN = 1 / 2;
 export const BREATH_BACKS_OFF = 1 / 8;
@@ -214,6 +217,13 @@ export const BREATH_BACKS_OFF = 1 / 8;
 // have the same answer: or whoever stepped behind a rock could shoot her dead unharmed. A film of 2006 of somebody who runs from her and is
 // still in her sight would settle it.
 export const breathesByPlace = (npc: Npc): boolean => npcDetailsOf(npc)?.combat?.dragonfire?.rules === 'elvarg';
+
+/**
+ * Whether a dragon that has its breath for afar must use it at this target: a metal dragon at anybody not beside it, whatever it was about to do;
+ * Elvarg when her bolt is due.
+ */
+export const mustBreatheFromAfar = (npc: Npc, target: Actor): boolean =>
+    breathesByPlace(npc) ? boltIsDue(npc, target) : !withinMeleeReach(npc, target);
 
 /** This near, a step more may bring her beside them in the same turn. */
 const A_STEP_OFF = 2;
