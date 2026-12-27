@@ -125,7 +125,7 @@ const parts = (player: Player, npc: Npc): Parts<Label> => {
             execute(() => setStage(player, Stage.spokenToShamus)),
             ...disappears,
         ],
-        // UNVERIFIED (CQ-83): his answer to this choice: Lost City's. A film of it would settle it.
+        // his answer to this choice and his going: OSRS recording 3175, ticks 593 to 595, word for word
         unsure: () => [
             player => [Mood.confused, `I'm not sure.`],
             shamus => [
