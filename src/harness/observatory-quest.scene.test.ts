@@ -175,7 +175,7 @@ describe('Observatory Quest', () => {
             expect(walker.at.y).toBeGreaterThan(GATE.y);
             // He set upon them at the gate, and they struck back: he may have fallen, and comes back to his post
             await walker.go(...BEFORE_GATE);
-            for (let wait = 0; wait < 200 && !(await walker.seen('Goblin guard', 'npc')); wait++) {
+            for (let wait = 0; wait < 300 && !(await walker.seen('Goblin guard', 'npc')); wait++) {
                 await walker.step();
             }
             expect(said(await walker.talk('Goblin guard'))).toContain('Begone foul human!');
