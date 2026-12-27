@@ -120,7 +120,7 @@ describe('what moves in the Haunted Mine by itself', () => {
         'has %s get up for somebody weaker, and its first blow is seen',
         async (_, lies, awake, wakes, strikes, from) => {
             fightsAt(99);
-            // Hazes drift about, and one that wakes a tile off strikes a tick later: they are kept where they lie
+            // Hazes drift about: they are kept where they lie. One that wakes a tile off comes up and strikes as it arrives, in the same tick
             for (const haze of scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:haze')) {
                 haze.movementRadius = 0;
                 haze.teleport(haze.initialPosition.copy());
@@ -150,7 +150,7 @@ describe('what moves in the Haunted Mine by itself', () => {
             for (let struck = false; !struck && waited < 12; waited++) {
                 struck = isStruck((await time.advance(1)).observations);
             }
-            expect(waited).toBe(3 + stepsAway);
+            expect(waited).toBe(3);
             expect(npc.position.key === wokeAt).toBe(stepsAway === 0);
             // What the client draws, not what it was told: it leaves a movement for none that counts for less
             expect(await drawn()).toBe(strikes);
