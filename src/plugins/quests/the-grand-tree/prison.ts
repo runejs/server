@@ -148,6 +148,10 @@ const isLetOut = async (player: Player): Promise<void> => {
     const king =
         nearestTo(CELL, player, KING, 5) ??
         (await comesFor(player, KING, new Position(CELL.x + 3, CELL.y, CELL.level), 'WEST', KING_STAYS));
+    // A tick there before he sets off
+    if (!(await waitsThere(player, 0))) {
+        return;
+    }
     await makesRoomAt(KING_COMES_TO, player);
     void goesTo(king, KING_COMES_TO);
     if (!(await waitsThere(player, 2))) {
