@@ -1,7 +1,5 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { darken, lighten } from '@engine/interface/fade';
-import { activeWorld } from '@engine/world';
-import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
+import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { Sound, onObstacle, tick } from '@plugins/skills/agility/obstacles';
@@ -52,28 +50,15 @@ const ISLANDS = [
 const HIDEOUT = new Position(2606, 9692, 0);
 
 const DRAIN = 'rs:sound/drain';
-const RIDES_IN_TICKS = 3;
 /**
- * The line with nothing to click, the drain and the dark in one tick, the player put there three on, and a tick later the light and the line
- * again to click away: OSRS recording 1694, twice (t6569 to t6573, t6876 to t6880), where Lost City 377 rides at once and unheard.
- * UNVERIFIED (CQ-118): that it was so in 2006, for that raft goes for Secrets of the North, and that the islands and the way back go as the way
- * to the hideout, the only one recorded. A film of 2006 or 2007 of a ride would settle both.
+ * At once, as Lost City 377 has it. UNVERIFIED (CQ-118): that the drain is heard, which is OSRS's (recording 1694, t6569 and t6876) on the raft of
+ * Secrets of the North, where the view goes dark for three ticks as well; Lost City has no sound, and the film of 4 March 2007 (NqgES3kGOHI)
+ * begins and ends in the hideout. A film of 2006 or 2007 of a ride would settle it.
  */
 const washesUp = async (player: Player, at: Position, says: string): Promise<void> => {
-    const line: DialogueTree = [text => says];
-    await onObstacle(player, async () => {
-        await dialogue([player], line, { held: true });
-        player.playSound(DRAIN, 1, 30);
-        void darken(player);
-        await activeWorld.ticks(RIDES_IN_TICKS);
-        player.teleport(at.copy());
-        await tick();
-    });
-    if (!activeWorld.playerOnline(player)) {
-        return;
-    }
-    void lighten(player);
-    await dialogue([player], line);
+    player.playSound(DRAIN, 1, 30);
+    player.teleport(at.copy());
+    await dialogue([player], [text => says]);
 };
 
 export const boardsRaft = async ({ player, position }: ObjectInteractionAction): Promise<void> => {
