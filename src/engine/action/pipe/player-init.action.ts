@@ -1,6 +1,6 @@
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, tellEach } from '@engine/action/hook/action-hook';
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
@@ -26,14 +26,7 @@ export interface PlayerInitAction {
  * @param player
  */
 const playerInitActionPipe = ({ player }: PlayerInitAction): void => {
-    const actionHooks = getActionHooks<PlayerInitActionHook>('player_init');
-    actionHooks.forEach(actionHook => {
-        if (!actionHook.handler) {
-            return;
-        }
-
-        actionHook.handler({ player });
-    });
+    tellEach(getActionHooks<PlayerInitActionHook>('player_init'), { player });
 };
 
 /**

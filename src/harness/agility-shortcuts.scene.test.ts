@@ -1,8 +1,12 @@
+import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
+import { Glide } from '@plugins/skills/agility/obstacles';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView, clickThin } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * 2004Scape's agility shortcuts, each used once from where a player comes to it: where it lands them and what it pays.
@@ -60,6 +64,29 @@ describe('agility shortcuts', () => {
         expect((await player.look(0)).chat.map(line => line.text)).not.toContain('You climb over the wall.');
     });
 
+    it('clambers over it as recorded: two ticks after walking up, heard at once and paid for three ticks on', async () => {
+        self().teleport(new Position(2939, 3355, 0));
+        await time.advance(3);
+        const wall = (await player.look(8)).entities.find(({ type, id }) => type === 'object' && id === 11844)!;
+        const glides = jest.spyOn(self(), 'exactMove');
+        await clickInView(player, time, wall.ref, 'Climb-over');
+        const seen: Observation[] = [];
+        // As the client is told: that they are beside it, and of the experience
+        let beside: number | undefined;
+        const paid = () => seen.find(({ type, skillId }) => type === 'message.UpdateSkill' && skillId === Skill.AGILITY)?.tick;
+        for (let tick = 0; tick < 14 && paid() === undefined; tick++) {
+            seen.push(...(await time.advance(1)).observations);
+            beside ??= where() === '2936,3355,0' ? time.tick : undefined;
+        }
+        const climbs = seen.find(({ type, id }) => type === 'self.animation' && id === 840)!.tick;
+        const heard = seen.filter(({ type, soundId }) => type === 'message.PlaySound' && Number(soundId) === 2453);
+        // OSRS 358 t1337 to t1342
+        expect([climbs - beside!, paid()! - climbs]).toEqual([2, 3]);
+        expect(heard.map(({ tick, delay }) => [tick - climbs, Number(delay)])).toEqual([[0, 40]]);
+        expect(glides.mock.calls).toEqual([[expect.objectContaining({ x: 2934, y: 3355 }), 100, Glide.WEST, false, 30]]);
+        glides.mockRestore();
+    });
+
     it('climbs over a stile and steps on', async () => {
         expect(await shortcut([2637, 3350], 993, [2638, 3350], 'Climb-over', [2640, 3350])).toBe(0);
     });
@@ -99,7 +126,7 @@ describe('agility shortcuts', () => {
 
     it('splashes into the river on a fall from the stones (watersplash, as Lost City has it)', async () => {
         // At the stones' level a fall comes about one time in three; jumped until one does
-        self().skills.setLevel('agility', 30);
+        trainedTo(self(), 'agility', 30);
         let splashed: boolean | undefined;
         for (let attempt = 0; attempt < 20 && splashed === undefined; attempt++) {
             self().skills.setLevel('hitpoints', 99);
@@ -125,7 +152,7 @@ describe('agility shortcuts', () => {
                 splashed = graphics.includes(68);
             }
         }
-        self().skills.setLevel('agility', 99);
+        trainedTo(self(), 'agility', 99);
         expect(splashed).toBe(true);
     });
 

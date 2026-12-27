@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
 import type { LandscapeObject } from '@runejs/filestore';
-import { Glide, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
+import { Glide, directionOf, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
 
 /**
  * The traps of Brimhaven's Agility Arena, as Lost City's 377 scripts spring them (agilityarena_zones.rs2,
@@ -47,7 +47,6 @@ const tile = (x: number, y: number) => new Position(x, y, ARENA_LEVEL);
 const trapDamage = (player: Player): number => Math.floor((player.skills.getLevel('hitpoints') * 5) / 100) + 2;
 const objectAt = (player: Player, objectId: number, at: Position): LandscapeObject | null =>
     activeWorld.findObjectAtLocation(player, objectId, at).object;
-const directionOf = (dx: number, dy: number): number => (dy > 0 ? Glide.NORTH : dy < 0 ? Glide.SOUTH : dx > 0 ? Glide.EAST : Glide.WEST);
 
 // UNVERIFIED (CW-9): how likely each trap is to fail (every dodges below) is Lost City 377's, unsourced;
 // Lost City 289's chances differ (the rope swing 100/310 there, 225/285 here). OSRS has changed its own since, so only a

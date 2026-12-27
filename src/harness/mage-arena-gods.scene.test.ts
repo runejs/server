@@ -6,9 +6,10 @@ import type { Interfaces, PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { hearsOfTeleports } from './util/put-there';
 
 /**
- * The gods' chamber, from 2004scape's scripts and a live OSRS recording: the sparkling pool only wets the boots of a
+ * The gods' chamber, from 2004scape's scripts and OSRS recordings: the sparkling pool only wets the boots of a
  * player who has not beaten Kolodion, and carries one who has to the chamber; a statue gives its god's cape to a
  * player with none, and nothing more after; the Chamber Guardian gives the matching staff, then sells staves; a
  * god's staff will not be wielded with another god's cape; a sacred cape dropped is reclaimed, and only one is held
@@ -91,17 +92,42 @@ describe("the gods' chamber", () => {
 
     it('only wets the boots of a player who has not beaten Kolodion', async () => {
         await click('object', 'Sparkling pool', 'Step-into');
-        said.push(...messages((await time.advance(6)).observations));
+        said.push(...messages((await time.advance(9)).observations));
         expect(said).toContain('Your boots get wet.');
-        expect(at().y).toBeGreaterThan(4700);
-        expect(at().x).toBeGreaterThan(2530);
+        // Out of the water again, on the side they came from
+        expect(at()).toMatchObject({ x: 2542, y: 4718 });
     });
 
-    it('carries one who has to the chamber', async () => {
+    it('carries one who has to the chamber: a box, a step to its side, the leap, the splash and there', async () => {
         self().savedMetadata.mageArena = { stage: ArenaStage.Complete, casts: {} };
+        // Where the recorded player was as they clicked
+        await player.walkTo(2541, 4718);
+        await time.advance(4);
         await click('object', 'Sparkling pool', 'Step-into');
-        said.push(...messages((await time.advance(10)).observations));
-        expect(said).toContain('You step into the pool of sparkling water. You feel energy rush through your veins.');
+        const next = async () => dialogueLine(await player.interfaces(), 'Click here to continue');
+        for (let tick = 0; tick < 12 && !(await next()); tick++) {
+            await time.advance(1);
+        }
+        const { widgets } = await player.interfaces();
+        const box = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].filter(({ visible }) => visible).map(({ text }) => text);
+        expect(box.join(' ')).toContain('You step into the pool of sparkling water. You feel energy rush');
+        const { told, stop } = hearsOfTeleports(self());
+        await player.click((await next())!.ref);
+        const seen: Observation[] = [];
+        let steps: number | undefined;
+        const tickOf = (type: string, what?: number) =>
+            seen.find(each => each.type === type && (what === undefined || each.id === what))?.tick;
+        const isThere = () => tickOf('message.LoadStandardRegion') !== undefined;
+        for (let tick = 0; tick < 14 && !isThere(); tick++) {
+            seen.push(...(await time.advance(1)).observations);
+            steps ??= at().x === 2542 ? time.tick : undefined;
+        }
+        // As the client is told of them: OSRS 3344 t3891, 3893, 3895 and 3897; 4155 t1695 to t1701 alike
+        const ticks = [tickOf('self.animation', 741), tickOf('self.animation', 804), tickOf('message.LoadStandardRegion')];
+        expect(ticks.map(tick => tick! - steps!)).toEqual([2, 4, 6]);
+        // The leap is no step: the client has them in the middle at once
+        expect(told).toEqual(['appears on 2542,4720,0', 'appears on 2509,4689,0']);
+        stop();
         expect(at()).toEqual({ x: 2509, y: 4689, level: 0 });
     });
 
@@ -212,7 +238,8 @@ describe("the gods' chamber", () => {
         await player.walkTo(2509, 4690);
         await time.advance(15);
         await click('object', 'Sparkling pool', 'Step-into', 2508, 4686);
-        await time.advance(14);
+        expect(await talkThrough([], 8)).toContain('You step into the pool of sparkling water.');
+        await time.advance(8);
         expect(at()).toEqual({ x: 2542, y: 4718, level: 0 });
     });
 });

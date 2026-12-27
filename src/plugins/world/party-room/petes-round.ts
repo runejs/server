@@ -6,8 +6,9 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Item } from '@engine/world/items/item';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { stacks } from '@plugins/player/trade/trade';
-import { dropFromChest, partyChest } from './chest';
+import { dropFromChest, liftsLid, partyChest } from './chest';
 
 /**
  * Party Pete goes through the chest and throws out what is no good: Lost City 377's party_pete.rs2.
@@ -20,6 +21,7 @@ const BEFORE_CHEST = new Position(2730, 3470, 0);
 const CHEST_AT = new Position(2729, 3470, 0);
 const WALKS_AT_MOST = 30;
 const OPENS_CHEST = 536;
+const LID_STAYS = standsFor(500);
 const WORTH_KEEPING = 100;
 const KEPT_ALL_THE_SAME = ['rs:pumpkin', 'rs:easter_egg'];
 const LIES_FOR = 200;
@@ -56,14 +58,18 @@ const looksThrough = (pete: Npc): void => {
 const goesRound = async (pete: Npc): Promise<void> => {
     const ticks = (count: number): Promise<void> => pete.tickQueue.requestTicks({ ticks: count });
     pete.haltRandomMovement();
-    pete.walkTo(BEFORE_CHEST);
+    // Onto the very tile: `walkTo` of an actor stops beside it
+    pete.pathfinding.walkTo(BEFORE_CHEST, { pathingSearchRadius: WALKS_AT_MOST });
     for (let tick = 0; tick < WALKS_AT_MOST && !pete.position.equals(BEFORE_CHEST); tick++) {
         await ticks(1);
     }
     pete.face(CHEST_AT);
     await ticks(1);
     pete.playAnimation(OPENS_CHEST);
-    await ticks(2);
+    await ticks(1);
+    if (liftsLid(pete, CHEST_AT, LID_STAYS)) {
+        await ticks(2);
+    }
     pete.say("Right, let's have a look.");
     await ticks(3);
     pete.playAnimation(OPENS_CHEST);

@@ -4,7 +4,7 @@ import { Quest } from '@engine/world/actor/player/quest';
 import { setPickupRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { digWithSpade, openCasket } from './dig';
-import { openBackRoomDoor, searchBackRoomCrate, talkToWydin } from './food-store';
+import { FOOD_CRATES, openBackRoomDoor, searchBackRoomCrate, searchFoodCrate, talkToWydin } from './food-store';
 import { HANGING_APRON, takeHangingApron } from './hanging-apron';
 import { keyOnChest, openChest, readMessage } from './hectors-chest';
 import { PIRATES_TREASURE_JOURNAL } from './journal';
@@ -62,6 +62,13 @@ export default {
         // Wydin's back room and the crate in it
         { type: 'object_interaction', objectIds: 'rs:object/2069', options: 'open', walkTo: true, handler: openBackRoomDoor },
         { type: 'object_interaction', objectIds: 'rs:object/2071', options: 'search', walkTo: true, handler: searchBackRoomCrate },
+        {
+            type: 'object_interaction',
+            objectIds: Object.keys(FOOD_CRATES).map(id => `rs:object/${id}`),
+            options: 'search',
+            walkTo: true,
+            handler: searchFoodCrate,
+        },
         // Hector's chest in the Blue Moon Inn, and the message in it
         { type: 'object_interaction', objectIds: 'rs:object/2079', options: 'open', walkTo: true, handler: openChest },
         { type: 'item_on_object', objectIds: 'rs:object/2079', itemIds: CHEST_KEY, walkTo: true, handler: keyOnChest },

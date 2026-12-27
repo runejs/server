@@ -17,6 +17,7 @@ import {
 } from '@engine/config/projectile-profiles';
 import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { ModError } from '@engine/mods/manifest';
+import type { MoveRestrict } from '@engine/world/map/move-restrict';
 import { FARTHEST_HEARD, LATEST_BEGUN } from '@engine/world/sound/placed-sound';
 import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
@@ -184,6 +185,8 @@ export interface NpcAttackServerConfig {
      * Monks of Zamorak).
      */
     at_once?: boolean;
+    /** What a player struck at hand to hand does as it comes, hit or miss, in place of their block (a cave horror's howl: hands over their ears). */
+    target_animation?: number;
     /** How many ticks a magic attack of its own (no spell) holds the target's feet when it lands. */
     freeze?: number;
     /** What the NPC casts in the same turn as this blow, by this chance (the catablepon's breath with its bite). */
@@ -233,6 +236,7 @@ export interface NpcAttackConfig {
     minRange?: number;
     whenLowered?: NpcCurseHabit;
     atOnce?: boolean;
+    targetAnimation?: number;
     freeze?: number;
     along?: NpcAttackConfig & { chance: number };
 }
@@ -398,6 +402,8 @@ export interface NpcServerConfig {
     extends?: string | string[];
     /** See {@link BlockWalk}. */
     block_walk?: BlockWalk;
+    /** Where it walks: on land by default. See {@link MoveRestrict}. */
+    move_restrict?: MoveRestrict;
     /** What the client is told of this NPC (docs/MODS.md#config): it owns an id, from the NPC registry. */
     cache?: NpcCacheBlock;
     /** Instead of a cache block: this NPC *is* the one with that key (same id, same look), with server facts of its own. */
@@ -439,6 +445,7 @@ export interface NpcServerConfig {
 export class NpcDetails extends NpcConfig {
     extends?: string | string[];
     blockWalk?: BlockWalk;
+    moveRestrict?: MoveRestrict;
     key?: string;
     /** The NPC whose config this is a variation of (`rs:man` for `rs:man:0`): its hooks answer for this one too. */
     variationOf?: string;
@@ -562,6 +569,8 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         minRange: attack.min_range,
         whenLowered: attack.when_lowered,
         atOnce: attack.at_once,
+        targetAnimation:
+            attack.target_animation === undefined ? undefined : ref('sequences', attack.target_animation, `${where}'s target's animation`),
         freeze: attack.freeze,
         along: attack.along && { ...translate(attack.along), chance: attack.along.chance },
     });
@@ -628,6 +637,7 @@ export function translateNpcServerConfig(
         key: npcKey,
         extends: config.extends || undefined,
         blockWalk: config.block_walk,
+        moveRestrict: config.move_restrict,
         skills: config.skills || {},
         killable: config.killable || false,
         respawnTime: config.respawn_time,

@@ -18,6 +18,7 @@ import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
 import { tellMisfits, watchMisfits } from './util/misfits';
+import { tellServerErrors, watchServerErrors } from './util/server-errors';
 import { tellWidgetFaults, watchWidgets } from './util/widget-faults';
 import { tellWindowFaults, watchWindows } from './util/window-faults';
 
@@ -153,6 +154,8 @@ export class Scene {
     ) {}
 
     public static async create(options: SceneOptions): Promise<Scene> {
+        // From before the world is there: a plugin that cannot be loaded is told of only then
+        watchServerErrors();
         const harness = await bootHarnessWorld({
             seed: options.seed,
             leaveOutNpcSpawns: options.leaveOutNpcSpawns,
@@ -394,7 +397,11 @@ export class Scene {
             try {
                 tellWindowFaults();
             } finally {
-                tellMisfits();
+                try {
+                    tellMisfits();
+                } finally {
+                    tellServerErrors();
+                }
             }
         }
     }

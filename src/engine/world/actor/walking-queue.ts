@@ -73,12 +73,18 @@ export class WalkingQueue {
         return isPlayer(this.actor) && (this.actor.settings.runEnabled || this.runsThisWalk);
     }
 
+    /** Whether the ground lets the actor take the step: by where it walks, and for a scripted walk by land as well, wherever it keeps to by itself. */
+    private groundLets(from: Position, to: Position): boolean {
+        const { pathfinding } = this.actor;
+        return pathfinding.groundLets(from, to) || (this.scripted && pathfinding.canMoveTo(from, to));
+    }
+
     /** Whether the step may be taken: any for a forced walk, the map's say for a scripted one, the game's otherwise. */
     private stepAllowed(from: Position, to: Position): boolean {
         if (this.forced) {
             return true;
         }
-        return this.scripted ? this.actor.pathfinding.canMoveTo(from, to) : this.actor.pathfinding.canStep(from, to);
+        return this.scripted ? this.groundLets(from, to) : this.actor.pathfinding.canStep(from, to);
     }
 
     public getLastPosition(): Position {
@@ -129,7 +135,7 @@ export class WalkingQueue {
                 : [[dx, dy]];
         for (const [stepX, stepY] of ways) {
             const to = new Position(from.x + stepX, from.y + stepY, level);
-            if (this.forced || this.actor.pathfinding.canMoveTo(from, to)) {
+            if (this.forced || this.groundLets(from, to)) {
                 return to;
             }
         }
@@ -140,7 +146,7 @@ export class WalkingQueue {
         const position = this.actor.position;
         const newPosition = new Position(position.x + xDiff, position.y + yDiff, position.level);
 
-        if (this.actor.pathfinding.canMoveTo(position, newPosition)) {
+        if (this.groundLets(position, newPosition)) {
             this.clear();
             this.valid = true;
             this.add(newPosition.x, newPosition.y, { ignoreWidgets: true });

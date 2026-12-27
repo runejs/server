@@ -111,6 +111,11 @@ export interface GameServerConfig {
      * as the players make them.
      */
     pestControlMinimumPlayers?: number;
+    /**
+     * The most leaks Murphy's trawler has at once in the Fishing Trawler. Unset: 9. One player alone has four at most in any case, and each more adds
+     * three; less makes a trip easier for a small server.
+     */
+    fishingTrawlerMostLeaks?: number;
     /** Where players get the current client, named in the update message. */
     clientDownload?: string;
 }

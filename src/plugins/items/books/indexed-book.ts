@@ -2,7 +2,7 @@ import type { widgetInteractionActionHandler } from '@engine/action/pipe/widget-
 import { gameId } from '@engine/config/item-keys';
 import { wrapText } from '@engine/util/strings';
 import type { Player } from '@engine/world/actor/player/player';
-import { layOut } from './book-reader';
+import { BOOK_FONT, LINE_WIDTH, layOut } from './book-reader';
 
 /**
  * The 435 cache's book with an index (interface 27), as the gnomes' two recipe books have it on film (28 May 2007, YouTube
@@ -24,9 +24,6 @@ const PICTURES = [4, 64];
 /** The picture of the left page's last line alone does not follow its layer. */
 const LAST_PICTURE = 63;
 const HEADING = (text: string): string => `<col=000080>${text}</col>`;
-/** The widest line on film is 200 ("luxurious food, since for most"); one of 201 was broken ("dough into a mould. Bake | this"). `wrapText` breaks at this. */
-const LINE_WIDTH = 201;
-const BOOK_FONT = 497;
 // UNVERIFIED (MT-47): how large a recipe's picture is, in percent of an item in the pack, and the shade of the headings, by eye from
 // those films. A recording of the book would settle them.
 const PICTURE_SIZE = 200;

@@ -86,7 +86,6 @@
     "The Champions' Challenge, which waits for the end of the freeze": ["10558 open"],
     "The Eyes of Glouphrie, which is not built": ["17269 walk-across", "17282 operate"],
     "The Feud, which is not built": ["6238 open", "6240 open", "6242 climb-up", "6244 climb-up", "6261 climb-up"],
-    "The Fishing Trawler, which waits for the end of the freeze": ["2178 cross"],
     "The Fremennik Trials, which is not built": [
         "4147 enter",
         "4148 open",
@@ -98,7 +97,6 @@
     ],
     "The Grand Tree, which is not built": ["1980 open", "1981 open", "2438 open", "2439 open", "2447 climb-up"],
     "The Lost Tribe, which is not built": ["6898 squeeze-through", "6912 squeeze-through"],
-    "The Mage Training Arena, which waits for the end of the freeze": ["10721 enter"],
     "The Slug Menace, which is not built": ["18168 open", "18230 climb-up", "18463 enter", "18463 push"],
     "The Tourist Trap, which is not built": ["2700 walk-through"],
     "The middle of the Stronghold course's rope, which is crossed from its ends": ["4059 cross"],

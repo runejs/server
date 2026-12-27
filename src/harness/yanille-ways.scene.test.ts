@@ -8,6 +8,7 @@ import type { Lockstep } from './time';
 import { leadsTo } from './util/leads-to';
 import { ObjectUser } from './util/object-user';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Yanille's ways: the western houses' doors, the Watchtower's ladders from every side and back, with its guard's refusal once its
@@ -83,7 +84,7 @@ describe("Yanille's ways", () => {
     }, 200_000);
 
     it('has a way out on foot for a player who teleports to the Watchtower: down its ladders, out of the tower and on to town', async () => {
-        self().skills.setLevel('magic', 58);
+        trainedTo(self(), 'magic', 58);
         self().inventory.add({ itemId: config.findItem('rs:watchtower_t_port')!.gameId, amount: 1 });
         await player.openTab(3);
         await time.advance(1);
@@ -148,7 +149,7 @@ describe("Yanille's ways", () => {
         expect(where()).toEqual([2548, 3119, 0]);
         expect(await told()).toContain('You need an Agility level of 18 to climb this wall.');
         self().interfaceState.closeAllSlots();
-        self().skills.setLevel('agility', 18);
+        trainedTo(self(), 'agility', 18);
         const before = self().skills.agility.exp;
         await use(wall, 'climb-up', [2548, 3119, 0]);
         expect(where()).toEqual([2548, 3117, 1]);

@@ -217,6 +217,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:yulf_squecks",
+        "spawn_x": 2616,
+        "spawn_y": 3859,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:chicken:1401",
         "spawn_x": 2617,
         "spawn_y": 3897,
@@ -235,13 +242,6 @@
         "spawn_x": 2612,
         "spawn_y": 3877,
         "spawn_level": 1,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:yulf_squecks",
-        "spawn_x": 2614,
-        "spawn_y": 3856,
         "movement_radius": 5,
         "face": "SOUTH"
     }

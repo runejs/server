@@ -45,11 +45,11 @@ describe('the autosave task', () => {
         beforeEach(() => {
             tick(AUTOSAVE_INTERVAL_TICKS);
             online = false;
-            tick(AUTOSAVE_INTERVAL_TICKS);
+            tick(AUTOSAVE_INTERVAL_TICKS * 3);
         });
 
-        it('writes nothing more', () => {
-            expect(save).toHaveBeenCalledTimes(1);
+        it("saves once more, for the world's own files, and no more", () => {
+            expect(save).toHaveBeenCalledTimes(2);
         });
 
         it('stops itself', () => {

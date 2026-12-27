@@ -56,18 +56,37 @@ const land = (player: Player, home: Home): void => {
     }
 };
 
-/** Has the player fall to this place, down there after so many ticks and lying there after so many more. */
-export const fall = (player: Player, to: Position, down: number, lies: number): Promise<void> => {
+export interface Fall {
+    /** After how many ticks they are down there, and after how many more they lie there. */
+    down: number;
+    lies: number;
+    /** After how many they are not to be seen any more, till they lie there: gone into the hole (OSRS, rsprox 2885 ticks 4167 to 4172). */
+    gone?: number;
+}
+
+/** Has the player fall to this place. */
+export const fall = (player: Player, to: Position, { down, lies, gone }: Fall): Promise<void> => {
     const home = homeOf(player);
     return onObstacle(player, async () => {
         player.playAnimation(FALLS.animation);
         player.playGraphics({ id: FALLS.dust, delay: 0, height: 0 });
-        await activeWorld.ticks(down);
-        if (!home || homeOf(player) !== home) {
-            return;
+        try {
+            if (gone !== undefined) {
+                await activeWorld.ticks(gone);
+                player.stopAnimation();
+                player.setUnseen(true);
+            }
+            await activeWorld.ticks(down - (gone ?? 0));
+            if (!home || homeOf(player) !== home) {
+                return;
+            }
+            player.teleport(to, true, true);
+            await activeWorld.ticks(lies);
+        } finally {
+            if (gone !== undefined) {
+                player.setUnseen(false);
+            }
         }
-        player.teleport(to, true, true);
-        await activeWorld.ticks(lies);
         if (homeOf(player) === home) {
             land(player, home);
         }

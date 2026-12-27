@@ -1,5 +1,6 @@
+import { logger } from '@runejs/common';
 import type { ActionHook } from './action-hook';
-import { PASS, runHooks, sortActionHooks } from './action-hook';
+import { PASS, runHooks, sortActionHooks, tellEach, tellInTurn } from './action-hook';
 
 jest.mock('@engine/plugins/loader', () => ({ actionHookMap: {} }));
 
@@ -82,5 +83,72 @@ describe('runHooks', () => {
     it('hands a failing handler on to whoever waits for them', async () => {
         const failing = { type: 'object_interaction' as const, mayPass: true, handler: () => Promise.reject('Actor destroyed') };
         await expect(Promise.all(runHooks([failing], {}))).rejects.toBe('Actor destroyed');
+    });
+});
+
+describe('something that every hook hears of', () => {
+    const done: string[] = [];
+    let error: jest.SpyInstance;
+    const fails = (): never => {
+        throw new TypeError('nothing there');
+    };
+    const does = (name: string) => (): void => void done.push(name);
+    const hooks = (faulty: () => unknown): ActionHook[] => [
+        hook('one', { handler: does('one'), plugin: 'rs:one' }),
+        hook('faulty', { handler: faulty, plugin: 'rs:faulty' }),
+        hook('nobody', {}),
+        hook('three', { handler: does('three'), plugin: 'rs:three' }),
+    ];
+
+    beforeEach(() => {
+        done.length = 0;
+        error = jest.spyOn(logger, 'error').mockImplementation(() => undefined as never);
+    });
+    afterEach(() => error.mockRestore());
+
+    it.each([
+        ['in this turn', async (all: ActionHook[]) => tellEach(all, {})],
+        ['one after the other', (all: ActionHook[]) => tellInTurn(all, {})],
+    ])('is heard by the others when one fails, %s, and the fault is told with its plugin', async (_, tell) => {
+        for (const faulty of [fails, async () => fails()]) {
+            done.length = 0;
+            error.mockClear();
+            await tell(hooks(faulty));
+            await Promise.resolve();
+            expect(done).toEqual(['one', 'three']);
+            expect(error.mock.calls.map(([first]) => String(first))).toEqual([
+                'Error handling action button in rs:faulty',
+                'TypeError: nothing there',
+            ]);
+        }
+    });
+
+    it('is no fault where a delay ends with a word, or with nothing, for one who has left', async () => {
+        for (const word of ['the actor was destroyed', undefined]) {
+            await tellInTurn(
+                hooks(() => Promise.reject(word)),
+                {},
+            );
+            tellEach(
+                hooks(() => Promise.reject(word)),
+                {},
+            );
+        }
+        await Promise.resolve();
+        expect(error).not.toHaveBeenCalled();
+        expect(done).toEqual(['one', 'three', 'one', 'three', 'one', 'three', 'one', 'three']);
+    });
+
+    it('waits for none, or for each before the next', async () => {
+        const slow = async (): Promise<void> => {
+            await Promise.resolve();
+            done.push('slow');
+        };
+        tellEach(hooks(slow), {});
+        expect(done).toEqual(['one', 'three']);
+        await Promise.resolve();
+        done.length = 0;
+        await tellInTurn(hooks(slow), {});
+        expect(done).toEqual(['one', 'slow', 'three']);
     });
 });

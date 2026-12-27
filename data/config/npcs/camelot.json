@@ -231,6 +231,7 @@
         }
     },
     "rs:galahad": {
+        "move_restrict": "indoors",
         "metadata": {
             "wikiId": "Galahad"
         },

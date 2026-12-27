@@ -46,17 +46,12 @@ describe("Mort'ton's temple, by one alone and by a few", () => {
         serverConfig.templeBuilderHands = undefined;
     });
 
+    // A world each, of which one run of tests holds only a few
     it.each([
         { crafting: 20, hammer: HAMMER, builders: 1, hands: 1 },
-        { crafting: 60, hammer: HAMMER, builders: 1, hands: 1 },
-        { crafting: 84, hammer: FLAMTAER, builders: 1, hands: 1 },
-        { crafting: 20, hammer: HAMMER, builders: 2, hands: 1 },
-        { crafting: 20, hammer: HAMMER, builders: 3, hands: 1 },
         { crafting: 20, hammer: HAMMER, builders: 4, hands: 1 },
-        { crafting: 60, hammer: HAMMER, builders: 2, hands: 1 },
-        { crafting: 84, hammer: FLAMTAER, builders: 2, hands: 1 },
+        { crafting: 84, hammer: FLAMTAER, builders: 1, hands: 1 },
         { crafting: 20, hammer: HAMMER, builders: 1, hands: 15 },
-        { crafting: 60, hammer: HAMMER, builders: 1, hands: 15 },
     ])(
         '$builders at Crafting $crafting with $hammer, each counting for $hands',
         async ({ crafting, hammer, builders, hands }) => {

@@ -24,6 +24,9 @@ const THROW = 929;
 const DARTS = 4;
 const CROSSBOW_GUARD = 'rs:guard:1';
 const GUARD_ID = 10;
+const FIRES_CROSSBOW = 427;
+const CROSSBOW = 2695;
+const GUARD_HIT = 1979;
 
 describe('shooting a goblin with a shortbow', () => {
     const SEED = 21;
@@ -248,9 +251,14 @@ describe('shot at by a guard', () => {
 
     it('shoots back from where it stands', () => {
         const shotBack = fight.filter(
-            observation => observation.type === 'npc.animation' && observation.id === GUARD_ID && observation.animation === SHOOT,
+            observation => observation.type === 'npc.animation' && observation.id === GUARD_ID && observation.animation === FIRES_CROSSBOW,
         );
         expect(shotBack.length).toBeGreaterThan(0);
+        // Heard as the crossbow his model holds, and struck as the other guards are
+        const heardAt = (sound: number) =>
+            fight.filter(({ type, soundId }) => type === 'message.PlaySound' && soundId === sound).map(({ tick }) => tick);
+        expect(heardAt(CROSSBOW)).toEqual(shotBack.map(({ tick }) => tick));
+        expect(heardAt(GUARD_HIT).length).toBeGreaterThan(0);
         expect(fight.some(observation => observation.type === 'self.hit')).toBe(true);
         expect(scene.truth().npcs.find(npc => npc.key === CROSSBOW_GUARD)?.position).toEqual({ ...GUARD_TILE, level: 0 });
     });

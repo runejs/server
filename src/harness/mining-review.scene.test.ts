@@ -7,6 +7,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * The mining review's findings, played through the client: a wielded pickaxe, the pace of the rolls per pickaxe, the
@@ -242,7 +243,7 @@ describe('mining, as the review checks it', () => {
         beforeAll(async () => {
             self().inventory.clear();
             self().inventory.add(RUNE_PICKAXE);
-            self().skills.setLevel(Skill.MINING, 41);
+            trainedTo(self(), Skill.MINING, 41);
             await time.advance(1);
             sentBefore = sent.length;
             await player.click(ref(COAL), 'Mine');

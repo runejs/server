@@ -83,6 +83,8 @@
                         }
                     },
                     "impact": 181,
+                    "impact_sound": 1266,
+                    "miss_sound": 227,
                     "impact_height": 124,
                     "weight": 1,
                     "max_hit": 7
@@ -92,7 +94,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 151,
-                "defend": 1266,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -187,6 +189,8 @@
                         }
                     },
                     "impact": 181,
+                    "impact_sound": 1266,
+                    "miss_sound": 227,
                     "impact_height": 124,
                     "weight": 1,
                     "max_hit": 7
@@ -196,7 +200,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 151,
-                "defend": 1266,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1429,17 +1433,18 @@
             "magic": 4,
             "ranged": 16
         },
+        "___animations": "OSRS recordings: 172 blows, all 401 and heard as 2547, 29 blocks with 388, and 1979 eight times of eight as the recorder struck one",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 401,
+            "defend": 388,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2547,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -10512,6 +10517,7 @@
         "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:gull:2726": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Gull",
             "models": [2850],
@@ -12151,8 +12157,8 @@
             "ranged": 72
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -12161,8 +12167,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2500,
+                "defend": 15,
                 "death": 512
             }
         }
@@ -20024,10 +20030,14 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "animation": 2776, "sound": 605, "sound_radius": 10, "weight": 1 }
+            ],
+            "death_heard": 10,
             "sounds": {
-                "attack": 1616,
-                "defend": 1620,
-                "death": 1619
+                "attack": 605,
+                "defend": 607,
+                "death": 606
             }
         },
         "drop_table": [
@@ -20654,7 +20664,7 @@
                     "animation": 2854,
                     "sound": 213,
                     "sound_radius": 10,
-                    "impact_sound": 214,
+                    "impact_sound": 1072,
                     "miss_sound": 227,
                     "impact_sound_radius": 10,
                     "attack_range": 10,

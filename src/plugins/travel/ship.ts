@@ -31,6 +31,9 @@ export const Route = {
     ARDOUGNE_TO_BRIMHAVEN: 7,
     BRIMHAVEN_TO_ARDOUGNE: 8,
     CAIRN_ISLE_TO_PORT_KHAZARD: 10,
+    /** Murphy's trawler, out to sea and home (trawler_start.rs2, trawler_win.rs2). */
+    TRAWLER_OUT: 11,
+    TRAWLER_HOME: 12,
     CAIRN_ISLE_TO_PORT_SARIM: 13,
     // By Jagex's names for the ship's ways there, sarim_voidknight and voidknight_sarim
     PORT_SARIM_TO_VOID_KNIGHTS: 14,
@@ -80,6 +83,13 @@ export const showTabs = (player: Player, shown: boolean, leftOpen: ReadonlySet<n
             player.setSidebarWidget(tab, widgetId);
         }
     });
+};
+
+/** Opens the ship's journey over the game, with the ship on this route, and has the jingle played. */
+export const showJourney = (player: Player, route: number): void => {
+    player.outgoingPackets.updateClientConfig(JOURNEY_VARP, route);
+    player.interfaceState.openWidget(SHIP_JOURNEY, { slot: 'screen' });
+    player.music.jingle(SAILING_JINGLE);
 };
 
 /**
@@ -141,6 +151,8 @@ export interface Gangplank {
     quiet?: boolean;
     /** Turned the other way round in the map than the ships' of 2004 are: the Void Knights'. */
     turned?: boolean;
+    /** What comes of it once the player is over. */
+    crossed?: (player: Player) => void;
 }
 
 /** ~gangplank_dir_mod: west and north planks lead one way, east and south the other. */
@@ -182,6 +194,7 @@ const cross =
                 player.sendMessage(plank.message);
             }
         }
+        plank.crossed?.(player);
     };
 
 /** The hooks for a ship's gangplanks. */

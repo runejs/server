@@ -1,86 +1,78 @@
 import { randomUUID } from 'crypto';
-import { existsSync, renameSync } from 'fs';
 import { itemIdentity } from '@engine/config/config-handler';
 import { MAX_STACK } from '@engine/world/actor/player/item-amount';
 import { loadPlayerSave } from '@engine/world/actor/player/player-data';
 import { type SavedItem, type UnmappedItem, fromSavedItems, toSavedItem, toSavedItems } from '@engine/world/actor/player/saved-items';
-import { type Item, sameData } from '@engine/world/items/item';
+import type { Item } from '@engine/world/items/item';
+import { sameData } from '@engine/world/items/item';
+import { isKept, keepWithSaves } from '@engine/world/kept-files';
 import { stacks } from '@plugins/player/trade/trade';
-import { readWorldFile, worldFile, writeWorldFile } from '@plugins/world/world-file';
 import { logger } from '@runejs/common';
 
 /**
- * What lies in the Party Drop Chest, which belongs to everybody and outlives the server: a file of the world's, written whole at every
- * change. A thing comes in out of one player's save and goes out into another's, so each move has a number: it is written down where the
- * thing goes before it is struck out where it was, and where both have it the number says which counts.
+ * What lies in the Party Drop Chest, which belongs to everybody and outlives the server: a file of the world's that is written in the round of everybody's
+ * saves (kept-files.ts). So a thing goes in and out of it in memory alone: every round has it with a player or in here, and in one of the two.
  */
 const FILE = 'party-room.json';
 /** Nine by twenty-four, as the window has it. */
 export const CHEST_SIZE = 216;
 
-/** What a balloon gave, until it is in somebody's save or gone. */
+/** What fell out of the chest, until somebody has it or it is gone. */
 interface Lying {
     item: SavedItem;
-    /** Who it fell for, and then who takes it. */
+    /** Who it fell for. */
     player: string;
 }
 
 interface ChestFile {
-    /** Whose numbers these are: a chest begun anew has others. */
     id: string;
     next: number;
     items: (SavedItem | null)[];
-    /** Gifts that are in here and may still be in their giver's save, by number: who gave. */
+    /** Gifts of the server before this way, which may still be in their giver's save, by number: who gave. */
     given: Record<string, string>;
     lying: Record<string, Lying>;
     /** Items this server does not have, kept as they were until one does. */
     unplaced: SavedItem[];
 }
 
-/** What a player's save keeps of the chest, among its metadata. */
+/** What the server before this way wrote into a player's save of the chest: whose number, and which. */
 export interface GiftMark {
     chest: string;
     number: number;
 }
 export const TAKEN = 'partyRoomTaken';
 
-const isWhole = (file: Partial<ChestFile>): file is ChestFile =>
+const isWhole = (file: Partial<ChestFile> | null): file is ChestFile =>
     typeof file?.id === 'string' &&
     Number.isInteger(file.next) &&
     Array.isArray(file.items) &&
     Array.isArray(file.unplaced) &&
     [file.given, file.lying].every(each => typeof each === 'object' && each !== null);
 
-const begun = (): ChestFile => ({ id: randomUUID(), next: 1, items: [], given: {}, lying: {}, unplaced: [] });
-
-/**
- * The file as it is, or a new chest where there never was one. One that cannot be read is no empty chest: it is put aside under another
- * name, where nothing writes over it, and said so. Gifts of its time stay with their givers, unsettled, for the new chest has another id.
- */
-const readChest = (): ChestFile => {
-    try {
-        const file = readWorldFile<ChestFile | null>(FILE, null);
-        if (file === null && !existsSync(worldFile(FILE))) {
-            return begun();
-        }
-        if (file && isWhole(file)) {
-            return file;
-        }
-        throw new Error('It is not whole.');
-    } catch (error) {
-        const aside = `party-room.unreadable-${Date.now()}.json`;
-        renameSync(worldFile(FILE), worldFile(aside));
-        logger.error(`THE PARTY DROP CHEST CANNOT BE READ. What players gave is in ${worldFile(aside)}; the chest begins anew without it.`);
-        logger.error(error);
-        return begun();
+const readChest = (content: string | null): ChestFile => {
+    if (content === null) {
+        return { id: randomUUID(), next: 1, items: [], given: {}, lying: {}, unplaced: [] };
     }
+    const file = JSON.parse(content) as Partial<ChestFile> | null;
+    if (!isWhole(file)) {
+        throw new Error('The Party Drop Chest is not whole.');
+    }
+    return file;
 };
 
+/** Whether what lay there under this number is in the player's save, by the mark the server before this way left in it. */
+const hasTaken = (username: string, { chest, number }: GiftMark): boolean =>
+    ((loadPlayerSave(username)?.savedMetadata?.[TAKEN] as GiftMark[] | undefined) ?? []).some(
+        taken => taken.chest === chest && taken.number === number,
+    );
+
 export class PartyChest {
-    private readonly file = readChest();
+    private readonly file: ChestFile;
     private readonly slots: (Item | null)[];
 
-    public constructor() {
+    /** @param content What its file has, or null for a new one. Throws when it is not a chest. */
+    public constructor(content: string | null) {
+        this.file = readChest(content);
         const unplaced: UnmappedItem[] = [];
         const read = (items: (SavedItem | null)[]): (Item | null)[] => fromSavedItems(items, 'party chest', itemIdentity, unplaced);
         this.slots = Array.from({ length: CHEST_SIZE }, (_, slot) => read([this.file.items[slot] ?? null])[0]);
@@ -98,8 +90,6 @@ export class PartyChest {
         if (this.file.unplaced.length > 0) {
             logger.warn(`The Party Drop Chest keeps ${this.file.unplaced.length} items it cannot show.`);
         }
-        // Even an empty one: its id is what a gift on its way is asked for, and must be there before the first
-        this.write();
     }
 
     public get id(): string {
@@ -112,90 +102,45 @@ export class PartyChest {
         return this.slots.filter(item => item !== null).length;
     }
 
-    /** The number of the next move. */
-    public number(): number {
-        return this.file.next++;
+    /** As its file is to have it. */
+    public written(): string {
+        return `${JSON.stringify({ ...this.file, items: toSavedItems(this.slots, itemIdentity) }, null, 4)}\n`;
     }
 
-    /** Which of these there is room for, one after the other. */
-    public roomFor(items: Item[]): Item[] {
-        const before = this.copy();
-        const fitting = items.filter(item => this.add(item));
-        this.restore(before);
-        return fitting;
+    /** Puts in what there is room for, one after the other, and tells which of them it was. */
+    public takesIn(items: Item[]): Item[] {
+        return items.filter(item => this.add(item));
     }
 
-    /** Puts a gift in, whole, under its number. False, and nothing changed, when that could not be written. */
-    public receive(items: Item[], number: number, giver: string): boolean {
-        const before = this.copy();
-        if (items.every(item => this.add(item))) {
-            this.file.given[number] = giver;
-            if (this.write()) {
-                return true;
-            }
-            delete this.file.given[number];
-        }
-        this.restore(before);
-        return false;
-    }
-    /** Whether the gift that this player's save has under this mark is in here. The name too: a number a stopped server never wrote down is given again. */
-    public received({ chest, number }: GiftMark, giver: string): boolean {
-        return chest === this.file.id && this.file.given[number] === giver;
-    }
-    /** The giver's save no longer has the gift: its number has done its work, and so has any older one of theirs. */
-    public giftSettled(number: number): void {
-        const giver = this.file.given[number];
-        if (giver !== undefined) {
-            for (const [older, whose] of Object.entries(this.file.given)) {
-                if (whose === giver && Number(older) <= number) {
-                    delete this.file.given[older];
-                }
-            }
-            this.write();
-        }
-    }
-
-    /** Takes so many out of a slot for a player to find on the floor. Its number, or null, and nothing changed, when it could not be written. */
+    /** Takes so many out of a slot for a player to find on the floor. Their number there, or null where the slot is empty. */
     public letFall(slot: number, amount: number, player: string): number | null {
         const item = this.slots[slot];
         if (!item) {
             return null;
         }
-        const before = this.copy();
-        const number = this.number();
+        const number = this.file.next++;
         this.slots[slot] = item.amount > amount ? { ...item, amount: item.amount - amount } : null;
         this.file.lying[number] = { item: toSavedItem({ ...item, amount: Math.min(amount, item.amount) }, itemIdentity), player };
-        if (this.write()) {
-            return number;
-        }
-        delete this.file.lying[number];
-        this.restore(before);
-        return null;
+        return number;
     }
-    public isLying(number: number): boolean {
-        return this.file.lying[number] !== undefined;
-    }
-    /** Somebody else than it fell for picks it up, once everybody can see it: from now on their save is asked for it. */
-    public goesTo(number: number, player: string): void {
-        const lying = this.file.lying[number];
-        if (lying && lying.player !== player) {
-            lying.player = player;
-            this.write();
-        }
-    }
-    /** It is in its finder's save, or nobody took it. */
+    /** Somebody has it, or it is gone. */
     public noLongerLies(number: number): void {
-        if (this.isLying(number)) {
-            delete this.file.lying[number];
-            this.write();
-        }
+        delete this.file.lying[number];
+    }
+
+    /** Whether the gift that this player's save has under this mark is in here, by the server before this way. */
+    public received({ chest, number }: GiftMark, giver: string): boolean {
+        return chest === this.file.id && this.file.given[number] === giver;
+    }
+    /** Their save no longer asks for it. */
+    public giftSettled({ number }: GiftMark): void {
+        delete this.file.given[number];
     }
 
     /** Closes the gaps up. */
     public closeUp(): void {
         const items = this.slots.filter(item => item !== null);
-        this.restore(Array.from({ length: CHEST_SIZE }, (_, slot) => items[slot] ?? null));
-        this.write();
+        this.slots.splice(0, CHEST_SIZE, ...Array.from({ length: CHEST_SIZE }, (_, slot) => items[slot] ?? null));
     }
 
     private add(item: Item): boolean {
@@ -217,27 +162,19 @@ export class PartyChest {
         this.slots[free] = { ...item };
         return true;
     }
-
-    private copy(): (Item | null)[] {
-        return [...this.slots];
-    }
-    private restore(slots: (Item | null)[]): void {
-        this.slots.splice(0, CHEST_SIZE, ...slots);
-    }
-
-    private write(): boolean {
-        try {
-            writeWorldFile(FILE, { ...this.file, items: toSavedItems(this.slots, itemIdentity) });
-            return true;
-        } catch (error) {
-            logger.error('The Party Drop Chest could not be written.');
-            logger.error(error);
-            return false;
-        }
-    }
 }
 
-export const isMark = (one: GiftMark, other: GiftMark): boolean => one.chest === other.chest && one.number === other.number;
-/** Whether what lay there under this number is in the player's save. */
-const hasTaken = (username: string, mark: GiftMark): boolean =>
-    ((loadPlayerSave(username)?.savedMetadata?.[TAKEN] as GiftMark[] | undefined) ?? []).some(taken => isMark(taken, mark));
+/** The chest of the world that runs, as its file has it. One that cannot be read is an empty one that is not kept: nothing goes in or out ({@link isChestKept}). */
+export const openChest = (): PartyChest => {
+    let chest = new PartyChest(null);
+    keepWithSaves(FILE, {
+        read: content => {
+            chest = new PartyChest(content);
+        },
+        write: () => chest.written(),
+    });
+    return chest;
+};
+
+/** Whether what goes in or out now is in the next round: only then may anything. */
+export const isChestKept = (): boolean => isKept(FILE);

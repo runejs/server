@@ -3,10 +3,11 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Chunk } from '@engine/world/map/chunk';
 import type { Tile } from '@engine/world/map/chunk-manager';
-import { SearchFlags } from '@engine/world/map/search-flags';
+import { letsStep } from '@engine/world/map/move-restrict';
 import { tileFlagsIn } from '@engine/world/map/standing';
 import { logger } from '@runejs/common';
 import { Position } from '../position';
+import { type Route, RouteSearch, type TargetArea } from './route-search';
 
 /** The highest map level; a level above it does not exist. */
 const TOP_LEVEL = 3;
@@ -16,29 +17,30 @@ export interface PathingOptions {
     ignoreDestination?: boolean;
 }
 
-/** The area a walk that cannot reach its target goes as near to as it can: its south-west tile and its size. */
-export interface TargetArea {
-    x: number;
-    y: number;
-    width: number;
-    length: number;
-}
-
-/** How far from the target's area the nearest tile a walk can reach is looked for (rsmod's alternative range). */
-const NEAR_RANGE = 10;
-
-/**
- * How far any search for a route goes, each way: the 128-tile square of rsmod's pathfinder, which Lost City's engine
- * routes with (DEFAULT_SEARCH_MAP_SIZE), and more than the client's 104-tile scene. Callers ask for as far as their
- * target is, which may be anywhere: a player who climbs out of a dungeon with a blow still in the air turns on the
- * monster, 6,400 tiles away, when it lands. A search that far goes through 160 million tiles while the world stands still.
- */
-const MOST_SEARCHED = 64;
-
 export class Pathfinding {
-    public stopped = false;
-
     public constructor(private actor: Actor) {}
+
+    /**
+     * The ways from where the actor stands, that far each way. For one who has several things to ask before they know where they go: each
+     * further question costs no further search. It is only good until the next one is made.
+     */
+    public search(searchRadius: number): RouteSearch {
+        return new RouteSearch(this.instance, this.actor.position, searchRadius);
+    }
+
+    /** Sets out along a route, in place of any other; whether there is one, and a step to it. */
+    public follow(route: Route | null): boolean {
+        if (!route) {
+            return false;
+        }
+        const { walkingQueue } = this.actor;
+        walkingQueue.clear();
+        walkingQueue.valid = true;
+        for (const { x, y } of route) {
+            walkingQueue.add(x, y);
+        }
+        return walkingQueue.moving();
+    }
 
     /**
      * Walks to the tile by the route the client plans (rsmod's breadth-first search, a diagonal one step), so that
@@ -46,19 +48,8 @@ export class Pathfinding {
      * route to someone standing there stops beside them.
      */
     public walkTo(position: Position, options: PathingOptions): void {
-        const path = this.routeToReach((x, y) => x === position.x && y === position.y, options.pathingSearchRadius || 16);
-        if (!path) {
-            return;
-        }
-        if (options.ignoreDestination) {
-            path.pop();
-        }
-        const walkingQueue = this.actor.walkingQueue;
-        walkingQueue.clear();
-        walkingQueue.valid = true;
-        for (const step of path) {
-            walkingQueue.add(step.x, step.y);
-        }
+        const route = this.search(options.pathingSearchRadius || 16).to((x, y) => x === position.x && y === position.y);
+        this.follow(route && options.ignoreDestination ? route.slice(0, -1) : route);
     }
 
     /**
@@ -73,18 +64,8 @@ export class Pathfinding {
      * set; none when the actor already stands as near as it gets.
      */
     public walkToReach(isReached: (x: number, y: number) => boolean, searchRadius: number = 16, near?: TargetArea): boolean {
-        const path = this.routeToReach(isReached, searchRadius, near);
-        if (!path) {
-            return false;
-        }
-
-        const walkingQueue = this.actor.walkingQueue;
-        walkingQueue.clear();
-        walkingQueue.valid = true;
-        for (const step of path) {
-            walkingQueue.add(step.x, step.y);
-        }
-        return walkingQueue.moving();
+        const search = this.search(searchRadius);
+        return this.follow(search.to(isReached) ?? (near ? search.near(near) : null));
     }
 
     /**
@@ -93,111 +74,6 @@ export class Pathfinding {
      */
     public tileFlags(x: number, y: number, level: number): number {
         return tileFlagsIn(this.instance, x, y, level);
-    }
-
-    /**
-     * The tiles from the actor to the first accepted tile, the actor's own excluded, or null when none can be reached
-     * within the search square.
-     */
-    private routeToReach(
-        isReached: (x: number, y: number) => boolean,
-        searchRadius: number,
-        near?: TargetArea,
-    ): { x: number; y: number }[] | null {
-        const { x: originX, y: originY, level } = this.actor.position;
-        searchRadius = Math.min(searchRadius, MOST_SEARCHED);
-        const size = searchRadius * 2 + 1;
-        const lowestX = originX - searchRadius;
-        const lowestY = originY - searchRadius;
-        const indexOf = (x: number, y: number): number => (x - lowestX) * size + (y - lowestY);
-        const inside = (x: number, y: number): boolean => x >= lowestX && x < lowestX + size && y >= lowestY && y < lowestY + size;
-
-        const cameFrom = new Int32Array(size * size).fill(-1);
-        const depth = new Int32Array(size * size);
-        const start = indexOf(originX, originY);
-        cameFrom[start] = start;
-        // Each tile enters the queue once at most
-        const queue = new Int32Array(size * size);
-        queue[0] = start;
-        let tail = 1;
-        const pathTo = (end: number): { x: number; y: number }[] => {
-            const path: { x: number; y: number }[] = [];
-            for (let index = end; index !== start; index = cameFrom[index]) {
-                path.push({ x: lowestX + Math.floor(index / size), y: lowestY + (index % size) });
-            }
-            return path.reverse();
-        };
-
-        // The client's order, with the masks it tests the step against: the tile stepped onto, and for a diagonal the
-        // two tiles beside it on the way. Each tile's flags are read from the map once for the whole search
-        const flags = new SearchFlags(this.instance, lowestX - 1, lowestY - 1, size + 2, level);
-        const straight = (dx: number, dy: number, mask: number) => (x: number, y: number) => flags.open(x + dx, y + dy, mask);
-        const diagonal = (dx: number, dy: number, mask: number, cornerX: number, cornerY: number) => (x: number, y: number) =>
-            flags.open(x + dx, y + dy, mask) && flags.cornerOpen(x + dx, y, cornerX) && flags.cornerOpen(x, y + dy, cornerY);
-        const steps: [number, number, (x: number, y: number) => boolean][] = [
-            [-1, 0, straight(-1, 0, 0x1280108)],
-            [1, 0, straight(1, 0, 0x1280180)],
-            [0, -1, straight(0, -1, 0x1280102)],
-            [0, 1, straight(0, 1, 0x1280120)],
-            [-1, -1, diagonal(-1, -1, 0x128010e, 0x1280108, 0x1280102)],
-            [1, -1, diagonal(1, -1, 0x1280183, 0x1280180, 0x1280102)],
-            [-1, 1, diagonal(-1, 1, 0x1280138, 0x1280108, 0x1280120)],
-            [1, 1, diagonal(1, 1, 0x12801e0, 0x1280180, 0x1280120)],
-        ];
-
-        for (let head = 0; head < tail; head++) {
-            if (this.stopped) {
-                return null;
-            }
-
-            const current = queue[head];
-            const x = lowestX + Math.floor(current / size);
-            const y = lowestY + (current % size);
-
-            if (current !== start && isReached(x, y)) {
-                return pathTo(current);
-            }
-
-            for (const [dx, dy, open] of steps) {
-                const nextX = x + dx;
-                const nextY = y + dy;
-                if (!inside(nextX, nextY)) {
-                    continue;
-                }
-                const next = indexOf(nextX, nextY);
-                if (cameFrom[next] === -1 && open(x, y)) {
-                    cameFrom[next] = current;
-                    depth[next] = depth[current] + 1;
-                    queue[tail++] = next;
-                }
-            }
-        }
-
-        if (!near) {
-            return null;
-        }
-        // As near as it gets: the reached tile within ten of the area closest to it, the shortest way there among equals
-        let best = -1;
-        let bestCost = Number.POSITIVE_INFINITY;
-        for (let x = near.x - NEAR_RANGE; x <= near.x + near.width - 1 + NEAR_RANGE; x++) {
-            for (let y = near.y - NEAR_RANGE; y <= near.y + near.length - 1 + NEAR_RANGE; y++) {
-                if (!inside(x, y)) {
-                    continue;
-                }
-                const index = indexOf(x, y);
-                if (cameFrom[index] === -1) {
-                    continue;
-                }
-                const dx = x < near.x ? near.x - x : x > near.x + near.width - 1 ? x - (near.x + near.width - 1) : 0;
-                const dy = y < near.y ? near.y - y : y > near.y + near.length - 1 ? y - (near.y + near.length - 1) : 0;
-                const cost = dx * dx + dy * dy;
-                if (cost < bestCost || (cost === bestCost && depth[index] < depth[best])) {
-                    best = index;
-                    bestCost = cost;
-                }
-            }
-        }
-        return best === -1 ? null : pathTo(best);
     }
 
     /**
@@ -258,19 +134,28 @@ export class Pathfinding {
                 const edgeY = dy > 0 ? from.y + size - 1 : dy < 0 ? from.y : from.y + i;
                 const edge = new Position(dx !== 0 ? edgeX : from.x + i, dy !== 0 ? edgeY : from.y + i, from.level);
                 const beyond = new Position(edge.x + dx, edge.y + dy, from.level);
-                if (!this.canMoveTo(edge, beyond) || stopped(beyond.x, beyond.y)) {
+                if (!this.groundLets(edge, beyond) || stopped(beyond.x, beyond.y)) {
                     return false;
                 }
             }
             return true;
         }
 
-        if (!this.canMoveTo(from, to) || stopped(to.x, to.y)) {
+        if (!this.groundLets(from, to) || stopped(to.x, to.y)) {
             return false;
         }
         return dx === 0 || dy === 0 || (!stopped(to.x, from.y) && !stopped(from.x, to.y));
     }
 
+    /** Whether the ground lets the actor take the step, by where it walks: for a duck the water, for most the land. Who stands there is not asked. */
+    public groundLets(from: Position, to: Position): boolean {
+        const { moveRestrict } = this.actor;
+        return moveRestrict === undefined || moveRestrict === 'normal'
+            ? this.canMoveTo(from, to)
+            : letsStep(moveRestrict, this.instance, from, to);
+    }
+
+    /** Whether one on land could step from one tile onto the next: what stands between two who fight asks it too, wherever either of them walks. */
     public canMoveTo(origin: Position, destination: Position): boolean {
         const destinationChunk: Chunk = activeWorld.chunkManager.getChunkForWorldPosition(destination);
         const tile: Tile = activeWorld.chunkManager.getTile(destination);
@@ -448,10 +333,20 @@ export class Pathfinding {
         const corner2 = this.findLocalCornerChunk(initialX, initialY + offsetY, origin);
 
         return (
+            !this.isBlockedFloor(initialX + offsetX, initialY, origin.level) &&
+            !this.isBlockedFloor(initialX, initialY + offsetY, origin.level) &&
             this.movementPermitted(instance, destinationGlobalChunk, destinationLocalX, destinationLocalY, destMask) &&
             this.movementPermitted(instance, corner1.chunk, corner1.localX, corner1.localY, cornerMask1) &&
             this.movementPermitted(instance, corner2.chunk, corner2.localX, corner2.localY, cornerMask2)
         );
+    }
+
+    /**
+     * Whether the floor itself (water, say) lets nobody onto it. A diagonal step is stopped by it on either corner, as by a wall: the client's
+     * map and rsmod's keep it among the flags that their masks test, ours does not.
+     */
+    private isBlockedFloor(x: number, y: number, level: number): boolean {
+        return activeWorld.chunkManager.getTile(new Position(x, y, level))?.blocked === true;
     }
 
     public findLocalCornerChunk(cornerX: number, cornerY: number, origin: Position): { localX: number; localY: number; chunk: Chunk } {

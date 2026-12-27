@@ -9,12 +9,15 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
+import type { Position } from '@engine/world/position';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { pickupRefused, staysWithPlayer } from '@plugins/items/item-rules';
 import { isTrailItem } from '@plugins/minigames/treasure-trails/scrolls';
 import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
 import * as data from '../../../../data/config/utility-spells.json';
+import { type CastAs, type ItemSpell, bonesSpellTakenOver, itemSpellTakenOver } from './item-spell-rules';
+import { type Grab, grabTakenOver } from './telegrab-rules';
 
 /**
  * The standard spellbook's spells that are not for fighting: alchemy, enchanting jewellery, Superheat Item,
@@ -91,6 +94,36 @@ const pause = (player: Player, pDelay: number): void => {
     void player.delayManager.scriptDelay(pDelay);
 };
 
+/** The spell as a rule has it cast. */
+const castAs = (spell: UtilitySpell, { experience = spell.experience, runeless = false }: CastAs = {}): UtilitySpell => ({
+    ...spell,
+    experience,
+    runes: runeless ? {} : spell.runes,
+});
+
+/** What is seen and heard of a cast; `soundDelay` is how many client cycles into it. */
+interface Look {
+    animation: number;
+    graphic: number;
+    sound: string | number;
+    soundDelay?: number;
+}
+
+/** The spell as a rule is given it: to ask for, and to cast with its look. */
+const forRule = (player: Player, spell: UtilitySpell, look: Look, pDelay: number): Pick<ItemSpell, 'spell' | 'canCast' | 'cast'> => ({
+    spell: spell.key,
+    canCast: as => canCast(player, asCast(castAs(spell, as))),
+    cast: as => {
+        cast(player, castAs(spell, as), look.animation, look.graphic, look.sound, look.soundDelay);
+        skillTurnTaken(player, { work: 'spells' });
+        pause(player, pDelay);
+    },
+});
+
+/** Whether content deals with the spell on this item itself. */
+const takenOver = ({ player, item, itemSlot }: MagicOnItemAction, spell: UtilitySpell, look: Look, pDelay: number): boolean =>
+    itemSpellTakenOver(player, { ...forRule(player, spell, look, pDelay), item, slot: itemSlot });
+
 const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
 
 /** What the game says to a spell cast on an item it is not for, or undefined: the quests' things, a pet. */
@@ -110,10 +143,11 @@ const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): bo
 
 /** Low and High Level Alchemy: the item into four or six tenths of its value in coins. */
 const alchemy =
-    (spell: UtilitySpell, share: number, look: { animation: number; graphic: number; sound: number; soundDelay: number }, pDelay: number) =>
-    ({ player, item, itemSlot }: MagicOnItemAction): void => {
+    (spell: UtilitySpell, share: number, look: Look, pDelay: number) =>
+    (action: MagicOnItemAction): void => {
+        const { player, item, itemSlot } = action;
         backToSpellbook(player);
-        if (!canCast(player, asCast(spell)) || !enoughLeftWith(player, spell, item.itemId)) {
+        if (takenOver(action, spell, look, pDelay) || !canCast(player, asCast(spell)) || !enoughLeftWith(player, spell, item.itemId)) {
             return;
         }
         if (item.itemId === gameId('rs:coins')) {
@@ -142,12 +176,17 @@ const alchemy =
         pause(player, pDelay);
     };
 
+/** An enchantment's p_delay: three ticks from cast to cast, as recorded (OSRS 1757). */
+const ENCHANT_DELAY = 1;
+
 /** The enchantments: a ring or strung amulet of the spell's gem into its enchanted kind. */
 const enchant =
     (spell: UtilitySpell) =>
-    ({ player, item, itemSlot }: MagicOnItemAction): void => {
+    (action: MagicOnItemAction): void => {
+        const { player, item, itemSlot } = action;
         backToSpellbook(player);
-        if (!canCast(player, asCast(spell))) {
+        // Its ring's look, for what else content has it cast on
+        if (takenOver(action, spell, spell.converts![0], ENCHANT_DELAY) || !canCast(player, asCast(spell))) {
             return;
         }
         const key = keyOf(item.itemId);
@@ -170,7 +209,7 @@ const enchant =
                 : `You successfully enchant the ${name}.`,
         );
         skillTurnTaken(player, { work: 'spells' });
-        pause(player, 1);
+        pause(player, ENCHANT_DELAY);
     };
 
 type SuperheatBar = { level: number; xp: number; ingredients: [string, number][]; missing?: string };
@@ -261,6 +300,37 @@ const TELEGRAB_RANGE = 10;
  */
 const GRAB_HEARD = { radius: 10, delay: 3 };
 
+/** Casts the grab at a tile, for its runes; gives how many client cycles it is on its way there. It is heard there after `heardAfter` ticks. */
+const sendGrab = (player: Player, spell: UtilitySpell, to: Position, heardAfter?: (cycles: number) => number): number => {
+    const look = show.telegrab;
+    // The cast stops the walk the client set out on towards the item (2004Scape's p_stopaction)
+    player.walkingQueue.clear();
+    consumeRunes(player, asCast(spell));
+    castLook(player, look.animation, look.graphic, look.sound);
+    // 2004Scape's coord_projectile(…, 35, 0, 48, 16, -2, 64, 10): leaves after 48 cycles, ten a tile in flight
+    const distance = Math.max(Math.abs(to.x - player.position.x), Math.abs(to.y - player.position.y));
+    const duration = 48 + (-2 + distance * 10);
+    const { radius, delay } = GRAB_HEARD;
+    activeWorld.playLocationSound(to, player.instance.instanceId, look.hitSound, 1, radius, radius, heardAfter?.(duration) ?? delay);
+    for (const viewer of activeWorld.findNearbyPlayers(player.position, 32, player.instance.instanceId)) {
+        viewer.outgoingPackets.sendProjectile(
+            player.position,
+            to.x - player.position.x,
+            to.y - player.position.y,
+            look.projectile,
+            35,
+            0,
+            duration,
+            0,
+            48,
+            16,
+            64,
+        );
+        viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
+    }
+    return duration;
+};
+
 /** Telekinetic Grab: the spell flies to the item and brings it back, if it is still there when it lands. */
 const telegrab =
     (spell: UtilitySpell) =>
@@ -280,39 +350,17 @@ const telegrab =
         if (isTrailItem(worldItem.itemId) && pickupRefused(player, worldItem)) {
             return;
         }
-        const to = worldItem.position;
+        const cast: Grab['cast'] = heardAfter => sendGrab(player, spell, worldItem.position, heardAfter);
+        if (grabTakenOver(player, worldItem, { cast, experience: spell.experience })) {
+            return;
+        }
         const details = findItem(worldItem.itemId);
         if (player.inventory.isFull() && !(details?.stackable && player.inventory.has(worldItem.itemId))) {
             player.sendMessage("You don't have enough inventory space to hold that item.");
             return;
         }
-        const look = show.telegrab;
-        // The cast stops the walk the client set out on towards the item (2004Scape's p_stopaction); the runes go now,
-        // the XP when the spell lands (its give_spell_xp after the p_delay)
-        player.walkingQueue.clear();
-        consumeRunes(player, asCast(spell));
-        castLook(player, look.animation, look.graphic, look.sound);
-        const { radius, delay } = GRAB_HEARD;
-        activeWorld.playLocationSound(to, player.instance.instanceId, look.hitSound, 1, radius, radius, delay);
-        // 2004Scape's coord_projectile(…, 35, 0, 48, 16, -2, 64, 10): leaves after 48 cycles, ten a tile in flight
-        const distance = Math.max(Math.abs(to.x - player.position.x), Math.abs(to.y - player.position.y));
-        const duration = 48 + (-2 + distance * 10);
-        for (const viewer of activeWorld.findNearbyPlayers(player.position, 32, player.instance.instanceId)) {
-            viewer.outgoingPackets.sendProjectile(
-                player.position,
-                to.x - player.position.x,
-                to.y - player.position.y,
-                look.projectile,
-                35,
-                0,
-                duration,
-                0,
-                48,
-                16,
-                64,
-            );
-            viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
-        }
+        // The runes go now, the XP when the spell lands (2004Scape's give_spell_xp after the p_delay)
+        sendGrab(player, spell, worldItem.position);
         try {
             await player.delayManager.scriptDelay(2);
         } catch {
@@ -365,6 +413,9 @@ const chargeOrb =
         cast(player, spell, convert.animation, convert.graphic, convert.sound);
         pause(player, 2);
     };
+
+/** Bones to Bananas' p_delay. */
+const BONES_DELAY = 2;
 
 /** Whether there are bones to turn; told so when there are none. */
 const holdsBones = (player: Player): boolean => {
@@ -419,13 +470,14 @@ const bonesToBananas =
         if (player.delayManager.isDelayed()) {
             return;
         }
-        // Bones to Peaches is bought at the Mage Training Arena, which is not built.
+        // Bones to Peaches is bought at the Mage Training Arena.
         // UNVERIFIED (MF-17): until it is bought nothing is said; no source has the refusal
         const unlock = (spell as UtilitySpell & { unlock?: string }).unlock;
         if (unlock && !player.savedMetadata[unlock]) {
             return;
         }
-        if (!canCast(player, asCast(spell))) {
+        const convert = spell.converts![0];
+        if (bonesSpellTakenOver(player, forRule(player, spell, convert, BONES_DELAY)) || !canCast(player, asCast(spell))) {
             return;
         }
         if (!holdsBones(player) || skillTurnTaken(player, { work: 'spells' })) {
@@ -434,7 +486,7 @@ const bonesToBananas =
         turnBones(player, spell);
         consumeRunes(player, asCast(spell));
         player.skills.addExp('magic', spell.experience);
-        pause(player, 2);
+        pause(player, BONES_DELAY);
     };
 
 type BoltEnchantment = (typeof data.enchantBolts.bolts)[number];

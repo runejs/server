@@ -684,6 +684,7 @@
         }
     },
     "rs:shop_keeper": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [215, 254, 246, 305, 151, 176, 181],
@@ -702,6 +703,7 @@
         }
     },
     "rs:shop_keeper:522": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [215, 254, 246, 305, 151, 176, 181, 245],
@@ -720,6 +722,7 @@
         }
     },
     "rs:shop_assistant": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop assistant",
             "models": [217, 254, 246, 305, 151, 176, 181],
@@ -738,6 +741,7 @@
         }
     },
     "rs:shop_keeper:524": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [215, 254, 246, 305, 151, 176, 181],
@@ -756,6 +760,7 @@
         }
     },
     "rs:shop_assistant:525": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop assistant",
             "models": [390, 421, 467, 332, 353, 358],
@@ -774,6 +779,7 @@
         }
     },
     "rs:shop_keeper:526": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [215, 254, 246, 305, 151, 176, 181],
@@ -792,6 +798,7 @@
         }
     },
     "rs:shop_assistant:527": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop assistant",
             "models": [390, 421, 467, 332, 353, 358],
@@ -810,6 +817,7 @@
         }
     },
     "rs:shop_keeper:528": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [215, 254, 246, 305, 151, 176, 181],
@@ -828,6 +836,7 @@
         }
     },
     "rs:shop_assistant:529": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop assistant",
             "models": [390, 421, 467, 332, 353, 358],
@@ -846,6 +855,7 @@
         }
     },
     "rs:shop_keeper:530": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [215, 245, 247, 302, 163, 176, 254, 181],
@@ -864,6 +874,7 @@
         }
     },
     "rs:shop_assistant:531": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop assistant",
             "models": [217, 254, 246, 305, 151, 176, 181],
@@ -882,6 +893,7 @@
         }
     },
     "rs:shop_keeper:532": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [215, 254, 246, 305, 151, 176, 181, 245],
@@ -900,6 +912,7 @@
         }
     },
     "rs:shop_assistant:533": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop assistant",
             "models": [217, 254, 246, 305, 151, 176, 181],
@@ -948,6 +961,7 @@
         }
     },
     "rs:valaine": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Valaine",
             "models": [390, 456, 332, 353, 421, 358],
@@ -966,6 +980,7 @@
         }
     },
     "rs:scavvo": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Scavvo",
             "models": [206, 254, 253, 292, 151, 176, 181],
@@ -984,6 +999,7 @@
         }
     },
     "rs:peksa": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Peksa",
             "models": [11741, 214, 11746, 252, 11759, 11727, 11732, 11810, 11736, 11764],
@@ -1019,6 +1035,7 @@
         }
     },
     "rs:zeke": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Zeke",
             "models": [215, 265, 250, 170, 176, 181, 292, 191, 323],
@@ -1037,6 +1054,7 @@
         }
     },
     "rs:thessalia": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Thessalia",
             "models": [390, 456, 348, 353, 435],
@@ -1055,6 +1073,7 @@
         }
     },
     "rs:lowe": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Lowe",
             "models": [235, 246, 311, 173, 176, 257],
@@ -1073,6 +1092,7 @@
         }
     },
     "rs:shop_keeper:551": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [215, 254, 248, 305, 159, 176, 181],
@@ -1091,6 +1111,7 @@
         }
     },
     "rs:shop_assistant:552": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop assistant",
             "models": [235, 254, 246, 305, 159, 176, 181],
@@ -1109,6 +1130,7 @@
         }
     },
     "rs:aubury": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Aubury",
             "models": [14340, 238, 251, 299, 19102, 151, 177, 12138, 181, 18947],
@@ -1129,6 +1151,7 @@
         }
     },
     "rs:fancy_dress_shop_owner": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Fancy dress shop owner",
             "models": [215, 181, 251, 292, 151, 176, 267, 327, 245, 186, 328],
@@ -1147,6 +1170,7 @@
         }
     },
     "rs:shop_keeper:555": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop keeper",
             "models": [230, 247, 292, 151, 176, 254, 181, 326],
@@ -1182,6 +1206,7 @@
         }
     },
     "rs:wydin": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Wydin",
             "models": [217, 305, 151, 176, 254, 181, 246],
@@ -1199,6 +1224,7 @@
         }
     },
     "rs:gerrant": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Gerrant",
             "models": [186, 217, 302, 3190, 151, 176, 562, 254, 185, 246],
@@ -1217,6 +1243,7 @@
         }
     },
     "rs:brian": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Brian",
             "models": [230, 254, 247, 302, 173, 176, 181],
@@ -1235,6 +1262,7 @@
         }
     },
     "rs:jiminua": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Jiminua",
             "models": [404, 453, 478, 351, 353, 429, 358],
@@ -1271,6 +1299,7 @@
         }
     },
     "rs:candle_maker": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Candle maker",
             "models": [217, 302, 167, 176, 274, 185, 249],
@@ -1406,6 +1435,7 @@
         }
     },
     "rs:hickton": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Hickton",
             "models": [230, 274, 247, 173, 179, 185, 307, 323, 322, 18937],
@@ -1423,6 +1453,7 @@
         }
     },
     "rs:harry": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Harry",
             "models": [215, 263, 246, 159, 176, 185, 302],
@@ -1440,6 +1471,7 @@
         }
     },
     "rs:cassie": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Cassie",
             "models": [393, 469, 351, 356, 435, 414],
@@ -1458,6 +1490,7 @@
         }
     },
     "rs:frincos": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Frincos",
             "models": [230, 181, 246, 292, 170, 176, 260],
@@ -1491,6 +1524,7 @@
         }
     },
     "rs:flynn": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Flynn",
             "models": [215, 254, 249, 170, 176, 185, 305, 10741],
@@ -1508,6 +1542,7 @@
         }
     },
     "rs:wayne": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Wayne",
             "models": [215, 254, 252, 305, 159, 176, 181, 491],
@@ -1541,6 +1576,7 @@
         }
     },
     "rs:herquin": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Herquin",
             "models": [235, 11748, 9620, 11760, 11769, 11326, 10218, 11869, 181, 11770],
@@ -1557,6 +1593,7 @@
         }
     },
     "rs:rommik": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Rommik",
             "models": [217, 254, 253, 305, 151, 176, 181, 529],
@@ -1575,6 +1612,7 @@
         }
     },
     "rs:gaius": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Gaius",
             "models": [214, 250, 254, 294, 159, 176, 181, 491],
@@ -1593,6 +1631,7 @@
         }
     },
     "rs:jatix": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Jatix",
             "models": [207, 292, 170, 265, 250, 176, 181, 552],
@@ -1629,6 +1668,7 @@
         }
     },
     "rs:zenesha": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Zenesha",
             "models": [393, 468, 352, 356, 432, 414, 361],
@@ -1647,6 +1687,7 @@
         }
     },
     "rs:aemad": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Aemad",
             "models": [206, 274, 253, 292, 167, 176, 185, 323],
@@ -1665,6 +1706,7 @@
         }
     },
     "rs:kortan": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Kortan",
             "models": [215, 254, 253, 292, 151, 176, 181],
@@ -1701,6 +1743,7 @@
         }
     },
     "rs:frenita": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Frenita",
             "models": [378, 465, 346, 353, 428, 358],
@@ -1752,6 +1795,7 @@
         }
     },
     "rs:fat_tony": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Fat Tony",
             "models": [230, 247, 302, 159, 176, 254, 199, 181],
@@ -1770,6 +1814,7 @@
         }
     },
     "rs:noterazzo": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Noterazzo",
             "models": [207, 181, 247, 292, 170, 176, 254, 326],
@@ -1788,6 +1833,7 @@
         }
     },
     "rs:hairdresser": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Hairdresser",
             "models": [235, 181, 246, 295, 162, 176, 274, 244],
@@ -1806,6 +1852,7 @@
         }
     },
     "rs:make_over_mage": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Make-over mage",
             "models": [9604, 214, 250, 9606, 292, 162, 176, 534, 4844, 181],
@@ -2479,6 +2526,7 @@
         }
     },
     "rs:apothecary": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Apothecary",
             "models": [6848, 248, 9622, 10980, 10218, 12138, 181],
@@ -2498,6 +2546,7 @@
         }
     },
     "rs:father_lawrence": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Father Lawrence",
             "models": [223, 325, 246, 292, 170, 176, 260, 181],
@@ -2588,9 +2637,10 @@
             "magic": -6,
             "ranged": 20
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a longsword, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -4034,6 +4084,7 @@
         }
     },
     "rs:bailey": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Bailey",
             "models": [11111, 247, 302, 18077, 176, 15104, 10124],
@@ -4748,6 +4799,7 @@
         }
     },
     "rs:ted_rehnison": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Ted Rehnison",
             "models": [230, 185, 250, 310, 151, 176, 275],
@@ -4766,6 +4818,7 @@
         }
     },
     "rs:martha_rehnison": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Martha Rehnison",
             "models": [378, 361, 474, 351, 353, 438],
@@ -4784,6 +4837,7 @@
         }
     },
     "rs:billy_rehnison": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Billy Rehnison",
             "models": [2897, 2909, 2918],
@@ -4799,6 +4853,7 @@
         }
     },
     "rs:milli_rehnison": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Milli Rehnison",
             "models": [2902, 2911, 2918],
@@ -4993,6 +5048,7 @@
         }
     },
     "rs:emily": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Emily",
             "models": [378, 467, 11787, 332, 353, 419, 358],
@@ -5062,6 +5118,7 @@
         }
     },
     "rs:trufitus": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Trufitus",
             "models": [210, 250, 285, 8845, 173, 176, 553, 8925, 8919],
@@ -5981,6 +6038,7 @@
         }
     },
     "rs:morgan": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Morgan",
             "models": [215, 246, 292, 151, 176, 254, 181, 317],
@@ -6446,6 +6504,7 @@
         }
     },
     "rs:philop": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Philop",
             "models": [2897, 2909, 2918],
@@ -6460,6 +6519,7 @@
         }
     },
     "rs:kanel": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Kanel",
             "models": [2897, 2909, 2918],
@@ -6945,6 +7005,7 @@
         "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:tanner": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Tanner",
             "models": [217, 246, 305, 163, 176, 274, 181],
@@ -6963,6 +7024,7 @@
         }
     },
     "rs:master_crafter": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Master Crafter",
             "models": [6848, 245, 247, 305, 151, 176, 274, 181, 18926],
@@ -7909,6 +7971,7 @@
         }
     },
     "rs:wizard_cromperty": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Wizard Cromperty",
             "models": [215, 181, 246, 292, 170, 176, 265, 202, 3189, 326],
@@ -10236,6 +10299,7 @@
         }
     },
     "rs:traiborn": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Traiborn",
             "models": [202, 215, 245, 251, 292, 3189, 170, 177, 176, 265, 181],
@@ -10255,6 +10319,7 @@
         }
     },
     "rs:gypsy_aris": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Gypsy Aris",
             "models": [408, 15010, 11359, 332, 10706, 17548],
@@ -10274,6 +10339,7 @@
         }
     },
     "rs:sir_prysin": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Sir Prysin",
             "models": [17522, 17529, 17515, 17520, 17526, 17517],
@@ -10292,6 +10358,7 @@
         }
     },
     "rs:captain_rovin": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Captain Rovin",
             "models": [230, 17531, 317, 17516, 17521, 518, 17527, 17518, 247],
@@ -12045,6 +12112,7 @@
         }
     },
     "rs:magic_instructor": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Magic Instructor",
             "models": [214, 250, 295, 162, 567, 265, 185, 534, 202, 176],
@@ -12453,6 +12521,7 @@
         }
     },
     "rs:a_abla": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "A'abla",
             "models": [393, 467, 348, 353, 428, 358, 417, 3193, 3191],
@@ -12473,6 +12542,7 @@
         }
     },
     "rs:sabreen": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Sabreen",
             "models": [393, 467, 348, 353, 428, 358, 3193, 3191],
@@ -12493,6 +12563,7 @@
         }
     },
     "rs:surgeon_general_tafani": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Surgeon General Tafani",
             "models": [390, 467, 348, 353, 428, 358, 3193, 3191, 18979],
@@ -12513,6 +12584,7 @@
         }
     },
     "rs:jaraah": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Jaraah",
             "models": [230, 250, 302, 159, 179, 263, 185, 536, 3190],
@@ -12533,6 +12605,7 @@
         }
     },
     "rs:zahwa": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Zahwa",
             "models": [206, 253, 310, 151, 176, 275, 181, 236],
@@ -12692,6 +12765,7 @@
         }
     },
     "rs:chadwell": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Chadwell",
             "models": [230, 292, 254, 246, 173, 181, 176],
@@ -14020,9 +14094,9 @@
             "aggressive": true,
             "aggression_radius": 5,
             "sounds": {
-                "attack": 537,
-                "defend": 539,
-                "death": 538
+                "attack": 541,
+                "defend": 543,
+                "death": 542
             }
         },
         "___nothing": {

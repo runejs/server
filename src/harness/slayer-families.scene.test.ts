@@ -371,7 +371,7 @@ describe('an abyssal demon struck', () => {
 });
 
 /**
- * A nechryael (slayer.plugin.ts, LC 377 necharyael.rs2): three of fifty turns it summons a death spawn (1529) a tile
+ * A nechryael (slayer.plugin.ts, LC 377 necharyael.rs2): one turn in five it summons a death spawn (1529) a tile
  * or two off, which sets upon the player.
  */
 describe('a nechryael fighting', () => {

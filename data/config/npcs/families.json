@@ -250,7 +250,7 @@
         },
         "rs:barbarian_villager": {
             "killable": true,
-            "respawn_time": 50,
+            "respawn_time": 100,
             "skills": {
                 "hitpoints": 14,
                 "attack": 6,

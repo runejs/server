@@ -115,6 +115,19 @@ describe('a scorpion hunting', () => {
             expect(npc.actor.haltRandomMovement).not.toHaveBeenCalled();
         });
 
+        it('should look for nobody while a script walks it somewhere, and then do', async () => {
+            const walk = { forced: true, moving: jest.fn(() => true) };
+            Object.assign(npc.actor, { walkingQueue: walk });
+            nearby.push(player(3201, 3200).actor as unknown as Player);
+            startHunting(npc.actor as unknown as Npc, 3);
+            await npc.advance(2);
+            expect(npc.actor.interact).not.toHaveBeenCalled();
+
+            walk.moving.mockReturnValue(false);
+            await npc.advance(1);
+            expect(npc.actor.interact).toHaveBeenCalledTimes(1);
+        });
+
         it('should not look while it was in a fight in the last eight ticks', async () => {
             startHunting(npc.actor as unknown as Npc, 3);
             nearby.push(player(3201, 3200).actor as unknown as Player);

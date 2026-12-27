@@ -3733,7 +3733,7 @@
             "aggressive": true,
             "aggression_radius": 2,
             "sounds": {
-                "attack": 448,
+                "attack": 447,
                 "defend": 451,
                 "death": 450
             }
@@ -3885,7 +3885,173 @@
             "scale_y": 150,
             "ambient": 50,
             "contrast": 25
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 111,
+            "attack": 65,
+            "strength": 65,
+            "defence": 65
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 29,
+            "strength": 31
+        },
+        "defensive_stats": {
+            "slash": 3,
+            "crush": 2,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4667,
+            "defend": 4665,
+            "death": 4668
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "max_range": 5,
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 447,
+                "defend": 451,
+                "death": 450
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_battlestaff",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_scimitar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "7/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "5/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 37,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "19/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 300,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_2",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "11/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "as its twin rs:fire_giant (same name and level): 2004scape \"drop tables/scripts/fire_giant.rs2\" [ai_queue3,firegiant]; members"
     },
     "rs:fire_giant:1584": {
         "cache": {
@@ -3902,7 +4068,173 @@
             "scale_y": 150,
             "ambient": 50,
             "contrast": 25
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 111,
+            "attack": 65,
+            "strength": 65,
+            "defence": 65
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 29,
+            "strength": 31
+        },
+        "defensive_stats": {
+            "slash": 3,
+            "crush": 2,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4667,
+            "defend": 4665,
+            "death": 4668
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "max_range": 5,
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 447,
+                "defend": 451,
+                "death": 450
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_battlestaff",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_scimitar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "7/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "5/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 37,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "19/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 300,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_2",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "11/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "as its twin rs:fire_giant (same name and level): 2004scape \"drop tables/scripts/fire_giant.rs2\" [ai_queue3,firegiant]; members"
     },
     "rs:fire_giant:1585": {
         "cache": {
@@ -3917,7 +4249,173 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 50,
             "contrast": 25
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 111,
+            "attack": 65,
+            "strength": 65,
+            "defence": 65
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 29,
+            "strength": 31
+        },
+        "defensive_stats": {
+            "slash": 3,
+            "crush": 2,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4667,
+            "defend": 4665,
+            "death": 4668
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "max_range": 5,
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 447,
+                "defend": 451,
+                "death": 450
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_battlestaff",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_scimitar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "7/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "5/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 37,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "19/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 300,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_2",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "11/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "as its twin rs:fire_giant (same name and level): 2004scape \"drop tables/scripts/fire_giant.rs2\" [ai_queue3,firegiant]; members"
     },
     "rs:fire_giant:1586": {
         "cache": {
@@ -3932,7 +4430,173 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 50,
             "contrast": 25
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 111,
+            "attack": 65,
+            "strength": 65,
+            "defence": 65
+        },
+        "offensive_stats": {
+            "speed": 5,
+            "attack": 29,
+            "strength": 31
+        },
+        "defensive_stats": {
+            "slash": 3,
+            "crush": 2,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4667,
+            "defend": 4665,
+            "death": 4668
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "max_range": 5,
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 447,
+                "defend": 451,
+                "death": 450
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_battlestaff",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_scimitar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 150,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "7/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_arrow",
+                "frequency": "5/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "4/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 37,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "19/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 300,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lobster",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_bar",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_2",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "11/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:rare_drop_table",
+                "frequency": "1/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "as its twin rs:fire_giant (same name and level): 2004scape \"drop tables/scripts/fire_giant.rs2\" [ai_queue3,firegiant]; members"
     },
     "rs:moss_giant:1587": {
         "cache": {
@@ -3975,7 +4639,7 @@
             "aggressive": true,
             "aggression_radius": 2,
             "sounds": {
-                "attack": 448,
+                "attack": 449,
                 "defend": 451,
                 "death": 450
             }
@@ -4177,7 +4841,7 @@
             "aggressive": true,
             "aggression_radius": 2,
             "sounds": {
-                "attack": 448,
+                "attack": 449,
                 "defend": 451,
                 "death": 450
             }
@@ -11989,6 +12653,11 @@
             "death": 1541
         },
         "combat": {
+            "sounds": {
+                "attack": 879,
+                "defend": 884,
+                "death": 882
+            },
             "type": "melee",
             "attack_type": "slash",
             "attack_range": 1,
@@ -23051,15 +23720,15 @@
             "ranged": 5
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -23360,7 +24029,8 @@
                 "frequency": "1/55"
             }
         ],
-        "drop_source": "OSRS wiki \"H.A.M. Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 55 is OSRS's of today); left out, not in the 435 cache: Snape grass seed"
+        "drop_source": "OSRS wiki \"H.A.M. Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 55 is OSRS's of today); left out, not in the 435 cache: Snape grass seed",
+        "___unverified": "UNVERIFIED (CB-96): the sound of its sword, hacksword_slash: Lost City gives it to 49 of the 86 who strike with that movement. The movement and the block are recorded (OSRS, two recordings, 62 blows), nobody heard one. A recording of one struck at would settle it."
     },
     "rs:h_a_m_guard:1711": {
         "cache": {
@@ -23404,15 +24074,15 @@
             "ranged": 6
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -23713,7 +24383,8 @@
                 "frequency": "1/55"
             }
         ],
-        "drop_source": "OSRS wiki \"H.A.M. Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 18; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 55 is OSRS's of today); left out, not in the 435 cache: Snape grass seed"
+        "drop_source": "OSRS wiki \"H.A.M. Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 18; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 55 is OSRS's of today); left out, not in the 435 cache: Snape grass seed",
+        "___unverified": "UNVERIFIED (CB-96): the sound of its sword, hacksword_slash: Lost City gives it to 49 of the 86 who strike with that movement. The movement and the block are recorded (OSRS, two recordings, 62 blows), nobody heard one. A recording of one struck at would settle it."
     },
     "rs:h_a_m_guard:1712": {
         "cache": {
@@ -23755,15 +24426,15 @@
             "ranged": 7
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -24064,7 +24735,8 @@
                 "frequency": "1/55"
             }
         ],
-        "drop_source": "OSRS wiki \"H.A.M. Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 55 is OSRS's of today); left out, not in the 435 cache: Snape grass seed"
+        "drop_source": "OSRS wiki \"H.A.M. Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 55 is OSRS's of today); left out, not in the 435 cache: Snape grass seed",
+        "___unverified": "UNVERIFIED (CB-96): the sound of its sword, hacksword_slash: Lost City gives it to 49 of the 86 who strike with that movement. The movement and the block are recorded (OSRS, two recordings, 62 blows), nobody heard one. A recording of one struck at would settle it."
     },
     "rs:h_a_m_deacon": {
         "cache": {
@@ -27561,6 +28233,7 @@
         }
     },
     "rs:bald_headed_eagle": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Bald Headed Eagle",
             "models": [5728],
@@ -31303,8 +31976,8 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 386,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -31315,7 +31988,7 @@
             "ignores_tolerance": true,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
+                "attack": 2549,
                 "defend": 513,
                 "death": 512
             }
@@ -31513,8 +32186,8 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 386,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -31525,7 +32198,7 @@
             "ignores_tolerance": true,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
+                "attack": 2549,
                 "defend": 513,
                 "death": 512
             }
@@ -37781,6 +38454,7 @@
         }
     },
     "rs:crocodile": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Crocodile",
             "models": [6454],

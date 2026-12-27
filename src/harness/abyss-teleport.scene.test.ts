@@ -12,6 +12,8 @@ import type { Lockstep } from './time';
  * finds the same layout after logging out and in.
  */
 const MINIQUEST = 'rs:enter_the_abyss';
+/** South of him is a pond, which nobody stands in or steps out of. */
+const NORTH_OF_HIM = { x: 3107, y: 3557 };
 const layoutIn = (varp: number): number => (varp >> 18) & 0xfff;
 
 describe('the Mage of Zamorak in the Wilderness', () => {
@@ -23,7 +25,7 @@ describe('the Mage of Zamorak in the Wilderness', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 67 });
         // The Abyss's creatures set on whoever arrives: the player has to live through the visits
-        scene.placePlayer({ at: { x: 3107, y: 3553 }, skills: { prayer: 60, hitpoints: 99, defence: 99 } });
+        scene.placePlayer({ at: NORTH_OF_HIM, skills: { prayer: 60, hitpoints: 99, defence: 99 } });
         // The scenes leave the world's imported spawns out, his among them
         await scene.spawnNpc('rs:unnamed_2257', { x: 3107, y: 3555 }, 'SOUTH', { respawn: false });
         ({ player, time } = await scene.begin());
@@ -75,7 +77,7 @@ describe('the Mage of Zamorak in the Wilderness', () => {
 
     it('does not cut a longer skull short', async () => {
         self().savedMetadata.skullTicks = 1900;
-        self().teleport(new Position(3107, 3553, 0));
+        self().teleport(new Position(NORTH_OF_HIM.x, NORTH_OF_HIM.y, 0));
         await time.advance(3);
         await player.click((await mage()).ref, 'Teleport');
         for (let tick = 0; tick < 20 && self().position.y < 4800; tick++) {

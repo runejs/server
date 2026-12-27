@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Crafting's hand work as a player does it: gems cut with a chisel, an orb on a battlestaff, an amulet strung, clay
@@ -568,7 +569,7 @@ describe('crafting', () => {
     });
 
     describe('a chisel on shells and limestone', () => {
-        const level = (value: number) => self().skills.setLevel('crafting', value);
+        const level = (value: number) => trainedTo(self(), 'crafting', value);
         afterAll(() => level(60));
 
         it('makes a snelm of a round shell and a pointed one', async () => {

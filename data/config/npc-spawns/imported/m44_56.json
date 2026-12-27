@@ -11,7 +11,7 @@
         "spawn_x": 2840,
         "spawn_y": 3589,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "WEST"
     },
     {
         "npc": "rs:thrower_troll:1105",

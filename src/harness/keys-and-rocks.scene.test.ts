@@ -8,6 +8,7 @@ import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
 import { SentToPlayer } from './util/sent';
+import { trainedTo } from './util/trained-to';
 
 /**
  * What a player finds the key to, or a pickaxe for: Taverley's crystal chest, the Lava Maze's muddy one, the chest with the bank in it in the
@@ -97,8 +98,11 @@ describe('keys and rocks', () => {
         expect(sent.sounds.map(({ id }) => id)).toContain(soundId('rs:sound/locked'));
 
         chat.length = 0;
+        sent.sounds.length = 0;
         await useOn('rs:crystal_key', chest.ref);
         await ticks(6);
+        // The key in the lock, and no lid
+        expect(sent.sounds.map(({ id }) => id)).toEqual([soundId('rs:sound/locked')]);
         expect(said()).toEqual(['You unlock the chest with your key.', 'You find some treasure in the chest!']);
         expect(chat[1].tick - chat[0].tick).toBe(1);
         expect(sent.locs.filter(({ kind, x, y }) => kind === 'set' && x === chest.at.x && y === chest.at.y).map(({ id }) => id)).toEqual([
@@ -154,13 +158,13 @@ describe('keys and rocks', () => {
         expect((await new Conversation(player, time).text()).join(' ')).toContain('You need a pickaxe to clear the rockslide.');
         self().interfaceState.closeAllSlots();
         self().giveItem('rs:rune_pickaxe');
-        self().skills.setLevel('mining', 49);
+        trainedTo(self(), 'mining', 49);
         await ticks(1);
         await clickInView(player, time, rocks.ref, 'Mine');
         await ticks(4);
         expect(said()).toContain('You need a Mining level of 50 to clear the rockslide.');
 
-        self().skills.setLevel('mining', 50);
+        trainedTo(self(), 'mining', 50);
         for (const [outside, end] of [
             [
                 [2837, 3518],

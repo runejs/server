@@ -250,6 +250,12 @@ describe('a random event that wants a word', () => {
         const said = seen.filter(o => o.type === 'npc.chat').at(-1)!.tick;
         expect(seen.find(o => o.type === 'self.hit')!.tick - said).toBeGreaterThanOrEqual(4);
         expect(Math.max(...hits)).toBeLessThanOrEqual(2);
+        // His fists are heard as he strikes, and he as he is struck
+        const strikes = seen.filter(o => o.type === 'npc.animation' && o.animation === 422).map(o => o.tick);
+        const heard = (sound: number) => seen.filter(o => o.type === 'message.PlaySound' && o.soundId === sound).map(o => o.tick);
+        expect(strikes.length).toBeGreaterThan(5);
+        expect(heard(2566)).toEqual(expect.arrayContaining(strikes));
+        expect(heard(513).length).toBeGreaterThan(0);
         me().teleport(new Position(FIELD.x, FIELD.y - 90, 0));
         await until(() => visitors().length === 0, 20);
     }, 180_000);

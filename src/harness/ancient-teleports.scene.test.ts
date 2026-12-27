@@ -5,6 +5,7 @@ import { endTeleblock, teleblock } from '@plugins/combat/core/teleblock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * The Ancient book's eight teleports, cast from its own tab: the runes the 435's book asks for, the experience, the place, and the
@@ -66,7 +67,7 @@ describe('the Ancient teleports', () => {
         '%s takes its runes and lands where it should, four ticks after the cast shows',
         async (_, button, level, runes, [x, y]) => {
             give(runes);
-            self().skills.setLevel('magic', level);
+            trainedTo(self(), 'magic', level);
             const before = self().skills.magic.exp;
             await click(button);
             const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
@@ -81,12 +82,13 @@ describe('the Ancient teleports', () => {
                     arrived = tick;
                 }
             }
-            self().skills.setLevel('magic', 99);
+            const gained = self().skills.magic.exp - before;
+            trainedTo(self(), 'magic', 99);
             expect([shown !== -1, arrived - shown]).toEqual([true, 4]);
             expect(sounds.mock.calls[0].slice(0, 2)).toEqual([BLOCK_TELEPORT, 15]);
             sounds.mockRestore();
             expect(from(x, y)).toBeLessThanOrEqual(2);
-            expect(self().skills.magic.exp - before).toBeCloseTo(level + 10);
+            expect(gained).toBeCloseTo(level + 10);
             expect(self().inventory.items.filter(Boolean)).toEqual([]);
             await time.advance(2);
             expect((await player.look(0)).self.position).toEqual({ x: self().position.x, y: self().position.y });
@@ -94,7 +96,7 @@ describe('the Ancient teleports', () => {
     );
 
     it('takes one who came to Canifis by it, and has not the Agility for the way out on foot, away again', async () => {
-        self().skills.setLevel('agility', 64);
+        trainedTo(self(), 'agility', 64);
         give({ 'rs:law_rune': 4, 'rs:blood_rune': 1, 'rs:soul_rune': 1 });
         await click(197);
         await time.advance(8);
@@ -110,11 +112,11 @@ describe('the Ancient teleports', () => {
         await click(189);
         await time.advance(6);
         expect(await chat()).toContain('You do not have enough Soul Runes to cast this spell.');
-        self().skills.setLevel('magic', 59);
+        trainedTo(self(), 'magic', 59);
         give({ 'rs:law_rune': 2, 'rs:soul_rune': 1 });
         await click(189);
         await time.advance(6);
-        self().skills.setLevel('magic', 99);
+        trainedTo(self(), 'magic', 99);
         expect(await chat()).toContain('Your Magic level is not high enough for this spell.');
         expect([from(START.x, START.y), self().inventory.amount(gameId('rs:law_rune'))]).toEqual([0, 2]);
     });

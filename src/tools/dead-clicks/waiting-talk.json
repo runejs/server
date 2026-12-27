@@ -104,15 +104,6 @@
         "rs:eohric talk-to",
         "rs:harold talk-to",
         "rs:saba talk-to",
-        "rs:sergeant talk-to",
-        "rs:sergeant:1062 talk-to",
-        "rs:soldier:1063 talk-to",
-        "rs:soldier:1064 talk-to",
-        "rs:soldier:1065 talk-to",
-        "rs:soldier:1066 talk-to",
-        "rs:soldier:1067 talk-to",
-        "rs:soldier:1068 talk-to",
-        "rs:soldier:1069 talk-to",
         "rs:tenzing talk-to"
     ],
     "Desert Treasure, which is not built": [
@@ -510,6 +501,7 @@
         "rs:pierre talk-to",
         "rs:stanford talk-to"
     ],
+    "Murphy in the water by his wreck, for whom Lost City 377 has no talk either": ["rs:murphy:466 talk-to"],
     "Nature Spirit, which is not built": ["rs:ulizius talk-to"],
     "No source has a word of theirs: Lost City, the OSRS wiki and the recordings are searched": [
         "rs:cheerleader talk-to",
@@ -528,16 +520,7 @@
         "rs:dwarf_gang_member talk-to",
         "rs:dwarf_gang_member:1796 talk-to",
         "rs:dwarf_gang_member:1797 talk-to",
-        "rs:h_a_m_guard talk-to",
-        "rs:h_a_m_guard:1711 talk-to",
-        "rs:h_a_m_guard:1712 talk-to",
-        "rs:h_a_m_member talk-to",
-        "rs:h_a_m_member:1715 talk-to",
-        "rs:h_a_m_member:1716 talk-to",
-        "rs:h_a_m_member:1717 talk-to",
         "rs:hammerspike_stoutbeard talk-to",
-        "rs:jimmy_the_chisel talk-to",
-        "rs:johanhus_ulsbrecht talk-to",
         "rs:phantuwti_fanstuwi_farsight talk-to"
     ],
     "Pest Control, which is not built": [
@@ -769,12 +752,6 @@
         "rs:unnamed_1895 talk-to",
         "rs:unnamed_1899 talk-to",
         "rs:unnamed_1903 talk-to"
-    ],
-    "The Fishing Trawler, which is not built": [
-        "rs:murphy talk-to",
-        "rs:murphy:464 talk-to",
-        "rs:murphy:465 talk-to",
-        "rs:murphy:466 talk-to"
     ],
     "The Fremennik Trials, which is not built": [
         "rs:agnar talk-to",

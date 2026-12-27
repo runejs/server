@@ -7,6 +7,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Picking the H.A.M. members' pockets in their camp, through the client: the loot, the blows, and being thrown out after the
@@ -58,7 +59,7 @@ describe("the H.A.M. members' pockets", () => {
         self().interfaceState.closeAllSlots();
         self().inventory.clear();
         self().teleport(new Position(3165, 9634, 0));
-        self().skills.setLevel('thieving', thieving);
+        trainedTo(self(), 'thieving', thieving);
         self().skills.setLevel('hitpoints', 90);
         await time.advance(3);
     };

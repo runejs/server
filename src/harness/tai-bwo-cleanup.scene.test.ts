@@ -3,6 +3,7 @@ import { SeededRandomSource } from '@engine/util/rng';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { addFavour, cleanupOf } from '@plugins/minigames/tai-bwo-cleanup/favour';
+import { Glide } from '@plugins/skills/agility/obstacles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -202,7 +203,7 @@ describe("Tai Bwo Wannai's cleanup", () => {
     });
 
     it('has a tribesman burst out of a bush, set on whoever hacked at it, and the village grateful for his death', async () => {
-        await goTo(2809, 3076);
+        await goTo(2809, 3075);
         const before = cleanupOf(self()).points;
         // The surprise as likely as can be, and then the tribesman
         dice.mockReturnValue(0);
@@ -211,9 +212,13 @@ describe("Tai Bwo Wannai's cleanup", () => {
         );
         const { object } = scene.world.findObjectAtLocation(self(), 9010, new Position(2808, 3075, 0));
         dice.mockReturnValueOnce(0.5).mockReturnValueOnce(0.3);
+        const glides = jest.spyOn(self(), 'exactMove');
         void surprise(self(), object!);
         await until('the line', () => said.length > 0);
         expect(said).toEqual(['You disturb a tribesman hiding in the jungle.']);
+        // Straight back from the bush, still facing it: OSRS 1858 t19380, at this very bush
+        expect(glides.mock.calls).toEqual([[expect.objectContaining({ x: 2810, y: 3075 }), 49, Glide.WEST, false, 34]]);
+        glides.mockRestore();
         await time.advance(4);
         const [tribesman] = scene.world.findNpcsByKey('rs:tribesman:2497');
         expect(tribesman?.exists).toBe(true);

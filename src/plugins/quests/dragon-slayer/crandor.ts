@@ -49,6 +49,9 @@ export const climbRope: objectInteractionActionHandler = ({ player }) => {
     player.teleport(BY_THE_OPENING);
 };
 
+/** The secret wall's sound, as recorded (OSRS 1858 t20852). */
+const WALL_SCRAPES = 'rs:sound/scrape';
+
 /** The secret wall: found from the Crandor side and remembered; opens from Karamja's only once known, or the quest done. */
 export const openSecretWall: objectInteractionActionHandler = async ({ player, object }) => {
     const fromCrandor = onDoorAxis(player, object);
@@ -61,7 +64,7 @@ export const openSecretWall: objectInteractionActionHandler = async ({ player, o
         player.sendMessage('You remember where the secret door is for future reference.');
         updateState(player, { knowsTheWall: true });
     }
-    await walkThroughDoor(player, object, OPEN_WALL, fromCrandor);
+    await walkThroughDoor(player, object, OPEN_WALL, fromCrandor, { sound: WALL_SCRAPES });
 };
 
 /** Lost City 377's ~door_open_mirrored: where the right gate's leaf swings to, by its angle. */

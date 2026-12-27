@@ -39,8 +39,8 @@ import { protectsFrom, takePrayerPoints } from '@plugins/combat/prayer/prayers';
  *   step and cannot be attacked; fourteen ticks after the crack both sides may strike (RISES_FOR). The second form dies as
  *   any NPC does, and she comes back in her first.
  *
- * Her head icons are the cache's; they show her defence bonuses, not an immunity (NS-61). The worker eggs are not
- * built: how often they hatch has no source (NS-61).
+ * Her head icons are the cache's; they show her defence bonuses, not an immunity (NS-61). What bursts out of the
+ * cocoons near her is in cocoons.plugin.ts.
  *
  * UNVERIFIED (NS-61): that her prayers only raise her defence is OSRS's; the wiki of 2006 can be read as blocking. A
  * 2006 video of her struck by the style she prays against would settle it. UNVERIFIED (CB-9): the even odds between

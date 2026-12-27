@@ -12,6 +12,7 @@ import { slowTicks } from '@engine/world/slow-ticks';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Subscription } from 'rxjs';
+import type { Route } from './route-search';
 
 /**
  * What an actor is walking to before acting on it.
@@ -168,10 +169,14 @@ export class Interaction {
      */
     private plannedFor: Position | null = null;
     /**
-     * Whether the actor is being held facing another actor for the life of the interaction, as the game holds
-     * a combatant on its target, rather than facing it once on arrival and letting a step or time clear it.
+     * Whether the actor is being held facing another actor for the life of the interaction: from the click, on the way there and, where the
+     * interaction is over with the action, until the turn after it. So the game does it (168 of 168 talks recorded let go a tick after the first
+     * window, however long they went on; Lost City 377's engine, setFaceEntity). A look held any longer has the player reach for the next
+     * object with their back to it, as the client holds the look over any turn to a tile.
      */
     private holdingFace: boolean = false;
+    /** The tick in whose turn the look ends, once the action has run. */
+    private lookEnds: number | null = null;
     private readonly subscriptions: Subscription[];
 
     constructor(private readonly actor: Actor) {
@@ -208,15 +213,14 @@ export class Interaction {
         this.reached = false;
         this.plannedFor = null;
         this.lastRunTick = Number.NEGATIVE_INFINITY;
+        this.holdFace(request.target);
 
         if (this.withinReach()) {
             // Already there: whatever walk was under way is abandoned
             this.actor.walkingQueue.clear();
-            this.holdFace();
             return;
         }
 
-        this.holdFace();
         this.walkTowards();
         if (request.target.kind !== 'actor' && !this.actor.walkingQueue.moving()) {
             // No route to something that does not move: say so at once rather than trying again for ten ticks
@@ -231,7 +235,10 @@ export class Interaction {
         this.current = null;
         this.reached = false;
         this.plannedFor = null;
-        this.releaseFace();
+        // What the action does itself, opening a window among it, cuts short nothing that is over with the next turn anyhow
+        if (this.lookEnds === null) {
+            this.releaseFace();
+        }
     }
 
     public get active(): boolean {
@@ -262,6 +269,9 @@ export class Interaction {
     }
 
     private takeTurn(): void {
+        if (this.lookEnds !== null && this.actor.tickQueue.currentTick >= this.lookEnds) {
+            this.releaseFace();
+        }
         const current = this.current;
         if (!current) {
             this.actor.walkingQueue.process();
@@ -328,7 +338,7 @@ export class Interaction {
             this.current = null;
         }
         if (arriving) {
-            this.face(current.target);
+            this.turnTo(current.target);
         }
 
         const tick = this.actor.tickQueue.currentTick;
@@ -338,7 +348,10 @@ export class Interaction {
             // the same plain string a destroyed script's is, and is let go the same way
             this.actor.delayManager.applyArriveDelay(current.arriveDelayTicks).then(
                 () => this.run(current),
-                error => this.failed(error),
+                error => {
+                    this.endLook(current);
+                    this.failed(error);
+                },
             );
         } else {
             this.run(current);
@@ -362,6 +375,7 @@ export class Interaction {
             }
             this.lastRunTick = tick;
         }
+        this.endLook(request);
 
         // Another may have had it in the very tick this actor arrived, while they waited their arrive delay: one item, one taker
         if (request.target.kind === 'item' && request.target.item.removed) {
@@ -572,17 +586,38 @@ export class Interaction {
     }
 
     /**
-     * Routes to the first of the tiles a way can be found to.
+     * To the first tile it is approached from that there is a way to; failing that to where it is within range, or used from; and failing
+     * all of it as near to it as the actor can get. One search answers for all of these: each that leads nowhere has gone over the whole
+     * square, and somebody behind a fence would cost five.
      */
-    private walkToOneOf(tiles: Position[], searchRadius: number): boolean {
-        for (const tile of tiles) {
-            this.actor.walkingQueue.clear();
-            this.actor.pathfinding.walkTo(tile, { pathingSearchRadius: searchRadius });
-            if (this.actor.walkingQueue.moving()) {
-                return true;
+    private routeTo(target: Actor, { approach, approachRange, distance, reach }: InteractionRequest, searchRadius: number): Route | null {
+        const { pathfinding, position, size } = this.actor;
+        const search = pathfinding.search(searchRadius);
+        const beside = search.toFirstOf(approach?.(this.actor, { kind: 'actor', actor: target }) ?? []);
+        if (beside) {
+            return beside;
+        }
+        const { level } = position;
+        if (approachRange !== undefined) {
+            const inRange = search.to((x, y) => this.approaches(target, new Position(x, y, level), approachRange));
+            if (inRange) {
+                return inRange;
+            }
+        } else if (distance === 1 && !reach) {
+            // To the nearest tile it is used from, beside it and square on, as the game routes to an entity
+            const flagsAt = (x: number, y: number): number => pathfinding.tileFlags(x, y, level);
+            const usedFrom = search.to((x, y) => reachesEntity(flagsAt, { x, y }, size, target.position, target.size));
+            if (usedFrom) {
+                return usedFrom;
             }
         }
-        return false;
+        const { x: targetX, y: targetY } = target.position;
+        const onto = search.to((x, y) => x === targetX && y === targetY);
+        if (onto && onto.length > 1) {
+            return onto.slice(0, -1);
+        }
+        const across = isNpc(target) ? target.size : 1;
+        return search.near({ x: targetX, y: targetY, width: across, length: across });
     }
 
     private giveUp(): void {
@@ -608,7 +643,8 @@ export class Interaction {
         }
 
         const distance = Math.floor(this.actor.position.distanceBetween(destination));
-        const searchRadius = Math.max(16, distance + 2);
+        // A player's way to somebody goes round as far as one to an object does, a monster's own only as far as they are off
+        const searchRadius = target.kind === 'actor' && isPlayer(this.actor) ? OBJECT_SEARCH_RADIUS : Math.max(16, distance + 2);
 
         if (target.kind === 'actor') {
             this.plannedFor = destination.copy();
@@ -616,44 +652,8 @@ export class Interaction {
                 this.stepTowards(target.actor);
                 return;
             }
-            if (this.walkToOneOf(current.approach?.(this.actor, target) ?? [], searchRadius)) {
-                return;
-            }
             this.actor.walkingQueue.clear();
-            if (current.approachRange !== undefined) {
-                const { level } = this.actor.position;
-                const range = current.approachRange;
-                const near = (x: number, y: number): boolean => this.approaches(target.actor, new Position(x, y, level), range);
-                if (this.actor.pathfinding.walkToReach(near, searchRadius)) {
-                    return;
-                }
-            } else if (current.distance === 1 && !current.reach) {
-                // To the nearest tile it is used from, beside it and square on, as the game routes to an entity
-                const other = target.actor;
-                const level = this.actor.position.level;
-                const reached = (x: number, y: number): boolean =>
-                    reachesEntity(
-                        (fx, fy) => this.actor.pathfinding.tileFlags(fx, fy, level),
-                        { x, y },
-                        this.actor.size,
-                        other.position,
-                        other.size,
-                    );
-                if (this.actor.pathfinding.walkToReach(reached, searchRadius)) {
-                    return;
-                }
-            }
-            this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius, ignoreDestination: true });
-            if (!this.actor.walkingQueue.moving()) {
-                // No way to them: as near to them as the actor can get
-                const size = isNpc(target.actor) ? (target.actor as Npc).size : 1;
-                this.actor.pathfinding.walkToReach(() => false, searchRadius, {
-                    x: destination.x,
-                    y: destination.y,
-                    width: size,
-                    length: size,
-                });
-            }
+            this.actor.pathfinding.follow(this.routeTo(target.actor, current, searchRadius));
             return;
         }
 
@@ -794,31 +794,35 @@ export class Interaction {
         }
     }
 
-    /**
-     * A repeating interaction with another actor keeps the actor facing them from the moment it starts until it
-     * ends: no clearing on a step, no clearing on a timer. The client holds the face-entity it was last sent.
-     */
-    private holdFace(): void {
-        const current = this.current;
-        if (!current?.repeat || current.target.kind !== 'actor') {
-            return;
+    /** Holds the actor's look on the one they are going for, through steps and time; on the way to anything else they look at nobody. */
+    private holdFace(target: InteractionTarget): void {
+        this.lookEnds = null;
+        this.holdingFace = target.kind === 'actor';
+        if (target.kind === 'actor') {
+            this.actor.face(target.actor, false, false, false);
+        } else {
+            this.actor.clearFaceActor();
         }
-        this.actor.face(current.target.actor, false, false, false);
-        this.holdingFace = true;
+    }
+
+    /** The action runs, and is all there is to the interaction: the look ends with the next turn, unless another holds one by then. */
+    private endLook({ repeat }: ActiveInteraction): void {
+        if (!repeat && this.current === null && this.holdingFace) {
+            this.lookEnds = this.actor.tickQueue.currentTick + 1;
+        }
     }
 
     private releaseFace(): void {
+        this.lookEnds = null;
         if (this.holdingFace) {
             this.holdingFace = false;
             this.actor.clearFaceActor();
         }
     }
 
-    private face(target: InteractionTarget): void {
+    /** Turns the actor to what they have come to; another actor they are looking at already. */
+    private turnTo(target: InteractionTarget): void {
         if (target.kind === 'actor') {
-            if (!this.holdingFace) {
-                this.actor.face(target.actor, false);
-            }
             return;
         }
 

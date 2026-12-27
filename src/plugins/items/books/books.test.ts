@@ -29,6 +29,26 @@ describe("the books' texts", () => {
         }
     });
 
+    it('break the book of games where its pictures do', () => {
+        const pages = layOut(data['rs:game_book'].pages, line => wrapText(line, LINE_WIDTH, BOOK_FONT));
+        expect(pages.map(lines => [lines[0], lines[lines.length - 1]])).toEqual([
+            ['HANGMAN', 'word at random. Players'],
+            ['take turns to guess one', 'word wins.'],
+            ['FAIRY TREASURE', 'mushroom house, the fairy'],
+            ['will hide somewhere in the', 'place wins.'],
+            ['MIMIC-THE-JESTER', 'wins!'],
+            ['ELEMENTAL BALANCE', 'example, players must use'],
+            ['water spells.) The winner is', 'balance.'],
+            ['ATTACK STONE', 'player who struck that blow'],
+            ['wins.', 'wins.'],
+            ['RANGING GAMES', 'target it is 10. After all'],
+            ['players have had ten shots,', 'wins.'],
+            ['COMBAT', 'the combat ring. There are'],
+            ['similarly no restrictions for', 'the ring and healed.'],
+            ['PRIZES', 'can claim their prize!'],
+        ]);
+    });
+
     it("keeps the arrows of the pirates' phrasebook on one side of the words", () => {
         const [line] = wrapText("Cap'n -> Captain.", LINE_WIDTH, BOOK_FONT);
         expect(line).toBe("Cap'n -> Captain.");

@@ -9,6 +9,7 @@ import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { prayAtAltar } from '@plugins/combat/prayer/prayers';
+import { playChurchMusic } from '@plugins/objects/church-music';
 import { takeItems } from '@plugins/travel/fare';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type Home, homeOf } from './home';
@@ -138,21 +139,23 @@ const light: objectInteractionActionHandler = async ({ player, object }) => {
 /**
  * human_use_windchimes for what hangs, human_use_chapel_organ, and the cache's sounds of their names.
  *
- * UNVERIFIED (MF-135): which movement and sound the bells have, and that the organ, which no sound in the cache is named for, has none. A film of
- * 2006-07 of each played, with its sound, would settle them.
+ * UNVERIFIED (MF-135): which movement and sound the bells have. A film of 2006-07 of them played, with its sound, would settle it.
+ * UNVERIFIED (MT-78): that a house's organ plays the church pieces; nobody recorded one. The world's organs do, by Lost City 377. A film of 2006-07 of it played
+ * would settle it.
  */
-const INSTRUMENTS: { animation: number; sound?: string }[] = [
+const INSTRUMENTS: { animation: number; sound?: string; music?: (player: Player) => void }[] = [
     { animation: 3674, sound: 'rs:sound/windchimes_work' },
     { animation: 3674, sound: 'rs:sound/bell_peal' },
-    { animation: 3675 },
+    { animation: 3675, music: playChurchMusic },
 ];
 const instruments = new Map(piecesOf('chapel', 'musical').map(({ objects }, place) => [objects[0], INSTRUMENTS[place]]));
 const play: objectInteractionActionHandler = ({ player, object }) => {
-    const { animation, sound } = instruments.get(object.objectId)!;
+    const { animation, sound, music } = instruments.get(object.objectId)!;
     player.playAnimation(animation);
     if (sound) {
         player.playSound(sound);
     }
+    music?.(player);
 };
 
 export default {

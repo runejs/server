@@ -7,6 +7,7 @@ import { schedule } from '@engine/world/task';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { showStage } from '@plugins/objects/staged-object';
+import { directionOf } from '@plugins/skills/agility/obstacles';
 import type { LandscapeObject } from '@runejs/filestore';
 
 /**
@@ -66,7 +67,9 @@ const TUBER = {
 };
 const TOTAL = CREATURES.reduce((sum, { odds }) => sum + odds, ROCK.odds);
 
-const STEPS_BACK = 2390;
+/** Started back from it, still facing it: 23 times in OSRS's capture 1858 (t17810 the first), alike to the cycle. */
+const STEPS_BACK = { id: 2390, delay: 30 };
+const GLIDES = { from: 34, to: 49 };
 const SHOWN_FOR = 2;
 
 /** Everything that comes out of the jungle, by the form it fights in: what counts as a threat to the village. */
@@ -96,12 +99,13 @@ const burstOut = async (player: Player, bush: LandscapeObject, { first, fights, 
     if (sound) {
         player.playSound(`rs:sound/${sound}`);
     }
-    player.playAnimation({ id: STEPS_BACK, delay: 30 });
+    player.playAnimation(STEPS_BACK);
     const back = awayFrom(player, bush);
-    if (!back.equals(stoodAt)) {
-        player.jumpTo(back);
+    if (back.equals(stoodAt)) {
+        player.face(stoodAt, false, false, false);
+    } else {
+        player.exactMove(back, GLIDES.to, directionOf(stoodAt.x - back.x, stoodAt.y - back.y), false, GLIDES.from);
     }
-    player.face(stoodAt, false, false, false);
     const creature = await activeWorld.spawnNpc(first ?? fights, stoodAt, 'SOUTH', 0, instance, { respawn: false });
     creature.face(player);
     void lingers(creature);

@@ -180,18 +180,34 @@ describe('the dwarf multicannon', () => {
             sends(from, dx, dy, ...rest);
         });
         await clickCannon('Fire');
+        // What was shot in the click's own ticks is not counted
+        const loaded = ballsIn(self());
+        const fires = (observations: Observation[]): number =>
+            observations.filter(({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === FIRE_SOUND).length;
+        let shots = 0;
+        balls.length = 0;
         const seen: Observation[] = [];
         for (let tick = 0; tick < 42; tick++) {
-            giants.forEach(giant => giant.exists && setHitpoints(giant, 35));
+            for (const giant of giants.filter(({ exists }) => exists)) {
+                setHitpoints(giant, 35);
+                // Held where they stand: the player stepped back to a tile of chance, and struck from beyond their range they run off, out of the squares it sees
+                giant.freeze(2);
+            }
             self().skills.setLevel('hitpoints', 99);
-            seen.push(...(await time.advance(1)).observations);
+            const { observations } = await time.advance(1);
+            seen.push(...observations);
+            // A cannon shoots behind the tick's updates, so each shot is heard in the next tick: that of the first is a shot from before
+            if (tick > 0) shots += fires(observations);
         }
+        const spent = loaded - ballsIn(self());
+        const sent = [...balls];
+        shots += fires((await time.advance(1)).observations);
         const heard = (id: number) => seen.filter(({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === id);
         // It turns every tick, and shoots at each of the two but once a round
         expect(heard(TURN_SOUND).length).toBeGreaterThan(36);
-        expect(heard(FIRE_SOUND).length).toBeGreaterThanOrEqual(7);
-        expect(30 - ballsIn(self())).toBe(heard(FIRE_SOUND).length);
-        expect([balls.length, balls.every(Boolean)]).toEqual([heard(FIRE_SOUND).length, true]);
+        expect(shots).toBeGreaterThanOrEqual(7);
+        expect(spent).toBe(shots);
+        expect([sent.length, sent.every(Boolean)]).toEqual([shots, true]);
         const hits = seen.filter(({ type, index }) => type === 'npc.hit' && giants.some(giant => giant.worldIndex === index));
         expect(new Set(hits.map(({ index }) => index)).size).toBe(2);
         expect(Math.max(...hits.map(({ damage }) => Number(damage)))).toBeGreaterThan(9);

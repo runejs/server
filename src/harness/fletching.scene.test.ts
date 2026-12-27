@@ -3,6 +3,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Fletching as a player does it: a knife on logs and a pick in the "What would you like to make?" chatbox, a string on
@@ -366,13 +367,13 @@ describe('fletching', () => {
             ['rs:rope', 1],
         ];
         try {
-            self().skills.setLevel('fletching', 58);
+            trainedTo(self(), 'fletching', 58);
             give(items);
             await useOn('rs:mith_grapple_tip', 'rs:mithril_bolt');
             await time.advance(2);
             expect(count('rs:mithril_bolt')).toBe(10);
             self().interfaceState.closeAllSlots();
-            self().skills.setLevel('fletching', 99);
+            trainedTo(self(), 'fletching', 99);
             await time.advance(2);
             const before = xp();
             await useOn('rs:mith_grapple_tip', 'rs:mithril_bolt');

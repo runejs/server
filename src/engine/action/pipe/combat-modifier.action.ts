@@ -1,6 +1,6 @@
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, tellInTurn } from '@engine/action/hook/action-hook';
 import { stringHookFilter } from '@engine/action/hook/hook-filters';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Graphic } from '@engine/world/actor/update-flags';
@@ -79,9 +79,7 @@ const combatModifierActionPipe = async (action: CombatModifierAction): Promise<v
             (!hook.combatTypes || stringHookFilter(hook.combatTypes, action.combatType)),
     );
 
-    for (const hook of hooks) {
-        await hook.handler?.(action);
-    }
+    await tellInTurn(hooks, action);
 };
 
 /**

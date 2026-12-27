@@ -39,7 +39,7 @@
         "spawn_x": 3151,
         "spawn_y": 9625,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "EAST"
     },
     {
         "npc": "rs:h_a_m_member",
@@ -60,7 +60,7 @@
         "spawn_x": 3153,
         "spawn_y": 9625,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "WEST"
     },
     {
         "npc": "rs:h_a_m_guard:1712",
@@ -213,7 +213,7 @@
         "npc": "rs:h_a_m_deacon",
         "spawn_x": 3165,
         "spawn_y": 9628,
-        "movement_radius": 5,
+        "movement_radius": 2,
         "face": "SOUTH"
     },
     {
@@ -403,7 +403,7 @@
         "spawn_x": 3180,
         "spawn_y": 9630,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTHEAST"
     },
     {
         "npc": "rs:h_a_m_member:1716",
@@ -431,7 +431,7 @@
         "spawn_x": 3182,
         "spawn_y": 9631,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "WEST"
     },
     {
         "npc": "rs:jimmy_the_chisel",

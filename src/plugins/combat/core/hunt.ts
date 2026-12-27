@@ -78,6 +78,9 @@ export const huntTargets = (npc: Npc, radius: number, options: { anyLevel?: bool
     });
 };
 
+/** Whether a script has the NPC on its way somewhere: it looks for nobody until it is there, as a worker is out of its cocoon first. */
+const isBeingWalked = ({ walkingQueue }: Npc): boolean => walkingQueue.forced && walkingQueue.moving();
+
 /**
  * Keeps an aggressive NPC looking for someone to attack, every tick it has nothing else to do, for as long as
  * it is in the world. A hit or a fight within the last eight ticks pauses the search, as the game's
@@ -92,7 +95,7 @@ export const startHunting = (npc: Npc, radius: number): void => {
             } catch {
                 return;
             }
-            if (npc.interaction.active || isDying(npc) || inCombat(npc)) {
+            if (npc.interaction.active || isDying(npc) || inCombat(npc) || isBeingWalked(npc)) {
                 continue;
             }
             const found = huntTargets(npc, radius);

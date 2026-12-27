@@ -6,6 +6,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { leadsTo } from './util/leads-to';
+import { trainedTo } from './util/trained-to';
 
 /**
  * The way over Trollheim, each part clicked in the client: from Burthorpe to the top and back down, with the ground between one way
@@ -81,7 +82,7 @@ describe('the way over Trollheim', () => {
     }, 180_000);
 
     beforeEach(() => {
-        self().skills.setLevel('agility', 15);
+        trainedTo(self(), 'agility', 15);
         self().skills.setLevel('hitpoints', 99);
         // Every footing kept
         dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
@@ -101,8 +102,8 @@ describe('the way over Trollheim', () => {
     }, 200_000);
 
     it('leads home a player with no Agility whom Trollheim Teleport brings up', async () => {
-        self().skills.setLevel('agility', 1);
-        self().skills.setLevel('magic', 99);
+        trainedTo(self(), 'agility', 1);
+        trainedTo(self(), 'magic', 99);
         for (const rune of ['rs:law_rune', 'rs:fire_rune']) {
             self().inventory.add({ itemId: config.findItem(rune)!.gameId, amount: 2 });
         }
@@ -123,9 +124,8 @@ describe('the way over Trollheim', () => {
     });
 
     it('asks 15 Agility of those going up', async () => {
+        trainedTo(self(), 'agility', 14);
         for (const way of [UP[1], UP[2], UP[3]]) {
-            // Each time: a lowered level comes back by a point a minute
-            self().skills.setLevel('agility', 14);
             await use(way);
             expect([way.id, where()]).toEqual([way.id, way.from]);
             expect(await told()).toContain('You need an Agility level of at least 15 to attempt this.');
