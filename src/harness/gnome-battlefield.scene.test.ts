@@ -199,7 +199,7 @@ describe("the gnomes' battlefield", () => {
             const { entities } = await player.look(8);
             for (const npc of fighters().filter(each => isTrooper(each) && !isDying(each) && isFighter(combatStateOf(each).target))) {
                 const ref = entities.find(({ index }) => index === npc.worldIndex)?.ref;
-                const menu = ref && (await player.menuFor(ref).catch(() => null));
+                const menu = ref ? await player.menuFor(ref).catch(() => null) : null;
                 if (ref && menu?.options.includes('Attack')) {
                     await player.click(ref, 'Attack');
                     trooper = npc;
