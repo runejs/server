@@ -237,7 +237,11 @@ describe('Clock Tower', () => {
             const [served] = ticksOf(journal, 'line', fed[0]);
             expect(fed.map(line => ticksOf(journal, 'line', line))).toEqual(fed.map(() => [served]));
             expect(walker.count('rs:rat_poison')).toBe(0);
-            const ends = [...gone].filter(([rat]) => fell.has(rat)).map(([rat, tick]) => [fell.get(rat)! - served, tick - fell.get(rat)!]);
+            // The journal counts the player's own ticks, from when they came in, and the rats fall by the world's: between two ticks that one is on already
+            const ahead = scene.world.currentTick - 1 - walker.me.tickQueue.currentTick;
+            const ends = [...gone]
+                .filter(([rat]) => fell.has(rat))
+                .map(([rat, tick]) => [fell.get(rat)! - ahead - served, tick - fell.get(rat)!]);
             expect(ends.length).toBeGreaterThan(6);
             expect(shared).toEqual([]);
             for (const [lived, lay] of ends) {
