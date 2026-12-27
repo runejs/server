@@ -4,7 +4,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
 import type { Lockstep } from './time';
-import { type Entry, keepJournal, ticksOf } from './util/journal';
+import { type Entry, keepJournal, lastOf, ticksOf } from './util/journal';
 import { boardsRaft, goesToCave, leavesCave, turnsValvesRight } from './util/sewer-raft';
 import { Walker } from './util/walker/walker';
 
@@ -92,8 +92,11 @@ describe('Hazeel Cult, for Ceril', () => {
     it(
         'comes to the hideout by the raft, and takes the armour from Alomone',
         async () => {
+            journal.splice(0);
             expect(said(await boardsRaft(walker, 2567, 9679))).toContain('past the islands until it reaches the end');
             expect(walker.at).toEqual({ x: 2606, y: 9692, level: 0 });
+            // Heard once, in the tick after the last step up to it
+            expect(ticksOf(journal, 'sound', 2372)).toEqual([lastOf(journal, 'step')! + 1]);
             await walker.go(2607, 9672, 1);
             const threatened = said(await walker.talk('Alomone'));
             expect(threatened).toContain("Well you won't live long enough to tell anyone! DIE!!!");
