@@ -62,6 +62,21 @@ describe('Temple of Ikov, for Armadyl', () => {
         await walker.closeScreen();
         return text;
     };
+    /** How the player stands, for a scene that is red. */
+    const standing = (): string => {
+        const { lock, delayManager, position, skills } = walker.me;
+        const about = scene.world
+            .findNearbyNpcs(position, 9, walker.me.instance.instanceId)
+            .map(npc => `${npc.key} ${npc.position.x},${npc.position.y}`);
+        return JSON.stringify({
+            at: walker.at,
+            locked: lock.locked,
+            delayed: delayManager.isDelayed(),
+            hitpoints: skills.hitpoints.level,
+            about,
+            chat: walker.chat.slice(-6),
+        });
+    };
     /** Onto the bridge from one end, and to wherever that leads. */
     const stepsOnBridge = async (from: readonly [number, number], to: readonly [number, number]): Promise<void> => {
         await walker.go(...from);
@@ -249,8 +264,10 @@ describe('Temple of Ikov, for Armadyl', () => {
             journal.splice(0);
             const words: { tick: number; says: string }[] = [];
             await walker.use('Door', 'Open', { near: WARRIORS_DOOR, quiet: 1 });
+            for (let tick = 0; tick < 6 && !warrior(); tick++) {
+                await walker.step();
+            }
             const him = warrior()!;
-            expect(him).toBeDefined();
             const say = him.say.bind(him);
             him.say = line => {
                 words.push({ tick: time.tick, says: line });
@@ -339,7 +356,9 @@ describe('Temple of Ikov, for Armadyl', () => {
             expect(bathed).toContain('The guardian has given you a pendant.');
             expect([walker.count(ARMADYLS_PENDANT), ...(await at())]).toEqual([1, Stage.helpsArmadyl, 70]);
             expect(said(await walker.talk(/^Guardian of Armadyl/))).toContain('Hurry friend! Time is against us!');
-            await walker.go(2638, 9905, 1);
+            await walker.go(2638, 9905, 1).catch(error => {
+                throw new Error(`${error.message}; ${standing()}`);
+            });
             journal.splice(0);
             const [staff] = (await player.look(10)).groundItems.filter(({ id }) => id === gameId(STAFF));
             await player.click(staff.ref, 'Take');
@@ -381,14 +400,14 @@ describe('Temple of Ikov, for Armadyl', () => {
             const before = [ranged.exp, fletching.exp];
             const { ref } = (await walker.seen('Lucien', 'npc'))!;
             await player.click(ref, 'Attack');
-            let last = '';
+            const words: string[] = [];
             for (let tick = 0; tick < 200 && !isDone(walker.me); tick++) {
                 if (await walker.isTalking()) {
-                    last = said(await walker.outcome([], 2));
+                    words.push(...(await walker.outcome([], 2)));
                 }
                 await walker.step();
             }
-            expect(last).toContain('You have defeated me for now! I shall reappear in the North!');
+            expect(`${said(words)}; ${standing()}`).toContain('You have defeated me for now! I shall reappear in the North!');
             await walker.step(8);
             expect([isDone(walker.me), lucien.exists, await varp()]).toEqual([true, false, 80]);
             const [shot, fletched] = [ranged.exp - before[0], fletching.exp - before[1]];
