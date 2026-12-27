@@ -1,4 +1,5 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
+import type { widgetInteractionActionHandler } from '@engine/action/pipe/widget-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
@@ -41,6 +42,8 @@ export type Outcome = 'won' | 'lost' | 'brokeHim' | 'shortOfCoins';
 
 const waitingFor = new WeakMap<Player, (button: number) => void>();
 export const clicksAtTable: buttonActionHandler = ({ player, buttonId }) => waitingFor.get(player)?.(buttonId);
+/** The window's Continue is of the kind a talk box has, which the client sends otherwise than a button. */
+export const goesOnAtTable: widgetInteractionActionHandler = ({ player, childId }) => waitingFor.get(player)?.(childId);
 
 /** Until the player clicks the button, or the window goes: whether they clicked. */
 const clicks = (player: Player, button: number): Promise<boolean> =>
