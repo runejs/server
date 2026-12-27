@@ -99,8 +99,6 @@ const QUEST_DOORS: QuestDoor[] = [
     { objects: [2054], refuses: 'The door is locked.' },
     // ...and her cell under West Ardougne. She is not in it before the quest is built, and calls to nobody
     { objects: [2526], refuses: says([text => `The door is locked.`]), opens: { from: 'beyond', leaf: 2527 } },
-    // Clock Tower: the rats' cage
-    { objects: [37], refuses: `The door doesn't seem to open from here...`, opens: { from: 'door', leaf: 1541, sound: GRATE } },
     // Elemental Workshop I
     {
         objects: [3390, 3391],

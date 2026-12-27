@@ -372,6 +372,22 @@ export class Walker {
         throw new Error(`No ${key} could be taken near ${this.at.x},${this.at.y}`);
     }
 
+    /** Reaches for something on the ground, or uses something carried on it, and waits until all that comes of it is over, had or not. */
+    public async reachFor(key: string, using?: string): Promise<string[]> {
+        const { gameId } = findItem(key)!;
+        if (using) {
+            await this.item(using, 'Use');
+        }
+        const [lies] = (await this.client.look(20)).groundItems
+            .filter(({ id }) => id === gameId)
+            .sort((one, other) => far(one.at, this.at) - far(other.at, this.at));
+        if (!lies) {
+            throw new Error(`No ${key} lies near ${this.at.x},${this.at.y}`);
+        }
+        await this.click(lies.ref, using ? 'Use' : 'Take');
+        return this.outcome();
+    }
+
     // ---- talk
 
     public async isTalking(): Promise<boolean> {
