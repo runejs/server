@@ -135,6 +135,7 @@ export const motherAttacks: npcAttackActionHandler = ({ npc, target, replace }) 
 
 const isStillHere = (npc: Npc, player: Player): boolean =>
     npc.exists && !isDying(npc) && isFoeOf(npc, player) && activeWorld.playerOnline(player);
+const CHITTERS = 'rs:sound/dagganoth_chitters';
 const heardAround = (npc: Npc, sound: string): void =>
     activeWorld.playLocationSound(npc.position, npc.instance.instanceId, sound, 1, HEARD_FROM, HEARD_FROM);
 
@@ -179,7 +180,14 @@ const rises = async (
         eye,
         looksAt,
         near,
-    }: { from: Position; eye?: Position; looksAt: (step: number) => { x: number; y: number; height: number }; near: () => Position | null },
+        chitters,
+    }: {
+        from: Position;
+        eye?: Position;
+        looksAt: (step: number) => { x: number; y: number; height: number };
+        near: () => Position | null;
+        chitters: (foe: Npc) => void;
+    },
 ): Promise<Npc | undefined> => {
     const looks = (step: number): void => {
         if (isInCave(player.position)) {
@@ -203,7 +211,7 @@ const rises = async (
         if (!foe) {
             return undefined;
         }
-        heardAround(foe, 'rs:sound/dagganoth_chitters');
+        chitters(foe);
         looks(0);
         for (let step = 1; step < forms.length; step++) {
             await schedule(2);
@@ -240,6 +248,8 @@ export const youngOneComes = async (player: Player): Promise<void> => {
         from,
         looksAt: step => ({ x: from.x + step, y: from.y, height: 10 }),
         near: () => freeTileAround(player, player.position, 2, 5),
+        // To the player alone, wherever they stand; the mother's is heard in the cave
+        chitters: () => player.playSound(CHITTERS),
     });
     if (young) {
         turnOn(young, player, { leash: LETS_GO_AT });
@@ -259,6 +269,7 @@ export const motherComes = async (player: Player): Promise<void> => {
         eye: new Position(2514, 4645, 0),
         looksAt: () => ({ x: 2509, y: 4644, height: 100 }),
         near: () => freeTileAround(player, MOTHERS_GROUND, 0, 8),
+        chitters: mother => heardAround(mother, CHITTERS),
     });
     if (mother) {
         isNear.set(mother, false);

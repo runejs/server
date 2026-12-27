@@ -216,8 +216,11 @@ describe('Horror from the Deep', () => {
                 await time.advance(12);
                 expect(standing(YOUNG_ONE)).toBeUndefined();
 
+                const heard = jest.spyOn(self(), 'playSound');
                 expect(await asksJossik()).toContain("They're coming again! Do something!");
                 await waitFor(() => standing(YOUNG_ONE) !== undefined, 20);
+                expect(heard.mock.calls.map(([sound]) => sound)).toContain('rs:sound/dagganoth_chitters');
+                heard.mockRestore();
                 const young = standing(YOUNG_ONE)!;
                 await waitFor(() => combatStateOf(young).target === self(), 6);
                 dealDamage(young, { damage: 120, source: self(), atOnce: true });
