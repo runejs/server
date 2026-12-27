@@ -9,6 +9,7 @@ import { readJournal } from './talk';
 import type { Lockstep } from './time';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { questAt } from './util/quest-at';
+import { FROM_THE_BACK, UP, type Way } from './util/trollheim-ways';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -39,6 +40,18 @@ describe('Troll Stronghold', () => {
         await walker.closeScreen();
         return text;
     };
+    /** On foot from one of these ways to the next, and over each, however often a foot slips. */
+    const over = async (ways: Way[]): Promise<void> => {
+        for (const { id, option, from, to } of ways) {
+            const isOver = () => walker.at.x === to[0] && walker.at.y === to[1];
+            for (let tries = 0; tries < 20 && !isOver(); tries++) {
+                await walker.go(...from);
+                await walker.use(id, option, { near: { x: from[0], y: from[1] } });
+            }
+            expect([id, walker.at.x, walker.at.y]).toEqual([id, ...to]);
+        }
+    };
+    const TO_THE_ARENA = UP.findIndex(({ option }) => option === 'Open');
     const npcOf = (key: string): Npc => scene.world.npcList.find((npc): npc is Npc => npc?.key === key && npc.exists)!;
     const falls = async (npc: Npc): Promise<void> => {
         setHitpoints(npc, 1);
@@ -90,6 +103,7 @@ describe('Troll Stronghold', () => {
     it(
         'comes over the mountain to the arena, whose far door is shut to whoever has not beaten Dad',
         async () => {
+            await over(UP.slice(0, TO_THE_ARENA));
             await walker.go(2895, 3619, 1);
             const told = said(await walker.use('Arena Entrance', 'Open', { near: { x: 2897, y: 3619 }, quiet: 5 }));
             expect(told).toContain('No human pass through arena without defeating Dad!');
@@ -110,6 +124,8 @@ describe('Troll Stronghold', () => {
     it(
         'walks through the pass to the stronghold, and has the key to its prison of a general',
         async () => {
+            // In the arena already
+            await over(UP.slice(TO_THE_ARENA + 1));
             await walker.go(2842, 3691, 1);
             await walker.use('Stronghold', 'Enter');
             expect(walker.at.level).toBe(2);
@@ -195,6 +211,7 @@ describe('Troll Stronghold', () => {
             await walker.go(2824, 10051, 1);
             await walker.use('Exit', 'Open');
             expect(walker.at.y).toBeLessThan(4000);
+            await over(FROM_THE_BACK);
             await walker.go(2896, 3529, 2);
             expect(said(await walker.talk('Denulth'))).toContain('You should hurry to tell Dunstan, he will be overjoyed!');
             await walker.go(2920, 3573, 2);

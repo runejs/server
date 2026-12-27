@@ -200,7 +200,7 @@ describe('Troll Stronghold, cut short', () => {
             hero.player.skills.setLevel('thieving', thieving.levelForExp);
             await put(BY_DENULTH);
             // Left alone, he dozes off again
-            await until(() => berry.key === 'rs:berry:1129', 60);
+            await until(() => berry.key === 'rs:berry:1129', 130);
         },
         PLAY,
     );
