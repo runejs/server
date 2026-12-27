@@ -1,5 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { Position } from '@engine/world/position';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { prayAtAltar } from './prayers';
 
 /**
@@ -17,7 +19,6 @@ export const ALTARS = [
     'rs:object/409',
     'rs:object/410',
     'rs:object/411',
-    'rs:object/412',
     'rs:object/3863',
     'rs:object/4008',
     'rs:object/4859',
@@ -27,6 +28,15 @@ export const ALTARS = [
     'rs:object/18254',
 ];
 export const MONASTERY = 'rs:object/2640';
+/**
+ * The chaos altar of the Yanille Agility dungeon, the only one of its number, which stands over a trap door: the way down among the poison
+ * spiders, where a hard clue sends the player ("go deep, deep down until you need an antidote"). Lost City 377's agility_dungeon.rs2, which
+ * plays no movement here; the OSRS wiki's Yanille Agility Dungeon has the fall and its "up to 15 damage".
+ */
+export const TRAPPED = 'rs:object/412';
+const TRAP_TICKS = 4;
+const SPIDER_PIT = new Position(2588, 9573, 0);
+const TRAP_SOUND = 'rs:sound/door_open';
 /** The one Filliman Tarlock's grotto becomes: Lost City 377's quest_druidspirit.rs2, a film of 17 October 2007 (9FWqA3_PG0c) and tip.it (4 July 2006). */
 export const NATURE = 'rs:object/3521';
 const BOOST = 2;
@@ -53,11 +63,26 @@ const prayAtNature: objectInteractionActionHandler = ({ player }) => {
     prayAtAltar(player, PRAY, levelForExp + BOOST);
 };
 
+/** The trap opens on whoever has prayed, and on whoever had nothing to pray for. */
+const prayOverTrap: objectInteractionActionHandler = async ({ player }) => {
+    prayAtAltar(player);
+    try {
+        await player.delayManager.scriptDelay(TRAP_TICKS - 1);
+    } catch {
+        return;
+    }
+    player.sendMessage('Suddenly a trap door opens beneath you...');
+    player.teleport(SPIDER_PIT.copy());
+    player.playSound(TRAP_SOUND);
+    dealDamage(player, { damage: Math.floor((player.skills.hitpoints.levelForExp * 15) / 100) + 1, atOnce: true });
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:prayer_altar',
     hooks: [
         { type: 'object_interaction', objectIds: ALTARS, options: ['pray-at', 'pray'], walkTo: true, handler: pray },
         { type: 'object_interaction', objectIds: MONASTERY, options: 'pray-at', walkTo: true, handler: prayAtMonastery },
+        { type: 'object_interaction', objectIds: TRAPPED, options: 'pray-at', walkTo: true, handler: prayOverTrap },
         { type: 'object_interaction', objectIds: NATURE, options: 'pray-at', walkTo: true, handler: prayAtNature },
     ],
 };
