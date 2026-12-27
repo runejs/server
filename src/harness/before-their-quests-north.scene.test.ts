@@ -1,4 +1,3 @@
-import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { QUEST_ID as JUNGLE_POTION } from '@plugins/quests/jungle-potion/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -17,9 +16,6 @@ describe('the rest of the people whose quests are still to come', () => {
     let time: Lockstep;
     let walker: Walker;
     let people: ReturnType<typeof talkInPlace>;
-    const fighting = (keys: string[]) =>
-        scene.world.npcList.filter(npc => npc?.exists && keys.includes(npc.key) && combatStateOf(npc).target === walker.me);
-
     beforeAll(async () => {
         scene = await Scene.create({ seed: 812, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { x: 2741, y: 3570 }, skills: { hitpoints: 99, defence: 99 } });
@@ -95,7 +91,7 @@ describe('the rest of the people whose quests are still to come', () => {
         async () => {
             const said = await people.talk('rs:ghost:491');
             expect(said).toEqual(['Ghost We are waiting for you to join us.']);
-            expect(fighting(['rs:ghost:491'])).toHaveLength(1);
+            expect(people.setUpon.map(npc => npc.key)).toEqual(['rs:ghost:491']);
         },
         PLAY,
     );
@@ -147,14 +143,13 @@ describe('the rest of the people whose quests are still to come', () => {
         it(
             'is answered by the undead when asked of the danger, and they are gone after 199 ticks',
             async () => {
-                const before = fighting(UNDEAD).length;
                 await people.talk('rs:mosol_rei', ['Who are you?', 'What danger is there around here?']);
                 expect(walker.chat).toContain('Mosol Rei: Arrggghhh, here are some now!');
-                const come = fighting(UNDEAD);
-                expect(come.length - before).toBeGreaterThanOrEqual(1);
-                expect(come.length - before).toBeLessThanOrEqual(3);
+                const come = [...people.setUpon];
+                expect([1, 2, 3]).toContain(come.length);
+                expect(come.filter(npc => !UNDEAD.includes(npc.key))).toEqual([]);
                 await walker.step(200);
-                expect(come.filter(npc => npc!.exists)).toEqual([]);
+                expect(come.filter(npc => npc.exists)).toEqual([]);
             },
             PLAY,
         );

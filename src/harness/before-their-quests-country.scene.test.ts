@@ -1,4 +1,3 @@
-import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -129,10 +128,9 @@ describe('people outside the towns whose quests are still to come', () => {
     ] as [string, string[]][])(
         '%s goes for whoever dares him',
         async (key, choices) => {
-            const { me } = walker;
             await people.aloneWith(key);
             await people.talk(key, choices);
-            expect(scene.world.npcList.some(npc => npc?.key === key && combatStateOf(npc).target === me)).toBe(true);
+            expect(people.setUpon.map(npc => npc.key)).toEqual([key]);
         },
         PLAY,
     );
