@@ -210,6 +210,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:the_restless_ghost',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',
+        // UNVERIFIED (CB-107): nobody has heard it
+        'rs:troll_stronghold',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],
@@ -229,8 +231,6 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shades_of_mortton',
         'rs:sheep_shearer',
         'rs:shield_of_arrav',
-        // UNVERIFIED (CB-107): nobody has heard it
-        'rs:troll_stronghold',
         'rs:vampire_slayer',
         // What TSPS wrote down of its own recording
         'rs:waterfall_quest',
