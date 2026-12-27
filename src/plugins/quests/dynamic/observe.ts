@@ -1,5 +1,6 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'fs';
 import { dirname } from 'path';
+import { logger } from '@runejs/common';
 import { z } from 'zod';
 import type { Area, World } from './schema';
 
@@ -263,24 +264,39 @@ export class ObservationLog {
         }
         const entries = new Map<string, ObservationEntry>();
         const quiet = new Set<string>();
-        const file = this.fileFor(questId);
-        if (existsSync(file)) {
-            const saved = LogFile.parse(JSON.parse(readFileSync(file, 'utf8')));
-            for (const entry of saved.entries) {
-                entries.set(entry.key, entry);
-            }
-            for (const key of saved.quiet ?? []) {
-                quiet.add(key);
-            }
+        const saved = this.read(this.fileFor(questId));
+        for (const entry of saved?.entries ?? []) {
+            entries.set(entry.key, entry);
+        }
+        for (const key of saved?.quiet ?? []) {
+            quiet.add(key);
         }
         this.logs.set(questId, entries);
         this.quiet.set(questId, quiet);
+    }
+
+    /** What was written down of a quest. A file that cannot be read is put aside and begun anew: what players looked at is not worth the world. */
+    private read(file: string): z.infer<typeof LogFile> | null {
+        if (!existsSync(file)) {
+            return null;
+        }
+        try {
+            return LogFile.parse(JSON.parse(readFileSync(file, 'utf8')));
+        } catch (error) {
+            const aside = `${file}.unreadable-${Date.now()}`;
+            renameSync(file, aside);
+            logger.error(`${file} cannot be read, and is kept as ${aside}`, error);
+            return null;
+        }
     }
 
     private write(questId: string): void {
         const file = this.fileFor(questId);
         mkdirSync(dirname(file), { recursive: true });
         const saved = { entries: [...this.entriesOf(questId).values()], quiet: [...this.quietOf(questId)] };
-        writeFileSync(file, `${JSON.stringify(saved, null, 4)}\n`);
+        // Whole or not at all, whenever the server stops and whoever else reads it meanwhile (two checks side by side in one folder)
+        const written = `${file}.${process.pid}.new`;
+        writeFileSync(written, `${JSON.stringify(saved, null, 4)}\n`);
+        renameSync(written, file);
     }
 }
