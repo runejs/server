@@ -1437,6 +1437,25 @@ const BLOCK_WALK_NONE: Record<number, string> = {
     1158: 'Kalphite Queen',
     1159: 'Kalphite Queen',
     1160: 'Kalphite Queen',
+    // One's own cats, of six colours each: nothing is to be kept off its way by one (Lost City has blockwalk=none on the grown ones)
+    761: 'Kitten',
+    762: 'Kitten',
+    763: 'Kitten',
+    764: 'Kitten',
+    765: 'Kitten',
+    766: 'Kitten',
+    768: 'Cat',
+    769: 'Cat',
+    770: 'Cat',
+    771: 'Cat',
+    772: 'Cat',
+    773: 'Cat',
+    774: 'Overgrown cat',
+    775: 'Overgrown cat',
+    776: 'Overgrown cat',
+    777: 'Overgrown cat',
+    778: 'Overgrown cat',
+    779: 'Overgrown cat',
 };
 
 export interface OsrsImportReport {

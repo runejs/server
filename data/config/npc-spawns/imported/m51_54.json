@@ -42,20 +42,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:crate",
-        "spawn_x": 3305,
-        "spawn_y": 3500,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:crate",
-        "spawn_x": 3311,
-        "spawn_y": 3511,
-        "movement_radius": 0,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:johnathon",
         "spawn_x": 3279,
         "spawn_y": 3503,
