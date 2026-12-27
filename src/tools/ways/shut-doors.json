@@ -36,6 +36,9 @@
             14982
         ],
         "The Games Room's upper rooms: whoever has a rank of 1500 in the room's game": [4636, 4637, 11196, 11197],
+        "The shades' catacombs under Mort'ton: a key left by a cremated shade, for whoever Razmire has told of them, and a better one for each door behind (Shades of Mort'ton)": [
+            4107, 4108, 4109, 4132, 4133
+        ],
         "The Warriors' Guild's top floor: whoever brings Kamfreena a hundred tokens, at the second try": [15641, 15644]
     },
     "stays shut": {

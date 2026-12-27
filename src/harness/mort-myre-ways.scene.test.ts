@@ -1,7 +1,7 @@
-import * as config from '@engine/config/config-handler';
 import { SeededRandomSource } from '@engine/util/rng';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
+import { QUEST_ID, Stage } from '@plugins/quests/nature-spirit/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -11,7 +11,7 @@ import { clickObject } from './util/object-user';
 import { type Area, placedIn } from './util/there-and-back';
 
 /**
- * Mort Myre's gate, in and out, and shut by its message once Nature Spirit is on the server and not begun; and the gap in the
+ * Mort Myre's gate, in and out, and shut by its message to whoever has not begun Nature Spirit; and the gap in the
  * bridge to the grotto, over and fallen into, each way.
  */
 const SWAMP: Area = { west: 3430, east: 3450, south: 3325, north: 3465 };
@@ -39,7 +39,11 @@ describe("Mort Myre's ways", () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 82 });
-        scene.placePlayer({ at: { x: 3443, y: 3460 }, skills: { agility: 50, hitpoints: 60 } });
+        scene.placePlayer({
+            at: { x: 3443, y: 3460 },
+            skills: { agility: 50, hitpoints: 60 },
+            quests: { [QUEST_ID]: Stage.started },
+        });
         ({ player, time } = await scene.begin());
         await time.advance(2);
         heard = listen(time);
@@ -63,21 +67,15 @@ describe("Mort Myre's ways", () => {
         expect(heard.splice(0).map(sound => sound.id)).toEqual([GATE_OPENS, GATE_OPENS]);
     });
 
-    it('reads the message on the gate once Nature Spirit is on the server and not begun, and still lets a player out', async () => {
-        const find = jest
-            .spyOn(config, 'findQuest')
-            .mockImplementation(key => (key === 'rs:nature_spirit' ? ({ id: key } as never) : null));
-        try {
-            await from([3444, 3458], 3506, 'open');
-            expect(where()).toEqual([3444, 3458]);
-            expect(await told()).toContain('All persons wishing to enter must see Drezel.');
-            self().interfaceState.closeAllSlots();
-            await from([3444, 3457], 3506, 'open');
-            expect(where()).toEqual([3444, 3458]);
-        } finally {
-            find.mockRestore();
-            self().interfaceState.closeAllSlots();
-        }
+    it('reads the message on the gate to whoever Drezel has not sent, and still lets them out', async () => {
+        self().setQuestProgress(QUEST_ID, Stage.notStarted);
+        await from([3444, 3458], 3506, 'open');
+        expect(where()).toEqual([3444, 3458]);
+        expect(await told()).toContain('All persons wishing to enter must see Drezel.');
+        self().interfaceState.closeAllSlots();
+        await from([3444, 3457], 3506, 'open');
+        expect(where()).toEqual([3444, 3458]);
+        self().interfaceState.closeAllSlots();
     });
 
     it.each([

@@ -58,6 +58,14 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
     // Not among those screenshots: ycZSArj7FPE (26 June 2013, 8:26)
     'rs:lost_city': ['You have completed the Lost City Of Zanaris Quest!', '3 Quest Points', 'Access to Zanaris'],
+    // Kept 5 February 2007
+    'rs:nature_spirit': [
+        'You have completed the Nature Spirit Quest!',
+        '2 Quest Points',
+        '3000 Crafting XP',
+        '2000 Hitpoints XP',
+        '2000 Defence XP',
+    ],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
     // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
     'rs:priest_in_peril': [
@@ -75,6 +83,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
+    // Kept 27 October 2007
+    'rs:shades_of_mortton': ["You have completed the Shades of Mort'ton Quest!", '3 Quest Points', '2000 Crafting XP', '2000 Herblore XP'],
     'rs:shadow_of_the_storm': ['You have completed Shadow of the Storm!', '1 quest point', 'Darklight sword', '10,000 Strength XP'],
     'rs:tai_bwo_wannai_trio': [
         "You have completed the 'Tai Bwo Wannai Trio' Quest!",
@@ -92,6 +102,8 @@ const SCROLLS: { [questId: string]: string[] } = {
         '2 diamonds',
         '2 gold bars',
     ],
+    // UNVERIFIED (CQ-114): Lost City's, after a picture of 8 September 2006 that nobody here has seen; so are its size and jingle
+    'rs:witchs_house': ["You have completed the Witches' House Quest!", '4 Quest Points', '6,325 Hitpoints XP'],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
 };
 
@@ -112,6 +124,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
+    'rs:nature_spirit': 260,
     'rs:pirates_treasure': 260,
     'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
@@ -119,12 +132,14 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:romeo_and_juliet': 200,
     'rs:rune_mysteries': 260,
     'rs:scorpion_catcher': 260,
+    'rs:shades_of_mortton': 260,
     'rs:shadow_of_the_storm': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:tai_bwo_wannai_trio': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
+    'rs:witchs_house': 180,
     'rs:witchs_potion': 400,
 };
 
@@ -153,12 +168,16 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',
+        // UNVERIFIED (CQ-113): nobody has heard it
+        'rs:nature_spirit',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
         'rs:the_golem',
         'rs:the_restless_ghost',
+        // UNVERIFIED (CQ-114): nobody has heard it
+        'rs:witchs_house',
     ],
     'rs:quest_complete_2': [
         'rs:goblin_diplomacy',
@@ -173,6 +192,7 @@ const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_3': [
         'rs:romeo_and_juliet',
         'rs:rune_mysteries',
+        'rs:shades_of_mortton',
         'rs:sheep_shearer',
         'rs:shield_of_arrav',
         'rs:vampire_slayer',

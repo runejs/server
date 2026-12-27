@@ -120,14 +120,6 @@ const openCage: itemInteractionActionHandler = ({ player }) => {
     player.sendMessage("The pigeons don't want to leave");
 };
 
-/** quest_druidspirit.rs2, before Nature Spirit. */
-const fillPouch: itemInteractionActionHandler = async ({ player, itemId }) => {
-    await dialogue([player], [item => [itemId, "You've not been told how to use this item yet."]]);
-};
-const castBloom: itemInteractionActionHandler = ({ player }) => {
-    player.sendMessage('You need to be blessed before you can cast this spell.');
-};
-
 const inInventory = { type: 'item_interaction', widgets: widgets.inventory } as const;
 
 const plugin: ContentPlugin = {
@@ -142,8 +134,6 @@ const plugin: ContentPlugin = {
         { ...inInventory, itemIds: 'rs:panning_tray', options: 'search', handler: searchTray },
         { ...inInventory, itemIds: 'rs:shaman_robe', options: 'search', handler: searchRobe },
         { ...inInventory, itemIds: 'rs:pigeon_cage', options: 'open', handler: openCage },
-        { ...inInventory, itemIds: 'rs:druid_pouch', options: 'fill', handler: fillPouch },
-        { ...inInventory, itemIds: 'rs:silver_sickle_b', options: 'cast-bloom', handler: castBloom },
     ],
 };
 

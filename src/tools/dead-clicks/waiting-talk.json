@@ -501,7 +501,6 @@
         "rs:stanford talk-to"
     ],
     "Murphy in the water by his wreck, for whom Lost City 377 has no talk either": ["rs:murphy:466 talk-to"],
-    "Nature Spirit, which is not built": ["rs:ulizius talk-to"],
     "No source has a word of theirs: Lost City, the OSRS wiki and the recordings are searched": [
         "rs:cheerleader talk-to",
         "rs:guard:3241 talk-to",
@@ -908,7 +907,6 @@
         "rs:toban talk-to",
         "rs:watchtower_wizard talk-to"
     ],
-    "Witch's House, which is not built": ["rs:boy talk-to"],
     "Zogre Flesh Eaters, which is not built": [
         "rs:grish talk-to",
         "rs:grug talk-to",

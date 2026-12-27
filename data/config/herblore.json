@@ -598,6 +598,15 @@
             "message": "You grind down the ashes."
         }
     ],
+    "pours": {
+        "___source": "What comes in doses and is not drunk: poured together and out like a potion (Lost City 289's decant_potion.enum; the 435 has Empty on every one).",
+        "of": [
+            ["rs:olive_oil_4", "rs:olive_oil_3", "rs:olive_oil_2", "rs:olive_oil_1"],
+            ["rs:sacred_oil_4", "rs:sacred_oil_3", "rs:sacred_oil_2", "rs:sacred_oil_1"],
+            ["rs:serum_207_4", "rs:serum_207_3", "rs:serum_207_2", "rs:serum_207_1"],
+            ["rs:serum_208_4", "rs:serum_208_3", "rs:serum_208_2", "rs:serum_208_1"]
+        ]
+    },
     "animations": {
         "mix": 363,
         "grind": 364

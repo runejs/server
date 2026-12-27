@@ -279,7 +279,7 @@ export class Npc extends Actor {
 
     /**
      * Whether the NPC may skip its turn while no player is near (World.worldTick): one of the map's own NPCs, in the
-     * open world (the global instance), doing nothing but wander. Anything else keeps its turn wherever it is: a
+     * open world (the global instance), doing nothing but wander of its own accord. Anything else keeps its turn wherever it is: a
      * scripted NPC (a cast member, a cutscene's actor, one a script placed), one in a private instance, one in a fight
      * or a conversation, one delayed, or one with any other work queued (dying, a respawn, a script waiting on a
      * tick).
@@ -294,6 +294,7 @@ export class Npc extends Actor {
     public get mayPause(): boolean {
         return (
             !this.scripted &&
+            !this.sent &&
             this.instanceId === activeWorld.globalInstance.instanceId &&
             !this.interaction.active &&
             !this.minded &&
@@ -347,6 +348,19 @@ export class Npc extends Actor {
         }
     }
 
+    /** Whether a script has sent it where it is wandering to: it goes there seen or not. */
+    private sent = false;
+
+    /**
+     * Has it wander over to a tile, however far from its home: the game's `npc_walk` on one that goes its own ways. It goes as it
+     * wanders, straight on and held where something is in the way, and may think better of it, so whoever wants it there says so again.
+     */
+    public wanderTowards(tile: Position): void {
+        this.wanderTo = tile.copy();
+        this.sent = true;
+        this.initiateRandomMovement();
+    }
+
     /**
      * Whether it takes its steps: with a player near enough to see them, to spare the map's thousands the rest. In an instance always, where
      * there are few, and one that stood still would be in the others' way: Pest Control's brawlers shut the portals nobody was at.
@@ -354,6 +368,7 @@ export class Npc extends Actor {
     private get wandersNow(): boolean {
         const { instanceId } = this.instance;
         return (
+            this.sent ||
             instanceId !== activeWorld.globalInstance.instanceId ||
             activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, instanceId).length !== 0
         );
@@ -390,6 +405,7 @@ export class Npc extends Actor {
         if (this.wandersNow) {
             if (!this.setsOff && random() < WANDER_CHANCE) {
                 this.wanderTo = this.somewhereToWander();
+                this.sent = false;
             }
             const step = this.wanderTo ? this.pathfinding.naiveStep(this.position, this.wanderTo) : null;
             // If its way is shut after all it chooses anew, when the chance comes
@@ -400,6 +416,7 @@ export class Npc extends Actor {
                 this.walkingQueue.add(step.x, step.y);
             } else if (this.wanderTo?.equals(this.position)) {
                 this.wanderTo = null;
+                this.sent = false;
             }
         }
 

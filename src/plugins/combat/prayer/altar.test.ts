@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { logger } from '@runejs/common';
 import { Filestore, type ObjectConfig } from '@runejs/filestore';
-import { ALTARS, MONASTERY } from './altar.plugin';
+import { ALTARS, MONASTERY, NATURE } from './altar.plugin';
 
 /**
  * Every object on the 435's map that can be prayed at recharges Prayer, or is one that does something else. An object that
@@ -40,7 +40,7 @@ describe('the altars on the map', () => {
 
     it('all answer a prayer', () => {
         expect(placed.size).toBeGreaterThan(15);
-        const listed = [...ALTARS, MONASTERY].map(key => Number(key.replace('rs:object/', '')));
+        const listed = [...ALTARS, MONASTERY, NATURE].map(key => Number(key.replace('rs:object/', '')));
         const dead = [...placed].filter(([id]) => !listed.includes(id) && !OTHERS.includes(id));
         expect(dead).toEqual([]);
         // And none is listed by a number no click can name
