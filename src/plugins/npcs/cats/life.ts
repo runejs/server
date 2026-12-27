@@ -41,7 +41,7 @@ export const beginsAnew = (player: Player): void => {
 
 const PAW = 2663;
 
-/** What the player says of it comes so long after its cry, each of them recorded alike (OSRS 3219, five of its hunger, three of its being lonely). */
+/** What the player says of it comes so long after its cry, recorded alike each time (OSRS 3219: twice of its hunger, three times of its being lonely). */
 const SAID_AFTER = { hungry: 2, lonely: 3 };
 const says = (npc: Npc, words: string, movement?: number): void => {
     npc.say(words);
