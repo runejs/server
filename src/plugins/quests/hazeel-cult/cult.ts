@@ -208,12 +208,15 @@ const goesInTime = async (hazeel: Npc): Promise<void> => {
 
 /** Lord Hazeel out of his coffin. Once he has risen the quest is done, however the talk with him ends; whoever leaves is paid all the same. */
 const hazeelRises = async (player: Player): Promise<void> => {
-    const isDone = evenIfTheyLeave(player, () => {
+    const hazeel = await activeWorld.spawnNpc(HAZEEL, COFFIN.copy(), 'SOUTH', 0, player.instance, { respawn: false });
+    const isOver = evenIfTheyLeave(player, () => {
+        if (hazeel.exists) {
+            hazeel.despawn();
+        }
         if (stageOf(player) === Stage.gaveOrFound && player.removeFirstItem(SCROLL) !== -1) {
             goesFrom(player, Stage.gaveOrFound, 'complete');
         }
     });
-    const hazeel = await activeWorld.spawnNpc(HAZEEL, COFFIN.copy(), 'SOUTH', 0, player.instance, { respawn: false });
     void goesInTime(hazeel);
     hazeel.playAnimation(HAZEEL_RISES);
     try {
@@ -227,10 +230,7 @@ const hazeelRises = async (player: Player): Promise<void> => {
     } catch {
         // Gone from the world: paid by the leaving
     } finally {
-        if (hazeel.exists) {
-            hazeel.despawn();
-        }
-        isDone();
+        isOver();
     }
 };
 
