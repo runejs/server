@@ -221,5 +221,6 @@ const says = (player: Player): DialogueTree => {
 };
 
 export const talkToDunstan: npcInteractionActionHandler = async ({ player, npc }) => {
-    await dialogue([player, { npc, key: 'dunstan' }], says(player));
+    // He is the mender too, of whom the talk about repairs speaks
+    await dialogue([player, { npc, key: 'dunstan' }, { npc, key: 'mender' }], says(player));
 };

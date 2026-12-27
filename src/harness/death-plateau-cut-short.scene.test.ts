@@ -39,6 +39,7 @@ describe('Death Plateau, cut short', () => {
     const BY_DENULTH = new Position(2896, 3529, 0);
     const BY_TENZING = new Position(2821, 3555, 0);
     const BY_STONES = new Position(2893, 3563, 0);
+    const BY_DUNSTAN = new Position(2920, 3573, 0);
     const BY_SIGN = new Position(2840, 3594, 0);
     const STAKE = 40;
     const PACK_TAB = 3;
@@ -265,6 +266,16 @@ describe('Death Plateau, cut short', () => {
             await put(new Position(2894, 3569, 0));
             await hero.clicks('Open', isObject(DOOR));
             await until(() => hero.player.position.y < 3567);
+        },
+        PLAY,
+    );
+
+    it(
+        'has Dunstan answer whoever asks him to mend their things',
+        async () => {
+            set(Stage.notStarted);
+            await put(BY_DUNSTAN);
+            expect(await speaksTo('Dunstan', ['Can you repair my items for me?'])).toContain("Of course I'll repair it");
         },
         PLAY,
     );

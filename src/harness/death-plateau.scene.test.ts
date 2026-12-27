@@ -18,6 +18,8 @@ import { Walker } from './util/walker/walker';
 describe('Death Plateau', () => {
     const PLAY = 900_000;
     const BY_DENULTH = [2896, 3529] as const;
+    /** Between his gate, which has to be opened, and his door. */
+    const IN_TENZINGS_GARDEN = [2824, 3555] as const;
     const BY_CASTLE_STAIRS = [2897, 3565] as const;
     const HAROLDS_DOOR = { x: 2906, y: 3543 };
     const DICE_STAKE = 500;
@@ -256,7 +258,7 @@ describe('Death Plateau', () => {
             expect(await at()).toEqual([Stage.unlockedDoor, WayUp.heardOfSherpa, 70, 1]);
             await walker.go(2269, 4753, 1);
             await walker.use('Cave Exit', 'Exit');
-            await walker.go(2824, 3555, 1);
+            await walker.go(...IN_TENZINGS_GARDEN);
             const knocked = said(await walker.use('Door', 'Open', { near: { x: 2822, y: 3555 }, quiet: 5 }));
             expect(knocked).toContain('No milk today! Thank you!');
             expect(knocked).toContain("Oh...OK. You'd better come in then.");
@@ -301,7 +303,7 @@ describe('Death Plateau', () => {
     it(
         'brings Tenzing his winter, and walks the secret way to its end',
         async () => {
-            await walker.go(2824, 3555, 1);
+            await walker.go(...IN_TENZINGS_GARDEN);
             await walker.use('Door', 'Open', { near: { x: 2822, y: 3555 }, quiet: 5 });
             const mapped = said(await walker.talk('Tenzing'));
             expect(mapped).toContain("I'm now ready for the winter!");
