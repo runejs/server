@@ -13742,7 +13742,7 @@
         "combat": {
             "sounds": {
                 "attack": 1316,
-                "defend": 24,
+                "defend": 504,
                 "death": 502
             }
         }

@@ -6342,7 +6342,7 @@
             "retreat_hitpoints": 6,
             "sounds": {
                 "attack": 369,
-                "defend": 371,
+                "defend": 657,
                 "death": 370
             }
         },
@@ -6593,7 +6593,7 @@
             "undead": true,
             "sounds": {
                 "attack": 776,
-                "defend": 774,
+                "defend": 779,
                 "death": 777
             }
         },
@@ -10631,7 +10631,7 @@
             "max_range": 5,
             "sounds": {
                 "attack": 662,
-                "defend": 665,
+                "defend": 664,
                 "death": 663
             }
         },
@@ -11097,7 +11097,7 @@
             "aggression_radius": 2,
             "sounds": {
                 "attack": 369,
-                "defend": 371,
+                "defend": 657,
                 "death": 370
             }
         },

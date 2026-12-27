@@ -36958,7 +36958,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 369,
-                "defend": 371,
+                "defend": 657,
                 "death": 370
             }
         },
@@ -36969,8 +36969,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
-        "___unverified": "UNVERIFIED (MT-61): its block's sound is the grown ones', recorded in OSRS (1875). A recording, or a film with the game's sound, of somebody fighting one would settle it"
+        "drop_source": "OSRS wiki \"Unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:black_unicorn_foal": {
         "cache": {
@@ -37019,7 +37018,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 369,
-                "defend": 371,
+                "defend": 657,
                 "death": 370
             }
         },
@@ -37030,8 +37029,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Black unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
-        "___unverified": "UNVERIFIED (MT-61): its block's sound is the grown ones', recorded in OSRS (1875). A recording, or a film with the game's sound, of somebody fighting one would settle it"
+        "drop_source": "OSRS wiki \"Black unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:wolf:1330": {
         "cache": {
