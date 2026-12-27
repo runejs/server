@@ -21,6 +21,7 @@ const ARENA_WAY = 'the next piece of the way across, and the last or the fall af
 const MAZE_OUT = 'putOut (maze-run.ts), whatever has them thrown out';
 const CUTSCENE = "a cutscene's actor, who goes with it";
 const STANCE = 'not played: a stance, taken back at the end of the ride';
+const THE_RAISED_FALL = "none: one of Malignius's dead falls, and is gone in smoke three ticks on";
 const UP_FROM_THE_BOARD = 'the match (standUp), however it ends: won, drawn, resigned, the window closed, carried off';
 const NOT_ON_A_PLAYER = 'an NPC or an object plays it';
 
@@ -45,6 +46,7 @@ const ENDS: Record<string, Record<number, string>> = {
         1122: ARENA_WAY,
         1123: MAZE_OUT,
     },
+    'plugins/npcs/port-sarim/malignius/necromancy.ts': { 836: THE_RAISED_FALL },
     'plugins/npcs/draynor/bank-robbery/market-fight.ts': { 836: CUTSCENE },
     'plugins/npcs/draynor/bank-robbery/tape.ts': { 836: CUTSCENE, 1816: CUTSCENE },
     'plugins/objects/levers/lever-teleport.ts': { 714: ENDED_AS_THEY_LAND },
@@ -102,6 +104,7 @@ const ENDS_OF_MONSTERS: Record<string, Record<number, string>> = {
     'plugins/items/wind-up-toys.plugin.ts': { 3714: 'none: the toy has fallen over, and lies there until it goes' },
     'plugins/minigames/pest-control/creatures.ts': { 3888: 'none: a splatter bursts, and is dead' },
     'plugins/npcs/draynor/bank-robbery/tape.ts': { 156: 'no movement: a tick of the tape' },
+    'plugins/npcs/port-sarim/malignius/necromancy.ts': { 126: THE_RAISED_FALL, 263: THE_RAISED_FALL, 302: THE_RAISED_FALL },
     'plugins/quests/haunted-mine/dayth.ts': {
         1438: 'as recorded (OSRS 1768, t5979 to t5983): his first call comes over it, and is hidden there too',
         1439: 'the fading in: he has no blow while he is gone, and what he calls goes on without him',
