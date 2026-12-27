@@ -220,7 +220,8 @@ describe('Death Plateau', () => {
     it(
         'lays the stone balls as it says, and the door gives; behind it an archer has waited since last night',
         async () => {
-            await walker.go(2893, 3563, 2);
+            // Between the stones and the low wall to the west of them
+            await walker.go(2893, 3563);
             for (const ball of Object.keys(ORDER)) {
                 await walker.take(ball);
             }

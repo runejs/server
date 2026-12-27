@@ -162,9 +162,11 @@ describe('Death Plateau, cut short', () => {
     it(
         'pays by the dice, sober, and no coin comes or goes between the two of them',
         async () => {
-            await atHisTable({ haroldsMoney: 1000 });
+            // Enough on either side for a long run of luck
+            await atHisTable({ haroldsMoney: 5000 });
+            carries([COINS, 5000]);
             const outcomes = new Set<string>();
-            for (let game = 0; game < 12 && outcomes.size < 2; game++) {
+            for (let game = 0; game < 60 && outcomes.size < 2; game++) {
                 const before = held(COINS);
                 await sitsDown();
                 await until(async () => (await line()) === 'Your roll...');
@@ -175,7 +177,7 @@ describe('Death Plateau, cut short', () => {
                 await until(async () => (await new Conversation(hero.channel, time).text()).length > 0);
                 await new Conversation(hero.channel, time).through([]);
                 expect(held(COINS) - before).toBe(verdict === 'You win!' ? STAKE : -STAKE);
-                expect(held(COINS) + haroldsMoney(hero.player)).toBe(1200);
+                expect(held(COINS) + haroldsMoney(hero.player)).toBe(10_000);
                 outcomes.add(verdict);
             }
             expect([...outcomes].sort()).toEqual(['You lose!', 'You win!']);
