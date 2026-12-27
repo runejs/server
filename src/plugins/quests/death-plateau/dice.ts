@@ -78,7 +78,7 @@ const laysTable = (player: Player, stake: number): void => {
     PILES.forEach(varp => outgoingPackets.updateClientConfig(varp, pileOf(stake)));
     says(player, 'Harold rolls...');
     [...HAROLDS_DICE, ...PLAYERS_DICE].forEach(die => outgoingPackets.playWidgetAnimation(TABLE, die, AT_REST));
-    player.modifyWidget(TABLE, { childId: PLAYERS_NAME, text: player.username });
+    player.modifyWidget(TABLE, { childId: PLAYERS_NAME, text: player.displayName });
     STAKES.forEach(childId => player.modifyWidget(TABLE, { childId, text: `${stake}` }));
     shows(player, 'roll', false);
     shows(player, 'continue', false);
