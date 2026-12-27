@@ -189,8 +189,12 @@ export const walkThroughDoubleDoor = async (
     entering: boolean,
     sound: CacheRef = soundIds.openDoor,
 ): Promise<void> => {
-    const left = door.objectId === leaves.left;
     const [cx, cy] = doorCloseOffset(door);
+    // Where both are the same object the left one is the one with the other beside it
+    const left =
+        leaves.left === leaves.right
+            ? !!activeWorld.findObjectAtLocation(player, leaves.right, new Position(door.x + cx, door.y + cy, door.level)).object
+            : door.objectId === leaves.left;
     const otherAt = new Position(door.x + (left ? cx : -cx), door.y + (left ? cy : -cy), door.level);
     const otherId = left ? leaves.right : leaves.left;
     const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
