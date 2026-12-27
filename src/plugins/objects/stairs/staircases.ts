@@ -35,6 +35,8 @@ export const STAIRCASES: Staircase[] = [
     // The same in Lost City 377, on the same tiles
     { id: 1730, at: [2906, 3469, 0], to: [2906, 3472, 1], where: "the Witch's House - level 0" },
     { id: 1731, at: [2906, 3470, 1], to: [2906, 3468, 0], where: "the Witch's House - level 1" },
+    { id: 1730, at: [2768, 4682, 1], to: [2768, 4685, 2], where: 'Grail castle, the other - level 1' },
+    { id: 1731, at: [2768, 4683, 2], to: [2768, 4681, 1], where: 'Grail castle, the other - level 2' },
     // The Mage Training Arena's two: the western one recorded (OSRS 1757 t16788 and t16845), the eastern the Shortest Path data's
     { id: 10775, at: [3357, 3306, 0], to: [3357, 3307, 1], where: 'the Mage Training Arena, west - level 0' },
     { id: 10776, at: [3357, 3306, 1], to: [3360, 3306, 0], where: 'the Mage Training Arena, west - level 1' },

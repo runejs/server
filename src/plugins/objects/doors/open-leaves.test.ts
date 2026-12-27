@@ -232,6 +232,9 @@ const OTHERWISE = new Map<string, string>([
         `${door} 4110`,
         "the cache has one open leaf for the shades' catacombs (shadelair_doorinac), which is their bronze door's",
     ]),
+    // UNVERIFIED (CQ-114): these two, which no film here shows open
+    ['2865 1562', `the shock gates have no open leaf of their own; Lost City 377 has the plain gate's`],
+    ['2866 1563', `the shock gates have no open leaf of their own; Lost City 377 has the plain gate's`],
     ['3783 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
     ['3786 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
 ]);

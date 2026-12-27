@@ -47,14 +47,15 @@ export default {
             varps: ballVarps,
             onComplete: {
                 /**
-                 * UNVERIFIED (CQ-114): the title and the line, which Lost City has after a picture of 8 September 2006 (runeweb.net), and the size:
-                 * nobody here has seen it. The picture would settle them.
+                 * UNVERIFIED (CQ-114): the title and the line, which Lost City has after a picture of 8 September 2006 (runeweb.net), the size and the
+                 * jingle: nobody here has seen it or heard it. The picture would settle them.
                  */
                 questCompleteWidget: {
                     title: "You have completed the Witches' House Quest!",
                     rewardText: ['6,325 Hitpoints XP'],
                     itemId: gameId(BALL),
                     modelZoom: 180,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
                     player.skills.addExp('hitpoints', 6325);

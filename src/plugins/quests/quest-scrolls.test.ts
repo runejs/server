@@ -92,6 +92,8 @@ const SCROLLS: { [questId: string]: string[] } = {
         '2 diamonds',
         '2 gold bars',
     ],
+    // UNVERIFIED (CQ-114): Lost City's, after a picture of 8 September 2006 that nobody here has seen; so are its size and jingle
+    'rs:witchs_house': ["You have completed the Witches' House Quest!", '4 Quest Points', '6,325 Hitpoints XP'],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
 };
 
@@ -127,6 +129,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:tai_bwo_wannai_trio': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
+    'rs:witchs_house': 180,
     'rs:witchs_potion': 400,
 };
 
@@ -159,8 +162,9 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shadow_of_the_storm',
         'rs:the_golem',
         'rs:the_restless_ghost',
-        // UNVERIFIED (CQ-113): nobody has heard it
+        // UNVERIFIED (CQ-113, CQ-114): nobody has heard these two
         'rs:nature_spirit',
+        'rs:witchs_house',
     ],
     'rs:quest_complete_2': [
         'rs:goblin_diplomacy',
