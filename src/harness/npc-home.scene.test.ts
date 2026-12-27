@@ -1,5 +1,6 @@
 import { findNpc } from '@engine/config/config-handler';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
+import * as rng from '@engine/util/rng';
 import { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { startCombat } from '@plugins/combat/core/combat-loop';
@@ -83,5 +84,21 @@ describe('an NPC with no wander radius, after a fight', () => {
     it('leaves one a script placed where it let go', () => {
         expect(scriptedGoblinLetGoAt).not.toEqual({ x: SPAWN.x, y: SPAWN.y });
         expect(scriptedGoblinAfter).toEqual(scriptedGoblinLetGoAt);
+    });
+
+    it('sets off the way it was sent, though the chance to choose anew comes before its first step', async () => {
+        const goblin = await scene.world.spawnNpc('rs:goblin', SPAWN.copy(), 'NORTH', 3, null, { respawn: false });
+        await time.advance(1);
+        goblin.teleport(SPAWN.copy());
+        const dice = jest.spyOn(rng, 'random').mockReturnValue(1);
+        goblin.wanderOff();
+        // The lowest roll of all: it would choose the opposite corner
+        dice.mockReturnValue(0);
+        for (let tick = 0; tick < 5 && goblin.position.equals(SPAWN); tick++) {
+            await time.advance(1);
+        }
+        dice.mockRestore();
+        expect([goblin.position.x, goblin.position.y]).toEqual([SPAWN.x + 1, SPAWN.y + 1]);
+        goblin.despawn();
     });
 });
