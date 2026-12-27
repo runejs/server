@@ -1,13 +1,12 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import type { SpawnedItemInteractionAction } from '@engine/action/pipe/spawned-item-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
-import { handler as picksUp } from '@plugins/items/pickup-item.plugin';
+import type { PickupRule } from '@plugins/items/item-rules';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
 import { clearsShed, guardsBall } from './experiment';
@@ -57,16 +56,17 @@ export const unlocksShed = async ({ player, object }: ItemOnObjectAction): Promi
     await walkThroughDoor(player, object, LEAF, onDoorAxis(player, object));
 };
 
-export const reachesForBall = async (action: SpawnedItemInteractionAction): Promise<void> => {
-    const { player } = action;
-    if (isDone(player)) {
-        player.sendMessage('Another ball! The witch must have found another one. You decide to leave this one');
-        player.sendMessage('here.');
-    } else if (stageOf(player) < Stage.beatExperiment) {
-        await guardsBall(player);
-    } else if (player.inventory.has(BALL)) {
-        player.sendMessage('You already have the boys ball...');
-    } else {
-        await picksUp(action);
+/** The ball is for whoever has killed what guards it, one at a time. */
+export const guardsTheBall: PickupRule = (player, itemId) => {
+    if (itemId !== gameId(BALL)) {
+        return undefined;
     }
+    if (isDone(player)) {
+        return ['Another ball! The witch must have found another one. You decide to leave this one', 'here.'];
+    }
+    if (stageOf(player) < Stage.beatExperiment) {
+        void guardsBall(player);
+        return [];
+    }
+    return player.inventory.has(BALL) ? ['You already have the boys ball...'] : undefined;
 };

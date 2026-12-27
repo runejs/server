@@ -2,10 +2,10 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
-import { setDropRule } from '@plugins/items/item-rules';
+import { setDropRule, setPickupRule } from '@plugins/items/item-rules';
 import { talkToBoy } from './boy';
 import { FORMS, LAST_FORM, changesForm, isKilled } from './experiment';
-import { FOUNTAIN, SHED_DOOR, reachesForBall, searchesFountain, triesShedDoor, unlocksShed } from './garden';
+import { FOUNTAIN, SHED_DOOR, guardsTheBall, searchesFountain, triesShedDoor, unlocksShed } from './garden';
 import {
     BACK_DOOR,
     CUPBOARD,
@@ -30,6 +30,7 @@ import { keepsWatch } from './nora';
 import { BALL, CHEESE, DIARY, DOOR_KEY, MAGNET, MOUSE, NORA, QUEST_ID, SHED_KEY, ballVarps } from './stages';
 
 setDropRule('witchs-house cheese', cheeseFalls);
+setPickupRule('witchs-house ball', guardsTheBall);
 
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
 const clicked = { type: 'object_interaction', walkTo: true } as const;
@@ -87,7 +88,6 @@ export default {
         { ...clicked, objectIds: object(FOUNTAIN), options: 'check', handler: searchesFountain },
         { ...clicked, objectIds: object(SHED_DOOR), options: 'open', handler: triesShedDoor },
         { type: 'item_on_object', objectIds: object(SHED_DOOR), itemIds: SHED_KEY, walkTo: true, handler: unlocksShed },
-        { type: 'spawned_item_interaction', itemIds: BALL, options: 'pick-up', walkTo: true, handler: reachesForBall },
         { type: 'npc_defeat', npcs: FORMS.slice(0, 3), handler: changesForm },
         { type: 'npc_death', npcs: LAST_FORM, handler: isKilled },
     ],
