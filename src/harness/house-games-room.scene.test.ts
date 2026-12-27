@@ -1,5 +1,4 @@
 import { gameId } from '@engine/config/item-keys';
-import { dealDamage } from '@plugins/combat/core/hits';
 import { FORMS, WORDS } from '@plugins/skills/construction/hangman';
 import { homeOf } from '@plugins/skills/construction/home';
 import type { OwnedHouse } from '@plugins/skills/construction/owned-house';
@@ -48,8 +47,9 @@ describe("a house's games room", () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2565 });
-        scene.placePlayer({ at: { x: 2953, y: 3224 } });
-        scene.placeSecondPlayer({ at: { x: 2954, y: 3224 } });
+        const skills = { attack: 80, strength: 80 };
+        scene.placePlayer({ at: { x: 2953, y: 3224 }, skills });
+        scene.placeSecondPlayer({ at: { x: 2954, y: 3224 }, skills });
         const begun = await scene.begin();
         player = begun.player;
         friend = begun.second!;
@@ -203,12 +203,12 @@ describe("a house's games room", () => {
     });
 
     it('has a stone struck in turns too, with a sound of its own for a blow out of turn', async () => {
-        await host.settle([{ kind: 'games_room', ...ROOM, turn: 0, pieces: { stone: 'marble_attack_stone' } }]);
+        await host.settle([{ kind: 'games_room', ...ROOM, turn: 0, pieces: { stone: 'clay_attack_stone' } }]);
         void visit(guest.self, homeOf(host.self)!, () => true);
         await time.advance(4);
         await host.standIn(ROOM, { x: 3, y: 4 });
         await guest.standIn(ROOM, { x: 4, y: 5 });
-        await host.use(13394, 'Set-up');
+        await host.use(13393, 'Set-up');
         await host.until(async () => (await host.chat()).includes('You activate the stone.'), 8);
         const hit = async (who: AtHome): Promise<void> => {
             const stone = (await channelOf(who).look(15)).entities.find(({ type, name }) => type === 'npc' && name === 'Combat stone')!;
@@ -219,15 +219,19 @@ describe("a house's games room", () => {
         await hit(guest);
         expect((await guest.hears(() => hit(guest))).filter(({ id }) => id === 990)).toHaveLength(1);
         expect(await guest.chat()).toContain("You've just had your turn.");
-        // The last blow of it, which the other reads of
-        const stone = scene.world.npcList.find(
-            each => each?.exists && each.name === 'Combat stone' && each.instance === host.self.instance,
-        )!;
-        dealDamage(stone, { source: host.self, damage: 200, attackType: 'crush', atOnce: true });
-        await time.advance(1);
-        expect(await host.chat()).toContain('You shatter the stone!');
-        expect(await guest.chat()).toContain(`${host.self.displayName} has shattered the stone!`);
-        expect(await guest.chat()).not.toContain('You shatter the stone!');
+        // Till it shatters: the other reads whose blow it was
+        const shattered = async (who: AtHome): Promise<boolean> => (await who.chat()).includes('You shatter the stone!');
+        let [striker, other] = [host, guest];
+        for (let blows = 0; blows < 60; blows++) {
+            await hit(striker);
+            if (await shattered(striker)) {
+                break;
+            }
+            [striker, other] = [other, striker];
+        }
+        expect(await shattered(striker)).toBe(true);
+        expect(await other.chat()).toContain(`${striker.self.displayName} has shattered the stone!`);
+        expect(await shattered(other)).toBe(false);
     });
 
     it('has ten hoops for each of them, thrown from where they stand, and a board of who scores what', async () => {

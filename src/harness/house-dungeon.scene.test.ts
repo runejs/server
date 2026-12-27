@@ -164,7 +164,8 @@ describe('the dungeon under a house', () => {
         const basement = 'If you remove this room you may be unable to access the basement from the ground floor.';
         await declines(Id.trapdoor.open, 'Remove-room', basement, 'Remove the oubliette?');
         expect(below('oubliette').pieces.ladder).toBe('oak_ladder');
-        await goDown();
+        // It stands open still
+        await home.use(Id.trapdoor.open, 'Go-down');
         await home.until(() => plane() === GROUND_PLANE - 1);
         await time.advance(2);
         await declines(

@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
+import { takeItems } from '@plugins/travel/fare';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -55,7 +56,10 @@ describe("a house's kitchen", () => {
         await home.use(13567, 'Search');
         await home.choose('Pot of Flour');
         expect(home.held('rs:pot_of_flour')).toBe(1);
-        expect((await home.chat()).filter(line => line.startsWith('You take'))).toEqual(['You take some flour.']);
+        await home.says('You take some flour.');
+        // Of the tea leaves nothing was said
+        expect((await home.chat()).filter(line => line.startsWith('You take'))).toHaveLength(1);
+        takeItems(home.self, gameId('rs:pot_of_flour'), 1);
         expect(
             ['rs:kettle', 'rs:teapot:7714', 'rs:porcelain_cup:7732', 'rs:beer_glass:7742', 'rs:pie_dish', 'rs:tea_leaves'].map(key =>
                 home.held(key),

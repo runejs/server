@@ -45,7 +45,7 @@ describe("a house's garden", () => {
         const shows = jest.spyOn(home.self, 'playGraphics');
         const heard = await home.hears(async () => {
             await home.use(PLACE, 'Build');
-            await home.pick(396, 0);
+            await home.pick(394, 0);
             await home.until(async () => (await home.see(PLANT)).length > 0);
         });
         expect(heard).toEqual([{ id: SPLASH, delay: 0 }]);
