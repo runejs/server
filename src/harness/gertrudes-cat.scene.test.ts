@@ -193,14 +193,18 @@ describe("Gertrude's Cat", () => {
         async () => {
             await walker.climb('Climb-up', { x: 3310, y: 3509 });
             const ladder = { x: 3310, y: 3509 };
+            // From where she lives, four tiles off: she strolls about, up to the ladder too
+            scene.world.findNpcsByKey(FLUFFS)[0].teleport(new Position(3306, 3512, 1));
             follows('rs:kitten', ladder);
             follows(FLUFFS, ladder);
             expect(await said(walker.useOn(KITTEN, "Gertrude's cat", 'npc', { quiet: 18 }))).toContain(
                 'Fluffs has run off home with her offspring.',
             );
             expect([await stage(), walker.count(KITTEN)]).toEqual([5, 0]);
-            // Both have run for the ladder before they are gone
-            expect([nearer('rs:kitten'), nearer(FLUFFS)].filter(tiles => tiles < 1)).toEqual([]);
+            // Both have run for the ladder before they are gone, but for one who stood beside it already
+            const runners = ['rs:kitten', FLUFFS].map(npc => ({ npc, first: watched.get(npc)!.first, nearer: nearer(npc) }));
+            expect(runners.filter(({ first, nearer: tiles }) => tiles < 1 && first !== 1)).toEqual([]);
+            expect(runners.some(({ nearer: tiles }) => tiles >= 1)).toBe(true);
             expect(scene.world.findNearbyNpcs(walker.me.position, 21).filter(({ key }) => key === 'rs:kitten')).toEqual([]);
         },
         PLAY,
