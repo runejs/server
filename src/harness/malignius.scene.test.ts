@@ -137,7 +137,10 @@ describe('Malignius Mortifer', () => {
         const lines = await conversation.through(['Where can I get clothes like those?']);
         // The box is shut with the spell, and the mushroom's own comes two ticks on
         await conversation.until('MMMmmph!');
-        await time.advance(14);
+        // Tick by tick: what comes in one advance is all put down to its last
+        for (let tick = 0; tick < 14; tick++) {
+            await time.advance(1);
+        }
         time.advance = advance;
         expect(lines.join(' ')).toContain('stop bothering me?');
         expect(unseen.mock.calls).toEqual([[true], [false]]);

@@ -30,10 +30,8 @@ export const turnsIntoMushroom = (player: Player, npc: Npc): Promise<void> =>
         try {
             changes(true);
             instance.spawnGameObject(mushroom);
-            // Counted from the change: the box takes ticks of its own to come
-            const over = activeWorld.ticks(STAYS_FOR);
             await dialogue([player], [player => [Mood.neutral, `MMMmmph!`]], { held: true });
-            await over;
+            await activeWorld.ticks(STAYS_FOR);
         } finally {
             instance.despawnGameObject(mushroom);
             changes(false);
