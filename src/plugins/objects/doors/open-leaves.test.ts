@@ -52,8 +52,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2060, 2061],
         [2526, 2527],
         [37, 1541],
-        [3391, 3393],
-        [3390, 3392],
         [2184, 1532],
         [2706, 1532],
         [1586, 1588],
@@ -102,6 +100,10 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'quests/druidic-ritual/prison-doors.ts': [
         [2144, 1546],
         [2143, 1541],
+    ],
+    'quests/elemental-workshop/way-in.ts': [
+        [3391, 3393],
+        [3390, 3392],
     ],
     'quests/ernest-the-chicken/manor.ts': [
         [134, 11446],
