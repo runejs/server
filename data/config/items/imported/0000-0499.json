@@ -971,6 +971,11 @@
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
+            "requirements": {
+                "skills": {
+                    "ranged": 40
+                }
+            },
             "offensive_bonuses": {
                 "stab": 0,
                 "slash": 0,
@@ -993,7 +998,11 @@
             }
         },
         "metadata": {
-            "wikiId": "Ice_arrows"
+            "wikiId": "Ice_arrows",
+            "projectile": {
+                "launch": 25,
+                "travel": 16
+            }
         }
     },
     "rs:ice_arrows:stack_4": {

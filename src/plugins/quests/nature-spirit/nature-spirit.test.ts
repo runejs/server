@@ -88,10 +88,10 @@ describe('Nature Spirit', () => {
     it('lets nobody strike a ghast who has not filled a pouch', () => {
         const ghast = { key: 'rs:ghast:1053' } as Npc;
         const refusal = 'You need to make your own druid pouch to attack Ghasts.';
-        expect(mayStrikeGhast(playerAt(Stage.pickedWithSickle).player, ghast, 'other')).toBe(refusal);
-        expect(mayStrikeGhast(playerAt(Stage.pickedWithSickle).player, ghast, 'magic')).toBe(refusal);
-        expect(mayStrikeGhast(playerAt(Stage.filledPouch).player, ghast, 'other')).toBeUndefined();
-        expect(mayStrikeGhast(playerAt('complete').player, ghast, 'other')).toBeUndefined();
-        expect(mayStrikeGhast(playerAt(0).player, { key: 'rs:goblin' } as Npc, 'other')).toBeUndefined();
+        expect(mayStrikeGhast(playerAt(Stage.pickedWithSickle).player, ghast, 'other', 'click')).toBe(refusal);
+        expect(mayStrikeGhast(playerAt(Stage.pickedWithSickle).player, ghast, 'magic', 'click')).toBe(refusal);
+        expect(mayStrikeGhast(playerAt(Stage.filledPouch).player, ghast, 'other', 'click')).toBeUndefined();
+        expect(mayStrikeGhast(playerAt('complete').player, ghast, 'other', 'click')).toBeUndefined();
+        expect(mayStrikeGhast(playerAt(0).player, { key: 'rs:goblin' } as Npc, 'other', 'click')).toBeUndefined();
     });
 });

@@ -44,7 +44,7 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     }
     const own = playerStrategy(player);
     if (
-        attackRefused(player, attacker, isAutocasting(player) ? 'magic' : 'other', true) ||
+        attackRefused(player, attacker, isAutocasting(player) ? 'magic' : 'other', 'unasked') ||
         !canAttackPlayer(player, attacker, own.means, true)
     ) {
         return;

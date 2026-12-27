@@ -25,7 +25,7 @@ export const wieldsRequiredWeapon = (player: Player, requirement: NpcWeaponRequi
  * no rule keeps the player from attacking (a rock crab still a rock, the mole as it digs).
  */
 export const isStruckBeside = (player: Player, npc: Npc, means: AttackMeans): boolean =>
-    !isDying(npc) && npcDetailsOf(npc)?.combat !== undefined && !attackRefused(player, npc, means, true);
+    !isDying(npc) && npcDetailsOf(npc)?.combat !== undefined && !attackRefused(player, npc, means, 'unasked');
 
 /**
  * How near a player is, in tiles to the monster's edge, as they are told that it is not theirs to fight. Recorded in OSRS: 179 clicks from
