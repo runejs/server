@@ -13,6 +13,28 @@
         "in": "src/plugins/items/teleports/teleport-jewellery.plugin.ts",
         "at": [[3087, 3496, 0], [2918, 3176, 0], [3105, 3251, 0], [3293, 3163, 0], [3315, 3235, 0], [2441, 3090, 0], [2207, 4940, 0]]
     },
+    "The Pharaoh's sceptre, to its three pyramids": {
+        "in": "src/plugins/items/teleports/teleport-jewellery.plugin.ts",
+        "at": [[1936, 4427, 3], [3341, 2827, 0], [3232, 2896, 0]]
+    },
+    "The four tombs of Pyramid Plunder, behind the doors outside, and its eight chambers": {
+        "in": "src/plugins/minigames/pyramid-plunder",
+        "from": [[3288, 2801, 0]],
+        "at": [
+            [1934, 4420, 3],
+            [1968, 4450, 3],
+            [1934, 4450, 2],
+            [1968, 4420, 2],
+            [1927, 4477, 0],
+            [1954, 4477, 0],
+            [1977, 4471, 0],
+            [1927, 4453, 0],
+            [1965, 4444, 0],
+            [1927, 4424, 0],
+            [1943, 4421, 0],
+            [1974, 4420, 0]
+        ]
+    },
     "Canoes, from any station": {
         "in": "src/plugins/skills/woodcutting/canoes/canoes.constants.ts",
         "from": [[3241, 3235, 0], [3200, 3341, 0], [3110, 3409, 0], [3130, 3508, 0]],

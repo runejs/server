@@ -30,6 +30,8 @@ const TOMBS_WAY_OUT = 'rs:object/16459';
 const CHEST = 'rs:object/16537';
 const SARCOPHAGUS = 'rs:object/16547';
 
+/** To a quest that speaks through them. */
+const GIVES_WAY = { priority: -20, mayPass: true };
 const PLUNDER = TREASURES.map(key => gameId(key));
 const SCEPTRE_IDS = ANY_SCEPTRE.map(key => gameId(key));
 
@@ -47,10 +49,10 @@ export default {
     pluginId: 'rs:pyramid_plunder',
     hooks: [
         { type: 'object_interaction', objectIds: OUTER_DOORS, options: ['search', 'enter'], walkTo: true, handler: searchesDoor },
-        { type: 'npc_interaction', npcs: MUMMY, options: 'talk-to', walkTo: true, handler: talksToMummy },
+        { type: 'npc_interaction', npcs: MUMMY, options: 'talk-to', walkTo: true, ...GIVES_WAY, handler: talksToMummy },
         { type: 'npc_interaction', npcs: MUMMY, options: 'start-minigame', walkTo: true, handler: startsAtOnce },
         { type: 'item_on_npc', npcs: MUMMY, itemIds: SCEPTRE_IDS, walkTo: true, handler: sceptreOnMummy },
-        { type: 'npc_interaction', npcs: TARIK, options: 'talk-to', walkTo: true, handler: talksToTarik },
+        { type: 'npc_interaction', npcs: TARIK, options: 'talk-to', walkTo: true, ...GIVES_WAY, handler: talksToTarik },
         { type: 'item_on_npc', npcs: TARIK, itemIds: PLUNDER, walkTo: true, handler: treasureOnTarik },
         { type: 'item_on_npc', npcs: TARIK, itemIds: SCEPTRE_IDS, walkTo: true, handler: sceptreOnTarik },
         { type: 'item_on_npc', npcs: SIMON, itemIds: PLUNDER, walkTo: true, handler: treasureOnSimon },

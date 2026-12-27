@@ -55,7 +55,16 @@
     "Hazeel Cult, which is not built": ["2852 enter"],
     "Heroes' Quest, which is not built": ["2629 push"],
     "Horror from the Deep, which is not built": ["4383 climb"],
-    "Icthlarin's Little Helper, which is not built": ["6581 enter", "6588 open", "6589 open", "6615 open", "6621 enter"],
+    "Icthlarin's Little Helper, which is not built": [
+        "6581 enter",
+        "6588 open",
+        "6589 open",
+        "6614 open",
+        "6620 climb-through",
+        "6621 enter",
+        "6624 open",
+        "6625 open"
+    ],
     "In Aid of the Myreque, which is not built": [
         "6969 board",
         "6969 board ( pay 10 )",
