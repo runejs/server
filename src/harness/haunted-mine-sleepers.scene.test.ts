@@ -111,22 +111,23 @@ describe('what moves in the Haunted Mine by itself', () => {
 
     // The corpse last: it follows whom it has struck, and nobody else gets up for them meanwhile
     it.each([
-        ['a haze', { x: 2796, y: 4587 }, 'rs:ghost:1549', 1438, 123, 0],
+        ['a haze', { x: 2796, y: 4587 }, 'rs:ghost:1549', 1438, 123, undefined],
         // Out of the first one's reach, who is up still
-        ['a haze a tile off', { x: 2786, y: 4571 }, 'rs:ghost:1549', 1438, 123, 1],
-        ['a pickaxe', { x: 2785, y: 4598 }, 'rs:possessed_pickaxe', 1446, 185, 0],
-        ['a corpse', { x: 2800, y: 4573 }, 'rs:skeletal_miner', 1443, 260, 0],
-    ])(
+        ['a haze a tile off', { x: 2786, y: 4571 }, 'rs:ghost:1549', 1438, 123, [2786, 4569]],
+        ['a pickaxe', { x: 2785, y: 4598 }, 'rs:possessed_pickaxe', 1446, 185, undefined],
+        ['a corpse', { x: 2800, y: 4573 }, 'rs:skeletal_miner', 1443, 260, undefined],
+    ] as [string, { x: number; y: number }, string, number, number, [number, number] | undefined][])(
         'has %s get up for somebody weaker, and its first blow is seen',
-        async (_, lies, awake, wakes, strikes, stepsAway) => {
+        async (_, lies, awake, wakes, strikes, from) => {
             fightsAt(99);
             // Hazes drift about, and one that wakes a tile off strikes a tick later: they are kept where they lie
             for (const haze of scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:haze')) {
                 haze.movementRadius = 0;
                 haze.teleport(haze.initialPosition.copy());
             }
-            const [x, y] = beside(lies);
-            await puts(x + (x - lies.x) * stepsAway, y + (y - lies.y) * stepsAway);
+            const [x, y] = from ?? beside(lies);
+            const stepsAway = Math.abs(x - lies.x) + Math.abs(y - lies.y) - 1;
+            await puts(x, y);
             // Of level 52: under twice the ghost's 29
             fightsAt(30);
             const npc = scene.world.npcList.find(
