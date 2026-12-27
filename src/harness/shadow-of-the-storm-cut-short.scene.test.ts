@@ -180,7 +180,9 @@ describe('Shadow of the Storm, cut short', () => {
                 await put(new Position(reen.position.x, reen.position.y - 1, 0));
                 const lines = told(player);
                 await hero.clicks('Talk-to', called('Father Reen'));
-                const talk = (await new Conversation(hero.channel, time).through(offered ? ['No.'] : [], 60)).join(' ');
+                const talk = (
+                    await new Conversation(hero.channel, time).through(offered ? ["I'll let you know if I see him."] : [], 60)
+                ).join(' ');
                 return `${talk} ${lines.join(' ')}`;
             };
             const without = (quest: 'rs:the_golem' | 'rs:demon_slayer') => (is: boolean) =>
