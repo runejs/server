@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
+import type { ChunkManager } from '@engine/world/map/chunk-manager';
+import { Position } from '@engine/world/position';
 
 /** One NPC, or one pile of an object, a source's map square places: its type's id (the source's), and where. */
 export interface Placement {
@@ -87,4 +89,27 @@ export const floorFlagsOf = (source: string): ((x: number, y: number, level: num
         return flags;
     };
     return (x, y, level) => square(x >> 6, y >> 6).get(`${level},${x & 63},${y & 63}`) ?? 0;
+};
+
+const FLOOR_BLOCKED = 1;
+/** On a tile's own flags: it belongs to a bridge, and is walked a level down. */
+const FLOOR_BRIDGE = 2;
+
+/**
+ * Whether the 435 map blocks the floor of a tile that the source's own map does not. The same layer is asked of both: where the 435 map has a bridge over
+ * the tile it is the bridge's floor, a level up in the maps, and everywhere else the ground's, though the source has a bridge there.
+ */
+export const floorShutSince = (
+    source: string,
+    chunks: Pick<ChunkManager, 'getTile' | 'regionMap'>,
+): ((at: Pick<Placement, 'x' | 'y' | 'level'>) => boolean) => {
+    const sourceFlags = floorFlagsOf(source);
+    return ({ x, y, level }) => {
+        if (!chunks.getTile(new Position(x, y, level)).blocked) {
+            return false;
+        }
+        const above = chunks.regionMap.get(`${x >> 6},${y >> 6}`)?.mapFile?.tileSettings[level + 1]?.[x & 63][y & 63] ?? 0;
+        const layer = (above & FLOOR_BRIDGE) !== 0 ? level + 1 : level;
+        return (sourceFlags(x, y, layer) & FLOOR_BLOCKED) === 0;
+    };
 };
