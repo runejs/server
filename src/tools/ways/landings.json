@@ -202,6 +202,12 @@
         "from": [[3056, 4990, 1]],
         "at": [[3056, 4992, 1]]
     },
+    "The Ghost Captain's boat to Dragontooth Island, for 25 ecto-tokens": {
+        "in": "src/plugins/travel/dragontooth-boat.plugin.ts",
+        "from": [[3702, 3487, 0]],
+        "at": [[3792, 3559, 0]]
+    },
+    "And back": { "in": "src/plugins/travel/dragontooth-boat.plugin.ts", "from": [[3792, 3559, 0]], "at": [[3702, 3487, 0]] },
     "The rooms of the random events, each a copy of this ground or shared, until the player has done what is wanted there": {
         "in": "src/plugins/random-events",
         "at": [

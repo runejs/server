@@ -24,7 +24,8 @@
     "Chompy birds and the quests of the ogres, which are not built": [
         "rs:balloon_toad release",
         "rs:balloon_toad release-all",
-        "rs:comp_ogre_bow check-kills"
+        "rs:comp_ogre_bow check-kills",
+        "rs:ogre_bow check-kills"
     ],
     "Their own quests, which are not built": [
         "rs:blue_monkey talk-to",
