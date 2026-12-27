@@ -155,13 +155,13 @@ describe("Witch's House, cut short", () => {
             await put(IN_HER_SIGHT);
             await until(() => hero.stands().held);
             await leavesAndComesBack();
-            expect([hero.stands().held, stage(), held(SHED_KEY)]).toEqual([false, Stage.unlockedBackDoor, 1]);
-            // Out of her way, and there she goes
-            await put(new Position(2908, 3460, 0));
+            // Not put out by her, and not held for good: back where they stood, they are seen like anybody else
+            expect([where(), stage(), held(SHED_KEY)]).toEqual([{ x: IN_HER_SIGHT.x, y: IN_HER_SIGHT.y }, Stage.unlockedBackDoor, 1]);
+            await until(() => where().x === OUTSIDE.x && where().y === OUTSIDE.y);
+            await time.advance(2);
+            expect([hero.stands().held, stage(), held(SHED_KEY)]).toEqual([false, Stage.started, 0]);
             const from = nora().position.x;
             await until(() => Math.abs(nora().position.x - from) > 4, 40);
-            await put(IN_HER_SIGHT);
-            await until(() => where().x === OUTSIDE.x && where().y === OUTSIDE.y);
         },
         PLAY,
     );
