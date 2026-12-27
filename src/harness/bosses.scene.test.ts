@@ -1,5 +1,6 @@
 import type { BossFight, BossOutcome } from '@plugins/bosses/boss-fight';
 import { startBossFight } from '@plugins/bosses/boss-fight';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -72,6 +73,10 @@ describe('a boss fight', () => {
         fight.outcome.then(result => (outcome = result));
 
         for (let tick = 0; tick < 600 && outcome === undefined; tick++) {
+            // Kept alive to see all of it: how hard he is, boss-ordinary measures
+            if (owner.skills.hitpoints.level > 0) {
+                setHitpoints(owner, FIGHTER.hitpoints);
+            }
             const [toPlayer] = await time.advanceAll(1);
             record(toPlayer);
             if (tick % 3 === 0) {
