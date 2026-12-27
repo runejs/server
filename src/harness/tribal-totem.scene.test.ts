@@ -57,7 +57,10 @@ describe('Tribal Totem', () => {
         const { screen = [] } = (await player.interfaces()).widgets;
         return LOCK.letters.map(child => screen.find(({ ref }) => ref === `widget:${(LOCK.widgetId << 16) | child}`)?.text).join('');
     };
+    /** Through the plain door between the crate and the lock. */
+    const goesToLock = (): Promise<void> => walker.go(LOCKED_DOOR.x, LOCKED_DOOR.y);
     const opensLockWindow = async (): Promise<void> => {
+        await goesToLock();
         await walker.use('Door', 'Open', { near: LOCKED_DOOR, quiet: 2 });
         expect((await player.look(0)).interfaces.screen).toBe(LOCK.widgetId);
         expect(await letters()).toBe('AAAA');
@@ -197,6 +200,7 @@ describe('Tribal Totem', () => {
             await isTeleported();
             expect(walker.at).toEqual({ x: 2638, y: 3321, level: 0 });
             // The lock stays open to whoever has solved it
+            await goesToLock();
             await walker.use('Door', 'Open', { near: LOCKED_DOOR });
             expect(walker.at.x).toBe(2633);
             const trained = said(await walker.use('Stairs', 'Investigate'));
