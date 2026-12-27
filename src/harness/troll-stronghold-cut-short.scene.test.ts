@@ -199,8 +199,9 @@ describe('Troll Stronghold, cut short', () => {
             expect([berry.key, combatStateOf(berry).target === hero.player]).toEqual(['rs:berry', true]);
             hero.player.skills.setLevel('thieving', thieving.levelForExp);
             await put(BY_DENULTH);
-            // Left alone, he dozes off again
-            await until(() => berry.key === 'rs:berry:1129', 130);
+            // Left alone, he dozes off again: farther off than he follows anybody, and near enough for him to live on
+            await put(new Position(2834, 10062, 0));
+            await until(() => berry.key === 'rs:berry:1129', 60);
         },
         PLAY,
     );
