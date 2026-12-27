@@ -5,7 +5,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 
-/** Those who are heard whether or not anybody is about: two asleep, one at his washing, a toad, and a fisherman who is only seen, called to a field and listened to. */
+/** Those who are heard whether or not anybody is about: three asleep, one at his washing, a toad, and a fisherman who is only seen, called to a field and listened to. */
 describe('creatures heard by themselves', () => {
     const TICKS = 420;
     const FIELD = { x: 3254, y: 3266 };
@@ -15,7 +15,8 @@ describe('creatures heard by themselves', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let guard: Npc;
-    const zeds: Record<string, number[]> = { guard: [], troll: [] };
+    const zeds: Record<string, number[]> = { guard: [], troll: [], twig: [] };
+    const twigSnores: number[] = [];
     const heard: Record<number, number[]> = { [SNORE]: [], [WASHING]: [], [CROAK]: [] };
     const words: string[] = [];
     const casts: number[] = [];
@@ -26,7 +27,8 @@ describe('creatures heard by themselves', () => {
         const troll = await scene.spawnNpc('rs:guard:1150', { x: FIELD.x, y: FIELD.y + 2 });
         await scene.spawnNpc('rs:tegid', { x: FIELD.x - 3, y: FIELD.y });
         const toad = await scene.spawnNpc('rs:swamp_toad', { x: FIELD.x, y: FIELD.y - 2 });
-        for (const [name, npc] of Object.entries({ guard, troll })) {
+        const twig = await scene.spawnNpc('rs:twig:1128', { x: FIELD.x - 3, y: FIELD.y + 2 });
+        for (const [name, npc] of Object.entries({ guard, troll, twig })) {
             const shows = npc.playGraphics.bind(npc);
             jest.spyOn(npc, 'playGraphics').mockImplementation(graphic => {
                 expect(graphic).toMatchObject({ id: ZEDS });
@@ -53,6 +55,8 @@ describe('creatures heard by themselves', () => {
             for (const { type, soundId } of (await time.advance(1)).observations) {
                 if (type === 'message.PlaySoundAtPosition') {
                     heard[Number(soundId)]?.push(scene.world.currentTick);
+                } else if (type === 'message.PlaySound' && soundId === SNORE) {
+                    twigSnores.push(scene.world.currentTick);
                 }
             }
         }
@@ -72,6 +76,16 @@ describe('creatures heard by themselves', () => {
         expect(most).toBeLessThanOrEqual(16);
         const [first] = heard[SNORE];
         expect(heard[SNORE]).toEqual([...zeds.guard, ...zeds.troll].filter(tick => tick >= first).sort((a, b) => a - b));
+    });
+
+    it('has Twig, asleep by the cells, seen to sleep every 8 to 16 ticks and heard the tick after', () => {
+        const [least, most] = range(zeds.twig);
+        expect(least).toBeGreaterThanOrEqual(8);
+        expect(most).toBeLessThanOrEqual(16);
+        const [first] = twigSnores;
+        const seen = zeds.twig.map(tick => tick + 1).filter(tick => tick >= first && tick <= twigSnores[twigSnores.length - 1]);
+        expect(twigSnores.length).toBeGreaterThan(20);
+        expect(twigSnores).toEqual(seen);
     });
 
     it('has Tegid wash every 2 to 7 ticks, and a toad croak or say "Ribbit" every 75 to 99', () => {
