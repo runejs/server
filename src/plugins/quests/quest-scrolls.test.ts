@@ -186,8 +186,6 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (GC-11): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',
-        // UNVERIFIED (CQ-119): nobody has heard it
-        'rs:the_grand_tree',
         // UNVERIFIED (CQ-118): nobody has heard it
         'rs:hazeel_cult',
         'rs:imp_catcher',
@@ -204,6 +202,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-117): nobody has heard it
         'rs:temple_of_ikov',
         'rs:the_golem',
+        // UNVERIFIED (CQ-119): nobody has heard it
+        'rs:the_grand_tree',
         'rs:the_restless_ghost',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',
