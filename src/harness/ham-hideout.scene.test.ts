@@ -119,7 +119,9 @@ describe('the H.A.M. hideout', () => {
         await player.click('object:5493@3149,9653', 'Climb-up');
         await time.advance(4);
         expect(at()).toEqual([3165, 3251, 0]);
-        expect(when('You climb up the ladder.')).toEqual(when('seq 828'));
+        const [up] = when('You climb up the ladder.');
+        expect(when('seq 828')).toEqual([up]);
+        expect(when("You leave the HAM Fanatics' Camp.")).toEqual([up + 1]);
         await player.click(TRAPDOOR, 'Open');
         await time.advance(5);
         expect(when('This trapdoor seems totally locked.')).toHaveLength(1);

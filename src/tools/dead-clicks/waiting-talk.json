@@ -1,12 +1,11 @@
 {
     "A Fairy Tale, which is not built": [
-        "rs:unnamed_3314 talk-to",
         "rs:unnamed_3315 talk-to",
         "rs:unnamed_3316 talk-to",
         "rs:unnamed_3317 talk-to",
         "rs:unnamed_3318 talk-to"
     ],
-    "A Soul's Bane, which is not built": ["rs:unnamed_3638 talk-to", "rs:unnamed_3642 talk-to"],
+    "A Soul's Bane, which is not built": ["rs:unnamed_3642 talk-to"],
     "A Tail of Two Cats, which is not built": ["rs:unnamed_2652 talk-to", "rs:unnamed_2654 talk-to"],
     "Between a Rock..., which is not built": [
         "rs:arzinian_being_of_bordanzan talk-to",
@@ -68,7 +67,6 @@
         "rs:agility_boss talk-to",
         "rs:skullball_boss talk-to",
         "rs:skullball_trainer talk-to",
-        "rs:unnamed_1667 talk-to",
         "rs:unnamed_1668 talk-to",
         "rs:unnamed_1669 talk-to",
         "rs:unnamed_1671 talk-to",
@@ -79,22 +77,16 @@
         "rs:bartender:1921 talk-to",
         "rs:ice_troll:1935 talk-to",
         "rs:malak talk-to",
-        "rs:unnamed_1922 talk-to",
         "rs:unnamed_1924 talk-to",
         "rs:unnamed_1932 talk-to",
         "rs:unnamed_1970 talk-to"
     ],
-    "Devious Minds, which is not built": ["rs:unnamed_3074 talk-to"],
     "Eadgar's Ruse, which is not built": ["rs:eadgar talk-to"],
     "Enakhra's Lament, which is not built": [
         "rs:pentyn talk-to",
         "rs:unnamed_3128 talk-to",
         "rs:unnamed_3136 talk-to",
-        "rs:unnamed_3139 talk-to",
-        "rs:unnamed_3143 talk-to",
-        "rs:unnamed_3144 talk-to",
-        "rs:unnamed_3145 talk-to",
-        "rs:unnamed_3146 talk-to"
+        "rs:unnamed_3139 talk-to"
     ],
     "Fishing Contest, which is not built": ["rs:big_dave talk-to", "rs:bonzo talk-to", "rs:joshua talk-to", "rs:unnamed_226 talk-to"],
     "Garden of Tranquillity, which is not built": ["rs:ellamaria talk-to"],
@@ -121,9 +113,6 @@
         "rs:unnamed_1984 talk-to",
         "rs:unnamed_1985 talk-to",
         "rs:unnamed_1987 talk-to",
-        "rs:unnamed_2002 talk-to",
-        "rs:unnamed_2003 talk-to",
-        "rs:unnamed_2004 talk-to",
         "rs:unnamed_2011 talk-to",
         "rs:unnamed_2013 talk-to"
     ],
@@ -281,7 +270,6 @@
         "rs:san_tojalon talk-to",
         "rs:ungadulu talk-to"
     ],
-    "Making History, which is not built": ["rs:unnamed_2933 talk-to", "rs:unnamed_2936 talk-to"],
     "Miscellania and Etceteria, where nobody gets before Throne of Miscellania": [
         "rs:advisor_ghrim talk-to",
         "rs:alrik talk-to",
@@ -546,7 +534,6 @@
     ],
     "The Dig Site, which is not built": ["rs:doug_deeping talk-to", "rs:panning_guide talk-to"],
     "The Feud, which is not built": [
-        "rs:unnamed_1869 talk-to",
         "rs:unnamed_1876 talk-to",
         "rs:unnamed_1877 talk-to",
         "rs:unnamed_1879 talk-to",
@@ -563,7 +550,7 @@
         "rs:sailor talk-to",
         "rs:torbrund talk-to"
     ],
-    "The Hand in the Sand, which is not built": ["rs:bert talk-to", "rs:blaec talk-to", "rs:unnamed_3110 talk-to"],
+    "The Hand in the Sand, which is not built": ["rs:bert talk-to", "rs:blaec talk-to"],
     "The Lost Tribe, which is not built": [
         "rs:cave_goblin talk-to",
         "rs:cave_goblin:1823 talk-to",
@@ -578,7 +565,6 @@
         "rs:cave_goblin_miner:2076 talk-to",
         "rs:cave_goblin_miner:2078 talk-to",
         "rs:mistag talk-to",
-        "rs:unnamed_2079 talk-to",
         "rs:unnamed_2081 talk-to",
         "rs:unnamed_2085 talk-to"
     ],

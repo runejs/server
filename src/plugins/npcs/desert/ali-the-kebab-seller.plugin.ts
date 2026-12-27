@@ -148,9 +148,10 @@ const talkOf = (player: Player): DialogueTree => {
         player => [Mood.quiz, `Why is that?`],
         npc => [Mood.neutral, `Seeing as I'm in the kebab construction industry, I mainly help people in need of a kebab.`],
         player => [Mood.quiz, `Well then, what kind of kebabs do you, er, construct?`],
+        // UNVERIFIED (RW-1): "RuneScape", where Old School has "Gielinor": 2009scape puts its own server's name here. A film of 2006 would settle it
         npc => [
             Mood.happy,
-            `I offer two different types of kebabs: the standard run- of-the-mill kebab seen throughout Gielinor and enjoyed by many an intoxicated dwarf, and my speciality, the extra-hot kebab. So which shall it be?`,
+            `I offer two different types of kebabs: the standard run- of-the-mill kebab seen throughout RuneScape and enjoyed by many an intoxicated dwarf, and my speciality, the extra-hot kebab. So which shall it be?`,
         ],
         leadTo(() => wares),
     ];

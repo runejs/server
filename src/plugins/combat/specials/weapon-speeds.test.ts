@@ -5,6 +5,7 @@ import { ItemRegistry } from '@engine/config/item-registry';
 /**
  * How many ticks each kind of weapon takes, as Jagex's own manual of 2 November 2006 shows it (article 2010, "Weapon Types": a bar
  * beside each weapon, whose picture is named for the number). The manual has the Tzhaar's mace and maul the wrong way round, 7 and 5.
+ * Of the crossbows it shows the plain one, the Phoenix one and Karil's: those of metal are held to the plain one's 6 (CB-109).
  *
  * Spears took six until 9 May 2005 and take four since 21 April 2021, as maces do since that day (the OSRS wiki, each one's changes).
  */

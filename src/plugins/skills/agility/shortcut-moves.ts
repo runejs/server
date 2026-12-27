@@ -82,24 +82,41 @@ export const hurt = (player: Player, [min, max]: readonly [number, number]): voi
     dealDamage(player, { damage: randomBetween(min, max), atOnce: true });
 };
 
+/** A leap with a run-up: where the run begins, where the player takes off, and where they come down. */
+export interface Leap {
+    runsFrom: Position;
+    takesOffAt: Position;
+    lands: Position;
+}
+
 /**
- * The fence jump, as OSRS records it (Varrock's fence, Burgh de Rott's, the Fremennik strange floor): from beside the
- * fence the player walks back two tiles, and three ticks later runs the two back up (1995, jump_blades) and the next
- * tick jumps two over, to `to` (1603, human_jump_hurdle), each glide 8 to 50 cycles. Resolves the tick after landing.
+ * A leap with a run-up, as OSRS records it (Varrock's fence, Burgh de Rott's, both strange floors): the player walks back to where the
+ * run begins, three ticks later runs up (1995, jump_blades) and the next tick jumps (1603, human_jump_hurdle), each glide 8 to 50 cycles.
+ * What comes as they jump is the caller's. Resolves the tick after.
  */
-export const jumpOver = async (player: Player, to: Position): Promise<void> => {
-    const [dx, dy] = towards(player.position, to);
-    const direction = directionOf(dx, dy);
-    const beside = player.position;
-    await walkOverTo(player, new Position(beside.x - 2 * dx, beside.y - 2 * dy, beside.level));
-    await pDelay(2);
+export const runAndLeap = async (
+    player: Player,
+    { runsFrom, takesOffAt, lands }: Leap,
+    asTheyJump: () => void = () => undefined,
+): Promise<void> => {
+    const direction = directionOf(...towards(takesOffAt, lands));
+    await walkOverTo(player, runsFrom);
+    await pDelay(1);
     player.playAnimation(Seq.FENCE_JUMP);
     player.playSound(ShortcutSound.JUMP_BLADES);
-    player.exactMove(beside, 50, direction, false, 8);
+    player.exactMove(takesOffAt, 50, direction, false, 8);
     await tick();
+    asTheyJump();
     player.playAnimation(Seq.HURDLE_JUMP);
-    player.exactMove(to, 50, direction, false, 8);
+    player.exactMove(lands, 50, direction, false, 8);
     await tick();
+};
+
+/** {@link runAndLeap} over what the player stands beside: two tiles back, and two over from where they stood. */
+export const jumpOver = (player: Player, [dx, dy]: [number, number], asTheyJump?: () => void): Promise<void> => {
+    const takesOffAt = player.position;
+    const leap = { runsFrom: offset(player, -2 * dx, -2 * dy), takesOffAt, lands: offset(player, 2 * dx, 2 * dy) };
+    return runAndLeap(player, leap, asTheyJump);
 };
 
 /** A pipe: through in squeezes of the given lengths (749, recorded as two of three tiles in the dungeon pipes). */
@@ -252,6 +269,7 @@ export const squeezeCrevice = async (player: Player, dx: number, dy: number, til
     player.playAnimation(Seq.CREVICE_LEAVE);
     player.playSound(ShortcutSound.SQUEEZE_OUT);
     player.exactMove(offset(player, dx, dy), 30, direction);
+    await tick();
     player.sendMessage('You climb your way through the narrow crevice.');
 };
 
