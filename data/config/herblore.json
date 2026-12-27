@@ -418,6 +418,44 @@
             "message": "You put the Toadflax into the vial of water."
         },
         {
+            "___source": "Jagex's manual, article 1941 (2 November 2006): levels, herbs, roots and experience, in coconut milk instead of water. Four doses, where others give three: the RuneScape wiki, 30 December 2008, and OSRS, whose game is that of August 2007.",
+            "___unverified": "UNVERIFIED (MF-181): the lines, which are the recorded ones of other potions with these herbs and roots in them. A film or a recording of one made would settle them.",
+            "name": "unf_antidote_plus",
+            "ingredient": "rs:toadflax",
+            "solvent": "rs:coconut_milk",
+            "product": "rs:unfinished_potion:5942",
+            "level": 68,
+            "xp": 0.0,
+            "message": "You put the Toadflax into the coconut milk."
+        },
+        {
+            "name": "4doseantidote_plus",
+            "ingredient": "rs:yew_roots",
+            "solvent": "rs:unfinished_potion:5942",
+            "product": "rs:antidote_plus_4",
+            "level": 68,
+            "xp": 155.0,
+            "message": "You mix the yew roots into your potion."
+        },
+        {
+            "name": "unf_antidote_plus_plus",
+            "ingredient": "rs:irit_leaf",
+            "solvent": "rs:coconut_milk",
+            "product": "rs:unfinished_potion:5951",
+            "level": 79,
+            "xp": 0.0,
+            "message": "You put the Irit Leaf into the coconut milk."
+        },
+        {
+            "name": "4doseantidote_plus_plus",
+            "ingredient": "rs:magic_roots",
+            "solvent": "rs:unfinished_potion:5951",
+            "product": "rs:antidote_plus_plus_4",
+            "level": 79,
+            "xp": 177.5,
+            "message": "You mix the magic roots into your potion."
+        },
+        {
             "name": "unf_snapdragon_potion",
             "ingredient": "rs:snapdragon",
             "solvent": "rs:vial:water",
