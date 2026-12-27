@@ -88,7 +88,12 @@ const styleOf = (npc: Npc): 'melee' | 'ranged' => (isNear.get(npc) ? 'melee' : '
 const isMother = (npc: Npc): boolean => npc.key in COLOURS;
 setNpcAttackRule('dagannoth-mother', (npc, _target, attack) => !isMother(npc) || attack.type === styleOf(npc));
 
-/** Two of her spines at once, by one roll for both. */
+/**
+ * Two of her spines at once, by one roll for both.
+ *
+ * UNVERIFIED (HD-18): that they look the same in every colour. The cache has others, one for each by Jagex's names (graphics 295 to 300); Lost City 289
+ * throws 294 always. A film of her throwing in any colour but white would settle it.
+ */
 const throwsSpines = async (npc: Npc, target: Player, attack: NpcAttackConfig): Promise<void> => {
     const { projectile, maxHit = 0, animation, sound, soundRadius } = attack;
     if (!projectile?.profile || projectile.travel === undefined || animation === undefined) {
