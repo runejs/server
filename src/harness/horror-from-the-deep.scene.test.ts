@@ -36,6 +36,12 @@ describe('Horror from the Deep', () => {
         }
         done.forEach(each => does(self(), each));
     };
+    /** What was said in boxes and in the chat meanwhile. */
+    const hears = async (doing: Promise<string[]>): Promise<string> => {
+        const from = walker.chat.length;
+        const said = await doing;
+        return [...said, ...walker.chat.slice(from)].join(' ');
+    };
     const standing = (key: string): Npc | undefined => activeWorld.findNpcsByKey(key).find(npc => npc.exists);
     const waitFor = async (is: () => boolean, ticks: number): Promise<void> => {
         for (let waited = 0; !is() && waited < ticks; waited++) {
@@ -63,12 +69,12 @@ describe('Horror from the Deep', () => {
     it(
         'shuts the lighthouse to whoever has not begun, and begins with Larrissa',
         async () => {
-            expect((await walker.use('Doorway', 'Walk-through')).join(' ')).toContain('This door is locked securely shut.');
+            expect(await hears(walker.use('Doorway', 'Walk-through'))).toContain('This door is locked securely shut.');
             const told = await walker.talk('Larrissa', ['With what?', 'But how can I help?', "Okay, I'll help!", "I'll see what I can do"]);
             expect(told.join(' ')).toContain('Thank you so much!');
             expect([stageOf(self()), (await player.varp(VARBITS_VARP)).value]).toEqual([Stage.started, 1]);
             await put(2540, 3548);
-            expect((await walker.talk('Gunnjorn')).join(' ')).toContain('Sure. Here you go.');
+            expect(await hears(walker.talk('Gunnjorn'))).toContain('Sure. Here you go.');
             expect(walker.count('rs:lighthouse_key')).toBe(1);
         },
         PLAY,
@@ -87,11 +93,11 @@ describe('Horror from the Deep', () => {
             expect(walker.at.x).toBeLessThanOrEqual(2596);
             expect(self().skills.agility.exp - before).toBeCloseTo(0.5);
             await walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2596, y: 3608 } });
-            expect((await walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2598, y: 3608 } })).join(' ')).toContain(
+            expect(await hears(walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2598, y: 3608 } }))).toContain(
                 'You need 30 steel nails',
             );
             give('rs:steel_nails');
-            expect((await walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2598, y: 3608 } })).join(' ')).toContain(
+            expect(await hears(walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2598, y: 3608 } }))).toContain(
                 'You have now made a makeshift walkway over the bridge.',
             );
             expect([walker.count('rs:plank'), walker.count('rs:steel_nails')]).toEqual([0, 0]);
@@ -107,15 +113,15 @@ describe('Horror from the Deep', () => {
                 give('rs:lighthouse_key');
             }
             await put(2509, 3634);
-            expect((await walker.use('Doorway', 'Walk-through')).join(' ')).toContain('You unlock the Lighthouse front door.');
+            expect(await hears(walker.use('Doorway', 'Walk-through'))).toContain('You unlock the Lighthouse front door.');
             expect(walker.count('rs:lighthouse_key')).toBe(0);
             await walker.use('Doorway', 'Walk-through');
             expect(walker.at).toMatchObject({ x: 2445, y: 4596 });
             await walker.use('Doorway', 'Walk-through');
             expect(walker.at).toMatchObject({ x: 2509, y: 3635 });
             await walker.use('Doorway', 'Walk-through');
-            expect((await walker.use('Iron ladder', 'Climb')).join(' ')).toContain('You must fix the lighthouse before any ships crash!');
-            expect((await walker.talk('Larrissa')).join(' ')).toContain('This is terrible...');
+            expect(await hears(walker.use('Iron ladder', 'Climb'))).toContain('You must fix the lighthouse before any ships crash!');
+            expect(await hears(walker.talk('Larrissa'))).toContain('This is terrible...');
             expect(stageOf(self())).toBe(Stage.fixing);
         },
         PLAY,
@@ -136,9 +142,7 @@ describe('Horror from the Deep', () => {
             give('rs:molten_glass');
             await put(2444, 4601, 2);
             const light = { near: { x: 2443, y: 4599 } };
-            expect((await walker.useOn('rs:tinderbox', 'Lighting mechanism', 'object', light)).join(' ')).toContain(
-                'not seem to be flammable',
-            );
+            expect(await hears(walker.useOn('rs:tinderbox', 'Lighting mechanism', 'object', light))).toContain('not seem to be flammable');
             await walker.useOn('rs:swamp_tar', 'Lighting mechanism', 'object', light);
             await walker.useOn('rs:tinderbox', 'Lighting mechanism', 'object', light);
             const told = await walker.useOn('rs:molten_glass', 'Lighting mechanism', 'object', light);
@@ -166,7 +170,7 @@ describe('Horror from the Deep', () => {
             await put(2515, 4625, 1);
             const PANE = { near: { x: 2515, y: 4627 } };
             const IN = { near: { x: 2516, y: 4627 } };
-            expect((await walker.use('Strange wall', 'Open', IN)).join(' ')).toContain('You cannot see any way to move this part');
+            expect(await hears(walker.use('Strange wall', 'Open', IN))).toContain('You cannot see any way to move this part');
             let told: string[] = [];
             for (const key of GIVEN) {
                 told = await walker.useOn(key, 'Strange wall', 'object', { ...PANE, choices: ['Yes'] });
@@ -191,17 +195,20 @@ describe('Horror from the Deep', () => {
             self().skills.hitpoints.level = 90;
         };
 
+        /** Whatever comes of it is at the player as he ends: nothing is waited for. */
+        const asksJossik = (): Promise<string> => hears(walker.talk('Jossik', [], 'Talk-to', 0));
+
         it(
             'has Jossik hurt, and a young dagannoth that comes out of the water for the player alone',
             async () => {
                 await inCave(Stage.repaired);
-                expect((await walker.talk('Jossik')).join(' ')).toContain("They're coming again! Do something!");
+                expect(await asksJossik()).toContain("They're coming again! Do something!");
                 await waitFor(() => standing(YOUNG_ONE) !== undefined, 20);
                 const young = standing(YOUNG_ONE)!;
                 await waitFor(() => combatStateOf(young).target === self(), 6);
                 dealDamage(young, { damage: 120, source: self(), atOnce: true });
                 await waitFor(() => stageOf(self()) === Stage.beatenYoung, 12);
-                expect((await walker.outcome()).join(' ')).toContain('That was one of its babies...');
+                expect(await hears(walker.hearOut())).toContain('That was one of its babies...');
                 await waitFor(() => standing(MOTHER[0]) !== undefined, 20);
             },
             PLAY,
@@ -212,7 +219,7 @@ describe('Horror from the Deep', () => {
             async () => {
                 await inCave(Stage.beatenYoung);
                 if (!MOTHER.some(standing)) {
-                    await walker.talk('Jossik');
+                    await asksJossik();
                     await waitFor(() => standing(MOTHER[0]) !== undefined, 20);
                 }
                 await put(2515, 4633);
@@ -228,7 +235,7 @@ describe('Horror from the Deep', () => {
             async () => {
                 await inCave(Stage.beatenYoung);
                 journal.splice(0);
-                await walker.talk('Jossik');
+                await asksJossik();
                 await waitFor(() => standing(MOTHER[0]) !== undefined, 20);
                 const mother = standing(MOTHER[0])!;
                 await time.advance(3);
@@ -254,17 +261,21 @@ describe('Horror from the Deep', () => {
             async () => {
                 await inCave(Stage.beatenYoung);
                 if (!MOTHER.some(standing)) {
-                    await walker.talk('Jossik');
+                    await asksJossik();
                     await waitFor(() => standing(MOTHER[0]) !== undefined, 20);
                 }
                 const before = self().skills.magic.exp;
-                dealDamage(MOTHER.map(standing).find(npc => npc)!, { damage: 120, source: self(), atOnce: true });
+                // The last blow a ring of recoil's
+                const mother = MOTHER.map(standing).find(npc => npc)!;
+                dealDamage(mother, { damage: 119, source: self(), atOnce: true });
+                await time.advance(1);
+                dealDamage(mother, { damage: 120, atOnce: true });
                 await waitFor(() => isComplete(self()), 15);
                 expect(self().skills.magic.exp - before).toBeCloseTo(4662.5);
                 await time.advance(2);
-                expect((await walker.screen()).join(' ')).toContain('2 Quest Points');
+                expect(await hears(walker.screen())).toContain('2 Quest Points');
                 await walker.closeScreen();
-                expect((await walker.outcome()).join(' ')).toContain('Bring it to my library');
+                expect(await hears(walker.outcome())).toContain('Bring it to my library');
                 expect([walker.count('rs:rusty_casket'), isInCave(self().position), walker.at.level]).toEqual([1, false, 1]);
 
                 await walker.use('Iron ladder', 'Climb');
@@ -289,7 +300,7 @@ describe('Horror from the Deep', () => {
                 await walker.talk('Jossik', ['Saradomin', 'Saradomin']);
             }
             give('rs:zamorak_page_1');
-            expect((await walker.combine('rs:zamorak_page_1', 'rs:damaged_book')).join(' ')).toContain(
+            expect(await hears(walker.combine('rs:zamorak_page_1', 'rs:damaged_book'))).toContain(
                 'does not appear to come from this book.',
             );
             for (const page of [1, 2, 3, 4]) {
@@ -299,7 +310,7 @@ describe('Horror from the Deep', () => {
             expect([walker.count('rs:holy_book'), walker.count('rs:damaged_book')]).toEqual([1, 0]);
             give('rs:unblessed_symbol');
             const { level } = self().skills.prayer;
-            expect((await walker.combine('rs:unblessed_symbol', 'rs:holy_book')).join(' ')).toContain('You bless the holy symbol.');
+            expect(await hears(walker.combine('rs:unblessed_symbol', 'rs:holy_book'))).toContain('You bless the holy symbol.');
             expect([walker.count('rs:holy_symbol'), level - self().skills.prayer.level]).toEqual([1, 1 + Math.floor(60 * 0.05)]);
         },
         PLAY,

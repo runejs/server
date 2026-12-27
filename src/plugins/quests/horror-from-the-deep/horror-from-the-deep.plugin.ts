@@ -11,6 +11,8 @@ import { Position } from '@engine/world/position';
 import { setPickupRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { Mood } from '@plugins/quests/mesanim';
+import { isFoeOf } from '@plugins/quests/own-foe';
+import { logger } from '@runejs/common';
 import { MOTHER, YOUNG_ONE, goesFrom, harmsByColour, isInCave, motherAttacks } from './dagannoths';
 import { GUNNJORN, talkToGunnjorn } from './gunnjorn';
 import { CASKET, JOSSIK, ofTheYoungOne, talkToHurtJossik, talkToJossik } from './jossik';
@@ -40,32 +42,35 @@ import { PANES, WAY_IN, WAY_OUT, goesIn, goesOut, putsIntoWall, studiesWall } fr
 const EXPERIENCE = 4662.5;
 const REWARDED = ['magic', 'strength', 'ranged'] as const;
 
-const youngOneFalls: npcDeathActionHandler = async ({ npc, killer }) => {
-    if (!killer || !isPlayer(killer) || stageOf(killer) !== Stage.repaired) {
+const youngOneFalls: npcDeathActionHandler = ({ npc, killer }) => {
+    const player = killer && isPlayer(killer) && isFoeOf(npc, killer) ? killer : undefined;
+    if (!player || stageOf(player) !== Stage.repaired) {
         return;
     }
-    reaches(killer, Stage.beatenYoung);
+    reaches(player, Stage.beatenYoung);
     const [jossik] = activeWorld.findNpcsByKey(JOSSIK.hurt, npc.instance.instanceId);
-    if (isInCave(killer.position)) {
-        await ofTheYoungOne(killer, jossik);
+    if (isInCave(player.position)) {
+        // Not waited for: until this is done the fallen one lies there
+        ofTheYoungOne(player, jossik).catch(error => logger.error('Error after the fall of the young dagannoth', error));
     }
 };
 
 /** On the ledge before the strange wall, out of reach of what is left down there. */
 const BEFORE_THE_WALL = new Position(2515, 10001, 1);
-const motherFalls: npcDeathActionHandler = async ({ npc, killer }) => {
-    if (!killer || !isPlayer(killer) || stageOf(killer) !== Stage.beatenYoung || !isInCave(killer.position)) {
+const motherFalls: npcDeathActionHandler = ({ npc, killer }) => {
+    const player = killer && isPlayer(killer) && isFoeOf(npc, killer) ? killer : undefined;
+    if (!player || stageOf(player) !== Stage.beatenYoung || !isInCave(player.position)) {
         return;
     }
     const [jossik] = activeWorld.findNpcsByKey(JOSSIK.hurt, npc.instance.instanceId);
-    killer.outgoingPackets.hideHintIcon();
-    killer.giveItem(CASKET);
-    killer.setQuestProgress(QUEST_ID, 'complete');
-    killer.teleport(BEFORE_THE_WALL.copy());
-    await killer.showWhenFree(
+    // Without room for it Jossik has it
+    player.giveItem(CASKET);
+    player.setQuestProgress(QUEST_ID, 'complete');
+    player.teleport(BEFORE_THE_WALL.copy());
+    void player.showWhenFree(
         () =>
             void dialogue(
-                [killer, ...(jossik ? [{ npc: jossik, key: 'jossik' }] : [])],
+                [player, ...(jossik ? [{ npc: jossik, key: 'jossik' }] : [])],
                 [
                     player => [Mood.neutral, `Okay, it's dead! Let's get out of here!`],
                     ...(jossik
@@ -98,10 +103,10 @@ export default {
             journalHandler: HORROR_JOURNAL,
             varps: horrorVarps,
             onComplete: {
-                /** Lost City 289's title and size. UNVERIFIED (HD-10): that they are of 2006, the lines of the rewards, and the jingle. */
+                /** As on pictures of 14 December 2008 and 18 March 2013. UNVERIFIED (HD-10): the size, Lost City 289's, and the jingle, which nobody has heard. */
                 questCompleteWidget: {
                     title: 'You have survived the Horror From The Deep!',
-                    rewardText: ['4662.5 Magic XP', '4662.5 Strength XP', '4662.5 Ranged XP'],
+                    rewardText: ['4662 XP in each of: Ranged,', 'Magic, Strength'],
                     itemId: gameId(CASKET),
                     modelZoom: 225,
                     jingle: 'rs:quest_complete_1',

@@ -20,7 +20,7 @@ import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { protectsFrom } from '@plugins/combat/prayer/prayers';
 import { tilesApart } from '@plugins/quests/fight-arena/stages';
-import { comesFor, foeOf, isFoeOf, vanishes } from '@plugins/quests/own-foe';
+import { comesFor, foeOf, isFoeOf, staysOn, vanishes } from '@plugins/quests/own-foe';
 
 /**
  * What lives in the cave under the lighthouse: a young dagannoth, and then its mother, who takes harm from one thing at a time and shows which by
@@ -49,6 +49,7 @@ const COLOURS: Record<string, Colour> = {
     'rs:dagannoth_mother:1355': { harmedBy: 'ranged', named: 'green', cry: 'Krkrkrkrkrkrkrkr' },
 };
 export const MOTHER = Object.keys(COLOURS);
+const ANY_OF_THEM = [...YOUNG, ...MOTHER_RISES, ...MOTHER];
 export const afterColour = (key: string): string => MOTHER[(MOTHER.indexOf(key) + 1) % MOTHER.length];
 const CHANGES_EVERY = 30;
 /** Further from the player than this as she would change, she is gone. */
@@ -142,6 +143,7 @@ const changesColour = async (mother: Npc, player: Player): Promise<void> => {
             return;
         }
         setPhase(mother, afterColour(mother.key));
+        staysOn(mother, STAYS);
         isNear.set(mother, randomBetween(0, 1) === 0);
         const { cry, named } = COLOURS[mother.key];
         mother.say(cry);
@@ -155,10 +157,8 @@ const changesColour = async (mother: Npc, player: Player): Promise<void> => {
 
 /** Whatever has come for the player, gone again, as they leave the cave or the lighthouse. */
 export const goesFrom = (player: Player): void => {
-    const foe = foeOf(player);
-    if (foe && [...YOUNG, ...MOTHER_RISES, ...MOTHER].includes(foe.key)) {
+    for (let foe = foeOf(player, ANY_OF_THEM); foe; foe = foeOf(player, ANY_OF_THEM)) {
         vanishes(foe);
-        player.outgoingPackets.hideHintIcon();
     }
 };
 
@@ -180,38 +180,51 @@ const rises = async (
             player.camera.lookAt(looksAt(step), TURNS);
         }
     };
+    const coming = comesFor(player, forms[0], {
+        refusal: NOT_YOURS,
+        stays: STAYS,
+        at: from,
+        face: 'EAST',
+        wait: 1,
+        isWanted: () => isInCave(player.position),
+        hasArrow: true,
+    });
     if (eye) {
         player.camera.moveTo({ x: eye.x, y: eye.y, height: 500 }, TURNS);
     }
-    await schedule(1);
-    if (!activeWorld.playerOnline(player)) {
-        return undefined;
-    }
-    const foe = await comesFor(player, forms[0], { refusal: NOT_YOURS, stays: STAYS, at: from, face: 'EAST' });
-    heardAround(foe, 'rs:sound/dagganoth_chitters');
-    player.outgoingPackets.showNpcHintIcon(foe);
-    looks(0);
-    for (let step = 1; step < forms.length; step++) {
-        await schedule(2);
-        if (!isStillHere(foe, player)) {
+    try {
+        const foe = await coming;
+        if (!foe) {
             return undefined;
         }
-        foe.changeType(forms[step]);
-        foe.teleport(new Position(from.x + step, from.y, from.level));
-        looks(step);
+        heardAround(foe, 'rs:sound/dagganoth_chitters');
+        looks(0);
+        for (let step = 1; step < forms.length; step++) {
+            await schedule(2);
+            if (!isStillHere(foe, player)) {
+                return undefined;
+            }
+            foe.changeType(forms[step]);
+            foe.teleport(new Position(from.x + step, from.y, from.level));
+            looks(step);
+        }
+        const tile = isInCave(player.position) ? near() : null;
+        if (tile) {
+            foe.teleport(tile);
+        }
+        return foe;
+    } finally {
+        // Also for whoever has climbed out meanwhile: the ladder leads to the same part of the map, which would leave the eye where it was
+        if (activeWorld.playerOnline(player)) {
+            player.camera.reset();
+        }
     }
-    const tile = isInCave(player.position) ? near() : null;
-    if (tile) {
-        foe.teleport(tile);
-    }
-    player.camera.reset();
-    return foe;
 };
 
 /** Where the young one comes up. UNVERIFIED (HD-6): "need more data", says the 289, of whose two strips by the water one never comes, by a slip. */
 const youngComesUpAt = (): Position => new Position(2506 + randomBetween(0, 2), 4640 + randomBetween(0, 7), 0);
 export const youngOneComes = async (player: Player): Promise<void> => {
-    const about = foeOf(player);
+    const about = foeOf(player, YOUNG);
     if (about) {
         turnOn(about, player, { leash: LETS_GO_AT });
         return;
@@ -230,7 +243,7 @@ export const youngOneComes = async (player: Player): Promise<void> => {
 const MOTHER_AT = new Position(2506, 4642, 0);
 const MOTHERS_GROUND = new Position(2520, 4646, 0);
 export const motherComes = async (player: Player): Promise<void> => {
-    const about = foeOf(player);
+    const about = foeOf(player, [...MOTHER_RISES, ...MOTHER]);
     if (about) {
         turnOn(about, player, { leash: LETS_GO_AT });
         return;

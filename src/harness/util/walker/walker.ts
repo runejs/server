@@ -436,14 +436,25 @@ export class Walker {
         return said;
     }
 
+    /** Hears out whoever is about to speak, and waits for no more: where a fight goes on after the talk, `outcome` would stand through it. */
+    public async hearOut(choices: string[] = []): Promise<string[]> {
+        for (let n = 0; n < 10 && !(await this.isTalking()); n++) {
+            await this.step();
+        }
+        return this.converse([...choices]);
+    }
+
     /** Who has struck the player of late: a blow ends a talk, which else looks like one that was never written on. */
     private struckBy(): string {
         const strikers = underAttackBy(this.me).map(each => (isNpc(each) ? each.key : 'a player'));
         return strikers.length ? `; the player is under attack by ${strikers.join(', ')}` : '';
     }
 
-    /** Talks to somebody, going after them when they have strayed behind a wall; the choices are all to be offered. */
-    public async talk(who: What, choices: string[] = [], option = 'Talk-to'): Promise<string[]> {
+    /**
+     * Talks to somebody, going after them when they have strayed behind a wall; the choices are all to be offered. `quiet` as for `outcome`, 0 where
+     * a fight comes of it.
+     */
+    public async talk(who: What, choices: string[] = [], option = 'Talk-to', quiet = 2): Promise<string[]> {
         const left = [...choices];
         for (let tries = 0; tries < 5; tries++) {
             const npc = await this.find(who, 'npc', option);
@@ -455,7 +466,7 @@ export class Walker {
             for (let n = 0; clicked && n < 40; n++) {
                 await this.step();
                 if (await this.isTalking()) {
-                    const said = [...(await this.converse(left)), ...(await this.outcome(left, 2))];
+                    const said = [...(await this.converse(left)), ...(await this.outcome(left, quiet))];
                     if (left.length) {
                         throw new Error(`${who} never offered "${left.join('", "')}", but said ${said.join(' / ')}${this.struckBy()}`);
                     }

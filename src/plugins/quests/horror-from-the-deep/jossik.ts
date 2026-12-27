@@ -5,7 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
-import { motherComes, youngOneComes } from './dagannoths';
+import { isInCave, motherComes, youngOneComes } from './dagannoths';
 import { GODS, type God, bookOf, claim, hasBook, hasClaimed, isWhole } from './prayer-books';
 import { Stage, isComplete, ownsAnywhere, stageOf } from './stages';
 
@@ -25,20 +25,24 @@ const NO_YOU_DO_NOT_UNDERSTAND: DialogueTree = [
     jossik => [Mood.scared, `That was one of its babies...`],
 ];
 
-/** What is said over the young one, and what comes of it, however much of it is heard out. */
+/** What is said over the young one, and what comes of it, however much of it is heard out once the player has spoken. */
 export const ofTheYoungOne = async (player: Player, jossik: Npc | undefined): Promise<void> => {
-    if (await dialogue([player], NOW_THAT_IT_IS_DEAD)) {
-        if (jossik) {
-            await dialogue([player, { npc: jossik, key: 'jossik' }], NO_YOU_DO_NOT_UNDERSTAND);
-        }
+    if (!(await dialogue([player], NOW_THAT_IT_IS_DEAD))) {
+        return;
     }
-    await motherComes(player);
+    if (jossik) {
+        await dialogue([player, { npc: jossik, key: 'jossik' }], NO_YOU_DO_NOT_UNDERSTAND);
+    }
+    if (isInCave(player.position)) {
+        await motherComes(player);
+    }
 };
 
 export const talkToHurtJossik: npcInteractionActionHandler = async ({ player, npc }) => {
     if (stageOf(player) === Stage.beatenYoung) {
         await ofTheYoungOne(player, npc);
     } else if (stageOf(player) === Stage.repaired) {
+        let isSentFor = false;
         await dialogue(
             [player, { npc, key: 'jossik' }],
             [
@@ -62,10 +66,13 @@ export const talkToHurtJossik: npcInteractionActionHandler = async ({ player, np
                     Mood.neutral,
                     `I'll go back upstairs and let her know that I've found you and that you're still alive, and then we can work out some way of getting you out of here, okay?`,
                 ],
+                execute(() => (isSentFor = true)),
                 jossik => [Mood.scared, `NO! No, you can't leave me now! Look! They're coming again! Do something!`],
             ],
         );
-        await youngOneComes(player);
+        if (isSentFor && isInCave(player.position)) {
+            await youngOneComes(player);
+        }
     }
 };
 
