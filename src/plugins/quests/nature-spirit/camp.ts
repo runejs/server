@@ -1,21 +1,27 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import type { SpawnedItemInteractionAction } from '@engine/action/pipe/spawned-item-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import type { PickupRule } from '@plugins/items/item-rules';
 import { JOURNAL, MIRROR, Stage, stageOf } from './stages';
 
 /** What lies about Filliman's camp: quest_druidspirit.rs2. UNVERIFIED (CQ-113), all of it. */
+const BOWL = 'rs:washing_bowl';
 const BOWL_AT = new Position(3437, 3337, 0);
 const MIRROR_LIES_FOR = 200;
 
-/** Under the bowl that lies there, and no other, is a mirror for whoever has none with them. */
-export const liftsBowl = (player: Player, at: Position): void => {
-    if (at.equals(BOWL_AT) && !player.inventory.has(MIRROR)) {
-        player.instance.spawnWorldItem({ itemId: gameId(MIRROR), amount: 1 }, BOWL_AT.copy(), { owner: player, expires: MIRROR_LIES_FOR });
-        player.sendMessage('You find a small mirror under the washing bowl.');
+/** Under the bowl that lies there, and no other, is a mirror for whoever has none with them when it is taken. */
+export const hidesMirror: PickupRule = (_player, itemId, bowl) => {
+    if (itemId === gameId(BOWL) && bowl.position.equals(BOWL_AT)) {
+        bowl.onTaken = by => {
+            if (!by.inventory.has(MIRROR)) {
+                by.instance.spawnWorldItem({ itemId: gameId(MIRROR), amount: 1 }, BOWL_AT.copy(), { owner: by, expires: MIRROR_LIES_FOR });
+                by.sendMessage('You find a small mirror under the washing bowl.');
+            }
+        };
     }
+    return undefined;
 };
 
 export const looksAtTree = ({ player }: ObjectInteractionAction): void => {
