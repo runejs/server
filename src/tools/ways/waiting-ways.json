@@ -21,14 +21,6 @@
     ],
     "A fault, to be mended: WC-17": ["1539 open"],
     "A fault, to be mended: WC-22": ["5812 climb-up"],
-    "A player's own house, which the walk has not bought": [
-        "15477 enter",
-        "15478 enter",
-        "15479 enter",
-        "15480 enter",
-        "15481 enter",
-        "15482 enter"
-    ],
     "A ship's hold nobody gets into: its ladder is named so by Jagex (ship_laddertop_no_approach)": ["9745 climb-down"],
     "Big Chompy Bird Hunting, which is not built": ["3379 enter"],
     "Cabin Fever, which is not built": ["11209 cross"],
@@ -49,7 +41,6 @@
     "Elemental Workshop I, which is not built": ["3415 climb-down"],
     "Enakhra's Lament, which is not built": ["11045 climb-down", "11046 climb-down", "11047 climb-down", "11048 climb-down"],
     "Fairytale I - Growing Pains, which is not built": ["11999 squeeze-through"],
-    "Fishing Contest, which is not built": ["55 climb-down", "57 climb-down"],
     "Forgettable Tale, which is not built": ["6108 open"],
     "Ghosts Ahoy, which is not built": ["5265 climb-up"],
     "Heroes' Quest, which is not built": ["2629 push"],
