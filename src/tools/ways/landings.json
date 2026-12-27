@@ -1,5 +1,5 @@
 {
-    "Swensen's maze under his house, and on from room to room by its portals: down his ladder for whoever takes his trial, and never again": {
+    "Swensen's maze under his house, and on from room to room by its portals, or astray: down his ladder for whoever takes his trial, and never again": {
         "in": "src/plugins/quests/the-fremennik-trials/maze.ts",
         "quest": "rs:the_fremennik_trials",
         "from": [[2644, 3658, 0]],
@@ -11,8 +11,24 @@
             [2630, 10029, 0],
             [2653, 10034, 0],
             [2669, 10026, 0],
-            [2665, 10038, 0]
+            [2665, 10038, 0],
+            [2627, 10037, 0]
         ]
+    },
+    "Waterbirth Island, by Jarvald's longship": {
+        "in": "src/plugins/travel/waterbirth-ship.plugin.ts",
+        "from": [[2620, 3685, 0]],
+        "at": [[2543, 3760, 0]]
+    },
+    "Rellekka, by Jarvald's longship from the island": {
+        "in": "src/plugins/travel/waterbirth-ship.plugin.ts",
+        "from": [[2543, 3760, 0]],
+        "at": [[2620, 3685, 0]]
+    },
+    "The first cave under Waterbirth, whose mouth asks whether one minds dying": {
+        "in": "src/plugins/world/fremennik/waterbirth-ways.plugin.ts",
+        "from": [[2523, 3740, 0]],
+        "at": [[2442, 10146, 0]]
     },
     "Waterbirth's mountain top and the first floor under it, by the iron ladder that asks which way": {
         "in": "src/plugins/world/fremennik/waterbirth-ways.plugin.ts",

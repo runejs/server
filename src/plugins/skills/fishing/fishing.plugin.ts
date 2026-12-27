@@ -131,7 +131,9 @@ const rollForFish = (player: Player, method: Method, goesTo?: Spot['goesTo']): v
         const said = (item === fish && method.says?.[fish]) || message;
         if (goesTo) {
             player.skills.addExp('fishing', goesTo.xp);
-            player.sendMessage(`${said?.replace(/\.$/, '')} ${goesTo.words}`);
+            if (said) {
+                player.sendMessage(`${said.replace(/\.$/, '')} ${goesTo.words}`);
+            }
             return;
         }
         player.giveItem(item);
