@@ -98,6 +98,14 @@ describe("the Warriors' Guild's ground floor", () => {
             .join(' ')
             .replace(/<br>|\s+/g, ' ');
     };
+    /** One that ran for the corner may come back to the other side of the animator, and stand there: then it is gone after. */
+    const untilBeaten = async (suit: Npc, ticks: number): Promise<void> => {
+        await q.until(() => !armour(), ticks);
+        for (let blow = 0; blow < 10 && armour(); blow++) {
+            await clickInView(player, time, `npc:${suit.worldIndex}`, 'Attack');
+            await q.until(() => !armour(), 25);
+        }
+    };
     const layDown = async (metal: Metal): Promise<void> => {
         await q.goTo(BEFORE_IT);
         q.me().inventory.clear();
@@ -214,7 +222,7 @@ describe("the Warriors' Guild's ground floor", () => {
         expect(suitOf('iron').map(q.held)).toEqual([0, 0, 0]);
 
         // It is fought by whoever it sets upon, who strikes back
-        await q.until(() => !armour(), 100);
+        await untilBeaten(armour()!, 100);
         seen.push(...(await time.advance(4)).observations);
         expect(arrowGone).toHaveBeenCalled();
         const left = lying();
@@ -238,12 +246,7 @@ describe("the Warriors' Guild's ground floor", () => {
             expect(armour()?.key).toBe(`rs:animated_${metal}_armour`);
             const suit = armour()!;
             setHitpoints(suit, 1);
-            await q.until(() => !armour(), 60);
-            // One that ran for the corner may come back to the other side of the animator, and stand there: then it is gone after
-            for (let blow = 0; blow < 10 && armour(); blow++) {
-                await clickInView(player, time, `npc:${suit.worldIndex}`, 'Attack');
-                await q.until(() => !armour(), 25);
-            }
+            await untilBeaten(suit, 60);
             const { target, laidLow } = combatStateOf(suit);
             const how = `it is at ${suit.position.key}, after the player: ${target === q.me()}, running: ${laidLow}`;
             expect(armour() && how).toBeUndefined();
@@ -253,6 +256,32 @@ describe("the Warriors' Guild's ground floor", () => {
         300_000,
     );
 
+    it('has a nearly beaten suit fight on while its owner stands on its only way out', async () => {
+        wields(null);
+        q.me().skills.setLevel('strength', 1);
+        await layDown('rune');
+        await q.until(() => armour() !== undefined, 12);
+        const suit = armour()!;
+        await time.advance(2);
+        q.me().teleport(new Position(2851, 3538, 0));
+        suit.teleport(new Position(2851, 3537, 0));
+        await time.advance(1);
+        await clickInView(player, time, `npc:${suit.worldIndex}`, 'Attack');
+        let everRan = false;
+        for (let tick = 0; tick < 120; tick++) {
+            setHitpoints(suit, 11);
+            setHitpoints(q.me(), 99);
+            await time.advance(1);
+            everRan ||= !!combatStateOf(suit).laidLow;
+        }
+        expect([everRan, suit.position.x, suit.position.y]).toEqual([false, 2851, 3537]);
+        expect(combatStateOf(suit).target).toBe(q.me());
+        expect(combatStateOf(q.me()).target).toBe(suit);
+        suit.despawn();
+        q.me().skills.setLevel('strength', 99);
+        await time.advance(1);
+    }, 300_000);
+
     it('has a nearly beaten suit run for the corner, not to be hit on the way, and fight on from there', async () => {
         // A fist too weak to fell it before it runs
         wields(null);
@@ -261,6 +290,9 @@ describe("the Warriors' Guild's ground floor", () => {
         await q.until(() => armour() !== undefined, 12);
         const suit = armour()!;
         await time.advance(3);
+        // Out of its way: from one tile off, where the dice may have them step, they would wall it in
+        q.me().teleport(new Position(2851, 3540, 0));
+        await q.until(() => suit.position.y > 3537, 10);
         const corner = () => suit.position.x === 2849 && suit.position.y === 3534;
         // Kept near its end until the dice have it run
         for (let tick = 0; tick < 300 && !combatStateOf(suit).laidLow; tick++) {
