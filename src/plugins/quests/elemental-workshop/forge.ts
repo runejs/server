@@ -32,6 +32,7 @@ export const WORKBENCH = 3402;
 const [FILLS, SMELTS, WORKS] = [4862, 899, 896];
 const SMITHING_NEEDED = 20;
 const COAL_NEEDED = 4;
+const TINDERBOX = 'rs:tinderbox';
 /** The RuneScape wiki's Elemental bar (9 May 2008) and Elemental shield (28 October 2007). */
 const Experience = { bar: 7.5, shield: 20 } as const;
 
@@ -118,6 +119,9 @@ const smelts = async (player: Player): Promise<void> => {
 export const usesOnFurnace = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
     if (item.itemId === gameId(BOWL_OF_LAVA)) {
         await poursLava(player);
+    } else if (item.itemId === gameId(TINDERBOX) && !stateOf(player).furnaceLit) {
+        // UNVERIFIED (MF-197): Old School's alone
+        player.sendMessage('The tinderbox cannot make a spark large enough to light this.');
     } else if (!stateOf(player).furnaceLit) {
         player.sendMessage('The furnace is cold and useless for anything.');
     } else if (item.itemId === gameId(ORE)) {

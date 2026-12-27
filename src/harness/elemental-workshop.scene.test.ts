@@ -28,6 +28,7 @@ describe('Elemental Workshop I', () => {
     const TROUGH = { x: 2716, y: 9871 };
     const FURNACE = { x: 2725, y: 9874 };
     const BENCH = { x: 2717, y: 9887 };
+    const HATCH = { x: 2719, y: 9890 };
     const AMONG_ROCKS = [2696, 9879] as const;
     const FINISHED = 1 << 20;
     const ELEMENTAL = 4910;
@@ -256,6 +257,10 @@ describe('Elemental Workshop I', () => {
 
             await walker.go(2717, 9889, 2);
             await walker.item('rs:elemental_metal', 'Use');
+            expect(box(await walker.use('Door', 'Open', { near: HATCH }))).toContain("You're unable to open the locked hatch.");
+            expect(box(await walker.useOn('rs:hammer', 'Door', 'object', { near: HATCH }))).toContain(
+                'You try to stuff the object into the keyhole.',
+            );
             const bench = (await walker.seen('Workbench', 'object', { near: BENCH }))!;
             await player.click(bench.ref, 'Use');
             await walker.window();

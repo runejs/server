@@ -46,7 +46,7 @@
         "6560 climb-down"
     ],
     "Dwarf Cannon, which is not built": ["11 climb-up", "15604 open", "15605 open"],
-    "Elemental Workshop II, which is not built: the door by the workbench": ["3413 climb-down", "3413 open"],
+    "Elemental Workshop II, which is not built: the stairs under the hatch by the workbench": ["3413 climb-down"],
     "Enakhra's Lament, which is not built": ["11045 climb-down", "11046 climb-down", "11047 climb-down", "11048 climb-down"],
     "Fairytale I - Growing Pains, which is not built": ["11999 squeeze-through"],
     "Fishing Contest, which is not built": ["55 climb-down", "57 climb-down"],

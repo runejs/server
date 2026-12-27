@@ -51,6 +51,17 @@ export const goesUp = ({ player }: ObjectInteractionAction): void => {
 
 // --- What is in the boxes and crates ---
 
+// --- The way further down ---
+
+/** Beside the workbench: the second quest's, which is not built. UNVERIFIED (MF-197): its words, which Old School's transcript alone has. */
+export const HATCH = 3413;
+export const triesHatch = async ({ player }: ObjectInteractionAction): Promise<void> => {
+    await dialogue([player], [text => `You're unable to open the locked hatch.`]);
+};
+export const usesOnHatch = async ({ player }: ItemOnObjectAction): Promise<void> => {
+    await dialogue([player], [text => `You try to stuff the object into the keyhole. It doesn't fit.`]);
+};
+
 /** The needle's in the western cave and the leather's in the middle room, by Old School's guide; Lost City has them in others. */
 export const BOWL_BOXES = 3397;
 export const LEATHER_CRATE = 3394;

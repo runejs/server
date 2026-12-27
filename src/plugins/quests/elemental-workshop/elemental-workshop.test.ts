@@ -196,6 +196,12 @@ describe('Elemental Workshop I', () => {
         }
     });
 
+    it('is not lit with a tinderbox', async () => {
+        const tinder = (state: Partial<WorkshopState>) => intoFurnace('rs:tinderbox', state, ['rs:tinderbox']);
+        expect((await tinder({})).says).toBe('The tinderbox cannot make a spark large enough to light this.');
+        expect((await tinder({ furnaceLit: true })).says).toBe('The furnace is so hot it will destroy almost anything put in it.');
+    });
+
     it('lights the furnace with lava, and the bowl is empty again', async () => {
         const { player, told, pack } = playerWith(Stage.started, {}, ['rs:a_stone_bowl:2889']);
         await usesOnFurnace({ player, item: { itemId: gameId('rs:a_stone_bowl:2889'), amount: 1 } } as never);

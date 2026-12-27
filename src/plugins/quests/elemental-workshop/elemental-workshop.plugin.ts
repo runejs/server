@@ -14,6 +14,7 @@ import { BATTERED_BOOK, QUEST_ID, SHIELD, SLASHED_BOOK, workshopVarps } from './
 import {
     BOWL_BOXES,
     EMPTY_CRATES,
+    HATCH,
     LEATHER_CRATE,
     NEEDLE_CRATE,
     STAIRS,
@@ -24,7 +25,9 @@ import {
     searchesBoxes,
     searchesLeatherCrate,
     searchesNeedleCrate,
+    triesHatch,
     triesWall,
+    usesOnHatch,
     usesOnWall,
 } from './way-in';
 
@@ -88,6 +91,8 @@ export default {
         useOn([Wall.left, Wall.right], usesOnWall),
         click(STAIRS.down, 'climb-down', goesDown),
         click(STAIRS.up, 'climb-up', goesUp),
+        click(HATCH, 'open', triesHatch),
+        useOn(HATCH, usesOnHatch),
         click(BOWL_BOXES, 'search', searchesBoxes),
         click(LEATHER_CRATE, 'search', searchesLeatherCrate),
         click(NEEDLE_CRATE, 'search', searchesNeedleCrate),
