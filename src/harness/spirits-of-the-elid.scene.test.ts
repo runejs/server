@@ -365,6 +365,15 @@ describe('Spirits of the Elid', () => {
             expect(self().skills.hitpoints.level).toBe(106);
             await put(3440, 2915);
             expect((await walker.talk('Awusah the Mayor')).join(' ')).toContain('the water is flowing freely.');
+            await put(3438, 2893);
+            expect((await walker.talk('Usi')).join(' ')).toContain("You're pretty much a local hero now.");
+            await put(3422, 2916);
+            expect((await walker.talk('Ali the Carter', ["I think I'll give it a miss."])).join(' ')).toContain(
+                'Business here really seems to have dried up.',
+            );
+            expect((await walker.talk('Rokuh', ["How's business, now that the curse has gone?"])).join(' ')).toContain(
+                'all my friends are much happier too',
+            );
         },
         PLAY,
     );

@@ -8,7 +8,7 @@ import { isWoman } from '@plugins/random-events/core/manners';
 import { BALLAD, STATUETTE, Stage, carries, isDone, reaches, stageOf } from './stages';
 
 /**
- * Ghaslor, who keeps the ballad (OSRS 1788, t4799 to t4813), Shiratti, who keeps the shrine, and what others of Nardah know of the curse. What is not recorded is the
+ * Ghaslor, who keeps the ballad (OSRS 1788, t4799 to t4813), and Shiratti, who keeps the shrine. What is not recorded is the
  * OSRS wiki's transcript of the quest and of the two (December 2025 and 2026).
  *
  * UNVERIFIED (SE-A): the faces of what is not in the recording, which are ours. A recording or a film of those talks would settle them.
@@ -237,58 +237,4 @@ export const talkToShiratti: npcInteractionActionHandler = async ({ player, npc 
             ? hearsSheWasRight
             : keepsTheShrine(player);
     await dialogue([player, { npc, key: 'shiratti' }], talk);
-};
-
-/** Those who have but a word to say of it, from the mayor's asking until it is over. */
-export const NEIGHBOURS = ['rs:garai', 'rs:nkuku', 'rs:usi', 'rs:habibah', 'rs:meskhenet', 'rs:zahra'];
-const FRIENDS_OF_THE_MAYOR = ['rs:habibah', 'rs:meskhenet', 'rs:zahra'];
-const HI = 'Hi, I am trying to find the cause of the curse on your town.';
-
-const word = (key: string, stage: number): DialogueTree => {
-    if (FRIENDS_OF_THE_MAYOR.includes(key)) {
-        return stage >= Stage.heardTheSpirits
-            ? [
-                  player => [Mood.neutral, 'I heard the people of Nardah threw their statue of Elidinis away.'],
-                  neighbour => [Mood.quiz, "Yes that's correct. Why do you ask?"],
-                  player => [Mood.neutral, "I've found out that action seems to have caused this town's curse."],
-                  neighbour => [
-                      Mood.neutral,
-                      "Well, I guess that would be logical conclusion. I don't really know where the statue was thrown. Awusah might know.",
-                  ],
-              ]
-            : [
-                  player => [Mood.neutral, HI],
-                  neighbour => [Mood.quiz, 'Ah I see. Awusah has enlisted your help?'],
-                  player => [Mood.neutral, 'Yes he has.'],
-                  neighbour => [
-                      Mood.neutral,
-                      "Well, I really don't know why it might have happened. Maybe Ghaslor has some ideas. He's very wise and old and is the town's archivist. He lives in the northeast corner of town.",
-                  ],
-              ];
-    }
-    switch (key) {
-        case 'rs:garai':
-            return [
-                player => [Mood.neutral, HI],
-                neighbour => [Mood.quiz, 'What curse is that?'],
-                player => [
-                    Mood.confused,
-                    "Don't you know? The curse that has stopped your fountain working and made all the water dry up when you bring it back from the river?",
-                ],
-                neighbour => [Mood.confused, "Ohh that's because of a curse? I didn't think of that."],
-                player => [Mood.quiz, 'So any ideas about the cause of the curse?'],
-                neighbour => [Mood.neutral, 'Absolutely none.'],
-            ];
-        case 'rs:nkuku':
-            return [
-                player => [Mood.neutral, HI],
-                neighbour => [Mood.sad, "It's terrible isn't it. Surely it is because we let the holy Saradominist priest die."],
-            ];
-        default:
-            return [player => [Mood.neutral, HI], neighbour => [Mood.neutral, "Well I think that's what everyone wants to know."]];
-    }
-};
-
-export const askNeighbour: npcInteractionActionHandler = async ({ player, npc }) => {
-    await dialogue([player, { npc, key: 'neighbour' }], word(npc.key, stageOf(player)));
 };
