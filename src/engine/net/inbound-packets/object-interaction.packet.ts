@@ -6,6 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Rights } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
+import { dropClick, isForAnotherForm, offers } from './other-forms';
 
 interface ObjectInteractionData {
     objectId: number;
@@ -84,7 +85,8 @@ const objectInteractionPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
-    if (objectConfig.configChangeDest) {
+    const forms = objectConfig.configChangeDest;
+    if (forms) {
         let morphIndex = -1;
         if (objectConfig.varbitId === -1) {
             if (objectConfig.configId !== -1) {
@@ -97,8 +99,14 @@ const objectInteractionPacket = (player: Player, packet: PacketData) => {
             morphIndex = getVarbitMorphIndex(objectConfig.varbitId, player.metadata.configs);
         }
         if (morphIndex !== -1) {
-            objectConfig = findObject(objectConfig.configChangeDest[morphIndex]);
+            objectConfig = findObject(forms[morphIndex]);
         }
+    }
+
+    const actionIdx = objectInteractionPackets[packetId].index;
+    if (!offers(objectConfig?.options, actionIdx) && isForAnotherForm(forms, actionIdx, id => findObject(id)?.options)) {
+        dropClick(`object ${objectId}`, actionIdx);
+        return;
     }
 
     if (!objectConfig) {
@@ -106,7 +114,6 @@ const objectInteractionPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
-    const actionIdx = objectInteractionPackets[packetId].index;
     let optionName = `action-${actionIdx + 1}`;
     if (objectConfig.options && objectConfig.options.length >= actionIdx) {
         if (!objectConfig.options[actionIdx]) {
