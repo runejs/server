@@ -199,6 +199,13 @@ describe('its guards', () => {
                     if (typeof graphics === 'object' && graphics.id === ZEDS) zeds.push(scene.world.currentTick);
                     playGraphics.call(guard, graphics);
                 };
+                // Both by the world's own clock, which the observations do not count by
+                const snores: number[] = [];
+                const { playLocationSound } = scene.world;
+                scene.world.playLocationSound = (...sound) => {
+                    if (sound[2] === SNORE) snores.push(scene.world.currentTick);
+                    playLocationSound.call(scene.world, ...sound);
+                };
                 const { observations } = await time.advance(60);
                 // One who sleeps strikes nobody, however near
                 expect(observations.filter(({ type, animation }) => type === 'npc.animation' && Number(animation) === 284)).toEqual([]);
@@ -209,7 +216,7 @@ describe('its guards', () => {
                 expect(heard.length).toBeGreaterThanOrEqual(atLeast);
                 // Every 8 to 16 ticks, seen a tick before it is heard (OSRS 739 to 741)
                 expect(heard.length).toBeLessThanOrEqual(atLeast ? 8 : 0);
-                expect(heard.map(({ tick }) => Number(tick) - 1).filter(tick => !zeds.includes(tick))).toEqual([]);
+                expect(snores.map(tick => tick - 1)).toEqual(zeds.slice(0, snores.length));
             } finally {
                 await scene.destroy();
             }
