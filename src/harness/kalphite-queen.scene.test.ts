@@ -183,6 +183,7 @@ describe('the Queen clicked on as she rises', () => {
     let scene: Scene;
     let rose: number;
     let struck: number[];
+    let takes: number;
     let steps: number;
 
     beforeAll(async () => {
@@ -207,6 +208,7 @@ describe('the Queen clicked on as she rises', () => {
             await player.click(`npc:${her.worldIndex}`, 'Attack');
             seen.push(...(await time.advance(1)).observations);
             if (tick < 14 && !her.position.equals(at)) steps++;
+            if (me.interaction.active) takes ??= tick;
         }
         // She throws up her guard (1179) at a blow
         struck = seen.filter(o => o.type === 'npc.animation' && Number(o.animation) === 1179).map(o => o.tick);
@@ -217,7 +219,11 @@ describe('the Queen clicked on as she rises', () => {
     });
 
     it('cannot be struck before the fourteenth tick, and can be then', () => {
-        expect(struck[0]).toBe(rose + 14);
+        // The click of the tick before is the first that takes. They have come to stand under her, and both step off, each any way: the blow falls
+        // then or, when they went the same way, a tick or some later
+        expect(takes).toBe(13);
+        expect(struck[0]).toBeGreaterThanOrEqual(rose + 14);
+        expect(struck[0]).toBeLessThanOrEqual(rose + 18);
     });
 
     it('takes no step meanwhile', () => {
