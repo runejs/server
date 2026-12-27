@@ -1,13 +1,15 @@
+import { tabIndex } from '@engine/interface/interface-state';
 import type { Player } from '@engine/world/actor/player/player';
-import { SidebarTab } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { bringEvent, eventOver } from '@plugins/random-events/core/events';
 import { logger } from '@runejs/common';
 import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { leaveRoom } from './util/leave-room';
+import { tabsOpen } from './util/tabs-open';
 
 /**
  * How one lands in the random events' rooms, by the ticks: the tabs shut in the tick of the landing itself, the smoke is heard in it
@@ -26,25 +28,26 @@ interface Landing {
     /** Heard in the tick of the landing. */
     smoke: boolean;
     /** Which tab is shut there. */
-    shut?: SidebarTab;
+    shut?: number;
     /** Heard as they are swept off. */
     swept?: number;
 }
 
 const LANDINGS: Landing[] = [
-    { event: 'mime', box: 0, smoke: true, shut: SidebarTab.INVENTORY },
-    { event: 'maze', box: 0, smoke: true, shut: SidebarTab.INVENTORY },
-    { event: 'drill demon', box: 1, smoke: true, shut: SidebarTab.INVENTORY },
+    { event: 'mime', box: 0, smoke: true, shut: tabIndex.inventory },
+    { event: 'maze', box: 0, smoke: true, shut: tabIndex.inventory },
+    { event: 'drill demon', box: 1, smoke: true, shut: tabIndex.inventory },
     { event: 'forester', box: 1, smoke: true },
     { event: 'gravedigger', work: 'burying', box: 1, smoke: false },
-    { event: 'beekeeper', work: 'flax', box: 2, smoke: true, shut: SidebarTab.INVENTORY },
-    { event: 'quiz', box: 5, smoke: true, shut: SidebarTab.INVENTORY },
+    { event: 'beekeeper', work: 'flax', box: 2, smoke: true, shut: tabIndex.inventory },
+    { event: 'quiz', box: 5, smoke: true, shut: tabIndex.inventory },
     { event: 'evil bob', work: 'spells', box: 1, smoke: false, swept: SPELL },
-    { event: 'prison pete', work: 'spells', box: -1, smoke: false, shut: SidebarTab.EMOTES, swept: SPELL_BACKWARDS },
+    { event: 'prison pete', work: 'spells', box: -1, smoke: false, shut: tabIndex.emotes, swept: SPELL_BACKWARDS },
 ];
 
 describe("the landing in a random event's room", () => {
     let scene: Scene;
+    let player: PlayerChannel;
     let time: Lockstep;
 
     const me = (): Player => scene.world.findPlayer(scene.username)!;
@@ -53,7 +56,7 @@ describe("the landing in a random event's room", () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2231 });
         scene.placePlayer({ at: FIELD, skills: { hitpoints: 50 } });
-        ({ time } = await scene.begin());
+        ({ player, time } = await scene.begin());
     }, 300_000);
 
     beforeEach(async () => {
@@ -97,6 +100,8 @@ describe("the landing in a random event's room", () => {
                 }
             }
             expect(boxes[0] ?? -1).toBe(box);
+            // Wherever they are held, they may leave the game
+            expect(await tabsOpen(player)).toContain(tabIndex.logout);
         },
         120_000,
     );
@@ -111,7 +116,7 @@ describe("the landing in a random event's room", () => {
                 isAway() && asked[4] === me().instance ? Promise.reject(new Error('nobody comes')) : spawnNpc.apply(scene.world, asked),
             );
         const teleports = jest.spyOn(me(), 'teleport');
-        const magicTab = me().sidebarWidget(SidebarTab.MAGIC);
+        const magicTab = me().sidebarWidget(tabIndex.spells);
         const failed = () => told.mock.calls.some(([, reason]) => (reason as Error | undefined)?.message === 'nobody comes');
         try {
             // One that begins with the landing, and one that waits for its people
@@ -130,7 +135,7 @@ describe("the landing in a random event's room", () => {
                 expect(teleports).toHaveBeenCalledTimes(2);
                 expect(isAway()).toBe(false);
                 expect([me().position.x, me().position.y]).toEqual([FIELD.x, FIELD.y]);
-                expect(me().sidebarWidget(SidebarTab.MAGIC)).toBe(magicTab);
+                expect(me().sidebarWidget(tabIndex.spells)).toBe(magicTab);
                 expect(me().lock.has('room')).toBe(false);
             }
         } finally {
