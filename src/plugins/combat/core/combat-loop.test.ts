@@ -1,6 +1,7 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { createCombatActor } from './_testing';
+import { setAttackRule } from './attack-rules';
 import { onFightStart, startCombat } from './combat-loop';
 import { combatStateOf, underAttackBy } from './combat-state';
 import type { AttackStrategy } from './strategy';
@@ -190,6 +191,26 @@ describe('the combat loop', () => {
 
             await attacker.advance(1);
             expect(strategy.perform).toHaveBeenCalledTimes(2);
+        });
+
+        it('should end, without another swing, when a rule asked at every swing refuses it', async () => {
+            let allowed = true;
+            const asked: string[] = [];
+            const rule = (_player: Player, _target: Actor, _means: string, moment: string): string | undefined => {
+                asked.push(moment);
+                return allowed ? undefined : '';
+            };
+            setAttackRule('test', rule, { everySwing: true });
+            await attacker.advance(1);
+            allowed = false;
+            await attacker.advance(4);
+            setAttackRule('test', () => undefined);
+
+            // Asked for a swing, not for every tick between two
+            expect(asked).toEqual(['swing', 'swing']);
+            expect(strategy.perform).toHaveBeenCalledTimes(1);
+            expect(attacker.interaction.active).toBe(false);
+            expect(strategy.ended).toHaveBeenCalledTimes(1);
         });
 
         it('should keep the attack timer when a new fight starts', async () => {
