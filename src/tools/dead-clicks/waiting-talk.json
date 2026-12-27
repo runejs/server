@@ -1,7 +1,5 @@
 {
     "A Fairy Tale, which is not built": [
-        "rs:cow:3309 talk-to",
-        "rs:sheep:3310 talk-to",
         "rs:unnamed_3314 talk-to",
         "rs:unnamed_3315 talk-to",
         "rs:unnamed_3316 talk-to",
@@ -31,7 +29,6 @@
     ],
     "Biohazard, which is not built": ["rs:guidor talk-to"],
     "Cabin Fever, which is not built": [
-        "rs:bill_teach talk-to",
         "rs:bill_teach:3157 talk-to",
         "rs:bill_teach:3158 talk-to",
         "rs:bill_teach:3159 talk-to",
@@ -79,7 +76,6 @@
     ],
     "Death Plateau, which is not built": ["rs:bob:1091 talk-to", "rs:harold talk-to", "rs:tenzing talk-to"],
     "Desert Treasure, which is not built": [
-        "rs:archaeologist talk-to",
         "rs:bartender:1921 talk-to",
         "rs:ice_troll:1935 talk-to",
         "rs:malak talk-to",
@@ -91,7 +87,6 @@
     "Devious Minds, which is not built": ["rs:unnamed_3074 talk-to"],
     "Eadgar's Ruse, which is not built": ["rs:eadgar talk-to"],
     "Enakhra's Lament, which is not built": [
-        "rs:aristarchus talk-to",
         "rs:pentyn talk-to",
         "rs:unnamed_3128 talk-to",
         "rs:unnamed_3136 talk-to",
@@ -103,21 +98,8 @@
     ],
     "Fishing Contest, which is not built": ["rs:big_dave talk-to", "rs:bonzo talk-to", "rs:joshua talk-to", "rs:unnamed_226 talk-to"],
     "Garden of Tranquillity, which is not built": ["rs:ellamaria talk-to"],
-    "Ghosts Ahoy, which is not built": [
-        "rs:ghost_banker talk-to",
-        "rs:ghost_captain talk-to",
-        "rs:ghost_captain:1705 talk-to",
-        "rs:ghost_farmer talk-to",
-        "rs:old_man talk-to",
-        "rs:unnamed_1687 talk-to",
-        "rs:velorina talk-to"
-    ],
-    "Hazeel Cult, which is not built": [
-        "rs:alomone talk-to",
-        "rs:clivet talk-to",
-        "rs:hazeel_cultist talk-to",
-        "rs:henryeta_carnillean talk-to"
-    ],
+    "Ghosts Ahoy, which is not built": ["rs:ghost_farmer talk-to", "rs:old_man talk-to", "rs:unnamed_1687 talk-to", "rs:velorina talk-to"],
+    "Hazeel Cult, which is not built": ["rs:alomone talk-to", "rs:clivet talk-to", "rs:hazeel_cultist talk-to"],
     "Heroes' Quest, which is not built": ["rs:grip talk-to", "rs:trobert talk-to"],
     "Holy Grail, which is not built": [
         "rs:black_knight_titan talk-to",
@@ -187,7 +169,6 @@
     ],
     "In Search of the Myreque, which is not built": [
         "rs:curpile_fyod talk-to",
-        "rs:cyreg_paddlehorn talk-to",
         "rs:harold_evans talk-to",
         "rs:ivan_strom talk-to",
         "rs:polmafi_ferdygris talk-to",
@@ -513,7 +494,6 @@
         "rs:captain_braindeath talk-to",
         "rs:captain_donnie talk-to",
         "rs:davey talk-to",
-        "rs:pirate_pete talk-to",
         "rs:pirate_pete:2826 talk-to",
         "rs:zombie_protester talk-to",
         "rs:zombie_protester:2832 talk-to",
@@ -544,8 +524,6 @@
         "rs:genie:3022 talk-to",
         "rs:ghaslor_the_elder talk-to",
         "rs:hallak talk-to",
-        "rs:meskhenet talk-to",
-        "rs:nardah_banker talk-to",
         "rs:nirrie talk-to",
         "rs:tirrie talk-to"
     ],
@@ -602,7 +580,6 @@
     "The Fremennik Trials, which is not built": [
         "rs:askeladden:2439 talk-to",
         "rs:bardur talk-to",
-        "rs:fish_monger talk-to",
         "rs:sailor talk-to",
         "rs:torbrund talk-to"
     ],

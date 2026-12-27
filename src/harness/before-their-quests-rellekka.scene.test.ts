@@ -43,6 +43,7 @@ describe('the Fremennik to an outerlander', () => {
         ['rs:ospak', 1, `Shhh! I'm waiting for the show!`],
         ['rs:styrmir', 1, `Shhh! I'm waiting for the show!`],
         ['rs:fur_trader:1316', 1, `I don't sell to outerlanders.`],
+        ['rs:fish_monger', 1, `I don't sell to outerlanders.`],
         ['rs:lalli', 3, 'Uh.... okay...'],
         ['rs:longhall_bouncer', 1, 'Talent only, backstage.'],
         ['rs:manni_the_reveller', 4, 'He will speak for the tribe.'],

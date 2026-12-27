@@ -195,6 +195,9 @@ export default {
         ]),
         plainTalk(['rs:fridgeir', 'rs:ospak', 'rs:styrmir'], [npc => [Mood.neutral, `Shhh! I'm waiting for the show!`]]),
         plainTalk('rs:fur_trader:1316', [npc => [Mood.neutral, `I don't sell to outerlanders.`]]),
+        plainTalk('rs:fish_monger', [npc => [Mood.neutral, `I don't sell to outerlanders.`]], ({ player }) =>
+            player.sendMessage('Only Fremenniks may purchase fish here.'),
+        ),
         plainTalk('rs:lalli', [
             player => [Mood.happy, `Hello there.`],
             npc => [Mood.angry, `Bah! Puny humans always try steal Lallis' golden apples! You go away now!`],

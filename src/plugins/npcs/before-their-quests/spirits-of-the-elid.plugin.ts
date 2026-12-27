@@ -22,7 +22,10 @@ const notTheBestOfTimes: DialogueTree = [
 export default {
     pluginId: 'rs:before_spirits_of_the_elid',
     hooks: [
-        plainTalk('rs:habibah', [player => [Mood.happy, `Good day to you.`], npc => [Mood.sad, `Hello.`], leadTo(() => notTheBestOfTimes)]),
+        plainTalk(
+            ['rs:habibah', 'rs:meskhenet'],
+            [player => [Mood.happy, `Good day to you.`], npc => [Mood.sad, `Hello.`], leadTo(() => notTheBestOfTimes)],
+        ),
         plainTalk('rs:zahra', [npc => [Mood.sad, `Hello.`], leadTo(() => notTheBestOfTimes)]),
         plainTalk('rs:shiratti_the_custodian', [
             options => [

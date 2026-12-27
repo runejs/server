@@ -14,8 +14,8 @@ const heard =
 /**
  * Port Phasmatys and the crone by its wood, to somebody who has not begun Ghosts Ahoy: OSRS's transcripts, each one's own. The ghosts wail at whoever has no
  * ghostspeak amulet on. Of Robin the end is the quest's, whose bed linen is a task of it, and so is what the innkeeper has to be done. Not here are Velorina,
- * whose talk is the quest from the first; the banker, whom the bank has; the farmer, of whom there is no page; and the captain, whose boat to Dragontooth
- * Island goes nowhere yet.
+ * whose talk is the quest from the first; the farmer, of whom there is no page; and the banker and the two captains, who have plugins of their own
+ * (morytania/ghost-banker, travel/dragontooth-boat).
  *
  * UNVERIFIED (MF-188): that OSRS's words are those of 2006, and the faces but the sailor's and the wail's, which are recorded (OSRS 1846 t6271 to t6277).
  * A film of 2006 in Port Phasmatys would settle them.

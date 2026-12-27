@@ -7,11 +7,19 @@ import { plainTalk } from '../talk/plain-talk';
  * quest_hazeelcult. Whether to help Sir Ceril is the quest's to ask.
  *
  * UNVERIFIED (MF-186): Ceril's words, and the butler's last, are otherwise in OSRS, whose quest was gone over in January 2023. A film of 2006 would
- * settle them.
+ * settle them. Henryeta, of whom 377 has nothing, is OSRS's (MF-188).
  */
 export default {
     pluginId: 'rs:before_the_hazeel_cult',
     hooks: [
+        plainTalk('rs:henryeta_carnillean', [
+            player => [Mood.neutral, `Hello.`],
+            npc => [
+                Mood.neutral,
+                `Oh, hello. If you wish to look around the Carnillean family home, please refrain from touching anything with those grubby hands of yours.`,
+            ],
+            player => [Mood.neutral, `Okay...`],
+        ]),
         plainTalk('rs:ceril_carnillean', [
             player => [Mood.neutral, `Hello there.`],
             npc => [

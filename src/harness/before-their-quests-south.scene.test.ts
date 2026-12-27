@@ -59,6 +59,14 @@ describe('people of the desert, Phasmatys and elsewhere whose quests are still t
         ['rs:bernald', 3, `otherwise I could lose all this year's crops.`],
         ['rs:jorral', 10, 'But there must be something.'],
         ['rs:daero', 1, 'Daero seems like he is enjoying himself too much to talk.'],
+        ['rs:meskhenet', 6, `He's in the big house on the east side of the town square.`],
+        ['rs:aristarchus', 2, 'Okay then.'],
+        ['rs:archaeologist', 2, 'He seems to be lost in his own thoughts...'],
+        ['rs:cyreg_paddlehorn', 1, 'due to the high ghast activity in Mort Myre.'],
+        ['rs:bill_teach', 9, 'would ye like te be a pirate?'],
+        ['rs:pirate_pete', 4, 'the kind of monsters I have problems with.'],
+        ['rs:cow:3309', 2, 'The cow is studiously ignoring you.'],
+        ['rs:henryeta_carnillean', 3, 'Okay...'],
         ['rs:the_face', 2, `She looks through you as if you don't exist.`],
         ['rs:grimesquit', 6, 'Em... Ahemm.. Excuse me?'],
         ['rs:phingspet', 6, 'Em... Ahemm.. Excuse me?'],
@@ -104,6 +112,8 @@ describe('people of the desert, Phasmatys and elsewhere whose quests are still t
             ['Hello, what is this place?', 'What do you do here?', 'Do you have any quests?', 'Ok, thanks.'],
             'Ok, thanks.',
         ],
+        ['rs:sheep:3310', ['No thanks.'], 'You humans have absolutely no understanding of art!'],
+        ['rs:nardah_banker', ['What is this place?', 'And what do you do?'], 'Leave your valuables with us if you want to keep them safe.'],
         ['rs:uglug_nar', [`Hey, what's going on here?`], `see - what's what!`],
         [
             'rs:zavistic_rarve',
@@ -128,6 +138,8 @@ describe('people of the desert, Phasmatys and elsewhere whose quests are still t
     it.each([
         ['rs:ghost_innkeeper', ['Can I buy a beer?'], 'We of this village do not have much of a thirst these days.'],
         ['rs:ghost_sailor', [], 'Aye, matey.'],
+        ['rs:ghost_captain:1705', [], 'this ship is going nowhere.'],
+        ['rs:ghost_banker', ['What is this place?', 'And what do you do?'], 'if you want to keep them safe.'],
         ['rs:gravingas', [], 'so apathetic to politics.'],
     ] as [string, string[], string][])(
         '%s wails, and is understood with a ghostspeak amulet on',
