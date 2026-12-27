@@ -182,13 +182,16 @@ export const talksToMummy = async ({ player, npc }: NpcInteractionAction): Promi
     await dialogue(
         [player, { npc, key: 'mummy' }],
         [
-            mummy => [Mood.neutral, '*sigh* Not another one.'],
+            mummy => [Mood.bored, '*sigh* Not another one.'],
             player => [Mood.quiz, 'Another what?'],
-            mummy => [Mood.neutral, "Another 'archaeologist'."],
+            mummy => [Mood.bored, "Another 'archaeologist'."],
             mummy => [Mood.angry, "I'm not going to let you plunder my Master's tomb you know."],
-            player => [Mood.sad, "That's a shame, have you got anything else I could do while I'm here?"],
-            mummy => [Mood.neutral, 'If it will keep you out of mischief I suppose I could set something up for you...'],
-            mummy => [Mood.quiz, 'I have a few rooms full of some things you humans might consider valuable, do you want to give it a go?'],
+            player => [Mood.quiz, "That's a shame, have you got anything else I could do while I'm here?"],
+            mummy => [Mood.bored, 'If it will keep you out of mischief I suppose I could set something up for you...'],
+            mummy => [
+                Mood.neutral,
+                'I have a few rooms full of some things you humans might consider valuable, do you want to give it a go?',
+            ],
             options => [
                 'That sounds like fun, what do I do?',
                 [leadTo(explains)],
@@ -196,8 +199,8 @@ export const talksToMummy = async ({ player, npc }: NpcInteractionAction): Promi
                 [player => [Mood.neutral, 'Not right now.'], mummy => [Mood.neutral, 'Well, get out of here then.']],
                 "I know what I'm doing - let's get on with it.",
                 [
-                    player => [Mood.neutral, "I know what I'm doing - let's get on with it."],
-                    mummy => [Mood.neutral, "Fine, I'll take you to the first room now..."],
+                    player => [Mood.happy, "I know what I'm doing - let's get on with it."],
+                    mummy => [Mood.bored, "Fine, I'll take you to the first room now..."],
                     goesPlundering(player),
                 ],
                 ...(holdsASceptre(player) ? ['I want to charge my sceptre.', [leadTo(chargesSceptre)]] : []),
@@ -393,7 +396,7 @@ export const treasureOnSimon = async ({ player, npc, item }: ItemOnNpcAction): P
     await dialogue(
         [player, { npc, key: 'simon' }],
         [
-            simon => [Mood.quiz, 'You wanna sell that mate?'],
+            simon => [Mood.happy, 'You wanna sell that mate?'],
             options => [
                 'Yes, show me the money.',
                 [

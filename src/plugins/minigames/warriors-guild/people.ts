@@ -427,7 +427,7 @@ export const talkToSloane: npcInteractionActionHandler = async details => {
             ? [
                   them => [Mood.happy, `Ahhh, hello there, ${player.displayName}.`],
                   them => [
-                      Mood.happy,
+                      Mood.neutral,
                       `Ah, but I can see you are already as strong as is possible! Perhaps you have come to me to purchase a Cape of Strength, and thus join the elite few who have mastered this exacting skill?`,
                   ],
                   (options, tag_start) => [

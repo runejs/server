@@ -333,8 +333,8 @@ const feeds: itemOnNpcActionHandler = ({ player, npc: bob, item }) => {
         // Whether they hear him out or not
         slavery.asleep = true;
         void talks(player, [
-            bob => [Mood.asleep, "Mmm, mmm... that's... mmm... delicious..."],
-            bob => [Mood.asleep, 'Now, let me take... a little... catnap...'],
+            bob => [Mood.bored, "Mmm, mmm... that's... mmm... delicious..."],
+            bob => [Mood.bored, 'Now, let me take... a little... catnap...'],
         ]).then(() => bob.exists && bob.say('ZZZzzz'));
     } else {
         void talks(player, [bob => [Mood.angry, 'What am I to do with that? Catch me some fish, puny human!']]);
