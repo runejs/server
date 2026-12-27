@@ -1,5 +1,6 @@
 import type { ItemInteractionActionHook, itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { PASS } from '@engine/action/pipe/npc-interaction.action';
+import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
@@ -20,7 +21,9 @@ import {
     talkToSalesman,
 } from './beer';
 import { BRUNDT, givesName, talkToBrundt } from './brundt';
+import { DRAUGEN, draugenIsBeaten, findsNothingMore, locates } from './hunt';
 import { FREMENNIK_TRIALS_JOURNAL } from './journal';
+import { KOSCHEI, climbsDown, climbsUp, diesDownThere, fallsToKoschei, formIsBeaten, offTheRoof, toTheRoof, wakesAbove } from './koschei';
 import {
     ASKELADDEN,
     FLEECE,
@@ -53,14 +56,26 @@ import {
     triesPlainLyre,
 } from './lyre';
 import { DRINKERS, KEG, MANNI, WEAK_KEG, changesBeer, kegGuarded, talkToDrinker, talkToManni } from './manni';
+import { climbsBack, climbsOut, climbsRope, goesDown, throughPortal } from './maze';
 import { PEER, talkToPeer } from './peer';
-import { SIGLI, talkToSigli } from './sigli';
+import { HOUSE } from './peers-house';
+import { FULL_TALISMAN, SIGLI, TALISMAN, talkToSigli } from './sigli';
 import { BOUNCER, HECKLERS, opensStageDoor, playsBlessedLyre, talkToBouncer, talkToHeckler } from './stage';
 import { QUEST_ID, isUnderWay, trialsVarps } from './stages';
 import { SWENSEN, talkToSwensen } from './swensen';
 import { THORVALD, sardineOnThorvald, talkToThorvald } from './thorvald';
+import { TOWN } from './town';
 import { CITIZENS, FISHERMAN, KEEPERS, SAILOR_OF_MISCELLANIA, sailsHome, talkToCitizen, talkToFisherman, talkToSailor } from './townsfolk';
 import { SAILOR } from './trades';
+import {
+    ANIMAL_PARTS,
+    ASKELADDEN_ON_THE_ISLAND,
+    BARDUR,
+    itemOnBardur,
+    partOnAskeladden,
+    talkToAskeladdenOnTheIsland,
+    talkToBardur,
+} from './waterbirth-folk';
 
 const HELM = 'rs:fremennik_helm';
 /** Jagex's manual (1838, 13 August 2006): the same for each. */
@@ -79,11 +94,39 @@ const REWARDED = [
 ] as const;
 
 const PIPE = 'rs:object/4162';
+/** Thorvald's: down to Koschei or up on the roof, up from him, and off the roof. */
+const WARRIORS_LADDER = { house: 'rs:object/4187', ground: 'rs:object/4188', roof: 'rs:object/4189' } as const;
+/** Swensen's: down, back up, out at the far end, the ropes, and the portals, of which 4157 are the wrong ones. */
+const MAZE = { down: 'rs:object/4158', back: 'rs:object/4159', out: 'rs:object/4160', rope: 'rs:object/4161' } as const;
+const PORTALS = [
+    'rs:object/4150',
+    'rs:object/4151',
+    'rs:object/4152',
+    'rs:object/4153',
+    'rs:object/4154',
+    'rs:object/4155',
+    'rs:object/4156',
+    'rs:object/4157',
+];
+
 const ALTAR = 'rs:object/4141';
 const SWAYING_TREE = 'rs:object/4142';
 const LALLIS_CAVE = 'rs:object/4147';
 const STAGE_DOOR = 'rs:object/4148';
 const CAULDRON = 'rs:object/4149';
+
+const clicked = (
+    objectIds: string | string[],
+    options: string,
+    handler: objectInteractionActionHandler,
+): ObjectInteractionActionHook & { type: 'object_interaction' } => ({
+    type: 'object_interaction',
+    objectIds,
+    options,
+    walkTo: true,
+    scriptArriveDelay: true,
+    handler,
+});
 
 const fromThePack = (
     itemIds: string | string[],
@@ -146,6 +189,32 @@ export default {
         ...classicTalkHooks(SAILOR, QUEST_ID, talkToSailor),
         ...classicTalkHooks(SAILOR_OF_MISCELLANIA, QUEST_ID, sailsHome),
         ...KEEPERS,
+        // On Waterbirth Island
+        ...classicTalkHooks(ASKELADDEN_ON_THE_ISLAND, QUEST_ID, talkToAskeladdenOnTheIsland),
+        { type: 'item_on_npc', npcs: ASKELADDEN_ON_THE_ISLAND, itemIds: ANIMAL_PARTS, walkTo: true, handler: partOnAskeladden },
+        ...classicTalkHooks(BARDUR, QUEST_ID, talkToBardur),
+        { type: 'item_on_npc', npcs: BARDUR, walkTo: true, handler: itemOnBardur },
+        // Thorvald's
+        clicked(WARRIORS_LADDER.house, 'climb-down', climbsDown),
+        clicked(WARRIORS_LADDER.house, 'climb-up', toTheRoof),
+        clicked(WARRIORS_LADDER.roof, 'climb-down', offTheRoof),
+        clicked(WARRIORS_LADDER.ground, 'climb-up', climbsUp),
+        { type: 'npc_defeat', npcs: KOSCHEI, handler: formIsBeaten },
+        { type: 'player_defeat', handler: fallsToKoschei },
+        { type: 'player_death', handler: diesDownThere },
+        { type: 'player_init', handler: wakesAbove },
+        ...HOUSE,
+        ...TOWN,
+        // Swensen's
+        clicked(MAZE.down, 'climb-down', goesDown),
+        clicked(MAZE.back, 'climb-up', climbsBack),
+        clicked(MAZE.out, 'climb-up', climbsOut),
+        clicked(MAZE.rope, 'climb-up', climbsRope),
+        clicked(PORTALS, 'use', throughPortal),
+        // Sigli's
+        fromThePack(TALISMAN, 'locate', locates),
+        fromThePack(FULL_TALISMAN, 'locate', findsNothingMore),
+        { type: 'npc_defeat', npcs: DRAUGEN, handler: draugenIsBeaten },
         // Manni's trial
         ...classicTalkHooks(MANNI, QUEST_ID, talkToManni),
         ...classicTalkHooks(DRINKERS, QUEST_ID, talkToDrinker),

@@ -565,12 +565,6 @@
         "rs:unnamed_1899 talk-to",
         "rs:unnamed_1903 talk-to"
     ],
-    "The Fremennik Trials, which is not built": [
-        "rs:askeladden:2439 talk-to",
-        "rs:bardur talk-to",
-        "rs:sailor talk-to",
-        "rs:torbrund talk-to"
-    ],
     "The Hand in the Sand, which is not built": ["rs:bert talk-to", "rs:blaec talk-to", "rs:unnamed_3110 talk-to"],
     "The Lost Tribe, which is not built": [
         "rs:cave_goblin talk-to",

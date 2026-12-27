@@ -8,7 +8,8 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
-import { npcNear } from '@plugins/quests/fight-arena/stages';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
+import { npcNear, npcNearTile } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { BRUNDT } from './brundt';
@@ -25,6 +26,8 @@ export const WEAK_KEG = 'rs:low_alcohol_keg';
 /** The one keg that is Manni's, on the table by the bar. */
 const HIS_KEG_AT = new Position(2660, 3676, 0);
 const SEES_AS_FAR_AS = 10;
+/** Whence whoever hears the bang is counted, wherever in the hall the player is. */
+const MIDDLE_OF_THE_HALL = new Position(2659, 3674, 0);
 
 const DRINKS_TANKARD = 1327;
 const DRINKS_KEG = 1330;
@@ -165,7 +168,11 @@ const drinksHimDown = async (player: Player, manni: Npc): Promise<void> => {
     if (!(await waitsThere(player, 2))) {
         return;
     }
-    // Won however much of it they hear out
+    // Won however much of it they hear out, or if they leave the world meanwhile
+    const hasWon = evenIfTheyLeave(player, () => {
+        wins(player, 'manni');
+        update(player, { crackerInPipe: false, hasWeakBeer: false, knowsSalesman: false });
+    });
     await dialogue(
         [player, { npc: manni, key: 'manni' }],
         [
@@ -177,8 +184,7 @@ const drinksHimDown = async (player: Player, manni: Npc): Promise<void> => {
         ],
     );
     player.sendMessage("Congratulations! You have completed the Revellers' trial.");
-    wins(player, 'manni');
-    update(player, { crackerInPipe: false, hasWeakBeer: false, knowsSalesman: false });
+    hasWon();
     if (npcNear(player, MANNI, SEES_AS_FAR_AS)) {
         await dialogue(
             [player, { npc: manni, key: 'manni' }],
@@ -311,7 +317,7 @@ export const changesBeer: itemOnItemActionHandler = async ({ player }) => {
     player.sendMessage('You empty the keg and refill it with low alcohol beer.');
     update(player, { hasWeakBeer: true });
     for (const key of [MANNI, THORA, BRUNDT, ...DRINKERS]) {
-        const drinker = npcNear(player, key, SEES_AS_FAR_AS);
+        const drinker = npcNearTile(player, MIDDLE_OF_THE_HALL, key, SEES_AS_FAR_AS);
         drinker?.say('What was THAT?');
         drinker?.face(DRAIN);
     }

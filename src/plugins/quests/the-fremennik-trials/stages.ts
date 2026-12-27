@@ -65,6 +65,8 @@ export interface TrialsState {
     trade?: TradeStep;
     hasBeatenDraugen?: boolean;
     riddle?: number;
+    /** In Peer's house: the riddle on its door solved, the disks put in the mural, the chest with the scales opened. */
+    house?: { isSolved?: true; disks?: number; hasOpenedChest?: true };
     /** The two halves of the name they are given at the end. */
     name?: [number, number];
 }

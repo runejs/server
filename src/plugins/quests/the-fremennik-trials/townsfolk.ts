@@ -1,10 +1,14 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { dress } from '@plugins/npcs/makeover/picker';
+import { openShoes } from '@plugins/npcs/makeover/shoes';
 import { shopkeeperTalk } from '@plugins/npcs/shops/shopkeeper-talk-to';
 import { Mood } from '@plugins/quests/mesanim';
+import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { type Voyage, setSail } from '@plugins/travel/ship';
 import { CROSSING, SHIP } from '@plugins/travel/waterbirth-ship.plugin';
 import { fremennikName, isFremennik, isUnderWay, sibling } from './stages';
@@ -149,6 +153,28 @@ const THORA = 'rs:thora_the_barkeep';
 const YRSA = 'rs:yrsa';
 const SKULGRIMEN = 'rs:skulgrimen';
 
+const SHOES_COST = 500;
+/** UNVERIFIED (FT-38): what is said to one who has picked none, Thessalia's words cut to fit. A film of it would settle it. */
+const PICKED_NONE = 'You must make a selection.';
+const LIKES_THEM = ['I think they suit you!', 'Hey! They look great!', 'Nice choice!', 'Good call!'];
+const choosesShoes = (player: Player, yrsa: Npc): void =>
+    openShoes(player, 0, async colour => {
+        if (!colour) {
+            player.sendMessage(PICKED_NONE);
+            return;
+        }
+        if (coinsHeld(player) < SHOES_COST) {
+            player.interfaceState.closeAllSlots();
+            return;
+        }
+        dress(player, { feetColor: colour - 1 });
+        payCoins(player, SHOES_COST);
+        await dialogue(
+            [player, { npc: yrsa, key: 'keeper' }],
+            [keeper => [Mood.neutral, LIKES_THEM[randomBetween(0, LIKES_THEM.length - 1)]], player => [Mood.happy, `Thanks!`]],
+        );
+    });
+
 export const KEEPERS = [
     shopkeeperTalk('rs:fur_trader:1316', (shop, player) =>
         isFremennik(player)
@@ -214,7 +240,7 @@ export const KEEPERS = [
         // As the 435 spells hers
         options: 'talk to',
     },
-    shopkeeperTalk(YRSA, (shop, player) =>
+    shopkeeperTalk(YRSA, (shop, player, yrsa, opens) =>
         byStage(
             () => [
                 player => [Mood.neutral, `Hello!`],
@@ -231,6 +257,21 @@ export const KEEPERS = [
                 options => [
                     `I'd like to buy some clothes`,
                     shop,
+                    `I'd like to change my shoes`,
+                    [
+                        keeper => [
+                            Mood.neutral,
+                            `It costs 500 coins to change your shoe colour. Just select what colour you would like from this catalogue, and then give me the 500 gold when you've picked.`,
+                        ],
+                        leadTo(() =>
+                            coinsHeld(player) >= SHOES_COST
+                                ? opens(() => choosesShoes(player, yrsa))
+                                : [
+                                      player => [Mood.sad, `I don't have 500 gold on me...`],
+                                      keeper => [Mood.neutral, `That's ok! Just come back when you do have it!`],
+                                  ],
+                        ),
+                    ],
                     `Neither thanks`,
                     [player => [Mood.neutral, `Neither thanks.`], keeper => [Mood.neutral, `As you wish.`]],
                 ],
