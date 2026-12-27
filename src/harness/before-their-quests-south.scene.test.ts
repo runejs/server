@@ -114,7 +114,7 @@ describe('people of the desert, Phasmatys and elsewhere whose quests are still t
         ],
         ['rs:sheep:3310', ['No thanks.'], 'You humans have absolutely no understanding of art!'],
         ['rs:nardah_banker', ['What is this place?', 'And what do you do?'], 'Leave your valuables with us if you want to keep them safe.'],
-        ['rs:uglug_nar', [`Hey, what's going on here?`], `see - what's what!`],
+        ['rs:uglug_nar', [`Hey, what's going on here?`], `see what's what!`],
         [
             'rs:zavistic_rarve',
             [
