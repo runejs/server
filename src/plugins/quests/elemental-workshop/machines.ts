@@ -14,8 +14,8 @@ const LEVER_PULLED = 3417;
 const LEVER_STAYS = standsFor(3);
 /** elem1_qip_turn_valve and elem1_qip_bellow_repair. */
 const [TURNS_VALVE, STITCHES] = [4861, 4863];
-/** 2009scape's. */
-const TILL_IT_TURNS = 2;
+/** p_delays: each comes to something as its movement ends (170 and 239 client cycles of the cache's). UNVERIFIED (MF-197): that it does. */
+const [TILL_IT_TURNS, TILL_IT_HOLDS] = [5, 7];
 
 export const turnsControl = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     if (stateOf(player).wheelTurns) {
@@ -93,15 +93,19 @@ const whyNotMended = (player: Player): string | null => {
         : 'You need a piece of leather, some thread and a needle to fix this.';
 };
 
-export const mendsBellows = ({ player }: ObjectInteractionAction): void => {
+export const mendsBellows = async ({ player }: ObjectInteractionAction): Promise<void> => {
     const refusal = whyNotMended(player);
     if (refusal) {
         player.sendMessage(refusal);
         return;
     }
+    player.playAnimation(STITCHES);
+    // Nothing is used up by whoever leaves it half done
+    if (!(await waitsThere(player, TILL_IT_HOLDS)) || whyNotMended(player)) {
+        return;
+    }
     player.removeFirstItem(THREAD);
     player.removeFirstItem(LEATHER);
-    player.playAnimation(STITCHES);
     player.sendMessage('You stitch the leather over the hole in the bellows.');
     update(player, { bellowsMended: true });
 };

@@ -43,10 +43,15 @@ const swapsBowl = (player: Player, from: string, to: string): void => {
     player.inventory.set(player.inventory.findIndex(from), { itemId: gameId(to), amount: 1 });
 };
 
-export const usesOnTrough = ({ player, item }: ItemOnObjectAction): void => {
+/** p_delay: 4862 lasts 222 client cycles. UNVERIFIED (MF-197): that the bowl is full as it ends. */
+const TILL_IT_IS_FULL = 7;
+export const usesOnTrough = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
     if (item.itemId === gameId(BOWL)) {
         player.playAnimation(FILLS);
         player.playSound('rs:sound/lava_bowl_fill');
+        if (!(await waitsThere(player, TILL_IT_IS_FULL)) || !player.inventory.has(BOWL)) {
+            return;
+        }
         swapsBowl(player, BOWL, BOWL_OF_LAVA);
         player.sendMessage('You fill the bowl with hot lava.');
     } else if (item.itemId === gameId(BOWL_OF_LAVA)) {

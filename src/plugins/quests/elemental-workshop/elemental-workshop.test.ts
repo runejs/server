@@ -5,7 +5,7 @@ import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import rocks from '../../../../data/config/npc-spawns/kandarin/elemental-workshop.json';
 import { cutsBook } from './book';
-import { shieldRule, usesOnFurnace, usesOnWorkbench } from './forge';
+import { shieldRule, usesOnFurnace, usesOnTrough, usesOnWorkbench } from './forge';
 import { WORKSHOP_JOURNAL } from './journal';
 import { mendsBellows, pullsAirLever, pullsWaterLever } from './machines';
 import { QUEST_ID, Stage, type WorkshopState, stateOf, workshopVarps } from './stages';
@@ -141,16 +141,33 @@ describe('Elemental Workshop I', () => {
         });
     });
 
-    it('takes thread and leather for the bellows, and not the needle; and Crafting 20', () => {
+    it('takes thread and leather for the bellows, and not the needle; and Crafting 20', async () => {
         const kit = ['rs:needle', 'rs:thread', 'rs:leather'];
-        const mends = (carried: string[], level = 20) => {
+        const mends = async (carried: string[], level = 20) => {
             const { player, told, pack } = playerWith(Stage.started, {}, carried, { level });
-            mendsBellows({ player } as never);
+            await mendsBellows({ player } as never);
             return { says: told[0], pack: pack(), mended: stateOf(player).bellowsMended };
         };
-        expect(mends(kit)).toEqual({ says: 'You stitch the leather over the hole in the bellows.', pack: ['rs:needle'], mended: true });
-        expect(mends(kit, 19)).toEqual({ says: 'You need a Crafting level of 20 to fix this.', pack: kit, mended: false });
-        expect(mends(kit.slice(1)).says).toBe('You need a piece of leather, some thread and a needle to fix this.');
+        expect(await mends(kit)).toEqual({
+            says: 'You stitch the leather over the hole in the bellows.',
+            pack: ['rs:needle'],
+            mended: true,
+        });
+        expect(await mends(kit, 19)).toEqual({ says: 'You need a Crafting level of 20 to fix this.', pack: kit, mended: false });
+        expect((await mends(kit.slice(1))).says).toBe('You need a piece of leather, some thread and a needle to fix this.');
+    });
+
+    it('takes nothing from whoever leaves the bellows or the trough before the movement is through', async () => {
+        const gone = async (carried: string[], works: (player: Player) => Promise<void>) => {
+            const { player, pack } = playerWith(Stage.started, {}, carried);
+            Object.assign(player.delayManager, { scriptDelay: () => Promise.reject(new Error('gone')) });
+            await works(player);
+            return pack();
+        };
+        const kit = ['rs:needle', 'rs:thread', 'rs:leather'];
+        expect(await gone(kit, player => mendsBellows({ player } as never))).toEqual(kit);
+        const bowl = { itemId: gameId('rs:a_stone_bowl'), amount: 1 };
+        expect(await gone(['rs:a_stone_bowl'], player => usesOnTrough({ player, item: bowl } as never))).toEqual(['rs:a_stone_bowl']);
     });
 
     const LOAD = ['rs:elemental_ore', 'rs:coal', 'rs:coal', 'rs:coal', 'rs:coal'];
