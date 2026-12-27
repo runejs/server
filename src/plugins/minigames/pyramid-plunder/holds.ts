@@ -12,6 +12,7 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { isPoisoned, poison } from '@plugins/combat/core/poison';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { isOnBeat } from './beat';
 import { type Deed, EXPERIENCE, chanceOf } from './deeds';
 import { Varbit, chamberIn, leavesTomb, treasures } from './game';
 import { scarabsCome, wakesMummy } from './guards';
@@ -208,6 +209,7 @@ export const searchesChest = async ({ player }: ObjectInteractionAction): Promis
 
 /** 80 less the chamber's Thieving at Strength 1 and 270 less it at 99, in 256 (the OSRS wiki, marked there as Jagex's own). UNVERIFIED (PP-11) for 2006. */
 const LID_GIVES = [80, 270] as const;
+/** Asked on the beat alone, though one pushes on every tick: off it the lid is seen sliding open, shut and open. */
 const lidGives = (player: Player, chamber: number): boolean => {
     const less = levelFor(chamber);
     return random() * STAT_RANDOM_ROLL < statRandomOdds(player.skills.getLevel('strength'), LID_GIVES[0] - less, LID_GIVES[1] - less);
@@ -224,7 +226,7 @@ export const opensSarcophagus = async ({ player }: ObjectInteractionAction): Pro
     }
     try {
         await player.tickQueue.requestTicks({ ticks: FIRST_PUSH, type: QueueType.WEAK });
-        while (chamberIn(player) === chamber && !lidGives(player, chamber)) {
+        while (chamberIn(player) === chamber && !(isOnBeat() && lidGives(player, chamber))) {
             player.playAnimation(Seq.PUSHES);
             setVarbit(player, Varbit.PUSHING, 1);
             await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });

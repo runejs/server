@@ -17,6 +17,8 @@ export const SCARABS = 'rs:scarab_swarm:4500';
 const MUMMY_LOOKS_AFTER = 1;
 const MUMMY_STRIKES_AFTER = 3;
 const SCARABS_TURN_AFTER = 4;
+/** Both at once strike one player, who may strike back at either and hears of nothing (1857, t21167 to t21173; 1843, t3005), though the ground is single combat's. */
+const BESIDE = { besideOthers: true };
 /** scarab_spiral: up out of the chest */
 const COMES_UP = 1949;
 
@@ -51,7 +53,7 @@ export const wakesMummy = async (player: Player): Promise<void> => {
     mummy.face(player, false);
     await activeWorld.ticks(MUMMY_STRIKES_AFTER - MUMMY_LOOKS_AFTER);
     if (isStillAt(mummy, player)) {
-        turnOn(mummy, player);
+        turnOn(mummy, player, BESIDE);
     }
 };
 
@@ -60,7 +62,7 @@ export const scarabsCome = async (player: Player): Promise<void> => {
     scarabs.playAnimation(COMES_UP);
     await activeWorld.ticks(SCARABS_TURN_AFTER);
     if (isStillAt(scarabs, player)) {
-        turnOn(scarabs, player);
+        turnOn(scarabs, player, BESIDE);
     }
 };
 

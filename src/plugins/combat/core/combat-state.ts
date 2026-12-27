@@ -43,6 +43,8 @@ export interface CombatState {
     // A fight content started (turnOn): where it began and how far from there the NPC follows its target, in
     // place of the leash its spawn gives it
     leash?: { x: number; y: number; range: number };
+    // A fight content started (turnOn) that single-way combat does not know of: it goes on beside any other of its target's
+    besideOthers?: boolean;
     // Brought to nothing and not dead (a boss weakened): its fight over, it stays where it is and does not go back to wandering
     laidLow?: boolean;
     // Who last hit the actor, by name: a player's or an NPC's, who may have left since

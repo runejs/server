@@ -6,9 +6,9 @@ import type { Area } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
+import { beatWhile } from './beat';
 import { TrueDoors } from './doors';
 import { leavesGuards } from './guards';
-import { rockWhile } from './rocking';
 import { CHAMBERS, levelFor } from './rooms';
 import { TombsTreasures } from './treasures';
 
@@ -143,5 +143,5 @@ export const begins = (player: Player): void => {
     putIn(player, 0);
     player.interfaceState.openScreenOverlayWidget(WINDOW);
     void runsOut(player, game);
-    rockWhile(() => [...games.keys()]);
+    beatWhile(() => [...games.keys()]);
 };

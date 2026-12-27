@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { SeededRandomSource } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
@@ -22,7 +23,19 @@ describe('Pyramid Plunder', () => {
     /** The third of four, wherever one of four is drawn. */
     const TRUE_DOOR = 2;
     const VARPS = { urns: 820, rest: 821, room: 822 };
-    const Seq = { AT_IT: 832, INTO_URN: 4340, BITTEN: 4341, LOOTED: 4342, PUSHES: 4344, LID: 4345, THROWN: 846 };
+    const Seq = {
+        AT_IT: 832,
+        INTO_URN: 4340,
+        BITTEN: 4341,
+        LOOTED: 4342,
+        PUSHES: 4344,
+        LID: 4345,
+        THROWN: 846,
+        BEAT: 4337,
+        SPINS: 1949,
+        BITES: 1948,
+        MUMMY_STRIKES: 1926,
+    };
     const WINDOW = 428;
 
     let scene: Scene;
@@ -32,6 +45,12 @@ describe('Pyramid Plunder', () => {
     let journal: Entry[];
     let luck = COMES_OFF;
     let dice: jest.SpyInstance;
+    /** What the tomb's guards do, and the ticks of the sarcophagi's beat. */
+    const moves: { tick: number; key: string; id: number }[] = [];
+    const beats: number[] = [];
+    /** The world's clock by the count the journal goes by, which is the player's own. */
+    let ahead = 0;
+    const now = (): number => activeWorld.currentTick + ahead;
 
     const self = (): Player => scene.world.findPlayer(scene.username)!;
     const at = () => [walker.at.x, walker.at.y, walker.at.level];
@@ -65,13 +84,30 @@ describe('Pyramid Plunder', () => {
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
+        // Between two ticks the journal writes the player's own count of the coming one
+        ahead = walker.me.tickQueue.currentTick + 1 - activeWorld.currentTick;
+        const { playAnimation } = Npc.prototype;
+        jest.spyOn(Npc.prototype, 'playAnimation').mockImplementation(function (this: Npc, animation) {
+            if (areaContains(TOMB, this.position) && animation !== null) {
+                moves.push({ tick: now(), key: this.key, id: typeof animation === 'object' ? animation.id : animation });
+            }
+            return playAnimation.call(this, animation);
+        });
+        const { instance } = walker.me;
+        const { animateGameObject } = instance;
+        instance.animateGameObject = (object, animation) => {
+            if (animation === Seq.BEAT) {
+                beats.push(now());
+            }
+            animateGameObject.call(instance, object, animation);
+        };
         dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockImplementation(() => luck);
     }, 240_000);
     beforeEach(() => {
         luck = COMES_OFF;
     });
     afterAll(async () => {
-        dice?.mockRestore();
+        jest.restoreAllMocks();
         await scene?.destroy();
     });
 
@@ -228,9 +264,12 @@ describe('Pyramid Plunder', () => {
             expect(ticksOf(journal, 'gesture', Seq.PUSHES).length).toBeGreaterThan(3);
             const pushes = ticksOf(journal, 'gesture', Seq.PUSHES);
             expect(pushes.at(-1)! - pushes[0]).toBe(pushes.length - 1);
+            // On the beat, and only then
             luck = COMES_OFF;
-            await time.advance(8);
+            await time.advance(12);
             const gave = first('gesture', Seq.LID);
+            expect(beats).toContain(gave);
+            expect(new Set(beats.map(tick => tick % 5)).size).toBe(1);
             expect(from(gave, 'experience', 'strength')).toEqual([0]);
             expect([await bits(VARPS.rest, 0, 2), await bits(VARPS.urns, 30, 1)]).toEqual([1, 0]);
             expect(plunder()).toBe(had + 2);
@@ -266,7 +305,12 @@ describe('Pyramid Plunder', () => {
             expect(ticksOf(journal, 'experience', 'thieving')).toEqual([]);
             expect(guards()).toEqual([SCARABS]);
             await time.advance(10);
-            expect(ticksOf(journal, 'hurt').filter(tick => tick > hand)[0] - hand).toBeGreaterThanOrEqual(4);
+            const bites = moves.filter(({ tick, id }) => id === Seq.BITES && tick > hand).map(({ tick }) => tick - hand);
+            expect(moves.filter(({ id }) => id === Seq.SPINS).map(({ tick }) => tick - hand)).toContain(0);
+            expect(bites[0]).toBeGreaterThanOrEqual(4);
+            expect(bites[0]).toBeLessThanOrEqual(8);
+            // Then one every tick
+            expect(bites.slice(1, 4).map((tick, nth) => tick - bites[nth])).toEqual([1, 1, 1]);
 
             // They stay behind
             luck = COMES_OFF;
@@ -274,6 +318,41 @@ describe('Pyramid Plunder', () => {
             await walker.use('Tomb Door', 'Pick-lock', { near: { x: onwardX, y: onwardY }, quiet: 6 });
             expect(at()).toEqual([...CHAMBERS[2].arrive, 0]);
             expect(guards()).toEqual([]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has a mummy in some of its sarcophagi, which strikes beside the scarabs and lets the player strike either',
+        async () => {
+            // The tiles of 13 lids and 33 chests in the recordings
+            self().teleport(new Position(1973, 4456, 0));
+            await time.advance(3);
+            luck = 0;
+            page();
+            await walker.use('Sarcophagus', 'Open', { quiet: 2 });
+            await time.advance(12);
+            const mummy = guards();
+            expect(mummy).toHaveLength(1);
+            expect(MUMMIES).toContain(mummy[0]);
+            const strikes = moves.filter(({ key, id }) => key === mummy[0] && id === Seq.MUMMY_STRIKES).map(({ tick }) => tick);
+            expect(strikes[0] - first('gesture', Seq.LID)).toBe(8);
+
+            self().teleport(new Position(1975, 4461, 0));
+            await time.advance(3);
+            luck = GOES_WRONG;
+            await walker.use('Grand Gold Chest', 'Search', { quiet: 2 });
+            expect(guards()).toHaveLength(2);
+            await time.advance(6);
+            const since = now() - 1;
+            await time.advance(8);
+            for (const id of [Seq.MUMMY_STRIKES, Seq.BITES]) {
+                expect(moves.filter(move => move.id === id && move.tick > since).length).toBeGreaterThan(0);
+            }
+            walker.chat.splice(0);
+            await walker.useNpc('Scarab swarm', 'Attack');
+            expect(walker.chat).not.toContain("I'm already under attack.");
+            luck = COMES_OFF;
         },
         PLAY,
     );
