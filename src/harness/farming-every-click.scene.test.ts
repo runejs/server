@@ -9,6 +9,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { writesDown } from './util/listen';
 import { oneByOne } from './util/one-by-one';
 import { quester } from './util/quester';
 
@@ -222,7 +223,10 @@ describe('Farming and Brewing, click by click', () => {
         // On the bale's side of the fence: from the tiles beyond it there is no way to the bale
         await q.goTo({ x, y: y - 2 });
         await q.uses('rs:empty_sack', `object:8713@${x},${y}`);
-        await until(() => q.held('rs:hay_sack') === 1, 15);
+        const written = await writesDown(time, 8);
+        expect(written.map(([, what]) => what)).toEqual(expect.arrayContaining(['moves 832', '2584:10']));
+        expect(q.held('rs:hay_sack')).toBe(1);
+        expect((await player.look(0)).chat.map(({ text }) => text)).toContain('You fill the sack with straw.');
         await q.uses('rs:bronze_spear', itemRef('rs:hay_sack'));
         await until(() => q.held('rs:hay_sack:6058') === 1, 5);
         await q.uses('rs:watermelon', itemRef('rs:hay_sack:6058'));
