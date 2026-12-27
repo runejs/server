@@ -153,8 +153,8 @@ export const talkToElkoy =
                   ])),
         ];
         const hereWeAre: DialogueTree = [
-            // The way out is recorded, face and words
-            elkoy => [Mood.happy, way === 'in' ? `Here we are. Feel free to look around.` : `Here we are. Have a safe journey.`],
+            // The way out is recorded, face and words. UNVERIFIED (CQ-121): "have a look" is both games', so of August 2007; Lost City 377 has "look around"
+            elkoy => [Mood.happy, way === 'in' ? `Here we are. Feel free to have a look around.` : `Here we are. Have a safe journey.`],
         ];
         const hero = (): DialogueTree => [
             ...(way === 'in'
