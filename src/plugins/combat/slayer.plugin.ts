@@ -24,7 +24,7 @@ import { die } from './core/death';
 import { baseLevelOf, drainCurrentStat, setStat } from './core/effects';
 import { FROZEN, STILL_FROZEN } from './core/frozen';
 import { dealDamage, queueHit } from './core/hits';
-import { npcAttacksOf, setNpcAttackRule } from './core/npc-attacks';
+import { npcAttacksOf, setNpcAttackRule, swingAnimationOf } from './core/npc-attacks';
 import { npcDetailsOf } from './core/npc-details';
 import { poison } from './core/poison';
 import { fireProjectile, flightDistance } from './core/projectiles';
@@ -92,7 +92,7 @@ const dustDevilTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
         return;
     }
     replace(() => {
-        const animation = npcAttacksOf(npc)[0]?.animation;
+        const animation = swingAnimationOf(npc);
         if (animation !== undefined) npc.playAnimation(animation);
         // Its attack sound, as any swing of its plays it to the player it strikes
         playFightSound([target], npcSoundsOf(npc).attack);
@@ -381,7 +381,7 @@ const feverTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
         return;
     }
     replace(() => {
-        const animation = npcAttacksOf(npc)[0]?.animation;
+        const animation = swingAnimationOf(npc);
         if (animation !== undefined) npc.playAnimation(animation);
         playFightSound([target], npcSoundsOf(npc).attack);
         dealDamage(target, { damage: Math.floor(baseLevelOf(target, 'hitpoints') / 8), source: npc });

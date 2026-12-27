@@ -45,7 +45,7 @@
         "50_51": ["rs:duck","rs:duck:45"],
         "50_53 Varrock, east bank": ["rs:banker:495"],
         "52_45 the river Elid": ["rs:crocodile"],
-        "52_46": ["object 2670"],
+        "52_46 Pollnivneach's upstairs, one house of it with no way up on the map": ["object 2670","rs:unnamed_1887"],
         "52_47": ["object 2670"],
         "52_49": ["object 2670"],
         "52_52": ["object 1281"],
@@ -128,6 +128,9 @@
     "quest: Elemental Workshop I": {
         "42_154 Elemental Workshop": ["rs:air_elemental","rs:earth_elemental","rs:fire_elemental","rs:water_elemental"]
     },
+    "quest: Enakhra's Lament": {
+        "48_145 the temple under the quarry": ["rs:unnamed_3144","rs:unnamed_3145","rs:unnamed_3146"]
+    },
     "quest: Fairytale I - Growing Pains": {
         "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320"]
     },
@@ -149,7 +152,8 @@
     },
     "quest: Icthlarin's Little Helper": {
         "50_145 under Sophanem": ["object 6552","rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
-        "51_143 under Sophanem": ["rs:mummy:2015","rs:mummy:2016","rs:mummy:2017","rs:mummy:2018","rs:mummy:2019"]
+        "51_43 Sophanem": ["object 2644","rs:linen_worker","rs:locust","rs:plague_frog"],
+        "51_143 under Sophanem": ["rs:mummy:2015","rs:mummy:2016","rs:mummy:2017","rs:mummy:2018","rs:mummy:2019","rs:unnamed_2003","rs:unnamed_2004"]
     },
     "quest: In Search of the Myreque": {
         "54_153 the hollows' cave": ["rs:deadly_red_spider","rs:giant_rat","rs:Giant_rat","rs:goblin","rs:goblin_with_helmet","rs:goblin_with_spear","rs:hobgoblin","rs:hobgoblin:123","rs:poison_spider","rs:rat"]

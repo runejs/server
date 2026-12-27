@@ -156,7 +156,7 @@
         }
     },
     "rs:goat_horn_dust": {
-        "examine": "Finely ground goat horn.",
+        "examine": "Finely ground desert goat horn.",
         "tradable": true,
         "weight": 0.453,
         "metadata": {

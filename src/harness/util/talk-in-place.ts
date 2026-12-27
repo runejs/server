@@ -19,8 +19,14 @@ export const talkInPlace = (scene: Scene, time: Lockstep, walker: Walker) => {
             setUpon.push(attacker);
         }
     });
+    /** Whom the last one was left alone by: back where they stood as soon as the player goes on to somebody else. */
+    const sentAway: Npc[] = [];
+    let aloneNow = '';
     /** The player beside the first of that key, and the id by which the client has them. */
     const goTo = async (key: string): Promise<number> => {
+        for (const { key: whom, position, movementRadius, instance } of key === aloneNow ? [] : sentAway.splice(0)) {
+            await scene.world.spawnNpc(whom, position.copy(), 'SOUTH', movementRadius, instance);
+        }
         const npc = scene.world.npcList.find(each => each?.exists && each.key === key);
         if (!npc) {
             throw new Error(`Nobody has put ${key} in the world`);
@@ -39,9 +45,12 @@ export const talkInPlace = (scene: Scene, time: Lockstep, walker: Walker) => {
             await goTo(key);
             const { me } = walker;
             const one = scene.world.npcList.find(each => each?.exists && each.key === key);
-            scene.world.npcList
-                .filter(npc => npc?.exists && npc !== one && far(npc.position, me.position) < CLEARED)
-                .forEach(npc => npc!.despawn());
+            const others = scene.world.npcList.filter(
+                npc => npc?.exists && npc !== one && far(npc.position, me.position) < CLEARED,
+            ) as Npc[];
+            others.forEach(npc => npc.despawn());
+            sentAway.push(...others);
+            aloneNow = key;
             await time.advance(IN_COMBAT_TICKS + 2);
         },
         talk: async (key: string, choices: string[] = []): Promise<string[]> => walker.talk(await goTo(key), choices),

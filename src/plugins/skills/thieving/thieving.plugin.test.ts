@@ -17,7 +17,7 @@ jest.mock('@engine/world', () => ({
 jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: () => true }));
 // What the two show and sound like as the hit comes: their weapons and the NPC configs, which are not loaded here
 jest.mock('@plugins/combat/core/attack-styles', () => ({ blockAnimationFor: () => 424 }));
-jest.mock('@plugins/combat/core/npc-attacks', () => ({ npcAttacksOf: () => [] }));
+jest.mock('@plugins/combat/core/npc-attacks', () => ({ swingAnimationOf: () => undefined }));
 jest.mock('@plugins/combat/core/sounds', () => ({ npcSoundsOf: () => ({}) }));
 jest.mock('./stall-memory', () => ({ rememberStallTheft: jest.fn() }));
 

@@ -36,6 +36,10 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
     if (state.dying || isDying(target) || untouchable(target) || untouchable(attacker) || !inOnePlace(attacker, target)) {
         return;
     }
+    // Asked here, and not by whether it has something in hand afterwards: that may be the fight it was in before
+    if (attacker.delayManager.isDelayed()) {
+        return;
+    }
 
     let ended = false;
     let hooks: (() => void)[] = [];
@@ -120,7 +124,7 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
     });
 
     if (!attacker.interaction.active) {
-        // Refused: the attacker is delayed or gone
+        // Refused: the attacker is gone
         return;
     }
 
@@ -128,8 +132,10 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
     for (const listener of startListeners.values()) {
         listener(attacker, target);
     }
-    // A background character drops what it was doing for the fight
     if (isNpc(attacker)) {
+        // Only now that it fights, and it wanders on as the fight ends: one who is refused would stand still for good
+        attacker.haltRandomMovement();
+        // A background character drops what it was doing for the fight
         ambientOf(attacker)?.pause();
     }
     // Whatever the attacker does next on their own initiative drops the interaction, and with it the fight
