@@ -33462,6 +33462,7 @@
             "colours": [[10004, 61], [25238, 7566], [8078, 7609], [6798, 7087], [4550, 5442], [937, 914]]
         },
         "___source": "Lost City 289's viking_enemy, and the same numbers in Jagex's own cache of Old School.",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "killable": true,
         "skills": {
             "hitpoints": 30,
@@ -33492,7 +33493,8 @@
             "type": "melee",
             "attack_type": "slash",
             "sounds": {
-                "attack": 2562
+                "attack": 2562,
+                "defend": 513
             }
         }
     },
@@ -33514,6 +33516,7 @@
             "colours": [[10004, 61], [25238, 7566], [8078, 7609], [6798, 7087], [4550, 5442], [937, 920]]
         },
         "___source": "Lost City 289's viking_enemy, and the same numbers in Jagex's own cache of Old School.",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "killable": true,
         "skills": {
             "hitpoints": 50,
@@ -33544,7 +33547,8 @@
             "type": "melee",
             "attack_type": "slash",
             "sounds": {
-                "attack": 2562
+                "attack": 2562,
+                "defend": 513
             }
         }
     },
@@ -33566,6 +33570,7 @@
             "colours": [[10004, 61], [25238, 7566], [8078, 7609], [6798, 7087], [4550, 5442], [937, 931]]
         },
         "___source": "Lost City 289's viking_enemy, and the same numbers in Jagex's own cache of Old School.",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "killable": true,
         "skills": {
             "hitpoints": 70,
@@ -33596,7 +33601,8 @@
             "type": "melee",
             "attack_type": "slash",
             "sounds": {
-                "attack": 2562
+                "attack": 2562,
+                "defend": 513
             }
         }
     },
@@ -33618,6 +33624,7 @@
             "colours": [[10004, 61], [25238, 7566], [8078, 7609], [6798, 7087], [4550, 5442], [937, 914]]
         },
         "___source": "Lost City 289's viking_enemy, and the same numbers in Jagex's own cache of Old School.",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "killable": true,
         "skills": {
             "hitpoints": 255,
@@ -33648,7 +33655,8 @@
             "type": "melee",
             "attack_type": "slash",
             "sounds": {
-                "attack": 2562
+                "attack": 2562,
+                "defend": 513
             }
         }
     },
