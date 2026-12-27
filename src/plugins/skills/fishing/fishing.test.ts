@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { gameId } from '@engine/config/item-keys';
 import { seedRandom, unseedRandom } from '@engine/util/rng';
+import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import * as fishing from '../../../../data/config/fishing.json';
 import { landed } from './big-fish';
 
@@ -79,6 +80,22 @@ describe('the fishing data', () => {
             return list && !list.some(([x, y]) => Math.max(Math.abs(x - spawn_x), Math.abs(y - spawn_y)) <= 5);
         });
         expect(stray).toEqual([]);
+    });
+
+    it('moves no spot to where there is water on every side of it', async () => {
+        const store = new Filestore('cache', { xteas: await loadXteaRegionFiles('data/config/xteas') });
+        const isFloor = (x: number, y: number): boolean => {
+            const { tileSettings } = store.regionStore.getMapFile(x >> 6, y >> 6)!;
+            const setting = (level: number): number => tileSettings[level][x & 63][y & 63];
+            const level = setting(1) & 2 ? 1 : 0;
+            return (setting(level) & 1) === 0;
+        };
+        const dry = Object.entries(moves as Record<string, number[][]>).flatMap(([water, tiles]) =>
+            tiles
+                .filter(([x, y]) => !(isFloor(x + 1, y) || isFloor(x - 1, y) || isFloor(x, y + 1) || isFloor(x, y - 1)))
+                .map(([x, y]) => `${water} ${x},${y}`),
+        );
+        expect(dry).toEqual([]);
     });
 
     it("has a water for every spot to move about, but for the karambwans' own, which stay", () => {

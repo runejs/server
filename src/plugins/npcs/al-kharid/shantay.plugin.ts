@@ -21,9 +21,13 @@ const SHOP = 'rs:shantays_shop';
 const PASS = 'rs:shantay_pass';
 const COINS = 'rs:coins';
 const PRICE = 5;
-/** Where the guards put an outlaw, and Port Sarim's maximum security prison (2004scape's 0_51_48_32_52, 0_47_49_9_46). */
+/**
+ * Where the guards put an outlaw (2004scape's 0_51_48_32_52), and the cell in Port Sarim's maximum security prison: as recorded (OSRS 323
+ * t3273), and by our cache a shut room, whose lock is picked to get out of it (the RuneScape wiki's Shantay, 13 November 2007). Lost City has the
+ * corridor before it, 0_47_49_9_46, from where one simply walks away.
+ */
 const JAIL = new Position(3296, 3124, 0);
-const PORT_SARIM_PRISON = new Position(3017, 3182, 0);
+const PORT_SARIM_PRISON = new Position(3014, 3180, 0);
 /** What Shantay knows of a player: kept in their save, as 2004scape's %shantay_jail_progress. */
 const KEY = 'shantay';
 type Progress = 'talked' | 'jailed' | 'paid';
