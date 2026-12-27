@@ -48,6 +48,12 @@
                         "block": 424
                     }
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 232,
+                    "travel": 226
+                }
             }
         },
         "rs:iron_dart_base": {
@@ -97,6 +103,12 @@
                         },
                         "block": 424
                     }
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 233,
+                    "travel": 227
                 }
             }
         },
@@ -148,6 +160,12 @@
                         "block": 424
                     }
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 234,
+                    "travel": 228
+                }
             }
         },
         "rs:mithril_dart_base": {
@@ -197,6 +215,12 @@
                         },
                         "block": 424
                     }
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 235,
+                    "travel": 229
                 }
             }
         },
@@ -248,6 +272,12 @@
                         "block": 424
                     }
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 236,
+                    "travel": 230
+                }
             }
         },
         "rs:rune_dart_base": {
@@ -297,6 +327,12 @@
                         },
                         "block": 424
                     }
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 237,
+                    "travel": 231
                 }
             }
         }

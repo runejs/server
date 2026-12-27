@@ -249,6 +249,12 @@ export const MOVED_BY_2006: readonly {
     unverified?: string;
 }[] = [
     {
+        id: 875,
+        from: { x: 2506, y: 3021, level: 0 },
+        to: { x: 2513, y: 3034, level: 0 },
+        source: "Gu'Tanoth's food counter stands at 2506,3023 in the 377's map and at 2513,3036 in the 435's, and its trader behind it (the OSRS wiki's Ogre trader has him at 2513,3034)",
+    },
+    {
         id: 171,
         from: { x: 2390, y: 9810, level: 0 },
         to: { x: 2409, y: 9817, level: 0 },

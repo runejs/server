@@ -7750,8 +7750,12 @@
   examine: "A human returned from vampyric form."
 - id: 4469 # Verak, wiki, by name
   examine: "A human returned from vampyric form."
+- id: 4476 # Guardian Mummy, wiki, by name
+  examine: "Who's your mummy?"
 - id: 4477 # Annoyed Guardian Mummy, wiki, by name
   examine: "Somehow he's managing to look angry."
+- id: 4478 # Tarik, wiki, by name
+  examine: "That's a strange hat for a local."
 - id: 4479 # Goblin, wiki 2006
   examine: "An ugly green creature."
 - id: 4480 # Goblin, wiki 2006

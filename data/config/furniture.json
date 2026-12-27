@@ -39,7 +39,13 @@
     },
     "opens": {
         "___note": "What opens, can be searched and shuts again, by its pair of objects.",
-        "chests": [{ "closed": 375, "open": 378 }, { "closed": 376, "open": 379 }, { "closed": 3193, "open": 3194 }],
+        "___chests": "14773 and 14774 are the Rogues' Castle's, a pair by their names (wild_chest_closed, wild_chest_open), their options and their descriptions. Not the trapped ones OSRS put there on 13 March 2014. UNVERIFIED (MF-183): that nothing is found in them. The RuneScape wiki of 30 December 2007 has 'a few chests that can be used in Thieving' there, and names no loot; 2009scape has coins and runes in them. A film of 2006-07 of one searched would settle it.",
+        "chests": [
+            { "closed": 375, "open": 378 },
+            { "closed": 376, "open": 379 },
+            { "closed": 3193, "open": 3194 },
+            { "closed": 14773, "open": 14774 }
+        ],
         "drawers": [
             { "closed": 348, "open": 349 },
             { "closed": 350, "open": 351 },

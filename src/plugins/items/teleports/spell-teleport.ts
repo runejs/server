@@ -8,8 +8,14 @@ import { schedule } from '@engine/world/task';
 import { depart } from '@plugins/combat/core/departure';
 import { landByTeleport } from './crossing';
 
-const TELEPORT_GRAPHIC_HEIGHT = 92;
 const ARRIVE_AT = 3;
+
+/** What is seen of whoever goes: the spells' own unless a thing has another. */
+export interface Going {
+    animation: number;
+    graphic: { id: number; delay: number; height: number };
+}
+const AS_A_SPELL: Going = { animation: animationIds.teleport, graphic: { id: gfxIds.teleport, delay: 0, height: 92 } };
 
 export const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
@@ -20,10 +26,10 @@ export const isOnline = (player: Player): boolean => activeWorld.findPlayer(play
  * UNVERIFIED (MT-65): that the caster alone hears a teleport (Lost City 377). OSRS sends it to everybody within five tiles; a film
  * on which somebody else teleports close by, with the game's own sound, would settle it.
  */
-export const teleportAsSpell = async (player: Player, landing: Position): Promise<boolean> => {
+export const teleportAsSpell = async (player: Player, landing: Position, going = AS_A_SPELL): Promise<boolean> => {
     player.playSound(soundIds.teleport);
-    player.playAnimation(animationIds.teleport);
-    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: TELEPORT_GRAPHIC_HEIGHT });
+    player.playAnimation(going.animation);
+    player.playGraphics(going.graphic);
     // Held until they land; counted in world ticks, as a choice is handled before its tick's queue runs
     const arrived = depart(player);
     player.delayManager.applyDelay(ARRIVE_AT + 1).catch(() => undefined);

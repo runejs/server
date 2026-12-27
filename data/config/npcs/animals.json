@@ -26,7 +26,6 @@
             },
             "type": "melee",
             "attack_type": "crush",
-            "retaliates": false,
             "retreat_hitpoints": 1
         },
         "animations": {

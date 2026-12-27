@@ -419,6 +419,14 @@ export const doors: DoorConfig[] = [
         sounds: BIG_DOOR,
     },
     {
+        // The Void Knights' outpost's, four of which stand open on the map (pest_poordoor, pest_poordooropen): turned back so, each fills the gap
+        // in its wall
+        // UNVERIFIED (MF-185): their sound, the ordinary door's. A recording of one shutting would settle it.
+        closed: 17114,
+        open: 17115,
+        hinge: 'RIGHT',
+    },
+    {
         // A player's house of basic wood's, which open on film (WeXMyY1Xn1s, 14 August 2006)
         // UNVERIFIED (MF-122): their sound, the ordinary door's: the film has none. A recording of one opening would settle it.
         closed: 13101,
@@ -630,6 +638,8 @@ export default {
                 'rs:object/10261',
                 'rs:object/5126',
                 'rs:object/5128',
+                'rs:object/17114',
+                'rs:object/17115',
                 'rs:object/11470',
                 'rs:object/11471',
                 'rs:object/3776',

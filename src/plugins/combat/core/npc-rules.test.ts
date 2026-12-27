@@ -46,6 +46,16 @@ describe('single-way combat', () => {
         expect(walk.clear).toHaveBeenCalledTimes(line ? 1 : 0);
     });
 
+    it('goes on for a player on whom only one is that fights beside others', () => {
+        const goblin = goblinAt(3203);
+        const beside = goblinAt(3201);
+        combatStateOf(beside).besideOthers = true;
+        rememberAttack(self.actor, beside);
+        expect(brokenOff(self.actor as unknown as Player, goblin)).toBe(false);
+        rememberAttack(self.actor, goblinAt(3199));
+        expect(brokenOff(self.actor as unknown as Player, goblin)).toBe(true);
+    });
+
     it('is over for a player whose monster somebody else has', () => {
         const goblin = goblinAt(3203);
         rememberAttack(goblin, self.actor);

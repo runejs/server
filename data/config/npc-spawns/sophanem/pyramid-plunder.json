@@ -1,0 +1,17 @@
+[
+    {
+        "npc": "rs:guardian_mummy",
+        "spawn_x": 1934,
+        "spawn_y": 4427,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tarik:4478",
+        "spawn_x": 3288,
+        "spawn_y": 2786,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    }
+]

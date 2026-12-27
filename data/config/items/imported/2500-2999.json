@@ -6,7 +6,8 @@
                 "equipment",
                 "quiver",
                 "iron_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -35,6 +36,12 @@
                     "ranged_strength": 10,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 26,
+                    "travel": 17
+                }
             }
         },
         "rs:steel_fire_arrows_base": {
@@ -43,7 +50,8 @@
                 "equipment",
                 "quiver",
                 "steel_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -72,6 +80,12 @@
                     "ranged_strength": 16,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 26,
+                    "travel": 17
+                }
             }
         },
         "rs:mithril_fire_arrows_base": {
@@ -80,7 +94,8 @@
                 "equipment",
                 "quiver",
                 "mithril_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -109,6 +124,12 @@
                     "ranged_strength": 22,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 26,
+                    "travel": 17
+                }
             }
         },
         "rs:rune_fire_arrows_base": {
@@ -117,7 +138,8 @@
                 "equipment",
                 "quiver",
                 "rune_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -145,6 +167,12 @@
                     "prayer": 0,
                     "ranged_strength": 49,
                     "magic_damage": 0
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 26,
+                    "travel": 17
                 }
             }
         }

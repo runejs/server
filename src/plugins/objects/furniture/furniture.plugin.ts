@@ -187,7 +187,7 @@ export default {
                 'arrive-delay',
             ),
             hook(refs([chest.open]), 'search', say('You find nothing.')),
-            hook(refs([chest.open]), 'shut', shut(chest.closed, CHEST_SOUNDS.close), 'arrive-delay'),
+            ...['shut', 'close'].map(option => hook(refs([chest.open]), option, shut(chest.closed, CHEST_SOUNDS.close), 'arrive-delay')),
         ]),
 
         ...opens.drawers.flatMap(drawers => [

@@ -317,7 +317,7 @@ export const togglePrayer = (player: Player, prayer: Prayer): void => {
  * Prays at an altar: the points come back up to the amount, which is the level for an ordinary altar and
  * more for one that boosts.
  */
-export const prayAtAltar = (player: Player, animation: number, amount = player.skills.prayer.levelForExp): void => {
+export const prayAtAltar = (player: Player, animation?: number, amount = player.skills.prayer.levelForExp): void => {
     const current = player.skills.prayer.level;
     if (current >= amount) {
         // On film with the small letter, 24 August 2005 (Rif_5-90nkI, at 0:07), and in Lost City 377. The capital came with the
@@ -327,7 +327,9 @@ export const prayAtAltar = (player: Player, animation: number, amount = player.s
     }
     const boosting = current >= player.skills.prayer.levelForExp;
     player.sendMessage(boosting ? 'You boost your prayer points.' : 'You recharge your prayer points.');
-    player.playAnimation(animation);
+    if (animation !== undefined) {
+        player.playAnimation(animation);
+    }
     player.playSound(boosting ? BOOST_SOUND : RECHARGE_SOUND);
     player.skills.setLevel(Skill.PRAYER, amount);
     player.outgoingPackets.updateSkill(Skill.PRAYER, amount, player.skills.prayer.exp);

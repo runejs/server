@@ -94,10 +94,10 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     }
     const left = spendAmmunition(attacker, ammunition);
 
-    hit.landed = () => {
+    hit.landed = inflicted => {
         dropSpentAmmunition(attacker, ammunition, struck);
-        options.onLanded?.(hit.damage);
-        works?.landed?.(hit.damage);
+        options.onLanded?.(inflicted);
+        works?.landed?.(inflicted);
     };
     queueHit(target, hit);
     showBlock(target, landing);
