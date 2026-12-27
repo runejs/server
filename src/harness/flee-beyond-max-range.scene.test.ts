@@ -73,7 +73,7 @@ describe.each([
             let hit = false;
             for (let tick = 0; tick < 30; tick++) {
                 const seen = (await time.advance(1)).observations;
-                // A spell that lands for nothing shows no hit, and sends it off all the same
+                // A spell that splashes shows no hit, and sends it off all the same
                 hit ||=
                     isRetreating(goblin) || seen.some(o => o.type === 'npc.hit' && (o as { index?: number }).index === goblin.worldIndex);
                 if (hit) {
