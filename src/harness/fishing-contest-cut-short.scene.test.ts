@@ -23,7 +23,7 @@ describe('Fishing Contest, cut short', () => {
     const INSIDE_GATE = new Position(2642, 3441, 0);
     const PIPES_SPOT = { x: 2637, y: 3444 };
     const INVENTORY = 3;
-    const FRESH: ContestState = { garlicInPipe: false, paid: false, caught: 0, strangerGone: false };
+    const FRESH: ContestState = { garlicInPipe: false, paid: false, caught: [], strangerGone: false };
 
     let scene: Scene;
     let time: Lockstep;
@@ -102,7 +102,12 @@ describe('Fishing Contest, cut short', () => {
     it(
         'is kept at every stage, with the garlic, the fee, the catch and the stranger',
         async () => {
-            const kept: ContestState = { garlicInPipe: true, paid: true, caught: 2, strangerGone: true };
+            const kept: ContestState = {
+                garlicInPipe: true,
+                paid: true,
+                caught: ['rs:raw_giant_carp', 'rs:raw_sardine'],
+                strangerGone: true,
+            };
             for (const at of Object.values(Stage)) {
                 set(at, kept);
                 await leavesAndComesBack();
@@ -155,7 +160,7 @@ describe('Fishing Contest, cut short', () => {
             await time.advance(2);
             await leavesAndComesBack();
             const caught = held('rs:raw_giant_carp');
-            expect([held('rs:red_vine_worm') + caught, stateOf(hero.player).caught]).toEqual([1, caught]);
+            expect([held('rs:red_vine_worm') + caught, stateOf(hero.player).caught.length]).toEqual([1, caught]);
         },
         PLAY,
     );
@@ -163,7 +168,12 @@ describe('Fishing Contest, cut short', () => {
     it(
         'is judged when back, gone after the third catch and before the table; and wins with the trophy at the feet of whoever has no room',
         async () => {
-            set(Stage.fishesByPipes, { garlicInPipe: true, paid: true, caught: 2, strangerGone: true });
+            set(Stage.fishesByPipes, {
+                garlicInPipe: true,
+                paid: true,
+                caught: ['rs:raw_giant_carp', 'rs:raw_giant_carp'],
+                strangerGone: true,
+            });
             fillPack(hero.player);
             hero.player.inventory.set(0, { itemId: gameId('rs:fishing_rod'), amount: 1 });
             hero.player.inventory.set(1, { itemId: gameId('rs:red_vine_worm'), amount: 1 });
@@ -171,7 +181,11 @@ describe('Fishing Contest, cut short', () => {
             await baits();
             await readsTo("Okay folks, time's up!");
             await leavesAndComesBack();
-            expect([stageOf(hero.player), stateOf(hero.player).caught, held('rs:raw_giant_carp')]).toEqual([Stage.fishesByPipes, 3, 1]);
+            expect([stageOf(hero.player), stateOf(hero.player).caught.length, held('rs:raw_giant_carp')]).toEqual([
+                Stage.fishesByPipes,
+                3,
+                1,
+            ]);
             await baits();
             await readsTo('We have a new winner!');
             // The carp leaves its slot to the trophy
@@ -185,9 +199,25 @@ describe('Fishing Contest, cut short', () => {
     );
 
     it(
+        'gives Bonzo what was caught here, and keeps the fish they came with',
+        async () => {
+            set(Stage.fishesByWillow, { paid: true, caught: ['rs:raw_shrimp', 'rs:raw_sardine'] });
+            carries({});
+            for (const key of ['rs:raw_shrimp', 'rs:raw_shrimp', 'rs:raw_shrimp', 'rs:raw_sardine', 'rs:raw_sardine']) {
+                hero.player.giveItem({ itemId: gameId(key), amount: 1 });
+            }
+            await put(WITH_BONZO);
+            await (await talksTo('Bonzo', 'You hand over your catch.')).click(CONTINUE);
+            await readsTo('And the winner is...');
+            expect([held('rs:raw_shrimp'), held('rs:raw_sardine'), stageOf(hero.player)]).toEqual([2, 1, Stage.hasPass]);
+        },
+        PLAY,
+    );
+
+    it(
         'is out of it by the gate, and pays nothing to come back',
         async () => {
-            set(Stage.fishesByPipes, { garlicInPipe: true, paid: true, caught: 1, strangerGone: true });
+            set(Stage.fishesByPipes, { garlicInPipe: true, paid: true, caught: ['rs:raw_giant_carp'], strangerGone: true });
             carries({});
             await put(INSIDE_GATE);
             const opens = () => hero.clicks('Open', ({ name, at }) => name === 'Gate' && at.x === 2642 && at.y === 3441);

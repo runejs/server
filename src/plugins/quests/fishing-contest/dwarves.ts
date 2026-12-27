@@ -278,15 +278,16 @@ const halt: DialogueTree = [
         isBigger,
     ],
 ];
-const KEEPS_WITHIN = 8;
 export const goesDownStairs = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     if (isDone(player)) {
         await goesBy(player, object);
         return;
     }
-    const npc = DWARVES.flatMap(key => activeWorld.findNpcsByKey(key, player.instance.instanceId)).find(
-        each => each.exists && each.position.withinInteractionDistance(player.position, KEEPS_WITHIN),
-    );
+    // The one of these stairs, wherever he has strolled to: the other is on the far side of the mountain
+    const awayFrom = ({ position }: Npc): number => Math.hypot(position.x - object.x, position.y - object.y);
+    const [npc] = DWARVES.flatMap(key => activeWorld.findNpcsByKey(key, player.instance.instanceId))
+        .filter(each => each.exists)
+        .sort((one, other) => awayFrom(one) - awayFrom(other));
     if (!npc) {
         return;
     }

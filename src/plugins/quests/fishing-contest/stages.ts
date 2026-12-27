@@ -30,12 +30,12 @@ export const Stage = {
 export interface ContestState {
     garlicInPipe: boolean;
     paid: boolean;
-    /** How often they have caught something in the contest that is on. */
-    caught: number;
+    /** What they have caught in the contest that is on, fish by fish. */
+    caught: string[];
     /** The stranger has fled the smell, over to the willow. */
     strangerGone: boolean;
 }
-const UNTOUCHED: ContestState = { garlicInPipe: false, paid: false, caught: 0, strangerGone: false };
+const UNTOUCHED: ContestState = { garlicInPipe: false, paid: false, caught: [], strangerGone: false };
 
 export const stateOf = (player: Player): ContestState => ({ ...UNTOUCHED, ...player.getQuest(QUEST_ID).metadata });
 export const update = (player: Player, changes: Partial<ContestState>): void => {

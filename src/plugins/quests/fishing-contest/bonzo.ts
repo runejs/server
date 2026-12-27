@@ -7,7 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
-import { CARP, CATCHES_IN_ALL, COINS, SARDINE, SHRIMPS, Stage, TROPHY, competes, setStage, stageOf, stateOf, update } from './stages';
+import { CARP, CATCHES_IN_ALL, COINS, Stage, TROPHY, competes, setStage, stageOf, stateOf, update } from './stages';
 import { smellsGarlic } from './stranger';
 
 /** Bonzo, who runs the contest at his table: OSRS's transcript, with RuneScape's where that is silent. */
@@ -26,7 +26,7 @@ const walksUp = (player: Player, then: () => Promise<void>): void => {
 
 /** Out of the contest: the next one starts with nothing caught, and the stranger back in his place. */
 const isOutOfIt = (player: Player, changes: { paid: boolean }): void => {
-    update(player, { ...changes, caught: 0, strangerGone: false });
+    update(player, { ...changes, caught: [], strangerGone: false });
     setStage(player, Stage.hasPass);
 };
 
@@ -93,16 +93,17 @@ const judges = async (player: Player): Promise<void> => {
         return;
     }
     const hasWon = player.inventory.has(CARP);
-    for (const fish of [CARP, SARDINE, SHRIMPS]) {
-        // The carp are all his; of other fish there may be more in the pack than were caught here
-        takeItems(player, gameId(fish), fish === CARP ? Number.POSITIVE_INFINITY : CATCHES_IN_ALL);
+    // The carp are all his; of other fish what was caught here, and nothing they came with
+    takeItems(player, gameId(CARP), Number.POSITIVE_INFINITY);
+    for (const fish of stateOf(player).caught.filter(each => each !== CARP)) {
+        takeItems(player, gameId(fish), 1);
     }
     if (!hasWon) {
         isOutOfIt(player, { paid: false });
         await talks(player, [bonzo => [Mood.happy, LOSES_TO[randomBetween(0, LOSES_TO.length - 1)]]]);
         return;
     }
-    update(player, { paid: false, caught: 0 });
+    update(player, { paid: false, caught: [] });
     setStage(player, Stage.hasWon);
     giveOrDrop(player, { itemId: gameId(TROPHY), amount: 1 });
     await talks(player, [
@@ -130,14 +131,14 @@ const mayFindBigger: DialogueTree = [
 ];
 const asksHowItGoes = async (player: Player): Promise<void> => {
     const { caught } = stateOf(player);
-    if (caught >= CATCHES_IN_ALL) {
+    if (caught.length >= CATCHES_IN_ALL) {
         await timeIsUp(player);
         return;
     }
     let isJudged = false;
     const isDoneHere = execute(() => (isJudged = true));
     const answer: DialogueTree =
-        caught === 0
+        caught.length === 0
             ? mayFindBigger
             : player.inventory.has(CARP)
               ? [

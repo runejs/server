@@ -80,9 +80,9 @@ const fishes = async (player: Player, where: 'pipes' | 'willow'): Promise<void> 
     player.giveItem({ itemId: gameId(fish), amount: 1 });
     player.sendMessage(line);
     player.stopAnimation();
-    const caught = stateOf(player).caught + 1;
+    const caught = [...stateOf(player).caught, fish];
     update(player, { caught });
-    if (caught >= CATCHES_IN_ALL) {
+    if (caught.length >= CATCHES_IN_ALL) {
         await timeIsUp(player);
     }
 };
@@ -108,7 +108,7 @@ export const baitsSpot = async ({ player, npc }: NpcInteractionAction): Promise<
         await dialogue([player, { npc: DAVE, key: 'fisher' }], daves);
     } else if (npc.key === Spot.joshua) {
         await dialogue([player, { npc: JOSHUA, key: 'fisher' }], joshuas);
-    } else if (stateOf(player).caught >= CATCHES_IN_ALL) {
+    } else if (stateOf(player).caught.length >= CATCHES_IN_ALL) {
         await timeIsUp(player);
     } else {
         const where = npc.key === Spot.pipes ? 'pipes' : 'willow';
