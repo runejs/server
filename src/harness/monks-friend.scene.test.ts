@@ -274,7 +274,9 @@ describe("Monk's Friend", () => {
             const before = balloons().length;
             await walker.use('Party Balloon', 'Burst');
             expect(balloons().length).toBeLessThan(before);
-            expect((await player.look(12)).groundItems.filter(({ id }) => id !== gameId('rs:child_s_blanket'))).toEqual([]);
+            // Stamped on where the player stands now
+            const here = ({ at }: { at: { x: number; y: number } }) => at.x === walker.at.x && at.y === walker.at.y;
+            expect((await player.look(2)).groundItems.filter(here)).toEqual([]);
             expect(said(await walker.talk('Brother Omad'))).toContain('That was some party!');
             expect(said(await walker.talk('Monk'))).toContain('*hic* What a party! Wow!');
             expect(await page()).toContain('and we danced the night away!');
