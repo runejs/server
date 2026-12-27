@@ -5,6 +5,7 @@ import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/acto
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
+import { schedule } from '@engine/world/task';
 import { endFightsWith } from '@plugins/combat/core/call-off';
 import { combatStateOf, topDamageDealer } from '@plugins/combat/core/combat-state';
 import { die } from '@plugins/combat/core/death';
@@ -215,9 +216,13 @@ export const isBeaten = async ({ npc, killer, spare }: NpcDefeatAction): Promise
         speaksHisLast.delete(npc);
         void die(npc, hero, { atOnce: true });
     });
-    await dialogue(
-        [hero, { npc, key: 'lucien' }],
-        [lucien => [Mood.angry, `You have defeated me for now! I shall reappear in the North!`]],
-    ).catch(() => false);
+    // A blow of his that is still on its way would shut the box
+    await schedule(1);
+    if (hero.inWorld) {
+        await dialogue(
+            [hero, { npc, key: 'lucien' }],
+            [lucien => [Mood.angry, `You have defeated me for now! I shall reappear in the North!`]],
+        ).catch(() => false);
+    }
     ends();
 };

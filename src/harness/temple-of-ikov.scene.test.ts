@@ -356,6 +356,8 @@ describe('Temple of Ikov, for Armadyl', () => {
             expect(bathed).toContain('The guardian has given you a pendant.');
             expect([walker.count(ARMADYLS_PENDANT), ...(await at())]).toEqual([1, Stage.helpsArmadyl, 70]);
             expect(said(await walker.talk(/^Guardian of Armadyl/))).toContain('Hurry friend! Time is against us!');
+            // Round the Guardian, who stands in the way
+            await walker.go(2644, 9896);
             await walker.go(2638, 9905, 1).catch(error => {
                 throw new Error(`${error.message}; ${standing()}`);
             });
