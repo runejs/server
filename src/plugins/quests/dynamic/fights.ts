@@ -5,8 +5,11 @@ import type { Player } from '@engine/world/actor/player/player';
 import { openArena } from '@engine/world/arena';
 import { logger } from '@runejs/common';
 import { startBossFight } from '../../bosses/boss-fight';
+import { endFightsWith } from '../../combat/core/call-off';
+import { IN_COMBAT_TICKS, combatStateOf, isDying } from '../../combat/core/combat-state';
+import { loseBlowsOnTheWay } from '../../combat/core/departure';
 import { standDown, turnOn } from '../../combat/core/turn-on';
-import { type TurnedCastMember, forgetTurned, markTurned } from './turned';
+import { type TurnedCastMember, forgetTurned, markTurned, turnedCastMember } from './turned';
 
 /**
  * Quest fights: a beat's `fight` effect starts one, and the cast member's defeat ends it. See
@@ -16,7 +19,8 @@ import { type TurnedCastMember, forgetTurned, markTurned } from './turned';
  * over), finds themselves in a private copy of the place (the builder's
  * arenas: a world instance at the real coordinates, which nobody else sees and where nobody else's NPCs are) facing
  * a copy of the cast member as the fighter, and fades back in. The shared cast member never changes, so every other
- * player still finds him where he was, talking. Without an arena the cast member itself turns, in the shared world.
+ * player still finds him where he was, talking. Without an arena the cast member itself turns, in the shared world, and is
+ * itself again as soon as the fight is over, won or not.
  */
 
 export interface FightParty {
@@ -52,11 +56,7 @@ export const startFight = async (
 
     const member = { quest: party.quest, role: party.role, castKey: party.castKey };
     if (!options.arena) {
-        markTurned(party.npc, member);
-        if (!turnOn(party.npc, player, { as: options.as })) {
-            forgetTurned(party.npc);
-            logger.warn(`[dynamic quests] ${party.castKey} in ${party.quest} could not fight${options.as ? ` as ${options.as}` : ''}`);
-        }
+        turnInTheWorld(player, party.npc, member, options.as);
         return;
     }
 
@@ -80,6 +80,84 @@ export const startFight = async (
     }
 };
 
+/** Turns the shared cast member itself on the player, beside whoever else it is turned on already. */
+const turnInTheWorld = (player: Player, npc: Npc, member: TurnedCastMember, as: string | undefined): void => {
+    const already = turnedCastMember(npc);
+    const turned = already ?? { ...member, foes: new Map<Player, number>() };
+    markTurned(npc, turned);
+    if (!turnOn(npc, player, { as })) {
+        logger.warn(`[dynamic quests] ${member.castKey} in ${member.quest} could not fight${as ? ` as ${as}` : ''}`);
+        if (!already) {
+            turnBack(npc, player, turned);
+        }
+        return;
+    }
+    turned.foes?.set(player, 0);
+    if (!already) {
+        untilNobodyFightsIt(npc, turned).catch(error => logger.error(`[dynamic quests] watching ${member.castKey} fight`, error));
+    }
+};
+
+/** Whether the player will not win this fight any more: gone, dead, or neither of the two after the other for as long as combat lasts. */
+const isOutOfIt = (npc: Npc, foe: Player, foes: Map<Player, number>): boolean => {
+    if (foe.hasLeft || isDying(foe) || foe.instance !== npc.instance) {
+        return true;
+    }
+    const isInIt = combatStateOf(npc).target === foe || combatStateOf(foe).target === npc;
+    const apart = isInIt ? 0 : (foes.get(foe) ?? 0) + 1;
+    foes.set(foe, apart);
+    return apart >= IN_COMBAT_TICKS;
+};
+
+/**
+ * A fight in the shared world that nobody wins: whom it was turned on fled, died or logged out, and the cast member would stand there as
+ * the fighter, for everybody, until the server starts again. Whoever else strikes it meanwhile does not keep it one.
+ */
+const untilNobodyFightsIt = async (npc: Npc, turned: TurnedCastMember): Promise<void> => {
+    const { foes } = turned;
+    let last: Player | undefined;
+    while (foes?.size) {
+        await activeWorld.ticks(1);
+        if (npc.hasLeft) {
+            // Killed after all, its quest gone meanwhile: it comes back as who it was spawned as
+            forgetTurned(npc);
+            return;
+        }
+        if (turnedCastMember(npc) !== turned) {
+            return;
+        }
+        if (isDying(npc)) {
+            continue;
+        }
+        for (const foe of [...foes.keys()]) {
+            if (isOutOfIt(npc, foe, foes)) {
+                foes.delete(foe);
+                last = foe;
+            }
+        }
+    }
+    if (last) {
+        turnBack(npc, last, turned);
+    }
+};
+
+/** Has the cast member be itself again, unbeaten: nobody fights it, what is in the air at it is lost, and it goes back to its place. */
+const turnBack = (npc: Npc, player: Player, turned: TurnedCastMember): void => {
+    forgetTurned(npc);
+    loseBlowsOnTheWay(npc);
+    endFightsWith(npc);
+    combatStateOf(npc).target = null;
+    standDown(npc, player, { as: npc.key !== turned.castKey ? turned.castKey : undefined });
+    goHome(npc);
+};
+
+/** Sends a cast member a fight led away back to its place. One that wanders nowhere would otherwise stay where the fight ended. */
+export const goHome = (npc: Npc): void => {
+    if (!npc.hasLeft && !npc.position.equals(npc.initialPosition)) {
+        npc.wanderTowards(npc.initialPosition);
+    }
+};
+
 /**
  * Ends a fight the player won, the beaten NPC already spared: the fight stops, and the cast member is itself again,
  * back in the shared world. Returns the NPC the defeat beat is spoken by: the shared cast member, or null when the
@@ -88,6 +166,8 @@ export const startFight = async (
 export const endFight = async (npc: Npc, player: Player, turned: TurnedCastMember): Promise<Npc | null> => {
     forgetTurned(npc);
     if (!turned.arena) {
+        // It may have been after another than the one who beat it
+        combatStateOf(npc).target = null;
         standDown(npc, player, { as: npc.key !== turned.castKey ? turned.castKey : undefined });
         return npc;
     }
