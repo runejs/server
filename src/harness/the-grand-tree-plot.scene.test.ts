@@ -24,6 +24,7 @@ describe('The Grand Tree, to the wreck of the glider', () => {
     let time: Lockstep;
     let walker: Walker;
     let journal: Entry[];
+    const BY_THE_WRECK = ['rs:jogre', 'rs:jungle_spider'];
 
     const said = (lines: string[]): string => lines.join(' / ');
     const varp = async (): Promise<number> => (await player.varp(150)).value >>> 0;
@@ -223,6 +224,10 @@ describe('The Grand Tree, to the wreck of the glider', () => {
             await toKing();
             await upToCharlie();
             await walker.go(2465, 3500, 1);
+            // Jogres and spiders strike whoever comes down there, and a blow ends a talk: here it is to be heard out
+            for (const beast of scene.world.npcList.filter(npc => npc?.exists && BY_THE_WRECK.includes(npc.key))) {
+                beast.despawn();
+            }
             const flown = said([...(await walker.talk('Captain Errdo', ['Take me to Karamja please!'])), ...(await walker.outcome([], 8))]);
             expect(flown).toContain("Hold on tight, it'll be a rough ride.");
             expect(flown).toContain('Sorry about that.');
