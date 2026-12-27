@@ -164,6 +164,8 @@ describe('Tribal Totem', () => {
                     await walker.press(LOCK.widgetId, button);
                 }
             }
+            // The last turn is still on its way to the client
+            await walker.step();
             expect(await letters()).toBe('KURT');
             await walker.press(LOCK.widgetId, LOCK.enter);
             await walker.step(2);
