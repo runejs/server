@@ -2,6 +2,7 @@ import { findNpc } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { Loc } from '@plugins/quests/clock-tower/cage';
 import { RAT } from '@plugins/quests/clock-tower/rats';
 import { Stage, isDone, stageOf, stateOf } from '@plugins/quests/clock-tower/stages';
@@ -209,7 +210,8 @@ describe('Clock Tower', () => {
             for (const rat of eaters) {
                 const plays = rat.playAnimation.bind(rat);
                 rat.playAnimation = animation => {
-                    if (animation === falls) {
+                    // One the player has struck down falls the same way, with nothing left
+                    if (animation === falls && hitpointsOf(rat) > 0) {
                         fell.set(rat, scene.world.currentTick);
                         if (eaters.some(other => other !== rat && other.exists && other.position.equals(rat.position))) {
                             shared.push(`${rat.position.x},${rat.position.y}`);
@@ -235,7 +237,6 @@ describe('Clock Tower', () => {
             const [served] = ticksOf(journal, 'line', fed[0]);
             expect(fed.map(line => ticksOf(journal, 'line', line))).toEqual(fed.map(() => [served]));
             expect(walker.count('rs:rat_poison')).toBe(0);
-            // Some may fall to the player on the way
             const ends = [...gone].filter(([rat]) => fell.has(rat)).map(([rat, tick]) => [fell.get(rat)! - served, tick - fell.get(rat)!]);
             expect(ends.length).toBeGreaterThan(6);
             expect(shared).toEqual([]);
