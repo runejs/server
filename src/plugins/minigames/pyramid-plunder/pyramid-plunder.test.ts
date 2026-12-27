@@ -1,6 +1,7 @@
 import { EXPERIENCE, chanceOf } from './deeds';
 import { OUTER_DOORS_CHANGE_TICKS, TrueDoors } from './doors';
 import { CHAMBERS, chamberOf, levelFor } from './rooms';
+import { TombsTreasures, inUrn } from './treasures';
 
 describe('Pyramid Plunder', () => {
     it('has eight chambers, each a level of ten harder, with its own things in it', () => {
@@ -49,13 +50,62 @@ describe('Pyramid Plunder', () => {
         expect(seen.size).toBeGreaterThan(20);
     });
 
-    it('has the mummy behind one of the four doors outside, for 25 minutes at a time', () => {
+    it('shuffles the four tombs behind the four doors outside, for 25 minutes at a time', () => {
         const doors = new TrueDoors();
-        const behind = (tick: number): number[] => [0, 1, 2, 3].filter(door => doors.hasMummy(door, tick));
+        const behind = (tick: number): number[] => [0, 1, 2, 3].map(door => doors.tombBehind(door, tick));
         const first = behind(1);
-        expect(first).toHaveLength(1);
+        expect([...first].sort()).toEqual([0, 1, 2, 3]);
         expect(behind(OUTER_DOORS_CHANGE_TICKS - 1)).toEqual(first);
-        const later = new Set(Array.from({ length: 40 }, (_, nth) => String(behind((nth + 1) * OUTER_DOORS_CHANGE_TICKS))));
+        const later = new Set(Array.from({ length: 60 }, (_, nth) => behind((nth + 1) * OUTER_DOORS_CHANGE_TICKS).indexOf(0)));
         expect(later.size).toBe(4);
+    });
+
+    it('has one draw for all chests, which goes up a step every two chambers, as recorded', () => {
+        // OSRS 1857 from t19393 and from t20826, 549 from t1555 and 1857 from t19896
+        const RECORDED = [
+            'stone_seal stone_scarab stone_scarab stone_statuette stone_statuette gold_seal gold_seal golden_scarab',
+            'stone_scarab stone_scarab stone_statuette stone_statuette gold_seal gold_seal golden_scarab golden_scarab',
+            'stone_scarab stone_statuette stone_statuette gold_seal gold_seal golden_scarab golden_scarab golden_statuette',
+            'stone_statuette stone_statuette gold_seal gold_seal golden_scarab golden_scarab golden_statuette golden_statuette',
+        ];
+        const tomb = new TombsTreasures();
+        const seen = new Set<string>();
+        for (let begun = 0; begun < 80; begun++) {
+            tomb.drawnAnew();
+            seen.add(CHAMBERS.map((_, chamber) => tomb.inChest(chamber).replace('rs:', '')).join(' '));
+        }
+        expect([...seen].sort()).toEqual([...RECORDED].sort());
+    });
+
+    it('has the least in the first sarcophagus and a gold seal at most in the last', () => {
+        const tomb = new TombsTreasures();
+        const found = [0, 7].map(chamber => {
+            const all = new Set<string>();
+            for (let begun = 0; begun < 80; begun++) {
+                tomb.drawnAnew();
+                all.add(tomb.inSarcophagus(chamber));
+            }
+            return [...all].sort();
+        });
+        expect(found).toEqual([
+            ['rs:pottery_scarab', 'rs:pottery_statuette', 'rs:stone_seal'],
+            ['rs:gold_seal', 'rs:stone_statuette'],
+        ]);
+    });
+
+    it('has in its urns what was recorded in the seventh and eighth chambers', () => {
+        const shares = (chamber: number): Record<string, number> => {
+            const counts: Record<string, number> = {};
+            for (let roll = 0; roll < 1_000; roll++) {
+                const treasure = inUrn(chamber, roll / 1_000);
+                counts[treasure] = (counts[treasure] ?? 0) + 1;
+            }
+            return counts;
+        };
+        // 146 stone scarabs of 325, 102 stone statuettes of 221
+        expect(Math.abs(shares(6)['rs:stone_scarab'] / 1_000 - 146 / 325)).toBeLessThan(0.03);
+        expect(Math.abs(shares(7)['rs:stone_statuette'] / 1_000 - 102 / 221)).toBeLessThan(0.05);
+        expect(Object.keys(shares(0))[0]).toBe('rs:ivory_comb');
+        expect(Object.keys(shares(7)).at(-1)).toBe('rs:golden_statuette');
     });
 });

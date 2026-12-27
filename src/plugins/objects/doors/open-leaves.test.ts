@@ -173,6 +173,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [3785, 3784],
         [3786, 3784],
     ],
+    'world/sophanem/sophanem.plugin.ts': [[6615, 6616]],
     'world/west-ardougne/west-ardougne.plugin.ts': [
         [2535, 2536],
         [2537, 2538],

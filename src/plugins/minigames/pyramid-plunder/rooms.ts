@@ -5,6 +5,8 @@
  */
 export interface Chamber {
     arrive: [x: number, y: number];
+    /** Which way the spears lie from there, and the chamber behind them. */
+    through: [dx: -1 | 0 | 1, dy: -1 | 0 | 1];
     sarcophagus: [x: number, y: number];
     chest: [x: number, y: number];
     doors: [x: number, y: number][];
@@ -13,6 +15,7 @@ export interface Chamber {
 export const CHAMBERS: readonly Chamber[] = [
     {
         arrive: [1927, 4477],
+        through: [0, -1],
         sarcophagus: [1927, 4464],
         chest: [1927, 4468],
         doors: [
@@ -24,6 +27,7 @@ export const CHAMBERS: readonly Chamber[] = [
     },
     {
         arrive: [1954, 4477],
+        through: [0, -1],
         sarcophagus: [1949, 4468],
         chest: [1953, 4468],
         doors: [
@@ -35,6 +39,7 @@ export const CHAMBERS: readonly Chamber[] = [
     },
     {
         arrive: [1977, 4471],
+        through: [0, -1],
         sarcophagus: [1971, 4455],
         chest: [1975, 4458],
         doors: [
@@ -46,6 +51,7 @@ export const CHAMBERS: readonly Chamber[] = [
     },
     {
         arrive: [1927, 4453],
+        through: [1, 0],
         sarcophagus: [1933, 4456],
         chest: [1936, 4452],
         doors: [
@@ -57,6 +63,7 @@ export const CHAMBERS: readonly Chamber[] = [
     },
     {
         arrive: [1965, 4444],
+        through: [-1, 0],
         sarcophagus: [1954, 4446],
         chest: [1955, 4450],
         doors: [
@@ -68,6 +75,7 @@ export const CHAMBERS: readonly Chamber[] = [
     },
     {
         arrive: [1927, 4424],
+        through: [0, 1],
         sarcophagus: [1928, 4431],
         chest: [1926, 4434],
         doors: [
@@ -79,6 +87,7 @@ export const CHAMBERS: readonly Chamber[] = [
     },
     {
         arrive: [1943, 4421],
+        through: [0, 1],
         sarcophagus: [1948, 4431],
         chest: [1951, 4427],
         doors: [
@@ -90,6 +99,7 @@ export const CHAMBERS: readonly Chamber[] = [
     },
     {
         arrive: [1974, 4420],
+        through: [0, 1],
         sarcophagus: [1976, 4432],
         chest: [1972, 4431],
         doors: [

@@ -18,6 +18,8 @@ const ODDS = {
     doorWithLockpick: [160, 250],
     trap: [160, 250],
     chest: [130, 220],
+    /** The mummy's, in the pyramid's wall: 49 recorded, and one that did not open. */
+    outerDoor: [160, 250],
 } as const satisfies Record<string, readonly [low: number, high: number]>;
 export type Deed = keyof typeof ODDS;
 
@@ -45,3 +47,5 @@ export const EXPERIENCE = {
     sarcophagus: [20, 30, 50, 70, 100, 150, 225, 275],
 } as const;
 export const TRAP_EXPERIENCE = 10;
+/** The mummy's door only; the three empty tombs teach nothing. */
+export const OUTER_DOOR_EXPERIENCE = 20;
