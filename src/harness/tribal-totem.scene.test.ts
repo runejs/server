@@ -211,6 +211,8 @@ describe('Tribal Totem', () => {
             await walker.use('Stairs', 'Climb-up');
             expect(heard('You climb up the stairs.')).toHaveLength(1);
             expect(walker.at).toEqual({ x: 2631, y: 3321, level: 1 });
+            // Its room has a door
+            await walker.go(2638, 3323);
             await walker.use('Chest', 'Open', { near: CHEST });
             expect([heard('You open the chest.').length, (await walker.seen('Chest', 'object', { near: CHEST }))?.id]).toEqual([1, 2710]);
             expect(said(await walker.use('Chest', 'Search', { near: CHEST }))).toContain('Inside the chest you find the tribal totem.');
