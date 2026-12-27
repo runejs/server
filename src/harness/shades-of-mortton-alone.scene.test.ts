@@ -9,10 +9,9 @@ import { Scene } from './scene';
 import { placeBystander } from './util/bystander';
 
 /**
- * What one builder alone, and a few, come to at Mort'ton's temple with its shades about, of whom the swamp keeps all but four or five away:
- * by the sources it takes a team (tip.it, 22 August 2006). Here with the hands the server's config can give them, too. They build without a
- * pause, always at the piece that stands lowest, with their things filled up and nobody to fight for them: more than players do. The clicks
- * are shades-of-mortton's.
+ * What one builder alone, and a few, come to at Mort'ton's temple with all its shades about: by the sources it takes a team (tip.it, 22 August
+ * 2006). Here with the hands the server's config can give them, too. They build without a pause, always at the piece that stands lowest, with
+ * their things filled up and nobody to fight for them: more than players do. The clicks are shades-of-mortton's.
  */
 describe("Mort'ton's temple, by one alone and by a few", () => {
     const PLAY = 1_800_000;
