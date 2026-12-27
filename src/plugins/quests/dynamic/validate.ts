@@ -556,7 +556,7 @@ const checkCutsceneIds = (
             floor(`${where}.${step.walk ? 'walk' : 'run'}`, path?.[path.length - 1]);
             floor(`${where}.teleport`, step.teleport);
             floor(`${where}.exactMove`, step.exactMove?.to);
-            animation(`${where}.anim`, step.anim);
+            animation(`${where}.anim`, typeof step.anim === 'object' ? step.anim?.id : step.anim);
             graphic(`${where}.gfx`, step.gfx?.id);
             if (step.transform && !catalog.npcExists(step.transform)) {
                 error(`${where}.transform`, `${step.transform} is not a configured NPC`);

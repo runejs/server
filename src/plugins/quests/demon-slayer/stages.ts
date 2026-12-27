@@ -79,7 +79,23 @@ export const carries = (player: Player, itemKey: string): boolean => player.inve
 export const owns = (player: Player, itemKey: string): boolean => player.inventory.has(itemKey) || player.bank.has(itemKey);
 
 /** Silverlight carried, worn or banked. */
-export const ownsSilverlight = (player: Player): boolean => owns(player, SILVERLIGHT) || player.isItemEquipped(SILVERLIGHT);
+/** Silverlight as Prysin gives it, stained black, and as what Agrith-Naar's blood has made of it (Shadow of the Storm). */
+const ITS_FORMS = [SILVERLIGHT, 'rs:silverlight:6745', 'rs:darklight'];
+export const ownsSilverlight = (player: Player): boolean =>
+    ITS_FORMS.some(itemKey => owns(player, itemKey) || player.isItemEquipped(itemKey));
+
+/** The sword Prysin has back when its owner has lost it, and what he asks for it. */
+export interface LostSword {
+    itemKey: string;
+    name: string;
+    price: number;
+}
+/** 2004scape's price for another Silverlight, after the quest. */
+const LOST_SILVERLIGHT: LostSword = { itemKey: SILVERLIGHT, name: 'Silverlight', price: 500 };
+let otherSword: (player: Player) => LostSword | null = () => null;
+/** For a quest that makes another sword of it. */
+export const setLostSword = (rule: typeof otherSword): void => void (otherSword = rule);
+export const lostSwordOf = (player: Player): LostSword => otherSword(player) ?? LOST_SILVERLIGHT;
 
 /**
  * Prysin's key in the drain: varbit 2568 (varp 222, bits 21-22), which both the drain outside the palace kitchen

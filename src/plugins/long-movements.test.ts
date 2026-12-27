@@ -54,6 +54,11 @@ const ENDS: Record<string, Record<number, string>> = {
     'plugins/quests/demon-slayer/set-pieces/delrith.ts': { 4617: CUTSCENE },
     'plugins/quests/romeo-and-juliet/cadava-potion.ts': { 836: 'the script, as they come to' },
     'plugins/quests/romeo-and-juliet/cutscenes.ts': { 836: CUTSCENE },
+    'plugins/quests/shadow-of-the-storm/ritual.ts': {
+        2724: 'no movement: a tile the camera stands on',
+        2726: 'no movement: a tile the camera stands on',
+    },
+    'plugins/quests/shadow-of-the-storm/scenes.ts': { 836: CUTSCENE, 2888: CUTSCENE },
     'plugins/quests/the-restless-ghost/animations.ts': { 4018: NOT_ON_A_PLAYER },
     'plugins/quests/vampire-slayer/coffin.ts': { 3114: NOT_ON_A_PLAYER },
     'plugins/random-events/core/knock-out.ts': { 2304: 'the script, as they wake up' },

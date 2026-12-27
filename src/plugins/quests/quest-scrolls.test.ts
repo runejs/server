@@ -1,5 +1,6 @@
 import { readdirSync } from 'fs';
 import { join } from 'path';
+import type { Player } from '@engine/world/actor/player/player';
 import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 
 /**
@@ -64,6 +65,7 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
+    'rs:shadow_of_the_storm': ['You have completed Shadow of the Storm!', '1 quest point', 'Darklight sword', '10,000 Strength XP'],
     'rs:tai_bwo_wannai_trio': [
         "You have completed the 'Tai Bwo Wannai Trio' Quest!",
         '2 Quest Points',
@@ -107,6 +109,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:romeo_and_juliet': 200,
     'rs:rune_mysteries': 260,
     'rs:scorpion_catcher': 260,
+    'rs:shadow_of_the_storm': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:tai_bwo_wannai_trio': 260,
@@ -140,6 +143,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:jungle_potion',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
+        // OSRS recording 572, t1434
+        'rs:shadow_of_the_storm',
         'rs:the_golem',
         'rs:the_restless_ghost',
     ],
@@ -188,9 +193,11 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(SCROLLS))('%s reads as its screenshot', (questId, lines) => {
         const quest = quests.find(each => each.id === questId)!;
-        expect([questScrollTitle(quest), questScrollPoints(quest), ...(quest.onComplete.questCompleteWidget?.rewardText ?? [])]).toEqual(
-            lines,
-        );
+        const { rewardText = [] } = quest.onComplete.questCompleteWidget!;
+        // Where the player had a choice: as for one who has made none
+        const nobody = { getQuest: () => ({ metadata: {} }) } as unknown as Player;
+        const rewards = typeof rewardText === 'function' ? rewardText(nobody) : rewardText;
+        expect([questScrollTitle(quest), questScrollPoints(quest), ...rewards]).toEqual(lines);
     });
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {

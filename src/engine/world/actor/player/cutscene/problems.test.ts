@@ -189,7 +189,7 @@ describe('cutscene data', () => {
         expect(cutsceneProblems(cutscene)).toEqual([
             'steps.1: tick 1 comes after tick 3; list the steps in the order they play',
             'steps.2.teleport: 2790,3500 is off the stage (2744,3488 to 2767,3511)',
-            "steps.3.camera: 2700,3500 is more than 32 tiles from the stage's middle",
+            "steps.3.camera: 2700,3500 is more than 40 tiles from the stage's middle",
         ]);
     });
 

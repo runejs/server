@@ -1132,7 +1132,8 @@ export class Player extends Actor {
 
         this.modifyWidget(widgets.questReward, { childId: 2, text: questScrollTitle(questData) });
         this.modifyWidget(widgets.questReward, { childId: 8, text: questScrollPoints(questData) });
-        const rewardText = scroll.rewardText ?? [];
+        const { rewardText: ofScroll = [] } = scroll;
+        const rewardText = typeof ofScroll === 'function' ? ofScroll(this) : ofScroll;
         for (let i = 0; i < 5; i++) {
             this.modifyWidget(widgets.questReward, { childId: 9 + i, text: rewardText[i] ?? '' });
         }

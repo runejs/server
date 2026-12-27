@@ -24758,22 +24758,6 @@
             "scale_y": 122
         }
     },
-    "rs:agrith_naar": {
-        "cache": {
-            "name": "Agrith Naar",
-            "models": [17380, 17397, 17384, 17401],
-            "head_models": [17547],
-            "size": 3,
-            "combat_level": 100,
-            "animations": {
-                "stand": 4675,
-                "walk": 4674
-            },
-            "options": [null, "Attack", null, null, null],
-            "scale_x": 95,
-            "scale_y": 95
-        }
-    },
     "rs:unnamed_2920": {
         "cache": {
             "size": 3,

@@ -12,6 +12,7 @@
     },
     "byDeed": {
         "The Golem": [348, 349, 350, 351, 352, 354, 355],
+        "Shadow of the Storm": [1380, 1381, 1382],
         "Demon Slayer": [2569],
         "Ernest the Chicken": [1788, 1789, 1790, 1791, 1792, 1793, 1794, 1795, 1796, 1797, 1798, 1799, 1800, 1801, 1802]
     },
@@ -57,7 +58,6 @@
         "Royal Trouble": [2141, 2146, 2147],
         "Rum Deal": [1354, 1355, 1366],
         "Sea Slug Quest": ["varp 159"],
-        "Shadow of the Storm": [1372, 1380, 1381, 1382],
         "Sheep Herder": [2231, 2232, 2233, 2234],
         "Skippy and the Mogres": [1344],
         "Slug Menace": [2610, 2614, 2618],
@@ -93,10 +93,11 @@
         "Waterbirth Island: Jarvald's passage": [814]
     },
     "unseen": {
+        "Shadow of the Storm: the kilns are looked into at one stage and at no other; no stage is 1": ["object 10242 as nothing", "object 10243 as nothing", "object 10244 as nothing", "object 10245 as nothing"],
+        "Shadow of the Storm: put there for their player alone, walking off to the temple (Dave, Badden, Reen, the golem) or in the scene of Tanya's end": ["NPC 2923", "NPC 2924", "NPC 2925", "NPC 2926", "NPC 2929", "NPC 2930"],
         "Demon Slayer: the key is in the sewer once its player has washed it down": ["object 17431 as 17429"],
         "Ernest the Chicken: a second hidden rift like the one in Draynor Manor (11355), which the map of 2006 does not use": ["object 11359"],
         "Ernest the Chicken: spawned for his player alone as he is himself again; none stands there after the quest (OSRS recording 3209)": ["NPC 3289"],
-        "The Golem: he comes along to the throne room in Shadow of the Storm (agrith_golem_throneroom), which is not built": ["NPC 2926"],
         "The Restless Ghost: the coffin opened, in the shut one's place for as long as it is open": ["object 15061"]
     }
 }

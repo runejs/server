@@ -25,6 +25,7 @@
         "41_48": ["rs:jungle_spider"],
         "41_51 Ardougne Zoo": ["rs:grizzly_bear","rs:unicorn"],
         "42_53": ["object 1281"],
+        "42_76 the temple under Uzer": ["rs:ghost"],
         "43_69 the crystals under Mort Ridge": ["object 4927","object 4928"],
         "43_70 the pools of Mort Ridge's mine": ["object 4932","object 4933"],
         "43_71 walled off in Mort Ridge's mine": ["rs:rat"],
@@ -237,9 +238,6 @@
     },
     "quest: Shades of Mort'ton": {
         "54_151 the shades' catacombs": ["rs:asyn_shadow","rs:fiyr_shadow","rs:phrin_shadow","rs:riyl_shadow"]
-    },
-    "quest: Shadow of the Storm": {
-        "42_76 a cutscene's copy": ["rs:ghost"]
     },
     "quest: Shilo Village": {
         "45_145 Rashiliyia's tomb": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],

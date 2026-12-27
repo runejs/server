@@ -214,7 +214,17 @@ const headShuts = (player: Player): void => {
     player.sendMessage("The golem's skull shuts automatically.");
 };
 
-export const implementOnGolem: itemOnNpcActionHandler = async ({ player }) => {
+/** Whether the implement is used on him for something else than his own quest's program, and that is done. */
+type SkullUse = (...action: Parameters<itemOnNpcActionHandler>) => boolean;
+const otherUses: SkullUse[] = [];
+/** For a quest that has him opened for another reason: asked first, as somebody uses the implement on him. */
+export const addSkullUse = (use: SkullUse): void => void otherUses.push(use);
+
+export const implementOnGolem: itemOnNpcActionHandler = async action => {
+    const { player } = action;
+    if (otherUses.some(use => use(action))) {
+        return;
+    }
     if (isHeadOpen(player)) {
         player.sendMessage("The golem's head is already open.");
         return;
