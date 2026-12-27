@@ -216,6 +216,8 @@ describe('Pest Control', () => {
 
     it('has its defences mended with a log and a hammer, for five', async () => {
         const place = { x: 2676, y: 2585 };
+        // Left alive, what was fought before has the player strike back once they stand there, and follow it away
+        lets('spinner', 'rs:spinner');
         keepTheKnight();
         await walkOnFoot(player, time, place, 2);
         game().defences.strike(place);
