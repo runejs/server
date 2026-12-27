@@ -248,6 +248,7 @@ describe('Temple of Ikov, for Lucien and cut short', () => {
             expect(held(STAFF)).toBe(1);
             const lines = told(hero.player);
             await until(() => !!hero.player.instance.getTileModifications(new Position(2638, 9906, 0)).mods.worldItems.length, 120);
+            await time.advance(2);
             await takesStaff();
             expect([held(STAFF), lines.includes('I already have the staff.')]).toEqual([1, true]);
         },
@@ -268,6 +269,7 @@ describe('Temple of Ikov, for Lucien and cut short', () => {
             await (await readsUntil('I shall grant you much power!', ['Yes! Here it is.'])).click(CONTINUE);
             await until(() => isDone(hero.player), 5);
             expect([hasServedLucien(hero.player), held(STAFF), hero.player.skills.ranged.exp - exp]).toEqual([true, 0, 10_500]);
+            await time.advance(3);
             const scroll = (await hero.channel.interfaces()).widgets.screen?.map(({ text }) => text).join(' ');
             expect(scroll).toContain('Temple of Ikov Quest completed for Lucien!');
             await leavesAndComesBack();
