@@ -1,0 +1,273 @@
+import { gameId } from '@engine/config/item-keys';
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { QUEST_ID, STATUETTE, Stage, isDone, stageOf, stateOf } from '@plugins/quests/spirits-of-the-elid/stages';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { type Entry, keepJournal, ticksOf } from './util/journal';
+import { Walker } from './util/walker/walker';
+
+/** Spirits of the Elid through the client, from the mayor's curse to the statuette on its plinth, by the ticks of OSRS 1788, t4769 to t5542. */
+describe('Spirits of the Elid', () => {
+    const PLAY = 1_200_000;
+    const VARP = 616;
+    const Seq = { ROPE: 2910, CLIMBS: 2909, PICKS: 832, TOP: 2913, BOTTOMS: 2914 };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let walker: Walker;
+    let journal: Entry[];
+
+    const self = (): Player => scene.world.findPlayer(scene.username)!;
+    const at = () => [walker.at.x, walker.at.y];
+    const shown = async (): Promise<number> => (await player.varp(VARP)).value & 127;
+    const put = async (x: number, y: number): Promise<void> => {
+        self().teleport(new Position(x, y, 0));
+        await time.advance(3);
+    };
+    const first = (what: Entry['what'], detail?: number | string): number => ticksOf(journal, what, detail)[0];
+    const from = (tick: number, what: Entry['what'], detail?: number | string): number[] =>
+        ticksOf(journal, what, detail).map(each => each - tick);
+    const give = (...keys: string[]): void => keys.forEach(key => self().giveItem(key));
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 616, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
+        scene.placePlayer({
+            at: { x: 3440, y: 2915, level: 0 },
+            skills: { magic: 60, ranged: 90, mining: 60, thieving: 60, prayer: 45, attack: 99, strength: 99, defence: 99, hitpoints: 99 },
+            inventory: ['rs:rope', 'rs:needle', 'rs:knife', 'rs:rune_pickaxe'].map(gameId),
+            settings: { runEnabled: true, autoRetaliateEnabled: true },
+        });
+        ({ player, time } = await scene.begin());
+        walker = new Walker(scene, player, time);
+        journal = keepJournal(walker.me);
+    }, 240_000);
+    afterAll(async () => {
+        await scene?.destroy();
+    });
+
+    it(
+        'begins with the mayor, who has the town cursed, and goes on to Ghaslor, who has a ballad',
+        async () => {
+            const told = (
+                await walker.talk('Awusah the Mayor', [
+                    'I am an adventurer in search of quests.',
+                    'Any idea how you got this curse?',
+                    'Yes.',
+                ])
+            ).join(' ');
+            expect(told).toContain('Our town seems to have come under a curse');
+            expect(told).toContain('we found him dead by the river.');
+            expect(told).toContain('Good luck to you.');
+            expect([stageOf(self()), await shown()]).toEqual([Stage.started, 10]);
+
+            const ballad = (
+                await walker.talk('Ghaslor the Elder', [
+                    "I am trying to find out the cause of this town's curse.",
+                    'River spirits, what are they?',
+                ])
+            ).join(' ');
+            expect(ballad).toContain('Aha yes here it is, the ballad of Jareesh.');
+            expect(walker.count('rs:ballad')).toBe(1);
+            expect(stageOf(self())).toBe(Stage.hasBallad);
+            await walker.item('rs:ballad', 'Read');
+            await time.advance(2);
+            expect((await walker.screen()).join(' ')).toContain('Clad all in the robes for She');
+            await walker.closeScreen();
+        },
+        PLAY,
+    );
+
+    it(
+        'has torn robes in the cupboard of the shrine, which a needle mends, and a key beside Shiratti',
+        async () => {
+            await walker.use('Cupboard', 'Open', { near: { x: 3420, y: 2930 } });
+            await walker.use('Cupboard', 'Search', { near: { x: 3420, y: 2930 } });
+            await walker.use('Cupboard', 'Search', { near: { x: 3420, y: 2930 } });
+            expect([walker.count('rs:torn_robe'), walker.count('rs:torn_robe:6789')]).toEqual([1, 1]);
+            journal.splice(0);
+            await walker.combine('rs:needle', 'rs:torn_robe');
+            await walker.combine('rs:needle', 'rs:torn_robe:6789');
+            expect(ticksOf(journal, 'gesture', Seq.TOP)).toHaveLength(1);
+            expect(ticksOf(journal, 'gesture', Seq.BOTTOMS)).toHaveLength(1);
+            expect([walker.count('rs:robe_of_elidinis'), walker.count('rs:robe_of_elidinis:6787')]).toEqual([1, 1]);
+            expect((await walker.talk('Shiratti the Custodian', ['What is that key on display?'])).join(' ')).toContain(
+                'Keep your hands off it.',
+            );
+            // Fetched by Telekinetic Grab, which has scenes of its own
+            give('rs:ancestral_key');
+        },
+        PLAY,
+    );
+
+    it(
+        'climbs in by a rope over the root, in the dark at the seventh tick and below at the eleventh',
+        async () => {
+            await put(3372, 3127);
+            journal.splice(0);
+            await walker.useOn('rs:rope', 'Root', 'object', { quiet: 14 });
+            const thrown = first('gesture', Seq.ROPE);
+            expect(from(thrown, 'gesture', Seq.CLIMBS)).toEqual([4]);
+            expect(at()).toEqual([3349, 9536]);
+            expect([stageOf(self()), walker.count('rs:rope')]).toEqual([Stage.inTheCaves, 1]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has a door that opens to none but who is clad for She',
+        async () => {
+            const said = (await walker.useOn('rs:ancestral_key', 'Door', 'object', { near: { x: 3353, y: 9544 } })).join(' ');
+            expect(said).toContain("for some reason the doors still won't open.");
+            expect(said).toContain("That's odd. I wonder what I can have forgotten.");
+            await walker.item('rs:robe_of_elidinis', 'Wear');
+            await walker.item('rs:robe_of_elidinis:6787', 'Wear');
+            await time.advance(2);
+            await walker.useOn('rs:ancestral_key', 'Door', 'object', { near: { x: 3353, y: 9544 } });
+            expect(walker.at.y).toBeGreaterThan(9544);
+            expect(stageOf(self())).toBe(Stage.robedDoorOpen);
+        },
+        PLAY,
+    );
+
+    // Each golem by the one side it is weak on, and the channel behind its door
+    it.each([
+        { golem: 'White golem', door: { x: 3365, y: 9542 }, before: [3365, 9544], weapon: 'rs:rune_spear', beaten: 'whiteGolem' },
+        { golem: 'Grey golem', door: { x: 3374, y: 9547 }, before: [3372, 9547], weapon: 'rs:rune_scimitar', beaten: 'greyGolem' },
+        { golem: 'Black golem', door: { x: 3372, y: 9556 }, before: [3370, 9556], weapon: 'rs:rune_warhammer', beaten: 'blackGolem' },
+    ] as const)(
+        'has a $golem before a door, which opens once it is beaten',
+        async ({ golem, door, before, weapon, beaten }) => {
+            await walker.go(before[0], before[1], 1);
+            give(weapon);
+            await walker.item(weapon, 'Wield');
+            await time.advance(2);
+            await walker.use('Door', 'Open', { near: door, quiet: 1 });
+            expect(stateOf(self())[beaten]).toBe(false);
+            for (let tick = 0; tick < 400 && !stateOf(self())[beaten]; tick++) {
+                if (tick % 20 === 0) {
+                    await walker.useNpc(golem, 'Attack', { quiet: 0 }).catch(() => undefined);
+                }
+                self().skills.setLevel('hitpoints', 99);
+                await time.advance(1);
+            }
+            expect(ticksOf(journal, 'line', 'You hear a click from one of the doors.').length).toBeGreaterThan(0);
+            expect(stateOf(self())[beaten]).toBe(true);
+            await walker.use('Door', 'Open', { near: door });
+        },
+        PLAY,
+    );
+
+    it(
+        "shoots the target down from behind the black golem's door, and it stands for the next who comes",
+        async () => {
+            give('rs:magic_shortbow', 'rs:rune_arrow');
+            self().inventory.add({ itemId: gameId('rs:rune_arrow'), amount: 200 });
+            await walker.item('rs:rune_arrow', 'Wield');
+            await walker.item('rs:magic_shortbow', 'Wield');
+            await time.advance(2);
+            journal.splice(0);
+            await walker.useNpc('Target', 'Shoot', { quiet: 1 });
+            for (let tick = 0; tick < 200 && !stateOf(self()).rangingChannel; tick++) {
+                await time.advance(1);
+            }
+            const down = first('line', 'You manage to shoot down the target.');
+            await time.advance(4);
+            expect(from(down, 'line', 'The water flows into the hole.')).toEqual([0]);
+            expect(from(down, 'line', 'You hear the whirr of machinery.')).toEqual([3]);
+            const target = scene.world.findNpcsByKey('rs:unnamed_3049', self().instance.instanceId).find(({ exists }) => exists)!;
+            expect([target.position.x, target.position.y, target.skills.hitpoints.level]).toEqual([3379, 9556, 1]);
+        },
+        PLAY,
+    );
+
+    it(
+        'clears the other two channels, one of rocks and one of spikes',
+        async () => {
+            await walker.go(3377, 9547);
+            for (let tries = 0; tries < 40 && !stateOf(self()).miningChannel; tries++) {
+                await walker.use('Water Channel', 'Clear', { near: { x: 3378, y: 9547 }, quiet: 5 });
+            }
+            await walker.go(3365, 9539);
+            for (let tries = 0; tries < 40 && !stateOf(self()).thievingChannel; tries++) {
+                journal.splice(0);
+                await walker.use('Water Channel', 'Clear', { near: { x: 3365, y: 9538 }, quiet: 5 });
+            }
+            const removed = first('line', 'You use your Thieving skills to remove the block without triggering the spikes.');
+            expect(from(removed, 'gesture', Seq.PICKS)).toEqual([0]);
+            expect(from(removed, 'line', 'The water flows into the hole.')).toEqual([1]);
+            expect(from(removed, 'line', 'You hear the whirr of machinery.')).toEqual([4]);
+        },
+        PLAY,
+    );
+
+    it(
+        'comes to the lake, where the spirits say why, and to the mayor, who says where it went',
+        async () => {
+            await walker.use('Door', 'Open', { near: { x: 3354, y: 9558 } });
+            expect(stageOf(self())).toBe(Stage.atTheLake);
+            const said = (
+                await walker.talk('Nirrie', [
+                    'I come as an emissary from the people of Nardah.',
+                    'Is there anything they can do to get their fountain working again?',
+                ])
+            ).join(' ');
+            expect(said).toContain('Yes, it was indeed we');
+            expect(said).toContain('the curse shalt stand.');
+            expect(stageOf(self())).toBe(Stage.heardTheSpirits);
+
+            await put(3440, 2915);
+            const told = (await walker.talk('Awusah the Mayor')).join(' ');
+            expect(told).toContain("there's a strange deep crevice in the desert to the west of here.");
+            expect(stageOf(self())).toBe(Stage.knowsOfTheCrevice);
+        },
+        PLAY,
+    );
+
+    it(
+        'trades the sole of the mayor with the genie in the crevice',
+        async () => {
+            await put(3378, 2907);
+            expect((await walker.useOn('rs:rope', 'Crevice', 'object')).join(' ')).toContain('You climb down the rope.');
+            expect(at()).toEqual([3374, 9305]);
+            await walker.use('Door', 'Open', { near: { x: 3371, y: 9312 } });
+            const deal = (
+                await walker.talk('Genie', [
+                    "I'm after a statue that was thrown down here.",
+                    'Maybe I can make a deal for it?',
+                    'Ok I agree to the deal.',
+                ])
+            ).join(' ');
+            expect(deal).toContain('the sole of the mayor of Nardah?');
+            expect(stageOf(self())).toBe(Stage.dealt);
+
+            give('rs:shoes');
+            await walker.combine('rs:knife', 'rs:shoes');
+            expect(walker.count('rs:sole')).toBe(2);
+            expect((await walker.talk('Genie')).join(' ')).toContain('You trade the sole for the statuette.');
+            expect([walker.count('rs:sole'), walker.count(STATUETTE)]).toEqual([1, 1]);
+            await walker.use('Rope', 'Climb');
+            expect(at()).toEqual([3375, 2904]);
+        },
+        PLAY,
+    );
+
+    it(
+        'is over as the statuette stands on its plinth',
+        async () => {
+            await put(3426, 2925);
+            const before = self().skills.prayer.exp;
+            await walker.useOn(STATUETTE, 'Statuette Plinth', 'object');
+            expect([isDone(self()), await shown()]).toEqual([true, 60]);
+            expect(self().skills.prayer.exp - before).toBe(8_000);
+            expect([walker.count(STATUETTE), walker.count('rs:ballad'), walker.count('rs:sole')]).toEqual([0, 0, 0]);
+            expect(self().getQuest(QUEST_ID).complete).toBe(true);
+            await walker.closeScreen();
+            await put(3440, 2915);
+            expect((await walker.talk('Awusah the Mayor')).join(' ')).toContain('the water is flowing freely.');
+        },
+        PLAY,
+    );
+});
