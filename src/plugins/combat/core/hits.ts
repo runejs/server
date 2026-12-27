@@ -33,8 +33,9 @@ export interface PendingHit extends CombatHit {
     source: Actor | null;
     // Ticks until it lands: none for melee, more for a projectile the further it flies
     delay: number;
-    // Runs as it lands, before content hears of it: an arrow falls where it struck
-    landed?: () => void;
+    // Runs as it lands, before content hears of it: an arrow falls where it struck. With the damage it inflicts, which is no more than was
+    // left, where the hit's own is what was rolled
+    landed?: (inflicted: number) => void;
     // Whether the target shows a splat; a spell that splashes shows its splash instead
     splat?: boolean;
     // Whether the accuracy roll succeeded: a success may still roll no damage, which is a zero, not a miss
@@ -261,7 +262,7 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
         markInCombat(hit.source);
     }
 
-    hit.landed?.();
+    hit.landed?.(damage);
 
     const { source, delay: _delay, landed: _landed, splat, accurate: _accurate, poison: venom, ...struck } = hit;
     const action: CombatHitAction = { hit: splat === false ? { ...struck, unseen: true } : struck, source, target, poison: venom };
