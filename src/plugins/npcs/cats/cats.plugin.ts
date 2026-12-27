@@ -29,7 +29,7 @@ import { chases } from './vermin';
  * is said of a full pack, which is its own guess. A film of two players' cats would settle them.
  */
 const Seq = { REACHES_DOWN: 827, ROLLS_OVER: 318 };
-const Sound = { PURR: 'rs:sound/purr', PUT_DOWN: 'rs:sound/put_down' };
+const Sound = { LEAVES: 'rs:sound/kittens_mew', PURR: 'rs:sound/purr', PUT_DOWN: 'rs:sound/put_down' };
 const NOT_THEIRS = 'This is not your cat.';
 
 const answers = (player: Player, npc: Npc, refusal = NOT_THEIRS): boolean => {
@@ -126,7 +126,13 @@ const shoo = async (player: Player, npc: Npc): Promise<void> => {
         return;
     }
     player.forceChat('Shoo cat!');
+    // Its cry, the line and the sound in one tick, the one after the box has closed (OSRS 3219, t24008)
+    await player.delayManager.scriptDelay(0);
+    if (!isTheirs(player, npc)) {
+        return;
+    }
     npc.say('Meeeooow!');
+    player.playSound(Sound.LEAVES);
     player.sendMessage('The cat has run away.');
     isLost(player);
 };

@@ -242,6 +242,8 @@ describe('a kitten of one’s own', () => {
             await walker.item('rs:pet_cat', 'Drop');
             await time.advance(3);
             await walker.useNpc('Cat', 'Interact-with', { choices: ['Shoo-away.', 'Yes I am.'] });
+            // Heard with the line (OSRS 3219, t24008)
+            expect(ticksOf(journal, 'sound', 339).at(-1)).toBe(ticksOf(journal, 'line', 'The cat has run away.')[0]);
             expect([heard('The cat has run away.'), !!followerOf(walker.me)]).toEqual([1, false]);
         },
         PLAY,
