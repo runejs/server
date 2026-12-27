@@ -102,7 +102,11 @@ describe('the Fremennik to an outerlander', () => {
         ],
         ['rs:council_workman', ['Yes'], 'from that poison salesman guy at the tavern!'],
         ['rs:council_workman', ['No'], 'from that poison salesman guy at the tavern!'],
-        ['rs:larrissa', ['With what?', 'But how can I help?'], 'I will be eternally grateful!'],
+        [
+            'rs:larrissa',
+            ['With what?', 'But how can I help?', 'Sorry, just passing through'],
+            'I just know something terrible has happened...',
+        ],
         ['rs:larrissa', ['Sorry, just passing through'], 'I just know something terrible has happened...'],
     ] as [string, string[], string][])(
         '%s, asked %j',

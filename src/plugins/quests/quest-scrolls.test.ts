@@ -61,6 +61,13 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:haunted_mine': ['You have completed the Haunted Mine Quest!', '2 Quest Points', '22,000 Strength XP'],
     // Kept 10 February 2007
     'rs:hazeel_cult': ['You have completed the Hazeel Cult Quest!', '1 Quest Point', '2000 Coins', '1500 Thieving XP'],
+    // Not among those screenshots: pictures of 14 December 2008 and 18 March 2013, the same
+    'rs:horror_from_the_deep': [
+        'You have survived the Horror From The Deep!',
+        '2 Quest Points',
+        '4662 XP in each of: Ranged,',
+        'Magic, Strength',
+    ],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     // Kept 5 February 2007
     'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
@@ -153,6 +160,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
     'rs:hazeel_cult': 260,
+    'rs:horror_from_the_deep': 225,
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
@@ -209,6 +217,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:haunted_mine',
         // UNVERIFIED (CQ-118): nobody has heard it
         'rs:hazeel_cult',
+        // UNVERIFIED (HD-10): nobody has heard it
+        'rs:horror_from_the_deep',
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',

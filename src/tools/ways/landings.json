@@ -63,6 +63,18 @@
         "from": [[2545, 10143, 0]],
         "at": [[2544, 3741, 0], [1799, 4406, 3]]
     },
+    "The lighthouse whose light is out, through the doorway of the other for as long as its quest is under way": {
+        "in": "src/plugins/world/lighthouse/lighthouse.plugin.ts",
+        "quest": "rs:horror_from_the_deep",
+        "from": [[2509, 3635, 0]],
+        "at": [[2445, 4596, 0]]
+    },
+    "The ledge under that lighthouse, down its iron ladder once the light is mended": {
+        "in": "src/plugins/quests/horror-from-the-deep/lighthouse.ts",
+        "quest": "rs:horror_from_the_deep",
+        "from": [[2446, 4604, 0]],
+        "at": [[2518, 4618, 1]]
+    },
     "The sewers under Ardougne, by the raft at Clivet's, as far as the valves are right (Hazeel Cult)": {
         "in": "src/plugins/quests/hazeel-cult/sewers.ts",
         "from": [[2567, 9680, 0]],

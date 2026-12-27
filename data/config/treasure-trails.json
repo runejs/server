@@ -2323,6 +2323,7 @@
             {
                 "scroll": 7298,
                 "text": ["Go to this building to be illuminated, and check the drawers while you are there."],
+                "quest": "rs:horror_from_the_deep",
                 "search": {
                     "object": 350,
                     "x": 2512,

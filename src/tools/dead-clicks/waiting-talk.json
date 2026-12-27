@@ -101,7 +101,6 @@
         "rs:peasant:215 talk-to",
         "rs:the_fisher_king talk-to"
     ],
-    "Horror from the Deep, which is not built": ["rs:jossik talk-to", "rs:jossik:1335 talk-to", "rs:larrissa:1337 talk-to"],
     "Icthlarin's Little Helper, which is not built": [
         "rs:carpenter talk-to",
         "rs:embalmer talk-to",

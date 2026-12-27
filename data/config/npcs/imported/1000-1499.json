@@ -39658,6 +39658,57 @@
             "colours": [[10291, 82], [10287, 78], [10283, 74], [10279, 70]],
             "scale_x": 155,
             "scale_y": 155
+        },
+        "___source": "Lost City 289's horror_dagganoth_air and its five like, and the same numbers in Jagex's own cache of Old School.",
+        "killable": true,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 78,
+            "strength": 78,
+            "defence": 81,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 150,
+            "slash": 150,
+            "crush": 150,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 1341,
+            "defend": 1340,
+            "death": 1342
+        },
+        "combat": {
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "attack_range": 1, "animation": 1341, "weight": 1 },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1343,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 294,
+                        "profile": { "start_height": 52, "end_height": 28, "delay": 10, "slope": 25, "length": 36, "offset": 50, "step": 5 }
+                    },
+                    "weight": 1,
+                    "max_hit": 12,
+                    "sound": 1623,
+                    "sound_radius": 10
+                }
+            ],
+            "sounds": {
+                "attack": 1615,
+                "defend": 1622,
+                "death": 1621
+            }
         }
     },
     "rs:dagannoth_mother:1352": {
@@ -39674,6 +39725,57 @@
             "colours": [[10291, 43074], [10287, 43069], [10283, 43065], [10279, 43061]],
             "scale_x": 155,
             "scale_y": 155
+        },
+        "___source": "Lost City 289's horror_dagganoth_air and its five like, and the same numbers in Jagex's own cache of Old School.",
+        "killable": true,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 78,
+            "strength": 78,
+            "defence": 81,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 150,
+            "slash": 150,
+            "crush": 150,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 1341,
+            "defend": 1340,
+            "death": 1342
+        },
+        "combat": {
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "attack_range": 1, "animation": 1341, "weight": 1 },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1343,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 294,
+                        "profile": { "start_height": 52, "end_height": 28, "delay": 10, "slope": 25, "length": 36, "offset": 50, "step": 5 }
+                    },
+                    "weight": 1,
+                    "max_hit": 12,
+                    "sound": 1623,
+                    "sound_radius": 10
+                }
+            ],
+            "sounds": {
+                "attack": 1615,
+                "defend": 1622,
+                "death": 1621
+            }
         }
     },
     "rs:dagannoth_mother:1353": {
@@ -39690,6 +39792,57 @@
             "colours": [[10291, 181], [10287, 305], [10283, 301], [10279, 297]],
             "scale_x": 155,
             "scale_y": 155
+        },
+        "___source": "Lost City 289's horror_dagganoth_air and its five like, and the same numbers in Jagex's own cache of Old School.",
+        "killable": true,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 78,
+            "strength": 78,
+            "defence": 81,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 150,
+            "slash": 150,
+            "crush": 150,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 1341,
+            "defend": 1340,
+            "death": 1342
+        },
+        "combat": {
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "attack_range": 1, "animation": 1341, "weight": 1 },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1343,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 294,
+                        "profile": { "start_height": 52, "end_height": 28, "delay": 10, "slope": 25, "length": 36, "offset": 50, "step": 5 }
+                    },
+                    "weight": 1,
+                    "max_hit": 12,
+                    "sound": 1623,
+                    "sound_radius": 10
+                }
+            ],
+            "sounds": {
+                "attack": 1615,
+                "defend": 1622,
+                "death": 1621
+            }
         }
     },
     "rs:dagannoth_mother:1354": {
@@ -39706,6 +39859,57 @@
             "colours": [[10291, 5437], [10287, 5433], [10283, 5557], [10279, 5553]],
             "scale_x": 155,
             "scale_y": 155
+        },
+        "___source": "Lost City 289's horror_dagganoth_air and its five like, and the same numbers in Jagex's own cache of Old School.",
+        "killable": true,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 78,
+            "strength": 78,
+            "defence": 81,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 150,
+            "slash": 150,
+            "crush": 150,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 1341,
+            "defend": 1340,
+            "death": 1342
+        },
+        "combat": {
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "attack_range": 1, "animation": 1341, "weight": 1 },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1343,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 294,
+                        "profile": { "start_height": 52, "end_height": 28, "delay": 10, "slope": 25, "length": 36, "offset": 50, "step": 5 }
+                    },
+                    "weight": 1,
+                    "max_hit": 12,
+                    "sound": 1623,
+                    "sound_radius": 10
+                }
+            ],
+            "sounds": {
+                "attack": 1615,
+                "defend": 1622,
+                "death": 1621
+            }
         }
     },
     "rs:dagannoth_mother:1355": {
@@ -39722,6 +39926,57 @@
             "colours": [[10291, 21815], [10287, 21811], [10283, 21807], [10279, 21803]],
             "scale_x": 155,
             "scale_y": 155
+        },
+        "___source": "Lost City 289's horror_dagganoth_air and its five like, and the same numbers in Jagex's own cache of Old School.",
+        "killable": true,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 78,
+            "strength": 78,
+            "defence": 81,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 150,
+            "slash": 150,
+            "crush": 150,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 1341,
+            "defend": 1340,
+            "death": 1342
+        },
+        "combat": {
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "attack_range": 1, "animation": 1341, "weight": 1 },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1343,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 294,
+                        "profile": { "start_height": 52, "end_height": 28, "delay": 10, "slope": 25, "length": 36, "offset": 50, "step": 5 }
+                    },
+                    "weight": 1,
+                    "max_hit": 12,
+                    "sound": 1623,
+                    "sound_radius": 10
+                }
+            ],
+            "sounds": {
+                "attack": 1615,
+                "defend": 1622,
+                "death": 1621
+            }
         }
     },
     "rs:dagannoth_mother:1356": {
@@ -39738,6 +39993,57 @@
             "colours": [[10291, 7622], [10287, 7618], [10283, 7613], [10279, 7609]],
             "scale_x": 155,
             "scale_y": 155
+        },
+        "___source": "Lost City 289's horror_dagganoth_air and its five like, and the same numbers in Jagex's own cache of Old School.",
+        "killable": true,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 78,
+            "strength": 78,
+            "defence": 81,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 150,
+            "slash": 150,
+            "crush": 150,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 1341,
+            "defend": 1340,
+            "death": 1342
+        },
+        "combat": {
+            "attacks": [
+                { "type": "melee", "attack_type": "stab", "attack_range": 1, "animation": 1341, "weight": 1 },
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 1343,
+                    "attack_range": 10,
+                    "projectile": {
+                        "travel": 294,
+                        "profile": { "start_height": 52, "end_height": 28, "delay": 10, "slope": 25, "length": 36, "offset": 50, "step": 5 }
+                    },
+                    "weight": 1,
+                    "max_hit": 12,
+                    "sound": 1623,
+                    "sound_radius": 10
+                }
+            ],
+            "sounds": {
+                "attack": 1615,
+                "defend": 1622,
+                "death": 1621
+            }
         }
     },
     "rs:sam": {
