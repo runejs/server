@@ -17,6 +17,9 @@ describe('Skippy and the Mogres', () => {
     const CONTINUE = 'Click here to continue';
     const SKIPPYS_VARP = 597;
     const BOTTLE = 49;
+    /** His tale is some 25 boxes, each up to three ticks. */
+    const MOST_TICKS = 150;
+    const BY_HIM = { x: 2979, y: 3198 };
     const Sound = {
         throws: 'rs:sound/skippy_throwglass_throw',
         smashes: 'rs:sound/skippy_throwglass_impact',
@@ -40,11 +43,12 @@ describe('Skippy and the Mogres', () => {
         walker.me.inventory.clear();
         keys.forEach(key => walker.me.inventory.add({ itemId: gameId(key), amount: 1 }));
     };
-    const box = async () =>
-        ((await player.interfaces()).widgets.chatbox ?? []).filter(({ visible, text }) => visible && text) as {
-            text: string;
-            ref: string;
-        }[];
+    const box = async () => {
+        const { widgets } = await player.interfaces();
+        return [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])]
+            .filter(({ visible, text }) => visible && text)
+            .sort((one, other) => one.y - other.y || one.x - other.x) as { text: string; ref: string }[];
+    };
     let drawn = '';
     /** The box once the client has it to click on, which is the tick after it came: nothing before that. */
     const standing = async () => {
@@ -78,7 +82,7 @@ describe('Skippy and the Mogres', () => {
     };
     /** Through the lines until this one is offered or said, which is left standing. */
     const until = async (text: string) => {
-        for (let n = 0; n < 60; n++) {
+        for (let n = 0; n < MOST_TICKS; n++) {
             const shown = await standing();
             // A choice or a button by itself, and what is said over however many lines
             const said = shown.map(each => each.text).join(' ');
@@ -88,7 +92,7 @@ describe('Skippy and the Mogres', () => {
             }
             await readOn(shown);
         }
-        throw new Error(`"${text}" never came`);
+        throw new Error(`"${text}" never came, but: ${(await box()).map(each => each.text).join(' / ') || 'no box'}`);
     };
     /** Through the lines until he drinks, stopping in the very tick his box comes: it is up for four. */
     const untilHeDrinks = async () => {
@@ -105,11 +109,21 @@ describe('Skippy and the Mogres', () => {
         }
         expect(fits()).toBe(true);
     };
+    /** Each test's own beginning, whatever the last one left: beside him, as far with him as this, and carrying these. */
+    const comes = async (stage: number, ...items: string[]) => {
+        await shut();
+        const quest = walker.me.getQuest(QUEST_ID);
+        quest.complete = false;
+        walker.me.setQuestProgress(QUEST_ID, stage);
+        carries(...items);
+        walker.me.teleport(new Position(BY_HIM.x, BY_HIM.y));
+        await walker.step(3);
+    };
     const chooses = async (option: string) => press((await until(option)).ref);
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2795, leaveOutNpcSpawns: [] });
-        scene.placePlayer({ at: { x: 2979, y: 3198 }, skills: { hitpoints: 99, slayer: 80 } });
+        scene.placePlayer({ at: BY_HIM, skills: { hitpoints: 99, slayer: 80 } });
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
         await walker.step(2);
@@ -162,6 +176,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'tells his tale to whoever asks, and walks on under it',
         async () => {
+            await comes(Stage.drunk);
             const from = at(skippy);
             await click('Talk-To');
             await chooses('Who are (Dramatic pause) THEY?');
@@ -177,7 +192,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'is not to be sobered up without water, nor while he walks',
         async () => {
-            carries();
+            await comes(Stage.drunk);
             await click('Sober-Up');
             await until('You know, I could shock him out of it if I could find some cold water...');
             await shut();
@@ -211,7 +226,7 @@ describe('Skippy and the Mogres', () => {
                 swings.push({ tick: tick(), animation });
                 swing(animation);
             };
-            await shut();
+            await comes(Stage.drunk, 'rs:bucket_of_water');
             await click('Sober-Up');
             const { ref } = await until('Throw the water!');
             // The first of the five ticks in which he stands
@@ -242,6 +257,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'waits for his tea, drinks it, and has a hangover four ticks later',
         async () => {
+            await comes(Stage.damp);
             await click('Talk-To');
             await until(`Well, I'm still wet, still cold and still waiting on that nettle tea.`);
             await shut();
@@ -271,6 +287,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'tells the cure again, and why they call him so',
         async () => {
+            await comes(Stage.hungover);
             await click('Talk-To');
             await chooses('How do I make that hangover cure again?');
             await until('Grind the chocolate with a pestle and mortar.');
@@ -287,7 +304,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'is sober with the cure, remembers the mogre, and that is all: no scroll and no jingle',
         async () => {
-            carries('rs:hangover_cure');
+            await comes(Stage.hungover, 'rs:hangover_cure');
             const jingles = sent.jingles.length;
             await click('Talk-To');
             await until('Gimme!');
@@ -304,6 +321,9 @@ describe('Skippy and the Mogres', () => {
     it(
         'goes on as before afterwards, and takes his boot',
         async () => {
+            await comes(Stage.hungover);
+            walker.me.setQuestProgress(QUEST_ID, 'complete');
+            await walker.step(2);
             await click('Talk-To');
             await until('Weirdo...');
             await shut();
@@ -325,10 +345,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'and nobody who has not heard him out throws an explosive at a fishing spot',
         async () => {
-            const quest = walker.me.getQuest(QUEST_ID);
-            quest.complete = false;
-            quest.progress = 0;
-            carries('rs:fishing_explosive:6664');
+            await comes(Stage.drunk, 'rs:fishing_explosive:6664');
             walker.me.teleport(new Position(2986, 3115));
             await walker.step(4);
             await walker.useOn('rs:fishing_explosive:6664', 10087, 'object', { near: { x: 2982, y: 3113 } });
@@ -342,10 +359,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'has not had his tea from whoever leaves the world while he drinks',
         async () => {
-            walker.me.setQuestProgress(QUEST_ID, Stage.damp);
-            carries('rs:nettle_tea');
-            walker.me.teleport(new Position(2979, 3198));
-            await walker.step(4);
+            await comes(Stage.damp, 'rs:nettle_tea');
             await click('Talk-To');
             await untilHeDrinks();
             await scene.relog(time);
