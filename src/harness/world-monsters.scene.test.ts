@@ -86,6 +86,8 @@ const FAMILIES: [name: string, key: string, hitpoints: number, attack: number, d
     ['Plague Frog 11', 'rs:plague_frog', 10, 1019, 1022, []],
     ['Skeleton 77', 'rs:skeleton:2037', 51, 422, 836, ['rs:bones']],
     ['Skeleton Mage 83', 'rs:skeleton_mage:3851', 80, 711, 836, ['rs:ashes']],
+    // It fell as a man does until 27 December 2026
+    ['Spinolyp 76', 'rs:spinolyp', 100, 2868, 2866, ['rs:bones']],
     ['Dark beast 182', 'rs:dark_beast', 220, 2733, 2732, ['rs:bones_big']],
     ['Zombie Pirate 57', 'rs:zombie_pirate', 52, 422, 836, ['rs:bones']],
     ['Tarik 21', 'rs:tarik', 22, 412, 836, ['rs:bones']],

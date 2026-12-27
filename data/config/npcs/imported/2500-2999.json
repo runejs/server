@@ -23981,7 +23981,10 @@
             "magic": 50,
             "ranged": 50
         },
-        "animations": {},
+        "animations": {
+            "defend": 2869,
+            "death": 2866
+        },
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
@@ -24032,7 +24035,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 10
+            "aggression_radius": 10,
+            "sounds": {
+                "defend": 900,
+                "death": 899
+            }
         },
         "drop_table": [
             {
@@ -24041,7 +24048,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-29): its block, its fall and their sounds are Jagex's by name (dagannoth_water_creature_defend and _death, water_creature_hit and _death); nobody is recorded killing one, but what heals TzKal-Zuk falls with both (OSRS 3299, four times). A film or a recording of one killed would settle it"
     },
     "rs:suspicious_water:2893": {
         "cache": {
@@ -24090,7 +24098,10 @@
             "magic": 50,
             "ranged": 50
         },
-        "animations": {},
+        "animations": {
+            "defend": 2869,
+            "death": 2866
+        },
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
@@ -24141,7 +24152,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 10
+            "aggression_radius": 10,
+            "sounds": {
+                "defend": 900,
+                "death": 899
+            }
         },
         "drop_table": [
             {
@@ -24150,7 +24165,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-29): its block, its fall and their sounds are Jagex's by name (dagannoth_water_creature_defend and _death, water_creature_hit and _death); nobody is recorded killing one, but what heals TzKal-Zuk falls with both (OSRS 3299, four times). A film or a recording of one killed would settle it"
     },
     "rs:suspicious_water:2895": {
         "cache": {
@@ -24199,7 +24215,10 @@
             "magic": 50,
             "ranged": 50
         },
-        "animations": {},
+        "animations": {
+            "defend": 2869,
+            "death": 2866
+        },
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
@@ -24250,7 +24269,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 10
+            "aggression_radius": 10,
+            "sounds": {
+                "defend": 900,
+                "death": 899
+            }
         },
         "drop_table": [
             {
@@ -24259,7 +24282,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-29): its block, its fall and their sounds are Jagex's by name (dagannoth_water_creature_defend and _death, water_creature_hit and _death); nobody is recorded killing one, but what heals TzKal-Zuk falls with both (OSRS 3299, four times). A film or a recording of one killed would settle it"
     },
     "rs:unnamed_2897": {
         "cache": {
