@@ -1,7 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { comesFor, foeOf, isFoeOf } from './own-foe';
+import { comesFor, foeOf, isFoeOf, staysOn } from './own-foe';
 
 const world = { currentTick: 0, spawnNpc: jest.fn(), playerOnline: jest.fn() };
 jest.mock('@engine/world', () => ({
@@ -77,6 +77,23 @@ describe("a player's own foe", () => {
         expect(await comes).toBeUndefined();
         expect(world.spawnNpc).not.toHaveBeenCalled();
         expect(await comesFor(player, GHOST, coming)).toBeDefined();
+    });
+
+    it('goes when its time is up, which can be put off', async () => {
+        const player = someone();
+        world.currentTick = 0;
+        const ghost = await comesFor(player, GHOST, coming);
+        const passes = async (tick: number): Promise<void> => {
+            world.currentTick = tick;
+            waits.splice(0).forEach(goesOn => goesOn());
+            await new Promise(process.nextTick);
+        };
+        staysOn(ghost!, 1500);
+        await passes(1000);
+        expect(ghost!.exists).toBe(true);
+        await passes(1500);
+        expect(ghost!.exists).toBe(false);
+        world.currentTick = 0;
     });
 
     it('takes the arrow with it that points at it, and no other', async () => {

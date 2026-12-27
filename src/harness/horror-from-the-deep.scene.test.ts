@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { combatStateOf, hitpointsOf } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { MOTHER, YOUNG_ONE, isInCave } from '@plugins/quests/horror-from-the-deep/dagannoths';
+import { MOTHER, MOTHER_RISES, YOUNG_ONE, goesFrom, isInCave } from '@plugins/quests/horror-from-the-deep/dagannoths';
 import { type Done, QUEST_ID, Stage, does, isComplete, stageOf } from '@plugins/quests/horror-from-the-deep/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -202,6 +202,13 @@ describe('Horror from the Deep', () => {
             'has Jossik hurt, and a young dagannoth that comes out of the water for the player alone',
             async () => {
                 await inCave(Stage.repaired);
+                // Not for whoever walks off before he cries out
+                await walker.useNpc('Jossik', 'Talk-to', { quiet: 0 });
+                await waitFor(() => self().interfaceState.widgetOpen('chatbox'), 10);
+                self().interfaceState.closeAllSlots();
+                await time.advance(12);
+                expect(standing(YOUNG_ONE)).toBeUndefined();
+
                 expect(await asksJossik()).toContain("They're coming again! Do something!");
                 await waitFor(() => standing(YOUNG_ONE) !== undefined, 20);
                 const young = standing(YOUNG_ONE)!;
@@ -231,6 +238,32 @@ describe('Horror from the Deep', () => {
         );
 
         it(
+            'gives the eye back to whoever climbs out as she rises, and has her come for nobody who is out',
+            async () => {
+                const rising = (): boolean => MOTHER_RISES.slice(0, -1).some(standing);
+                await inCave(Stage.beatenYoung);
+                await asksJossik();
+                await waitFor(rising, 6);
+                const givenBack = jest.spyOn(self().camera, 'reset');
+                // As the ladder does
+                goesFrom(self());
+                await put(2515, 10001, 1);
+                await time.advance(3);
+                expect([givenBack.mock.calls.length, rising(), MOTHER.some(standing)]).toEqual([1, false, false]);
+
+                await inCave(Stage.beatenYoung);
+                await walker.useNpc('Jossik', 'Talk-to', { quiet: 0 });
+                await waitFor(() => self().interfaceState.widgetOpen('chatbox'), 10);
+                self().teleport(new Position(2515, 10001, 1));
+                self().interfaceState.closeAllSlots();
+                await time.advance(10);
+                expect([givenBack.mock.calls.length, rising(), MOTHER.some(standing)]).toEqual([1, false, false]);
+                givenBack.mockRestore();
+            },
+            PLAY,
+        );
+
+        it(
             'has her change colour every thirty ticks, hurt by one thing in each',
             async () => {
                 await inCave(Stage.beatenYoung);
@@ -252,6 +285,12 @@ describe('Horror from the Deep', () => {
                 const at = seen.map(line => ticksOf(journal, 'line', line)[0]);
                 expect(at.slice(1).map((tick, i) => tick - at[i])).toEqual([30, 30, 30, 30, 30]);
                 expect([mother.exists, hitpointsOf(mother)]).toEqual([true, 120]);
+                // Nor does she leave after her thousand ticks while she is fought
+                for (let ticks = 0; ticks < 1000; ticks += 2) {
+                    self().skills.hitpoints.level = 90;
+                    await time.advance(2);
+                }
+                expect(mother.exists).toBe(true);
             },
             PLAY,
         );

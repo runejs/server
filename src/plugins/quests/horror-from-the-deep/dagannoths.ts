@@ -30,7 +30,7 @@ const NOT_YOURS = "It's not after you...";
 const STAYS = 1000;
 /** Each comes up out of the water in these forms, the last of which fights. */
 const YOUNG = ['rs:dagannoth:1344', 'rs:dagannoth:1345', 'rs:dagannoth:1346', 'rs:dagannoth:1347'];
-const MOTHER_RISES = ['rs:dagannoth_mother', 'rs:dagannoth_mother:1349', 'rs:dagannoth_mother:1350', 'rs:dagannoth_mother:1351'];
+export const MOTHER_RISES = ['rs:dagannoth_mother', 'rs:dagannoth_mother:1349', 'rs:dagannoth_mother:1350', 'rs:dagannoth_mother:1351'];
 export const YOUNG_ONE = YOUNG[YOUNG.length - 1];
 
 interface Colour {
