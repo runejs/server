@@ -254,6 +254,28 @@ describe('Nature Spirit, cut short', () => {
     );
 
     it(
+        'has another pouch from the Nature Spirit once theirs is lost, and only then',
+        async () => {
+            const asks = async (): Promise<string> => {
+                await put(BELOW);
+                await searches();
+                await until(isTalking);
+                const talk = await new Conversation(hero.channel, time).through(["What's this pouch for?", 'Ok, thanks.']);
+                return talk.join(' ');
+            };
+            const GIVEN = 'The nature spirit gives you an empty pouch.';
+            set(Stage.sickleBlessed);
+            carries('rs:druid_pouch');
+            expect(await asks()).not.toContain(GIVEN);
+            expect(held('rs:druid_pouch')).toBe(1);
+            carries();
+            expect(await asks()).toContain(GIVEN);
+            expect(held('rs:druid_pouch')).toBe(1);
+        },
+        PLAY,
+    );
+
+    it(
         'has two in the grotto at once see each a spirit of their own',
         async () => {
             set(Stage.sickleBlessed);

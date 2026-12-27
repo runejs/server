@@ -1,7 +1,9 @@
+import { questProgressOf } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { onDoorAxis, walkThroughDoubleDoor } from '@plugins/objects/doors/walk-through-door';
@@ -14,10 +16,20 @@ const GATE = { left: 3506, right: 3507, leftOpen: 1562, rightOpen: 1563 };
 const GATE_GUARD = 1054;
 const GUARD_WITHIN = 5;
 
+/**
+ * Whoever has begun a quest that lies behind the swamp went in before Drezel kept the gate, and has business there still.
+ *
+ * UNVERIFIED (CQ-113 e): ours alone, for whoever came to them while Nature Spirit was not here (coordinator, 27 December 2026); in 2006 nobody
+ * could.
+ */
+const BEYOND_THE_SWAMP = ['rs:haunted_mine', 'rs:shades_of_mortton'];
+const mayGoIn = (player: Player): boolean =>
+    stageOf(player) !== Stage.notStarted || BEYOND_THE_SWAMP.some(quest => questProgressOf(player, quest) !== 0);
+
 /** Nobody goes in whom Drezel has not sent; out it lets everybody. The first way in after his word is a step of the quest. */
 const swampGate = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const entering = onDoorAxis(player, object);
-    if (entering && stageOf(player) === Stage.notStarted) {
+    if (entering && !mayGoIn(player)) {
         await dialogue(
             [player],
             [

@@ -146,6 +146,7 @@ describe('Nature Spirit', () => {
         'finds the mirror under the bowl and the journal in the knot, and is given the spell',
         async () => {
             await walker.take('rs:washing_bowl');
+            expect(walker.count('rs:washing_bowl')).toBe(1);
             expect(heard('You find a small mirror under the washing bowl.')).toHaveLength(1);
             await walker.take('rs:mirror');
             expect(said(await walker.use('Grotto tree', 'Search'))).toContain("you make out the words 'Tarlock' and 'journal'");
