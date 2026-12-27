@@ -114,6 +114,7 @@ const ENDS_OF_MONSTERS: Record<string, Record<number, string>> = {
         1438: 'getsUp: two ticks on, a tick before the first blow',
         1439: 'the fading in, as it wakes again',
     },
+    'plugins/quests/sheep-herder/sheep.ts': { 253: 'none: a poisoned sheep falls, and is gone; it strikes nobody' },
     'plugins/world/kalphite-lair/kalphite-queen.plugin.ts': { 1190: 'the change: to the clients she comes anew' },
 };
 

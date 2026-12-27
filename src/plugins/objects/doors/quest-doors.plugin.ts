@@ -150,8 +150,6 @@ const QUEST_DOORS: QuestDoor[] = [
     },
     // Tribal Totem: Lord Handelmort's mansion
     { objects: [2706], refuses: 'This door is securely locked.', opens: { from: 'beyond', leaf: 1532 } },
-    // Sheep Herder: the enclosure by the plague city's wall
-    { objects: [166, 167], refuses: says([text => `This is a restricted area.\nYou cannot enter without protective clothing.`]) },
     // The Tourist Trap: the mining camp
     { objects: [2673, 2674], refuses: 'This gate needs a key in order to be opened.' },
     // Creature of Fenkenstrain: the gardener's shed and the way up to the lightning conductor (the OSRS wiki's Transcript:Creature of

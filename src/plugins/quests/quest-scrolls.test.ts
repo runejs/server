@@ -102,6 +102,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:rune_mysteries': ['You have completed the Rune Mysteries Quest!', '1 Quest Point', 'Runecrafting skill', 'Air talisman'],
     // Kept 8 November 2007
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
+    // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
+    'rs:sheep_herder': ['You have completed the Sheep Herder Quest!', '4 Quest Points', '3100 coins'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
     // Kept 27 October 2007
@@ -173,6 +175,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:scorpion_catcher': 260,
     'rs:shades_of_mortton': 260,
     'rs:shadow_of_the_storm': 260,
+    'rs:sheep_herder': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     // UNVERIFIED (SE-J): nobody has seen it
@@ -225,6 +228,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
+        // UNVERIFIED (MF-194): nobody has heard it
+        'rs:sheep_herder',
         // OSRS recording 1788, t5539
         'rs:spirits_of_the_elid',
         // UNVERIFIED (CQ-117): nobody has heard it
