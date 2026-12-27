@@ -1,8 +1,6 @@
 {
     "A Fairy Tale, which is not built": [
-        "rs:co_ordinator talk-to",
         "rs:cow:3309 talk-to",
-        "rs:fairy_chef talk-to",
         "rs:sheep:3310 talk-to",
         "rs:unnamed_3314 talk-to",
         "rs:unnamed_3315 talk-to",
@@ -82,12 +80,6 @@
     "Death Plateau, which is not built": ["rs:bob:1091 talk-to", "rs:harold talk-to", "rs:tenzing talk-to"],
     "Desert Treasure, which is not built": [
         "rs:archaeologist talk-to",
-        "rs:bandit:1926 talk-to",
-        "rs:bandit:1927 talk-to",
-        "rs:bandit:1928 talk-to",
-        "rs:bandit:1929 talk-to",
-        "rs:bandit:1930 talk-to",
-        "rs:bandit:1931 talk-to",
         "rs:bartender:1921 talk-to",
         "rs:ice_troll:1935 talk-to",
         "rs:malak talk-to",
@@ -110,18 +102,13 @@
         "rs:unnamed_3146 talk-to"
     ],
     "Fishing Contest, which is not built": ["rs:big_dave talk-to", "rs:bonzo talk-to", "rs:joshua talk-to", "rs:unnamed_226 talk-to"],
-    "Garden of Tranquillity, which is not built": ["rs:bernald talk-to", "rs:ellamaria talk-to"],
+    "Garden of Tranquillity, which is not built": ["rs:ellamaria talk-to"],
     "Ghosts Ahoy, which is not built": [
         "rs:ghost_banker talk-to",
         "rs:ghost_captain talk-to",
         "rs:ghost_captain:1705 talk-to",
         "rs:ghost_farmer talk-to",
-        "rs:ghost_innkeeper talk-to",
-        "rs:ghost_sailor talk-to",
-        "rs:gravingas talk-to",
-        "rs:old_crone talk-to",
         "rs:old_man talk-to",
-        "rs:robin talk-to",
         "rs:unnamed_1687 talk-to",
         "rs:velorina talk-to"
     ],
@@ -141,22 +128,15 @@
         "rs:peasant:215 talk-to",
         "rs:the_fisher_king talk-to"
     ],
-    "Horror from the Deep, which is not built": [
-        "rs:jossik talk-to",
-        "rs:jossik:1335 talk-to",
-        "rs:larrissa talk-to",
-        "rs:larrissa:1337 talk-to"
-    ],
+    "Horror from the Deep, which is not built": ["rs:jossik talk-to", "rs:jossik:1335 talk-to", "rs:larrissa:1337 talk-to"],
     "Icthlarin's Little Helper, which is not built": [
         "rs:carpenter talk-to",
         "rs:embalmer talk-to",
         "rs:neferti_the_camel talk-to",
-        "rs:neite talk-to",
         "rs:priest:1989 talk-to",
         "rs:siamun talk-to",
         "rs:slave:1978 talk-to",
         "rs:slave:1979 talk-to",
-        "rs:sphinx talk-to",
         "rs:unnamed_1984 talk-to",
         "rs:unnamed_1985 talk-to",
         "rs:unnamed_1987 talk-to",
@@ -321,13 +301,7 @@
         "rs:san_tojalon talk-to",
         "rs:ungadulu talk-to"
     ],
-    "Making History, which is not built": [
-        "rs:blanin talk-to",
-        "rs:dron talk-to",
-        "rs:jorral talk-to",
-        "rs:unnamed_2933 talk-to",
-        "rs:unnamed_2936 talk-to"
-    ],
+    "Making History, which is not built": ["rs:unnamed_2933 talk-to", "rs:unnamed_2936 talk-to"],
     "Miscellania and Etceteria, where nobody gets before Throne of Miscellania": [
         "rs:advisor_ghrim talk-to",
         "rs:alrik talk-to",
@@ -374,7 +348,6 @@
         "rs:bunkdo talk-to",
         "rs:bunkwicket talk-to",
         "rs:carado talk-to",
-        "rs:daero talk-to",
         "rs:daga talk-to",
         "rs:denadu talk-to",
         "rs:dugopul talk-to",
@@ -417,7 +390,6 @@
         "rs:hamal_the_chieftain talk-to",
         "rs:jokul talk-to",
         "rs:ragnar:1808 talk-to",
-        "rs:svidi talk-to",
         "rs:unnamed_1811 talk-to"
     ],
     "Mourning's End, which is not built": [
@@ -447,13 +419,6 @@
         "rs:jailer talk-to"
     ],
     "Observatory Quest, which is not built": ["rs:goblin_guard talk-to"],
-    "One Small Favour, which is not built": [
-        "rs:dwarf_gang_member talk-to",
-        "rs:dwarf_gang_member:1796 talk-to",
-        "rs:dwarf_gang_member:1797 talk-to",
-        "rs:hammerspike_stoutbeard talk-to",
-        "rs:phantuwti_fanstuwi_farsight talk-to"
-    ],
     "Pest Control, which is not built": ["rs:squire:3796 talk-to", "rs:squire:3798 talk-to", "rs:squire:3799 talk-to"],
     "Plague City, which is not built": [
         "rs:bravek talk-to",
@@ -481,17 +446,10 @@
         "rs:gambler:3005 talk-to",
         "rs:gambler:3006 talk-to",
         "rs:gertrude_s_cat:2997 talk-to",
-        "rs:grimesquit talk-to",
-        "rs:hooknosed_jack talk-to",
-        "rs:jimmy_dazzler talk-to",
         "rs:oxi talk-to",
-        "rs:phingspet talk-to",
-        "rs:pox talk-to",
         "rs:rauborn talk-to",
         "rs:sagira talk-to",
-        "rs:smokin_joe talk-to",
         "rs:the_beast talk-to",
-        "rs:the_face talk-to",
         "rs:vaeringk talk-to"
     ],
     "Recipe for Disaster, which is not built": [
@@ -515,7 +473,6 @@
         "rs:sir_kuam_ferentse talk-to",
         "rs:sir_ren_itchood talk-to",
         "rs:sir_spishyus talk-to",
-        "rs:sir_tiffy_cashien talk-to",
         "rs:sir_tinley talk-to"
     ],
     "Regicide, which is not built": [
@@ -586,18 +543,14 @@
         "rs:awusah_the_mayor talk-to",
         "rs:genie:3022 talk-to",
         "rs:ghaslor_the_elder talk-to",
-        "rs:habibah talk-to",
         "rs:hallak talk-to",
         "rs:meskhenet talk-to",
         "rs:nardah_banker talk-to",
         "rs:nirrie talk-to",
-        "rs:shiratti_the_custodian talk-to",
-        "rs:tirrie talk-to",
-        "rs:zahra talk-to"
+        "rs:tirrie talk-to"
     ],
     "Swan Song, which is not built": [
         "rs:arnold_lydspor talk-to",
-        "rs:devin_mendelberg talk-to",
         "rs:franklin_caranos talk-to",
         "rs:george_laxmeister talk-to",
         "rs:herman_caranos talk-to",
@@ -635,14 +588,6 @@
     ],
     "The Dig Site, which is not built": ["rs:doug_deeping talk-to", "rs:panning_guide talk-to"],
     "The Feud, which is not built": [
-        "rs:ali_the_dyer talk-to",
-        "rs:ali_the_hag talk-to",
-        "rs:ali_the_kebab_seller talk-to",
-        "rs:ali_the_operator talk-to",
-        "rs:ali_the_snake_charmer talk-to",
-        "rs:cowardly_bandit talk-to",
-        "rs:drunken_ali talk-to",
-        "rs:street_urchin talk-to",
         "rs:unnamed_1869 talk-to",
         "rs:unnamed_1876 talk-to",
         "rs:unnamed_1877 talk-to",
@@ -655,51 +600,13 @@
         "rs:unnamed_1903 talk-to"
     ],
     "The Fremennik Trials, which is not built": [
-        "rs:agnar talk-to",
-        "rs:askeladden talk-to",
         "rs:askeladden:2439 talk-to",
         "rs:bardur talk-to",
-        "rs:bjorn talk-to",
-        "rs:borrokar talk-to",
-        "rs:brundt_the_chieftain talk-to",
-        "rs:council_workman talk-to",
-        "rs:eldgrim talk-to",
         "rs:fish_monger talk-to",
-        "rs:fisherman:1302 talk-to",
-        "rs:freidir talk-to",
-        "rs:freygerd talk-to",
-        "rs:fridgeir talk-to",
-        "rs:fur_trader:1316 talk-to",
-        "rs:inga talk-to",
-        "rs:jennella talk-to",
-        "rs:lalli talk-to",
-        "rs:lanzig talk-to",
-        "rs:lensa talk-to",
-        "rs:longhall_bouncer talk-to",
-        "rs:manni_the_reveller talk-to",
-        "rs:olaf_the_bard talk-to",
-        "rs:ospak talk-to",
-        "rs:peer_the_seer talk-to",
-        "rs:pontak talk-to",
         "rs:sailor talk-to",
-        "rs:sassilik talk-to",
-        "rs:sigli_the_huntsman talk-to",
-        "rs:sigmund_the_merchant talk-to",
-        "rs:skulgrimen talk-to",
-        "rs:styrmir talk-to",
-        "rs:swensen_the_navigator talk-to",
-        "rs:thora_the_barkeep talk to",
-        "rs:thorvald_the_warrior talk-to",
-        "rs:torbrund talk-to",
-        "rs:yrsa talk-to"
+        "rs:torbrund talk-to"
     ],
-    "The Hand in the Sand, which is not built": [
-        "rs:bert talk-to",
-        "rs:blaec talk-to",
-        "rs:guard_captain talk-to",
-        "rs:reeso talk-to",
-        "rs:unnamed_3110 talk-to"
-    ],
+    "The Hand in the Sand, which is not built": ["rs:bert talk-to", "rs:blaec talk-to", "rs:unnamed_3110 talk-to"],
     "The Lost Tribe, which is not built": [
         "rs:cave_goblin talk-to",
         "rs:cave_goblin:1823 talk-to",
@@ -726,7 +633,7 @@
         "rs:rowdy_guard talk-to",
         "rs:rowdy_slave talk-to"
     ],
-    "The Wise Old Man, which is not built": ["rs:miss_schism talk-to", "rs:unnamed_3820 talk-to"],
+    "The Wise Old Man, which is not built": ["rs:unnamed_3820 talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Tribal Totem, which is not built": ["rs:kangai_mau talk-to"],
     "Troll Romance, which is not built": [
@@ -770,14 +677,5 @@
         "rs:skavid:867 talk-to",
         "rs:skavid:868 talk-to"
     ],
-    "Zogre Flesh Eaters, which is not built": [
-        "rs:grish talk-to",
-        "rs:grug talk-to",
-        "rs:irwin_feaselbaum talk-to",
-        "rs:ogre_guard:2042 talk-to",
-        "rs:ogre_guard:2043 talk-to",
-        "rs:pilg talk-to",
-        "rs:uglug_nar talk-to",
-        "rs:zavistic_rarve talk-to"
-    ]
+    "Zogre Flesh Eaters, which is not built": ["rs:grish talk-to", "rs:ogre_guard:2042 talk-to", "rs:ogre_guard:2043 talk-to"]
 }
