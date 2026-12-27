@@ -55,7 +55,10 @@
         "Farmer Brumty's enclosure north of Ardougne: whoever wears the protective suit on the quest, and from within for anybody (Sheep Herder)": [
             166, 167
         ],
-        "Khazard's stronghold on his battlefield: from within for anybody (Tree Gnome Village)": [2184]
+        "Khazard's stronghold on his battlefield: from within for anybody (Tree Gnome Village)": [2184],
+        "The odd looking wall in Seers' Village's smithy: the key in the spine of a book, and from within for anybody (Elemental Workshop I)": [
+            3390, 3391
+        ]
     },
     "stays shut": {
         "The Games Room's empty rooms, for games that never came: \"This door is locked.\"": [4631, 4632, 4640],
@@ -68,7 +71,7 @@
         "Rellekka's mine, until The Fremennik Trials, which is not built": [4311, 4312],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
-            3, 2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391, 5172, 5174, 12816, 12817
+            3, 2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 5172, 5174, 12816, 12817
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "The one-way trapdoors Jagex named for the Temple of Ikov, there and at three other places: they open from below alone": [100],
@@ -79,6 +82,7 @@
         "Prison Pete's: he has the player out by another way once three keys were right": [10818, 10819],
         "Death Plateau: the equipment room, whose lock its stone balls open, Harold's bedroom and Tenzing's hut, each by the quest's stage": [
             3743, 3745, 3746, 3747
-        ]
+        ],
+        "The hatch in the workshop under Seers' Village, until Elemental Workshop II, which is not built": [3413]
     }
 }

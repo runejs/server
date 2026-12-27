@@ -33,6 +33,15 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
+    // Not among those screenshots: the RuneScape wiki's picture of 1 October 2007
+    'rs:elemental_workshop_i': [
+        'You have completed the Elemental Workshop I Quest!',
+        '1 Quest Point,',
+        '5000 Crafting XP,',
+        '5000 Smithing XP,',
+        'The ability to make',
+        'elemental shields.',
+    ],
     'rs:ernest_the_chicken': ['You have completed the Ernest The Chicken Quest!', '4 Quest Points', '300 coins'],
     'rs:family_crest': [
         'You have completed the Family Crest Quest!',
@@ -168,6 +177,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
+    'rs:elemental_workshop_i': 260,
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
     'rs:fight_arena': 260,
@@ -228,6 +238,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:dorics_quest',
         'rs:dragon_slayer',
         'rs:druidic_ritual',
+        // UNVERIFIED (MF-197): nobody has heard it
+        'rs:elemental_workshop_i',
         'rs:ernest_the_chicken',
         // UNVERIFIED (CQ-105): nobody has heard it
         'rs:family_crest',

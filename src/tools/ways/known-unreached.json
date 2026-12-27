@@ -119,9 +119,6 @@
         "50_146 the smoky well": ["rs:dust_devil","rs:fire_elemental","rs:fire_giant","rs:fire_giant:1584","rs:fire_giant:1586","rs:pyrefiend","rs:pyrefiend:1634"],
         "51_146 the smoky well": ["rs:fire_elemental","rs:fire_giant","rs:pyrefiend","rs:pyrefiend:1634","rs:pyrefiend:1635","rs:pyrefiend:1636"]
     },
-    "quest: Elemental Workshop I": {
-        "42_154 Elemental Workshop": ["rs:air_elemental","rs:earth_elemental","rs:fire_elemental","rs:water_elemental"]
-    },
     "quest: Enakhra's Lament": {
         "48_145 the temple under the quarry": ["rs:unnamed_3144","rs:unnamed_3145","rs:unnamed_3146"]
     },

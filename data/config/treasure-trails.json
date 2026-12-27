@@ -3708,7 +3708,7 @@
                     "y": 9891,
                     "level": 0
                 },
-                "waitsFor": "rs:elemental_workshop_i"
+                "quest": "rs:elemental_workshop_i"
             },
             {
                 "scroll": 7251,
