@@ -20,7 +20,8 @@ export type npcDefeatActionHandler = (action: NpcDefeatAction) => void | Promise
 
 export interface NpcDefeatAction {
     npc: Npc;
-    // Whoever struck the blow that emptied the NPC's hitpoints, as the game's death scripts see it
+    // Whoever struck the blow that emptied the NPC's hitpoints; of poison and a ring of recoil, whoever struck it last, as the game's death
+    // scripts see it
     killer: Actor | null;
     // Stops the death; the hook that calls it decides what becomes of the NPC
     spare: () => void;

@@ -11,9 +11,10 @@ import { BlackArm, PHOENIX_CROSSBOW, carried, gangsOf, isPhoenix, setBlackArm } 
  * two Phoenix crossbows of a player the tramp sent, and lets them into the gang for them; a Phoenix she spits at. Her
  * lines for Heroes' Quest, which is not built, are left out.
  */
-// UNVERIFIED (CQ-34): Lost City 377's shorter lines. A video of 19 November 2007 (iWb7Oj_H8bs, 4:23) has longer ones, but
-// with it the curator hands out half certificates, which the 435 cache does not have: the quest was changed after it. A
-// video of 2006 would settle it.
+// Her first boxes, up to "I'd rather not reveal my sources.", are OSRS recording 1705's, ticks 3080 to 3088, word for word.
+// UNVERIFIED (CQ-34): the rest: Lost City 377's shorter lines. A video of 19 November 2007 (iWb7Oj_H8bs, 4:13 to 4:38) has
+// most of them, but a longer plan for the crossbows, and OSRS has rewritten them again. With both the curator hands out
+// half certificates, which the 435 cache does not have: the quest was changed after it. A video of 2006 would settle it.
 
 /** Katrine's price for joining. */
 export const CROSSBOWS_WANTED = 2;

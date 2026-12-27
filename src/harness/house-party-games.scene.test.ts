@@ -74,7 +74,10 @@ describe("a house's party games", () => {
         const buttonOf = (animation: number): number =>
             Number(Object.keys(emotes).find(button => emotes[Number(button)].animationId === animation));
         const does = async (button: number): Promise<void> => {
-            await player.click(`widget:${(widgets.emotesTab << 16) | button}`);
+            const emote = `widget:${(widgets.emotesTab << 16) | button}`;
+            // Clap and Salute are further down the tab than it shows at first
+            await player.scroll(emote);
+            await player.click(emote);
             await time.advance(1);
         };
         /** Waits for his next emote as the client sees it. */

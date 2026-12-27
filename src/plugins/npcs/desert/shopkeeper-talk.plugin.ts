@@ -1,13 +1,14 @@
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, goto } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { askRokuh } from '@plugins/quests/spirits-of-the-elid/neighbours';
 import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
 
 /**
  * What the desert's shopkeepers say to sell their wares: the OSRS wiki's transcripts, standard dialogue. Trade is the
  * shops plugin's; Ali the Barman and the Linen Worker of Sophanem (Raetul, by his examine, until Contact! named him in
- * January 2007) open their shops by talk alone. What belongs to The Feud and Spirits of the Elid is left out: neither is
- * built.
+ * January 2007) open their shops by talk alone. What belongs to The Feud is left out, which is not built.
  *
  * UNVERIFIED (MF-61): the moods are ours, but for the Bedabin Nomad's; the transcripts give none. Recordings of them would settle them.
  */
@@ -19,7 +20,7 @@ const kazemde = (shop: DialogueTree): DialogueTree => [
 ];
 
 // Transcript:Rokuh (rev 15338814)
-const rokuh = (shop: DialogueTree): DialogueTree => [
+const rokuh = (shop: DialogueTree, player: Player): DialogueTree => [
     keeper => [
         Mood.neutral,
         `Come one, come all, buy my amazing choc ice invention here! Chocolate on the outside. Iced cream on the inside. Oh I also have some chocolate left over from making choc ices which I'm selling too.`,
@@ -40,6 +41,7 @@ const rokuh = (shop: DialogueTree): DialogueTree => [
                 `It's quite a surprise, isn't it, my friend. I actually have this special magic box of ice, which I bought for a princely sum, from a strange man while adventuring in lands far away. He said it is imbued with some sort of powerful ice magic which keeps it cold all the time. I had never seen any ice magic before, it's clearly very rare and powerful, so I felt I had to buy it.`,
             ],
         ],
+        ...askRokuh(player),
     ],
 ];
 

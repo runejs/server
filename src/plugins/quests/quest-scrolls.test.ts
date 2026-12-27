@@ -38,6 +38,14 @@ const SCROLLS: { [questId: string]: string[] } = {
         '2,175 Thieving XP',
     ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
+    // Kept 4 February 2007
+    'rs:the_grand_tree': [
+        'You have completed the Grand Tree Quest!',
+        '5 Quest Points',
+        '7900 Agility XP',
+        '18,400 Attack XP',
+        '2150 Magic XP',
+    ],
     // Not among those looked at: Old School's of May and June 2013, by the OSRS wiki's pictures
     'rs:gertrudes_cat': [
         "You have completed the Gertrude's Cat Quest!",
@@ -114,6 +122,15 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     // UNVERIFIED (CQ-114): Lost City's, after a picture of 8 September 2006 that nobody here has seen; so are its size and jingle
     'rs:witchs_house': ["You have completed the Witches' House Quest!", '4 Quest Points', '6,325 Hitpoints XP'],
+    // UNVERIFIED (SE-J): OSRS recording 1788 (t5539). Salmoneus kept a picture of the time (complete.gif of SpiritsOfElid, 10 February 2007), which nobody here has seen
+    'rs:spirits_of_the_elid': [
+        'You have completed Spirits of the Elid!',
+        '2 Quest Points',
+        '8,000 Prayer XP',
+        '1,000 Thieving XP',
+        '1,000 Magic XP',
+        "Access to Nardah's Shrine",
+    ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
 };
 
@@ -133,6 +150,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
     'rs:the_golem': 260,
+    'rs:the_grand_tree': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
@@ -149,6 +167,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_herder': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
+    // UNVERIFIED (SE-J): nobody has seen it
+    'rs:spirits_of_the_elid': 260,
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
     'rs:tribal_totem': 260,
@@ -195,9 +215,13 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shadow_of_the_storm',
         // UNVERIFIED (MF-194): nobody has heard it
         'rs:sheep_herder',
+        // OSRS recording 1788, t5539
+        'rs:spirits_of_the_elid',
         // UNVERIFIED (CQ-117): nobody has heard it
         'rs:temple_of_ikov',
         'rs:the_golem',
+        // UNVERIFIED (CQ-119): nobody has heard it
+        'rs:the_grand_tree',
         'rs:the_restless_ghost',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',

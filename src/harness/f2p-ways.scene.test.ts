@@ -166,6 +166,7 @@ describe("The free towns' ways", () => {
         const cells = placedIn(TOWNS, [9563]);
         expect(cells).toHaveLength(4);
         const said = jest.spyOn(self(), 'sendMessage');
+        const heard = jest.spyOn(self(), 'playSound');
         for (const cell of cells) {
             self().teleport(at(cell));
             await time.advance(1);
@@ -173,7 +174,9 @@ describe("The free towns' ways", () => {
             expect(seen(9563, at(cell)).cacheOriginal).toBe(true);
         }
         expect(said.mock.calls.filter(([line]) => line === 'The door is securely locked.')).toHaveLength(4);
+        expect(heard.mock.calls.filter(([sound]) => sound === 'rs:sound/locked')).toHaveLength(4);
         said.mockRestore();
+        heard.mockRestore();
     });
 
     it('goes through the locked door by Edgeville with the brass key alone, both ways', async () => {

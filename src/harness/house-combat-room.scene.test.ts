@@ -4,9 +4,10 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { homeOf } from '@plugins/skills/construction/home';
 import { GROUND_PLANE } from '@plugins/skills/construction/owned-house';
-import { visit } from '@plugins/skills/construction/visits';
+import { expelGuests, visit } from '@plugins/skills/construction/visits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -256,6 +257,23 @@ describe("a house's combat room", () => {
         expect(spot(up.self)[1]).not.toBe(5);
         expect(up.self.equipment.items[HAND]).toBeNull();
     }, 900_000);
+
+    it('takes nothing from a guest who is sent away as they fall', async () => {
+        await settle('boxing_ring');
+        guest.self.giveItem('rs:lobster');
+        const home = homeOf(host.self)!;
+        dealDamage(guest.self, { damage: 500, unowned: true, atOnce: true });
+        await time.advance(2);
+        expect(isDying(guest.self)).toBe(true);
+        expelGuests(home);
+        for (let tick = 0; tick < 15 && homeOf(guest.self); tick++) {
+            await time.advance(1);
+        }
+        await time.advance(3);
+        expect([homeOf(guest.self), isDying(guest.self), guest.held('rs:lobster')]).toEqual([undefined, false, 1]);
+        const ground = (await friend.look(5)).groundItems.map(({ id }) => id);
+        expect(ground).not.toContain(gameId('rs:lobster'));
+    });
 
     it('keeps its gloves and pugels in the house', async () => {
         await settle('boxing_ring');

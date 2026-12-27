@@ -216,7 +216,7 @@ const MONSTERS: [key: string, level: number, hitpoints: number][] = [
 /** No block on their skeleton. */
 const NO_BLOCK = /^rs:(monkey_zombie|plague_frog)/;
 /** No sound of theirs has a name. */
-const SILENT = /^rs:(experiment:\d+|confusion_beast:\d+)$/;
+const SILENT = /^rs:experiment:\d+$/;
 
 describe("the members' monsters", () => {
     it.each(MONSTERS)('%s, level %i, has a whole fight', (key, level, hitpoints) => {
@@ -264,6 +264,20 @@ it('has a ranged defence for every monster imported, or says that no source has 
         return combat && !preset && defensive_stats?.ranged === undefined && !mark?.includes('NS-62');
     });
     expect(silent).toEqual([]);
+});
+
+/** On recordings of OSRS: 3226 (the Confusion beast, 8 of 8) and 2972 (Tyras' guards: 13 blows, struck 12 times, one fall). */
+it('strikes as recorded: the Confusion beast, the elves with a polearm, and the guards of Tyras with their halberds', () => {
+    expect(configOf('rs:confusion_beast:3666').animations?.attack).toBe(3818);
+    // Lletya's two guards carry the polearm of Isafdar's elf (model 4033), and one is recorded with it (1156, 4 of 4)
+    for (const key of ['rs:elf_warrior:1184', 'rs:elf_warrior:2359', 'rs:elf_warrior:2360']) {
+        const { animations, combat } = configOf(key);
+        expect([animations?.attack, animations?.defend, combat?.sounds?.attack, combat?.attack_range]).toEqual([428, 430, 1353, 2]);
+    }
+    for (const key of ['rs:tyras_guard:1203', 'rs:tyras_guard:1204']) {
+        const { animations, combat } = configOf(key);
+        expect([animations?.attack, combat?.sounds]).toEqual([440, { attack: 2524, defend: 29, death: 512 }]);
+    }
 });
 
 /** The OSRS wiki: "Dark beasts do not follow tolerance rules". */

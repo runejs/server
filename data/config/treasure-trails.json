@@ -3269,7 +3269,8 @@
                     "level": 0
                 },
                 "guardian": "saradomin",
-                "waitsFor": "rs:the_grand_tree"
+                "waitsFor": "rs:the_grand_tree",
+                "takenBy": "a charter ship to the shipyard, or the password at its gate in the middle of The Grand Tree"
             },
             {
                 "scroll": 3540,

@@ -4,6 +4,8 @@
  *
  * It is counted in the resources that builders spend. Measured in OSRS 1846: a per cent for each 40 spent, a tenth of one off for a blow
  * (rune-js-research, over the ticks 7526 to 7912).
+ *
+ * UNVERIFIED (CQ-111 l): both numbers: that recording is of a League, and no other has the temple. One of an ordinary world would settle them.
  */
 export const PER_CENT = 40;
 export const BLOW = PER_CENT / 10;

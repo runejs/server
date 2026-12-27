@@ -37,11 +37,7 @@
     "Desert Treasure, which is not built": ["rs:unnamed_1943 smash-ice", "rs:unnamed_1945 smash-ice"],
     "Devious Minds, which is not built": ["rs:unnamed_3076 search"],
     "Enakhra's Lament, which is not built": ["rs:unnamed_3132 melt", "rs:unnamed_3134 clear", "rs:unnamed_3128 climb-over"],
-    "Spirits of the Elid, which is not built: the river under the desert": [
-        "rs:unnamed_3049 shoot",
-        "rs:fishing_spot:3019 lure",
-        "rs:fishing_spot:3019 bait"
-    ],
+    "The river under the desert, whose spots are not fished yet": ["rs:fishing_spot:3019 lure", "rs:fishing_spot:3019 bait"],
     "Icthlarin's Little Helper, which is not built": ["rs:plagued_cow pet", "rs:plagued_cow:1999 pet", "rs:plagued_cow:2000 pet"],
     "Legends' Quest, which is not built": ["rs:boulder push"],
     "The Underground Pass, which is not built": ["rs:boulder:986 push", "rs:witch_s_cat pick-up"],

@@ -6,7 +6,7 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * People with a few words each: Falador's gardeners, Usi of Nardah, Rolad the dwarf and Bellemorde the cat. The words are
  * the OSRS wiki's transcripts (Gardener rev 14328678, Usi 15033575, Rolad 14460881, Bellemorde 15397505), as they are to a
- * player who has done none of their quests: Spirits of the Elid, Between a Rock and Rat Catchers, none of them built.
+ * player who has done none of their quests: Spirits of the Elid, which has its own for Usi, Between a Rock and Rat Catchers, which are not built.
  *
  * UNVERIFIED (MT-20): no source gives their faces, so they are neutral. A recording would settle them.
  */
