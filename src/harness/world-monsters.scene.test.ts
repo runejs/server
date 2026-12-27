@@ -56,7 +56,7 @@ const FAMILIES: [name: string, key: string, hitpoints: number, attack: number, d
     ['Mudskipper 30', 'rs:mudskipper', 20, 3433, 3435, ['rs:mudskipper_hide']],
     ['Big Snake 84', 'rs:big_snake', 120, 3538, 3540, ['rs:bones']],
     ['Fear reaper 55', 'rs:fear_reaper:3665', 57, 3812, 3813, []],
-    ['Confusion beast 63', 'rs:confusion_beast:3666', 64, 3816, 3821, []],
+    ['Confusion beast 63', 'rs:confusion_beast:3666', 64, 3818, 3821, []],
     ['Hopeless creature 71', 'rs:hopeless_creature:3667', 71, 3823, 3827, []],
     ['Vulture 31', 'rs:vulture:3675', 10, 2019, 2021, ['rs:bones']],
     ['Tortoise 79', 'rs:tortoise:3819', 100, 3960, 3962, ['rs:bones']],

@@ -131,7 +131,8 @@ export const LOOKS: readonly Looks[] = [
     { of: /^hundred_pirate_giant_mudskipper/, ...named('mudskipper'), defend: 'mudskipper_block', sounds: heard('mudskipper') },
     { of: /^hundred_ilm_snake$/, ...named('royal_sea_snake'), sounds: heard('snake') },
     { of: /^soulbane_fear_beast$/, attack: 'fear_attack', defend: 'fear_parry', death: 'fear_death' },
-    { of: /^soulbane_conf_beast$/, attack: 'confattack', defend: 'confparry', death: 'confdeath' },
+    // Its blow by hand is the movement Jagex calls its shot: recorded, 8 of 8 (cap3226)
+    { of: /^soulbane_conf_beast$/, attack: 'confrange', defend: 'confparry', death: 'confdeath' },
     { of: /^soulbane_less_beast3$/, attack: 'lessattack', defend: 'lessparry', death: 'lessdeath', sounds: heard('hopeless') },
     { of: /^rag_vulture$/, ...named('vulture_ground'), defend: 'vulture_ground_block', sounds: heard('vulture') },
     { of: /^battle_tortoise$/, ...named('battle_tortoise'), sounds: heard('gnome_tortoise') },

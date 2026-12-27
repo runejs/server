@@ -266,6 +266,15 @@ it('has a ranged defence for every monster imported, or says that no source has 
     expect(silent).toEqual([]);
 });
 
+/** Their attack and its sound, on recordings of OSRS: 3226 (the Confusion beast, 8 of 8) and 2972 (Tyras' guards, 13 of 13). */
+it('strikes as recorded: the Confusion beast, and the guards of Tyras with their halberds', () => {
+    expect(configOf('rs:confusion_beast:3666').animations?.attack).toBe(3818);
+    for (const key of ['rs:tyras_guard:1203', 'rs:tyras_guard:1204']) {
+        const { animations, combat } = configOf(key);
+        expect([animations?.attack, combat?.sounds?.attack]).toEqual([440, 2524]);
+    }
+});
+
 /** The OSRS wiki: "Dark beasts do not follow tolerance rules". */
 it('has the dark beast never get used to a player, and cast only where it cannot bite', () => {
     const { combat } = configOf('rs:dark_beast');
