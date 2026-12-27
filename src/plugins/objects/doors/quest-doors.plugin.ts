@@ -76,8 +76,6 @@ const QUEST_DOORS: QuestDoor[] = [
     { objects: [2054], refuses: 'The door is locked.' },
     // ...and her cell under West Ardougne. She is not in it before the quest is built, and calls to nobody
     { objects: [2526], refuses: says([text => `The door is locked.`]), opens: { from: 'beyond', leaf: 2527 } },
-    // Clock Tower: the rats' cage
-    { objects: [37], refuses: `The door doesn't seem to open from here...`, opens: { from: 'door', leaf: 1541, sound: GRATE } },
     // Elemental Workshop I
     {
         objects: [3390, 3391],
@@ -117,32 +115,6 @@ const QUEST_DOORS: QuestDoor[] = [
     { objects: [2628], refuses: 'This door seems to be locked...' },
     // Tribal Totem: Lord Handelmort's mansion
     { objects: [2706], refuses: 'This door is securely locked.', opens: { from: 'beyond', leaf: 1532 } },
-    // Fishing Contest: Hemenster's gate, and Morris who keeps it (OSRS recordings 1441 t33538 and 1694 t1453: his first words, five ticks
-    // after a click from some way off). His last line to one without a pass is OSRS's (Transcript:Morris, rev 15030314)
-    {
-        objects: [47, 48],
-        refuses: ({ player }) =>
-            dialogue(
-                [player, { npc: 'rs:morris', key: 'npc' }],
-                [
-                    npc => [Mood.neutral, `Competition pass please.`],
-                    options => [
-                        `I don't have one of them.`,
-                        [player => [Mood.sad, `I don't have one of them.`], npc => [Mood.neutral, `Oh well. I can't let you past then.`]],
-                        `What do I need that for?`,
-                        [
-                            player => [Mood.confused, `What do I need that for?`],
-                            npc => [
-                                Mood.neutral,
-                                `This is the entrance to the Hemenster fishing competition. It's a high class competition. Invitation only.`,
-                            ],
-                        ],
-                    ],
-                ],
-            ),
-    },
-    // Sheep Herder: the enclosure by the plague city's wall
-    { objects: [166, 167], refuses: says([text => `This is a restricted area.\nYou cannot enter without protective clothing.`]) },
     // The Tourist Trap: the mining camp
     { objects: [2673, 2674], refuses: 'This gate needs a key in order to be opened.' },
     // Creature of Fenkenstrain: the gardener's shed and the way up to the lightning conductor (the OSRS wiki's Transcript:Creature of

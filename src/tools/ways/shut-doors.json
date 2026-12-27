@@ -19,8 +19,10 @@
         "The Black Knights' Fortress: whoever is dressed as one of its guards": [2337],
         "The hut in Edgeville with the dungeon under it: the brass key": [1804],
         "Draynor Manor's closet: its key (Ernest the Chicken)": [131],
+        "Hemenster's fishing ground: whoever has the pass from the dwarves of White Wolf Mountain, and from within for anybody (Fishing Contest)": [
+            47, 48
+        ],
         "Wydin's back room in Port Sarim: whoever works for him, in a white apron (Pirate's Treasure)": [2069],
-        "Khazard's stronghold on his battlefield: from within for anybody (Tree Gnome Village)": [2184],
         "The shipyard on Karamja: the password that Charlie tells, and from within for anybody (The Grand Tree)": [2438, 2439],
         "Melzar's Maze: Oziach's key, and in it the key each of its creatures drops (Dragon Slayer)": [
             2595, 2596, 2597, 2598, 2599, 2600, 2601
@@ -51,7 +53,12 @@
             89, 90, 94, 95, 99
         ],
         "The combination lock in Lord Handelmort's mansion (Tribal Totem)": [2705],
-        "The Warriors' Guild's top floor: whoever brings Kamfreena a hundred tokens, at the second try": [15641, 15644]
+        "The Warriors' Guild's top floor: whoever brings Kamfreena a hundred tokens, at the second try": [15641, 15644],
+        "The rats' cage under the Clock Tower: the western of the levers before it, and a push from within (Clock Tower)": [37],
+        "Farmer Brumty's enclosure north of Ardougne: whoever wears the protective suit on the quest, and from within for anybody (Sheep Herder)": [
+            166, 167
+        ],
+        "Khazard's stronghold on his battlefield: from within for anybody (Tree Gnome Village)": [2184]
     },
     "stays shut": {
         "The Games Room's empty rooms, for games that never came: \"This door is locked.\"": [4631, 4632, 4640],
@@ -64,8 +71,7 @@
         "The throne room of Miscellania: its guard lets in a member of the Heroes' Guild alone, whose quest is not built": [4672],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
-            3, 37, 47, 48, 166, 167, 2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391, 5172,
-            5174, 12816, 12817
+            3, 2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391, 5172, 5174, 12816, 12817
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "The one-way trapdoors Jagex named for the Temple of Ikov, there and at three other places: they open from below alone": [100],

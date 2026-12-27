@@ -19,21 +19,8 @@
         "rs:unnamed_1876 trade"
     ],
     "OSRS has \"Nothing interesting happens.\" here too: he sells camels in The Feud only": ["rs:ali_the_camel_man trade"],
-    "Sheep Herder, which is not built (rune-js-quests)": [
-        "rs:unnamed_292 prod",
-        "rs:unnamed_293 prod",
-        "rs:unnamed_294 prod",
-        "rs:unnamed_295 prod"
-    ],
     "Castle Wars, which is not built": ["rs:lanthus trade-with"],
     "The Wise Old Man's small tasks, which are not built: the thing under his bed": ["rs:bed kick"],
-    "Fishing Contest, which is not built": [
-        "rs:bonzo pay",
-        "rs:fishing_spot bait",
-        "rs:fishing_spot:234 bait",
-        "rs:fishing_spot:235 bait",
-        "rs:fishing_spot:236 bait"
-    ],
     "The Lost Tribe, which is not built: his key is stolen in it": ["rs:unnamed_2079 pickpocket"],
     "The Dig Site, which is not built": ["rs:student:617 pickpocket"],
     "Creature of Fenkenstrain, which is not built": ["rs:unnamed_1668 pickpocket", "rs:unnamed_1669 pickpocket"],

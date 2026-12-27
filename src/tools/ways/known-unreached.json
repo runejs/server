@@ -28,7 +28,6 @@
         "41_51 Ardougne Zoo": ["rs:grizzly_bear","rs:unicorn"],
         "41_58 by Rellekka's mine": ["rs:hobgoblin:123"],
         "42_53": ["object 1281"],
-        "42_76 the temple under Uzer": ["rs:ghost"],
         "43_69 the crystals under Mort Ridge": ["object 4927","object 4928"],
         "43_70 the pools of Mort Ridge's mine": ["object 4932","object 4933"],
         "43_71 walled off in Mort Ridge's mine": ["object 4979","object 4980","rs:rat"],
@@ -57,20 +56,21 @@
         "52_149 the target one shoots at in the caves of the Elid": ["rs:unnamed_3049"],
         "58_54": ["rs:rat"]
     },
+<<<<<<< HEAD
     "Death Plateau's equipment room and the ladder in it: its door opens to who has set the stone balls": {
         "45_55 Burthorpe Castle": ["rs:archer:1075"]
+=======
+    "fault JM-14: nobody sails to Waterbirth Island": {
+        "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
+        "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
+        "45_69 Waterbirth Island and its dungeon": ["rs:dagannoth_prime","rs:dagannoth_rex","rs:dagannoth_supreme","rs:spinolyp","rs:spinolyp:2894","rs:spinolyp:2896"]
+>>>>>>> fe5ce7901
     },
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
     },
     "freeze: Temple Trekking": {
         "32_78": ["rs:zombie:3622"]
-    },
-    "freeze: the Games Room": {
-        "34_77 under Burthorpe": ["rs:rachael"]
-    },
-    "freeze: the Ranging Guild's tower, and Hemenster's contest": {
-        "41_53 Ranging Guild": ["object 1308","rs:tower_advisor","rs:tower_advisor:685","rs:tower_advisor:686","rs:tower_advisor:687"]
     },
     "freeze: Trouble Brewing and its island": {
         "33_79": ["rs:fever_spider","rs:zombie_pirate","rs:zombie_pirate:2838","rs:zombie_pirate:2839","rs:zombie_pirate:2840","rs:zombie_pirate:2841","rs:zombie_pirate:2842","rs:zombie_swab","rs:zombie_swab:2844","rs:zombie_swab:2845","rs:zombie_swab:2846","rs:zombie_swab:2847","rs:zombie_swab:2848"]
@@ -113,9 +113,6 @@
         "59_47 Mos Le'Harmless's east": ["object 9034","object 9036"],
         "59_147 Mos Le'Harmless's caves": ["rs:cave_horror:4354","rs:cave_horror:4355","rs:cave_horror:4356"]
     },
-    "quest: Clock Tower": {
-        "40_150 the thieves' cave, and the Clock Tower's cellars": ["rs:dungeon_rat:224","rs:rat"]
-    },
     "quest: Creature of Fenkenstrain": {
         "54_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"],
         "55_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"]
@@ -138,10 +135,7 @@
         "48_145 the temple under the quarry": ["rs:unnamed_3144","rs:unnamed_3145","rs:unnamed_3146"]
     },
     "quest: Fairytale I - Growing Pains": {
-        "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320","rs:fungi:3345"]
-    },
-    "quest: Fishing Contest": {
-        "44_154 under White Wolf Mountain": ["rs:captain_ninto","rs:dwarf:120","rs:holoy"]
+        "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320"]
     },
     "quest: Ghosts Ahoy": {
         "57_54 the ghost ship's deck": ["rs:ghost_sailor"]
@@ -158,7 +152,6 @@
     },
     "quest: Icthlarin's Little Helper": {
         "50_145 under Sophanem": ["object 6552","rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
-        "51_43 Sophanem": ["object 2644","rs:linen_worker","rs:locust","rs:plague_frog"],
         "51_143 under Sophanem": ["rs:mummy:2015","rs:mummy:2016","rs:mummy:2017","rs:mummy:2018","rs:mummy:2019","rs:unnamed_2003","rs:unnamed_2004"]
     },
     "quest: In Search of the Myreque": {
@@ -217,8 +210,7 @@
     "quest: Recipe for Disaster": {
         "38_68 the Evil Chicken's lair": ["object 11946","object 11947","object 11948","object 11949","object 11950","object 11951","object 11952","object 11953","object 11954","object 11955","object 11956","object 11963","object 11964","rs:baby_black_dragon","rs:black_dragon"],
         "46_148 the mogres' sea bed": ["rs:crab:3421","rs:crab:3424","rs:mudskipper","rs:mudskipper:3423"],
-        "47_85": ["rs:big_snake"],
-        "48_154 Evil Dave's cellar": ["rs:giant_rat","rs:Giant_rat"]
+        "47_85": ["rs:big_snake"]
     },
     "quest: Regicide": {
         "33_48 Port Tyras": ["rs:trader_crewmember","rs:trader_crewmember:4654"],
@@ -233,9 +225,6 @@
     },
     "quest: Sea Slug": {
         "43_51 Fishing Platform": ["rs:fishing_spot:316"]
-    },
-    "quest: Sheep Herder": {
-        "40_52 the farmer's pen": ["rs:farmer_brumty"]
     },
     "quest: Shilo Village": {
         "45_145 Rashiliyia's tomb": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],
@@ -252,20 +241,10 @@
     },
     "quest: The Giant Dwarf": {
         "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],
-        "43_158 the trolls' tunnel to Keldagrim, from east of Rellekka": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"],
         "44_158 the way to Keldagrim": ["object 2090","object 2091","object 2092","object 2093","object 2094","object 2095","object 2096","object 2097","rs:dwarf:120"],
         "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
-        "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:blandebir","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:smokin_joe","rs:tati","rs:vermundi"]
-    },
-    "the Gnome Stronghold's upper floors, which players do get to: the bankers stand behind their booths, and the walk does not find the others": {
-        "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
-        "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"]
-    },
-    "the Khazard stronghold: over the wall that the ballista breaks in Tree Gnome Village": {
-        "39_50 the Khazard stronghold": ["rs:khazard_commander"]
-    },
-    "the shipyard on Karamja: by a charter ship, or by the password at its gate in the middle of The Grand Tree": {
-        "46_47 the shipyard": ["rs:foreman","rs:g_l_o_caranock","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
+        "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:blandebir","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:smokin_joe","rs:tati","rs:vermundi"],
+        "43_158 the trolls' tunnel to Keldagrim, from east of Rellekka": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"]
     },
     "quest: The Hand in the Sand": {
         "45_73": ["rs:guard_captain"]
@@ -307,6 +286,10 @@
         "38_146 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048"],
         "38_147 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048","rs:zogre:2049"]
     },
+    "the Gnome Stronghold's upper floors, which players do get to: the bankers stand behind their booths, and the walk does not find the others": {
+        "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
+        "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"]
+    },
     "the Ranging Guild's four closed towers: their archers shoot at the central one, and are shot from it": {
         "41_53 Ranging Guild": ["rs:tower_archer","rs:tower_archer:689","rs:tower_archer:690","rs:tower_archer:691"]
     },
@@ -315,11 +298,19 @@
         "48_148 under Tutorial Island": ["object 3042","object 3043","object 3044","rs:combat_instructor","rs:giant_rat:950","rs:mining_instructor"],
         "49_48 Tutorial Island": ["object 3037","rs:chicken:951","rs:magic_instructor"]
     },
+<<<<<<< HEAD
     "quest: Royal Trouble": {
         "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"]
     },
     "quest: Throne of Miscellania": {
         "39_60 the throne room of Miscellania": ["rs:advisor_ghrim"]
+=======
+    "Death Plateau's equipment room and the ladder in it: its door opens to who has set the stone balls": {
+        "45_55 Burthorpe Castle": ["rs:archer:1075"]
+    },
+    "the Khazard stronghold: over the wall that the ballista breaks in Tree Gnome Village": {
+        "39_50 the Khazard stronghold": ["rs:khazard_commander"]
+>>>>>>> fe5ce7901
     },
     "the Troll Stronghold's prison, which wants a general's key, and Eadgar at home, once somebody has freed him": {
         "44_157 before the cells, behind the prison door": ["rs:berry:1129","rs:twig:1128"],

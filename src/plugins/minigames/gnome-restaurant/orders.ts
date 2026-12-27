@@ -1,6 +1,6 @@
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
-import { type Kind, customerOf, ordering } from './customers';
+import { type Kind, customerOf, isWithinReach, ordering } from './customers';
 import { menuFor } from './menu';
 
 /**
@@ -46,10 +46,11 @@ export const offer = (player: Player, kind: Kind): Order => {
     const deliveries = deliveriesOf(player);
     deliveries.offered ??= {};
     const { [kind]: open } = deliveries.offered;
-    if (open && customerOf(open.customer)?.noWayYet === undefined) {
+    const asked = open && customerOf(open.customer);
+    if (open && asked && isWithinReach(player, asked)) {
         return open;
     }
-    const customers = ordering(kind);
+    const customers = ordering(player, kind);
     const menu = menuFor(kind);
     const made = {
         kind,

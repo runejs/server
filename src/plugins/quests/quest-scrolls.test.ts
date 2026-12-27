@@ -10,6 +10,8 @@ import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/a
  * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
  */
 const SCROLLS: { [questId: string]: string[] } = {
+    // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
+    'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 coins'],
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
     // UNVERIFIED (CB-106): Lost City's; a picture kept 5 February 2007 is known, and not at hand
     'rs:death_plateau': [
@@ -44,6 +46,13 @@ const SCROLLS: { [questId: string]: string[] } = {
         '1000 coins',
         '12,175 Attack XP',
         '2,175 Thieving XP',
+    ],
+    // Not among those looked at: OSRS's of 1 March 2013
+    'rs:fishing_contest': [
+        'You have completed the Fishing Competition Quest!',
+        '1 Quest Point',
+        '2437 Fishing XP',
+        'Access to Tunnel shortcut',
     ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
     // Kept 30 March 2007
@@ -115,6 +124,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:rune_mysteries': ['You have completed the Rune Mysteries Quest!', '1 Quest Point', 'Runecrafting skill', 'Air talisman'],
     // Kept 8 November 2007
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
+    // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
+    'rs:sheep_herder': ['You have completed the Sheep Herder Quest!', '4 Quest Points', '3100 coins'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
     // Kept 27 October 2007
@@ -166,6 +177,7 @@ const SCROLLS: { [questId: string]: string[] } = {
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
     'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
@@ -175,6 +187,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
     'rs:fight_arena': 260,
+    'rs:fishing_contest': 180,
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
     'rs:hazeel_cult': 260,
@@ -198,6 +211,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:scorpion_catcher': 260,
     'rs:shades_of_mortton': 260,
     'rs:shadow_of_the_storm': 260,
+    'rs:sheep_herder': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     // UNVERIFIED (SE-J): nobody has seen it
@@ -229,6 +243,8 @@ const PICTURES_LOWER: { [questId: string]: number } = {
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
         'rs:black_knights_fortress',
+        // UNVERIFIED (MF-193): nobody has heard it
+        'rs:clock_tower',
         'rs:cooks_assistant',
         // UNVERIFIED (CB-106): nobody has heard it
         'rs:death_plateau',
@@ -240,6 +256,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-105): nobody has heard it
         'rs:family_crest',
         'rs:fight_arena',
+        // UNVERIFIED (MF-195): nobody has heard it
+        'rs:fishing_contest',
         // UNVERIFIED (GC-11): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',
@@ -258,6 +276,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
+        // UNVERIFIED (MF-194): nobody has heard it
+        'rs:sheep_herder',
         // OSRS recording 1788, t5539
         'rs:spirits_of_the_elid',
         // UNVERIFIED (CQ-117): nobody has heard it

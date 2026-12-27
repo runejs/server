@@ -3,14 +3,15 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
  * Hemenster outside its fishing contest: Morris at the contest's gate, Grandpa Jack, and the forester who keeps McGrubor's
  * Wood. The words are the OSRS wiki's Transcript:Morris (rev 15030314), Grandpa Jack (15221333) and Forester (McGrubor's Wood)
- * (14430581); the moods and the forester's silence are Lost City 377's, where it has the line. The contest's own gate, and what
- * Grandpa Jack says of the contest to a player in it, come with the quest.
+ * (14430581); the moods and the forester's silence are Lost City 377's, where it has the line. The contest's own gate, Morris to who
+ * has its pass, and what Grandpa Jack says of it to a player in it are the quest's (quests/fishing-contest).
  *
  * UNVERIFIED (MT-20): the faces for the sale of the rod and for what Morris says past his first answer (OSRS 1441 t33554), which
  * are neutral. A recording would settle them.
@@ -36,6 +37,7 @@ const talkToMorris: npcInteractionActionHandler = async ({ player, npc }) => {
  */
 const talkToGrandpaJack: npcInteractionActionHandler = async ({ player, npc }) => {
     let wantsRod = false;
+    const extra = extraChoices(player, npc);
     await dialogue(
         [player, { npc, key: 'jack' }],
         [
@@ -62,6 +64,7 @@ const talkToGrandpaJack: npcInteractionActionHandler = async ({ player, npc }) =
                         `Even more amazing was when I opened it it contained a diamond the size of a radish! That's the best catch I've ever had!`,
                     ],
                 ],
+                ...extra.options,
                 `Sorry, I don't have time now.`,
                 [
                     player => [Mood.neutral, `Sorry, I don't have time now.`],
@@ -92,6 +95,7 @@ const talkToGrandpaJack: npcInteractionActionHandler = async ({ player, npc }) =
     if (wantsRod) {
         await sellRod({ player, npc });
     }
+    await extra.follow();
 };
 
 const sellRod = async ({ player, npc }: Pick<Parameters<npcInteractionActionHandler>[0], 'player' | 'npc'>): Promise<void> => {

@@ -3,8 +3,8 @@ import { join } from 'path';
 import type { Player } from '@engine/world/actor/player/player';
 import * as itemRegistry from '../../../../data/config/item-registry.json';
 import * as npcRegistry from '../../../../data/config/npc-registry.json';
-import knownUnreached from '../../../tools/ways/known-unreached.json';
 import spawns from '../../../../data/config/npc-spawns/gnome-restaurant/deliveries.json';
+import knownUnreached from '../../../tools/ways/known-unreached.json';
 import { CUSTOMERS, ordering } from './customers';
 import { MENU, menuFor } from './menu';
 import {
@@ -31,7 +31,13 @@ const keysOf = (registry: unknown) => new Set(JSON.stringify(registry).match(/rs
 const items = keysOf(itemRegistry);
 const npcs = keysOf(npcRegistry);
 const MINUTE = 60_000;
-const playerNew = () => ({ savedMetadata: {} }) as unknown as Player;
+const playerNew = (...done: string[]) =>
+    ({
+        savedMetadata: {},
+        quests: done.map(questId => ({ questId, progress: 'complete', complete: true, metadata: {} })),
+    }) as unknown as Player;
+/** Who has done whatever a customer asks. */
+const wellTravelled = () => playerNew(...CUSTOMERS.hard.flatMap(({ quest }) => quest ?? []));
 
 describe("the gnomes' deliveries", () => {
     it('are of all twenty dishes and drinks, the easy ones no harder than the training, and never the premade', () => {
@@ -48,7 +54,7 @@ describe("the gnomes' deliveries", () => {
         expect(new Set(all.map(({ npc }) => npc)).size).toBe(40);
         expect(all.filter(({ npc, hint, thanks }) => !npcs.has(npc) || !hint || !thanks)).toEqual([]);
         expect(spawns.map(({ npc }) => npc).filter(npc => !npcs.has(npc))).toEqual([]);
-        expect(ordering('hard').some(({ noWayYet }) => noWayYet)).toBe(false);
+        expect(ordering(wellTravelled(), 'hard').some(({ noWayYet }) => noWayYet)).toBe(false);
     });
 
     // `npm run ways:check` holds that whoever is not on that list can be walked to
@@ -62,12 +68,30 @@ describe("the gnomes' deliveries", () => {
         const within = new Set(
             readdirSync(folder, { recursive: true, encoding: 'utf-8' })
                 .filter(file => file.endsWith('.json'))
-                .flatMap(file => JSON.parse(readFileSync(join(folder, file), 'utf-8')) as { npc: string; spawn_x: number; spawn_y: number }[])
+                .flatMap(
+                    file => JSON.parse(readFileSync(join(folder, file), 'utf-8')) as { npc: string; spawn_x: number; spawn_y: number }[],
+                )
                 .filter(({ npc, spawn_x: x, spawn_y: y }) => !unreached.has(`${x >> 6}_${y >> 6} ${npc}`))
                 .map(({ npc }) => npc),
         );
-        expect([...ordering('easy'), ...ordering('hard')].map(({ npc }) => npc).filter(npc => !within.has(npc))).toEqual([]);
+        expect(
+            [...ordering(wellTravelled(), 'easy'), ...ordering(wellTravelled(), 'hard')]
+                // Who asks a quest is got to by it, which the ways' list does not see
+                .filter(({ npc, quest }) => !quest && !within.has(npc))
+                .map(({ npc }) => npc),
+        ).toEqual([]);
         expect(CUSTOMERS.hard.filter(({ npc, noWayYet }) => noWayYet && within.has(npc)).map(({ npc }) => npc)).toEqual([]);
+    });
+
+    it('go under White Wolf Mountain with nobody but who may use its tunnel', () => {
+        const goesToNinto = (player: Player) => ordering(player, 'hard').some(({ npc }) => npc === 'rs:captain_ninto');
+        expect([goesToNinto(playerNew()), goesToNinto(playerNew('rs:fishing_contest'))]).toEqual([false, true]);
+    });
+
+    // The gate of the shipyard asks for the password that the quest tells (the-grand-tree/shipyard.ts)
+    it('go to the shipyard with nobody but who has been let in there', () => {
+        const goesToCaranock = (player: Player) => ordering(player, 'hard').some(({ npc }) => npc === 'rs:g_l_o_caranock');
+        expect([goesToCaranock(playerNew()), goesToCaranock(playerNew('rs:the_grand_tree'))]).toEqual([false, true]);
     });
 
     it('are offered again until they are answered, and not for a while once refused', () => {
