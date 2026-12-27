@@ -258,7 +258,8 @@ const says = (player: Player): DialogueTree => {
 
 export const talkToDunstan: npcInteractionActionHandler = async ({ player, npc }) => {
     const thanked = hasFreedGodric(player);
-    await dialogue([player, { npc, key: 'dunstan' }], says(player));
+    // He is the mender too, of whom the talk about repairs speaks
+    await dialogue([player, { npc, key: 'dunstan' }, { npc, key: 'mender' }], says(player));
     // As with Denulth's: whoever walks off from his thanks has them all the same, once they have begun
     if (thanked) {
         handsHeirloom(player);
