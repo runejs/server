@@ -140,6 +140,7 @@ describe('Hazeel Cult, for Hazeel', () => {
             // Where nobody could see Hazeel for him: of two on one tile the client draws one
             const alomone = scene.world.findNpcsByKey(ALOMONE)[0];
             alomone.teleport(new Position(2607, 9669, 0));
+            alomone.haltRandomMovement();
             await walker.step();
             const ritual = await walker.talk('Alomone');
             expect(said(ritual)).toContain('Yep. Got it right here.');

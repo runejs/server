@@ -1,7 +1,6 @@
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
-import { hasLineOfWalk } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { walkOver } from '@plugins/skills/agility/obstacles';
 
@@ -25,14 +24,14 @@ export const makesRoomAt = async (tile: Position, { instance }: Player): Promise
     const { instanceId } = instance;
     const about = [...activeWorld.findNearbyNpcs(tile, 5, instanceId), ...activeWorld.findNearbyPlayers(tile, 5, instanceId)];
     const taken = new Set(about.map(({ position }) => position.key));
-    const free = ASIDE.map(([dx, dy]) => new Position(tile.x + dx, tile.y + dy, tile.level)).filter(
-        beside => !taken.has(beside.key) && hasLineOfWalk(tile, beside, instance),
-    );
+    const beside = ASIDE.map(([dx, dy]) => new Position(tile.x + dx, tile.y + dy, tile.level));
     for (const actor of about.filter(({ position }) => position.equals(tile))) {
-        const aside = free.shift();
+        // By the actor's own rule: slantwise past somebody nobody steps
+        const aside = beside.find(to => !taken.has(to.key) && actor.pathfinding.canStep(tile, to));
         if (!aside) {
-            return;
+            continue;
         }
+        taken.add(aside.key);
         if (isNpc(actor)) {
             // walkTo stops beside where it is sent, and he stands beside it already
             actor.pathfinding.walkTo(aside, { pathingSearchRadius: 2 });
