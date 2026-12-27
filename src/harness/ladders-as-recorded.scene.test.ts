@@ -20,7 +20,7 @@ const LADDERS: { where: string; id: number; at: Tile; from: Tile; option: string
         to: [3165, 3307, 0],
     },
     // 3241 t2486
-    { where: "Falador Castle's", id: 11728, at: [2994, 3341, 1], from: [2995, 3341, 1], option: 'Climb-down', to: [2995, 3341, 0] },
+    { where: "Falador Castle's", id: 11728, at: [2994, 3341, 1], from: [2993, 3341, 1], option: 'Climb-down', to: [2993, 3341, 0] },
     // 331 t10505 and t13549
     { where: "Sophanem's, up", id: 1747, at: [3283, 2755, 0], from: [3283, 2756, 0], option: 'Climb-up', to: [3283, 2754, 1] },
 ];
