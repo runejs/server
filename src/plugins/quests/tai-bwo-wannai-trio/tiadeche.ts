@@ -219,10 +219,14 @@ const handsOver: DialogueTree = [
 ];
 const isUseless: DialogueTree = [tiadeche => [Mood.angry, `This vessel is useless! The Karambwan are not even interested in entering it!`]];
 
+/** What he has of theirs, given back as the talk is over, however it ends. */
+const inHisHands = new WeakMap<Player, () => void>();
+
 /** Without bait: he hands it back, and so does whoever goes before he has. */
 const triesEmptyVessel = (player: Player): DialogueTree => {
     player.removeFirstItem(VESSEL);
     const givesBack = evenIfTheyLeave(player, () => giveOrDrop(player, { itemId: gameId(VESSEL), amount: 1 }));
+    inHisHands.set(player, givesBack);
     return [
         item => [VESSEL, `You hand over the Karambwan vessel to Tiadeche.`],
         ...handsOver,
@@ -308,9 +312,14 @@ const forTheOffered = (player: Player, itemId: number): DialogueTree | undefined
 
 export const useOnTiadeche: itemOnNpcActionHandler = async ({ player, npc, item }) => {
     const tree = forTheOffered(player, item.itemId);
-    if (tree) {
-        await talk(player, npc, 'tiadeche', tree);
-    } else {
+    if (!tree) {
         player.sendMessage(NOTHING_INTERESTING);
+        return;
+    }
+    try {
+        await talk(player, npc, 'tiadeche', tree);
+    } finally {
+        inHisHands.get(player)?.();
+        inHisHands.delete(player);
     }
 };

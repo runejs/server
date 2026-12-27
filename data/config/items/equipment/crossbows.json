@@ -90,6 +90,7 @@
         }
     },
     "rs:bronze_crossbow": {
+        "___unverified": "UNVERIFIED (CB-109): its speed of 6. Jagex's manual of 2 November 2006 (2010) shows 6 beside the plain and the Phoenix crossbow alone, and Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so this one may have been slower. A film of 2006 of one fired would settle it.",
         "examine": "A bronze crossbow.",
         "tradable": true,
         "weight": 4,
@@ -115,7 +116,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 18
+                "ranged": 11
             },
             "defensive_bonuses": {
                 "stab": 0,
@@ -182,6 +183,7 @@
         }
     },
     "rs:iron_crossbow": {
+        "___unverified": "UNVERIFIED (CB-109): its speed of 6. Jagex's manual of 2 November 2006 (2010) shows 6 beside the plain and the Phoenix crossbow alone, and Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so this one may have been slower. A film of 2006 of one fired would settle it.",
         "examine": "An iron crossbow.",
         "tradable": true,
         "weight": 4,
@@ -207,7 +209,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 42
+                "ranged": 23
             },
             "defensive_bonuses": {
                 "stab": 0,
@@ -300,6 +302,7 @@
         }
     },
     "rs:steel_crossbow": {
+        "___unverified": "UNVERIFIED (CB-109): its speed of 6. Jagex's manual of 2 November 2006 (2010) shows 6 beside the plain and the Phoenix crossbow alone, and Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so this one may have been slower. A film of 2006 of one fired would settle it.",
         "examine": "A steel crossbow.",
         "tradable": true,
         "weight": 5,
@@ -325,7 +328,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 54
+                "ranged": 28
             },
             "defensive_bonuses": {
                 "stab": 0,
@@ -418,6 +421,7 @@
         }
     },
     "rs:mithril_crossbow": {
+        "___unverified": "UNVERIFIED (CB-109): its speed of 6. Jagex's manual of 2 November 2006 (2010) shows 6 beside the plain and the Phoenix crossbow alone, and Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so this one may have been slower. A film of 2006 of one fired would settle it.",
         "examine": "A mithril crossbow.",
         "tradable": true,
         "weight": 5,
@@ -443,7 +447,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 66
+                "ranged": 32
             },
             "defensive_bonuses": {
                 "stab": 0,
@@ -536,6 +540,7 @@
         }
     },
     "rs:adamant_crossbow": {
+        "___unverified": "UNVERIFIED (CB-109): its speed of 6. Jagex's manual of 2 November 2006 (2010) shows 6 beside the plain and the Phoenix crossbow alone, and Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so this one may have been slower. A film of 2006 of one fired would settle it.",
         "examine": "An adamantite crossbow.",
         "tradable": true,
         "weight": 6,
@@ -561,7 +566,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 78
+                "ranged": 41
             },
             "defensive_bonuses": {
                 "stab": 0,
@@ -654,6 +659,7 @@
         }
     },
     "rs:rune_crossbow": {
+        "___unverified": "UNVERIFIED (CB-109): its speed of 6. Jagex's manual of 2 November 2006 (2010) shows 6 beside the plain and the Phoenix crossbow alone, and Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so this one may have been slower. A film of 2006 of one fired would settle it.",
         "examine": "A runite crossbow.",
         "tradable": true,
         "weight": 6,
@@ -679,7 +685,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 90
+                "ranged": 50
             },
             "defensive_bonuses": {
                 "stab": 0,

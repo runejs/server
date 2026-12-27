@@ -9,16 +9,18 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { anotherSmallPouch, hasDegradedPouches, hasSmallPouch, repairPouches } from '@plugins/skills/runecrafting/essence-pouches.plugin';
 import { altars } from '@plugins/skills/runecrafting/runecrafting-constants';
+import { carriesWeaponryOrArmour } from '@plugins/travel/entrana-search';
 
 /**
  * The Abyss's inner ring (13 June 2005): a rift to every altar but the Astral, no talisman or tiara needed (OSRS wiki:
  * Abyss); the rifts are the 435's objects 7129-7141, "Exit-through". The cosmic rift needs Lost City, the law rift
- * Troll Stronghold and the death rift Mourning's End Part II (OSRS wiki: Abyss), none of which is built yet, so those
- * stay shut; what a player is told there is not recorded or on the wiki, so nothing is said. When Troll Stronghold is
- * built the law rift must also refuse weapons and armour, as Entrana does (RuneScape wiki, 2007: "No weapons or armour
- * are allowed to access the Law portal"; OSRS kept it until November 2026). The blood and soul rifts
- * could not be used until 2016: "A strange power blocks your exit." (OSRS wiki: Transcript:Blood rift, historical).
+ * Troll Stronghold and the death rift Mourning's End Part II (OSRS wiki: Abyss), and the law rift lets nobody through with weapons or armour,
+ * as Entrana does ("All restrictions still apply", RuneScape wiki, 30 November 2006). The altars' own ruins ask for no quest. The blood and soul
+ * rifts could not be used until 2016: "A strange power blocks your exit." (OSRS wiki: Transcript:Blood rift, historical).
  * Which tile a rift puts a player on is not recorded either; they arrive where the ruins put them.
+ *
+ * UNVERIFIED (CB-108): what whoever may not pass is told. For want of the quest it is what a rift of the Guardians of the Rift says (2024, OSRS 1840
+ * t2527); for weapons and armour the first words of Entrana's monks (OSRS 312 t5469). Somebody turned away in the Abyss would settle both.
  */
 const RIFTS: Record<string, string> = {
     'rs:object/7129': 'fire',
@@ -35,10 +37,14 @@ const RIFTS: Record<string, string> = {
     'rs:object/7140': 'mind',
     'rs:object/7141': 'blood',
 };
-const RIFT_QUESTS: Record<string, string> = { cosmic: 'rs:lost_city', law: 'rs:troll_stronghold', death: 'rs:mournings_ends_part_2' };
+const RIFT_QUESTS: Record<string, { id: string; name: string }> = {
+    cosmic: { id: 'rs:lost_city', name: 'Lost City' },
+    law: { id: 'rs:troll_stronghold', name: 'Troll Stronghold' },
+    death: { id: 'rs:mournings_ends_part_2', name: "Mourning's End Part II" },
+};
 const SHUT = ['blood', 'soul'];
 
-const exitThrough: objectInteractionActionHandler = ({ player, object }) => {
+const exitThrough: objectInteractionActionHandler = async ({ player, object }) => {
     const name = RIFTS[`rs:object/${object.objectId}`];
     if (!name) {
         return;
@@ -48,7 +54,12 @@ const exitThrough: objectInteractionActionHandler = ({ player, object }) => {
         return;
     }
     const quest = RIFT_QUESTS[name];
-    if (quest && !player.getQuest(quest).complete) {
+    if (quest && !player.getQuest(quest.id).complete) {
+        await dialogue([player], [text => `You must complete ${quest.name} before you can enter this rift.`]);
+        return;
+    }
+    if (name === 'law' && carriesWeaponryOrArmour(player)) {
+        await dialogue([player], [text => `NO WEAPONS OR ARMOUR are permitted on holy Entrana AT ALL.`]);
         return;
     }
     const entrances = altars.get(name)!.entrances;

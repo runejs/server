@@ -20,6 +20,12 @@ export const npcAttacksOf = (npc: Npc): NpcAttackConfig[] => {
     return attacks && attacks.length > 0 ? attacks : [FISTS];
 };
 
+/** The movement an NPC strikes with, for content that has it strike in its own way: its first attack's own, else its config's; some have none. */
+export const swingAnimationOf = (npc: Npc): number | undefined => {
+    const inFight = npcDetailsOf(npc)?.combatAnimations?.attack;
+    return npcAttacksOf(npc)[0]?.animation ?? (Array.isArray(inFight) ? inFight[0] : inFight);
+};
+
 /**
  * Content's say over which of an NPC's attacks it may use against a target: false rules the attack out. A banshee
  * screeches from afar at a player without earmuffs and closes in to strike one wearing them (slayer.plugin.ts).

@@ -6,6 +6,7 @@ import { Position } from '@engine/world/position';
 import { putOut } from '@plugins/items/light-sources';
 import { QUEST_ID as PRIEST_IN_PERIL } from '@plugins/quests/priest-in-peril/stages';
 import { lightChanged } from '@plugins/world/darkness/darkness';
+import type { LandscapeObject } from '@runejs/filestore';
 import {
     CLIMBING,
     Glide,
@@ -22,6 +23,7 @@ import {
     walkOverTo,
 } from './obstacles';
 import {
+    type Leap,
     Seq,
     ShortcutSound,
     type Slip,
@@ -33,6 +35,7 @@ import {
     hurt,
     jumpOver,
     leapToStone,
+    runAndLeap,
     squeezeCrevice,
     squeezePipe,
     squeezeRailing,
@@ -47,60 +50,121 @@ import {
  * other mirrors it. The unrecorded ones are in shortcuts-2005-wiki.plugin.ts.
  */
 
-/** A straight wall's object type. */
-const WALL = 0;
+/** A fence run up to and jumped, from either side: from the one the player is nearer to taking off at, from the first where he stands between. */
+interface Fence {
+    level: number;
+    leaps: [Leap, Leap];
+}
 
-/** Edges a wall closes, by its orientation (west, north, east, south). */
-const EDGES: [number, number][] = [
-    [-1, 0],
-    [0, 1],
-    [1, 0],
-    [0, -1],
-];
+const ground = (x: number, y: number): Position => new Position(x, y, 0);
 
-/**
- * Which way a jump goes: over a fence (a wall on one edge of its tile), out across that edge from the fence's tile or in
- * across it from the other side; over anything else, on from where the player stands.
- */
-const jumpWay = (player: Player, object: { type: number; orientation: number }, position: Position): [number, number] => {
-    if (object.type !== WALL) {
-        return towards(player.position, position);
-    }
-    const [ex, ey] = EDGES[object.orientation & 3];
-    return player.position.equals(position) ? [ex, ey] : [-ex, -ey];
+/** Varrock's south fence (3240,3335), as OSRS records it southwards (349 t1616, 1757 t8270) and northwards (349 t1937). */
+const VARROCK_FENCE: Fence = {
+    level: 13,
+    leaps: [
+        { runsFrom: ground(3240, 3338), takesOffAt: ground(3240, 3336), lands: ground(3240, 3334) },
+        { runsFrom: ground(3240, 3331), takesOffAt: ground(3240, 3333), lands: ground(3240, 3335) },
+    ],
+};
+/** Burgh de Rott's (3474,3221), westwards (seven times in 3062 and 3063) and eastwards (1846 t5899). */
+const BURGH_FENCE: Fence = {
+    level: 25,
+    leaps: [
+        { runsFrom: ground(3477, 3221), takesOffAt: ground(3475, 3221), lands: ground(3473, 3221) },
+        { runsFrom: ground(3471, 3221), takesOffAt: ground(3473, 3221), lands: ground(3475, 3221) },
+    ],
 };
 
-/** The Fremennik strange floor's trap: how often it catches a jumper is the OSRS wiki's chart (research NS-52). */
-// UNVERIFIED (CW-56): its line and the 0 to 6 hitpoints are 2009scape's; the OSRS wiki says no more than "a few points of damage", and
-// none of the recorded jumps is caught. A recording or a video of one caught would settle both.
-const FLOOR_TRAP: [number, number] = [0, 6];
-
-/**
- * A fence, or the Fremennik dungeon's strange floor: run up to and jumped over. The floor can catch the jumper in its
- * trap, landing them hurt and without the XP.
- */
-const jumpTwo =
-    (needed: number, xp: number, slip?: { low: number; high: number }) =>
-    ({ player, object, position }: ObjectInteractionAction) => {
-        if (!hasAgility(player, needed)) {
+const jumpFence =
+    ({ level, leaps: [one, other] }: Fence) =>
+    ({ player }: ObjectInteractionAction) => {
+        if (!hasAgility(player, level)) {
             return;
         }
-        return onObstacle(player, async () => {
-            const [dx, dy] = jumpWay(player, object, position);
-            await jumpOver(player, new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, player.position.level));
-            if (slip && !keepsFooting(player, slip.low, slip.high)) {
-                player.sendMessage('You trigger the trap as you jump over it.');
-                hurt(player, FLOOR_TRAP);
-                return;
-            }
-            player.skills.addExp('agility', xp);
-        });
+        const from = ({ takesOffAt }: Leap): number => player.position.distanceBetween(takesOffAt);
+        return onObstacle(player, () => runAndLeap(player, from(one) <= from(other) ? one : other));
     };
 
 /**
+ * A strange floor's trap: how often it catches a jumper, and what it costs. Caught is seen once (OSRS 1862 t14754, the Fremennik one): the
+ * line, the spikes and their sound as the player jumps, the hurt and the XP the tick after, as if they had cleared it.
+ */
+interface Trap {
+    low: number;
+    high: number;
+    hurts: [number, number];
+}
+
+/** 81 in 2006 (Jagex's Knowledge Base, Oct 2006; OSRS lowered it in 2024). */
+const FREMENNIK_FLOOR = { level: 81, xp: 5 };
+/** The Fremennik floor's, by the OSRS wiki's chart (research NS-52). */
+// UNVERIFIED (CW-56): that it hurts from 0 to 6 is 2009scape's; the one recorded hurts 6, and the OSRS wiki says no more than "a few points
+// of damage". More recordings of one caught would settle it.
+const FREMENNIK_TRAP: Trap = { low: 1, high: 254, hurts: [0, 6] };
+/** Taverley's, by the OSRS wiki's chart. */
+// UNVERIFIED (CW-2): the hurt, which is the Trollheim scrambles' 1 to 4, and that one caught is paid, as at the Fremennik one. A
+// recording or video of a slip on Taverley's floor would settle it.
+const TAVERLEY_TRAP: Trap = { low: 0, high: 220, hurts: [1, 4] };
+/** agilityarena_floorspikes_up and its sound: the Arena's spikes, which both floors are. */
+const SPIKES_UP = { animation: 1111, sound: 1383 };
+
+const springs = (player: Player, floor: LandscapeObject): void => {
+    player.sendMessage('You trigger the trap as you jump over it.');
+    player.instance.animateGameObject(floor, SPIKES_UP.animation);
+    player.playSound(SPIKES_UP.sound);
+};
+
+/** The Fremennik dungeon's strange floor (81), leapt from beside it, and its trap. */
+const fremennikFloor = ({ player, object, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, FREMENNIK_FLOOR.level)) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const caught = !keepsFooting(player, FREMENNIK_TRAP.low, FREMENNIK_TRAP.high);
+        await jumpOver(player, towards(player.position, position), () => caught && springs(player, object));
+        if (caught) {
+            hurt(player, FREMENNIK_TRAP.hurts);
+        }
+        player.skills.addExp('agility', FREMENNIK_FLOOR.xp);
+    });
+};
+
+/**
+ * Taverley Dungeon's strange floor (80, Jagex's Knowledge Base of Oct 2006), as OSRS records it westwards (358 t1388, 1702 t910, 3250 t2707):
+ * from two tiles off the player steps back to a third, runs up to the floor's edge and leaps three tiles, with the line and the XP as they
+ * jump. Eastwards is its mirror.
+ */
+const TAVERLEY_FLOOR = { x: 2879, y: 9813, level: 80, xp: 12.5 };
+const taverleyFloor = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
+    if (!hasAgility(player, TAVERLEY_FLOOR.level)) {
+        return;
+    }
+    const side = player.position.x < TAVERLEY_FLOOR.x ? -1 : 1;
+    const off = (tiles: number): Position => new Position(TAVERLEY_FLOOR.x + side * tiles, TAVERLEY_FLOOR.y, 0);
+    if (!(await walkUpTo(player, off(2)))) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const caught = !keepsFooting(player, TAVERLEY_TRAP.low, TAVERLEY_TRAP.high);
+        await runAndLeap(player, { runsFrom: off(3), takesOffAt: off(1), lands: off(-2) }, () => {
+            if (caught) {
+                springs(player, object);
+                return;
+            }
+            player.sendMessage('You make the jump easily.');
+            player.skills.addExp('agility', TAVERLEY_FLOOR.xp);
+        });
+        if (caught) {
+            hurt(player, TAVERLEY_TRAP.hurts);
+            player.skills.addExp('agility', TAVERLEY_FLOOR.xp);
+        }
+    });
+};
+
+/**
  * The dungeon pipes (Edgeville 51, Taverley 70): through in two squeezes of three tiles each, ten XP at the end. A player who
- * gets stuck still comes through and is paid, hurt as they come out (recorded in Taverley's, cap1437 t146), though never at
- * six hitpoints or fewer (the OSRS wiki).
+ * gets stuck still comes through and is paid, hurt as they come out (recorded in Taverley's, cap1437 t146, and in Edgeville's,
+ * cap95 t5814 for 6 and cap550 t29615 for 5), though never at six hitpoints or fewer (the OSRS wiki).
  */
 // UNVERIFIED (CW-33): the odds of sticking are OSRS's (Jagex's, by its wiki's charts), as are Cairn Isle's below. That either
 // could fail in 2006 is not shown: a page or video of that year with a failure would settle it.
@@ -636,10 +700,10 @@ const hook = (objectIds: string[], options: string, handler: (action: ObjectInte
 export default {
     pluginId: 'rs:agility_shortcuts_2005',
     hooks: [
-        hook(['rs:object/9300'], 'jump-over', jumpTwo(13, 0)),
-        hook(['rs:object/12776'], 'jump-over', jumpTwo(25, 0)),
-        // 81 in 2006 (Jagex's Knowledge Base, Oct 2006; OSRS lowered it in 2024)
-        hook(['rs:object/9326'], 'jump-over', jumpTwo(81, 5, { low: 1, high: 254 })),
+        hook(['rs:object/9300'], 'jump-over', jumpFence(VARROCK_FENCE)),
+        hook(['rs:object/12776'], 'jump-over', jumpFence(BURGH_FENCE)),
+        hook(['rs:object/9326'], 'jump-over', fremennikFloor),
+        hook(['rs:object/9294'], 'jump-over', taverleyFloor, false),
         hook(['rs:object/9295'], 'squeeze-through', pipe(51)),
         hook(['rs:object/9293'], 'squeeze-through', pipe(70)),
         hook(['rs:object/9316', 'rs:object/9317'], 'climb', gnomeRocks),
