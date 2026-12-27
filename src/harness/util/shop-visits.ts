@@ -95,8 +95,8 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
             '%s opens, and sells at its price',
             async (title, { keeper, shop: key, item, price, currency = 'rs:coins', option = 'Trade', asked, after, talk }) => {
                 if (after) {
-                    self().setQuestProgress(after, 'complete');
-                    await time.advance(2);
+                    // Without its scroll, which would lie over the keeper
+                    Object.assign(self().getQuest(after), { progress: 'complete', complete: true });
                 }
                 self().interfaceState.closeAllSlots();
                 self().inventory.clear();
