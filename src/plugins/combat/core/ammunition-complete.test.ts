@@ -57,6 +57,13 @@ describe('ammunition', () => {
         expect(looks('rs:toktz_xil_ul')).toEqual({ travel: 442 });
     });
 
+    it('sounds as itself when thrown, where it is no dart', () => {
+        const soundOf = (key: string) => items.find(item => item.key === key)?.equipmentData?.weaponInfo?.attack_sound;
+        const plain = items.filter(item => isThrownWeapon(item) && soundOf(item.key) === undefined && !item.key.includes('dart'));
+        expect(plain.map(({ key }) => key)).toEqual([]);
+        expect(['rs:toktz_xil_ul', 'rs:holy_water', 'rs:mud_pie'].map(soundOf)).toEqual([2706, 2708, 1649]);
+    });
+
     it('is thrown from further than a tile', () => {
         const near = items.filter(item => isThrownWeapon(item) && (item.equipmentData?.weaponInfo?.attack_range ?? 1) < 3);
         expect(near.map(({ key }) => key)).toEqual([]);

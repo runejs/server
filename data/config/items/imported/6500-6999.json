@@ -392,7 +392,9 @@
                     },
                     "block": 424
                 },
-                "attack_range": 7
+                "attack_range": 7,
+                "___attack_sound": "The throwing axe's: 5 of 5 throws, OSRS 1768",
+                "attack_sound": 2706
             }
         },
         "metadata": {
