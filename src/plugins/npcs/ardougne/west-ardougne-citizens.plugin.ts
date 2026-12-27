@@ -10,32 +10,32 @@ import { Mood } from '@plugins/quests/mesanim';
  */
 const OUTSIDER: DialogueTree = [
     player => [Mood.happy, `Good day.`],
-    citizen => [Mood.shock, `An outsider! Can you get me out of this hell hole?`],
+    npc => [Mood.shock, `An outsider! Can you get me out of this hell hole?`],
     player => [Mood.sad, `Sorry, that's not what I'm here to do.`],
 ];
 
 const SHUT_IN: DialogueTree = [
     player => [Mood.happy, `Hello there.`],
-    citizen => [Mood.angry, `Go away. People from the outside shut us in like animals. I have nothing to say to you.`],
+    npc => [Mood.angry, `Go away. People from the outside shut us in like animals. I have nothing to say to you.`],
 ];
 
 const KING_TYRAS: DialogueTree = [
     player => [Mood.happy, `Good day.`],
-    citizen => [Mood.sad, `We don't have good days here anymore. Curse King Tyras.`],
+    npc => [Mood.sad, `We don't have good days here anymore. Curse King Tyras.`],
     options => [
         `Oh okay, bad day then.`,
         [player => [Mood.confused, `Oh okay, bad day then.`]],
         `Why, what has he done?`,
         [
             player => [Mood.quiz, `Why, what has he done?`],
-            citizen => [Mood.angry, `His army curses our city with this plague then wanders off again, leaving us to clear up the pieces.`],
+            npc => [Mood.angry, `His army curses our city with this plague then wanders off again, leaving us to clear up the pieces.`],
         ],
     ],
 ];
 
 const MOURNERS: DialogueTree = [
     player => [Mood.happy, `Hello, how's it going?`],
-    citizen => [
+    npc => [
         Mood.shock,
         `Bah, those mourners... they're meant to be helping us, but I think they're doing more harm here than good. They won't even let me send a letter out to my family.`,
     ],
@@ -43,19 +43,19 @@ const MOURNERS: DialogueTree = [
 
 const TOUGH_LIFE: DialogueTree = [
     player => [Mood.happy, `Hello, how's it going?`],
-    citizen => [Mood.sad, `Life is tough.`],
+    npc => [Mood.sad, `Life is tough.`],
     options => [
         `Yes, living in a plague city must be hard.`,
         [
             player => [Mood.sad, `Yes, living in a plague city must be hard.`],
-            citizen => [
+            npc => [
                 Mood.angry,
                 `Plague? Pah, that's no excuse for the treatment we've received. It's obvious pretty quickly if someone has the plague.`,
             ],
-            citizen => [Mood.shifty, `I'm thinking about making a break for it. I'm perfectly healthy, not gonna infect anyone.`],
+            npc => [Mood.shifty, `I'm thinking about making a break for it. I'm perfectly healthy, not gonna infect anyone.`],
         ],
         `I'm sorry to hear that.`,
-        [player => [Mood.sad, `I'm sorry to hear that.`], citizen => [Mood.sad, `Well, ain't much either you or me can do about it.`]],
+        [player => [Mood.sad, `I'm sorry to hear that.`], npc => [Mood.sad, `Well, ain't much either you or me can do about it.`]],
     ],
 ];
 

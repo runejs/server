@@ -16,6 +16,7 @@ const crowd = (seed: number, spawns: Record<string, string>, at = { x: 3222, y: 
         [3, -2],
         [-2, 4],
         [2, 4],
+        [0, -4],
     ];
     const npcs: Record<string, Npc> = {};
     let scene: Scene;
@@ -67,6 +68,7 @@ describe('people of the Ardougnes', () => {
         quiet: 'rs:mourner:371',
         civilian: 'rs:civilian:787',
         clerk: 'rs:clerk',
+        monk: 'rs:monk:281',
     });
 
     it('has a mourner outside the walls warn of the plague, and the head of them ask how one got in', async () => {
@@ -75,6 +77,12 @@ describe('people of the Ardougnes', () => {
         expect(warned).toContain('typical flu symptoms.');
         expect(await talkTo(npcs.head, ["So what's a mourner?"])).toContain("We're working for King Lathas of East Ardougne.");
         expect(await talkTo(npcs.byEdmonds)).toContain('Is it fancy dress?');
+    });
+
+    it("has Brother Omad's monk wish peace over his head", async () => {
+        const wished = jest.spyOn(npcs.monk, 'say');
+        await talkTo(npcs.monk, [], 10);
+        expect(wished.mock.calls).toEqual([['Peace brother']]);
     });
 
     it('has a sick mourner say nothing', async () => {

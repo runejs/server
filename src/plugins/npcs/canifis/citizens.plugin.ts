@@ -13,21 +13,21 @@ export const CANIFIS_CITIZENS = ['rs:man:1024', 'rs:man:1025', 'rs:man:1026', 'r
  * (Creature of Fenkenstrain).
  */
 const SNUBS: readonly DialogueTree[] = [
-    [citizen => [Mood.angry, `If I were as ugly as you I would not dare to show my face in public!`]],
-    [citizen => [Mood.angry, `Out of my way, punk.`]],
+    [npc => [Mood.angry, `If I were as ugly as you I would not dare to show my face in public!`]],
+    [npc => [Mood.angry, `Out of my way, punk.`]],
     [
-        citizen => [Mood.angry, `Hmm... you smell strange...`],
+        npc => [Mood.angry, `Hmm... you smell strange...`],
         player => [Mood.quiz, `Strange how?`],
-        citizen => [Mood.angry, `Like a human!`],
+        npc => [Mood.angry, `Like a human!`],
         player => [Mood.shock, `Oh! Er... I just ate one is why!`],
     ],
-    [citizen => [Mood.angry, `Leave me alone.`]],
-    [citizen => [Mood.angry, `Don't talk to me again if you value your life!`]],
-    [citizen => [Mood.angry, `Get lost!`]],
-    [citizen => [Mood.angry, `I don't have anything to give you so leave me alone, mendicant.`]],
-    [citizen => [Mood.angry, `Have you no manners?`]],
-    [citizen => [Mood.angry, `I don't have time for this right now.`]],
-    [citizen => [Mood.angry, `I have no interest in talking to a pathetic meat bag like yourself.`]],
+    [npc => [Mood.angry, `Leave me alone.`]],
+    [npc => [Mood.angry, `Don't talk to me again if you value your life!`]],
+    [npc => [Mood.angry, `Get lost!`]],
+    [npc => [Mood.angry, `I don't have anything to give you so leave me alone, mendicant.`]],
+    [npc => [Mood.angry, `Have you no manners?`]],
+    [npc => [Mood.angry, `I don't have time for this right now.`]],
+    [npc => [Mood.angry, `I have no interest in talking to a pathetic meat bag like yourself.`]],
 ];
 
 export default {
