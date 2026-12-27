@@ -72,7 +72,7 @@ const talkToGateKeeper = async ({ player, npc }: NpcInteractionAction): Promise<
         [
             player => [Mood.quiz, `What happened to the old man who used to be the doorman?`],
             keeper => [Mood.neutral, `You mean my father? He went into retirement, I've taken over the family business instead.`],
-            player => [Mood.confused, `Your father! But you don't look anything like him!`],
+            player => [Mood.shock, `Your father! But you don't look anything like him!`],
             keeper => [Mood.happy, `No, fortunately for me I inherited my good looks from my mother.`],
         ],
     );
