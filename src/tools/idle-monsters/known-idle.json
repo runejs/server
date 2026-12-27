@@ -1,0 +1,7 @@
+{
+    "Keeps to water (move_restrict blocked, Lost City 377), and the field is land": ["rs:duck", "rs:duck:45", "rs:duckling"],
+    "Never leaves its bridge (move_restrict nomove, Lost City 377)": ["rs:black_knight_titan"],
+    "Keeps indoors (move_restrict indoors, Lost City 289), and the field is out of doors": ["rs:borrokar", "rs:freidir", "rs:lanzig", "rs:penda", "rs:servant"],
+    "Walks up after a cast and casts no more until it is struck again (Lost City 377, druid.rs2 and chaos_druid.rs2)": ["rs:chaos_druid", "rs:druid"],
+    "Shoots only at who has struck it (the OSRS wiki; CB-7), and nobody strikes here": ["rs:abyssal_guardian"]
+}
