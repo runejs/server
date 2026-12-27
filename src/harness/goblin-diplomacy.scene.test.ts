@@ -320,9 +320,10 @@ describe('Goblin Diplomacy', () => {
         expect(said).toContain("I can make red, yellow and blue dyes. If you'd like some, just bring me the appropriate ingredients.");
         expect(said).toContain('Aggie produces a yellow bottle and hands it to you.');
         await hasStirred(2);
-        // With the player on her way to the cauldron: she goes round them
-        aggie.teleport(new Position(3087, 3260, 0));
+        // With the player on her way to the cauldron: she goes round them. There before her, or she strolls into the nook by the wall, whose
+        // one way out they then stand on
         await goTo({ x: 3086, y: 3259, level: 0 });
+        aggie.teleport(new Position(3087, 3260, 0));
         said = await useOnNpc('rs:woad_leaf', 'Aggie');
         expect(said).toContain('Aggie produces a blue bottle and hands it to you.');
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:blue_dye')]).toEqual([1, 1, 1]);
