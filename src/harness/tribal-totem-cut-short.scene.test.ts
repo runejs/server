@@ -95,7 +95,8 @@ describe('Tribal Totem, cut short', () => {
             finds(hero.player, 'foundTrap');
             await leavesAndComesBack();
             expect([hasFound(hero.player, 'openedLock'), hasFound(hero.player, 'foundTrap')]).toEqual([true, true]);
-            hero.player.getQuest(QUEST_ID).metadata = {};
+            const { metadata } = hero.player.getQuest(QUEST_ID);
+            Object.keys(metadata).forEach(key => delete metadata[key]);
         },
         PLAY,
     );
