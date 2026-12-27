@@ -5,10 +5,10 @@ import { plainTalk } from '../talk/plain-talk';
 import { oneOf } from './one-of';
 
 /**
- * Zanaris' chef and co-ordinator and its two talking beasts, to somebody who has not begun A Fairy Tale: OSRS's Transcript:Fairy chef,
+ * Zanaris' queen, chef and co-ordinator and its two talking beasts, to somebody who has not begun A Fairy Tale: OSRS's Transcript:Fairy Queen, Transcript:Fairy chef,
  * Transcript:Co-ordinator, Transcript:Cow and Transcript:Sheep (Zanaris).
  *
- * UNVERIFIED (MF-188): that OSRS's words are those of 2006, how often each comes, and the faces; and that
+ * UNVERIFIED (MF-188, MF-191): that OSRS's words are those of 2006, how often each comes, and the faces; and that
  * the cow never answers a poem: "sometimes" it does in OSRS, how often is not known. A film of 2006 of any of them would settle them.
  */
 const POEMS = [
@@ -46,6 +46,26 @@ export default {
         ]),
         plainTalk('rs:fairy_chef', [
             npc => [Mood.happy, `'Ello, sugar. I'm afraid I can't gossip right now, I've got a cake in the oven.`],
+        ]),
+        plainTalk('rs:fairy_queen', [
+            options => [
+                `How do crops and such survive down here?`,
+                [
+                    player => [Mood.quiz, `How do crops and such survive down here? Surely they need a bit of sunlight?`],
+                    npc => [
+                        Mood.neutral,
+                        `Clearly you come from a plane dependent on sunlight. Down here, the plants grow in the aura of faerie.`,
+                    ],
+                ],
+                `What's so good about this place?`,
+                [
+                    player => [Mood.quiz, `What's so good about this place?`],
+                    npc => [
+                        Mood.neutral,
+                        `Zanaris is a meeting point of cultures. Those from many worlds converge here to exchange knowledge and goods.`,
+                    ],
+                ],
+            ],
         ]),
         plainTalk('rs:co_ordinator', () =>
             oneOf<DialogueTree>([

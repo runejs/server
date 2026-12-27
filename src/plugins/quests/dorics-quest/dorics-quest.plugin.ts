@@ -140,7 +140,8 @@ const notStarted = (player: Player): DialogueTree => [
         `What do you make here?`,
         [
             player => [Mood.quiz, `What do you make here?`],
-            doric => [Mood.happy, `I make pickaxes. I am the best maker of pickaxes in the whole of Gielinor.`],
+            // UNVERIFIED (RW-1): "RuneScape", where Old School has "Gielinor": 2009scape puts its own server's name here. A film of 2006 would settle it
+            doric => [Mood.happy, `I make pickaxes. I am the best maker of pickaxes in the whole of RuneScape.`],
             player => [Mood.quiz, `Do you have any to sell?`],
             doric => [Mood.neutral, `Sorry, but I've got a running order with Nurmof.`],
             options => [

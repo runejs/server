@@ -35,14 +35,15 @@ const RECORDED: Ladder[] = [
     ladder(10226, [1932, 4378, 1], [1932, 4380, 2]),
     ladder(10228, [1961, 4391, 2], [1961, 4393, 3]),
     ladder(10230, [1911, 4367, 0], [2900, 4449, 0]),
+    // Capture 1856, ticks 3814 and 3821
+    ladder(10229, [2899, 4449, 0], [1912, 4367, 0]),
 ];
 
 /**
  * The other end of each, and the rooms to the east, which nobody recorded: two tiles beyond the partner going up and one going down,
  * as most of the recorded ones are, or the nearest tile to that one can stand on.
  *
- * UNVERIFIED (CW-73): these tiles, but for 10193's and 10229's, which are 2009scape's. A recording or a film of each climbed would
- * settle it.
+ * UNVERIFIED (CW-73): these tiles, of which 10193's is 2009scape's. A recording or a film of each climbed would settle it.
  */
 const BY_THE_RULE: Ladder[] = [
     ladder(10193, [1798, 4406, 3], [2545, 10143, 0]),
@@ -61,7 +62,6 @@ const BY_THE_RULE: Ladder[] = [
     ladder(10224, [1850, 4385, 1], [1850, 4388, 2]),
     ladder(10225, [1932, 4379, 2], [1932, 4377, 1]),
     ladder(10227, [1961, 4392, 3], [1960, 4391, 2]),
-    ladder(10229, [2899, 4449, 0], [1912, 4367, 0]),
 ];
 
 export const LADDERS: readonly Ladder[] = [...RECORDED, ...BY_THE_RULE];
