@@ -57,7 +57,7 @@ const lilly = (shop: DialogueTree, _player: Player, npc: Npc): DialogueTree => [
 
 // Transcript:Garden supplier (rev 14326530)
 const gardenSupplier = (shop: DialogueTree): DialogueTree => [
-    keeper => [Mood.quiz, `Do you want to buy some garden plants?`],
+    keeper => [Mood.happy, `Do you want to buy some garden plants?`],
     (options, tag_buy) => [
         `Yes please!`,
         [player => [Mood.neutral, `Yes please!`], ...shop],

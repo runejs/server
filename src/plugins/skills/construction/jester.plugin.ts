@@ -183,7 +183,7 @@ const enough = async (player: Player, home: Home, show: Show): Promise<void> => 
     let yes = false;
     await dialogue(
         [player, { npc: jester, key: 'jester' }],
-        [jester => [Mood.neutral, 'Have you had enough fun for now?'], options => ['Yes', [execute(() => (yes = true))], 'No', []]],
+        [jester => [Mood.quiz, 'Have you had enough fun for now?'], options => ['Yes', [execute(() => (yes = true))], 'No', []]],
     );
     if (yes && shows.get(home) === show) {
         endGame(home, 'jester');

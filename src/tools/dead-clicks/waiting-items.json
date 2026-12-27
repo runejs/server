@@ -19,11 +19,13 @@
         "rs:short_green_guy:9510 empty",
         "rs:wizard_blizzard:9508 empty"
     ],
+    "A snake charm played for nobody: no recording and no page says what comes of it (PP-20)": ["rs:snake_charm play"],
     "Castle Wars, which is not built": ["rs:barricade set-up"],
     "Chompy birds and the quests of the ogres, which are not built": [
         "rs:balloon_toad release",
         "rs:balloon_toad release-all",
-        "rs:comp_ogre_bow check-kills"
+        "rs:comp_ogre_bow check-kills",
+        "rs:ogre_bow check-kills"
     ],
     "Their own quests, which are not built": [
         "rs:blue_monkey talk-to",

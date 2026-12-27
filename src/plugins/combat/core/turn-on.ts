@@ -17,6 +17,11 @@ export interface TurnOnOptions {
      * its spawn's (a cast member who wanders nowhere would otherwise let go two tiles away). 16 when unset.
      */
     leash?: number;
+    /**
+     * Whether it fights the player beside whoever else does, single-way ground or not, and they may strike another meanwhile: the
+     * mummy and the scarabs somebody wakes in Pyramid Plunder.
+     */
+    besideOthers?: boolean;
 }
 
 /**
@@ -42,6 +47,7 @@ export const turnOn = (npc: Npc, player: Player, options: TurnOnOptions = {}): b
     }
     npc.haltRandomMovement();
     combatStateOf(npc).leash = { x: npc.position.x, y: npc.position.y, range: options.leash ?? TURN_LEASH };
+    combatStateOf(npc).besideOthers = options.besideOthers;
     startCombat(npc, player, npcStrategy(npc));
     return true;
 };
@@ -54,6 +60,7 @@ export const standDown = (npc: Npc, player: Player, options: { as?: string } = {
     callOffFight(npc, player);
     const state = combatStateOf(npc);
     delete state.leash;
+    delete state.besideOthers;
     if (options.as) {
         npc.changeType(options.as);
     }

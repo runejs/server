@@ -359,7 +359,7 @@ const useBankBoothAction: objectInteractionActionHandler = async details => {
 };
 
 /** Talk-to on a banker: the same welcome, from the banker. */
-const talkToBanker = async ({ player, npc }: { player: Player; npc: Npc }): Promise<void> => {
+export const talkToBanker = async ({ player, npc }: { player: Player; npc: Npc }): Promise<void> => {
     const choice = await bankerTalk(player, { npc, key: 'banker' });
     if (choice === 'bank') {
         openBankInterface({ player } as Parameters<typeof openBankInterface>[0]);
@@ -373,7 +373,8 @@ export const ACROSS_THE_BOOTH = 2;
 
 /**
  * Every Banker the cache gives Talk-to, by id, and the Gnome banker (166), whom Lost City 377 files with them
- * (category bank_teller, banker.rs2's talk_to_banker).
+ * (category bank_teller, banker.rs2's talk_to_banker); and Nardah's, whom it has not, with the same welcome (OSRS's
+ * Transcript:Nardah Banker).
  */
 const BANKERS = [
     'rs:gnome_banker',
@@ -395,6 +396,7 @@ const BANKERS = [
     'rs:banker:2570',
     'rs:banker:3198',
     'rs:banker:3199',
+    'rs:nardah_banker',
 ];
 
 export default {

@@ -58,7 +58,7 @@ const retaliate: combatHitActionHandler = ({ hit, source, target }) => {
     if (lacksWeapon(player, source)) {
         return;
     }
-    if (attackRefused(player, source, isAutocasting(player) ? 'magic' : 'other', true)) {
+    if (attackRefused(player, source, isAutocasting(player) ? 'magic' : 'other', 'unasked')) {
         return;
     }
     // The flinch: a player hit while their timer is up swings back after half their weapon's rate

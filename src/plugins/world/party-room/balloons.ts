@@ -38,6 +38,8 @@ const ROOM = { from: { x: 2729, y: 3460 }, to: { x: 2746, y: 3476 } };
 /** What the map has for a tile under a roof. */
 const ROOFED = 0x4;
 
+const isInRoom = ({ x, y }: Position): boolean => x >= ROOM.from.x && x < ROOM.to.x && y >= ROOM.from.y && y < ROOM.to.y;
+
 const isFree = (instance: WorldInstance, at: Position): boolean =>
     ((activeWorld.chunkManager.getTile(at)?.settings ?? 0) & ROOFED) !== 0 &&
     canStandAt(instance, at) &&
@@ -55,22 +57,30 @@ const comesDown = async (instance: WorldInstance, balloon: LandscapeObject): Pro
 const isThere = (instance: WorldInstance, balloon: LandscapeObject): boolean =>
     instance.getTileModifications(new Position(balloon.x, balloon.y, balloon.level)).mods.spawnedObjects.includes(balloon);
 
+/** One of any colour onto a tile under a roof, here or at another party: false when the tile isn't free, and none comes. */
+export const balloonComesDown = (instance: WorldInstance, at: Position): boolean => {
+    if (!isFree(instance, at)) {
+        return false;
+    }
+    const { x, y, level } = at;
+    const objectId = KINDS[randomBetween(0, KINDS.length - 1)];
+    void comesDown(instance, { objectId, x, y, level, type: CENTREPIECE, orientation: randomBetween(0, 3) });
+    return true;
+};
+
 /** All of them, a few each tick, on free tiles under the room's roof. */
 export const dropBalloons = async (instance: WorldInstance): Promise<void> => {
     for (let down = 0; down < BALLOONS; await activeWorld.ticks(1)) {
         for (let tries = 0; tries < TRIES_A_TICK; tries++) {
             const at = new Position(randomBetween(ROOM.from.x, ROOM.to.x - 1), randomBetween(ROOM.from.y, ROOM.to.y - 1), 0);
-            if (isFree(instance, at)) {
-                const { x, y, level } = at;
-                const objectId = KINDS[randomBetween(0, KINDS.length - 1)];
-                void comesDown(instance, { objectId, x, y, level, type: CENTREPIECE, orientation: randomBetween(0, 3) });
+            if (balloonComesDown(instance, at)) {
                 down++;
             }
         }
     }
 };
 
-/** What a burst balloon gives whoever burst it, if anything: whether it gave. */
+/** What a balloon burst in the Party Room gives whoever burst it, if anything: whether it gave. One of any other party has nothing in it. */
 export type Gives = (player: Player, at: Position) => boolean;
 
 /** Onto it, a stamp, and it is gone. */
@@ -95,7 +105,7 @@ export const burstsBalloon =
         const burst = { ...balloon, objectId: balloon.objectId + TO_BURST };
         instance.despawnGameObject(balloon);
         instance.spawnGameObject(burst);
-        const lies = gives(player, at) ? BURST_LIES_FOR : 1;
+        const lies = isInRoom(at) && gives(player, at) ? BURST_LIES_FOR : 1;
         await activeWorld.ticks(lies);
         instance.despawnGameObject(burst);
     };

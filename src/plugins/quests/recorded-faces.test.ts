@@ -1,11 +1,13 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import * as elsewhere from '../recorded-faces.json';
 import { MESANIM_EMOTES } from './mesanim';
-import * as recorded from './recorded-faces.json';
+import * as quests from './recorded-faces.json';
 
 /**
- * Every line of the quests whose face an OSRS recording proves, by its file: the mood, and the recording and tick it was seen at
- * (wt/quests-tools/faces-in-source.py, from 25,305 spoken boxes of 562 recordings, 26 December 2026). 46 of them were wrong until then, and
+ * Every line whose face an OSRS recording proves, of the quests and of everybody else, by its file: the mood, and the recording and tick it was seen at
+ * (wt/cutscenes-tools/faces, from 26,881 spoken boxes of 562 recordings, 27 December 2026: each face with the words put into the same box, as two
+ * boxes may come in one tick). Over a hundred of them were wrong until then, and
  * nothing could tell. Lines that are not here have no proof of their face. A line that is said otherwise, or not at all any more, comes off
  * the list when the script is run again; a film of 2006 or 2007 that shows another face goes before a recording, and its line off the list.
  */
@@ -26,13 +28,19 @@ const plain = (quoted: string): string =>
 const emoteOf = (mood: string): string => (mood === 'none' ? 'NONE' : MESANIM_EMOTES[mood as keyof typeof MESANIM_EMOTES]);
 
 const facesIn = (file: string): { line: string; mood: string }[] =>
-    [...readFileSync(join(__dirname, file), 'utf8').matchAll(LINE)].map(([, who, mood, none, words]) => ({
+    [...readFileSync(join(__dirname, '..', file), 'utf8').matchAll(LINE)].map(([, who, mood, none, words]) => ({
         line: `${who === 'player' ? 'player' : 'npc'}: ${plain(words)}`,
         mood: none ? 'none' : mood,
     }));
 
-describe('the faces of the quests', () => {
-    it.each(Object.entries(recorded).filter(([file]) => file !== 'default'))('%s: as recorded', (file, proofs) => {
+/** By their file under `src/plugins`. */
+const PROVEN = [
+    ...Object.entries(quests).map(([file, proofs]) => [`quests/${file}`, proofs] as const),
+    ...Object.entries(elsewhere),
+].filter(([file]) => file.endsWith('.ts'));
+
+describe('the faces of whoever speaks', () => {
+    it.each(PROVEN)('%s: as recorded', (file, proofs) => {
         const faces = facesIn(file);
         const faults = Object.entries(proofs as unknown as Record<string, Proof>).flatMap(([line, [mood, where]]) => {
             const ours = faces.filter(face => face.line === line);

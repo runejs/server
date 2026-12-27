@@ -1,5 +1,6 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { PlayerQuest, QuestCompletion, QuestJournalHandler, QuestKey, QuestVarps } from '@engine/config/quest-config';
+import type { Player } from '@engine/world/actor/player/player';
 
 /**
  * The quest points a player has earned: one entry per completed quest, worth what its definition says. Quests the
@@ -48,8 +49,10 @@ export const journalEntryFor = (journal: QuestJournalHandler, progress: QuestKey
  * "The" of its own ("the Knight's Sword Quest"), as salmoneus.net's scroll screenshots of 2006-07 show every
  * free-to-play quest's but Doric's Quest and Black Knights' Fortress, which give their own.
  */
-export const questScrollTitle = (quest: Pick<Quest, 'name' | 'onComplete'>): string =>
-    quest.onComplete.questCompleteWidget?.title ?? `You have completed the ${quest.name.replace(/^The /, '')} Quest!`;
+export const questScrollTitle = (quest: Pick<Quest, 'name' | 'onComplete'>, player: Player): string => {
+    const title = quest.onComplete.questCompleteWidget?.title ?? `You have completed the ${quest.name.replace(/^The /, '')} Quest!`;
+    return typeof title === 'function' ? title(player) : title;
+};
 
 /** The scroll's points line: "1 Quest Point", "3 Quest Points". */
 export const questScrollPoints = (quest: Pick<Quest, 'points' | 'onComplete'>): string =>

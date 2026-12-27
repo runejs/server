@@ -192,11 +192,20 @@ describe('the Party Room', () => {
         // One who bursts them all finds what the other gave
         for (let burst = 0; burst < 90 && partyChest().count > 0; burst++) {
             const { x: atX, y: atY } = q.me().position;
-            const [next] = balloons().sort((a, b) => Math.hypot(a.x - atX, a.y - atY) - Math.hypot(b.x - atX, b.y - atY));
-            if (!next) {
+            const nearest = balloons().sort((a, b) => Math.hypot(a.x - atX, a.y - atY) - Math.hypot(b.x - atX, b.y - atY));
+            if (!nearest.length) {
                 break;
             }
-            await q.clicks(next.objectId, next, 'Burst');
+            // One may lie hidden behind others from every side: then the next
+            for (const next of nearest.slice(0, 4)) {
+                const isClicked = await q.clicks(next.objectId, next, 'Burst').then(
+                    () => true,
+                    () => false,
+                );
+                if (isClicked) {
+                    break;
+                }
+            }
             await comesDown(4);
             const lying = (await player.look(1)).groundItems.find(({ id }) => id === gameId('rs:bronze_sword'));
             if (lying) {
@@ -208,7 +217,9 @@ describe('the Party Room', () => {
         expect(found).toBeGreaterThan(0);
         expect(found + partyChest().count).toBe(8);
         await comesDown(480);
-        expect(ever.size).toBe(200);
+        // Four tries a tick until there are 200, as in Lost City 377: the last tick may bring up to three more
+        expect(ever.size).toBeGreaterThanOrEqual(200);
+        expect(ever.size).toBeLessThanOrEqual(203);
         expect(balloons()).toHaveLength(0);
     }, 600_000);
 

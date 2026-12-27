@@ -80,7 +80,7 @@ const eldest: npcInteractionActionHandler = async ({ player, npc }) => {
         if (!hasRoomForSkillcape(player)) {
             await dialogue(participants, [
                 crafter => [
-                    Mood.happy,
+                    Mood.sad,
                     `Unfortunately all Skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.`,
                 ],
             ]);

@@ -280,7 +280,7 @@ describe('a random event', () => {
 
         // He cannot be fought, by hand or by striking back
         const dwarf = visitor('rs:drunken_dwarf')!;
-        expect(attackRefused(me(), dwarf, 'other', true)).toBe(true);
+        expect(attackRefused(me(), dwarf, 'other', 'unasked')).toBe(true);
         expect(combatStateOf(me()).target).toBeNull();
 
         me().teleport(new Position(FIELD.x, FIELD.y - 80, 0));
