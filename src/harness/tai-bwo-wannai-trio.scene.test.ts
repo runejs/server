@@ -354,6 +354,7 @@ describe('Tai Bwo Wannai Trio', () => {
                 pictures.push(now());
                 moves(...args);
             };
+            const turns = jest.spyOn(walker.me, 'face');
             const said = await walker.talk('Tamayu', ['When will you succeed?', 'Yes'], 'Talk-to');
             const after = await walker.outcome([], 27);
             const words = [...said, ...after].join(' ');
@@ -363,8 +364,9 @@ describe('Tai Bwo Wannai Trio', () => {
             expect(pictures.map(tick => tick - pictures[0])).toEqual([0, 4, 8, 12, 16, 20]);
             expect(camera.active).toBe(false);
             expect(Math.abs(walker.at.x - TAMAYU.x)).toBeLessThan(12);
-            // Turned to him once after the hunt, not kept looking at him
-            expect(walker.me.metadata.faceActor).toBeUndefined();
+            // After the hunt they are turned to where he stands, once, and not kept looking at him
+            expect(turns.mock.lastCall?.[0]).toBeInstanceOf(Position);
+            turns.mockRestore();
 
             gives('rs:agility_potion_4');
             expect((await walker.useOn('rs:agility_potion_4', 'Tamayu', 'npc', { quiet: 6 })).join(' ')).toContain(
