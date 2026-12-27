@@ -47,7 +47,6 @@ describe('The Grand Tree, cut short', () => {
     const WITH_ERRDO = new Position(2465, 3500, 3);
     const WITH_ANITA = new Position(2390, 3514, 1);
     const AT_SHIPYARD = new Position(2944, 3041, 0);
-    const IN_OFFICE = new Position(2955, 3026, 0);
     const ON_DOCKS = new Position(2998, 3043, 0);
     const BEFORE_GATE = new Position(2461, 3381, 0);
     const ON_TOWER = new Position(2486, 3465, 2);
@@ -134,7 +133,7 @@ describe('The Grand Tree, cut short', () => {
         scene.placePlayer({ at, skills: { attack: 90, strength: 90, defence: 90, hitpoints: 90 } });
         scene.placeSecondPlayer({
             at,
-            skills: { hitpoints: 99, defence: 99, attack: 99, strength: 99, agility: 30 },
+            skills: { hitpoints: 99, defence: 99, attack: 99, strength: 99, agility: 30, magic: 25 },
             settings: { autoRetaliateEnabled: false },
         });
         const begun = await scene.begin();
@@ -306,9 +305,9 @@ describe('The Grand Tree, cut short', () => {
             const lies = (await hero.channel.look(8)).groundItems.find(({ id }) => id === gameId(ORDER))!;
             await hero.channel.click(lies.ref, 'Take');
             await until(() => held(ORDER) === 1);
-            // Lost, and asked for again
+            // Lost, and asked for again: of the one on the docks, as he in the office is dead
             carries();
-            await talksTo('Foreman', IN_OFFICE, 'give this order to Glough.', [
+            await talksTo('Foreman', ON_DOCKS, 'give this order to Glough.', [
                 'Sadly his wife is no longer with us!',
                 'He loves worm holes.',
                 'Anita.',
