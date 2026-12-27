@@ -1,12 +1,14 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
 import { fremennikName } from '@plugins/quests/the-fremennik-trials/stages';
+import { prospect } from '@plugins/skills/mining/prospecting.plugin';
+import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
 import { payCoins } from '@plugins/travel/fare';
 import { openShopOf } from '../shops/shops.plugin';
 import { type TalkHook, plainTalk } from '../talk/plain-talk';
@@ -52,6 +54,28 @@ const atWork = (worker: string, talk: DialogueTree | ((player: Player) => Dialog
         await dialogue([player, { npc, key: 'npc', minds: 'no' }], typeof talk === 'function' ? talk(player) : talk);
     },
 });
+/** A keeper of a shop with a stall before it, who calls the guards on whoever has robbed that. */
+const keepsShop = (keeper: string, greets: (player: Player) => DialogueTree): TalkHook => ({
+    ...plainTalk(keeper, []),
+    handler: async ({ player, npc }) => {
+        if (await stallOwnerCatchesThief(player, npc)) {
+            return;
+        }
+        if (await dialogue([player, { npc, key: 'npc' }], greets(player))) {
+            openShopOf(player, npc);
+        }
+    },
+});
+/** What the two at work in the wood and by the rocks have in hand already, which is nobody else's: Lost City 289. */
+const isTaken = (objectIds: string, options: string, line: string): PluginHook => ({
+    type: 'object_interaction',
+    objectIds,
+    options,
+    walkTo: true,
+    first: true,
+    handler: ({ player }) => player.sendMessage(line),
+});
+const COAL_ROCK = 2096;
 const worksHere = (work: string): DialogueTree => [
     npc => [OF_A_STRANGER, `Hello.`],
     player => [Mood.happy, `Good day. What are you doing?`],
@@ -199,6 +223,25 @@ export default {
         ]),
         atWork('rs:lumberjack_leif', worksHere(`I'm cutting down maple trees for their wood. It's a living.`)),
         atWork('rs:miner_magnus', worksHere(`I'm mining coal. It's pretty tough going.`)),
+        isTaken('rs:object/4674', 'chop down', 'Lumberjack Leif is already chopping that down.'),
+        isTaken('rs:object/4676', 'mine', 'Miner Magnus is already mining that.'),
+        {
+            type: 'object_interaction',
+            objectIds: 'rs:object/4676',
+            options: 'prospect',
+            walkTo: true,
+            handler: action => prospect({ ...action, object: { ...action.object, objectId: COAL_ROCK } }),
+        },
+        {
+            type: 'object_interaction',
+            objectIds: 'rs:object/2995',
+            options: 'open',
+            walkTo: true,
+            handler: ({ player }) => {
+                player.sendMessage('The chest is locked.');
+                player.playSound('rs:sound/locked');
+            },
+        },
         atWork('rs:fisherman_frodi', [
             npc => [OF_A_STRANGER, `Hello.`],
             player => [Mood.happy, `Good day. What are you doing?`],
@@ -217,29 +260,19 @@ export default {
                 [player => [Mood.happy, `Nothing, thanks.`]],
             ],
         ]),
-        plainTalk(
-            'rs:greengrocer:1394',
-            player => [npc => [Mood.neutral, `Welcome, ${sirOrMadam(player)}. I sell only the finest and freshest vegetables!`]],
-            ({ player, npc }) => openShopOf(player, npc),
-        ),
-        plainTalk(
-            'rs:greengrocer',
-            player => [npc => [Mood.neutral, `Hello ${fremennikName(player)}. You've come to the right place for yer greens!`]],
-            ({ player, npc }) => openShopOf(player, npc),
-        ),
-        plainTalk(
-            'rs:fishmonger:1393',
-            player => [
-                npc => [Mood.neutral, `Greetings, ${sirOrMadam(player)}. Get your fresh fish here!`],
-                npc => [Mood.shifty, `I've heard that the Etceterian fish is stored in a cow shed.`],
-            ],
-            ({ player, npc }) => openShopOf(player, npc),
-        ),
-        plainTalk(
-            'rs:fishmonger',
-            player => [npc => [Mood.neutral, `Welcome ${fremennikName(player)}. My fish is fresher than any in Miscellania!`]],
-            ({ player, npc }) => openShopOf(player, npc),
-        ),
+        keepsShop('rs:greengrocer:1394', player => [
+            npc => [Mood.neutral, `Welcome, ${sirOrMadam(player)}. I sell only the finest and freshest vegetables!`],
+        ]),
+        keepsShop('rs:greengrocer', player => [
+            npc => [Mood.neutral, `Hello ${fremennikName(player)}. You've come to the right place for yer greens!`],
+        ]),
+        keepsShop('rs:fishmonger:1393', player => [
+            npc => [Mood.neutral, `Greetings, ${sirOrMadam(player)}. Get your fresh fish here!`],
+            npc => [Mood.shifty, `I've heard that the Etceterian fish is stored in a cow shed.`],
+        ]),
+        keepsShop('rs:fishmonger', player => [
+            npc => [Mood.neutral, `Welcome ${fremennikName(player)}. My fish is fresher than any in Miscellania!`],
+        ]),
         // The castles. Behind the throne room's door nobody gets yet, and so to none of the three there
         plainTalk(DOOR_GUARD, halts),
         { type: 'object_interaction', objectIds: THRONE_ROOM_DOOR, options: 'open', walkTo: true, handler: opensThroneRoom },

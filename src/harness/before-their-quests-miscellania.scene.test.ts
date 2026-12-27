@@ -112,6 +112,31 @@ describe('the two islands to a new Fremennik', () => {
     );
 
     it(
+        'has its stalls robbed, a chest locked, and the tree and the rock that are in hand left alone',
+        async () => {
+            const { thieving } = self().skills;
+            self().skills.setExp('thieving', self().skills.getExpForLevel(99));
+            await put(2517, 3863);
+            const before = thieving.exp;
+            await walker.use('Veg stall', 'Steal-from', { near: { x: 2517, y: 3862 } });
+            expect(walker.chat.join(' ')).toContain('from the vegetable stall.');
+            expect(thieving.exp - before).toBeCloseTo(10);
+            const from = walker.chat.length;
+            await put(2620, 3895);
+            await walker.use('Closed chest', 'Open', { near: { x: 2621, y: 3896 } });
+            await put(2550, 3866);
+            await walker.use('Maple tree', 'Chop down', { near: { x: 2550, y: 3867 } });
+            await put(2526, 3891);
+            await walker.use('Rocks', 'Mine', { near: { x: 2526, y: 3892 } });
+            const said = walker.chat.slice(from).join(' ');
+            expect(said).toContain('The chest is locked.');
+            expect(said).toContain('Lumberjack Leif is already chopping that down.');
+            expect(said).toContain('Miner Magnus is already mining that.');
+        },
+        PLAY,
+    );
+
+    it(
         'gives what is caught there to Fisherman Frodi',
         async () => {
             self().giveItem('rs:lobster_pot');
