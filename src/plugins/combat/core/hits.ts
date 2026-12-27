@@ -10,6 +10,7 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
 import { blockAnimationFor } from './attack-styles';
 import {
+    beatenBy,
     combatStateOf,
     forgetDamage,
     hitpointsOf,
@@ -296,7 +297,8 @@ const spared = async (target: Actor, source: Actor | null): Promise<boolean> => 
         return false;
     }
     const npc = target;
-    const killer = source && isPlayer(source) ? source : null;
+    const beater = beatenBy(npc, source);
+    const killer = beater && isPlayer(beater) ? beater : null;
     const requirement = npcDetailsOf(npc)?.combat?.deathRequires;
     if (requirement && !(killer && wieldsRequiredWeapon(killer, requirement))) {
         setHitpoints(npc, maxHitpointsOf(npc));
@@ -306,7 +308,7 @@ const spared = async (target: Actor, source: Actor | null): Promise<boolean> => 
         return true;
     }
     let spare = false;
-    const action: NpcDefeatAction = { npc, killer: source, spare: () => (spare = true) };
+    const action: NpcDefeatAction = { npc, killer: beater, spare: () => (spare = true) };
     await npc.actionPipeline.call('npc_defeat', action);
     return spare;
 };

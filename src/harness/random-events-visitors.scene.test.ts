@@ -2,7 +2,7 @@ import { gameId } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { bringEvent, eventOver, eventWith } from '@plugins/random-events/core/events';
 import { LANDINGS } from '@plugins/random-events/core/thrown';
@@ -277,5 +277,19 @@ describe('a random event that wants a word', () => {
         expect(Math.max(...seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage)))).toBeLessThanOrEqual(5);
         me().teleport(new Position(FIELD.x + 40, FIELD.y, 0));
         await until(() => visitors().length === 0, 20);
+    }, 120_000);
+
+    it('is an evil chicken with nothing more to say to one it has killed, who is back beside it', async () => {
+        bringEvent(me(), 'evil chicken');
+        await until(() => visitors().length === 1, 3);
+        const [chicken] = visitors();
+        await until(() => combatStateOf(chicken).target === me(), 14);
+        dealDamage(me(), { damage: 99 });
+        // The one who died comes back where they had stood, in Lumbridge
+        const died = await until(() => hitpointsOf(me()) === 0, 3);
+        died.push(...(await until(() => hitpointsOf(me()) === 99, 20)));
+        expect(said(died)).toContain('Oh dear, you are dead!');
+        expect(me().position.distanceBetween(chicken.position)).toBeLessThanOrEqual(3);
+        expect(lines((await time.advance(24)).observations)).toEqual([]);
     }, 120_000);
 });

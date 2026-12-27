@@ -70,6 +70,8 @@ const office = addRoom({
     key: KEY,
     lands: new Position(2338, 4747, 0),
     bounds: { x: 2338, y: 4747, w: 1, h: 1, level: 0 },
+    // Every tab is there on the film of 8 June 2007 (BX_WYBKR-MU). Lost City shuts them
+    shuts: [],
     plays: async stay => {
         const { player } = stay;
         player.sendMessage(FAULT);
