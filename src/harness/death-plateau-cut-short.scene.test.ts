@@ -41,6 +41,7 @@ describe('Death Plateau, cut short', () => {
     const BY_STONES = new Position(2893, 3563, 0);
     const BY_SIGN = new Position(2840, 3594, 0);
     const STAKE = 40;
+    const PACK_TAB = 3;
     const THROWS_FIRST = 'Harold rolls...';
 
     let scene: Scene;
@@ -161,9 +162,11 @@ describe('Death Plateau, cut short', () => {
     it(
         'pays by the dice, sober, and no coin comes or goes between the two of them',
         async () => {
-            await atHisTable({ haroldsMoney: 1000 });
+            // Enough on either side for a long run of luck
+            await atHisTable({ haroldsMoney: 5000 });
+            carries([COINS, 5000]);
             const outcomes = new Set<string>();
-            for (let game = 0; game < 12 && outcomes.size < 2; game++) {
+            for (let game = 0; game < 60 && outcomes.size < 2; game++) {
                 const before = held(COINS);
                 await sitsDown();
                 await until(async () => (await line()) === 'Your roll...');
@@ -174,7 +177,7 @@ describe('Death Plateau, cut short', () => {
                 await until(async () => (await new Conversation(hero.channel, time).text()).length > 0);
                 await new Conversation(hero.channel, time).through([]);
                 expect(held(COINS) - before).toBe(verdict === 'You win!' ? STAKE : -STAKE);
-                expect(held(COINS) + haroldsMoney(hero.player)).toBe(1200);
+                expect(held(COINS) + haroldsMoney(hero.player)).toBe(10_000);
                 outcomes.add(verdict);
             }
             expect([...outcomes].sort()).toEqual(['You lose!', 'You win!']);
@@ -222,6 +225,8 @@ describe('Death Plateau, cut short', () => {
             const balls = Object.keys(ORDER);
             const stones = Object.values(ORDER);
             const lays = async (key: string, [x, y]: [number, number]): Promise<void> => {
+                await hero.channel.openTab(PACK_TAB);
+                await time.advance(1);
                 await hero.channel.click(`item:${hero.player.inventory.findIndex(gameId(key))}`, 'Use');
                 const { ref } = (await hero.channel.look(6)).entities.find(
                     ({ type, at, name }) => type === 'object' && name === 'Stone Mechanism' && at.x === x && at.y === y,
