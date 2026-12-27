@@ -72,7 +72,7 @@ describe('people outside the towns whose quests are still to come', () => {
     );
 
     const ENDS_WITH: [string, string[], string][] = [
-        ['rs:denulth', ['What is this place?', 'Do you have any quests for me?'], 'Do you know of such a path?'],
+        ['rs:denulth', ['What is this place?', 'Do you have any quests for me?', 'No, sorry.', `You can't, thanks.`], `You can't, thanks.`],
         ['rs:denulth', [`You can't, thanks.`], `You can't, thanks.`],
         [
             'rs:eohric',
