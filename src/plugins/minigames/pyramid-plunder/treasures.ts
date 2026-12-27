@@ -52,7 +52,8 @@ export class TombsTreasures {
  * Each urn is a draw of its own. The fifth and seventh chambers had the same shares, two steps apart in what they are shares of, and so had the sixth and the
  * eighth: 341 urns and 298.
  *
- * UNVERIFIED (PP-16): the first four chambers, where nobody recorded an urn, which go on downwards by the same step.
+ * UNVERIFIED (PP-16): the shares themselves, which rest on the worlds of a League and on no page, though the League left the odds of urns, doors and traps as they
+ * are; and the first four chambers, where nobody recorded an urn, which go on downwards by the same step. Counts of 2006-07 would settle both.
  */
 const URN_SHARES = { odd: [57, 153, 92, 19, 17, 3], even: [93, 144, 42, 8, 11] };
 
