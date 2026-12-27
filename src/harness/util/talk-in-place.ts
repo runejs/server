@@ -1,8 +1,12 @@
 import { findNpc } from '@engine/config/config-handler';
+import { IN_COMBAT_TICKS } from '@plugins/combat/core/combat-state';
 import type { Scene } from '../scene';
 import type { Lockstep } from '../time';
 import { standBeside } from './stand-beside';
 import type { Walker } from './walker/walker';
+
+const CLEARED = 30;
+const far = (a: { x: number; y: number }, b: { x: number; y: number }): number => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** Speaking to somebody where the server has put them, in a world with everybody in it. */
 export const talkInPlace = (scene: Scene, time: Lockstep, walker: Walker) => {
@@ -18,6 +22,16 @@ export const talkInPlace = (scene: Scene, time: Lockstep, walker: Walker) => {
     };
     return {
         goTo,
+        /** Beside that one with nobody else about: a blow from anyone ends a talk, and where one fights one at a time the first to strike has the player. */
+        aloneWith: async (key: string): Promise<void> => {
+            await goTo(key);
+            const { me } = walker;
+            const one = scene.world.npcList.find(each => each?.exists && each.key === key);
+            scene.world.npcList
+                .filter(npc => npc?.exists && npc !== one && far(npc.position, me.position) < CLEARED)
+                .forEach(npc => npc!.despawn());
+            await time.advance(IN_COMBAT_TICKS + 2);
+        },
         talk: async (key: string, choices: string[] = []): Promise<string[]> => walker.talk(await goTo(key), choices),
         /** What the chatbox says of somebody who will not talk. */
         refusal: async (key: string): Promise<string[]> => {

@@ -103,11 +103,11 @@ describe('the rest of the people whose quests are still to come', () => {
     describe('Mosol Rei, to somebody who has brewed the Jungle Potion', () => {
         const UNDEAD = ['rs:undead_one', 'rs:undead_one:503', 'rs:undead_one:504', 'rs:undead_one:505'];
 
-        beforeAll(() => {
+        beforeAll(async () => {
             walker.me.setQuestProgress(JUNGLE_POTION, 'complete');
-            // Those who are about him anyway would strike the player, and a blow ends a talk
-            scene.world.npcList.filter(npc => npc?.exists && UNDEAD.includes(npc.key)).forEach(npc => npc!.despawn());
-        });
+            // The undead, the jungle spiders and a jogre about him would all go for the player
+            await people.aloneWith('rs:mosol_rei');
+        }, PLAY);
 
         it.each([
             [

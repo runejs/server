@@ -1,7 +1,9 @@
 import { findItem } from '@engine/config/config-handler';
+import { isNpc } from '@engine/world/actor/util';
 import { reachesObject } from '@engine/world/map/reach';
 import { tileFlagsIn } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
+import { underAttackBy } from '@plugins/combat/core/combat-state';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { EntityView, Look, PlayerChannel, WidgetView } from '../../player';
 import type { Scene } from '../../scene';
@@ -434,6 +436,12 @@ export class Walker {
         return said;
     }
 
+    /** Who has struck the player of late: a blow ends a talk, which else looks like one that was never written on. */
+    private struckBy(): string {
+        const strikers = underAttackBy(this.me).map(each => (isNpc(each) ? each.key : 'a player'));
+        return strikers.length ? `; the player is under attack by ${strikers.join(', ')}` : '';
+    }
+
     /** Talks to somebody, going after them when they have strayed behind a wall; the choices are all to be offered. */
     public async talk(who: What, choices: string[] = [], option = 'Talk-to'): Promise<string[]> {
         const left = [...choices];
@@ -449,7 +457,7 @@ export class Walker {
                 if (await this.isTalking()) {
                     const said = [...(await this.converse(left)), ...(await this.outcome(left, 2))];
                     if (left.length) {
-                        throw new Error(`${who} never offered "${left.join('", "')}", but said ${said.join(' / ')}`);
+                        throw new Error(`${who} never offered "${left.join('", "')}", but said ${said.join(' / ')}${this.struckBy()}`);
                     }
                     return said;
                 }

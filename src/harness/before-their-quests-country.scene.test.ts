@@ -1,4 +1,4 @@
-import { IN_COMBAT_TICKS, combatStateOf } from '@plugins/combat/core/combat-state';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -130,15 +130,7 @@ describe('people outside the towns whose quests are still to come', () => {
         '%s goes for whoever dares him',
         async (key, choices) => {
             const { me } = walker;
-            // Out of the towns one fights one at a time: whoever else would go for the player there has them first
-            await people.goTo(key);
-            const one = scene.world.npcList.find(npc => npc?.exists && npc.key === key)!;
-            scene.world.npcList
-                .filter(
-                    npc => npc?.exists && npc !== one && Math.hypot(npc.position.x - me.position.x, npc.position.y - me.position.y) < 30,
-                )
-                .forEach(npc => npc!.despawn());
-            await walker.step(IN_COMBAT_TICKS + 2);
+            await people.aloneWith(key);
             await people.talk(key, choices);
             expect(scene.world.npcList.some(npc => npc?.key === key && combatStateOf(npc).target === me)).toBe(true);
         },
