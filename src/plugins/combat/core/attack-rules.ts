@@ -20,8 +20,9 @@ export type AttackRule = (player: Player, target: Actor, means: AttackMeans, mom
 
 export interface AttackRuleOptions {
     /**
-     * Asked before every swing too, not only as the fight begins: for a rule on what the player wears, who may change it in the middle of the
-     * fight. A swing it refuses ends the fight. Lost City 377 asks all of its rules so (npc_is_attackable).
+     * Asked before every swing too, not only as the fight begins: for a rule on what may change in the middle of a fight, as a quest's stage.
+     * Not needed for what the player wears: a click on an item ends the fight, and the next click on Attack asks anew. A swing it refuses ends
+     * the fight. Lost City 377 asks all of its rules so (npc_is_attackable).
      */
     everySwing?: boolean;
 }

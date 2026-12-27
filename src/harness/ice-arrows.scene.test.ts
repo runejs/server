@@ -7,7 +7,7 @@ import type { Lockstep } from './time';
 
 /**
  * Ice arrows, shot at a goblin: a maple bow is too weak for them, a yew bow fires them with a look of their own. And a creature that only they may be
- * shot at with (the Fire Warrior of Lesarkus): whoever begins with them and changes to other arrows gets no further shot.
+ * shot at with (the Fire Warrior of Lesarkus): whoever begins with them and changes to other arrows gets no further shot, for the change ends the fight.
  */
 describe('ice arrows', () => {
     const ICE_ARROWS = 78;
@@ -75,16 +75,24 @@ describe('ice arrows', () => {
         expect(seen.some(({ type, id }) => type === 'self.graphic' && id === 25)).toBe(true);
     }, 120_000);
 
-    it('changed for others in the middle of the fight, against one that only they may be shot at with, end it', async () => {
-        setAttackRule('ice-arrows-scene', shooter => (shooter.getEquippedItem('quiver')?.itemId === ICE_ARROWS ? undefined : REFUSED), {
-            everySwing: true,
+    it('changed for others in the middle of the fight, against one that only they may be shot at with: it ends, and is not begun again', async () => {
+        setAttackRule('ice-arrows-scene', (shooter, _target, _means, moment) => {
+            if (shooter.getEquippedItem('quiver')?.itemId === ICE_ARROWS) {
+                return undefined;
+            }
+            return `${REFUSED} (${moment})`;
         });
         await attack();
         expect(shots(await watch(6))).toBeGreaterThan(0);
+        // The click on the arrows ends the fight by itself: nothing is asked, and nothing said
         await player.click('item:1', 'Wield');
-        const seen = await watch(12);
+        const changed = await watch(12);
         expect(me().getEquippedItem('quiver')?.itemId).toBe(RUNE_ARROW);
-        expect(shots(seen)).toBe(0);
-        expect(said(seen).filter(line => line === REFUSED).length).toBe(1);
+        expect(shots(changed)).toBe(0);
+        expect(said(changed).filter(line => String(line).startsWith(REFUSED))).toEqual([]);
+        await attack();
+        const again = await watch(6);
+        expect(shots(again)).toBe(0);
+        expect(said(again)).toContain(`${REFUSED} (click)`);
     }, 120_000);
 });
