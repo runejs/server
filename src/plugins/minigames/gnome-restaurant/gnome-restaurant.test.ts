@@ -76,8 +76,9 @@ describe("the gnomes' deliveries", () => {
         );
         expect(
             [...ordering(wellTravelled(), 'easy'), ...ordering(wellTravelled(), 'hard')]
-                .map(({ npc }) => npc)
-                .filter(npc => !within.has(npc)),
+                // Who asks a quest is got to by it, which the ways' list does not see
+                .filter(({ npc, quest }) => !quest && !within.has(npc))
+                .map(({ npc }) => npc),
         ).toEqual([]);
         expect(CUSTOMERS.hard.filter(({ npc, noWayYet }) => noWayYet && within.has(npc)).map(({ npc }) => npc)).toEqual([]);
     });
@@ -85,6 +86,12 @@ describe("the gnomes' deliveries", () => {
     it('go under White Wolf Mountain with nobody but who may use its tunnel', () => {
         const goesToNinto = (player: Player) => ordering(player, 'hard').some(({ npc }) => npc === 'rs:captain_ninto');
         expect([goesToNinto(playerNew()), goesToNinto(playerNew('rs:fishing_contest'))]).toEqual([false, true]);
+    });
+
+    // The gate of the shipyard asks for the password that the quest tells (the-grand-tree/shipyard.ts)
+    it('go to the shipyard with nobody but who has been let in there', () => {
+        const goesToCaranock = (player: Player) => ordering(player, 'hard').some(({ npc }) => npc === 'rs:g_l_o_caranock');
+        expect([goesToCaranock(playerNew()), goesToCaranock(playerNew('rs:the_grand_tree'))]).toEqual([false, true]);
     });
 
     it('are offered again until they are answered, and not for a while once refused', () => {

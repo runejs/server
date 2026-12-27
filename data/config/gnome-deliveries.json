@@ -189,7 +189,7 @@
             "name": "G.L.O. Caranock",
             "hint": "G.L.O Caranock? I'm not sure where he is I'm afraid.",
             "thanks": "Just hand over the order human.",
-            "noWayYet": "the shipyard"
+            "quest": "rs:the_grand_tree"
         },
         {
             "npc": "rs:garkor",
