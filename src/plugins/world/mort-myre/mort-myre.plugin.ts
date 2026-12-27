@@ -1,28 +1,23 @@
-import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { findQuest } from '@engine/config/config-handler';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { onDoorAxis, walkThroughDoubleDoor } from '@plugins/objects/doors/walk-through-door';
+import { Stage, stageOf, stepsOn } from '@plugins/quests/nature-spirit/stages';
 import { Glide, Sound, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from '@plugins/skills/agility/obstacles';
 import { ShortcutSound } from '@plugins/skills/agility/shortcut-moves';
 
 /** Mort Myre's gate and the broken bridge to the grotto, as Lost City 377 has them (quest_druidspirit.rs2). */
-const NATURE_SPIRIT = 'rs:nature_spirit';
 const GATE = { left: 3506, right: 3507, leftOpen: 1562, rightOpen: 1563 };
 const GATE_GUARD = 1054;
 const GUARD_WITHIN = 5;
 
-/**
- * UNVERIFIED (CW-41): the gate is open to all only because Nature Spirit is not built; in 2006 its message turned away those who
- * had not begun it. Registering the quest settles it.
- */
+/** Nobody goes in whom Drezel has not sent; out it lets everybody. The first way in after his word is a step of the quest. */
 const swampGate = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const entering = onDoorAxis(player, object);
-    if (entering && findQuest(NATURE_SPIRIT) && !questStageReached(questProgressOf(player, NATURE_SPIRIT), 1)) {
+    if (entering && stageOf(player) === Stage.notStarted) {
         await dialogue(
             [player],
             [
@@ -39,6 +34,7 @@ const swampGate = async ({ player, object }: ObjectInteractionAction): Promise<v
     await walkThroughDoubleDoor(player, object, GATE, entering, 'rs:sound/iron_door_open');
     if (entering) {
         player.sendMessage('You walk into the gloomy atmosphere of Mort Myre.');
+        stepsOn(player, Stage.started, Stage.enteredSwamp);
         return;
     }
     player.sendMessage('You skip gladly out of murky Mort Myre.');

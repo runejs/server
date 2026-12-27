@@ -6,6 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { talkToDrezelAfterwards } from '@plugins/quests/nature-spirit/drezel';
 import { QUEST_ID as RUNE_MYSTERIES } from '@plugins/quests/rune-mysteries/stages';
 import { takeItems } from '@plugins/travel/fare';
 import {
@@ -261,17 +262,13 @@ const givesItBack = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Thanks for that!`],
 ];
 
-/** Lost City 377's greeting afterwards; its other choice, "Is there anything else interesting to do around here?", begins Nature Spirit. */
-const afterwards: DialogueTree = [
-    drezel => [Mood.neutral, `Greetings again adventurer. How go your travels in Morytania? Is it as evil as I have heard?`],
-    player => [Mood.neutral, `Well, I'm going to look around a bit more.`],
-    drezel => [Mood.neutral, `Well, that sounds like a good idea. Don't get into any trouble though!`],
-];
-
 export const talkToDrezelBelow: npcInteractionActionHandler = async ({ player, npc }) => {
     if (player.getQuest(QUEST_ID).complete) {
-        const tree = !ownsWolfbane(player) ? lostWolfbane(player) : stateOf(player).warned ? afterwards : warning(player);
-        await talk(player, npc, tree);
+        if (ownsWolfbane(player) && stateOf(player).warned) {
+            await talkToDrezelAfterwards(player, npc);
+        } else {
+            await talk(player, npc, ownsWolfbane(player) ? warning(player) : lostWolfbane(player));
+        }
     } else if (stageOf(player) === COMPLETE) {
         // Logged out as he spoke, with every essence given
         await finish(player, npc);

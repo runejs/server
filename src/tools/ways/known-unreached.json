@@ -205,9 +205,6 @@
         "31_72 the mourners' mine": ["object 2107","rs:dark_beast","rs:mourner:2373"],
         "34_75 the death altar": ["object 2475","object 2488","rs:ghost"]
     },
-    "quest: Nature Spirit": {
-        "53_152 the grotto": ["object 3521"]
-    },
     "quest: Observatory Quest": {
         "37_147 the Observatory's dungeon": ["rs:goblin","rs:goblin_guard","rs:goblin_with_spear","rs:rat"]
     },
