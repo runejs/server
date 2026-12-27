@@ -212,6 +212,10 @@ const goesInTime = async (hazeel: Npc): Promise<void> => {
 const hazeelRises = async (player: Player): Promise<void> => {
     // Whoever has come there since
     await makesRoomAt(COFFIN, player);
+    if (!player.inWorld) {
+        // Gone before he came: the scroll is still theirs
+        return;
+    }
     const hazeel = await activeWorld.spawnNpc(HAZEEL, COFFIN.copy(), 'SOUTH', 0, player.instance, { respawn: false });
     const isOver = evenIfTheyLeave(player, () => {
         if (hazeel.exists) {
