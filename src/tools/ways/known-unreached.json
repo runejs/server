@@ -157,9 +157,6 @@
         "41_73 the Fisher Realm": ["object 312","object 1281","rs:duck","rs:duck:45","rs:fishing_spot:314","rs:ram:3673"],
         "43_73 the Fisher Realm": ["object 312","rs:black_knight_titan"]
     },
-    "quest: Horror from the Deep": {
-        "39_156 under the lighthouse": ["rs:dagannoth","rs:dagannoth:1339","rs:dagannoth:1340","rs:dagannoth:1341","rs:dagannoth:1342","rs:dagannoth:1343"]
-    },
     "quest: Icthlarin's Little Helper": {
         "50_145 under Sophanem": ["object 6552","rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
         "51_43 Sophanem": ["object 2644","rs:linen_worker","rs:locust","rs:plague_frog"],
