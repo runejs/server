@@ -2922,11 +2922,15 @@
                         "shoot": 929
                     },
                     "block": 424
-                }
+                },
+                "attack_range": 6
             }
         },
         "metadata": {
-            "wikiId": "Mud_pie"
+            "wikiId": "Mud_pie",
+            "projectile": {
+                "travel": 561
+            }
         },
         "___animations": "not yet watched"
     },

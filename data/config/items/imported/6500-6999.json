@@ -388,16 +388,20 @@
                 "style": "darts",
                 "animations": {
                     "attack": {
-                        "shoot": 929
+                        "shoot": 2614
                     },
                     "block": 424
-                }
+                },
+                "attack_range": 7
             }
         },
         "metadata": {
-            "wikiId": "Toktz-xil-ul"
+            "wikiId": "Toktz-xil-ul",
+            "projectile": {
+                "travel": 442
+            }
         },
-        "___animations": "not yet watched"
+        "___animations": "thzarr_ring_chuck, and tzhaar_ring_throw_attack with nothing over the thrower: 120 throws of 120 in OSRS recordings to May 2025 (75, tick 4722); the range is Old School's cache's"
     },
     "rs:toktz_ket_xil": {
         "cache": {

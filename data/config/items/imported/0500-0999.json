@@ -6,7 +6,8 @@
                 "equipment",
                 "quiver",
                 "bronze_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -34,6 +35,12 @@
                     "prayer": 0,
                     "ranged_strength": 7,
                     "magic_damage": 0
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 26,
+                    "travel": 17
                 }
             }
         }
@@ -1442,7 +1449,11 @@
         "tradable": true,
         "weight": 0,
         "metadata": {
-            "wikiId": "Bronze_fire_arrow"
+            "wikiId": "Bronze_fire_arrow",
+            "projectile": {
+                "launch": 23,
+                "travel": 14
+            }
         }
     },
     "rs:double_helix": {
@@ -4723,11 +4734,16 @@
                         "shoot": 929
                     },
                     "block": 424
-                }
+                },
+                "attack_range": 4
             }
         },
         "metadata": {
-            "wikiId": "Holy_water"
+            "wikiId": "Holy_water",
+            "projectile": {
+                "launch": 193,
+                "travel": 192
+            }
         },
         "___animations": "not yet watched"
     },

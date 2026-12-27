@@ -300,12 +300,19 @@
                 },
                 "weapon_info": {
                     "style": "darts",
+                    "attack_range": 3,
                     "animations": {
                         "attack": {
                             "shoot": 929
                         },
                         "block": 424
                     }
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 273,
+                    "travel": 34
                 }
             }
         },
@@ -1147,7 +1154,8 @@
                 "equipment",
                 "quiver",
                 "bronze_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -1176,6 +1184,12 @@
                     "ranged_strength": 7,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 19,
+                    "travel": 10
+                }
             }
         },
         "rs:iron_arrow_base": {
@@ -1184,7 +1198,8 @@
                 "equipment",
                 "quiver",
                 "iron_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -1213,6 +1228,12 @@
                     "ranged_strength": 10,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 18,
+                    "travel": 9
+                }
             }
         },
         "rs:steel_arrow_base": {
@@ -1221,7 +1242,8 @@
                 "equipment",
                 "quiver",
                 "steel_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -1250,6 +1272,12 @@
                     "ranged_strength": 16,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 20,
+                    "travel": 11
+                }
             }
         },
         "rs:mithril_arrow_base": {
@@ -1258,7 +1286,8 @@
                 "equipment",
                 "quiver",
                 "mithril_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -1287,6 +1316,12 @@
                     "ranged_strength": 22,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 21,
+                    "travel": 12
+                }
             }
         },
         "rs:rune_arrow_base": {
@@ -1295,7 +1330,8 @@
                 "equipment",
                 "quiver",
                 "rune_metal",
-                "arrow"
+                "arrow",
+                "arrows"
             ],
             "equipment_data": {
                 "equipment_slot": "quiver",
@@ -1324,18 +1360,26 @@
                     "ranged_strength": 49,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 24,
+                    "travel": 15
+                }
             }
         },
         "rs:iron_javelin_base": {
             "equippable": true,
             "groups": [
                 "equipment",
-                "quiver",
                 "iron_metal",
-                "javelin"
+                "javelin",
+                "weapon",
+                "main_hand"
             ],
             "equipment_data": {
-                "equipment_slot": "quiver",
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
                 "requirements": {
                     "skills": {
                         "ranged": 1
@@ -1346,7 +1390,8 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 8
+                    "ranged": 8,
+                    "speed": 6
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -1360,6 +1405,23 @@
                     "prayer": 0,
                     "ranged_strength": 10,
                     "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "darts",
+                    "attack_range": 5,
+                    "animations": {
+                        "attack": {
+                            "shoot": 929
+                        },
+                        "block": 424
+                    },
+                    "attack_sound": 2699
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 207,
+                    "travel": 201
                 }
             }
         },
@@ -1367,12 +1429,14 @@
             "equippable": true,
             "groups": [
                 "equipment",
-                "quiver",
                 "steel_metal",
-                "javelin"
+                "javelin",
+                "weapon",
+                "main_hand"
             ],
             "equipment_data": {
-                "equipment_slot": "quiver",
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
                 "requirements": {
                     "skills": {
                         "ranged": 5
@@ -1383,7 +1447,8 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 12
+                    "ranged": 12,
+                    "speed": 6
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -1397,6 +1462,23 @@
                     "prayer": 0,
                     "ranged_strength": 12,
                     "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "darts",
+                    "attack_range": 5,
+                    "animations": {
+                        "attack": {
+                            "shoot": 929
+                        },
+                        "block": 424
+                    },
+                    "attack_sound": 2699
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 208,
+                    "travel": 202
                 }
             }
         },
@@ -1404,12 +1486,14 @@
             "equippable": true,
             "groups": [
                 "equipment",
-                "quiver",
                 "mithril_metal",
-                "javelin"
+                "javelin",
+                "weapon",
+                "main_hand"
             ],
             "equipment_data": {
-                "equipment_slot": "quiver",
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
                 "requirements": {
                     "skills": {
                         "ranged": 20
@@ -1420,7 +1504,8 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 17
+                    "ranged": 17,
+                    "speed": 6
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -1434,6 +1519,23 @@
                     "prayer": 0,
                     "ranged_strength": 18,
                     "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "darts",
+                    "attack_range": 5,
+                    "animations": {
+                        "attack": {
+                            "shoot": 929
+                        },
+                        "block": 424
+                    },
+                    "attack_sound": 2699
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 209,
+                    "travel": 203
                 }
             }
         },
@@ -1441,12 +1543,14 @@
             "equippable": true,
             "groups": [
                 "equipment",
-                "quiver",
                 "rune_metal",
-                "javelin"
+                "javelin",
+                "weapon",
+                "main_hand"
             ],
             "equipment_data": {
-                "equipment_slot": "quiver",
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
                 "requirements": {
                     "skills": {
                         "ranged": 40
@@ -1457,7 +1561,8 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 38
+                    "ranged": 38,
+                    "speed": 6
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -1471,6 +1576,23 @@
                     "prayer": 0,
                     "ranged_strength": 42,
                     "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "darts",
+                    "attack_range": 5,
+                    "animations": {
+                        "attack": {
+                            "shoot": 929
+                        },
+                        "block": 424
+                    },
+                    "attack_sound": 2699
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 211,
+                    "travel": 205
                 }
             }
         },
@@ -3141,12 +3263,14 @@
             "equippable": true,
             "groups": [
                 "equipment",
-                "quiver",
                 "adamant_metal",
-                "javelin"
+                "javelin",
+                "weapon",
+                "main_hand"
             ],
             "equipment_data": {
-                "equipment_slot": "quiver",
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
                 "requirements": {
                     "skills": {
                         "ranged": 30
@@ -3157,7 +3281,8 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 24
+                    "ranged": 24,
+                    "speed": 6
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -3171,6 +3296,23 @@
                     "prayer": 0,
                     "ranged_strength": 28,
                     "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "darts",
+                    "attack_range": 5,
+                    "animations": {
+                        "attack": {
+                            "shoot": 929
+                        },
+                        "block": 424
+                    },
+                    "attack_sound": 2699
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 210,
+                    "travel": 204
                 }
             }
         },
@@ -3471,6 +3613,12 @@
                     "ranged_strength": 31,
                     "magic_damage": 0
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 26,
+                    "travel": 17
+                }
             }
         },
         "rs:menap_headgear_base": {
@@ -3572,6 +3720,107 @@
                     "magic_damage": 0
                 },
                 "equipment_type": "full_top"
+            }
+        },
+        "rs:adamant_arrow_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "quiver",
+                "adamant_metal",
+                "arrow",
+                "arrows"
+            ],
+            "equipment_data": {
+                "equipment_slot": "quiver",
+                "requirements": {
+                    "skills": {
+                        "ranged": 30
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 31,
+                    "magic_damage": 0
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 22,
+                    "travel": 13
+                }
+            }
+        },
+        "rs:bronze_javelin_base": {
+            "equippable": true,
+            "groups": [
+                "equipment",
+                "bronze_metal",
+                "javelin",
+                "weapon",
+                "main_hand"
+            ],
+            "equipment_data": {
+                "equipment_slot": "main_hand",
+                "equipment_type": "one_handed",
+                "requirements": {
+                    "skills": {
+                        "ranged": 1
+                    }
+                },
+                "offensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 5,
+                    "speed": 6
+                },
+                "defensive_bonuses": {
+                    "stab": 0,
+                    "slash": 0,
+                    "crush": 0,
+                    "magic": 0,
+                    "ranged": 0
+                },
+                "skill_bonuses": {
+                    "strength": 0,
+                    "prayer": 0,
+                    "ranged_strength": 6,
+                    "magic_damage": 0
+                },
+                "weapon_info": {
+                    "style": "darts",
+                    "attack_range": 5,
+                    "animations": {
+                        "attack": {
+                            "shoot": 929
+                        },
+                        "block": 424
+                    },
+                    "attack_sound": 2699
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 206,
+                    "travel": 200
+                }
             }
         }
     }
