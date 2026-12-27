@@ -24,7 +24,6 @@ const MIND_RUNE = 558;
 const SPELLBOOK = 192;
 const WIND_STRIKE = 0;
 const RAILING = 14;
-const SPLASH = 85;
 
 const SPAWN = { x: 3255, y: 3280 };
 
@@ -74,11 +73,9 @@ describe.each([
             let hit = false;
             for (let tick = 0; tick < 30; tick++) {
                 const seen = (await time.advance(1)).observations;
-                // Hit or missed: a splash it answers as a hit
-                hit ||= seen.some(
-                    ({ type, index, id }) =>
-                        index === goblin.worldIndex && (type === 'npc.hit' || (type === 'npc.graphic' && Number(id) === SPLASH)),
-                );
+                // A spell that lands for nothing shows no hit, and sends it off all the same
+                hit ||=
+                    isRetreating(goblin) || seen.some(o => o.type === 'npc.hit' && (o as { index?: number }).index === goblin.worldIndex);
                 if (hit) {
                     trail.push({ x: goblin.position.x, y: goblin.position.y, retreating: isRetreating(goblin) });
                 }
