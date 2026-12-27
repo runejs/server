@@ -5,13 +5,18 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import * as poisonedWeapons from '../../../data/config/poisoned-weapons.json';
 
 /**
- * Weapon poison on a weapon, as 2004scape's make_weapon_poisoned: the weapon's poisoned form (data/config/poisoned-weapons.json) takes
- * its place, five at a time for what comes in stacks (arrows, bolts, darts, knives, javelins) and one at a time for
- * a dagger or a spear, and the poison leaves an empty vial. A weapon with no poisoned form is not touched.
+ * Weapon poison on a weapon, as 2004scape's make_weapon_poisoned: the weapon's poisoned form takes its place, five at a time for what comes in stacks (arrows, bolts,
+ * darts, knives, javelins) and one at a time for a dagger or a spear, and the poison leaves an empty vial. The two stronger kinds are put on just so ("one vial will
+ * poison one melee weapon or up to 5 projectiles", the RuneScape wiki of each, 23 June 2007), on whatever has a (p+) and a (p++) in the 435's cache. A weapon with no
+ * poisoned form is not touched, nor one that is poisoned already.
+ *
+ * UNVERIFIED (MF-182): that the stronger kinds are said to be put on in the plain one's words. A film or a recording of one would settle it.
  */
-const WEAPON_POISON = 'rs:weapon_poison';
-/** Each weapon that can be poisoned, with what it is then. */
-export const POISONED = new Map(Object.entries(poisonedWeapons.forms).map(([clean, [plain]]) => [gameId(clean), { clean, plain }]));
+export const POISONS = ['rs:weapon_poison', 'rs:weapon_poison_plus', 'rs:weapon_poison_plus_plus'];
+/** Each weapon that can be poisoned, with its (p), (p+) and (p++). */
+export const WEAPONS = new Map(
+    Object.entries(poisonedWeapons.forms).map(([clean, forms]) => [gameId(clean), { clean, forms: forms.slice(0, POISONS.length) }]),
+);
 const VIAL = 229;
 const STACK_DOSE = 5;
 
@@ -29,14 +34,16 @@ const POISONED_LINES: Array<[RegExp, string]> = [
 ];
 
 const poisonWeapon: itemOnItemActionHandler = ({ player, usedItem, usedWithItem, usedSlot, usedWithSlot }) => {
-    const [weapon, weaponSlot, poisonSlot] =
-        usedItem.itemId === gameId(WEAPON_POISON) ? [usedWithItem, usedWithSlot, usedSlot] : [usedItem, usedSlot, usedWithSlot];
-    const known = POISONED.get(weapon.itemId);
+    const strengthOf = (itemId: number): number => POISONS.findIndex(poison => gameId(poison) === itemId);
+    const poisonIsUsed = strengthOf(usedItem.itemId) >= 0;
+    const [weapon, weaponSlot, poisonSlot] = poisonIsUsed ? [usedWithItem, usedWithSlot, usedSlot] : [usedItem, usedSlot, usedWithSlot];
+    const strength = strengthOf(poisonIsUsed ? usedItem.itemId : usedWithItem.itemId);
+    const known = WEAPONS.get(weapon.itemId);
     if (!known) {
         player.sendMessage('Nothing interesting happens.');
         return;
     }
-    const poisoned = gameId(known.plain);
+    const poisoned = gameId(known.forms[strength]);
     const held = player.inventory.items[weaponSlot];
     if (!held || held.itemId !== weapon.itemId) {
         return;
@@ -69,7 +76,7 @@ const poisonWeapon: itemOnItemActionHandler = ({ player, usedItem, usedWithItem,
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:weapon_poison',
-    hooks: [{ type: 'item_on_item', items: [{ item1: WEAPON_POISON }], handler: poisonWeapon }],
+    hooks: [{ type: 'item_on_item', items: POISONS.map(item1 => ({ item1 })), handler: poisonWeapon }],
 };
 
 export default plugin;

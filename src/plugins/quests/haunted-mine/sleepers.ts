@@ -111,6 +111,9 @@ const wake = (npc: Npc, player: Player): void => {
     setHitpoints(npc, maxHitpointsOf(npc));
     npc.playAnimation(wakes);
     npc.face(player, false);
+    // Held where it is while it gets up, as in hauntedmine_misc.rs2: a haze strolls, and would be off on its way before it has turned on anybody
+    npc.walkingQueue.clear();
+    npc.delayManager.scriptDelay(IS_UP_AFTER + STRIKES_AFTER - 1).catch(() => undefined);
     staysUpAWhile(npc, asleep);
     getsUp(npc, awake).then(
         () => {

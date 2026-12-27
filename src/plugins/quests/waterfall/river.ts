@@ -111,6 +111,10 @@ export const swimToRock: objectInteractionActionHandler = async ({ player, objec
     );
 };
 
+const ROCK = { x: 2512, y: 3468 };
+/** The river by the mound ("Maybe I can swim across here!"), which leads the way the rock does: 2009scape's WaterfallListeners has one swim for both. */
+export const swimFromTheBank: objectInteractionActionHandler = action => swimToRock({ ...action, object: { ...action.object, ...ROCK } });
+
 /** Round the rock's east, where the rope has the player end. */
 const BY_THE_TREE = at(2513, 3468);
 const THROWS_ROPE = 774;

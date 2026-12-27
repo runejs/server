@@ -75,10 +75,14 @@ const guild = (rock: number): Array<[number, number]> => [
     [rock + 2, 11165],
 ];
 
+/** The veins in the walls of the Abandoned Mine (Haunted Mine), in three shapes; 4994 to 4996 are the three with nothing in them. */
+const vein = (first: number): Array<[number, number]> => run(first, 4994);
+
 /** The rocks since 2005, by ore: each run is one stone's two or three shapes. */
 const RETEXTURED = {
-    clay: [[9711, 9723], [9712, 9724], [9713, 9725], [10949, 10945], ...guild(11189), ...run(14904, 14896, 2)],
+    clay: [[9711, 9723], [9712, 9724], [9713, 9725], [10949, 10945], ...guild(11189), ...run(14904, 14896, 2), ...vein(12941)],
     copper: [
+        ...vein(4976),
         ...run(9708, 9723),
         ...run(11936, 11552),
         ...run(11960, 11555),
@@ -87,6 +91,7 @@ const RETEXTURED = {
         ...run(19006, 19009),
     ],
     tin: [
+        ...vein(4979),
         ...run(9714, 9723),
         ...run(11933, 11552),
         ...run(11957, 11555),
@@ -95,6 +100,7 @@ const RETEXTURED = {
         ...run(19024, 19027),
     ],
     iron: [
+        ...vein(4982),
         ...run(6943, 6947, 2),
         ...run(9717, 9723),
         ...run(11954, 11555),
@@ -113,10 +119,18 @@ const RETEXTURED = {
         ...run(16998, 17007),
         ...run(17385, 17388),
     ],
-    coal: [[10948, 10944], ...run(11930, 11552), ...run(11963, 11555), ...run(14850, 14832), ...run(15246, 15249), ...run(18997, 19003)],
+    coal: [
+        ...vein(4985),
+        [10948, 10944],
+        ...run(11930, 11552),
+        ...run(11963, 11555),
+        ...run(14850, 14832),
+        ...run(15246, 15249),
+        ...run(18997, 19003),
+    ],
     gold: [...run(9720, 9723), ...guild(11183), ...run(11951, 11555), ...run(15576, 15582), ...run(17001, 17007)],
-    mithril: [...run(11942, 11552), ...run(11945, 11555), ...run(14853, 14832), ...run(19012, 19015)],
-    adamantite: [...run(11939, 11552), ...run(14862, 14832), ...run(19018, 19021)],
+    mithril: [...vein(4988), ...run(11942, 11552), ...run(11945, 11555), ...run(14853, 14832), ...run(19012, 19015)],
+    adamantite: [...vein(4991), ...run(11939, 11552), ...run(14862, 14832), ...run(19018, 19021)],
     runite: run(14859, 14832),
 } satisfies Record<string, Array<[number, number]>>;
 

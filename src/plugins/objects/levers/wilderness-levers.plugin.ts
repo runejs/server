@@ -1,6 +1,6 @@
 import { objectNumber } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
@@ -42,19 +42,21 @@ const braveEnough = async (player: Player): Promise<boolean> => {
         [player],
         [
             text => 'Warning! Pulling the lever will teleport you deep into the wilderness.',
-            options => [
-                "Yes I'm brave.",
-                [execute(() => (goAhead = true))],
-                'Eep! The wilderness... No thank you.',
-                [execute(() => (goAhead = false))],
-                "Yes please, don't show this message again.",
-                [
-                    execute(() => {
-                        player.savedMetadata[WARNING_OFF] = true;
-                        goAhead = true;
-                    }),
-                ],
-            ],
+            // The question over the menu: Lost City 377, and OSRS at Edgeville's lever (1444 t137, 3275 t27094)
+            options =>
+                titled('Are you sure you wish to pull it?', [
+                    "Yes I'm brave.",
+                    [execute(() => (goAhead = true))],
+                    'Eep! The wilderness... No thank you.',
+                    [execute(() => (goAhead = false))],
+                    "Yes please, don't show this message again.",
+                    [
+                        execute(() => {
+                            player.savedMetadata[WARNING_OFF] = true;
+                            goAhead = true;
+                        }),
+                    ],
+                ]),
         ],
     );
     return goAhead;

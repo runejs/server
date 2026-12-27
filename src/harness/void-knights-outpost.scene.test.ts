@@ -97,6 +97,41 @@ describe("the Void Knights' Outpost", () => {
         expect(self().inventory.items[0]).toEqual({ itemId: helm, amount: 1 });
     });
 
+    it.each([
+        ['rs:squire:3799', 'Void Knight General Store'],
+        ['rs:squire:3796', 'Void Knight Archery Store'],
+        ['rs:squire:3798', 'Void Knight Magic Store'],
+    ])('has %s sell from the %s when asked', async (squire, shop) => {
+        const said = await talkTo(squire, ['What do you have for sale?']);
+        expect(said).toContain('Hi, how can I help you?');
+        await time.advance(2);
+        expect(JSON.stringify(await player.interfaces())).toContain(shop);
+        self().interfaceState.closeAllSlots();
+        await time.advance(1);
+    });
+
+    /** Each where it stands open on the map, and the edge of the wall it shuts: the tile, and the way it faces there. */
+    it.each([
+        [2652, 2664, 2653, 2664, 0],
+        [2653, 2659, 2654, 2659, 0],
+        [2658, 2655, 2658, 2656, 3],
+        [2663, 2660, 2662, 2660, 2],
+    ])('has the open door at %d,%d shut into its wall, and open again', async (x, y, shutX, shutY, orientation) => {
+        const doorAt = async (id: number) =>
+            (await player.look(4)).entities.find(entity => entity.type === 'object' && entity.id === id && Math.abs(entity.at.x - x) < 2);
+        await goTo(x, y);
+        await clickInView(player, time, (await doorAt(17115))!.ref, 'Close');
+        await time.advance(3);
+        const shut = await doorAt(17114);
+        expect([shut?.at.x, shut?.at.y]).toEqual([shutX, shutY]);
+        const [{ orientation: faces }] = self().instance.getTileModifications(new Position(shutX, shutY)).mods.spawnedObjects;
+        expect(faces).toBe(orientation);
+        await clickInView(player, time, shut!.ref, 'Open');
+        await time.advance(3);
+        const open = await doorAt(17115);
+        expect([open?.at.x, open?.at.y]).toEqual([x, y]);
+    });
+
     it('is left for Port Sarim', async () => {
         const said = await talkTo('rs:squire:3800', ["I'd like to go back to Port Sarim please."]);
         expect(said).toContain('Ok, but please come back soon and help us.');
