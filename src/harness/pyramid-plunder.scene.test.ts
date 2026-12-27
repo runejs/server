@@ -298,7 +298,8 @@ describe('Pyramid Plunder', () => {
             self().teleport(new Position(1934, 4422, 3));
             await time.advance(3);
             page();
-            await walker.useNpc('Guardian Mummy', 'Start-minigame', { quiet: 1 });
+            await walker.useNpc('Guardian Mummy', 'Start-minigame');
+            expect(at()).toEqual([...CHAMBERS[0].arrive, 0]);
             const begun = self().tickQueue.currentTick - (await bits(VARPS.rest, 22, 10));
             await time.advance(LASTS_TICKS + 3);
             const over = first('line', 'Your time is up...');
@@ -332,7 +333,7 @@ describe('Pyramid Plunder', () => {
         async () => {
             self().teleport(new Position(1934, 4422, 3));
             await time.advance(3);
-            await walker.useNpc('Guardian Mummy', 'Start-minigame', { quiet: 1 });
+            await walker.useNpc('Guardian Mummy', 'Start-minigame');
             expect(at()).toEqual([...CHAMBERS[0].arrive, 0]);
             await scene.relog(time);
             await time.advance(3);
