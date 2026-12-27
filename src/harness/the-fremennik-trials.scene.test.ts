@@ -584,6 +584,25 @@ describe('The Fremennik Trials', () => {
         );
 
         it(
+            'has lost nothing to whoever leaves the world before he has said they won',
+            async () => {
+                await goesDownToHim();
+                await beatsThree();
+                const before = votesOf(self());
+                await time.advance(3);
+                dealDamage(standing(3)!, { damage: 255, source: self(), atOnce: true });
+                await time.advance(3);
+                expect(await walker.isTalking()).toBe(true);
+                await scene.relog(time);
+                await time.advance(3);
+                expect([walker.count('rs:fremennik_blade'), votesOf(self()) - before]).toEqual([1, 1]);
+                expect(trialOf(self(), 'thorvald')).toBe('won');
+                expect(walker.at).toMatchObject({ x: 2666, y: 3694, level: 0 });
+            },
+            PLAY,
+        );
+
+        it(
             'gives his vote to whoever falls to the last, who wakes on the roof',
             async () => {
                 await goesDownToHim();
