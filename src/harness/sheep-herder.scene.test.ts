@@ -5,7 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
 import type { Lockstep } from './time';
-import { drives, drivesOneOf } from './util/herd';
+import { drivesOneOf } from './util/herd';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
 
@@ -137,15 +137,14 @@ describe('Sheep Herder', () => {
         'drives %s to the gate, a tile a prod, feeds it in the pen and burns its bones (3, 4, 10 to 13)',
         async (name, flock, kind) => {
             journal.splice(0);
-            const { sheep, from, driven } = await drivesOneOf(walker, player, time, those(flock), isBeforeGate);
+            const { from, driven } = await drivesOneOf(walker, player, time, those(flock), isBeforeGate);
             expect(driven).toBeGreaterThanOrEqual(Math.abs(from.x - 2593) + Math.abs(from.y - 3361) - 12);
             expect(ticksOf(journal, 'gesture', Moves.prods).length).toBeGreaterThan(0);
             expect(ticksOf(journal, 'sound', Sound.cattleprod)).toEqual(ticksOf(journal, 'gesture', Moves.prods));
 
-            journal.splice(0);
             for (let tries = 0; tries < 20 && !ticksOf(journal, 'line', 'obligingly').length; tries++) {
-                // It may have thought better of it meanwhile
-                await drives(walker, player, time, sheep, isBeforeGate);
+                // It may have thought better of it at the very gate: then it is fetched again, or another
+                await drivesOneOf(walker, player, time, those(flock), isBeforeGate);
                 await walker.useNpc(name, 'Prod', { quiet: 3 });
             }
             const [leapt] = ticksOf(journal, 'line', 'The sheep obligingly jumps over the gate and into the enclosure.');

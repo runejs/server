@@ -74,7 +74,7 @@ const standsBehind = ([x, y]: Tile, [dx, dy]: Tile, driver: { x: number; y: numb
  * step, which walks the driver on by the tile it goes; around it only for a corner, or when it has gone its own way. Gives back how many tiles it
  * was driven.
  */
-export const drives = async (
+const drives = async (
     walker: Walker,
     player: PlayerChannel,
     time: Lockstep,
