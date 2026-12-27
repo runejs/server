@@ -329,6 +329,10 @@ describe('Death Plateau', () => {
         'is an honorary member of the Imperial Guard',
         async () => {
             const before = walker.me.skills.attack.exp;
+            // Down by the rocks over Burthorpe, which ask for no boots of whoever goes down
+            await walker.go(2880, 3596);
+            await walker.use('Rocks', 'Climb', { near: { x: 2880, y: 3595 } });
+            expect([walker.at.x, walker.at.y]).toEqual([2880, 3593]);
             await walker.go(...BY_DENULTH, 2);
             const thanked = said(await walker.talk('Denulth'));
             expect(thanked).toContain('Excellent, this looks perfect. They will never see us coming.');
