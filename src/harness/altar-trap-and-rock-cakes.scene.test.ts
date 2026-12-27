@@ -1,14 +1,13 @@
-import { gameId } from '@engine/config/item-keys';
-import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 
-/** Two objects with a trick of their own: the altar over a trap door under Yanille, and the counter of rock cakes in Gu'Tanoth. */
+/**
+ * Two objects with a trick of their own: the altar over a trap door under Yanille, and the counter of rock cakes in Gu'Tanoth
+ * (its trader: gu-tanoth-counter).
+ */
 describe('an altar over a trap door, and a counter of rock cakes', () => {
     const ALTAR = 412;
     const BY_THE_ALTAR = { x: 2572, y: 9500 };
@@ -16,11 +15,9 @@ describe('an altar over a trap door, and a counter of rock cakes', () => {
     const COUNTER = 2793;
     const BARE_COUNTER = 2792;
     const BY_THE_COUNTER = { x: 2513, y: 3034 };
-    const PARKED = { x: 2513, y: 3024 };
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
-    let trader: Npc;
     let said: jest.SpyInstance;
     const self = () => scene.world.findPlayer(scene.username)!;
     const lines = () => said.mock.calls.map(([line]) => String(line)).filter(line => !line.includes('music track'));
@@ -44,7 +41,6 @@ describe('an altar over a trap door, and a counter of rock cakes', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 151 });
-        trader = await scene.spawnNpc('rs:ogre_trader:875', PARKED, 'NORTH', { respawn: false });
         scene.placePlayer({ at: BY_THE_ALTAR, skills: { prayer: 43, thieving: 14, hitpoints: 99 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -86,15 +82,5 @@ describe('an altar over a trap door, and a counter of rock cakes', () => {
         expect(await counters()).toEqual([BARE_COUNTER]);
         await time.advance(11);
         expect(await counters()).toEqual([COUNTER]);
-    });
-
-    it('is told off by the ogre whose cakes they are, who then strikes', async () => {
-        self().inventory.remove(self().inventory.findIndex(gameId('rs:rock_cake')));
-        trader.teleport(new Position(BY_THE_COUNTER.x - 2, BY_THE_COUNTER.y - 1, 0));
-        await time.advance(2);
-        await use(COUNTER, 'Steal-From');
-        expect(await talkThrough(player, time)).toContain('Grr! Get your hands off those cakes!');
-        expect(self().inventory.has('rs:rock_cake')).toBe(false);
-        expect(combatStateOf(trader).target).toBe(self());
     });
 });
