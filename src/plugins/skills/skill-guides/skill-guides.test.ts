@@ -1,5 +1,7 @@
 import { readFileSync, readdirSync } from 'fs';
 import type { Player } from '@engine/world/actor/player/player';
+import { logger } from '@runejs/common';
+import { loadSkillGuideConfigurations } from './skill-guide-config';
 import { GUIDE_ROWS, guideHandler, subGuideHandler } from './skill-guides.plugin';
 
 jest.mock('@engine/config/config-handler', () => ({
@@ -34,6 +36,13 @@ describe('the skill guides', () => {
 
     it('have a row for each line: a third line of text would be drawn over the next row', () => {
         expect(lines.filter(({ text }) => text.split('\\n').length > 2)).toEqual([]);
+    });
+
+    it('are read without a word in the log: no file of code is taken for a guide', async () => {
+        const errors = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+        expect(await loadSkillGuideConfigurations(__dirname)).toHaveLength(guides.length);
+        expect(errors.mock.calls).toEqual([]);
+        errors.mockRestore();
     });
 
     it.each(guides.flatMap(guide => guide.sub_guides.map((sub, tab) => [guide.name, sub.name, guide, tab] as const)))(

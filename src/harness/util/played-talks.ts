@@ -9,6 +9,7 @@ import { Mood, type MoodName } from '@plugins/quests/mesanim';
 import type { Interfaces, PlayerChannel, WidgetView } from '../player';
 import { Scene } from '../scene';
 import type { Lockstep } from '../time';
+import { expectServerError } from './server-errors';
 
 type Stage = number | 'complete';
 
@@ -125,8 +126,9 @@ const boxOf = ({ interfaces, widgets }: Interfaces): { line: string; lines: Widg
  * Plays the talks written down in fixtures/quest-talks for these quests: a player at the stage, with the items, clicks
  * "Talk-to" on the person and reads on up to the first menu. What the client shows is held against what is written: who
  * speaks, the words, and the choices in their order.
+ * `errors` are those the server writes because its people do not stand at home here.
  */
-export const describePlayedTalks = (seed: number, quests: string[]): void => {
+export const describePlayedTalks = (seed: number, quests: string[], ...errors: RegExp[]): void => {
     describe(`what the people of ${quests.join(', ')} say at each stage`, () => {
         let scene: Scene;
         let player: PlayerChannel;
@@ -138,6 +140,7 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
 
         beforeAll(async () => {
             scene = await Scene.create({ seed });
+            expectServerError(...errors);
             scene.removeNpcsInView(PLAYER);
             // Above level 52: the jail guards set upon whoever has no more than twice their level, before a word is said
             scene.placePlayer({ at: PLAYER, skills: { attack: 60, strength: 60, defence: 60, hitpoints: 60 } });

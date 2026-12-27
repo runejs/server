@@ -1,6 +1,6 @@
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, tellEach } from '@engine/action/hook/action-hook';
 import type { Player } from '@engine/world/actor/player/player';
 import type { RegionType } from '@engine/world/map/region';
 import type { Position } from '@engine/world/position';
@@ -163,16 +163,7 @@ const regionChangeActionPipe = (actionData: RegionChangeAction): void => {
         return;
     }
 
-    actionList.forEach(
-        async actionHook =>
-            new Promise<void>(resolve => {
-                if (actionHook && actionHook.handler) {
-                    actionHook.handler(actionData);
-                }
-
-                resolve();
-            }),
-    );
+    tellEach(actionList, actionData);
 };
 
 /**
