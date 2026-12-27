@@ -3,7 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { ROUND, THROWS_AT } from '@plugins/quests/skippy-and-the-mogres/round';
-import { QUEST_ID, SKIPPY, stageOf } from '@plugins/quests/skippy-and-the-mogres/stages';
+import { QUEST_ID, SKIPPY, Stage, stageOf } from '@plugins/quests/skippy-and-the-mogres/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -221,15 +221,24 @@ describe('Skippy and the Mogres', () => {
             await walker.item('rs:nettle_tea', 'Use');
             await click('Use');
             await until(`Excellent! I was thinking I was going to freeze out here!`);
-            const drinks = await until('Skippy drinks the tea and clutches his forehead in pain.');
-            expect(drinks).toBeDefined();
-            await player.click((await until(CONTINUE)).ref);
-            const clicked = tick();
-            await until('Ohhhhh...');
-            const spoke = sent.strings.find(({ text }) => text === 'Ohhhhh...')!.tick;
-            expect(spoke - clicked).toBeGreaterThanOrEqual(4);
-            expect(spoke - clicked).toBeLessThanOrEqual(5);
-            expect([await state(), count('rs:nettle_tea'), count('rs:bowl')]).toEqual([2, 0, 1]);
+            // His box stands four ticks with nothing to click, the tea in it and still in the pack
+            const isUp = async () => (await box()).some(({ text }) => text.includes('Skippy drinks the tea'));
+            for (let n = 0; n < 20 && !(await isUp()); n++) {
+                const next = (await box()).find(({ text }) => text === CONTINUE);
+                if (next) {
+                    await player.click(next.ref);
+                }
+                await walker.step();
+            }
+            expect((await box()).some(({ text }) => text === CONTINUE)).toBe(false);
+            expect([await state(), count('rs:nettle_tea')]).toEqual([1, 1]);
+            const said = (text: string) => sent.strings.find(each => each.text.includes(text))?.tick;
+            for (let n = 0; n < 6 && said('Ohhhhh...') === undefined; n++) {
+                await walker.step();
+            }
+            expect(said('Ohhhhh...')! - said('Skippy drinks the tea')!).toBe(4);
+            // Bowl and all
+            expect([await state(), count('rs:nettle_tea'), count('rs:bowl')]).toEqual([2, 0, 0]);
             await until('Grind the chocolate with a mortar and pestle.');
             await until('The end, and we all live happily ever after. Got it?');
             await shut();
@@ -304,6 +313,21 @@ describe('Skippy and the Mogres', () => {
             expect(count('rs:fishing_explosive:6664')).toBe(1);
             expect(sent.strings.some(({ text }) => text.startsWith('Sinister as that fishing spot is'))).toBe(true);
             expect(scene.world.npcList.some(npc => npc?.exists && npc.id === findNpc('rs:mogre').gameId)).toBe(false);
+        },
+        PLAY,
+    );
+
+    it(
+        'has not had his tea from whoever leaves the world while he drinks',
+        async () => {
+            walker.me.setQuestProgress(QUEST_ID, Stage.damp);
+            carries('rs:nettle_tea');
+            await walker.step(2);
+            await click('Talk-To');
+            await until('Skippy drinks the tea');
+            await scene.relog(time);
+            await walker.step(6);
+            expect([stageOf(walker.me), count('rs:nettle_tea')]).toEqual([Stage.damp, 1]);
         },
         PLAY,
     );

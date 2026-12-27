@@ -17,8 +17,8 @@ import { BOOT, BUCKET, CURE, QUEST_ID, Stage, TEAS, WATER, stageOf } from './sta
  * What is said to Skippy and by him. The water, the tea and the cure are OSRS recording 3299's, their faces too (t17372 to t17454); he walks on under it all.
  *
  * UNVERIFIED (MF-187): what the recording does not show, by OSRS's transcripts alone: his tale, the talk of whoever comes without what he waits for, the
- * recipe, the talk afterwards, "Sober-Up" at one who is wet already, and the faces to all of it; that the water's bucket and the tea's bowl or cup are left to
- * the player, and nothing of the cure, as Bravek leaves nothing of his (Lost City 377, Plague City); and that "strumbled", which only one of the two wikis has so, is a slip. A recording or a film of any of it would settle that part.
+ * recipe, the talk afterwards, "Sober-Up" at one who is wet already, and the faces to all of it; that a cup is kept by him like the bowl, which the recording has gone with
+ * the tea; and that "strumbled", which only one of the two wikis has so, is a slip. A recording or a film of any of it would settle that part.
  */
 const RECIPE_KNOWN_FROM = 'rs:plague_city';
 
@@ -107,7 +107,7 @@ export const sobersUp: npcInteractionActionHandler = async ({ player, npc }) => 
 
 // ---- the tea
 
-const AFTER_THE_TEA_TICKS = 4;
+const DRINKS_FOR_TICKS = 4;
 const makeIt = (grindWith: string): DialogueTree => [
     skippy => [Mood.neutral, `Grind the chocolate with a ${grindWith}.`],
     skippy => [Mood.neutral, `Add the chocolate powder to the milk, then add the snape grass.`],
@@ -138,24 +138,24 @@ const hasAHangover = (player: Player): DialogueTree => [
           ] satisfies DialogueTree)),
 ];
 
-const teaCarried = (player: Player): string | undefined => Object.keys(TEAS).find(tea => player.hasItemInInventory(tea));
+const teaCarried = (player: Player): string | undefined => TEAS.find(tea => player.hasItemInInventory(tea));
 
+/** His box stands by itself, with the tea in it and nothing to click, and the tea is gone in the tick he feels it. */
 const givesTea = async (player: Player, npc: Npc, tea: string): Promise<void> => {
     const heard = await speaks(player, npc, [
         player => [Mood.neutral, `I've come to give you your tea.`],
         skippy => [Mood.happy, `Excellent! I was thinking I was going to freeze out here!`],
-        text => `Skippy drinks the tea and clutches his forehead in pain.`,
     ]);
-    if (!heard || stageOf(player) !== Stage.damp || !takeOne(player, tea)) {
+    if (!heard || stageOf(player) !== Stage.damp || !player.hasItemInInventory(tea)) {
         return;
     }
-    giveOrDrop(player, { itemId: gameId(TEAS[tea]), amount: 1 });
-    const isThere = await waitsThere(player, AFTER_THE_TEA_TICKS - 1);
-    // Drunk is drunk, whoever has gone away
-    player.setQuestProgress(QUEST_ID, Stage.hungover);
-    if (isThere) {
-        await speaks(player, npc, hasAHangover(player));
+    await dialogue([player], [item => [tea, `Skippy drinks the tea and clutches his forehead in pain.`]], { held: true });
+    if (!(await waitsThere(player, DRINKS_FOR_TICKS - 1)) || !takeOne(player, tea)) {
+        player.interfaceState.closeAllSlots();
+        return;
     }
+    player.setQuestProgress(QUEST_ID, Stage.hungover);
+    await speaks(player, npc, hasAHangover(player));
 };
 
 const waitsForTea: DialogueTree = [
@@ -191,11 +191,11 @@ const hisMemory: DialogueTree = [
     skippy => [Mood.sad, `I was fishing using a Fishing Explosive...`],
     player => [Mood.quiz, `A Fishing Explosive?`],
     skippy => [Mood.neutral, `Well, Slayer Masters sell these highly volatile potions for killing underwater creatures.`],
-    skippy => [Mood.neutral, `If you don't feel like lobbing a net about all day you can use them to fish with...`],
+    skippy => [Mood.shifty, `If you don't feel like lobbing a net about all day you can use them to fish with...`],
     skippy => [Mood.sad, `But this time I was startled by what I thought was a giant mudskipper.`],
     skippy => [Mood.sad, `What it was, infact, was a...`],
     skippy => [Mood.neutral, `Dramatic Pause...`],
-    skippy => [Mood.neutral, `A Mogre!`],
+    skippy => [Mood.scared, `A Mogre!`],
     player => [Mood.quiz, `What exactly is a Mogre?`],
     skippy => [Mood.sad, `A Mogre is a type of Ogre that spends most of its time underwater.`],
     skippy => [Mood.sad, `They hunt giant mudskippers by wearing their skins and swimming close until they can attack them.`],
@@ -209,7 +209,7 @@ const hisMemory: DialogueTree = [
     skippy => [Mood.happy, `My addiction to almost-lethal alcohol did that.`],
     skippy => [Mood.sad, `But if you are set on finding these Mogres just head south from here until you find Mudskipper Point.`],
     player => [Mood.neutral, `The mudskipper-eating monsters are to be found at Mudskipper point?`],
-    player => [Mood.neutral, `Shock!`],
+    player => [Mood.shock, `Shock!`],
     player => [Mood.neutral, `Thanks. I'll be careful.`],
 ];
 
@@ -369,7 +369,7 @@ export const talkToSkippy: npcInteractionActionHandler = async ({ player, npc })
 export const useOnSkippy: itemOnNpcActionHandler = async ({ player, npc, item }) => {
     const stage = stageOf(player);
     const isIt = (key: string): boolean => item.itemId === gameId(key);
-    const tea = Object.keys(TEAS).find(isIt);
+    const tea = TEAS.find(isIt);
     if (stage === Stage.drunk && isIt(WATER)) {
         await throwsWater(player, npc);
     } else if (stage === Stage.damp && tea) {

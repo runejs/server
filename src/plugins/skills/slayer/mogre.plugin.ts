@@ -13,11 +13,13 @@ import { turnOn } from '@plugins/combat/core/turn-on';
 import { takeOne } from '@plugins/items/take-one';
 import { Mood } from '@plugins/quests/mesanim';
 import { QUEST_ID as SKIPPYS_TALE } from '@plugins/quests/skippy-and-the-mogres/stages';
+import { waitsThere } from '@plugins/quests/waits-there';
 
 /**
  * Mudskipper Point's mogres, which come only to a fishing explosive hurled at an ominous fishing spot. Everything here
  * is from OSRS recording 464 (seven lures) but what is marked: the throw, the blast three ticks on, the mogre two after
- * that on its spot's own tile, with a shout, set on the player.
+ * that on its spot's own tile, with a shout, set on the player. Until it is there the player is held: they click to walk from the first tick on, and step in
+ * the sixth (t1996, t3115), and a second explosive used on the spot comes to nothing, without a word (OSRS 3299 t17784).
  *
  * Whoever has not heard Skippy's tale out has no reason to throw one: what they say is the OSRS wiki's (Ominous Fishing Spot).
  */
@@ -115,11 +117,12 @@ const lure: itemOnObjectActionHandler = async ({ player, object, position }) => 
             VIAL.offset,
         );
     }
-    try {
-        await player.tickQueue.requestTicks({ ticks: BLAST_TICKS, type: QueueType.SOFT });
-        player.playSound(EXPLOSION_SOUND);
-        await player.tickQueue.requestTicks({ ticks: CLIMB_OUT_TICKS, type: QueueType.SOFT });
-    } catch {
+    // A script's delay lasts a tick longer than its number
+    if (!(await waitsThere(player, BLAST_TICKS - 1))) {
+        return;
+    }
+    player.playSound(EXPLOSION_SOUND);
+    if (!(await waitsThere(player, CLIMB_OUT_TICKS - 1))) {
         return;
     }
     const mogre = await activeWorld.spawnNpc('rs:mogre', SPOTS[object.objectId], 'NORTH', 0, instance, { respawn: false });

@@ -96,6 +96,9 @@ describe('Slayer monsters', () => {
         }
         expect(count('rs:fishing_explosive:6664')).toBe(1);
         const thrown = scene.world.currentTick;
+        // Another at once is not thrown, and nothing is said of it: the player is held till the mogre is there
+        const { x, y } = self().position;
+        await use('rs:fishing_explosive:6664', SPOT);
         for (let tick = 0; tick < 8 && !near('rs:mogre'); tick++) {
             await time.advance(1);
         }
@@ -103,6 +106,12 @@ describe('Slayer monsters', () => {
         expect(near('rs:mogre')!.initialPosition).toMatchObject({ x: 2983, y: 3113 });
         await time.advance(1);
         expect(await messages()).toContain('...and a Mogre appears!');
+        await time.advance(5);
+        expect(scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:mogre')).toHaveLength(1);
+        expect(count('rs:fishing_explosive:6664')).toBe(1);
+        expect((await messages()).filter(line => line.startsWith('You hurl'))).toHaveLength(1);
+        expect(await messages()).not.toContain('There is already one Mogre attacking you!');
+        expect(self().position).toMatchObject({ x, y });
 
         // One at a time: the second explosive stays in the pack
         await use('rs:fishing_explosive:6664', SPOT);

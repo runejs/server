@@ -37,10 +37,5 @@ export const WATER = 'rs:bucket_of_water';
 export const BUCKET = 'rs:bucket';
 export const CURE = 'rs:hangover_cure';
 export const BOOT = 'rs:forlorn_boot';
-/** Nettle tea in a bowl or a cup, with milk or without, and what each leaves ("Skippy is happy to drink it out of a bowl", the RuneScape wiki, 19 October 2006). */
-export const TEAS: Record<string, string> = {
-    'rs:nettle_tea': 'rs:bowl',
-    'rs:nettle_tea:4240': 'rs:bowl',
-    'rs:cup_of_tea:4242': 'rs:empty_cup',
-    'rs:cup_of_tea:4243': 'rs:empty_cup',
-};
+/** Nettle tea in a bowl or a cup, with milk or without ("Skippy is happy to drink it out of a bowl", the RuneScape wiki, 19 October 2006). */
+export const TEAS = ['rs:nettle_tea', 'rs:nettle_tea:4240', 'rs:cup_of_tea:4242', 'rs:cup_of_tea:4243'];

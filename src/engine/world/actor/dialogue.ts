@@ -161,6 +161,8 @@ const twoItemWidgets = [
 /** How large each of two items is drawn (Lost City 377's doubleobjbox calls: 200). */
 const twoItemDialogueZoom = 200;
 /** How large the item is drawn, in percent of its inventory size. */
+/** Their "Click here to continue", with one item or two. */
+const itemPromptChild = (lines: number): number => (lines === 1 ? 2 : 3);
 const itemDialogueZoom = 150;
 export const itemDialogueWidgetIds = [...itemWidgets, ...twoItemWidgets].map(widget => widget.widgetId);
 
@@ -198,14 +200,29 @@ export interface AdditionalOptions {
      * A box without "Click here to continue", not waited for: the dialogue settles as soon as the box is up, and the
      * box stays in the chatbox while the script goes on, until the next dialogue or a close replaces it. A line the
      * game times itself: a cutscene's narration while an explosion plays, Delrith sucked into the vortex. For one
-     * line; a text line shows in the chatbox's plain boxes (215-219), a speaker's line with its continue line blank.
+     * line; a text line shows in the chatbox's plain boxes (215-219), a speaker's line and an item's box with their continue line blank.
      */
     held?: boolean;
 }
 
-/** The chathead boxes whose "Click here to continue" a held line blanked, to be written back before the next use. */
+/** The boxes whose "Click here to continue" a held line blanked, to be written back before the next use. */
 const blankedContinues = new WeakMap<Player, Set<number>>();
 const CONTINUE_TEXT = 'Click here to continue';
+
+/** The prompt of a box that has no twin without one: blanked for a held line, written back for the next one. */
+const setPrompt = (player: Player, widgetId: number, child: number, held?: boolean): void => {
+    let blanked = blankedContinues.get(player);
+    if (held) {
+        player.outgoingPackets.updateWidgetString(widgetId, child, '');
+        if (!blanked) {
+            blanked = new Set();
+            blankedContinues.set(player, blanked);
+        }
+        blanked.add(widgetId);
+    } else if (blanked?.delete(widgetId)) {
+        player.outgoingPackets.updateWidgetString(widgetId, child, CONTINUE_TEXT);
+    }
+};
 
 interface NpcParticipant {
     npc: Npc | number | string;
@@ -672,6 +689,7 @@ async function runDialogueAction(
                 player.outgoingPackets.setItemOnWidget(widgetId, two.second, secondItemId, zoom);
             }
             lines.forEach((line, index) => player.outgoingPackets.updateWidgetString(widgetId, widget.lineChildren[index], line));
+            setPrompt(player, widgetId, itemPromptChild(lines.length), additionalOptions?.held);
         }
     } else if (dialogueAction.type === 'TITLED') {
         // Text-only dialogue.
@@ -783,19 +801,8 @@ async function runDialogueAction(
                 player.outgoingPackets.updateWidgetString(widgetId, 2 + i, lines[i]);
             }
 
-            // The continue line follows the text lines: blanked for a held line, written back for the next one
-            const continueChild = 2 + lines.length;
-            let blanked = blankedContinues.get(player);
-            if (additionalOptions?.held) {
-                player.outgoingPackets.updateWidgetString(widgetId, continueChild, '');
-                if (!blanked) {
-                    blanked = new Set();
-                    blankedContinues.set(player, blanked);
-                }
-                blanked.add(widgetId);
-            } else if (blanked?.delete(widgetId)) {
-                player.outgoingPackets.updateWidgetString(widgetId, continueChild, CONTINUE_TEXT);
-            }
+            // The continue line follows the text lines
+            setPrompt(player, widgetId, 2 + lines.length, additionalOptions?.held);
         }
     }
 
