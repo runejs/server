@@ -65,7 +65,7 @@ export const does = (player: Player, what: Done): void => {
     quest.metadata[what] = true;
     player.setQuestProgress(QUEST_ID, stageOf(player));
 };
-export const isBridgeMended = (player: Player): boolean => hasDone(player, 'westPlank', 'eastPlank');
+export const isBridgeMended = (player: Player): boolean => isComplete(player) || hasDone(player, 'westPlank', 'eastPlank');
 
 export const horrorVarps: QuestVarps = ({ complete, progress, metadata }) => [
     {
@@ -77,6 +77,17 @@ export const horrorVarps: QuestVarps = ({ complete, progress, metadata }) => [
     },
 ];
 
+export interface HorrorState {
+    /** The prayer books they have been given, by god, and which of its pages each has. */
+    books?: Partial<Record<string, number[]>>;
+}
+export const stateOf = (player: Player): HorrorState => player.getQuest(QUEST_ID).metadata;
+export const update = (player: Player, changes: HorrorState): void => {
+    Object.assign(player.getQuest(QUEST_ID).metadata, changes);
+};
+
 /** In the pack or in the bank. */
 export const owns = (player: Player, key: string): boolean => player.inventory.has(key) || player.bank.has(key);
+/** Or worn. */
+export const ownsAnywhere = (player: Player, key: string): boolean => owns(player, key) || player.equipment.has(key);
 export const KEY = 'rs:lighthouse_key';

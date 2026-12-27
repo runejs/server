@@ -30,6 +30,8 @@ const PAIRS: [number, [x: number, y: number], number, [x: number, y: number]][] 
     [4558, [2514, 3617], 4559, [2514, 3619]],
 ];
 const LEADS_TO = new Map(PAIRS.flatMap(([a, atA, b, atB]) => [[a, atB] as const, [b, atA] as const]));
+/** Where the step on is not straight ahead, but round the corner of the rocks. */
+const STEPS_ASIDE: Record<number, readonly [number, number]> = { 4555: [0, -1] };
 /** Those leapt from the ends of the two wide gaps, which teach something. */
 const WIDE = [4552, 4553, 4556, 4557];
 const WIDE_XP = 2;
@@ -82,7 +84,7 @@ const jumpAcross = ({ player, object }: ObjectInteractionAction): Promise<void> 
         }
         await glide(player, Seq.STONE_LEAP, 19, new Position(x, y, player.position.level), 47, 59, onward, 1);
         player.playSound(JUMP_NO_LAND);
-        await walkOver(player, dx, dy);
+        await walkOver(player, ...(STEPS_ASIDE[object.objectId] ?? ([dx, dy] as const)));
         if (WIDE.includes(object.objectId)) {
             player.skills.addExp('agility', WIDE_XP);
         }
