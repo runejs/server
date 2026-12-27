@@ -131,7 +131,8 @@ export const LOOKS: readonly Looks[] = [
     { of: /^hundred_pirate_giant_mudskipper/, ...named('mudskipper'), defend: 'mudskipper_block', sounds: heard('mudskipper') },
     { of: /^hundred_ilm_snake$/, ...named('royal_sea_snake'), sounds: heard('snake') },
     { of: /^soulbane_fear_beast$/, attack: 'fear_attack', defend: 'fear_parry', death: 'fear_death' },
-    { of: /^soulbane_conf_beast$/, attack: 'confattack', defend: 'confparry', death: 'confdeath' },
+    // Its blow by hand is the movement Jagex calls its shot: recorded, 8 of 8 (cap3226)
+    { of: /^soulbane_conf_beast$/, attack: 'confrange', defend: 'confparry', death: 'confdeath' },
     { of: /^soulbane_less_beast3$/, attack: 'lessattack', defend: 'lessparry', death: 'lessdeath', sounds: heard('hopeless') },
     { of: /^rag_vulture$/, ...named('vulture_ground'), defend: 'vulture_ground_block', sounds: heard('vulture') },
     { of: /^battle_tortoise$/, ...named('battle_tortoise'), sounds: heard('gnome_tortoise') },
@@ -156,10 +157,10 @@ export const LOOKS: readonly Looks[] = [
         death: 'human_death',
         sounds: { attack: 'unarmed_punch', defend: 'human_hit', death: 'human_death' },
     },
-    // By their weapons as the client draws them: the elves' and the hideout's Mourners' polearm, the Tyras guards' halberd,
-    // from two tiles (the OSRS wiki; tip.it, October 2006), and the staves of Nardah's guards
+    // By their weapons as the client draws them: the elves' and the hideout's Mourners' polearm, and the Tyras guards' halberd,
+    // swept as the recorded 13 were (cap2972), from two tiles (the OSRS wiki; tip.it, October 2006), and the staves of Nardah's guards
     {
-        of: /^(regicide_darkelf2|mourner_hideout_guard)$/,
+        of: /^(regicide_darkelf2|mourning_guard_melee2?|mourner_hideout_guard)$/,
         attack: 'human_spear_spike',
         defend: 'human_spear_block',
         death: 'human_death',
@@ -168,10 +169,10 @@ export const LOOKS: readonly Looks[] = [
     },
     {
         of: /^regicide_tyras_(camp_)?guard$/,
-        attack: 'human_spear_spike',
+        attack: 'human_scythe_sweep',
         defend: 'human_spear_block',
         death: 'human_death',
-        sounds: { attack: 'halberd_swipe', defend: 'human_hit', death: 'human_death' },
+        sounds: { attack: 'scythe_slash', defend: 'blade2', death: 'human_death' },
         reach: 2,
     },
     {
