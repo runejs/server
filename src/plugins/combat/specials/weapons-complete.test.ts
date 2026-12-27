@@ -2,7 +2,7 @@ import { readdirSync } from 'fs';
 import { join, resolve } from 'path';
 import { type ItemDetails, loadItemConfigurations } from '@engine/config/item-config';
 import { ItemRegistry } from '@engine/config/item-registry';
-import { firesFrom } from '../core/ammunition';
+import { firesFrom, projectileOf } from '../core/ammunition';
 import { isSpecialAttackKey } from '../core/specials';
 
 /**
@@ -72,6 +72,16 @@ describe('the weapons', () => {
             return special && !isSpecialAttackKey(special.key) ? [`${key}: ${special.key}`] : [];
         });
         expect(unknown).toEqual([]);
+    });
+
+    // Lost City 377 and Old School's own cache have level 40 for them, and the arrows' own words are "Can only be fired with yew or magic bows."
+    it('fire ice arrows with a look of their own, and only from a yew bow up', () => {
+        const level = (key: string) => items[key].equipmentData?.requirements?.skills?.ranged ?? 1;
+        const ice = items['rs:ice_arrows'];
+        const bows = ['maple_shortbow', 'maple_longbow', 'yew_shortbow', 'yew_longbow', 'magic_shortbow', 'magic_longbow'];
+        const firing = bows.filter(bow => firesFrom(items[`rs:${bow}`], ice) && level('rs:ice_arrows') <= level(`rs:${bow}`));
+        expect(firing).toEqual(['yew_shortbow', 'yew_longbow', 'magic_shortbow', 'magic_longbow']);
+        expect(projectileOf(ice)).toEqual({ launch: 25, travel: 16 });
     });
 
     it('that fire from the quiver have something to fire', () => {
