@@ -2,6 +2,9 @@ import { filestore } from '@server/game/game-server';
 
 const varbitMasks: number[] = [];
 
+/** Whether there is anybody or anything to be seen for this value: a form's id, and none (-1, or 65535 as the cache writes it) where nothing is. */
+export const isForm = (id: number | null | undefined): id is number => id !== null && id !== undefined && id >= 0 && id !== 65535;
+
 /**
  * Returns the index to morph actor/object into, based on set config
  * @param varbitId

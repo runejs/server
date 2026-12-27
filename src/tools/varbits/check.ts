@@ -83,10 +83,10 @@ const tabName = (line: number): string | undefined =>
  * What a quest sends at each stage its journal has an entry for, for a player who has done nothing but reach it; and before and after
  * it, which is all that is known of a miniquest, as it has no journal.
  */
-const valuesOf = ({ id, name, questTabId, questTabText, journalHandler, varps }: Quest): QuestValues => {
+const valuesOf = ({ id, name, questTabId, questTabText, journalHandler, varps, stages = [] }: Quest): QuestValues => {
     const sends: QuestValues['sends'] = new Map();
     const player = new Player(null as any, null as any, null as any, 1, 'varbits', 'varbits', true);
-    for (const stage of varps ? new Set(['0', ...Object.keys(journalHandler), 'complete']) : []) {
+    for (const stage of varps ? new Set(['0', ...Object.keys(journalHandler), ...stages.map(String), 'complete']) : []) {
         const quest = new PlayerQuest(id);
         quest.complete = stage === 'complete';
         quest.progress = quest.complete ? 'complete' : Number(stage);

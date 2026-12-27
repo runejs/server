@@ -1,7 +1,9 @@
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -9,14 +11,17 @@ import { Position } from '@engine/world/position';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { takeOne } from '@plugins/items/take-one';
+import { Mood } from '@plugins/quests/mesanim';
+import { QUEST_ID as SKIPPYS_TALE } from '@plugins/quests/skippy-and-the-mogres/stages';
+import { waitsThere } from '@plugins/quests/waits-there';
 
 /**
  * Mudskipper Point's mogres, which come only to a fishing explosive hurled at an ominous fishing spot. Everything here
  * is from OSRS recording 464 (seven lures) but what is marked: the throw, the blast three ticks on, the mogre two after
- * that on its spot's own tile, with a shout, set on the player.
+ * that on its spot's own tile, with a shout, set on the player. Until it is there the player is held: they click to walk from the first tick on, and step in
+ * the sixth (t1996, t3115), and a second explosive used on the spot comes to nothing, without a word (OSRS 3299 t17784).
  *
- * Skippy and the Mogres is not built: once it is, a player who hasn't done it is to be told "Sinister as that fishing
- * spot is, why would I want to explode it?" instead (OSRS wiki).
+ * Whoever has not heard Skippy's tale out has no reason to throw one: what they say is the OSRS wiki's (Ominous Fishing Spot).
  */
 const EXPLOSIVE = 'rs:fishing_explosive:6664';
 /** Each spot, and where its mogre climbs out. */
@@ -43,7 +48,7 @@ const CLIMB_OUT_TICKS = 2;
  * came, long after they had lost the player.
  */
 const LOOK_TICKS = 130;
-/** UNVERIFIED (MO-1): 2009scape's list; the first four are recorded. A recording of any of the last three would settle it. */
+/** All seven recorded (OSRS 3299). */
 const SHOUTS = [
     'Da boom-boom kill all da fishies!',
     'I smack you good!',
@@ -54,8 +59,8 @@ const SHOUTS = [
     'I get you!',
 ];
 
-/** The mogre each player has drawn out. */
-const mogres = new WeakMap<Player, Npc>();
+/** The mogre each player has drawn out, by their name: it stays ashore a while without them, and is still theirs when they log in again. */
+const mogres = new Map<string, Npc>();
 
 const chebyshev = (a: Position, b: Position): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
@@ -70,16 +75,24 @@ const diveBack = async (mogre: Npc, player: Player): Promise<void> => {
         player.sendMessage('Splash! The Mogre dives back into the water to search for fish.');
     } catch {
         // Killed, or the player gone
+    } finally {
+        if (mogres.get(player.username) === mogre) {
+            mogres.delete(player.username);
+        }
     }
 };
 
 const lure: itemOnObjectActionHandler = async ({ player, object, position }) => {
+    if (!questStageReached(questProgressOf(player, SKIPPYS_TALE), 'complete')) {
+        await dialogue([player], [player => [Mood.neutral, `Sinister as that fishing spot is, why would I want to explode it?`]]);
+        return;
+    }
     if (chebyshev(player.position, position) <= TOO_CLOSE) {
         // UNVERIFIED (MO-2): the OSRS wiki's words; whether over the head or in the chatbox no source says
         player.overhead('If this thing explodes, I think I should stand a liiiiittle further away...');
         return;
     }
-    if (mogres.get(player)?.exists) {
+    if (mogres.get(player.username)?.exists) {
         player.sendMessage('There is already one Mogre attacking you!');
         return;
     }
@@ -108,15 +121,16 @@ const lure: itemOnObjectActionHandler = async ({ player, object, position }) => 
             VIAL.offset,
         );
     }
-    try {
-        await player.tickQueue.requestTicks({ ticks: BLAST_TICKS, type: QueueType.SOFT });
-        player.playSound(EXPLOSION_SOUND);
-        await player.tickQueue.requestTicks({ ticks: CLIMB_OUT_TICKS, type: QueueType.SOFT });
-    } catch {
+    // A script's delay lasts a tick longer than its number
+    if (!(await waitsThere(player, BLAST_TICKS - 1))) {
+        return;
+    }
+    player.playSound(EXPLOSION_SOUND);
+    if (!(await waitsThere(player, CLIMB_OUT_TICKS - 1))) {
         return;
     }
     const mogre = await activeWorld.spawnNpc('rs:mogre', SPOTS[object.objectId], 'NORTH', 0, instance, { respawn: false });
-    mogres.set(player, mogre);
+    mogres.set(player.username, mogre);
     player.sendMessage('...and a Mogre appears!');
     mogre.say(SHOUTS[Math.floor(random() * SHOUTS.length)]);
     turnOn(mogre, player);
