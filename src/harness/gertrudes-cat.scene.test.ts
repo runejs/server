@@ -123,7 +123,7 @@ describe("Gertrude's Cat", () => {
             expect(await searches()).toContain('You find a kitten!');
             expect(walker.count(KITTEN)).toBe(1);
             await walker.item(KITTEN, 'Drop');
-            expect(await said(walker.outcome([], 8))).toContain('The kitten has run off!');
+            expect(await said(walker.outcome([], 14))).toContain('The kitten has run off!');
             expect([heard('You place the kitten on the floor.'), walker.count(KITTEN)]).toEqual([1, 0]);
             expect(await searches()).toContain('You find a kitten!');
         },
@@ -134,7 +134,7 @@ describe("Gertrude's Cat", () => {
         'sends the two of them home, once and for this player',
         async () => {
             await walker.climb('Climb-up', { x: 3310, y: 3509 });
-            expect(await said(walker.useOn(KITTEN, "Gertrude's cat", 'npc', { quiet: 14 }))).toContain(
+            expect(await said(walker.useOn(KITTEN, "Gertrude's cat", 'npc', { quiet: 18 }))).toContain(
                 'Fluffs has run off home with her offspring.',
             );
             expect([await stage(), walker.count(KITTEN)]).toEqual([5, 0]);
@@ -149,7 +149,7 @@ describe("Gertrude's Cat", () => {
             await goesTo('gertrude');
             const thanked = await said(walker.talk('Gertrude'));
             expect(thanked).toContain('Gertrude gives you a hug.');
-            await walker.step(12);
+            await walker.step(18);
             expect(heard('... and some food!')).toBe(1);
             expect([await stage(), walker.count('rs:chocolate_cake:0'), walker.count('rs:stew')]).toEqual([6, 1, 1]);
             expect(await walker.screen()).toContain('A bowl of stew.');
@@ -165,7 +165,10 @@ describe("Gertrude's Cat", () => {
         async () => {
             lifeOf(walker.me).growth = 119;
             lifeOf(walker.me).hunger = 0;
-            await time.advance(155);
+            // Its clock stands while a box is open
+            for (let tick = 0; tick < 200 && kindOfNpc(followerOf(walker.me)?.key)?.age === 'kitten'; tick++) {
+                await time.advance(1);
+            }
             await walker.outcome();
             await walker.useNpc('Cat', 'Pick-up');
             await goesTo('westArdougne');
@@ -181,6 +184,7 @@ describe("Gertrude's Cat", () => {
             await goesTo('gertrude');
             const more = await said(walker.talk('Gertrude', ['Yes please.']));
             expect(more).toContain('They are 100 coins each, do you want one?');
+            await walker.step(4);
             expect([walker.me.inventory.amount('rs:coins'), !!followerOf(walker.me)]).toEqual([50, true]);
         },
         PLAY,

@@ -231,7 +231,8 @@ describe('a kitten of one’s own', () => {
             await time.advance(3);
             await interacts('Shoo-away.', "No I'm not.");
             expect([heard('You choose not to shoo away the cat.'), !!cat()]).toEqual([1, true]);
-            Object.assign(lifeOf(walker.me), { hunger: 19, lonely: 0 });
+            // A kitten's life: the grown cat of before is in the pack, and nobody but a scene has both
+            Object.assign(lifeOf(walker.me), { growth: 50, hunger: 19, lonely: 0 });
             // Its clock stands while a box is open
             for (let tick = 0; tick < 200 && followerOf(walker.me); tick++) {
                 await time.advance(1);
