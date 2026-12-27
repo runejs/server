@@ -40,6 +40,9 @@ describe("The Knight's Sword, as it was", () => {
         Object.assign(i.self().getQuest(QUEST_ID), { progress: Stage.lookingBlurite, complete: false });
         i.self().inventory.clear();
         await i.put(BY_THE_SQUIRE);
+        // The scroll of the time before, and the level-up that waits behind it: else that box is taken for all the squire says
+        i.self().interfaceState.closeAllSlots();
+        await i.hearOut([], 8);
     };
 
     beforeAll(async () => {

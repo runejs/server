@@ -112,11 +112,13 @@ describe('items in the hand', () => {
 
     it("drinks a bottle of wine, a cup of tea and Braindeath 'rum'", async () => {
         const { hitpoints, attack, strength, defence } = self().skills;
-        // A hitpoint may come back by itself meanwhile
+        // Once a minute a point comes back by itself, or a raised level sinks by one: that may be between the sip and the look
         const healed = (by: number) => [by, by + 1].includes(hitpoints.level - 20);
+        const drainedTo = (to: number, { level }: { level: number }) => [to, to + 1].includes(level);
+        const raisedTo = (to: number, { level }: { level: number }) => [to, to - 1].includes(level);
         self().skills.setLevel('hitpoints', 20);
         await use('rs:bottle_of_wine', 'Drink');
-        expect([held(), healed(14), attack.level]).toEqual([[gameId('rs:empty_wine_bottle')], true, 47]);
+        expect([held(), healed(14), drainedTo(47, attack)]).toEqual([[gameId('rs:empty_wine_bottle')], true, true]);
         await time.advance(3);
         self().skills.setLevel('hitpoints', 20);
         await use('rs:cup_of_tea', 'Drink');
@@ -124,7 +126,7 @@ describe('items in the hand', () => {
         await time.advance(3);
         self().skills.setLevel('defence', 40);
         await use('rs:braindeath_rum', 'Drink');
-        expect([held(), strength.level, defence.level]).toEqual([[], 53, 36]);
+        expect([held(), raisedTo(53, strength), drainedTo(36, defence)]).toEqual([[], true, true]);
         expect(await chat(1)).toEqual(["With a sense of impending doom you drink the 'rum'. You try very hard not to die."]);
     });
 

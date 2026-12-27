@@ -87,9 +87,15 @@ describe('Scorpion Catcher, cut short', () => {
     const useCage = async (channel: PlayerChannel, who: Player, key: string) => {
         await channel.openTab(INVENTORY_TAB);
         await time.advance(1);
+        const scorpion = async () => (await channel.look(12)).entities.find(({ name }) => name === 'Kharid Scorpion')!;
+        // It strolls: the camera is turned first until it is in the picture
+        for (let turns = 0; turns < 12 && !(await channel.menuFor((await scorpion()).ref).catch(() => null)); turns++) {
+            await channel.camera('left', 20);
+            await time.advance(1);
+        }
         await channel.click(`item:${who.inventory.findIndex(gameId(key))}`, 'Use');
         await time.advance(1);
-        const { ref } = (await channel.look(12)).entities.find(({ name }) => name === 'Kharid Scorpion')!;
+        const { ref } = await scorpion();
         const row = (await channel.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
         await channel.click(ref, row.option);
     };

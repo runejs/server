@@ -95,6 +95,8 @@ describe("the Telekinetic Theatre's private mazes", () => {
             expect((await player.look(25)).groundItems.map(({ id }) => id)).toContain(gameId(STATUE));
             void observe(q.me(), statueOf(q.me()));
             await time.advance(20);
+            // From where one comes in, however far from the maze that is, the view stays
+            expect({ maze: index + 1, fromAbove: q.me().camera.active }).toEqual({ maze: index + 1, fromAbove: true });
             seen[index + 1] = await black(`maze-${index + 1}`);
             void observe(q.me(), statueOf(q.me()));
             await time.advance(2);

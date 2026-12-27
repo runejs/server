@@ -188,6 +188,15 @@ describe('Pest Control', () => {
         await time.advance(2);
         await until('something to fight', () => game().living().length > 0);
         expect(game().living().length).toBeLessThanOrEqual(5);
+        // The strip is written once a tick, before that tick's blows: in every tick it shows the count of the one before
+        const stripFollows = async (ticks: number): Promise<void> => {
+            for (let tick = 0; tick < ticks; tick++) {
+                const counted = String(game().damageOf(self()));
+                await time.advance(1);
+                const [, , shown] = await overlay();
+                expect(shown).toBe(counted);
+            }
+        };
         for (let tries = 0; tries < 8 && game().damageOf(self()) === 0; tries++) {
             keepTheKnight();
             const [nearest] = game()
@@ -198,16 +207,17 @@ describe('Pest Control', () => {
                 await walkOnFoot(player, time, nearest.position, 6).catch(() => undefined);
                 await attack(nearest).catch(() => undefined);
             }
-            await time.advance(12);
+            await stripFollows(12);
         }
-        const damage = game().damageOf(self());
-        expect(damage).toBeGreaterThan(0);
-        await time.advance(1);
-        expect(await overlay()).toContain(String(game().damageOf(self())));
+        expect(game().damageOf(self())).toBeGreaterThan(0);
+        // And the last blow of the fight stands on it a tick on
+        await stripFollows(1);
     }, 400_000);
 
     it('has its defences mended with a log and a hammer, for five', async () => {
         const place = { x: 2676, y: 2585 };
+        // Left alive, what was fought before has the player strike back once they stand there, and follow it away
+        lets('spinner', 'rs:spinner');
         keepTheKnight();
         await walkOnFoot(player, time, place, 2);
         game().defences.strike(place);

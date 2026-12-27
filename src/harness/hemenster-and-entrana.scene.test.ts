@@ -102,6 +102,8 @@ describe('Hemenster and Entrana', () => {
         expect((await player.look(0)).interfaces.screen).toBe(SHOP);
         expect(await talkTo('mazion')).toMatch(/Nice weather|fine day today|stole my banana/);
         expect(await talkTo('priest')).toContain('May it be spiritually uplifting!');
+        // At the water's edge: from the lake itself nobody gets out to him
+        await goTo(2911, 3416);
         expect(await talkTo('tegid')).toContain('I suppose it is.');
     });
 

@@ -46,7 +46,8 @@ const FOR_FIVE = { points: 8, experience: 1_000, runes: { itemId: 'rs:law_rune',
 const VIEW = { from: [5, 13, 2275], at: [5, 12, 200], speed: { base: 10, scale: 10 } } as const;
 /**
  * UNVERIFIED (MTA-6): how far from the maze the view is one's own again: "a certain distance away from the perimeter" (2334), here as far as
- * the spell reaches. And that it is so as the maze is solved. A film of 2006-07 with the view on would settle both.
+ * the spell reaches, or as they stood when they asked for it: four of the mazes are entered from farther off. And that it is so as the maze
+ * is solved. A film of 2006-07 with the view on would settle both.
  */
 const VIEW_ENDS_BEYOND = 10;
 
@@ -236,12 +237,13 @@ export const observe = async (player: Player, item: WorldItem): Promise<void> =>
         return;
     }
     game.observing = true;
+    const endsBeyond = Math.max(VIEW_ENDS_BEYOND, awayFrom(game.maze, player.position));
     const [x, y] = game.maze.corner;
     player.camera.moveTo({ x: x + VIEW.from[0], y: y + VIEW.from[1], height: VIEW.from[2] }, VIEW.speed);
     player.camera.lookAt({ x: x + VIEW.at[0], y: y + VIEW.at[1], height: VIEW.at[2] }, VIEW.speed);
     while (game.observing) {
         await schedule(1);
-        if (games.get(player) === game && awayFrom(game.maze, player.position) > VIEW_ENDS_BEYOND) {
+        if (games.get(player) === game && awayFrom(game.maze, player.position) > endsBeyond) {
             ownView(player, game);
         }
     }

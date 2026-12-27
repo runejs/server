@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { Position } from '@engine/world/position';
+import { Lubufu, update } from '@plugins/quests/tai-bwo-wannai-trio/stages';
 import * as fishing from '../../data/config/fishing.json';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -249,6 +250,14 @@ describe('fishing', () => {
         trainedTo(self(), 'fishing', 99);
         give(3159, 3150);
         await put(2998, 3155);
+        // Not for whoever has never learnt it of Lubufu
+        await fishAt(1176, 'Fish');
+        await until(() => false, 4);
+        expect(await dialogueText()).toContain("You don't even know how to use the vessel!");
+        expect(count(3159)).toBe(1);
+        self().interfaceState.closeAllSlots();
+        update(self(), { lubufu: Lubufu.done });
+        await time.advance(1);
         await fishAt(1176, 'Fish');
         // The lobster pot's sound, as late into the movement as there
         const lowered = await time.until({ observation: 'message.PlaySound', where: { soundId: 2600, delay: 20 }, maxTicks: 10 });
