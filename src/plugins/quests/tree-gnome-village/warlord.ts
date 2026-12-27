@@ -52,7 +52,16 @@ export const talkToWarlord = async ({ player, npc }: NpcInteractionAction): Prom
     }
 };
 
-export const warlordIsKilled: npcDeathActionHandler = async ({ killer: player }) => {
+const FALLS: DialogueTree = [
+    text =>
+        `As the warlord falls to the ground, a ghostly vapour\nfloats upwards from his battle-worn armour. Out of sight\nyou hear a shrill scream in the still air of the valley.`,
+];
+const FALLS_WITH_ORBS: DialogueTree = [
+    text =>
+        `As the warlord falls to the ground, a ghostly vapour\nfloats upwards from his battle worn armour. Out of sight\nyou hear a shrill scream in the still air of the valley.\nYou search his satchel and find the orbs of protection.`,
+];
+/** He is gone from the world once this returns, and so it waits for no box. */
+export const warlordIsKilled: npcDeathActionHandler = ({ killer: player }) => {
     if (!player || !isPlayer(player)) {
         return;
     }
@@ -60,25 +69,12 @@ export const warlordIsKilled: npcDeathActionHandler = async ({ killer: player })
     if ((stage !== Stage.returnedOrb && stage !== Stage.beatWarlord) || orbsAreBack(player)) {
         return;
     }
-    if (owns(player, ORBS)) {
-        await dialogue(
-            [player],
-            [
-                text =>
-                    `As the warlord falls to the ground, a ghostly vapour\nfloats upwards from his battle-worn armour. Out of sight\nyou hear a shrill scream in the still air of the valley.`,
-            ],
-        );
-        return;
+    const hadOrbs = owns(player, ORBS);
+    if (!hadOrbs) {
+        goesFrom(player, Stage.returnedOrb, Stage.beatWarlord);
+        giveOrDrop(player, { itemId: gameId(ORBS), amount: 1 });
     }
-    goesFrom(player, Stage.returnedOrb, Stage.beatWarlord);
-    giveOrDrop(player, { itemId: gameId(ORBS), amount: 1 });
-    await dialogue(
-        [player],
-        [
-            text =>
-                `As the warlord falls to the ground, a ghostly vapour\nfloats upwards from his battle worn armour. Out of sight\nyou hear a shrill scream in the still air of the valley.\nYou search his satchel and find the orbs of protection.`,
-        ],
-    );
+    void player.showWhenFree(() => void dialogue([player], hadOrbs ? FALLS : FALLS_WITH_ORBS), { wait: 0 });
 };
 
 /** Orbs that lie about, because they did not fit. */

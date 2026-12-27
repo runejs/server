@@ -99,6 +99,8 @@ describe('Tree Gnome Village, from the first orb to the end', () => {
             const dared = said(await walker.talk('Khazard warlord'));
             expect(dared).toContain('These orbs are part of a much larger picture.');
             await walker.fight('Khazard warlord');
+            // Gone at once, whether the box is read or not
+            expect(scene.world.findNpcsByKey(WARLORD).some(({ exists }) => exists)).toBe(false);
             expect(said(await walker.outcome())).toContain('You search his satchel and find the orbs of protection.');
             expect([walker.count(ORBS), ...(await at())]).toEqual([1, Stage.beatWarlord, 8, 1]);
         },
