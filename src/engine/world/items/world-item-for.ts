@@ -9,7 +9,7 @@ import type { WorldItem } from './world-item';
 export const worldItemFor = (player: Player, position: Position, itemId: number): WorldItem | null => {
     for (const instance of [player.instance, player.personalInstance]) {
         const lying = instance.getInstancedChunk(position)?.mods?.get(position.key)?.worldItems ?? [];
-        const theirs = lying.find(item => item.itemId === itemId && !item.removed && (!item.owner || item.owner.equals(player)));
+        const theirs = lying.find(item => item.itemId === itemId && !item.removed && (!item.owner || item.owner.isSamePerson(player)));
         if (theirs) {
             return theirs;
         }

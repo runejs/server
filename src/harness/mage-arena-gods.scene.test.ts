@@ -135,8 +135,12 @@ describe("the gods' chamber", () => {
         await click('npc', 'Chamber guardian', 'Talk-to');
         expect(await talkThrough()).toContain('Sssshhh... the gods are talking. I can hear their whispers.');
         await click('npc', 'Chamber guardian', 'Trade');
-        said.push(...messages((await time.advance(4)).observations));
-        expect(said).toContain('The guardian is deep in concentration.');
+        // As long as the way to him is: he strolls on meanwhile
+        const REFUSES = 'The guardian is deep in concentration.';
+        for (let tick = 0; tick < 25 && !said.includes(REFUSES); tick++) {
+            said.push(...messages((await time.advance(1)).observations));
+        }
+        expect(said).toContain(REFUSES);
     });
 
     it("is given Saradomin's cape at his statue, before them on the ground", async () => {

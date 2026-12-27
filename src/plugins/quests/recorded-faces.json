@@ -186,6 +186,12 @@
         ],
         "npc: Not a problem for a friend of Sir What's-his-face.": ["happy", "1843 t9892"]
     },
+    "dragon-slayer/wormbrain.ts": {
+        "player: What are you in for?": ["quiz", "323 t4667"],
+        "player: Well, did the stuff belong to you?": ["neutral", "323 t4669"],
+        "player: Well, that would be why then.": ["neutral", "323 t4671"],
+        "player: Sorry, thought this was a zoo.": ["neutral", "323 t4764"]
+    },
     "druidic-ritual/kaqemeex.ts": {
         "npc: Herblore is the skill of working with herbs and other ingredients, to make useful potions and poison.": [
             "neutral",
@@ -252,6 +258,12 @@
         "player: Hello.": ["neutral", "1694 t6292"],
         "npc: Hi, what can I get you? We have a range of quality brews.": ["happy", "1694 t6294"]
     },
+    "gertrudes-cat/boys.ts": {
+        "player: Hello again.": ["happy", "1663 t2463"],
+        "npc: You think you're tough do you?": ["angry", "1663 t2369"],
+        "player: Pardon?": ["shock", "1663 t2371"],
+        "player: Really?": ["bored", "1663 t2373"]
+    },
     "gertrudes-cat/gertrude.ts": {
         "player: Hello again.": ["happy", "1723 t10282"],
         "player: Do you have any more kittens?": ["happy", "1723 t10290"],
@@ -288,6 +300,12 @@
     },
     "haunted-mine/zealot.ts": {
         "npc: State thy allegiance stranger.": ["angry", "1768 t4972"],
+        "npc: That hardly seems likely. There is no way you could have made it to the bottom of the mines without the key which is in my possession.": [
+            "confused",
+            "3063 t5882"
+        ],
+        "player: I seem to have misplaced it, sorry.": ["neutral", "3063 t6115"],
+        "npc: Arrrrrrrgh, you're unbelievable. Get out of my sight.": ["angry", "3063 t6116"],
         "player: I follow the path of Saradomin. Strength through wisdom.": ["happy", "1768 t4993"],
         "npc: Ah, a wise choice my friend. But if you truly follow Saradomin, what brings you to these evil lands?": [
             "happy",
@@ -349,6 +367,30 @@
             "neutral",
             "1768 t5015"
         ],
+        "player: What powers does the salve amulet have?": ["happy", "3063 t5798"],
+        "npc: From what I have heard they would be put to best use in the slaying of the evil undead, the zombies and skeletons that walk this land.": [
+            "neutral",
+            "3063 t5799"
+        ],
+        "player: Thanks for the tip.": ["happy", "3063 t5800"],
+        "player: I've done it, I've managed to recreate the salve amulet that you spoke of.": ["happy", "3063 t5881"],
+        "player: I, er... found another way down.": ["neutral", "3063 t6030"],
+        "npc: Mock me not, this is a serious task I am undertaking. I don't have the time for your halfwitted attempt at humour.": [
+            "angry",
+            "3063 t6031"
+        ],
+        "player: Fine, don't believe me.": ["angry", "3063 t6090"],
+        "player: Correction, the key that was in your possession.": ["happy", "3063 t6112"],
+        "npc: My key, where is it? You stole it?": ["shock", "3063 t6113"],
+        "npc: Return that key to me now!": ["angry", "3063 t6114"],
+        "player: Actually, maybe I'll just keep hold of it for now.": ["happy", "3063 t6319"],
+        "npc: Meddling fool, there are bigger things at stake here than you and your petty thieving intellect can understand.": [
+            "angry",
+            "3063 t6320"
+        ],
+        "player: Ok, I've finished with it now anyway.": ["neutral", "3063 t6477"],
+        "npc: Good, maybe all is not lost, despite your apparent lack of common sense.": ["angry", "3063 t6478"],
+        "player: Er... you're welcome?": ["confused", "3063 t6479"],
         "player: Hello there.": ["neutral", "1768 t4970"]
     },
     "imp-catcher/imp-catcher.plugin.ts": {
@@ -396,6 +438,27 @@
         "npc: Hahaha you're such an amateur!": ["happy", "3174 t1853"],
         "npc: Go away and play with some cabbage amateur!": ["happy", "3174 t1854"]
     },
+    "lost-city/shamus.ts": {
+        "npc: Hey! Yer big elephant! Don't go choppin' down me house, now!": ["angry", "3175 t401"],
+        "npc: Ay yer big elephant! Yer've caught me, to be sure! What would an elephant like yer be wanting wid ol' Shamus then?": [
+            "angry",
+            "3175 t456"
+        ],
+        "player: I'm not sure.": ["confused", "3175 t593"],
+        "npc: Ha! Look at yer! Look at the stupid elephant who tries to go catching a leprechaun when he don't even be knowing what he wants!": [
+            "angry",
+            "3175 t594"
+        ],
+        "player: How do I get to Zanaris again?": ["quiz", "3175 t686"],
+        "npc: Yer stupid elephant! I'll tell yer again! Yer need to be entering the shed in the middle of the swamp while holding a dramenwood staff! Yer can make the Dramen staff": [
+            "angry",
+            "3175 t687"
+        ],
+        "npc: from a dramen tree branch, and there's a Dramen tree on Entrana! Now leave me alone yer great elephant!": [
+            "angry",
+            "3175 t688"
+        ]
+    },
     "nature-spirit/gate-guard.ts": {
         "npc: Yes of course my friend, you seem to be able to handle yourself with those ghasts really well.": ["happy", "365 t7764"],
         "player: Hello there.": ["neutral", "365 t7760"],
@@ -442,6 +505,10 @@
             "3213 t1309"
         ]
     },
+    "romeo-and-juliet/romeo.ts": {
+        "npc: I heard Juliet had died. Terrible business.": ["sad", "1663 t46"],
+        "npc: Her cousin and I are getting on well though. Thanks for your help.": ["happy", "1663 t48"]
+    },
     "rune-mysteries/aubury.ts": {
         "npc: Do you want to buy some runes?": ["happy", "549 t2981"]
     },
@@ -459,6 +526,7 @@
         ]
     },
     "shades-of-mortton/razmire.ts": {
+        "player: Ok, thanks": ["neutral", "3088 t2897"],
         "player: Yes, I'll dispatch those dark and evil creatures.": ["neutral", "1846 t7200"],
         "npc: Great, that's what I wanted to hear. When you've done it, bring back all the remains, I want to inspect them.": [
             "neutral",
@@ -473,6 +541,8 @@
             "neutral",
             "1846 t7197"
         ],
+        "player: Can you open a store for me?": ["neutral", "3088 t2622"],
+        "npc: Sure, which store do you wanna see?": ["happy", "3088 t2623"],
         "npc: Hey, have you killed the five shades yet?": ["happy", "1846 t7291"],
         "player: Yes I have actually!": ["neutral", "1846 t7292"],
         "npc: Great, I'll experiment on these! I think that Ulsquire might be keen to see some shade remains, if you take some over to him, he can possibly give you some extra information about them.": [
@@ -484,6 +554,10 @@
             "1846 t7295"
         ],
         "player: Hey, I've laid a Shade to rest, can you tell me where the Shade lair is now?": ["neutral", "1846 t10384"],
+        "npc: Yeah, great job on putting that Shade to rest. The entrance to the Shade Lair is due North of my shop. Good hunting in the lair my friend!": [
+            "neutral",
+            "3088 t2621"
+        ],
         "player: Hello there, I've started repairing the temple.": ["neutral", "1846 t7821"],
         "npc: That's great, carry on the good work.": ["happy", "1846 t7822"],
         "npc: Have you killed those Shades yet?": ["neutral", "1846 t7209"],
@@ -509,8 +583,16 @@
             "1846 t7471"
         ],
         "player: Hello there, I've started repairing the temple.": ["neutral", "1846 t7821"],
+        "player: Hello there.": ["neutral", "3088 t2279"],
+        "npc: Hello again! Many thanks for helping us to solve the riddle with the Shades, we can start to work now putting all those Shade spirits to rest and get a little bit of a reward to go along with it!": [
+            "happy",
+            "3088 t2284"
+        ],
         "player: I've put the Shade's spirit to rest!": ["neutral", "1846 t10422"],
         "npc: Great! Well done my friend!": ["sad", "1846 t10423"]
+    },
+    "shades-of-mortton/villagers.ts": {
+        "npc: Oh I feel much better for that super serum, I really hate it when I'm afflicted!": ["happy", "3088 t3528"]
     },
     "shadow-of-the-storm/badden.ts": {
         "player: How can I do that?": ["quiz", "572 t756"],
@@ -721,10 +803,39 @@
         "player: Thanks!": ["happy", "572 t904"],
         "npc: Huh.": ["sad", "572 t899"]
     },
+    "shield-of-arrav/baraek.ts": {
+        "player: Can you sell me some furs?": ["quiz", "1663 t384"],
+        "npc: Yeah, sure. They're 20 gold coins each.": ["neutral", "1663 t385"],
+        "npc: Well, I can't go any cheaper than that mate. I have a family to feed.": ["sad", "1663 t705"],
+        "player: 20 gold coins? That's an outrage!": ["angry", "1663 t704"],
+        "player: Hello! I am in search of a quest.": ["neutral", "1663 t752"],
+        "npc: Sorry kiddo, I'm a fur trader not a damsel in distress.": ["neutral", "1663 t753"],
+        "player: Would you like to buy my fur?": ["quiz", "1663 t841"],
+        "npc: Let's have a look at it.": ["neutral", "1663 t842"],
+        "player: I think I'll keep hold of it actually!": ["angry", "1663 t1004"],
+        "npc: Oh ok. Didn't want it anyway!": ["sad", "1663 t1005"],
+        "player: Can you tell me where I can find the Phoenix Gang?": ["quiz", "1663 t359"],
+        "npc: Sh sh sh, not so loud! You don't want to get me in trouble!": ["angry", "1663 t360"],
+        "player: So DO you know where they are?": ["quiz", "1663 t361"],
+        "npc: I may do.": ["neutral", "1663 t362"],
+        "npc: But I don't want to get into trouble for revealing their hideout.": ["neutral", "1663 t363"],
+        "npc: Of course, if I was, say 20 gold coins richer I may happen to be more inclined to take that sort of risk...": [
+            "neutral",
+            "1663 t364"
+        ],
+        "player: Thanks!": ["happy", "1705 t2952"]
+    },
     "shield-of-arrav/curator.ts": {
         "npc: Welcome to the museum of Varrock.": ["neutral", "1695 t7592"]
     },
     "shield-of-arrav/katrine.ts": {
+        "player: I've heard you're the Black Arm Gang.": ["quiz", "1705 t3084"],
+        "npc: Who told you that?": ["angry", "1705 t3085"],
+        "player: I'd rather not reveal my sources.": ["neutral", "1705 t3088"],
+        "player: What is this place?": ["quiz", "1705 t3080"],
+        "npc: It's a private business. Can I help you at all?": ["neutral", "1705 t3081"],
+        "player: I want to become a member of your gang.": ["neutral", "1705 t3092"],
+        "player: Well, you can give me a try can't you?": ["neutral", "1705 t3098"],
         "npc: Have you got those crossbows for me yet?": ["quiz", "1710 t213"],
         "player: Yes, I have.": ["happy", "1710 t215"],
         "player: Hey.": ["neutral", "3219 t3683"],
@@ -734,8 +845,121 @@
         "npc: Nope.": ["neutral", "3219 t3626"],
         "player: Teach me to be a top class criminal.": ["neutral", "3219 t3688"]
     },
+    "shield-of-arrav/reldo-branch.ts": {
+        "player: I'm in search of a quest.": ["neutral", "1705 t2815"],
+        "npc: Let me think actually...": ["confused", "1705 t2818"],
+        "npc: I'm not sure where the book is mind you... but I'm sure it's around here somewhere.": ["confused", "1705 t2823"]
+    },
+    "shield-of-arrav/tramp.ts": {
+        "npc: Spare some change guv?": ["sad", "1663 t8871"],
+        "player: Sorry, I haven't got any.": ["sad", "1663 t8845"],
+        "npc: Thanks anyway.": ["sad", "1663 t8846"],
+        "player: Go get a job!": ["angry", "1663 t8875"],
+        "npc: You startin? I hope your nose falls off!": ["angry", "1663 t8876"],
+        "player: Ok. Here you go.": ["happy", "1663 t8913"],
+        "npc: Hey, thanks a lot!": ["happy", "1663 t8914"],
+        "player: No problem.": ["neutral", "1663 t9024"],
+        "player: So...don't I get some sort of quest hint or something now?": ["quiz", "1663 t9047"],
+        "player: Is there anything down this alleyway?": ["quiz", "1663 t9113"],
+        "player: Thanks for the warning!": ["happy", "1663 t9318"],
+        "npc: Don't worry about it.": ["happy", "1663 t9319"],
+        "player: Do you think they would let me join?": ["quiz", "1705 t3049"]
+    },
+    "skippy-and-the-mogres/talk.ts": {
+        "npc: Ahhhhhhhhhhgh! That's cold! Are you trying to kill me?": ["angry", "3299 t17393"],
+        "player: Nope, just sober you up. Memory coming back yet?": ["happy", "3299 t17394"],
+        "npc: No. But I could do with a bowl of tea to warm myself up a bit. Go grab me one and we'll talk.": ["angry", "3299 t17395"],
+        "player: Any particular type of tea?": ["neutral", "3299 t17396"],
+        "npc: Nettle for preference. Just make sure it's hot.": ["neutral", "3299 t17397"],
+        "npc: And don't throw it at me!": ["angry", "3299 t17398"],
+        "player: What's your problem? You're all clean now.": ["quiz", "3299 t17399"],
+        "player: Hey, Skippy!": ["happy", "3299 t17388"],
+        "npc: What?": ["quiz", "3299 t17390"],
+        "player: I think he's sober enough. And I don't want to use another bucket of water.": ["neutral", "468 t1303"],
+        "player: Well, I could dump this bucket of water over him. That would sober him up a little...": ["neutral", "3299 t17372"],
+        "npc: Ohhhhh...": ["sad", "3299 t17414"],
+        "player: What? What's wrong?": ["quiz", "3299 t17416"],
+        "npc: Not so loud...I think I have a hangover...": ["sad", "3299 t17417"],
+        "player: Great...Well, I doubt you can remember anything through a hangover. What a waste of nettle tea...": [
+            "neutral",
+            "3299 t17418"
+        ],
+        "npc: Hey! A little sympathy here?": ["angry", "3299 t17419"],
+        "npc: Owwowwoww... must remember not to shout...": ["sad", "3299 t17420"],
+        "npc: Look, I do know a hangover cure. If you can get me a bucket of the stuff I think I'll be ok.": ["sad", "3299 t17420"],
+        "player: Wait... is this cure a bucket of chocolate milk and snape grass?": ["quiz", "3299 t17421"],
+        "npc: Yes! That's the stuff!": ["happy", "3299 t17422"],
+        "player: Ahhh. Yes, I've made some of that stuff before. I should be able to get you some, no problem.": ["neutral", "3299 t17423"],
+        "player: I've come to give you your tea.": ["neutral", "3299 t17406"],
+        "npc: Excellent! I was thinking I was going to freeze out here!": ["happy", "3299 t17408"],
+        "npc: Egad! Don't you know not to shout around a guy with a hangover?": ["angry", "3299 t17432"],
+        "npc: Ahhhhhg...No more shouting for me...": ["sad", "3299 t17433"],
+        "npc: What is it anyway?": ["sad", "3299 t17434"],
+        "npc: Gimme!": ["happy", "3299 t17435"],
+        "npc: Ahhhhhhhhhhhhhhh...": ["happy", "3299 t17437"],
+        "npc: Much better...": ["happy", "3299 t17438"],
+        "player: Feeling better?": ["quiz", "3299 t17438"],
+        "npc: Considerably.": ["happy", "3299 t17439"],
+        "player: Then tell me where the mudskippers are!": ["quiz", "3299 t17440"],
+        "npc: I wish you wouldn't go looking for them. Those vicious killers will tear you apart.": ["sad", "3299 t17441"],
+        "npc: It's all becoming clear to me now...": ["sad", "3299 t17442"],
+        "npc: I was fishing using a Fishing Explosive...": ["sad", "3299 t17442"],
+        "player: A Fishing Explosive?": ["quiz", "3299 t17443"],
+        "npc: Well, Slayer Masters sell these highly volatile potions for killing underwater creatures.": ["neutral", "3299 t17444"],
+        "npc: If you don't feel like lobbing a net about all day you can use them to fish with...": ["shifty", "3299 t17445"],
+        "npc: But this time I was startled by what I thought was a giant mudskipper.": ["sad", "3299 t17445"],
+        "npc: What it was, infact, was a...": ["sad", "3299 t17446"],
+        "npc: Dramatic Pause...": ["neutral", "3299 t17446"],
+        "npc: A Mogre!": ["scared", "3299 t17447"],
+        "player: What exactly is a Mogre?": ["quiz", "3299 t17447"],
+        "npc: A Mogre is a type of Ogre that spends most of its time underwater.": ["sad", "3299 t17448"],
+        "npc: They hunt giant mudskippers by wearing their skins and swimming close until they can attack them.": ["sad", "3299 t17449"],
+        "npc: When I used the Fishing Explosive I scared off all the fish, and so the Mogre got out of the water to express its extreme displeasure.": [
+            "sad",
+            "3299 t17449"
+        ],
+        "npc: With an iron mace.": ["sad", "3299 t17450"],
+        "player: I take it the head injury is responsible for the staggering and yelling?": ["quiz", "3299 t17450"],
+        "npc: No, no.": ["happy", "3299 t17451"],
+        "npc: My addiction to almost-lethal alcohol did that.": ["happy", "3299 t17452"],
+        "npc: But if you are set on finding these Mogres just head south from here until you find Mudskipper Point.": [
+            "sad",
+            "3299 t17452"
+        ],
+        "player: The mudskipper-eating monsters are to be found at Mudskipper point?": ["neutral", "3299 t17453"],
+        "player: Shock!": ["shock", "3299 t17454"],
+        "player: Thanks. I'll be careful.": ["neutral", "3299 t17454"],
+        "player: Well Skippy, you will no doubt be glad to hear that I got you your hangover cure!": ["happy", "3299 t17434"],
+        "player: Are you all right? You seem a little...incoherent.": ["quiz", "3299 t17378"],
+        "player: Hey, Skippy.": ["happy", "468 t872"],
+        "npc: Hey you!": ["happy", "468 t873"],
+        "player: How do I annoy the Mogres again?": ["quiz", "468 t874"],
+        "npc: Go south to Mudskipper Point and lob a Fishing Explosive into the sea. You can grab them from the Slayer masters.": [
+            "neutral",
+            "468 t875"
+        ],
+        "player: Thanks! So, what are you going to do now?": ["neutral", "468 t876"],
+        "npc: Well, I was planning on continuing my hobby of wandering up and down this bit of coastline, bellowing random threats and throwing bottles.": [
+            "happy",
+            "468 t877"
+        ],
+        "npc: And you?": ["happy", "468 t878"],
+        "player: I was planning on wandering up and down the landscape, bugging people to see if they had mindblowingly dangerous quests for me to undertake.": [
+            "happy",
+            "468 t879"
+        ],
+        "npc: Well, good luck with that!": ["happy", "468 t880"],
+        "player: You too!": ["happy", "468 t881"],
+        "npc: Weirdo...": ["shifty", "468 t882"],
+        "player: Loony...": ["shifty", "468 t884"]
+    },
     "tai-bwo-wannai-trio/at-home.ts": {
         "player: Thanks.": ["neutral", "75 t5105"],
+        "player: Hello, Tiadeche.": ["neutral", "3030 t1599"],
+        "npc: Hello, Bwana! Would you like to buy some Karambwan?": ["neutral", "3030 t1603"],
+        "player: Yes.": ["neutral", "3030 t1317"],
+        "player: No.": ["neutral", "3030 t1707"],
+        "npc: Very well. Let me know if you change your mind.": ["neutral", "3030 t1708"],
         "npc: Braaar! Your meals are truly excellent, Bwana ...": ["neutral", "75 t5130"],
         "player: I'm glad to hear it.": ["neutral", "75 t5131"],
         "npc: ... but there are some areas which could use some ... improvement.": ["neutral", "75 t5132"],
@@ -746,6 +970,9 @@
             "75 t5137"
         ],
         "player: Ok...": ["neutral", "75 t5138"],
+        "player: Hello, Tinsay.": ["neutral", "3030 t1467"],
+        "npc: Why hello there! What are you doing back here?": ["neutral", "3030 t1468"],
+        "player: Just passing through.": ["bored", "3030 t1469"],
         "npc: Welcome back to Tai Bwo Wannai, stranger.": ["neutral", "75 t5099"],
         "player: I no longer feel a stranger here.": ["neutral", "75 t5100"],
         "npc: And neither do we, thanks to you. My father has requested I give you something of value.": ["neutral", "75 t5101"],
@@ -754,7 +981,11 @@
             "neutral",
             "75 t5104"
         ],
-        "npc: Take care, Bwana.": ["neutral", "75 t5106"]
+        "npc: Take care, Bwana.": ["neutral", "75 t5106"],
+        "player: Hello, Tamayu, first son of Timfraku.": ["neutral", "3030 t1311"],
+        "npc: Stranger, why you have returned?": ["quiz", "3030 t1312"],
+        "player: I'm just passing through.": ["neutral", "3030 t1313"],
+        "npc: Using your new found poison I have been creating spears. Would you like to buy some?": ["quiz", "3030 t1314"]
     },
     "tai-bwo-wannai-trio/lubufu.ts": {
         "npc: Watch where you're going, young whippersnapper!": ["angry", "75 t3253"],
@@ -1146,7 +1377,8 @@
         "player: Here you go.": ["happy", "1723 t12445"],
         "npc: Cheersh matey...": ["confused", "1723 t12448"],
         "player: Thank you very much!": ["happy", "1723 t12459"],
-        "npc: Buy me a drrink pleassh...": ["confused", "1723 t12424"]
+        "player: I think you've had enough.": ["neutral", "1663 t7627"],
+        "npc: Buy me a drrink pleassh...": ["confused", "1663 t7625"]
     },
     "vampire-slayer/morgan.ts": {
         "player: I'll look him up then.": ["neutral", "1718 t8089"],

@@ -165,22 +165,6 @@ export const defaultPlayerTabWidgets = () => [
  */
 const SONGS_FROM_THE_START: readonly number[] = [0, 400, 547, 321, 62, 466, 621];
 
-export enum SidebarTab {
-    COMBAT,
-    SKILL,
-    QUEST,
-    INVENTORY,
-    EQUIMENT,
-    PRAYER,
-    MAGIC,
-    FRIENDS,
-    IGNORE,
-    LOGOUT,
-    SETTINGS,
-    EMOTES,
-    MUSIC,
-}
-
 export { Rights };
 
 /**
@@ -279,7 +263,7 @@ export class Player extends Actor {
     /** A client took this character up again since its last update: what was sent while it was gone went nowhere. */
     private cameBack = false;
     private readonly logoutListeners = new Set<() => void>();
-    private readonly sidebarWidgets = new Map<SidebarTab, number | null>();
+    private readonly sidebarWidgets = new Map<number, number | null>();
     private readonly _outgoingPackets: OutboundPacketHandler;
     private readonly _equipment: ItemContainer;
     private _rights: Rights;
@@ -1219,7 +1203,7 @@ export class Player extends Actor {
      * What a side tab holds, as content last set it: what a cutscene that hid the tabs puts back. The login's tabs, the
      * combat tab's attack styles and the spellbook all go through {@link setSidebarWidget}.
      */
-    public sidebarWidget(sidebarId: SidebarTab): number | null {
+    public sidebarWidget(sidebarId: number): number | null {
         return this.sidebarWidgets.get(sidebarId) ?? null;
     }
 
@@ -1228,7 +1212,7 @@ export class Player extends Actor {
      * @param sidebarId The sidebar to change.
      * @param widgetId The widget to insert into the sidebar.
      */
-    public setSidebarWidget(sidebarId: SidebarTab, widgetId: number | null): void {
+    public setSidebarWidget(sidebarId: number, widgetId: number | null): void {
         this.sidebarWidgets.set(sidebarId, widgetId || null);
         this.outgoingPackets.sendTabWidget(sidebarId, widgetId || null);
 
@@ -1947,6 +1931,14 @@ export class Player extends Actor {
         return this.worldIndex === player.worldIndex && this.username === player.username && this.clientUuid === player.clientUuid;
     }
 
+    /**
+     * Whether it is the same person, though they may have logged in again since: every login has a slot in the world and an object of its
+     * own, so what is kept of a player longer than that (whose a thing on the ground is) must be asked so.
+     */
+    public isSamePerson(player: Player): boolean {
+        return this.username === player.username;
+    }
+
     private inventoryUpdated(event: ContainerUpdateEvent): void {
         if (event.type === 'CLEAR_ALL' || event.type === 'SET_ALL' || event.type === 'SWAP') {
             this.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, this.inventory);
@@ -2021,7 +2013,7 @@ export class Player extends Actor {
             worldMods.spawnedObjects?.forEach(object => chunkUpdateItems.push({ object, type: 'ADD' }));
 
             worldMods.worldItems?.forEach(worldItem => {
-                if (!worldItem.owner || worldItem.owner.equals(this)) {
+                if (!worldItem.owner || worldItem.owner.isSamePerson(this)) {
                     chunkUpdateItems.push({ worldItem, type: 'ADD' });
                 }
             });

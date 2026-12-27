@@ -5,9 +5,10 @@ import type { MagicOnWorldItemAction } from '@engine/action/pipe/magic-on-world-
 import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
-import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import type { Position } from '@engine/world/position';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
@@ -83,7 +84,7 @@ const cast = (player: Player, spell: UtilitySpell, animation: number, graphic: n
  */
 const backToSpellbook = (player: Player): void => {
     player.interfaceState.closeAllSlots();
-    player.outgoingPackets.setCurrentTab(SidebarTab.MAGIC);
+    player.outgoingPackets.setCurrentTab(tabIndex.spells);
 };
 
 /**
