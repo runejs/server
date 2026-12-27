@@ -18,10 +18,10 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { npcNear, tilesApart } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
+import { comesFor, foeOf, isFoeOf, staysOn, vanishes } from '@plugins/quests/own-foe';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { isPeaceful } from '@plugins/quests/waterfall/tomb';
 import { climb, onObstacle } from '@plugins/skills/agility/obstacles';
-import { comesFor, foeOf, isFoeOf, staysOn, vanishes } from './own-foe';
 import { isFremennik, isUnderWay, trialOf, wins } from './stages';
 import { THORVALD } from './thorvald';
 
@@ -59,7 +59,7 @@ const SPEAKS_WITHIN = 11;
 const THORVALD_HEARS = 5;
 
 const threatens = (player: Player): string => {
-    const name = player.username;
+    const name = player.displayName;
     const SHOUTS = [
         `Prepare to die, ${name}!`,
         `I will crush your dead bones!`,
@@ -100,19 +100,20 @@ const isAwaited = async (player: Player): Promise<void> => {
     if (visits.get(player) !== visit || !activeWorld.playerOnline(player) || !isDownThere(player.position)) {
         return;
     }
-    const koschei = await comesFor(player, FORMS[0], { refusal: 'That is not your opponent!', stays: STAYS });
+    const koschei = await comesFor(player, FORMS[0], { refusal: 'That is not your opponent!', stays: STAYS, hasArrow: true });
+    if (!koschei) {
+        return;
+    }
     puffAt(koschei);
-    player.outgoingPackets.showNpcHintIcon(koschei);
     await setsOn(koschei, player);
 };
 
 const isAlone = (player: Player): void => {
     visits.delete(player);
-    const koschei = foeOf(player);
-    if (koschei && FORMS.includes(koschei.key)) {
+    const koschei = foeOf(player, FORMS);
+    if (koschei) {
         vanishes(koschei);
     }
-    player.outgoingPackets.hideHintIcon();
 };
 
 const isUnarmed = (player: Player): boolean =>
@@ -298,8 +299,8 @@ const comesRound = async (player: Player, koschei: Npc): Promise<void> => {
 
 /** Whoever falls to the last form has shown what Thorvald wanted to see: they kneel, and wake up on his roof. */
 export const fallsToKoschei: playerDefeatActionHandler = async ({ player, killer, spare }) => {
-    const koschei = foeOf(player);
-    if (koschei?.key !== FORMS[LAST] || killer !== koschei || !isDownThere(player.position)) {
+    const koschei = foeOf(player, [FORMS[LAST]]);
+    if (!koschei || killer !== koschei || !isDownThere(player.position)) {
         return;
     }
     spare();

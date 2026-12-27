@@ -8,6 +8,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { npcNear, npcNearTile } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
@@ -61,7 +62,7 @@ export const talkToDrinker: npcInteractionActionHandler = async ({ player, npc }
     const tree = isFremennik(player)
         ? [
               manni => [Mood.happy, `Hey! Itsh you again! Whatshyerfashe!`],
-              player => [Mood.quiz, `${player.username}?`],
+              player => [Mood.quiz, `${player.displayName}?`],
               manni => [Mood.happy, `Nah nah nah, not them, the other one, whatshyerfashe!`],
               player => [Mood.quiz, `${fremennikName(player)}?`],
               manni => [Mood.happy, `Thatsh what I said diddle I?`],
@@ -227,7 +228,7 @@ export const talkToManni: npcInteractionActionHandler = async ({ player, npc }) 
         await says([
             player => [Mood.neutral, `Howdy!`],
             manni => [Mood.quiz, `Hey! It's ${fremennikName(player)}! Let me buy you a drink!`],
-            execute(() => player.giveItem('rs:beer')),
+            execute(() => giveOrDrop(player, { itemId: gameId('rs:beer'), amount: 1 })),
             manni => [Mood.neutral, `There ya go! Anyone who can drink like you earns my respect!`],
         ]);
         return;

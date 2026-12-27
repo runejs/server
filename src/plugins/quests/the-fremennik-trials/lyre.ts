@@ -14,6 +14,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { keptFromTeleporting } from '@plugins/buttons/magic-teleports.plugin';
 import { freeTileAround } from '@plugins/combat/core/squares';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { teleportAsSpell } from '@plugins/items/teleports/spell-teleport';
 import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
@@ -325,7 +326,7 @@ export const cutsBranch: objectInteractionActionHandler = async ({ player }) => 
     }
     player.sendMessage('You cut a branch from the strangely musical tree.');
     player.stopAnimation();
-    player.giveItem(BRANCH);
+    giveOrDrop(player, { itemId: gameId(BRANCH), amount: 1 });
     player.skills.addExp('woodcutting', 1);
 };
 

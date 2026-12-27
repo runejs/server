@@ -6,6 +6,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
@@ -56,7 +57,7 @@ const sellsFleece = (player: Player): DialogueTree => [
                           player => [Mood.neutral, `Is that all? Here you go!`],
                           execute(() => {
                               payCoins(player, PRICE);
-                              player.giveItem(FLEECE);
+                              giveOrDrop(player, { itemId: gameId(FLEECE), amount: 1 });
                           }),
                           lalli => [Mood.neutral, `Ha! Stupid human think he buy golden apples, but actually get stupid wool! Hahaha!`],
                       ],

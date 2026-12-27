@@ -10,9 +10,10 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { tilesApart } from '@plugins/quests/fight-arena/stages';
+import { comesFor, foeOf, isFoeOf, vanishes } from '@plugins/quests/own-foe';
 import { takeItems } from '@plugins/travel/fare';
-import { comesFor, foeOf, isFoeOf, vanishes } from './own-foe';
 import { FULL_TALISMAN, TALISMAN } from './sigli';
 import { stateOf, trialOf, update } from './stages';
 
@@ -43,6 +44,8 @@ interface Quarry {
     leaves: number;
 }
 const quarries = new WeakMap<Player, Quarry>();
+/** Whose is on its way to a wood. */
+const settling = new WeakSet<Player>();
 
 const settles = async (player: Player): Promise<Quarry> => {
     const [x, y] = WOODS[randomBetween(0, WOODS.length - 1)];
@@ -82,9 +85,19 @@ export const locates: itemInteractionActionHandler = async ({ player }) => {
         quarry.butterfly.despawn();
         quarry = undefined;
     }
-    quarry ??= await settles(player);
-    const foe = foeOf(player);
-    if (foe?.key === DRAUGEN && tilesApart(foe.position, player.position) <= IS_ABOUT) {
+    if (!quarry) {
+        if (settling.has(player)) {
+            return;
+        }
+        settling.add(player);
+        try {
+            quarry = await settles(player);
+        } finally {
+            settling.delete(player);
+        }
+    }
+    const foe = foeOf(player, [DRAUGEN]);
+    if (foe && tilesApart(foe.position, player.position) <= IS_ABOUT) {
         player.sendMessage(HERE);
         return;
     }
@@ -94,7 +107,14 @@ export const locates: itemInteractionActionHandler = async ({ player }) => {
         return;
     }
     player.sendMessage(HERE);
-    turnOn(await comesFor(player, DRAUGEN, { refusal: "That is someone else's prey...", stays: STAYS }), player, { besideOthers: true });
+    // Fled from, it is not left standing where that was
+    if (foe) {
+        vanishes(foe);
+    }
+    const draugen = await comesFor(player, DRAUGEN, { refusal: "That is someone else's prey...", stays: STAYS });
+    if (draugen) {
+        turnOn(draugen, player, { besideOthers: true });
+    }
 };
 
 export const findsNothingMore: itemInteractionActionHandler = ({ player }) => player.sendMessage('You have already captured the Draugen.');
@@ -110,7 +130,7 @@ export const draugenIsBeaten: npcDefeatActionHandler = ({ npc, killer, spare }) 
     player.sendMessage("You absorb the Draugen's essence into your talisman.");
     update(player, { hasBeatenDraugen: true });
     takeItems(player, gameId(TALISMAN), player.inventory.size);
-    player.giveItem(FULL_TALISMAN);
+    giveOrDrop(player, { itemId: gameId(FULL_TALISMAN), amount: 1 });
     player.instance.playGraphic(npc.position, PUFF, 0, 0);
     vanishes(npc);
     player.playSound('rs:sound/ghost_death');

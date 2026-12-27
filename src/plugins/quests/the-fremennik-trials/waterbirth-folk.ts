@@ -171,7 +171,10 @@ const toOneOfThem = (player: Player): DialogueTree => [
     options => [
         `Ask what Askeladden is doing here`,
         [
-            player => [Mood.quiz, `Askeladden, what on RuneScape are you doing up here? And by the way, the name is ${player.username}.`],
+            player => [
+                Mood.quiz,
+                `Askeladden, what on RuneScape are you doing up here? And by the way, the name is ${player.displayName}.`,
+            ],
             askeladden => [Mood.happy, `Sure thing, buddy!`],
             askeladden => [
                 Mood.neutral,

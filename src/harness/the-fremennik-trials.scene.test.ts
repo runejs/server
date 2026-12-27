@@ -3,8 +3,10 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { combatStateOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { comesFor } from '@plugins/quests/own-foe';
+import { DRAUGEN } from '@plugins/quests/the-fremennik-trials/hunt';
 import {
     QUEST_ID,
     TradeStep,
@@ -48,7 +50,19 @@ describe('The Fremennik Trials', () => {
             self().setQuestProgress(QUEST_ID, 1);
         }
     };
+    /** What was said in boxes and in the chat meanwhile. */
+    const hears = async (doing: Promise<string[]>): Promise<string> => {
+        const from = walker.chat.length;
+        const said = await doing;
+        return [...said, ...walker.chat.slice(from)].join(' ');
+    };
     const first = (what: Entry['what'], detail?: number | string): number => ticksOf(journal, what, detail)[0];
+
+    /** To the end of the match, in which nobody speaks for six ticks at a time. */
+    const drinksWithManni = async (): Promise<string[]> => [
+        ...(await walker.talk('Manni the Reveller', ['Yes'])),
+        ...(await walker.outcome([], 9)),
+    ];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 347, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
@@ -77,7 +91,7 @@ describe('The Fremennik Trials', () => {
             ]);
             expect(told.join(' ')).toContain('If you can gain the support of seven of the twelve');
             expect([votesOf(self()), await shown()]).toEqual([0, 1]);
-            expect((await walker.talk('Brundt the Chieftain')).join(' ')).toContain("I don't have any votes yet.");
+            expect(await hears(walker.talk('Brundt the Chieftain'))).toContain("I don't have any votes yet.");
         },
         PLAY,
     );
@@ -89,7 +103,7 @@ describe('The Fremennik Trials', () => {
             await walker.go(2659, 3674, 1);
             await walker.take('rs:keg_of_beer', 8).catch(() => undefined);
             expect(walker.count('rs:keg_of_beer')).toBe(0);
-            expect((await walker.outcome()).join(' ')).toContain("I don't take kindly to people coming here and stealing my beer!");
+            expect(await hears(walker.outcome())).toContain("I don't take kindly to people coming here and stealing my beer!");
             const told = await walker.talk('Manni the Reveller', ['Yes']);
             expect(told.join(' ')).toContain('go and pick up a keg from that table over there');
             expect(trialOf(self(), 'manni')).toBe('started');
@@ -103,7 +117,7 @@ describe('The Fremennik Trials', () => {
             begun();
             takesOn(self(), 'manni');
             await put(2655, 3595);
-            expect((await walker.useOn('rs:beer', 'Council workman', 'npc')).join(' ')).toContain("it don't half make a loud noise!");
+            expect(await hears(walker.useOn('rs:beer', 'Council workman', 'npc'))).toContain("it don't half make a loud noise!");
             expect([walker.count('rs:strange_object'), walker.count('rs:beer')]).toEqual([1, 0]);
 
             const [salesman] = activeWorld.findNpcsByKey('rs:poison_salesman');
@@ -125,13 +139,13 @@ describe('The Fremennik Trials', () => {
             }
             await put(2659, 3674);
             await walker.take('rs:keg_of_beer');
-            expect((await walker.combine('rs:low_alcohol_keg', 'rs:keg_of_beer')).join(' ')).toContain(
+            expect(await hears(walker.combine('rs:low_alcohol_keg', 'rs:keg_of_beer'))).toContain(
                 'Thinking of cheating my test, outerlander?',
             );
             expect(walker.count('rs:low_alcohol_keg')).toBe(1);
 
             journal.splice(0);
-            const told = await walker.talk('Manni the Reveller', ['Yes']);
+            const told = await drinksWithManni();
             const his = first('line', 'The Fremennik drinks his tankard first. He staggers a little bit.');
             const mine = first('line', 'You drink from your keg. You feel extremely drunk...');
             expect(mine - his).toBe(5);
@@ -151,7 +165,7 @@ describe('The Fremennik Trials', () => {
             await put(2665, 3674);
             await walker.combine('rs:tinderbox', 'rs:strange_object');
             expect(walker.count('rs:lit_strange_object')).toBe(1);
-            const said = (await walker.useOn('rs:lit_strange_object', 'Pipe', 'object')).join(' ');
+            const said = await hears(walker.useOn('rs:lit_strange_object', 'Pipe', 'object'));
             expect(said).toContain('That is going to make a really loud bang when it goes off!');
             expect(walker.count('rs:lit_strange_object')).toBe(0);
 
@@ -159,7 +173,7 @@ describe('The Fremennik Trials', () => {
             await walker.combine('rs:low_alcohol_keg', 'rs:keg_of_beer');
             expect([walker.count('rs:low_alcohol_keg'), walker.count('rs:keg_of_beer')]).toEqual([0, 1]);
             const before = votesOf(self());
-            const told = await walker.talk('Manni the Reveller', ['Yes']);
+            const told = await drinksWithManni();
             expect(told.join(' ')).toContain('getsh my vote atta consh.. counsh... gets my vote!');
             expect([trialOf(self(), 'manni'), votesOf(self()) - before]).toEqual(['won', 1]);
         },
@@ -187,25 +201,25 @@ describe('The Fremennik Trials', () => {
         async () => {
             begun();
             await put(2672, 3682);
-            expect((await walker.talk('Olaf the Bard', ['Yes'])).join(' ')).toContain('We always need more music lovers here!');
-            expect((await walker.talk('Olaf the Bard', ["I don't need a reminder"])).join(' ')).toContain(
+            expect(await hears(walker.talk('Olaf the Bard', ['Yes']))).toContain('We always need more music lovers here!');
+            expect(await hears(walker.talk('Olaf the Bard', ["I don't need a reminder"]))).toContain(
                 'A raw shark, manta ray, or sea turtle',
             );
 
             await put(2771, 3620);
-            expect((await walker.talk('Lalli', ['Other human?'])).join(' ')).toContain('Human call itself Askeladden!');
+            expect(await hears(walker.talk('Lalli', ['Other human?']))).toContain('Human call itself Askeladden!');
             await put(2658, 3658);
-            expect((await walker.talk('Askeladden')).join(' ')).toContain('A pet ROCK!');
+            expect(await hears(walker.talk('Askeladden'))).toContain('A pet ROCK!');
             expect(walker.count('rs:pet_rock')).toBe(1);
             await put(2771, 3620);
-            expect((await walker.talk('Lalli')).join(' ')).toContain('You have a cunning plan to trick this troll.');
+            expect(await hears(walker.talk('Lalli'))).toContain('You have a cunning plan to trick this troll.');
 
             give('rs:cabbage', 'rs:potato', 'rs:onion');
             for (const key of ['rs:onion', 'rs:cabbage', 'rs:pet_rock']) {
-                expect((await walker.useOn(key, "Lalli's Stew", 'object')).join(' ')).toContain('Not just yet...');
+                expect(await hears(walker.useOn(key, "Lalli's Stew", 'object'))).toContain('Not just yet...');
             }
-            expect((await walker.useOn('rs:potato', "Lalli's Stew", 'object')).join(' ')).toContain('That are delicious!');
-            expect((await walker.talk('Lalli')).join(' ')).toContain('All you got is worthless golden fleece!');
+            expect(await hears(walker.useOn('rs:potato', "Lalli's Stew", 'object'))).toContain('That are delicious!');
+            expect(await hears(walker.talk('Lalli'))).toContain('All you got is worthless golden fleece!');
             expect(walker.count('rs:golden_fleece')).toBe(1);
         },
         PLAY,
@@ -223,9 +237,7 @@ describe('The Fremennik Trials', () => {
             await walker.combine('rs:knife', 'rs:branch');
             // Not on Rellekka's own
             await put(2618, 3659);
-            expect((await walker.useOn('rs:golden_fleece', 'Spinning wheel', 'object')).join(' ')).toContain(
-                'Only Fremenniks may use this',
-            );
+            expect(await hears(walker.useOn('rs:golden_fleece', 'Spinning wheel', 'object'))).toContain('Only Fremenniks may use this');
             self().teleport(new Position(2711, 3472, 1));
             await time.advance(3);
             await walker.useOn('rs:golden_fleece', 'Spinning wheel', 'object');
@@ -236,7 +248,7 @@ describe('The Fremennik Trials', () => {
             await put(2626, 3600);
             await walker.useOn('rs:raw_lobster', 'Strange altar', 'object');
             expect([walker.count('rs:raw_lobster'), walker.count('rs:lyre')]).toEqual([1, 1]);
-            expect((await walker.useOn('rs:raw_shark', 'Strange altar', 'object')).join(' ')).toContain(
+            expect(await hears(walker.useOn('rs:raw_shark', 'Strange altar', 'object'))).toContain(
                 'Many thanks for the offering outerlander.',
             );
             expect([walker.count('rs:raw_shark'), walker.count('rs:lyre'), walker.count('rs:enchanted_lyre')]).toEqual([0, 0, 1]);
@@ -264,7 +276,7 @@ describe('The Fremennik Trials', () => {
             const before = votesOf(self());
             journal.splice(0);
             await walker.item('rs:enchanted_lyre', 'Play');
-            const told = (await walker.outcome([], 30)).join(' ');
+            const told = await hears(walker.outcome([], 30));
             const verses = ticksOf(journal, 'gesture', Seq.PLAYS);
             expect(verses.map(each => each - verses[0])).toEqual([0, 4, 8, 12]);
             expect(first('line', 'Your lyre is perfectly tuned.') - verses[0]).toBe(16);
@@ -298,7 +310,7 @@ describe('The Fremennik Trials', () => {
             ];
             const ask = async (name: string, [x, y]: [number, number], choices: string[]): Promise<string> => {
                 await put(x, y);
-                return (await walker.talk(name, choices, name.startsWith('Thora') ? 'Talk to' : 'Talk-to')).join(' ');
+                return await hears(walker.talk(name, choices, name.startsWith('Thora') ? 'Talk to' : 'Talk-to'));
             };
             begun();
             self().giveItem({ itemId: gameId('rs:coins'), amount: 5000 });
@@ -355,7 +367,7 @@ describe('The Fremennik Trials', () => {
 
             await put(2660, 3652);
             const before = votesOf(self());
-            expect((await walker.talk('Sigli the Huntsman')).join(' ')).toContain('I saw the entire hunt.');
+            expect(await hears(walker.talk('Sigli the Huntsman'))).toContain('I saw the entire hunt.');
             expect([trialOf(self(), 'sigli'), votesOf(self()) - before, walker.count('rs:hunters_talisman')]).toEqual(['won', 1, 0]);
         },
         PLAY,
@@ -389,9 +401,7 @@ describe('The Fremennik Trials', () => {
                 await walker.use('Portal', 'Use', { near: { x, y } });
             }
             const before = votesOf(self());
-            expect((await walker.use('Ladder', 'Climb-up', { near: { x: 2665, y: 10037 } })).join(' ')).toContain(
-                'You have finished my maze!',
-            );
+            expect(await hears(walker.use('Ladder', 'Climb-up', { near: { x: 2665, y: 10037 } }))).toContain('You have finished my maze!');
             expect([trialOf(self(), 'swensen'), votesOf(self()) - before]).toEqual(['won', 1]);
         },
         PLAY,
@@ -406,15 +416,14 @@ describe('The Fremennik Trials', () => {
             const LOCK = 298;
             give(...['rs:pot'].filter(key => !walker.count(key)));
             await put(2632, 3669);
-            expect((await walker.talk('Peer the Seer', ['Yes', 'Yes'])).join(' ')).toContain('The task is done.');
+            expect(await hears(walker.talk('Peer the Seer', ['Yes', 'Yes']))).toContain('The task is done.');
             expect([walker.count('rs:pot'), trialOf(self(), 'peer')]).toEqual([0, 'started']);
 
             update(self(), { riddle: 4 });
             await walker.use('Door', 'Open', { ...FIRST, choices: ['Solve the riddle'] });
             await walker.window();
-            await walker.press(LOCK, 57);
-            expect((await walker.outcome()).join(' ')).toContain('You have failed to solve the riddle.');
-            expect((await walker.use('Door', 'Open', { ...FIRST, choices: ['Read the riddle'] })).join(' ')).toContain(
+            expect(await hears(walker.press(LOCK, 57).then(() => walker.outcome()))).toContain('You have failed to solve the riddle.');
+            expect(await hears(walker.use('Door', 'Open', { ...FIRST, choices: ['Read the riddle'] }))).toContain(
                 'All that live fear my passing.',
             );
             await walker.window();
@@ -429,11 +438,10 @@ describe('The Fremennik Trials', () => {
                     await walker.press(LOCK, button);
                 }
             }
-            await walker.press(LOCK, 57);
-            expect((await walker.outcome()).join(' ')).toContain('You have solved the riddle!');
+            expect(await hears(walker.press(LOCK, 57).then(() => walker.outcome()))).toContain('You have solved the riddle!');
 
             give('rs:pot');
-            expect((await walker.use('Door', 'Open', { ...FIRST, choices: ['No'] })).join(' ')).toContain('I can bring nothing with me');
+            expect(await hears(walker.use('Door', 'Open', { ...FIRST, choices: ['No'] }))).toContain('I can bring nothing with me');
             expect(walker.at.y).toBeGreaterThanOrEqual(3667);
             self().removeFirstItem('rs:pot');
             await walker.use('Door', 'Open', FIRST);
@@ -453,18 +461,14 @@ describe('The Fremennik Trials', () => {
             expect(
                 first('line', 'Hidden behind some old books, you find a red herring.') - first('line', 'You search the bookcase...'),
             ).toBe(4);
-            expect((await walker.useOn('rs:red_herring', 'Cooking range', 'object')).join(' ')).toContain('peels off separately');
+            expect(await hears(walker.useOn('rs:red_herring', 'Cooking range', 'object'))).toContain('peels off separately');
             await walker.combine('rs:sticky_red_goop', 'rs:wooden_disk');
             expect([walker.count('rs:red_disk:3743'), walker.count('rs:wooden_disk'), walker.count('rs:herring')]).toEqual([2, 0, 1]);
 
             // Five less three is two; five less one is four
-            expect((await walker.useOn('rs:empty_bucket', 'Chest', 'object', { near: { x: 2632, y: 3665 } })).join(' ')).toContain(
-                'too light',
-            );
+            expect(await hears(walker.useOn('rs:empty_bucket', 'Chest', 'object', { near: { x: 2632, y: 3665 } }))).toContain('too light');
             await walker.useOn('rs:empty_bucket', 'Tap', 'object');
-            expect((await walker.useOn('rs:full_bucket', 'Chest', 'object', { near: { x: 2632, y: 3665 } })).join(' ')).toContain(
-                'too heavy',
-            );
+            expect(await hears(walker.useOn('rs:full_bucket', 'Chest', 'object', { near: { x: 2632, y: 3665 } }))).toContain('too heavy');
             await walker.combine('rs:full_bucket', 'rs:empty_jug');
             await walker.useOn('rs:full_jug', 'Drain', 'object');
             await walker.combine('rs:2_5ths_full_bucket', 'rs:empty_jug');
@@ -479,13 +483,13 @@ describe('The Fremennik Trials', () => {
             await walker.use('Trapdoor', 'Climb-down', { near: { x: 2636, y: 3663 } });
             expect(walker.at.level).toBe(0);
             await walker.useOn('rs:red_disk:3743', 'Abstract mural', 'object');
-            expect((await walker.useOn('rs:red_disk:3743', 'Abstract mural', 'object')).join(' ')).toContain(
+            expect(await hears(walker.useOn('rs:red_disk:3743', 'Abstract mural', 'object'))).toContain(
                 'The center of the mural falls out!',
             );
             await walker.use('Abstract mural', 'Study');
             await walker.closeScreen();
             await walker.combine('rs:vase_lid', 'rs:vase_of_water');
-            expect((await walker.use('Door', 'Open', LAST)).join(' ')).toContain('This door is locked tightly shut.');
+            expect(await hears(walker.use('Door', 'Open', LAST))).toContain('This door is locked tightly shut.');
 
             await walker.use('Ladder', 'Climb-up', { near: { x: 2636, y: 3663 } });
             await walker.useOn('rs:sealed_vase:3740', 'Frozen table', 'object');
@@ -493,7 +497,7 @@ describe('The Fremennik Trials', () => {
             expect(walker.count('rs:seer_s_key')).toBe(1);
             await walker.use('Trapdoor', 'Climb-down', { near: { x: 2636, y: 3663 } });
             const before = votesOf(self());
-            expect((await walker.use('Door', 'Open', LAST)).join(' ')).toContain('I have no choice but to vote in your favour!');
+            expect(await hears(walker.use('Door', 'Open', LAST))).toContain('I have no choice but to vote in your favour!');
             expect(walker.at.y).toBeGreaterThanOrEqual(3667);
             expect([trialOf(self(), 'peer'), votesOf(self()) - before]).toEqual(['won', 1]);
             // The herring, which is anybody's, is all that comes out of it
@@ -539,12 +543,11 @@ describe('The Fremennik Trials', () => {
                 const koschei = standing(form)!;
                 await time.advance(3);
                 expect(combatStateOf(koschei).target).toBe(self());
-                expect(koschei.skills.hitpoints.level).toBe(HITPOINTS[form]);
+                expect(maxHitpointsOf(koschei)).toBe(HITPOINTS[form]);
                 setHitpoints(self(), 60);
                 dealDamage(koschei, { damage: HITPOINTS[form], source: self(), atOnce: true });
-                await time.advance(2);
-                told.push(...(await walker.outcome()));
-                expect(standing(form + 1)?.skills.hitpoints.level).toBe(HITPOINTS[form + 1]);
+                told.push(...(await walker.hearOut()));
+                expect(standing(form + 1)?.worldIndex).toBe(koschei.worldIndex);
             }
             return told;
         };
@@ -556,7 +559,7 @@ describe('The Fremennik Trials', () => {
                 takesOn(self(), 'thorvald');
                 give('rs:bronze_dagger');
                 await put(2666, 3693);
-                expect((await walker.use('Ladder', 'Climb-down', LADDER)).join(' ')).toContain('any armour or weaponry of any kind.');
+                expect(await hears(walker.use('Ladder', 'Climb-down', LADDER))).toContain('any armour or weaponry of any kind.');
                 expect(walker.at.level).toBe(0);
             },
             PLAY,
@@ -572,9 +575,10 @@ describe('The Fremennik Trials', () => {
                 expect(self().skills.prayer.level).toBe(0);
                 const before = votesOf(self());
                 await time.advance(3);
-                dealDamage(standing(3)!, { damage: 255, source: self(), atOnce: true });
+                // Nobody's blow, as a ring of recoil's is, wins as well
+                dealDamage(standing(3)!, { damage: 255, atOnce: true });
                 await time.advance(2);
-                expect((await walker.outcome()).join(' ')).toContain('to defeat ME?!?!');
+                expect(await hears(walker.outcome())).toContain('to defeat ME?!?!');
                 expect([walker.count('rs:fremennik_blade'), votesOf(self()) - before]).toEqual([1, 1]);
                 expect(standing(3)).toBeUndefined();
                 await walker.use('Ladder', 'Climb-up');
@@ -605,6 +609,8 @@ describe('The Fremennik Trials', () => {
         it(
             'gives his vote to whoever falls to the last, who wakes on the roof',
             async () => {
+                // Fled from, it still stands somewhere
+                const draugen = await comesFor(self(), DRAUGEN, { refusal: '', stays: 1000 });
                 await goesDownToHim();
                 await beatsThree();
                 const before = votesOf(self());
@@ -614,9 +620,9 @@ describe('The Fremennik Trials', () => {
                 }
                 await time.advance(14);
                 expect(walker.at).toMatchObject({ x: 2667, y: 3692, level: 1 });
-                expect((await walker.outcome()).join(' ')).toContain('The death was your own!');
+                expect(await hears(walker.outcome())).toContain('The death was your own!');
                 expect([votesOf(self()) - before, self().skills.hitpoints.level]).toEqual([1, 60]);
-                expect(standing(3)).toBeUndefined();
+                expect([standing(3), draugen?.exists]).toEqual([undefined, true]);
                 await walker.use('Ladder', 'Climb-down');
                 expect(walker.at.level).toBe(0);
             },
@@ -631,18 +637,18 @@ describe('The Fremennik Trials', () => {
             give('rs:raw_shrimp', 'rs:raw_shrimp', 'rs:soft_clay', 'rs:bronze_bar', 'rs:hammer');
             await put(2658, 3669);
             const refused = 'Only members of the Fremennik may use this fire.';
-            expect((await walker.useOn('rs:raw_shrimp', 'Fire', 'object')).join(' ')).toContain(refused);
+            expect(await hears(walker.useOn('rs:raw_shrimp', 'Fire', 'object'))).toContain(refused);
             await put(2680, 3690);
-            expect((await walker.useOn('rs:raw_shrimp', 'Fire', 'object')).join(' ')).not.toContain(refused);
+            expect(await hears(walker.useOn('rs:raw_shrimp', 'Fire', 'object'))).not.toContain(refused);
             await put(2619, 3661);
-            expect((await walker.use('Spinning wheel', 'Spin')).join(' ')).toContain('Only Fremenniks may use this spinning wheel.');
-            expect((await walker.use('Furnace', 'Smelt')).join(' ')).toContain('Only Fremenniks may use this furnace.');
-            expect((await walker.useOn('rs:bronze_bar', 'Anvil', 'object')).join(' ')).toContain('Only Fremenniks may use this anvil.');
-            expect((await walker.useOn('rs:soft_clay', "Potter's Wheel", 'object')).join(' ')).toContain(
+            expect(await hears(walker.use('Spinning wheel', 'Spin'))).toContain('Only Fremenniks may use this spinning wheel.');
+            expect(await hears(walker.use('Furnace', 'Smelt'))).toContain('Only Fremenniks may use this furnace.');
+            expect(await hears(walker.useOn('rs:bronze_bar', 'Anvil', 'object'))).toContain('Only Fremenniks may use this anvil.');
+            expect(await hears(walker.useOn('rs:soft_clay', "Potter's Wheel", 'object'))).toContain(
                 'Only Fremenniks may use this pottery wheel.',
             );
             await put(2682, 3695);
-            expect((await walker.use('Gate', 'Open')).join(' ')).toContain('Only Fremenniks may pass this gate.');
+            expect(await hears(walker.use('Gate', 'Open'))).toContain('Only Fremenniks may pass this gate.');
         },
         PLAY,
     );
@@ -655,15 +661,16 @@ describe('The Fremennik Trials', () => {
                 takesOn(self(), trial);
                 wins(self(), trial);
             }
+            await time.advance(1);
             expect(await shown()).toBe(8);
             await put(2659, 3667);
             const told = await walker.talk('Brundt the Chieftain');
             expect(told.join(' ')).toContain('May you bring us honour!');
             expect(isFremennik(self())).toBe(true);
             await time.advance(2);
-            expect((await walker.screen()).join(' ')).toContain('3 Quest Points');
+            expect(await hears(walker.screen())).toContain('3 Quest Points');
             await walker.closeScreen();
-            expect((await walker.outcome()).join(' ')).toContain(`You will now be called ${fremennikName(self())}.`);
+            expect(await hears(walker.outcome())).toContain(`You will now be called ${fremennikName(self())}.`);
             expect(await shown()).toBe(10);
         },
         PLAY,
@@ -688,13 +695,25 @@ describe('The Fremennik Trials', () => {
             await walker.use('Gate', 'Open');
             expect(walker.at.y).toBeLessThanOrEqual(3697);
 
+            // Paid for with the pack full, it lies at their feet
+            self().inventory.clear();
+            self().giveItem({ itemId: gameId('rs:coins'), amount: 1001 });
+            while (self().inventory.hasSpace()) {
+                give('rs:wool');
+            }
+            await put(2771, 3620);
+            await walker.talk('Lalli', ['Pay']);
+            expect([walker.count('rs:coins'), walker.count('rs:golden_fleece')]).toEqual([1, 0]);
+            self().inventory.clear();
+            await walker.take('rs:golden_fleece', 5);
+
             self().giveItem({ itemId: gameId('rs:coins'), amount: 500 });
             await put(2625, 3674);
             await walker.talk('Yrsa', ["I'd like to change my shoes"]);
             await walker.window();
             await walker.press(200, 99);
             await walker.press(200, 89);
-            expect((await walker.outcome()).join(' ')).toContain('Thanks!');
+            expect(await hears(walker.outcome())).toContain('Thanks!');
             expect([walker.count('rs:coins'), self().appearance.feetColor]).toEqual([0, 3]);
         },
         PLAY,

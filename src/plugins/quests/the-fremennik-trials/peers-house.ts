@@ -224,7 +224,7 @@ const throughFirstDoor: objectInteractionActionHandler = async ({ player, object
     } else if (!isUnderWay(player) || !state) {
         await peerSays(player, [
             peer => [Mood.angry, `Hey! Outerlander! That is my house! Who do you think you are to just barge into my home without asking?`],
-            player => [Mood.neutral, `Um... My name is ${player.username}.`],
+            player => [Mood.neutral, `Um... My name is ${player.displayName}.`],
             peer => [Mood.angry, `It was a rhetorical question, outerlander. Now get lost. I do not appreciate intruders in my home.`],
         ]);
     } else if (!stateOf(player).house?.isSolved) {

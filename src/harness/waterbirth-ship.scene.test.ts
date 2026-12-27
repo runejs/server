@@ -80,8 +80,9 @@ describe("Jarvald's boat", () => {
     it('takes them over for a thousand', async () => {
         player.me.giveItem({ itemId: COINS, amount: 501 });
         await player.speakTo('Jarvald', 'Talk-to');
-        await player.choose('What Jarvald is doing.', 'Can I come?', 'YES');
+        // He sails with the answer
         const moves = jest.spyOn(player.me.outgoingPackets, 'playWidgetAnimation');
+        await player.choose('What Jarvald is doing.', 'Can I come?', 'YES');
         const crossing = await cross(2543, 3760);
         // The ship goes over the map
         expect(moves.mock.calls).toContainEqual([CROSSING_SCREEN, 6, 2344]);

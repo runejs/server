@@ -92,8 +92,8 @@ describe('the Fremennik to an outerlander', () => {
     it.each([
         [
             'rs:brundt_the_chieftain',
-            ['What is this place?', 'Why will no-one talk to me?'],
-            'I will tell all of my tribe of your intentions, be they yea or nay.',
+            ['What is this place?', 'Why will no-one talk to me?', `I don't want to become a Fremennik.`],
+            'I thought perhaps you might have been different to all the others...',
         ],
         [
             'rs:brundt_the_chieftain',

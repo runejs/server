@@ -169,7 +169,7 @@ export const versesFor = (player: Player): Verses => {
     const quest = OF_QUESTS.find(([questId]) => player.quests.some(each => each.questId === questId && each.complete));
     return (
         quest?.[1] ?? [
-            `${player.username} is my name,`,
+            `${player.displayName} is my name,`,
             "I haven't much to say.",
             'But since I have to sing this song,',
             "I'll just go ahead and play.",
