@@ -52,6 +52,9 @@
         "52_52": ["object 1281"],
         "58_54": ["rs:rat"]
     },
+    "Death Plateau's equipment room and the ladder in it: its door opens to who has set the stone balls": {
+        "45_55 Burthorpe Castle": ["rs:archer:1075"]
+    },
     "fault JM-14: nobody sails to Waterbirth Island": {
         "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
         "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
@@ -116,9 +119,6 @@
     "quest: Creature of Fenkenstrain": {
         "54_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"],
         "55_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"]
-    },
-    "quest: Death Plateau": {
-        "45_55 Burthorpe Castle": ["rs:archer:1075"]
     },
     "quest: Desert Treasure": {
         "41_79 the Shadow Dungeon": ["rs:giant_skeleton"],
