@@ -101,6 +101,26 @@ describe('Temple of Ikov, for Lucien and cut short', () => {
     };
     const guardians = (): Npc[] => scene.world.npcList.filter(npc => npc?.exists && npc.key.startsWith('rs:guardian_of_armadyl'));
 
+    /** For Armadyl, and up to his last words. */
+    const beatsLucien = async (): Promise<Npc> => {
+        const { metadata } = hero.player.getQuest(QUEST_ID);
+        Object.keys(metadata).forEach(key => delete metadata[key]);
+        set(Stage.helpsArmadyl);
+        carries(ARMADYLS_PENDANT);
+        await put(AT_LUCIENS);
+        await hero.channel.openTab(3);
+        await time.advance(1);
+        await hero.channel.click(`item:${hero.player.inventory.findIndex(gameId(ARMADYLS_PENDANT))}`, 'Wear');
+        await time.advance(2);
+        const lucien = scene.world.findNpcsByKey(LUCIEN.atHouse).find(({ exists }) => exists)!;
+        await hero.clicks('Attack', isNamed('Lucien'));
+        for (let tick = 0; tick < 150 && !(await box()).includes('You have defeated me for now!'); tick++) {
+            await time.advance(1);
+        }
+        expect(await box()).toContain('You have defeated me for now!');
+        return lucien;
+    };
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 27, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         const at = { x: AT_INN.x, y: AT_INN.y, level: 0 };
@@ -281,25 +301,30 @@ describe('Temple of Ikov, for Lucien and cut short', () => {
     it(
         'has done it for Armadyl though gone while Lucien speaks his last, and he falls all the same',
         async () => {
-            const { metadata } = hero.player.getQuest(QUEST_ID);
-            Object.keys(metadata).forEach(key => delete metadata[key]);
-            set(Stage.helpsArmadyl);
-            carries(ARMADYLS_PENDANT);
-            await put(AT_LUCIENS);
-            await hero.channel.openTab(3);
-            await time.advance(1);
-            await hero.channel.click(`item:${hero.player.inventory.findIndex(gameId(ARMADYLS_PENDANT))}`, 'Wear');
-            await time.advance(2);
-            const lucien = scene.world.findNpcsByKey(LUCIEN.atHouse).find(({ exists }) => exists)!;
-            await hero.clicks('Attack', isNamed('Lucien'));
-            for (let tick = 0; tick < 150 && !(await box()).includes('You have defeated me for now!'); tick++) {
-                await time.advance(1);
-            }
-            expect(await box()).toContain('You have defeated me for now!');
+            const lucien = await beatsLucien();
             expect([lucien.exists, isDone(hero.player)]).toEqual([true, false]);
             await leavesAndComesBack();
             await time.advance(6);
             expect([isDone(hero.player), hasServedLucien(hero.player), lucien.exists]).toEqual([true, false, false]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has him fall though his last words are left standing, and the scroll come once they are clicked away',
+        async () => {
+            await until(() => scene.world.findNpcsByKey(LUCIEN.atHouse).some(({ exists }) => exists), 150);
+            hero.player.equipment.clear();
+            const lucien = await beatsLucien();
+            await time.advance(90);
+            expect([lucien.exists, isDone(hero.player)]).toEqual([true, false]);
+            await until(() => !lucien.exists, 20);
+            expect(isDone(hero.player)).toBe(true);
+            expect(await box()).toContain('You have defeated me for now!');
+            await new Conversation(hero.channel, time).click(CONTINUE);
+            await time.advance(3);
+            const scroll = (await hero.channel.interfaces()).widgets.screen?.map(({ text }) => text).join(' ');
+            expect(scroll).toContain('Temple of Ikov Quest completed for Armadyl!');
         },
         PLAY,
     );

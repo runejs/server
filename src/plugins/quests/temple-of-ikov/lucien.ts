@@ -198,6 +198,11 @@ export const refusesFight = async (player: Player, lucien: Npc): Promise<void> =
 };
 
 const speaksHisLast = new WeakSet<Npc>();
+/**
+ * Whoever leaves his last words unclicked has the quest done and keeps them on the screen, but he falls, so that others need not wait for them.
+ * UNVERIFIED (CQ-117): ours; in Lost City he stands there until the click.
+ */
+const WAITS_FOR_CLICK = 100;
 
 /** Beaten by who was asked to, he stands and speaks; the quest ends with that, and then he falls. Not lost by leaving meanwhile. */
 export const isBeaten = async ({ npc, killer, spare }: NpcDefeatAction): Promise<void> => {
@@ -221,10 +226,11 @@ export const isBeaten = async ({ npc, killer, spare }: NpcDefeatAction): Promise
     // One struck in this very tick lands in the next
     await schedule(1);
     if (hero.inWorld) {
-        await dialogue(
+        const speaks = dialogue(
             [hero, { npc, key: 'lucien' }],
             [lucien => [Mood.angry, `You have defeated me for now! I shall reappear in the North!`]],
         ).catch(() => false);
+        await Promise.race([speaks, schedule(WAITS_FOR_CLICK)]);
     }
     ends();
 };
