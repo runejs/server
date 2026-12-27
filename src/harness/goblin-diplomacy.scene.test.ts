@@ -298,6 +298,13 @@ describe('Goblin Diplomacy', () => {
             }
             expect(stirs).toHaveLength(times);
         };
+        // Left to stroll she may be found in the nook by the wall (3083,3259), whose one way out is where whoever asks her then stands: no
+        // stirring for that one, though they have their dye
+        const standsAt = (x: number, y: number): void => {
+            aggie.haltRandomMovement();
+            aggie.teleport(new Position(x, y, 0));
+        };
+        standsAt(3084, 3260);
         // Round her menu and back to it: where the leaves grow, then another colour
         let said = await talkTo('Aggie', [
             'Can you make dyes for me please?',
@@ -312,6 +319,7 @@ describe('Goblin Diplomacy', () => {
         expect(said).toContain('3 lots of redberries and 5 coins to you.');
         expect(said).toContain('Aggie produces a red bottle and hands it to you.');
         await hasStirred(1);
+        standsAt(3087, 3257);
         said = await talkTo('Aggie', [
             'What could you make for me?',
             'What do you need to make yellow dye?',
@@ -320,14 +328,13 @@ describe('Goblin Diplomacy', () => {
         expect(said).toContain("I can make red, yellow and blue dyes. If you'd like some, just bring me the appropriate ingredients.");
         expect(said).toContain('Aggie produces a yellow bottle and hands it to you.');
         await hasStirred(2);
-        // With the player on her way to the cauldron: she goes round them. There before her, or she strolls into the nook by the wall, whose
-        // one way out they then stand on
+        // With the player on her way to the cauldron: she goes round them
         await goTo({ x: 3086, y: 3259, level: 0 });
-        aggie.teleport(new Position(3087, 3260, 0));
+        standsAt(3087, 3260);
         said = await useOnNpc('rs:woad_leaf', 'Aggie');
         expect(said).toContain('Aggie produces a blue bottle and hands it to you.');
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:blue_dye')]).toEqual([1, 1, 1]);
-        // Each stirred from beside the cauldron, wherever she had wandered to
+        // Each stirred from beside the cauldron, from wherever she stood
         await hasStirred(3);
         // The three tiles recorded, or its other corner when the player stands on all her ways to them
         for (const stir of stirs) {
