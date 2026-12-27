@@ -254,14 +254,6 @@
         "52_152 under the Dig Site": ["object 17385","rs:doug_deeping","rs:skeleton"],
         "52_153 under the Dig Site": ["object 17385","rs:doug_deeping","rs:skeleton"]
     },
-    "quest: The Fremennik Trials": {
-        "39_60 Miscellania": ["object 312","object 1307","object 2096","object 2097","object 4674","rs:alrik","rs:broddi","rs:chicken:1401","rs:chicken:1402","rs:einar","rs:fishmonger:1393","rs:greengrocer:1394","rs:halla","rs:penguin","rs:rabbit:1404","rs:ragnar","rs:ragnvald","rs:rannveig","rs:rooster:1403","rs:skraeling:1389","rs:skraeling:1391","rs:thora","rs:thorhild","rs:valgerd"],
-        "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"],
-        "40_60 Etceteria": ["object 9034","object 9036","object 15062","rs:banker:1360","rs:chicken:1401","rs:chicken:1402","rs:fishmonger","rs:greengrocer","rs:pyrefiend","rs:rabbit:1404","rs:rhazien","rs:rooster:1403","rs:skraeling","rs:skraeling:1368","rs:tool_leprechaun","rs:yulf_squecks"],
-        "40_61 Etceteria": ["rs:penguin"],
-        "41_57 Rellekka's mine": ["object 2096","object 2097","object 2100","object 2101","object 2108","object 2109"],
-        "41_58 by Rellekka's mine": ["rs:hobgoblin:123"]
-    },
     "quest: The Giant Dwarf": {
         "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],
         "44_158 the way to Keldagrim": ["object 2090","object 2091","object 2092","object 2093","object 2094","object 2095","object 2096","object 2097","rs:dwarf:120"],

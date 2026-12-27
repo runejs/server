@@ -11,6 +11,8 @@
         "Draynor Manor's cellar: its levers open them (Ernest the Chicken)": [141, 144, 145],
         "Varrock's two gangs: who has joined, or done a job for the other, comes in (Shield of Arrav)": [2398, 2399],
         "The H.A.M. hideout: the lock of the jail is picked": [5501],
+        "The stage door of Rellekka's longhall: whoever is to sing there, with a lyre (The Fremennik Trials)": [4148],
+        "Peer the Seer's house: his riddle, and the key frozen in his vase (The Fremennik Trials)": [4165, 4166],
         "Waterbirth's dungeon: somebody stands on a pad before the door": [8958, 8959, 8960],
         "Prince Ali's cell in Draynor Village: Lady Keli's key, copied (Prince Ali Rescue)": [2881],
         "The Black Knights' Fortress: whoever is dressed as one of its guards": [2337],
@@ -57,7 +59,7 @@
         "Locked for everybody, in Lost City 377 too": [73, 74, 1589, 1590, 1591],
         "The cells of Port Sarim and Falador": [9563],
         "Merlin's workshop, until the Holy Grail, which is not built": [24],
-        "Rellekka's mine, for those who have done The Fremennik Trials": [4311, 4312],
+        "The throne room of Miscellania: its guard lets in a member of the Heroes' Guild alone, whose quest is not built": [4672],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
             3, 37, 47, 48, 166, 167, 2032, 2054, 2058, 2060, 2184, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391,

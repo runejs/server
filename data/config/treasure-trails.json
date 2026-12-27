@@ -2243,7 +2243,7 @@
                     "y": 3865,
                     "level": 0
                 },
-                "waitsFor": "rs:the_fremennik_trials"
+                "quest": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7288,
@@ -2393,7 +2393,7 @@
                     "y": 3881,
                     "level": 0
                 },
-                "waitsFor": "rs:the_fremennik_trials"
+                "quest": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7307,
@@ -3654,7 +3654,7 @@
                     "y": 3879,
                     "level": 0
                 },
-                "waitsFor": "rs:the_fremennik_trials"
+                "quest": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7245,

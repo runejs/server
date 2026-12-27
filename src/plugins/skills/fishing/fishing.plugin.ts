@@ -57,6 +57,8 @@ interface Spot extends Water {
     npc: string;
     /** The stretch of water the spot moves about (data.moves). */
     moves: string;
+    /** Who has all that is caught here, and what the catch is worth then. */
+    goesTo?: { npc: string; words: string; xp: number };
 }
 
 const methods = data.methods as Record<string, Method>;
@@ -114,7 +116,7 @@ const takeOne = (player: Player, item: string): void => {
 };
 
 /** One roll for a fish, the best the player can catch first (2004Scape's ~fish_roll); the bait goes with a catch. */
-const rollForFish = (player: Player, method: Method): void => {
+const rollForFish = (player: Player, method: Method, goesTo?: Spot['goesTo']): void => {
     const catchable = (method.fish ?? []).filter(fish => fishes[fish].level <= level(player)).reverse();
     for (const fish of catchable) {
         const { low, high, xp } = fishes[fish];
@@ -126,9 +128,14 @@ const rollForFish = (player: Player, method: Method): void => {
         if (bait) {
             takeOne(player, bait);
         }
+        const said = (item === fish && method.says?.[fish]) || message;
+        if (goesTo) {
+            player.skills.addExp('fishing', goesTo.xp);
+            player.sendMessage(`${said?.replace(/\.$/, '')} ${goesTo.words}`);
+            return;
+        }
         player.giveItem(item);
         player.skills.addExp('fishing', xp);
-        const said = (item === fish && method.says?.[fish]) || message;
         if (said) {
             player.sendMessage(said);
         }
@@ -269,7 +276,7 @@ const fishAt = async (player: Player, method: Method, stillThere: () => boolean,
         } else if (method.haul) {
             rollBigNet(player, method);
         } else {
-            rollForFish(player, method);
+            rollForFish(player, method, spot && spotsByNpc.get(spot.key)?.goesTo);
         }
         next = now + method.period;
         if (method.recastOneIn && random() * method.recastOneIn < 1) {
