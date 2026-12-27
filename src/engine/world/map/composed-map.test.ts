@@ -1,4 +1,4 @@
-import { cutOut, turnedObject, turnedTile } from './composed-map';
+import { cutOut, oneFloor, turnedObject, turnedTile } from './composed-map';
 
 jest.mock('@engine/world', () => ({ activeWorld: {} }));
 jest.mock('@engine/config/config-handler', () => ({ findObject: () => null }));
@@ -24,6 +24,17 @@ describe('a place cut out of the world', () => {
         ]) {
             expect(circle.pieceAt({ x, y, level: 0 })).toBeNull();
         }
+    });
+
+    it('is one floor alone where one is asked for', () => {
+        const maze = oneFloor({ x: 3328, y: 9704, w: 40, h: 24 }, 1);
+        expect([0, 1, 2, 3].map(level => maze.pieceAt({ x: 3336, y: 9712, level }))).toEqual([
+            null,
+            { from: { x: 3336, y: 9712, level: 1 }, turn: 0 },
+            null,
+            null,
+        ]);
+        expect(maze.pieceAt({ x: 3368, y: 9712, level: 1 })).toBeNull();
     });
 });
 

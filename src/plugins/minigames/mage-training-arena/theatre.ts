@@ -3,19 +3,24 @@ import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { type Arena, openArena } from '@engine/world/arena';
 import type { WorldItem } from '@engine/world/items/world-item';
+import { oneFloor } from '@engine/world/map/composed-map';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import type { Grab } from '@plugins/skills/magic/telegrab-rules';
-import { MAZES, type Maze, awayFrom, slideFrom, wayTo } from './mazes';
+import { MAZES, type Maze, SQUARE, awayFrom, slideFrom, wayTo } from './mazes';
 import { earn, keptOf, pointsOf } from './points';
-import type { Room } from './rooms';
+import { ENTRANCE, type Room } from './rooms';
 
 /**
  * The Telekinetic Theatre: a statue in one of ten mazes, which Telekinetic Grab sends towards whoever casts it until a wall stops it, and
  * which is a guardian again on the exit square (Jagex's manual, article 2334, 9 December 2006; OSRS recording 1757, 44 casts and five mazes).
  * In 2006 the statue is an item on the ground (the 435's 6888, "Observe" and "Reset"), each player's own.
+ *
+ * Everybody has their maze to themselves, and of the map no more than the one level it is on (recorded, all six): others lie above most of them, and
+ * would be all that "Observe" shows.
  *
  * UNVERIFIED (MTA-5): how it went then, and what one saw of it: an item cannot glide, so it is gone as the spell reaches it and lies where it
  * stops. A film of 2006-07 of a maze being solved would settle it.
@@ -56,6 +61,8 @@ interface Game {
 }
 
 const games = new Map<Player, Game>();
+/** The private map of each who is in the theatre, the same from maze to maze. */
+const maps = new Map<Player, Arena>();
 
 const tile = ([x, y]: [number, number], { level }: Maze): Position => new Position(x, y, level);
 
@@ -100,13 +107,34 @@ const nextMaze = (player: Player): Maze => {
     return MAZES[kept.lastMaze];
 };
 
+/** Has the player in a private map with this maze and nothing else. */
+const takeTo = (player: Player, maze: Maze): void => {
+    const arrive = tile(maze.arrive, maze);
+    let map = maps.get(player);
+    if (map) {
+        player.teleport(arrive, true, true);
+    } else {
+        map = openArena(player, { around: arrive, within: SQUARE, returnTo: ENTRANCE });
+        maps.set(player, map);
+        keptOf(player).inMaze = true;
+        map.onClose(reason => {
+            maps.delete(player);
+            putAway(player);
+            if (reason !== 'logout') {
+                delete keptOf(player).inMaze;
+            }
+        });
+    }
+    map.instance.cutOut = oneFloor(maze.cut, maze.level);
+};
+
 /** Brings the player to a maze they have not just had, the statue where it begins. */
 export const bringToMaze = (player: Player): void => {
     putAway(player);
     const maze = nextMaze(player);
     const game: Game = { maze, statue: null, busy: false, guardian: null, observing: false };
     games.set(player, game);
-    player.teleport(tile(maze.arrive, maze));
+    takeTo(player, maze);
     lay(player, game, tile(maze.statue, maze));
     player.interfaceState.openScreenOverlayWidget(PANEL.widgetId);
     showPanel(player);
@@ -131,7 +159,7 @@ const solved = async (player: Player, game: Game, at: Position): Promise<void> =
     }
     showPanel(player);
     ownView(player, game);
-    const guardian = await activeWorld.spawnNpc(GUARDIAN, at, 'SOUTH', 0, player.personalInstance, { respawn: false });
+    const guardian = await activeWorld.spawnNpc(GUARDIAN, at, 'SOUTH', 0, player.instance, { respawn: false });
     if (games.get(player) === game) {
         game.guardian = guardian;
     } else {
@@ -224,12 +252,17 @@ export const THEATRE: Room = {
     name: 'Telekinetic Theatre',
     portal: 'rs:object/10778',
     level: 33,
-    areas: [{ x: 3328, y: 9664, w: 64, h: 64 }],
+    areas: [SQUARE],
     out: new Position(3363, 3316, 0),
     leaves: [],
     begin: bringToMaze,
     showPoints: showPanel,
     has: player => games.has(player),
+    wasIn: player => {
+        const { inMaze = false } = keptOf(player);
+        delete keptOf(player).inMaze;
+        return inMaze;
+    },
     end: player => {
         putAway(player);
         player.interfaceState.closeScreenOverlayWidget(PANEL.widgetId);

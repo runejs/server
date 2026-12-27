@@ -62,6 +62,8 @@ export interface ArenaOptions {
     radiusChunks?: number;
     /** More chunks on some sides than on others. */
     more?: MoreChunks;
+    /** The tiles of the copy, on whole chunks, instead of those about its middle; every floor of them, unless it names one. */
+    within?: Area;
     /**
      * The place ends at the copy's edge, and above so many floors of it: the player sees nothing of the world beyond. Without it they
      * see it lie there, empty.
@@ -104,7 +106,7 @@ class PrivateArena implements Arena {
         const map = this.instance.map;
         this.bounds = map
             ? { x: map.at.x, y: map.at.y, w: map.width * CHUNK, h: map.depth * CHUNK }
-            : chunksAround(around, options.radiusChunks ?? 1, options.more);
+            : (options.within ?? chunksAround(around, options.radiusChunks ?? 1, options.more));
 
         if (!map && options.cut) {
             this.instance.cutOut = cutOut(this.bounds, options.cut);

@@ -17,6 +17,22 @@ describe("the Telekinetic Theatre's mazes", () => {
         }
     });
 
+    it('have the whole of themselves in what is cut out of their floor, and nothing of another', () => {
+        for (const { corner, arrive, cut } of MAZES) {
+            const far: [number, number] = [corner[0] + 11, corner[1] + 11];
+            for (const [x, y] of [corner, far, arrive]) {
+                expect(x >= cut.x && x < cut.x + cut.w && y >= cut.y && y < cut.y + cut.h).toBe(true);
+            }
+        }
+        for (const one of MAZES) {
+            for (const { cut } of MAZES.filter(other => other !== one && other.level === one.level)) {
+                const apart = (at: 'x' | 'y', long: 'w' | 'h'): boolean =>
+                    one.cut[at] + one.cut[long] <= cut[at] || cut[at] + cut[long] <= one.cut[at];
+                expect(apart('x', 'w') || apart('y', 'h')).toBe(true);
+            }
+        }
+    });
+
     it('send the statue to the side one stands on, and nowhere from a corner', () => {
         const [x, y] = second.corner;
         const from = (dx: number, dy: number): Way | null => wayTo(second, { x: x + dx, y: y + dy });

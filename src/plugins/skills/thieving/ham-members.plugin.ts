@@ -104,7 +104,16 @@ export const FINDS: Find[] = [
     { item: 'rs:boots:4310', weight: 1, words: 'some HAM boots' },
 ];
 const OUT_OF = FINDS.reduce((sum, { weight }) => sum + weight, 0);
-const CLOTHING = ['rs:ham_shirt', 'rs:ham_robe', 'rs:ham_hood', 'rs:ham_cloak', 'rs:h_a_m_logo', 'rs:gloves:4308', 'rs:boots:4310'];
+/** All that a member wears. */
+export const HAM_CLOTHING = [
+    'rs:ham_shirt',
+    'rs:ham_robe',
+    'rs:ham_hood',
+    'rs:ham_cloak',
+    'rs:h_a_m_logo',
+    'rs:gloves:4308',
+    'rs:boots:4310',
+];
 
 const CAUGHT = [
     "What do you think you're doing?",
@@ -197,7 +206,7 @@ const caught = async ({ player, npc }: NpcInteractionAction, pocket: Pocket): Pr
     }
     const had = (blows.get(player) ?? 0) + 1;
     blows.set(player, had);
-    const spared = randomBetween(1, 100) <= CLOTHING.filter(piece => player.isItemEquipped(piece)).length * SPARED_PER_PIECE;
+    const spared = randomBetween(1, 100) <= HAM_CLOTHING.filter(piece => player.isItemEquipped(piece)).length * SPARED_PER_PIECE;
     if (had >= BLOWS_TO_BE_OUT && !spared) {
         await throwOut(player);
     }

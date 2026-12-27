@@ -3180,7 +3180,7 @@
             "sounds": {
                 "attack": 488,
                 "defend": 487,
-                "death": 512
+                "death": 485
             }
         },
         "drop_table": [
@@ -9834,8 +9834,8 @@
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 513,
-                "death": 512
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -22237,9 +22237,10 @@
         "defensive_stats": {
             "ranged": 0
         },
+        "___animations": "OSRS recordings: its bite is 1 in all 43, with its sound, where Lost City 377 has the two the other way round",
         "animations": {
-            "attack": 2,
-            "defend": 1
+            "attack": 1,
+            "defend": 2
         },
         "combat": {
             "type": "melee",

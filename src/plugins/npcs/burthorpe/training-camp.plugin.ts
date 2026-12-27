@@ -1,4 +1,3 @@
-import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
@@ -6,6 +5,7 @@ import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import { Mood } from '@plugins/quests/mesanim';
+import { byItself, pick, unturned, waits } from '../by-itself';
 import { plainTalk } from '../talk/plain-talk';
 
 /**
@@ -60,24 +60,8 @@ const SHOUT_TICKS = [26 - TURNS_FIRST - ANSWERS_AFTER, 46 - TURNS_FIRST - ANSWER
 /** As far as a sergeant's men are from them. */
 const WITHIN = 5;
 
-const pick = <T>(from: readonly T[]): T => from[randomBetween(0, from.length - 1)];
-const waits = (npc: Npc, ticks: number): Promise<void> => npc.tickQueue.requestTicks({ ticks, pausable: true });
 const menOf = (sergeant: Npc, key: string): Npc[] =>
     activeWorld.findNearbyNpcs(sergeant.position, WITHIN * 2 + 1, sergeant.instance.instanceId).filter(npc => npc.key === key);
-
-/** Has an NPC do something again and again, for as long as it is there: a wait, and then the thing. */
-const byItself =
-    ([least, most]: readonly [number, number], does: (npc: Npc) => void | Promise<void>): npcInitActionHandler =>
-    async ({ npc }) => {
-        try {
-            for (;;) {
-                await waits(npc, randomBetween(least, most));
-                await does(npc);
-            }
-        } catch {
-            // Gone from the world
-        }
-    };
 
 const drills = (sergeant: Npc): void => {
     const id = pick(DRILL);
@@ -107,16 +91,6 @@ const shouts = async (sergeant: Npc): Promise<void> => {
     }
 };
 
-/** Talk-to with one who does not turn to the player; a quest that speaks through them answers alone. */
-const unturned = (npcs: string | string[], handler: NpcInteractionActionHook['handler']): NpcInteractionActionHook => ({
-    type: 'npc_interaction',
-    npcs,
-    options: 'talk-to',
-    walkTo: true,
-    priority: -20,
-    mayPass: true,
-    handler,
-});
 const isBusy = (npcs: string | string[], line: string): NpcInteractionActionHook =>
     unturned(npcs, ({ player }) => player.sendMessage(line));
 

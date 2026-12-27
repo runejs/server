@@ -139,14 +139,17 @@ describe('a door that a quest opens', () => {
     });
 
     it.each([
-        ['under the zoo', 1586, [2575, 9631], [2574, 9631], [2576, 9631, 0]],
-        ['under Edgeville', 3209, [3094, 9896], [3095, 9896], [3093, 9896, 0]],
-    ] as [string, number, Spot, Spot, number[]][])('is a wall that turns for anybody, %s', async (_, wall, where, from, to) => {
-        await stand(from);
-        await click(wall, where, 'Push');
-        expect(at()).toEqual(to);
-        expect(heard('coffin_open')).toBe(true);
-    });
+        ['under the zoo', 1586, [2575, 9631], [2574, 9631], [2576, 9631, 0], 'coffin_open'],
+        ['under Edgeville', 3209, [3094, 9896], [3095, 9896], [3093, 9896, 0], 'scrape'],
+    ] as [string, number, Spot, Spot, number[], string][])(
+        'is a wall that turns for anybody, %s',
+        async (_, wall, where, from, to, sound) => {
+            await stand(from);
+            await click(wall, where, 'Push');
+            expect(at()).toEqual(to);
+            expect(heard(sound)).toBe(true);
+        },
+    );
 
     it("leads into Fenkenstrain's castle, up its stairs and down, and to its books", async () => {
         await stand([3559, 3550]);

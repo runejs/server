@@ -17,6 +17,8 @@ interface Kept {
     mazes?: number;
     /** The maze they had last, which is not the one they get next. */
     lastMaze?: number;
+    /** They are in a maze, for as long as they have not come out: one whose game ends there is saved at the entrance. */
+    inMaze?: boolean;
     /** Coins the Alchemists' Playground owes them, for as long as they have not been paid. */
     coins?: number;
 }
