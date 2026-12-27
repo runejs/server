@@ -35,11 +35,13 @@ const FIGHTERS = [...GNOMES, RIDERS, ...TROOPERS];
 /** How near a foe must stand to be set upon: all 30 recorded beginnings are at one tile or two. */
 const SETS_UPON_WITHIN = 2;
 /**
- * How often one with a foe that near does: a gnome in 26 of 330 ticks, a trooper of himself in 4 of 400. Of the riders' there is none, the one
- * seen to begin was set upon by a trooper: they are given the gnomes'.
+ * How often one with a foe that near does: a gnome in 26 of 253 ticks, a trooper upon a gnome in 4 of 252. A trooper leaves the riders alone, 257
+ * ticks of 257, and a rider beside a trooper begins in none of 91; yet one such fight is under way as the recorder comes (1698), so once in a
+ * while one does. How seldom is not known (MT-88).
  */
-const GNOME_BEGINS_ONE_TICK_IN = 13;
-const TROOPER_BEGINS_ONE_TICK_IN = 100;
+const GNOME_BEGINS_ONE_TICK_IN = 10;
+const TROOPER_BEGINS_ONE_TICK_IN = 63;
+const RIDER_BEGINS_ONE_TICK_IN = 200;
 
 /** Heard by everybody ten tiles around, each blow, cry of pain and fall; a fall is so by itself (sounds.ts). */
 const HEARD_WITHIN = 10;
@@ -60,6 +62,9 @@ const isFighter = ({ key }: Npc): boolean => FIGHTERS.includes(key);
 const areFoes = (one: Actor, other: Actor): boolean =>
     isNpc(one) && isNpc(other) && isFighter(one) && isFighter(other) && isTrooper(one) !== isTrooper(other);
 
+/** Whom he sets upon of himself: a trooper no rider, though he strikes back at one. */
+const isPrey = (npc: Npc, foe: Npc): boolean => areFoes(npc, foe) && !(isTrooper(npc) && foe.key === RIDERS);
+
 /** The battle is for somebody to see and hear: with nobody near, no fight begins and those under way are left off. */
 const isWatched = ({ position, instance }: Npc): boolean =>
     activeWorld.findNearbyPlayers(position, WATCH_DISTANCE * 2 + 1, instance.instanceId).length !== 0;
@@ -75,7 +80,7 @@ const setsUponFoe = (npc: Npc): void => {
         .findNearbyNpcs(npc.position, SETS_UPON_WITHIN * 2 + 1, npc.instance.instanceId)
         .filter(
             other =>
-                areFoes(npc, other) &&
+                isPrey(npc, other) &&
                 !isDying(other) &&
                 isFreeToFight(other) &&
                 hasLineOfSight(npc.position, other.position, npc.size, other.size, npc.instance),
@@ -152,7 +157,8 @@ setNpcAttackRule('gnome-battlefield', (npc, target, attack) => !isGnome(npc) || 
 export default {
     pluginId: 'rs:gnome_battlefield',
     hooks: [
-        { type: 'npc_init', npcs: [...GNOMES, RIDERS], handler: byItself(oneTickIn(GNOME_BEGINS_ONE_TICK_IN), setsUponFoe) },
+        { type: 'npc_init', npcs: GNOMES, handler: byItself(oneTickIn(GNOME_BEGINS_ONE_TICK_IN), setsUponFoe) },
+        { type: 'npc_init', npcs: RIDERS, handler: byItself(oneTickIn(RIDER_BEGINS_ONE_TICK_IN), setsUponFoe) },
         { type: 'npc_init', npcs: TROOPERS, handler: byItself(oneTickIn(TROOPER_BEGINS_ONE_TICK_IN), setsUponFoe) },
         { type: 'npc_attack', npcs: FIGHTERS, handler: strikes },
         { type: 'combat_hit', npcs: FIGHTERS, targets: 'npc', handler: isStruck },

@@ -14,6 +14,7 @@ import plugin from './battlefield.plugin';
 
 const GNOME = 'rs:gnome:2249';
 const TROOPER = 'rs:khazard_trooper:2246';
+const RIDER = 'rs:mounted_terrorbird_gnome:2252';
 const IN_THE_MIDDLE = { x: 2524, y: 3230 };
 /** South of the ground where many may fight one. */
 const ON_THE_EDGE = { x: 2524, y: 3204 };
@@ -86,6 +87,20 @@ describe("the gnomes' battlefield", () => {
         const other = stands(key, { ...IN_THE_MIDDLE, y: IN_THE_MIDDLE.y + tiles });
         await looksAbout(gnome);
         expect(combatStateOf(gnome.npc).target).toBe(fights ? other.npc : null);
+    });
+
+    it('has a trooper set upon a gnome, and leave the riders alone who may set upon him', async () => {
+        for (const [who, foe, fights] of [
+            [TROOPER, GNOME, true],
+            [TROOPER, RIDER, false],
+            [RIDER, TROOPER, true],
+        ] as const) {
+            mockWorld.npcs = [];
+            const fighter = stands(who, IN_THE_MIDDLE);
+            const other = stands(foe, { ...IN_THE_MIDDLE, x: IN_THE_MIDDLE.x + 2 });
+            await looksAbout(fighter);
+            expect([who, foe, combatStateOf(fighter.npc).target === other.npc]).toEqual([who, foe, fights]);
+        }
     });
 
     it('leaves one who has a fight to it, but where many may fight one', async () => {

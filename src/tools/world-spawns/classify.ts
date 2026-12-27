@@ -796,6 +796,13 @@ export const STANDS_STILL: ReadonlySet<number> = new Set([
 ]);
 
 /**
+ * How far those go whom OSRS's recordings show roaming farther than the source's default: the fighters north of the Tree Gnome Village, each
+ * followed by its number through five recordings (4005, 3279, 821, 822, 1698), cover 20 tiles and more, up to 38 (place-battlefield.md). Of 8, 12, 15, 18
+ * and 22 tiles tried in our own world the last two fit, by how wide they roam and how many of them have a foe near.
+ */
+export const ROAMS: ReadonlyMap<number, number> = new Map([2245, 2246, 2247, 2248, 2249, 2250, 2251, 2252].map(id => [id, 20]));
+
+/**
  * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that
  * may not move (`moverestrict=nomove`: shopkeepers, guards at their posts), as 2004scape's random walk skips them. Nor does
  * a fishing spot, the few without that flag included: none takes a step in OSRS's recordings; they come up somewhere else.
