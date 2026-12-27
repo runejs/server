@@ -31,6 +31,8 @@ describe('Malignius Mortifer', () => {
     const dead: { at: number; key: string; near: boolean }[] = [];
 
     const now = (): number => scene.world.currentTick;
+    /** The tick that is being played, for what is overheard in it. */
+    const playing = (): number => now() + 1;
     const self = () => scene.world.findPlayer(scene.username)!;
     const passes = async (ticks: number): Promise<Observation[]> => {
         const all: Observation[] = [];
@@ -51,17 +53,17 @@ describe('Malignius Mortifer', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 92 });
         scene.placePlayer({ at: { x: 2991, y: 3266 }, skills: { hitpoints: 99, defence: 99, attack: 99, strength: 99 } });
-        [malignius] = scene.world.findNpcsByKey('rs:malignius_mortifer');
+        malignius = await scene.world.spawnNpc('rs:malignius_mortifer', new Position(2991, 3269, 0), 'SOUTH', 5);
         const says = malignius.say.bind(malignius);
         jest.spyOn(malignius, 'say').mockImplementation(words => {
-            said.push({ at: now(), words });
+            said.push({ at: playing(), words });
             says(words);
         });
         const plays = activeWorld.playLocationSound.bind(activeWorld);
         jest.spyOn(activeWorld, 'playLocationSound').mockImplementation((...heard) => {
             const { x, y } = heard[0];
             if (Math.abs(x - 2991) < 12 && Math.abs(y - 3269) < 12) {
-                placed.push({ at: now(), sound: heard[2] });
+                placed.push({ at: playing(), sound: heard[2] });
             }
             plays(...heard);
         });

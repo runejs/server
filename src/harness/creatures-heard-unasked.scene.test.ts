@@ -30,7 +30,8 @@ describe('creatures heard by themselves', () => {
             const shows = npc.playGraphics.bind(npc);
             jest.spyOn(npc, 'playGraphics').mockImplementation(graphic => {
                 expect(graphic).toMatchObject({ id: ZEDS });
-                zeds[name].push(scene.world.currentTick);
+                // The tick that is being played: the world counts it once it is over
+                zeds[name].push(scene.world.currentTick + 1);
                 shows(graphic);
             });
         }
