@@ -6,7 +6,7 @@
         "rs:unnamed_3318 talk-to"
     ],
     "A Soul's Bane, which is not built": ["rs:unnamed_3642 talk-to"],
-    "A Tail of Two Cats, which is not built": ["rs:unnamed_2652 talk-to", "rs:unnamed_2654 talk-to"],
+    "A Tail of Two Cats, which is not built": ["rs:bob:1091 talk-to", "rs:unnamed_2652 talk-to", "rs:unnamed_2654 talk-to"],
     "Between a Rock..., which is not built": [
         "rs:arzinian_being_of_bordanzan talk-to",
         "rs:derni talk-to",
@@ -72,7 +72,6 @@
         "rs:unnamed_1671 talk-to",
         "rs:unnamed_1672 talk-to"
     ],
-    "Death Plateau, which is not built": ["rs:bob:1091 talk-to", "rs:harold talk-to", "rs:tenzing talk-to"],
     "Desert Treasure, which is not built": [
         "rs:bartender:1921 talk-to",
         "rs:ice_troll:1935 talk-to",
@@ -81,7 +80,6 @@
         "rs:unnamed_1932 talk-to",
         "rs:unnamed_1970 talk-to"
     ],
-    "Eadgar's Ruse, which is not built": ["rs:eadgar talk-to"],
     "Enakhra's Lament, which is not built": [
         "rs:pentyn talk-to",
         "rs:unnamed_3128 talk-to",
@@ -579,7 +577,6 @@
     "The Wise Old Man, which is not built": ["rs:unnamed_3820 talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Troll Romance, which is not built": [
-        "rs:godric talk-to",
         "rs:unnamed_1943 talk-to",
         "rs:unnamed_1945 talk-to",
         "rs:unnamed_1947 talk-to",

@@ -57,29 +57,6 @@ const MOURNERS_GATE_TICKS = 4;
 const QUEST_DOORS: QuestDoor[] = [
     // Dwarf Cannon: Nulodion's
     { objects: [3], refuses: 'The door is locked.' },
-    // Death Plateau: the castle's equipment room, Harold's bedroom in the inn, and Tenzing's hut
-    { objects: [3743], refuses: 'The door is locked.' },
-    {
-        objects: [3747],
-        refuses: says([player => [Mood.neutral, `I'd better not go into someone's bedroom without a reason!`]]),
-        opens: { from: 'beyond', leaf: 1535, sound: NICE_DOOR },
-    },
-    {
-        objects: [3745],
-        refuses: async ({ player }) => {
-            player.playSound(KNOCK);
-            if (await dialogue([player], [text => `You knock on the door.`])) {
-                await answers(player, ['rs:tenzing'], 5, [npc => [Mood.angry, `No milk today! Thank you!`]]);
-            }
-        },
-        opens: { from: 'door', leaf: 1532 },
-    },
-    {
-        objects: [3746],
-        refuses: ({ player }) =>
-            answers(player, ['rs:tenzing'], 5, [npc => [Mood.angry, `Where do you think you're going? This is private property!`]]),
-        opens: { from: 'beyond', leaf: 1532 },
-    },
     // Biohazard: Guidor's bedroom in Varrock, and the mourners' upstairs in West Ardougne
     {
         objects: [2032],

@@ -22,6 +22,7 @@ import { npcMeleeRoll, resolveMelee } from '@plugins/combat/core/rolls';
 import { playerStrategy } from '@plugins/combat/core/strategies/player';
 import { standDown, turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
+import { BEAT_DAD, Stage, comesTo, hasMark, marks } from '@plugins/quests/troll-stronghold/stages';
 import { Glide } from '@plugins/skills/agility/obstacles';
 import { logger } from '@runejs/common';
 
@@ -31,7 +32,7 @@ import { logger } from '@runejs/common';
  * 377's troll_champion.rs2: he fights one challenger at a time, swings his tree trunk once in three blows and sends them seven tiles
  * off, gives up when struck with fewer than twenty hitpoints left, and is whole again when they leave the arena.
  *
- * What a win opens is Troll Stronghold's, which is not built (trollheim.plugin.ts, CW-48): that he was beaten is kept for it.
+ * What a win opens is Troll Stronghold's; that he was beaten is kept for whoever has not begun it.
  */
 const DAD = 'rs:dad';
 const SPECTATOR = 'rs:troll_spectator';
@@ -47,8 +48,6 @@ const FLIES_BACK = { animation: 1157, tiles: 7, from: 20, until: 40 };
 /** From how far off he is heard to take up a challenge. */
 const CALLS_WITHIN = 10;
 
-const BEATEN = 'beatDad';
-
 /** Whom he fights. */
 const challengers = new WeakMap<Npc, Player>();
 
@@ -57,7 +56,7 @@ const inArena = ({ position: { x, y, level } }: Player): boolean =>
 
 /** What is said to who may not fight him, if anything. */
 const mayNotFight = (player: Player, dad: Npc): string | undefined => {
-    if (player.savedMetadata[BEATEN]) {
+    if (player.savedMetadata[BEAT_DAD]) {
         return "You don't need to fight him again.";
     }
     const challenger = challengers.get(dad);
@@ -80,6 +79,12 @@ const watch = async (dad: Npc, player: Player): Promise<void> => {
     }
 };
 
+/** Kept with the player whether they have been asked to come here or not; the quest goes on for whoever has. */
+const isBeatenBy = (player: Player): void => {
+    player.savedMetadata[BEAT_DAD] = true;
+    comesTo(player, Stage.beatDad);
+};
+
 /** Begins the fight, and leaves it to run: whoever calls has a click to finish. */
 const fight = (dad: Npc, player: Player): void => {
     if (challengers.has(dad) || !turnOn(dad, player, { leash: LEASH })) {
@@ -90,8 +95,59 @@ const fight = (dad: Npc, player: Player): void => {
     watch(dad, player).catch(error => logger.error('Error watching over the fight with Dad', error));
 };
 
+/** Where another of him comes, and for how long: longer only for a fight that is not over. */
+const COMES_AT = new Position(2912, 3613, 0);
+const STAYS = 1000;
+const awaited = new WeakSet<Player>();
+
+const goesAgain = async (dad: Npc): Promise<void> => {
+    await schedule(STAYS);
+    while (dad.exists && (challengers.has(dad) || isDying(dad))) {
+        await schedule(1);
+    }
+    if (dad.exists) {
+        dad.despawn();
+    }
+};
+
+/**
+ * One of him who fights nobody else: there is another for whoever comes while he is at it, or dead (quest_troll.rs2, at either end of the
+ * arena), or a single challenger would hold up everybody's quest.
+ */
+export const dadFor = async (player: Player): Promise<Npc | undefined> => {
+    if (awaited.has(player)) {
+        return undefined;
+    }
+    const { instanceId } = player.instance;
+    const dads = activeWorld.findNpcsByKey(DAD, instanceId).filter(dad => dad.exists && !isDying(dad));
+    const free = dads.find(dad => challengers.get(dad) === player) ?? dads.find(dad => !challengers.has(dad));
+    if (free) {
+        return free;
+    }
+    awaited.add(player);
+    try {
+        const another = await activeWorld.spawnNpc(DAD, COMES_AT.copy(), 'SOUTH', 5, player.instance, { respawn: false });
+        void goesAgain(another);
+        return another;
+    } finally {
+        awaited.delete(player);
+    }
+};
+
+/** He sets upon whoever would leave his arena without having beaten him (the arena's doors, trollheim.plugin.ts). */
+export const dadSetsUpon = async (player: Player): Promise<void> => {
+    if (player.savedMetadata[BEAT_DAD]) {
+        return;
+    }
+    const dad = await dadFor(player);
+    if (dad) {
+        marks(player, 'tookUpHisChallenge');
+        fight(dad, player);
+    }
+};
+
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
-    if (challengers.has(npc) || player.savedMetadata[BEATEN]) {
+    if (challengers.has(npc) || player.savedMetadata[BEAT_DAD] || hasMark(player, 'tookUpHisChallenge')) {
         player.sendMessage("He doesn't seem interested in talking right now.");
         return;
     }
@@ -114,11 +170,12 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         ],
     );
     if (accepted) {
+        marks(player, 'tookUpHisChallenge');
         fight(npc, player);
     }
 };
 
-/** Struck without a word, he takes it for a challenge, and the blow waits until he has said so. */
+/** Struck without a word, he takes it for a challenge, and the blow waits until he has said so; the first time only. */
 const attack: npcInteractionActionHandler = async ({ player, npc }) => {
     if (challengers.get(npc) !== player) {
         const refusal = mayNotFight(player, npc);
@@ -126,8 +183,11 @@ const attack: npcInteractionActionHandler = async ({ player, npc }) => {
             player.sendMessage(refusal);
             return;
         }
-        if (!(await dialogue([player, { npc, key: 'dad' }], [dad => [Mood.happy, 'Tiny human brave. Dad squish!']]))) {
-            return;
+        if (!hasMark(player, 'tookUpHisChallenge')) {
+            marks(player, 'tookUpHisChallenge');
+            if (!(await dialogue([player, { npc, key: 'dad' }], [dad => [Mood.happy, 'Tiny human brave. Dad squish!']]))) {
+                return;
+            }
         }
         fight(npc, player);
     }
@@ -186,7 +246,7 @@ const struck: combatHitActionHandler = ({ source, target, hit }) => {
         return;
     }
     letGo(dad, player);
-    player.savedMetadata[BEATEN] = true;
+    isBeatenBy(player);
     player.interrupt('interaction');
     yields(dad, player, before).catch(error => logger.error('Error as Dad gave up', error));
 };
@@ -229,7 +289,7 @@ const killed: npcDefeatActionHandler = ({ npc, killer }) => {
         return;
     }
     killer.outgoingPackets.hideHintIcon();
-    killer.savedMetadata[BEATEN] = true;
+    isBeatenBy(killer);
     for (const other of activeWorld.findNearbyNpcs(npc.position, SPECTATORS_WITHIN * 2 + 1, npc.instance.instanceId)) {
         if (other.exists && other.key.startsWith(SPECTATOR)) {
             turnOn(other, killer);
@@ -240,7 +300,7 @@ const killed: npcDefeatActionHandler = ({ npc, killer }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:dad',
     hooks: [
-        // Behind any quest that speaks through him, as Troll Stronghold will
+        // Behind any quest that speaks through him
         { type: 'npc_interaction', npcs: DAD, options: 'talk-to', walkTo: true, mayPass: true, priority: -20, handler: talk },
         { type: 'npc_interaction', npcs: DAD, options: 'attack', walkTo: true, approachRange: CALLS_WITHIN, handler: attack },
         { type: 'npc_attack', npcs: DAD, handler: swing },

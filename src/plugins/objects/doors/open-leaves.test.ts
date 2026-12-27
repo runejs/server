@@ -44,9 +44,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
     'objects/doors/quest-doors.plugin.ts': [
-        [3747, 1535],
-        [3745, 1532],
-        [3746, 1532],
         [2032, 2033],
         [2058, 2059],
         [2060, 2061],
@@ -81,6 +78,12 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'quests/black-knights-fortress/fortress.ts': [
         [2339, 2340],
         [2341, 17142],
+    ],
+    'quests/death-plateau/castle.ts': [
+        [3743, 3744],
+        [3747, 1535],
+        [3745, 1532],
+        [3746, 1532],
     ],
     'quests/dragon-slayer/crandor.ts': [
         [2606, 1588],
@@ -197,6 +200,11 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2034, 2035],
         [2039, 2040],
         [2041, 2042],
+    ],
+    'quests/troll-stronghold/prison.ts': [
+        [3780, 3781],
+        [3767, 3768],
+        [3765, 3766],
     ],
 };
 

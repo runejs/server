@@ -1,12 +1,13 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { findQuest } from '@engine/config/config-handler';
-import { dialogue } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
+import { Stage, hasMark, marks } from '@plugins/quests/troll-stronghold/stages';
 import { CLIMBING, Glide, Sound, glide, hurt, keepsFooting, onObstacle, pDelay, walkOver } from '@plugins/skills/agility/obstacles';
 import { Seq, directionOf } from '@plugins/skills/agility/shortcut-moves';
+import { dadFor, dadSetsUpon } from './dad.plugin';
 import { NEEDS_A_REASON, wantsStage } from './trolls-quest';
 
 /**
@@ -14,17 +15,13 @@ import { NEEDS_A_REASON, wantsStage } from './trolls-quest';
  * quest_troll.rs2): the rocks up to Death Plateau, the rocks beyond it, the trolls' arena and the pass under the ridge. What is
  * asked is asked of those on their way up, and never of those on their way home: a teleport brings players to the top.
  *
- * UNVERIFIED (CW-48): all of it is open only because Troll Stronghold is not built. In 2006 the rocks beyond Death Plateau wanted
- * that quest begun, and the arena's far doors its champion beaten. Registering it asks both again; what one halfway through may pass
- * is for the quest to add. The trolls' stronghold is troll-stronghold.plugin.ts's.
+ * The rocks beyond Death Plateau want Troll Stronghold begun, and the arena's far doors its champion beaten.
  */
 /**
- * UNVERIFIED (CW-50): climbing boots are not asked for, since only Tenzing gives and sells them and Death Plateau is not built;
- * registering it asks for them. The level is asked of those going up alone, as OSRS's routes have it (the Shortest Path data) of the
- * rocks 3748 at either way in; Lost City asks it both ways, which would keep a player with less up there.
+ * Climbing boots, which Tenzing sells to whoever has done Death Plateau. The level is asked of those going up alone, as OSRS's routes have it (the
+ * Shortest Path data) of the rocks 3748 at either way in; Lost City asks it both ways, which would keep a player with less up there.
  */
-const DEATH_PLATEAU = 'rs:death_plateau';
-const lacksBoots = (player: Player): boolean => !!findQuest(DEATH_PLATEAU) && !player.isItemEquipped('rs:climbing_boots');
+const lacksBoots = (player: Player): boolean => !player.isItemEquipped('rs:climbing_boots');
 const LEVEL = 15;
 const lacksLevel = (player: Player): boolean => {
     if (player.skills.getLevel('agility') >= LEVEL) {
@@ -151,26 +148,41 @@ const rockFace = ({ player, object }: ObjectInteractionAction): unknown => {
 const ARENA_DOORS = { entrance: [3782, 3783], exit: [3785, 3786] };
 const OPEN_ARENA_DOOR = 3784;
 const TURNS_BACK = [3782, 3786];
-const arenaDoor = ({ player, object }: ObjectInteractionAction): unknown => {
+const NO_HUMAN_PASS: DialogueTree = [dad => [Mood.angry, 'No human pass through arena without defeating Dad!']];
+const dadCalls = (player: Player): Promise<boolean> => dialogue([player, { npc: 'rs:dad', key: 'dad' }], NO_HUMAN_PASS);
+const arenaDoor = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const onAxis = onDoorAxis(player, object);
     // From inside the arena, north to the pass
-    if (ARENA_DOORS.exit.includes(object.objectId) && !onAxis && wantsStage(player, 'complete')) {
-        return dialogue(
-            [player, { npc: 'rs:dad', key: 'dad' }],
-            [dad => [Mood.angry, 'No human pass through arena without defeating Dad!']],
-        );
+    if (ARENA_DOORS.exit.includes(object.objectId) && !onAxis && wantsStage(player, Stage.beatDad)) {
+        await dadSetsUpon(player);
+        await dadCalls(player);
+        return;
     }
-    return walkThroughDoor(player, object, OPEN_ARENA_DOOR, onAxis, {
+    await walkThroughDoor(player, object, OPEN_ARENA_DOOR, onAxis, {
         mirrored: TURNS_BACK.includes(object.objectId),
         sound: 'rs:sound/iron_door_open',
     });
+    // Once, to whoever comes in
+    if (ARENA_DOORS.entrance.includes(object.objectId) && !hasMark(player, 'wasToldByDad')) {
+        marks(player, 'wasToldByDad');
+        if (wantsStage(player, Stage.beatDad)) {
+            await dadFor(player);
+        }
+        await dadCalls(player);
+    }
 };
 
-/** The pass under the ridge, by the way each mouth faces, south and north; and Eadgar's cave, before he is freed. */
+/** The pass under the ridge, by the way each mouth faces, south and north; and Eadgar's cave: the one on the ground stands empty, and he is at home in the other to whoever has freed him. */
 const PASS = { entrance: 3757, exit: 3758 };
 const [SOUTH_IN, NORTH_IN] = [new Position(2907, 10019, 0), new Position(2907, 10035, 0)];
 const [SOUTH_OUT, NORTH_OUT] = [new Position(2904, 3643, 0), new Position(2908, 3654, 0)];
-const EADGARS_CAVE = { entrance: 3759, exit: 3760, inside: new Position(2893, 10074, 0), outside: new Position(2893, 3671, 0) };
+const EADGARS_CAVE = {
+    entrance: 3759,
+    exit: 3760,
+    empty: new Position(2893, 10074, 0),
+    home: new Position(2893, 10074, 2),
+    outside: new Position(2893, 3671, 0),
+};
 
 const hook = (ids: number[], options: string, handler: (action: ObjectInteractionAction) => unknown, more = {}) => ({
     type: 'object_interaction',
@@ -191,7 +203,9 @@ export default {
         hook([PASS.entrance], 'enter', ({ player, object }) => player.teleport(object.orientation === 0 ? SOUTH_IN : NORTH_IN)),
         hook([PASS.exit], 'exit', ({ player, object }) => player.teleport(object.orientation === 0 ? NORTH_OUT : SOUTH_OUT)),
         // A tick after the player gets there, in and out, as recorded (cap739 t783 and t1120)
-        hook([EADGARS_CAVE.entrance], 'enter', ({ player }) => player.teleport(EADGARS_CAVE.inside)),
+        hook([EADGARS_CAVE.entrance], 'enter', ({ player }) =>
+            player.teleport(hasMark(player, 'freedEadgar') ? EADGARS_CAVE.home : EADGARS_CAVE.empty),
+        ),
         hook([EADGARS_CAVE.exit], 'exit', ({ player }) => player.teleport(EADGARS_CAVE.outside)),
     ],
 };

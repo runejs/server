@@ -8,15 +8,17 @@ import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf, setHitpoints, unde
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { activatePrayer, deactivateAllPrayers, prayerByKey } from '@plugins/combat/prayer/prayers';
+import { Stage } from '@plugins/quests/troll-stronghold/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { onFoot } from './util/on-foot';
+import { questAt } from './util/quest-at';
 
 /**
  * The trolls' mountain and their stronghold against the list of what must be so there in 2006 (research/SHOULD-BE-SO-2006.md, section 7),
- * by its rows. The quest Troll Stronghold is not built, nor Death Plateau before it: rows 1 to 3, 5, 11, 14 and 16 to 18 wait for them.
+ * by its rows. Rows 1 to 3, 5, 11, 14 and 16 to 18 are the quest's, whose scene is troll-stronghold-quest.scene.test.ts.
  * Rows 6 and 7 are Dad, the champion (world/trollheim/dad.plugin.ts).
  */
 type Tile = [x: number, y: number, level: number];
@@ -85,6 +87,7 @@ describe('the trolls, as they were in 2006', () => {
         };
         chat = new Conversation(player, time);
         foot = onFoot(scene, player, time);
+        questAt(self(), 'rs:troll_stronghold', Stage.started);
         await time.advance(2);
     }, 240_000);
 
@@ -207,10 +210,10 @@ describe('the trolls, as they were in 2006', () => {
 
         it('gives up where he stands before he is dead, and is not fought again', async () => {
             await beside();
+            // His challenge has been taken up already: he says no more about it
             await click('Attack');
-            await chat.until('Tiny human brave. Dad squish!');
-            await goOn();
-            await time.advance(2);
+            await time.advance(3);
+            expect(combatStateOf(dad()).target).toBe(self());
             setHitpoints(dad(), 19);
             dealDamage(dad(), { source: self(), damage: 5 });
             await chat.until('Stop! You win. Not hurt Dad.');

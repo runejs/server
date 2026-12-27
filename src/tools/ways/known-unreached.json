@@ -53,6 +53,9 @@
         "52_149 the target one shoots at in the caves of the Elid": ["rs:unnamed_3049"],
         "58_54": ["rs:rat"]
     },
+    "Death Plateau's equipment room and the ladder in it: its door opens to who has set the stone balls": {
+        "45_55 Burthorpe Castle": ["rs:archer:1075"]
+    },
     "fault JM-14: nobody sails to Waterbirth Island": {
         "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
         "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
@@ -117,9 +120,6 @@
     "quest: Creature of Fenkenstrain": {
         "54_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"],
         "55_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"]
-    },
-    "quest: Death Plateau": {
-        "45_55 Burthorpe Castle": ["rs:archer:1075"]
     },
     "quest: Desert Treasure": {
         "41_79 the Shadow Dungeon": ["rs:giant_skeleton"],
@@ -264,6 +264,7 @@
     },
     "quest: The Giant Dwarf": {
         "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],
+        "43_158 the trolls' tunnel to Keldagrim, from east of Rellekka": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"],
         "44_158 the way to Keldagrim": ["object 2090","object 2091","object 2092","object 2093","object 2094","object 2095","object 2096","object 2097","rs:dwarf:120"],
         "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
         "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:blandebir","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:smokin_joe","rs:tati","rs:vermundi"]
@@ -295,10 +296,6 @@
         "43_60 Trollweiss": ["rs:brambickle","rs:ice_wolf","rs:ice_wolf:1559"],
         "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
     },
-    "quest: Troll Stronghold": {
-        "43_158 under Trollheim": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"],
-        "44_157 before the cells, behind the prison door": ["rs:berry:1129","rs:twig:1128"]
-    },
     "quest: Underground Pass": {
         "31_73 Iban's temple": ["rs:iban_disciple","rs:wizard"],
         "33_71": ["rs:doomion","rs:holthion","rs:othainian"],
@@ -329,5 +326,9 @@
         "48_48 Tutorial Island": ["object 409","object 450","object 452","object 3037","object 3039","object 3045","rs:banker:953","rs:brother_brace","rs:financial_advisor","rs:fishing_spot:952","rs:master_chef","rs:quest_guide","rs:runescape_guide","rs:survival_expert"],
         "48_148 under Tutorial Island": ["object 3042","object 3043","object 3044","rs:combat_instructor","rs:giant_rat:950","rs:mining_instructor"],
         "49_48 Tutorial Island": ["object 3037","rs:chicken:951","rs:magic_instructor"]
+    },
+    "the Troll Stronghold's prison, which wants a general's key, and Eadgar at home, once somebody has freed him": {
+        "44_157 before the cells, behind the prison door": ["rs:berry:1129","rs:twig:1128"],
+        "45_157 Eadgar's cave": ["rs:eadgar"]
     }
 }
