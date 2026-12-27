@@ -173,7 +173,8 @@ export const unlocksCell: objectInteractionActionHandler = async ({ player, obje
         player.sendMessage('You have no need to do this.');
         return;
     }
-    const prisoner = called ?? (await activeWorld.spawnNpc(cell.prisoner, cell.stands.copy(), 'EAST', 0, player.instance, { respawn: false }));
+    const prisoner =
+        called ?? (await activeWorld.spawnNpc(cell.prisoner, cell.stands.copy(), 'EAST', 0, player.instance, { respawn: false }));
     if (!takeOne(player, cell.key)) {
         return;
     }

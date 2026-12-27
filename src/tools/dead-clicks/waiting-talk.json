@@ -84,7 +84,6 @@
         "rs:unnamed_1970 talk-to"
     ],
     "Devious Minds, which is not built": ["rs:unnamed_3074 talk-to"],
-    "Eadgar's Ruse, which is not built": ["rs:eadgar talk-to"],
     "Enakhra's Lament, which is not built": [
         "rs:pentyn talk-to",
         "rs:unnamed_3128 talk-to",
@@ -600,7 +599,6 @@
     "The Wise Old Man, which is not built": ["rs:unnamed_3820 talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Troll Romance, which is not built": [
-        "rs:godric talk-to",
         "rs:unnamed_1943 talk-to",
         "rs:unnamed_1945 talk-to",
         "rs:unnamed_1947 talk-to",

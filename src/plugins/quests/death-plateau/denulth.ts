@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { takeOne } from '@plugins/items/take-one';
 import { Mood } from '@plugins/quests/mesanim';
+import { AFTER_THE_RESCUE, denulthOnGodric, hasWonTheirWar, isAfterGodric, newsOfGodric } from '@plugins/quests/troll-stronghold/burthorpe';
 import {
     CERTIFICATE,
     COMBINATION,
@@ -24,7 +25,7 @@ import {
     wayUpOf,
 } from './stages';
 
-/** Denulth, commander of the Imperial Guard: denulth.rs2. What he says of Troll Stronghold is that quest's. */
+/** Denulth, commander of the Imperial Guard: denulth.rs2. What he says of Troll Stronghold is that quest's (troll-stronghold/burthorpe.ts). */
 const QUESTS = `Do you have any quests for me?`;
 const PLACE = `What is this place?`;
 const REMIND = `Can you remind me of the quest I am on?`;
@@ -122,19 +123,10 @@ const reminder = (player: Player): DialogueTree => [
     leadTo(anythingElse),
 ];
 
-/**
- * UNVERIFIED (CB-106): that he tells the news and asks for nothing. His next words send the player after Godric, in Troll Stronghold, which the
- * server does not have yet; building it goes on from here.
- */
-const trolls = (): DialogueTree => [
+/** What he says of the fight goes on into Troll Stronghold. */
+const trolls = (player: Player): DialogueTree => [
     player => [Mood.neutral, TROLLS],
-    denulth => [Mood.sad, `I'm afraid I have bad news.\nWe made our attack as planned,\nbut we met unexpected resistance.`],
-    player => [Mood.neutral, `What happened?`],
-    denulth => [
-        Mood.sad,
-        `We were ambushed by trolls coming from the north.\nThey captured Dunstan's son, Godric, who we enlisted\nat your request; we tried to follow but we were\nrepelled at the foot of their stronghold.`,
-    ],
-    player => [Mood.sad, `I'm sorry to hear that.`],
+    ...(hasWonTheirWar(player) ? AFTER_THE_RESCUE : newsOfGodric(player)),
 ];
 
 const chooses = (player: Player): DialogueTree => {
@@ -316,6 +308,10 @@ const greets = (player: Player): DialogueTree => {
 };
 
 export const talkToDenulth: npcInteractionActionHandler = async ({ player, npc }) => {
+    if (isAfterGodric(player)) {
+        await dialogue([player, { npc, key: 'denulth' }], denulthOnGodric(player));
+        return;
+    }
     await dialogue([player, { npc, key: 'denulth' }], [player => [Mood.happy, `Hello!`], leadTo(greets)]);
     // The script queues its end before his thanks: whoever walks off from them has it all the same
     if (hasHandedIn(player, 'denulthHasMap') && hasHandedIn(player, 'denulthHasCombination')) {

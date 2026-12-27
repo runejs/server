@@ -7,6 +7,18 @@ import { ASK_TO_MEND } from '@plugins/items/mend-worn-items';
 import { takeOne } from '@plugins/items/take-one';
 import { Mood } from '@plugins/quests/mesanim';
 import {
+    ANOTHER_TALISMAN,
+    ASKS_AFTER_GODRIC,
+    IS_SERGEANT,
+    givesTalisman,
+    handsHeirloom,
+    hasFreedGodric,
+    hasWonTheirWar,
+    isAfterGodric,
+    mayHaveTalisman,
+    thanksForGodric,
+} from '@plugins/quests/troll-stronghold/burthorpe';
+import {
     CERTIFICATE,
     CLIMBING_BOOTS,
     IN_BOX,
@@ -25,7 +37,8 @@ import {
 
 /**
  * Dunstan, Burthorpe's smith: death_smithy.rs2. The talk about the spikes is recorded word for word (OSRS 3252 t1990). He mends armour as Bob does
- * (Jagex's manual, article 2364). What he says of Godric once he is sought is Troll Stronghold's.
+ * (Jagex's manual, article 2364). What he says of Godric once he is
+ * sought is Troll Stronghold's (troll-stronghold/burthorpe.ts).
  */
 const ANVIL = `Is it OK if I use your anvil?`;
 const SPIKES = `Can you put some spikes on my Climbing boots?`;
@@ -84,30 +97,47 @@ const spikesForBoots = (): DialogueTree => [
 ];
 
 const ofHisSon = (player: Player): DialogueTree =>
-    isDone(player)
-        ? [
-              player => [Mood.neutral, SON],
-              dunstan => [
-                  Mood.sad,
-                  `He was captured by those cursed trolls! I don't know what to do. Even the imperial guard are too afraid to go rescue him.`,
-              ],
-              player => [Mood.sad, `What happened?`],
-              dunstan => [Mood.sad, `Talk to Denulth, he can tell you all about it. Anything else before I get on with my work?`],
-              leadTo(chooses),
-          ]
-        : [
-              player => [Mood.neutral, SON],
-              dunstan => [
-                  Mood.happy,
-                  `He is getting on fine! He has just started his basic training and has already been promoted to corporal! I'm really proud of him!`,
-              ],
-              player => [Mood.happy, `I'm happy for you!`],
-              leadTo(() => anythingElse),
-          ];
+    hasWonTheirWar(player)
+        ? [player => [Mood.neutral, SON], ...IS_SERGEANT, leadTo(() => anythingElse)]
+        : isDone(player)
+          ? [
+                player => [Mood.neutral, SON],
+                dunstan => [
+                    Mood.sad,
+                    `He was captured by those cursed trolls! I don't know what to do. Even the imperial guard are too afraid to go rescue him.`,
+                ],
+                player => [Mood.sad, `What happened?`],
+                dunstan => [Mood.sad, `Talk to Denulth, he can tell you all about it. Anything else before I get on with my work?`],
+                leadTo(chooses),
+            ]
+          : [
+                player => [Mood.neutral, SON],
+                dunstan => [
+                    Mood.happy,
+                    `He is getting on fine! He has just started his basic training and has already been promoted to corporal! I'm really proud of him!`,
+                ],
+                player => [Mood.happy, `I'm happy for you!`],
+                leadTo(() => anythingElse),
+            ];
 
 const chooses = (player: Player): DialogueTree => {
+    if (isAfterGodric(player)) {
+        return [options => [SPIKES, [leadTo(spikesForBoots)], ANVIL, anvil, NOTHING, nothing]];
+    }
     if (isDone(player) || wayUpOf(player) >= WayUp.gaveSupplies) {
-        return [options => [SPIKES, [leadTo(spikesForBoots)], SON, [leadTo(ofHisSon)], ANVIL, anvil, NOTHING, nothing]];
+        return [
+            options => [
+                ...(mayHaveTalisman(player) ? [ANOTHER_TALISMAN, [leadTo(givesTalisman)]] : []),
+                SPIKES,
+                [leadTo(spikesForBoots)],
+                SON,
+                [leadTo(ofHisSon)],
+                ANVIL,
+                anvil,
+                NOTHING,
+                nothing,
+            ],
+        ];
     }
     if (stageOf(player) === Stage.notStarted) {
         return [options => [ANVIL, anvil, NOTHING, nothing]];
@@ -204,6 +234,12 @@ const asksForHisSon = (player: Player): DialogueTree => [
 ];
 
 const says = (player: Player): DialogueTree => {
+    if (hasFreedGodric(player)) {
+        return thanksForGodric(player);
+    }
+    if (isAfterGodric(player)) {
+        return [...ASKS_AFTER_GODRIC, leadTo(chooses)];
+    }
     if (isDone(player)) {
         return [player => [Mood.happy, `Hi!`], dunstan => [Mood.happy, `Hi! Did you want something?`], leadTo(chooses)];
     }
@@ -221,5 +257,10 @@ const says = (player: Player): DialogueTree => {
 };
 
 export const talkToDunstan: npcInteractionActionHandler = async ({ player, npc }) => {
+    const thanked = hasFreedGodric(player);
     await dialogue([player, { npc, key: 'dunstan' }], says(player));
+    // As with Denulth's: whoever walks off from his thanks has them all the same, once they have begun
+    if (thanked) {
+        handsHeirloom(player);
+    }
 };

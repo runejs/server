@@ -201,6 +201,11 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2039, 2040],
         [2041, 2042],
     ],
+    'quests/troll-stronghold/prison.ts': [
+        [3780, 3781],
+        [3767, 3768],
+        [3765, 3766],
+    ],
 };
 
 /** Files that swing doors checked elsewhere. */

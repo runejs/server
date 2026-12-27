@@ -109,6 +109,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:temple_of_ikov': ['Temple of Ikov Quest completed for Armadyl!', '1 Quest Point', '10,500 Ranged XP', '8,000 Fletching XP'],
     // Kept 10 February 2007
     'rs:tribal_totem': ['You have completed the Tribal Totem Quest!', '1 Quest Point', '1775 Thieving XP', 'Swordfish'],
+    // Lost City's note: a picture kept 8 November 2005 (salmoneus.net)
+    'rs:troll_stronghold': ['You have completed\\nTroll Stronghold!', '1 Quest Point', 'A Law Talisman'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
     'rs:waterfall_quest': [
         'You have completed the Waterfall Quest!',
@@ -158,6 +160,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
     'rs:tribal_totem': 260,
+    'rs:troll_stronghold': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
     'rs:witchs_house': 180,
@@ -226,6 +229,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shades_of_mortton',
         'rs:sheep_shearer',
         'rs:shield_of_arrav',
+        // UNVERIFIED (CB-107): nobody has heard it
+        'rs:troll_stronghold',
         'rs:vampire_slayer',
         // What TSPS wrote down of its own recording
         'rs:waterfall_quest',

@@ -4,6 +4,7 @@ import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/acto
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
+import { FIREMAKING_LOGS } from '@plugins/skills/firemaking/data';
 import { Stage, hasMark, stageOf } from './stages';
 
 /** Godric and Eadgar through the bars, from four tiles off (OSRS 740 t1789 and t1851, 741 t68); and Eadgar at home. troll_godric.rs2, troll_eadgar.rs2. */
@@ -16,10 +17,7 @@ export const talkToGodric: npcInteractionActionHandler = async ({ player, npc })
             ? [godric => [Mood.happy, `Don't worry about me, I'll be out again soon enough.`]]
             : [
                   player => [Mood.happy, `How are you doing in there?`],
-                  godric => [
-                      Mood.happy,
-                      `I'm a little weakened by my stay, but nothing serious. How soon can you get me out of here?`,
-                  ],
+                  godric => [Mood.happy, `I'm a little weakened by my stay, but nothing serious. How soon can you get me out of here?`],
                   player => [Mood.neutral, `I haven't found the key yet.`],
                   godric => [Mood.confused, `One of the guards is bound to have it. Find a way to get it off them!`],
               ],
@@ -31,10 +29,7 @@ const inHisCell = (player: Player): DialogueTree =>
         ? [eadgar => [Mood.happy, `Don't worry about me, I'll be out in a jiffy. Talk to me at my home.`]]
         : [
               player => [Mood.happy, `How are you doing in there?`],
-              eadgar => [
-                  Mood.scared,
-                  `I'm fine! Just dandy! A bit cold, I keep asking them to install a fireplace but they don't listen.`,
-              ],
+              eadgar => [Mood.scared, `I'm fine! Just dandy! A bit cold, I keep asking them to install a fireplace but they don't listen.`],
               player => [Mood.neutral, `I haven't found the key.`],
               eadgar => [Mood.scared, `It's on the guard's belt, silly. Free me and I can cook you something good!`],
           ];
@@ -54,7 +49,9 @@ const HEALS = 20;
 
 /** The stew for the first logs in the pack, of whatever wood: eaten where one stands. */
 const servesStew = async (player: Player, talk: (tree: DialogueTree) => Promise<boolean>): Promise<void> => {
-    const slot = player.inventory.items.findIndex(item => item !== null && LOGS.has(item.itemId));
+    const slot = player.inventory.items.findIndex(
+        item => item !== null && FIREMAKING_LOGS.some(({ logItem }) => logItem.gameId === item.itemId),
+    );
     if (slot === -1) {
         await talk([eadgar => [Mood.angry, `You don't have any logs! I may be mad, but I'm not stupid!`]]);
         return;
@@ -104,12 +101,7 @@ const atHome = async (player: Player, talk: (tree: DialogueTree) => Promise<bool
                     Mood.happy,
                     `The chef's recommendation for today is mountain goat stew. I'll give some stew in exchange for logs for my fire. They're hard to come by around here.`,
                 ],
-                options => [
-                    STEW,
-                    [player => [Mood.neutral, STEW], execute(() => (orders = true))],
-                    NO_THANKS,
-                    [leadTo(() => noThanks)],
-                ],
+                options => [STEW, [player => [Mood.neutral, STEW], execute(() => (orders = true))], NO_THANKS, [leadTo(() => noThanks)]],
             ],
             NO_THANKS,
             [leadTo(() => noThanks)],
