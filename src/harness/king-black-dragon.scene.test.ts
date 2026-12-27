@@ -44,6 +44,8 @@ const fight = async (seed: number, ticks: number, guard: 'nothing' | 'shield' | 
     me.skills.setLevel('hitpoints', 60000);
     if (guard === 'prayer') activatePrayer(me, prayerByKey('protect_from_magic')!);
     if (guard !== 'nothing') king.freeze(30);
+    // What he breathed as they came in lands first, at one who did not pray yet
+    await time.advance(4);
     turnOn(king, me);
     const seen: Observation[] = [];
     for (let i = 0; i < ticks; i += 20) {
