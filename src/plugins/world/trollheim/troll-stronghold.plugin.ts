@@ -3,11 +3,13 @@ import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
+import { Stage, hasMark, marks, stageOf } from '@plugins/quests/troll-stronghold/stages';
 import { NEEDS_A_REASON, wantsStage } from './trolls-quest';
 
 /**
- * The trolls' stronghold, in at the front and up and down its stairs, as far as its own locks. Its keys are what the prison, the two cells in it and the storeroom want, each with its line for
- * one who has none; and the secret door at the back opens to whoever has once come out by it.
+ * The trolls' stronghold, in at the front and up and down its stairs, as far as its own locks. The prison and the cells in it are the quest's
+ * (quests/troll-stronghold/prison.ts); the storeroom wants a key nobody has yet; and the secret door at the back opens to whoever has once come out
+ * by it, or has freed Godric.
  *
  * Every way through it is as Lost City has it, and as OSRS records it (capture 739, from tick 2051): the front door, three of the
  * eight ends of the stairs and the drawers. Its doors are door.plugin.ts's.
@@ -23,12 +25,8 @@ const SECRET_DOOR = 3762;
 const SECRET_EXIT = 3761;
 const BEHIND_IT = new Position(2823, 10050, 0);
 const AT_THE_BACK = new Position(2827, 3646, 0);
-const KNOWS_THE_BACK = 'openedTrollStrongholdsBackDoor';
 
-const PRISON_DOOR = 3780;
-const CELLS = [3765, 3767];
 const STOREROOM = 3810;
-const LOCKED = 'rs:sound/locked';
 
 const STAIRS_UP = 3788;
 const STAIRS_DOWN = 3789;
@@ -51,7 +49,7 @@ const DRAWERS_STAY_OPEN = standsFor(300);
 
 /**
  * "To gain access to the Troll Stronghold you must start the Troll Stronghold quest" (Jagex's Knowledge Base, article 2659, as of
- * 2 November 2006). The server has no such quest yet, so both ways in stand open until it is registered. The way out asks for nothing.
+ * 2 November 2006). The way out asks for nothing.
  *
  * UNVERIFIED (CW-89): that it is the doors that ask, and what they say. Lost City 377's ask for nothing, since the rocks and the arena
  * on the way up do (trollheim.plugin.ts); the line is that of his rocks. A film of 2006 of one turned away here would settle it.
@@ -67,6 +65,7 @@ const mayGoIn = (player: Player): boolean => {
 const frontDoor = ({ player }: ObjectInteractionAction): void => {
     if (mayGoIn(player)) {
         player.teleport(INSIDE.copy());
+        marks(player, 'enteredStronghold');
     }
 };
 
@@ -78,7 +77,8 @@ const climb =
     };
 
 const secretDoor = ({ player }: ObjectInteractionAction): void => {
-    if (!player.savedMetadata[KNOWS_THE_BACK]) {
+    // By the quest, or by having come out this way
+    if (!hasMark(player, 'knowsTheBack') && stageOf(player) < Stage.freedGodric) {
         player.sendMessage("You don't know how to open the secret door.");
         return;
     }
@@ -90,14 +90,9 @@ const secretDoor = ({ player }: ObjectInteractionAction): void => {
 };
 
 const secretExit = ({ player }: ObjectInteractionAction): void => {
-    player.savedMetadata[KNOWS_THE_BACK] = true;
+    marks(player, 'knowsTheBack');
     player.teleport(AT_THE_BACK.copy());
     player.sendMessage('You open the door.');
-};
-
-const cell = ({ player }: ObjectInteractionAction): void => {
-    player.playSound(LOCKED);
-    player.sendMessage('You need a key to unlock the door.');
 };
 
 const move = (player: Player, { animation, sound }: typeof OPEN_DRAWERS): void => {
@@ -137,8 +132,6 @@ const plugin: ContentPlugin = {
         ...['leave', 'use'].map(option => hook(EXITS, option, ({ player }) => player.teleport(BEFORE_IT.copy()))),
         hook([SECRET_DOOR], 'open', secretDoor),
         hook([SECRET_EXIT], 'open', secretExit),
-        hook([PRISON_DOOR], 'unlock', ({ player }) => player.sendMessage('You need a key.')),
-        hook(CELLS, 'unlock', cell),
         hook([STOREROOM], 'open', ({ player }) => player.sendMessage('You need to find the right key to open this door.')),
         hook([STAIRS_UP], 'climb-up', climb(UP, 1), true),
         hook([STAIRS_DOWN], 'climb-down', climb(DOWN, -1), true),

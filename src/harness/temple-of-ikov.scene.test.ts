@@ -20,6 +20,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
 
@@ -363,10 +364,10 @@ describe('Temple of Ikov, for Armadyl', () => {
             });
             journal.splice(0);
             const refused = () => heard('You decide not to steal the staff').length;
-            // A Guardian who strolls may be in the way for a while: clicked again, as anybody would
+            // The way is round the wall, and a Guardian who strolls may be in it for a while: clicked again, as anybody would
             for (let tries = 0; tries < 10 && refused() === 0; tries++) {
                 const [staff] = (await player.look(10)).groundItems.filter(({ id }) => id === gameId(STAFF));
-                await player.click(staff.ref, 'Take');
+                await clickInView(player, time, staff.ref, 'Take').catch(() => null);
                 await walker.outcome([], 3);
             }
             if (refused() === 0) {

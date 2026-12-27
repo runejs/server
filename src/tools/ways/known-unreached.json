@@ -57,6 +57,9 @@
         "52_149 the target one shoots at in the caves of the Elid": ["rs:unnamed_3049"],
         "58_54": ["rs:rat"]
     },
+    "Death Plateau's equipment room and the ladder in it: its door opens to who has set the stone balls": {
+        "45_55 Burthorpe Castle": ["rs:archer:1075"]
+    },
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
     },
@@ -116,9 +119,6 @@
     "quest: Creature of Fenkenstrain": {
         "54_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"],
         "55_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"]
-    },
-    "quest: Death Plateau": {
-        "45_55 Burthorpe Castle": ["rs:archer:1075"]
     },
     "quest: Desert Treasure": {
         "41_79 the Shadow Dungeon": ["rs:giant_skeleton"],
@@ -252,6 +252,7 @@
     },
     "quest: The Giant Dwarf": {
         "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],
+        "43_158 the trolls' tunnel to Keldagrim, from east of Rellekka": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"],
         "44_158 the way to Keldagrim": ["object 2090","object 2091","object 2092","object 2093","object 2094","object 2095","object 2096","object 2097","rs:dwarf:120"],
         "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
         "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:blandebir","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:smokin_joe","rs:tati","rs:vermundi"]
@@ -259,6 +260,9 @@
     "the Gnome Stronghold's upper floors, which players do get to: the bankers stand behind their booths, and the walk does not find the others": {
         "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
         "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"]
+    },
+    "the Khazard stronghold: over the wall that the ballista breaks in Tree Gnome Village": {
+        "39_50 the Khazard stronghold": ["rs:khazard_commander"]
     },
     "the shipyard on Karamja: by a charter ship, or by the password at its gate in the middle of The Grand Tree": {
         "46_47 the shipyard": ["rs:foreman","rs:g_l_o_caranock","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
@@ -276,16 +280,9 @@
         "51_47 Desert Mining Camp": ["object 2670","object 18991","object 18992","object 18993","object 18994","object 18995","object 18996","object 18997","object 18998","object 18999","object 19000","object 19001","object 19002","rs:rowdy_guard"],
         "51_147 the mining camp's mine": ["object 18952","object 18953","object 18954","object 19012","object 19013","object 19014","object 19018","object 19019","object 19020","object 19024","object 19025","object 19026","rs:rowdy_guard","rs:rowdy_slave"]
     },
-    "quest: Tree Gnome Village": {
-        "39_50 the Khazard stronghold": ["rs:khazard_commander"]
-    },
     "quest: Troll Romance": {
         "43_60 Trollweiss": ["rs:brambickle","rs:ice_wolf","rs:ice_wolf:1559"],
         "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
-    },
-    "quest: Troll Stronghold": {
-        "43_158 under Trollheim": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"],
-        "44_157 before the cells, behind the prison door": ["rs:berry:1129","rs:twig:1128"]
     },
     "quest: Underground Pass": {
         "31_73 Iban's temple": ["rs:iban_disciple","rs:wizard"],
@@ -323,5 +320,9 @@
     },
     "quest: Throne of Miscellania": {
         "39_60 the throne room of Miscellania": ["rs:advisor_ghrim"]
+    },
+    "the Troll Stronghold's prison, which wants a general's key, and Eadgar at home, once somebody has freed him": {
+        "44_157 before the cells, behind the prison door": ["rs:berry:1129","rs:twig:1128"],
+        "45_157 Eadgar's cave": ["rs:eadgar"]
     }
 }

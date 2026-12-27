@@ -434,9 +434,16 @@ describe('Tai Bwo Wannai Trio', () => {
     it(
         'has Tinsay drink, eat, and be sorry for it, and then write down how a vessel is made',
         async () => {
-            await walker.go(2795, 2982, 2);
-            await overTheRocks(({ x }) => x < 2792);
-            await walker.go(2768, 2977, 3);
+            // Whoever falls from the bridge swims ashore this side of the rocks, and sets out again
+            for (let tries = 0; Math.abs(walker.at.x - 2768) > 3 || Math.abs(walker.at.y - 2977) > 3; tries++) {
+                await walker.go(2795, 2982, 2);
+                await overTheRocks(({ x }) => x < 2792);
+                await walker.go(2768, 2977, 3).catch(error => {
+                    if (tries === 5 || !walker.chat.some(line => line.startsWith('Though you nearly drowned'))) {
+                        throw error;
+                    }
+                });
+            }
             const moves = watches('rs:unnamed_2485');
             const said = await walker.talk('Tinsay', [], 'Talk-to');
             expect(said.join(' ')).toContain("But that's in the village!");
@@ -454,8 +461,19 @@ describe('Tai Bwo Wannai Trio', () => {
 
             await walker.useOn(VESSEL, 'Tinsay', 'npc', { quiet: 6 });
             expect([walker.count(VESSEL), walker.count('rs:crafting_manual')]).toEqual([0, 1]);
-            await walker.go(2791, 2979, 1);
-            await overTheRocks(({ x }) => x > 2794);
+            walker.chat.splice(0);
+            const isAshore = await walker.go(2791, 2979, 1).then(
+                () => false,
+                error => {
+                    if (!walker.chat.some(line => line.startsWith('Though you nearly drowned'))) {
+                        throw error;
+                    }
+                    return true;
+                },
+            );
+            if (!isAshore) {
+                await overTheRocks(({ x }) => x > 2794);
+            }
         },
         PLAY,
     );
