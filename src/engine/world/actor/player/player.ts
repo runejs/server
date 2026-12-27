@@ -1929,6 +1929,14 @@ export class Player extends Actor {
         return this.worldIndex === player.worldIndex && this.username === player.username && this.clientUuid === player.clientUuid;
     }
 
+    /**
+     * Whether it is the same person, though they may have logged in again since: every login has a slot in the world and an object of its
+     * own, so what is kept of a player longer than that (whose a thing on the ground is) must be asked so.
+     */
+    public isSamePerson(player: Player): boolean {
+        return this.username === player.username;
+    }
+
     private inventoryUpdated(event: ContainerUpdateEvent): void {
         if (event.type === 'CLEAR_ALL' || event.type === 'SET_ALL' || event.type === 'SWAP') {
             this.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, this.inventory);
@@ -2003,7 +2011,7 @@ export class Player extends Actor {
             worldMods.spawnedObjects?.forEach(object => chunkUpdateItems.push({ object, type: 'ADD' }));
 
             worldMods.worldItems?.forEach(worldItem => {
-                if (!worldItem.owner || worldItem.owner.equals(this)) {
+                if (!worldItem.owner || worldItem.owner.isSamePerson(this)) {
                     chunkUpdateItems.push({ worldItem, type: 'ADD' });
                 }
             });
