@@ -4,7 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { inMultiwayArea } from './areas';
 import { type AttackMeans, attackRefused } from './attack-rules';
-import { isDying, underAttackBy } from './combat-state';
+import { combatStateOf, isDying, underAttackBy } from './combat-state';
 import { npcDetailsOf } from './npc-details';
 import { distanceToFootprint } from './reach';
 
@@ -53,7 +53,7 @@ export const brokenOff = (player: Player, npc: Npc): boolean => {
     if (inMultiwayArea(npc.position) || distanceToFootprint(player, npc) > TOLD_WITHIN) {
         return false;
     }
-    if (underAttackBy(player).some(attacker => attacker !== npc)) {
+    if (underAttackBy(player).some(attacker => attacker !== npc && !combatStateOf(attacker).besideOthers)) {
         // With a full stop, the 2006 form (recorded 460 times; the "!" was 2004's)
         return refused(player, "I'm already under attack.");
     }

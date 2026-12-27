@@ -10,7 +10,7 @@ import { tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin'
 import { wildernessLevel } from '@plugins/combat/core/areas';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
-import { isOnline, teleportAsSpell } from './spell-teleport';
+import { type Going, isOnline, teleportAsSpell } from './spell-teleport';
 
 /**
  * Teleport jewellery rubbed from the inventory (435 objs have no worn options), as LC 377's enchanted_jewellry scripts
@@ -39,7 +39,8 @@ interface Destination {
 }
 
 interface Jewel {
-    rub: string;
+    /** Said as it is rubbed; a thing whose option is another says nothing. */
+    rub?: string;
     /** Whether the menu waits after the rub (377's p_delay(1) for the ring and the necklace). */
     menuWaits: boolean;
     /** The menu's title, where it is spelt its own way. */
@@ -51,6 +52,8 @@ interface Jewel {
     charges: Map<number, number>;
     /** The item one charge less is, by charges left; absent when it is used up. */
     lessOne: (charges: number) => number | undefined;
+    /** How they go, where it is not as a spell has it. */
+    going?: Going;
     /** Said after the checks, before the teleport. */
     before?: (chargesLeft: number) => string;
     /** Said as the player lands. */
@@ -121,7 +124,30 @@ const necklace: Jewel = {
     after: charges => (charges > 1 ? `Your Games Necklace has ${uses(charges - 1)} left.` : 'Your Games Necklace crumbles to dust.'),
 };
 
-export const JEWELS = [glory, ring, necklace];
+/**
+ * The Pharaoh's sceptre of Pyramid Plunder: its three charges to three pyramids, "next to Simon Templeton" at the second (the RuneScape wiki, 19 August 2006). The
+ * menu is recorded (OSRS 553, t5285), and so are the going, with a movement and a graphic of its own under the spells' sound and not a word (553, t5302; 3015,
+ * t224; 3170, t1332; 3199, t8005 and t8010), and where one lands but for the second.
+ *
+ * UNVERIFIED (PP-24): from how deep in the Wilderness it still goes, taken to be the glory's 30 as in Old School, and what the empty one says. A film of 2006-07 of
+ * either would settle it.
+ */
+const SCEPTRES = ['rs:pharoah_s_sceptre', 'rs:pharoah_s_sceptre:9046', 'rs:pharoah_s_sceptre:9048'];
+const EMPTY_SCEPTRE = gameId('rs:pharoah_s_sceptre:9050');
+const sceptre: Jewel = {
+    menuWaits: false,
+    destinations: [
+        { option: 'Jalsavrah.', at: new Position(1936, 4427, 3), spread: 2 },
+        { option: 'Jaleustrophos.', at: new Position(3341, 2827), spread: 1 },
+        { option: 'Jaldraocht.', at: new Position(3232, 2896), spread: 1 },
+    ],
+    tooDeep: glory.tooDeep,
+    charges: byCharges(SCEPTRES),
+    lessOne: charges => (charges > 1 ? gameId(SCEPTRES[SCEPTRES.length - charges + 1]) : EMPTY_SCEPTRE),
+    going: { animation: 2881, graphic: { id: 715, delay: 0, height: 0 } },
+};
+
+export const JEWELS = [glory, ring, necklace, sceptre];
 const jewelOf = (itemId: number): Jewel | undefined => JEWELS.find(jewel => jewel.charges.has(itemId));
 
 /**
@@ -129,7 +155,7 @@ const jewelOf = (itemId: number): Jewel | undefined => JEWELS.find(jewel => jewe
  * before; one that never runs out has none.
  */
 const travelBy = async (player: Player, jewel: Jewel, inReach: () => boolean, charges?: number): Promise<boolean> => {
-    player.sendMessage(jewel.rub);
+    if (jewel.rub) player.sendMessage(jewel.rub);
     if (jewel.menuWaits) {
         await schedule(MENU_WAIT_TICKS);
         if (!isOnline(player)) return false;
@@ -155,7 +181,7 @@ const travelBy = async (player: Player, jewel: Jewel, inReach: () => boolean, ch
     }
 
     if (jewel.before && charges !== undefined) player.sendMessage(jewel.before(charges));
-    return teleportAsSpell(player, landing);
+    return teleportAsSpell(player, landing, jewel.going);
 };
 
 /** The amulet of glory on the wall of a house's quest hall, which "can be used infinitely to teleport" (Jagex's manual, article 2567). */
@@ -164,6 +190,10 @@ export const rubMountedGlory = (player: Player, inReach: () => boolean): Promise
 const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
     if (itemId === UNCHARGED_GLORY) {
         player.sendMessage('The amulet has lost its charge.');
+        return;
+    }
+    if (itemId === EMPTY_SCEPTRE) {
+        player.sendMessage('Your sceptre has run out of charges.');
         return;
     }
     const jewel = jewelOf(itemId);
@@ -194,7 +224,14 @@ const plugin: ContentPlugin = {
             type: 'item_interaction',
             widgets: widgets.inventory,
             options: 'rub',
-            itemIds: [UNCHARGED_GLORY, ...JEWELS.flatMap(jewel => [...jewel.charges.keys()])],
+            itemIds: [UNCHARGED_GLORY, ...[glory, ring, necklace].flatMap(jewel => [...jewel.charges.keys()])],
+            handler: rub,
+        },
+        {
+            type: 'item_interaction',
+            widgets: widgets.inventory,
+            options: 'teleport',
+            itemIds: [...sceptre.charges.keys(), EMPTY_SCEPTRE],
             handler: rub,
         },
     ],

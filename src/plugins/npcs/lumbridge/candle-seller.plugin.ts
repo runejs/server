@@ -44,10 +44,10 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         options => [...giveIn, `No thanks, I'd rather curse the darkness.`, RATHER_DARKNESS],
     ];
     await dialogue(participants, [
-        seller => [Mood.happy, `Do you want a lit candle for 1000 gold?`],
+        seller => [Mood.neutral, `Do you want a lit candle for 1000 gold?`],
         options => [
             `Yes please.`,
-            [player => [Mood.happy, `Yes please.`], buy],
+            [player => [Mood.neutral, `Yes please.`], buy],
             `One thousand gold?!`,
             [
                 player => [Mood.shock, `One thousand gold?!`],
