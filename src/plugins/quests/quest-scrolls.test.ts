@@ -148,7 +148,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
     'rs:fight_arena': 260,
-    'rs:fishing_contest': 260,
+    'rs:fishing_contest': 390,
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
     'rs:hazeel_cult': 260,

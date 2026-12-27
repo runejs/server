@@ -39,7 +39,8 @@ export default {
                     title: 'You have completed the Fishing Competition Quest!',
                     rewardText: ['2437 Fishing XP', 'Access to Tunnel shortcut'],
                     itemId: gameId(TROPHY),
-                    modelZoom: 260,
+                    // Measured beside the RuneScape wiki's picture of 20 May 2007: 38 by 44 pixels of gold
+                    modelZoom: 390,
                     jingle: 'rs:quest_complete_1',
                 },
                 /** Jagex's page 1789, 2 November 2006. */
