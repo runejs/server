@@ -273,7 +273,7 @@ describe('Death Plateau, cut short', () => {
     it(
         'has Dunstan answer whoever asks him to mend their things',
         async () => {
-            set(Stage.notStarted);
+            set(Stage.started);
             await put(BY_DUNSTAN);
             expect(await speaksTo('Dunstan', ['Can you repair my items for me?'])).toContain("Of course I'll repair it");
         },
