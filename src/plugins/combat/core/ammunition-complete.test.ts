@@ -83,7 +83,7 @@ describe('ammunition', () => {
         ['mithril_crossbow', 32],
         ['adamant_crossbow', 41],
         ['rune_crossbow', 50],
-        ['dorgeshuun_crossbow', 42],
+        ['dorgeshuun_c_bow', 42],
         ['karils_crossbow', 84],
     ])('is fired from a %s with the bonus of 2006, +%i', (name, bonus) => {
         const crossbow = items.find(({ key }) => key === `rs:${name}`);
