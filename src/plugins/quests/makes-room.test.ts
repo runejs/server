@@ -1,5 +1,5 @@
 import { Position } from '@engine/world/position';
-import { makesRoomAt } from './makes-room';
+import { makesRoomAt, makesRoomFor } from './makes-room';
 
 const mockAbout: { position: Position; goes?: Position }[] = [];
 /** Whoever has been told to go stands there a tick later, and what else that tick brings. */
@@ -73,5 +73,17 @@ describe('making room on a tile', () => {
         await makesRoom();
         expect(mockAbout.filter(({ position }) => position.equals(TILE))).toEqual([]);
         expect([where(first), mockTicks]).toEqual([[2607, 9670], 2]);
+    });
+
+    it.each<[string, (player: { position: Position; inWorld: boolean }) => void, boolean]>([
+        ['stays', () => undefined, true],
+        ['is teleported away', player => (player.position = new Position(3222, 3218, 0)), false],
+        ['leaves the world', player => (player.inWorld = false), false],
+    ])('says whether a player who %s meanwhile may be set there', async (_, happens, mayBe) => {
+        npcAt(2607, 9669);
+        const player = { instance: { instanceId: 'global' }, position: new Position(2500, 3200, 0), inWorld: true, metadata: {} };
+        mockNextTick = () => happens(player);
+        expect(await makesRoomFor(player as never, TILE)).toBe(mayBe);
+        expect(mockTicks).toBe(1);
     });
 });

@@ -1,9 +1,8 @@
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
-import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { makesRoomAt } from '@plugins/quests/makes-room';
+import { makesRoomFor } from '@plugins/quests/makes-room';
 import { Mood } from '@plugins/quests/mesanim';
 import { COMPLETE, ORB, Stage, stageOf } from './stages';
 
@@ -23,8 +22,7 @@ type Leads = 'in' | 'out';
 /** Leads the player through the maze, and says so much as they are there. */
 const leads = async (player: Player, way: Leads, then: DialogueTree): Promise<void> => {
     const to = way === 'in' ? BY_THE_RAILING : BY_THE_MOUTH;
-    await makesRoomAt(to, player);
-    if (!activeWorld.playerOnline(player)) {
+    if (!(await makesRoomFor(player, to))) {
         return;
     }
     player.teleport(to.copy());
