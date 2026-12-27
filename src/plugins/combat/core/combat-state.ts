@@ -234,6 +234,21 @@ export const topDamageDealer = (state: CombatState): Actor | null => {
     return mostByPlayer > 0 ? player : monster;
 };
 
+/**
+ * Whose it is that a monster is brought to nothing: whoever struck the blow. Where that was nobody's, poison or a ring of recoil's return,
+ * it is whoever struck it last, and one who was never struck at all is beaten by whom it fights: Lost City 377 asks no more than whom the
+ * monster last had to do with (%npc_aggressive_player). Of one who has left the world with a shot in the air it is theirs if they are back.
+ */
+export const beatenBy = (npc: Actor, source: Actor | null): Actor | null => {
+    const state = combatStateOf(npc);
+    const striker =
+        source ??
+        [...state.damageLog.keys(), ...state.attackers.keys()].find(actor => nameOf(actor) === state.lastHitBy) ??
+        topDamageDealer(state) ??
+        (state.target && isPlayer(state.target) ? state.target : null);
+    return striker?.hasLeft ? (isPlayer(striker) ? activeWorld.findPlayer(striker.username) : null) : striker;
+};
+
 export const hitpointsOf = (actor: Actor): number => actor.skills.hitpoints.level;
 
 export const maxHitpointsOf = (actor: Actor): number => {
