@@ -22542,7 +22542,8 @@
                         }
                     },
                     "weight": 1,
-                    "max_hit": 10
+                    "max_hit": 10,
+                    "impact_sound": 860
                 }
             ],
             "aggressive": true,
@@ -22628,7 +22629,8 @@
                         }
                     },
                     "weight": 1,
-                    "max_hit": 10
+                    "max_hit": 10,
+                    "impact_sound": 860
                 }
             ],
             "aggressive": true,
@@ -22714,7 +22716,8 @@
                         }
                     },
                     "weight": 1,
-                    "max_hit": 10
+                    "max_hit": 10,
+                    "impact_sound": 860
                 }
             ],
             "aggressive": true,
@@ -22800,7 +22803,8 @@
                         }
                     },
                     "weight": 1,
-                    "max_hit": 10
+                    "max_hit": 10,
+                    "impact_sound": 860
                 }
             ],
             "aggressive": true,
@@ -22886,7 +22890,8 @@
                         }
                     },
                     "weight": 1,
-                    "max_hit": 10
+                    "max_hit": 10,
+                    "impact_sound": 860
                 }
             ],
             "aggressive": true,
@@ -26306,7 +26311,7 @@
             "ranged": 70
         },
         "animations": {
-            "defend": 424,
+            "defend": 430,
             "death": 836
         },
         "combat": {
@@ -26339,7 +26344,7 @@
             ],
             "sounds": {
                 "attack": 1352,
-                "defend": 427,
+                "defend": 1345,
                 "death": 426
             }
         },
@@ -26717,7 +26722,7 @@
             "attack_range": 2,
             "sounds": {
                 "attack": 1353,
-                "defend": 427,
+                "defend": 1349,
                 "death": 426
             }
         },
@@ -36953,7 +36958,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 369,
-                "defend": 657,
+                "defend": 371,
                 "death": 370
             }
         },
@@ -36964,7 +36969,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is the grown ones', recorded in OSRS (1875). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:black_unicorn_foal": {
         "cache": {
@@ -37013,7 +37019,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 369,
-                "defend": 657,
+                "defend": 371,
                 "death": 370
             }
         },
@@ -37024,7 +37030,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Black unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Black unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is the grown ones', recorded in OSRS (1875). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:wolf:1330": {
         "cache": {
