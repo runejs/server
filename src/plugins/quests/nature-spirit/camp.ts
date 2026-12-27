@@ -3,6 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import type { PickupRule } from '@plugins/items/item-rules';
 import { JOURNAL, MIRROR, Stage, stageOf } from './stages';
 
@@ -34,9 +35,7 @@ export const searchesTree = async ({ player }: ObjectInteractionAction): Promise
         player.sendMessage('You find nothing interesting.');
         return;
     }
-    if (!player.giveItem({ itemId: gameId(JOURNAL), amount: 1 })) {
-        return;
-    }
+    giveOrDrop(player, { itemId: gameId(JOURNAL), amount: 1 });
     await dialogue(
         [player],
         [

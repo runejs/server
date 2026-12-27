@@ -3,7 +3,7 @@ import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { NATURE_SPIRIT, QUEST_ID, Stage, stageOf, stateOf, update } from '@plugins/quests/nature-spirit/stages';
+import { JOURNAL, NATURE_SPIRIT, QUEST_ID, Stage, stageOf, stateOf, update } from '@plugins/quests/nature-spirit/stages';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -164,6 +164,13 @@ describe('Nature Spirit, cut short', () => {
             await talksUntil(() => stage() === Stage.started, CHOICES);
             await time.advance(1);
             expect([atFeet(hero.player, 'rs:meat_pie:0'), atFeet(hero.player, 'rs:apple_pie:0')]).toEqual([3, 3]);
+
+            // And so does the journal out of the knot
+            fillPack(hero.player);
+            await put(new Position(3438, 3337, 0));
+            await hero.clicks('Search', named(/grotto tree/i, 'Search'));
+            await until(() => atFeet(hero.player, JOURNAL) === 1);
+            expect((await new Conversation(hero.channel, time).text()).join(' ')).toContain('you discover a small tome');
         },
         PLAY,
     );

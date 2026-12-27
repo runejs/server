@@ -160,6 +160,7 @@ addRandomEvent(
             await stay.ticks(1);
             player.sendMessage('Answer four questions correctly in a row to be teleported back where you came from.');
             await stay.ticks(3);
+            // UNVERIFIED (RW-1): "Gielinor" is Old School's transcript alone. A film of 2006 or 2007 would settle it
             await says(stay, 'WELCOME to the GREATEST QUIZ SHOW in the entire of Gielinor!', 3);
             const word = (letters: string): string => [...letters].map((letter, at) => (at % 2 ? blue : red)(letter)).join(' ');
             await says(stay, `${word('ODD')} ! ${word('ONE')} ! ${word('OUT')} !`, 3);
