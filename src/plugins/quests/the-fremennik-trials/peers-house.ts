@@ -389,6 +389,7 @@ const AT_THE_TAP: Becomes[] = [
     { of: [VASE], into: VASE_OF_WATER, says: ['You fill the strange looking vase with water.'] },
     { of: ['rs:full_bucket'], says: ['Your bucket is already full of water.'] },
     { of: ['rs:full_jug'], says: ['Your jug is already full of water.'] },
+    // UNVERIFIED (FT-15): the line is Old School's alone; a film of 2006 would settle it
     { of: [MAGNET], says: ['You use the magnet on the tap. It gets a bit wet.'] },
 ];
 const DOWN_THE_DRAIN: Becomes[] = [
@@ -405,6 +406,7 @@ const ON_THE_TABLE: Becomes[] = [
     { of: [MAGNET], says: ['You use the magnet on the table. It gets slightly colder.'] },
     { of: ['rs:empty_bucket'], says: ['Your empty bucket gets very cold on the icy table.'] },
     { of: ['rs:empty_jug'], says: ['Your empty jug gets very cold on the icy table.'] },
+    // UNVERIFIED (FT-15): the line is Old School's alone; a film of 2006 would settle it
     { of: [VASE], says: ['Your empty vase gets very cold on the icy table.'] },
     { of: water(BUCKETS), into: FROZEN_BUCKET, says: ['The icy table immediately freezes the water in your bucket.'] },
     { of: water(JUGS), into: FROZEN_JUG, says: ['The icy table immediately freezes the water in your jug.'] },
@@ -658,6 +660,8 @@ export const HOUSE = [
             of: 'unicorn',
             named: 'unicorn',
             disk: RED_DISK,
+            // UNVERIFIED (FT-15): Old School's; RuneScape's transcript has "because you removed it already!", Lost City 289 the other head's
+            // words for both. A film of 2006 would settle it
             gone: "It's unusual because you've removed it already!",
             is: 'red coloured disk',
             until: 1,
