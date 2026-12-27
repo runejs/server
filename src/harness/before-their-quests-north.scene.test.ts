@@ -105,6 +105,8 @@ describe('the rest of the people whose quests are still to come', () => {
 
         beforeAll(() => {
             walker.me.setQuestProgress(JUNGLE_POTION, 'complete');
+            // Those who are about him anyway would strike the player, and a blow ends a talk
+            scene.world.npcList.filter(npc => npc?.exists && UNDEAD.includes(npc.key)).forEach(npc => npc!.despawn());
         });
 
         it.each([
