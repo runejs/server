@@ -172,7 +172,7 @@ export const LOOKS: readonly Looks[] = [
         attack: 'human_scythe_sweep',
         defend: 'human_spear_block',
         death: 'human_death',
-        sounds: { attack: 'scythe_slash', defend: 'human_hit', death: 'human_death' },
+        sounds: { attack: 'scythe_slash', defend: 'blade2', death: 'human_death' },
         reach: 2,
     },
     {

@@ -27963,14 +27963,13 @@
             "defend": 430,
             "death": 836
         },
-        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 2,
             "sounds": {
                 "attack": 2524,
-                "defend": 17,
+                "defend": 29,
                 "death": 512
             }
         },
@@ -28205,14 +28204,13 @@
             "defend": 430,
             "death": 836
         },
-        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 2,
             "sounds": {
                 "attack": 2524,
-                "defend": 17,
+                "defend": 29,
                 "death": 512
             }
         },

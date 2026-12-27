@@ -266,12 +266,12 @@ it('has a ranged defence for every monster imported, or says that no source has 
     expect(silent).toEqual([]);
 });
 
-/** Their attack and its sound, on recordings of OSRS: 3226 (the Confusion beast, 8 of 8) and 2972 (Tyras' guards, 13 of 13). */
+/** On recordings of OSRS: 3226 (the Confusion beast, 8 of 8) and 2972 (Tyras' guards: 13 blows, struck 12 times, one fall). */
 it('strikes as recorded: the Confusion beast, and the guards of Tyras with their halberds', () => {
     expect(configOf('rs:confusion_beast:3666').animations?.attack).toBe(3818);
     for (const key of ['rs:tyras_guard:1203', 'rs:tyras_guard:1204']) {
         const { animations, combat } = configOf(key);
-        expect([animations?.attack, combat?.sounds?.attack]).toEqual([440, 2524]);
+        expect([animations?.attack, combat?.sounds]).toEqual([440, { attack: 2524, defend: 29, death: 512 }]);
     }
 });
 
