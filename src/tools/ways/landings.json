@@ -13,6 +13,17 @@
         "in": "src/plugins/items/teleports/teleport-jewellery.plugin.ts",
         "at": [[3087, 3496, 0], [2918, 3176, 0], [3105, 3251, 0], [3293, 3163, 0], [3315, 3235, 0], [2441, 3090, 0], [2207, 4940, 0]]
     },
+    "The caves at the source of the Elid, by a rope over the root": {
+        "in": "src/plugins/quests/spirits-of-the-elid/caves.ts",
+        "from": [[3371, 3129, 0]],
+        "at": [[3349, 9536, 0]],
+        "quest": "rs:spirits_of_the_elid"
+    },
+    "The crevice west of Nardah, down a rope": {
+        "in": "src/plugins/quests/spirits-of-the-elid/crevice.ts",
+        "from": [[3375, 2904, 0]],
+        "at": [[3374, 9305, 0]]
+    },
     "Canoes, from any station": {
         "in": "src/plugins/skills/woodcutting/canoes/canoes.constants.ts",
         "from": [[3241, 3235, 0], [3200, 3341, 0], [3110, 3409, 0], [3130, 3508, 0]],

@@ -238,9 +238,6 @@
         "45_146 Ah Za Rhoon": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],
         "45_148 Rashiliyia's tomb": ["rs:rat","rs:spider","rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"]
     },
-    "quest: Spirits of the Elid": {
-        "52_145 under Nardah": ["rs:desert_snake"]
-    },
     "quest: Swan Song": {
         "36_56 south of Piscatoris": ["object 1281","object 1309","object 14902","object 14903","object 14904","object 14905","object 14906","object 14907","object 14913","object 14914"],
         "36_57 Piscatoris": ["object 14921","rs:arnold_lydspor","rs:fishing_spot:3848","rs:skeleton_mage:3851"]

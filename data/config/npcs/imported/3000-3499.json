@@ -1059,6 +1059,13 @@
             "ranged": 1,
             "magic": 1
         },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
         "combat": {
             "type": "melee",
             "attack_type": "crush"
