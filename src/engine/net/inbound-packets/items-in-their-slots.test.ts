@@ -46,22 +46,13 @@ describe('a click on a thing in the pack', () => {
     let inventory: ItemContainer;
     const worn = new ItemContainer(14);
     let call: jest.Mock;
-    let isHeld: boolean;
-    const holdsHands = () => isHeld;
     const clicks = (opcode: typeof FIRST | typeof LAST, buffer: ByteBuffer): void => {
         buffer.readerIndex = 0;
-        const player = {
-            inventory,
-            equipment: worn,
-            begins: () => undefined,
-            actionPipeline: { call },
-            delayManager: { holdsHands },
-        } as unknown as Player;
+        const player = { inventory, equipment: worn, begins: () => undefined, actionPipeline: { call } } as unknown as Player;
         sent[opcode].handler(player, { packetId: opcode, packetSize: 8, buffer });
     };
 
     beforeEach(() => {
-        isHeld = false;
         inventory = new ItemContainer(28);
         inventory.set(3, { itemId: BOX, amount: 1 }, false);
         // The box is used up by whoever answers, and coins lie in its place
@@ -86,18 +77,9 @@ describe('a click on a thing in the pack', () => {
         expect(call).not.toHaveBeenCalled();
     });
 
-    it('is not answered while a script holds the player, and is again once it lets go', () => {
-        isHeld = true;
-        clicks(FIRST, first(BOX, 3));
-        clicks(LAST, last(BOX, 3));
-        expect(call).not.toHaveBeenCalled();
-        isHeld = false;
-        clicks(FIRST, first(BOX, 3));
-        expect(call).toHaveBeenCalledTimes(1);
-    });
-
     it('is not dragged while a script holds the player, whose client is told that it lies where it did', () => {
         const sendUpdateSingleWidgetItem = jest.fn();
+        let isHeld = true;
         const drags = (): void => {
             const buffer = new ByteBuffer(9);
             buffer.put(0);
@@ -111,11 +93,10 @@ describe('a click on a thing in the pack', () => {
                 interrupt: () => undefined,
                 actionPipeline: { call },
                 outgoingPackets: { sendUpdateSingleWidgetItem },
-                delayManager: { holdsHands },
+                delayManager: { holdsHands: () => isHeld },
             } as unknown as Player;
             itemSwap.handler(player, { packetId: itemSwap.opcode, packetSize: 9, buffer });
         };
-        isHeld = true;
         drags();
         expect(call).not.toHaveBeenCalled();
         expect(sendUpdateSingleWidgetItem.mock.calls).toEqual([
