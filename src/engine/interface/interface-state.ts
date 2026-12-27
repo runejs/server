@@ -375,6 +375,11 @@ export class InterfaceState {
         return widget || null;
     }
 
+    /** Whether a window is on the client: open in a slot, in the chat area under the dialogues, or over the game view. */
+    public isOnScreen(widgetId: number): boolean {
+        return this.findWidget(widgetId) !== null || this._chatOverlayWidget === widgetId || this.screenOverlayWidget === widgetId;
+    }
+
     public widgetOpen(slot?: GameInterfaceSlot, widgetId?: number): boolean {
         if (!slot) {
             const slots: GameInterfaceSlot[] = Object.keys(this.widgetSlots) as GameInterfaceSlot[];

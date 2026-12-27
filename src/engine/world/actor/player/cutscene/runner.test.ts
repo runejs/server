@@ -490,19 +490,19 @@ describe('playing cutscenes', () => {
             });
         const screen = () => {
             const { player, setMinimapState } = watcher();
-            const sendTabWidget = jest.fn();
+            const showInTabForNow = jest.fn();
             const setSidebarWidget = jest.fn();
             const playSoundAtPosition = jest.fn();
             const showPicture = jest.fn();
-            Object.assign(player.outgoingPackets, { sendTabWidget, playSoundAtPosition });
+            Object.assign(player.outgoingPackets, { playSoundAtPosition });
             Object.assign(player.interfaceState, { showPicture, coverScreen: jest.fn(), uncoverScreen: jest.fn() });
-            Object.assign(player, { setSidebarWidget, sidebarWidget: (index: number) => index + 100 });
-            return { player, setMinimapState, sendTabWidget, setSidebarWidget, playSoundAtPosition, showPicture };
+            Object.assign(player, { setSidebarWidget, showInTabForNow, sidebarWidget: (index: number) => index + 100 });
+            return { player, setMinimapState, showInTabForNow, setSidebarWidget, playSoundAtPosition, showPicture };
         };
         const guard = () => ({ exists: true, updateFlags: { addDamage: jest.fn() }, despawn: jest.fn() });
 
         it('hides the minimap and all tabs but those named from before the first fade, and gives them back', async () => {
-            const { player, setMinimapState, sendTabWidget, setSidebarWidget } = screen();
+            const { player, setMinimapState, showInTabForNow, setSidebarWidget } = screen();
             mockSpawnNpc.mockReset().mockResolvedValue(guard());
             const played = playCutscene(
                 player,
@@ -511,7 +511,7 @@ describe('playing cutscenes', () => {
             // Before the first step, and before the stage is set
             await Promise.resolve();
             expect(setMinimapState.mock.calls).toEqual([[MinimapState.BLACK]]);
-            const hidden = sendTabWidget.mock.calls.map(([index]) => index);
+            const hidden = showInTabForNow.mock.calls.map(([index]) => index);
             expect(hidden).toContain(0);
             expect(hidden).not.toContain(8);
             expect(hidden).not.toContain(13);

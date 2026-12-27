@@ -156,8 +156,8 @@ const TABS_GONE = [
 /** The shield is held up: its window takes the place of what is worn. */
 export const shieldUp: equipmentChangeActionHandler = ({ player }) => {
     showDefence(player);
-    TABS_GONE.forEach(tab => player.outgoingPackets.sendTabWidget(tab, null));
-    player.outgoingPackets.sendTabWidget(tabIndex.equipment, SHIELD_WINDOW);
+    TABS_GONE.forEach(tab => player.showInTabForNow(tab, null));
+    player.showInTabForNow(tabIndex.equipment, SHIELD_WINDOW);
 };
 
 const lowerShield = (player: Player): void => {
