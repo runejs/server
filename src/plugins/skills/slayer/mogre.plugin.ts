@@ -1,7 +1,9 @@
+import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
@@ -9,14 +11,15 @@ import { Position } from '@engine/world/position';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { takeOne } from '@plugins/items/take-one';
+import { Mood } from '@plugins/quests/mesanim';
+import { QUEST_ID as SKIPPYS_TALE } from '@plugins/quests/skippy-and-the-mogres/stages';
 
 /**
  * Mudskipper Point's mogres, which come only to a fishing explosive hurled at an ominous fishing spot. Everything here
  * is from OSRS recording 464 (seven lures) but what is marked: the throw, the blast three ticks on, the mogre two after
  * that on its spot's own tile, with a shout, set on the player.
  *
- * Skippy and the Mogres is not built: once it is, a player who hasn't done it is to be told "Sinister as that fishing
- * spot is, why would I want to explode it?" instead (OSRS wiki).
+ * Whoever has not heard Skippy's tale out has no reason to throw one: what they say is the OSRS wiki's (Ominous Fishing Spot).
  */
 const EXPLOSIVE = 'rs:fishing_explosive:6664';
 /** Each spot, and where its mogre climbs out. */
@@ -43,7 +46,7 @@ const CLIMB_OUT_TICKS = 2;
  * came, long after they had lost the player.
  */
 const LOOK_TICKS = 130;
-/** UNVERIFIED (MO-1): 2009scape's list; the first four are recorded. A recording of any of the last three would settle it. */
+/** All seven recorded (OSRS 3299). */
 const SHOUTS = [
     'Da boom-boom kill all da fishies!',
     'I smack you good!',
@@ -74,6 +77,10 @@ const diveBack = async (mogre: Npc, player: Player): Promise<void> => {
 };
 
 const lure: itemOnObjectActionHandler = async ({ player, object, position }) => {
+    if (!questStageReached(questProgressOf(player, SKIPPYS_TALE), 'complete')) {
+        await dialogue([player], [player => [Mood.neutral, `Sinister as that fishing spot is, why would I want to explode it?`]]);
+        return;
+    }
     if (chebyshev(player.position, position) <= TOO_CLOSE) {
         // UNVERIFIED (MO-2): the OSRS wiki's words; whether over the head or in the chatbox no source says
         player.overhead('If this thing explodes, I think I should stand a liiiiittle further away...');

@@ -71,6 +71,7 @@ describe('Slayer monsters', () => {
         scene.placePlayer({
             at: SHORE,
             skills: { slayer: 80, hitpoints: 80, defence: 1, attack: 70, strength: 70, ranged: 70 },
+            quests: { 'rs:skippy_and_the_mogres': 'complete' },
         });
         ({ player, time } = await scene.begin());
         self().inventory.clear();

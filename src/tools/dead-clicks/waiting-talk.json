@@ -654,7 +654,6 @@
     ],
     "Sheep Herder, which is not built": ["rs:councillor_halgrive talk-to", "rs:farmer_brumty talk-to"],
     "Shilo Village, which is not built": ["rs:mosol_rei talk-to"],
-    "Skippy and the Mogres, which is not built": ["rs:unnamed_2795 talk-to"],
     "Spirits of the Elid, which is not built": [
         "rs:awusah_the_mayor talk-to",
         "rs:genie:3022 talk-to",
