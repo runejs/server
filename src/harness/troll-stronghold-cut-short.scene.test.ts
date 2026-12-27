@@ -247,6 +247,23 @@ describe('Troll Stronghold, cut short', () => {
     );
 
     it(
+        'lets whoever has got into a cell out of it without a key',
+        async () => {
+            questAt(hero.player, QUEST_ID, Stage.enteredPrison);
+            carries();
+            for (const [cell, y] of [
+                [GODRICS_CELL, 10078],
+                [EADGARS_CELL, 10082],
+            ] as const) {
+                await put(new Position(2830, y, 0));
+                await hero.clicks('Unlock', isObject(cell));
+                await until(() => hero.player.position.x >= 2832);
+            }
+        },
+        PLAY,
+    );
+
+    it(
         'has Eadgar at home for whoever has freed him, with no stew before his Ruse; and an empty cave for the others',
         async () => {
             const BY_CAVE = new Position(2893, 3671, 0);

@@ -156,6 +156,11 @@ const IN_THE_CELL = 10;
 
 export const unlocksCell: objectInteractionActionHandler = async ({ player, object }) => {
     const cell = CELLS[object.objectId];
+    // Whoever slipped in as it stood open is let out without a key: there is no other way
+    if (!onDoorAxis(player, object)) {
+        await walkThroughDoor(player, object, cell.leaf, false);
+        return;
+    }
     const lock = `${player.instance.instanceId}:${object.objectId}`;
     if ((unlockedUntil.get(lock) ?? 0) > activeWorld.currentTick) {
         player.sendMessage('The door is already unlocked.');
