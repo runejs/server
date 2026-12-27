@@ -8,7 +8,7 @@ import { Scene } from './scene';
 /**
  * The Dagannoth Kings (plans/server/review/combat-npcs.md rows 8 and 26): the three and the lair's Spinolyps where LC
  * 377's map has them; Rex fights, slashing with 2853 for up to 26, with his sounds (1075 attack, 1074 hit); the
- * Supreme defends ranged at 550 and the Prime at 10 (the recordings and the OSRS wiki).
+ * Supreme defends ranged at 255 and the Prime at 10: 550, which the recordings have of the Supreme, is Old School's of 19 January 2017.
  */
 const AT = { x: 3222, y: 3218 };
 const count = (prefix: string) => activeWorld.npcList.filter(npc => npc?.exists && npc.key.startsWith(prefix)).length;
@@ -53,7 +53,7 @@ describe('the Dagannoth Kings', () => {
         expect(Math.max(...seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage)))).toBeLessThanOrEqual(26);
     });
 
-    it('defend against ranged as recorded', () => {
-        expect(rangedDefence).toEqual([550, 10]);
+    it('defend against ranged as they did in 2006', () => {
+        expect(rangedDefence).toEqual([255, 10]);
     });
 });

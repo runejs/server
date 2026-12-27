@@ -209,8 +209,9 @@ describe('Dragon Slayer', () => {
         expect([...DOOR_ITEMS].sort()).toEqual(['rs:lobster_pot', 'rs:silk', 'rs:unfired_bowl', 'rs:wizards_mind_bomb']);
     });
 
-    it('has the Oracle say one of thirty things', () => {
-        expect(ANSWERS).toHaveLength(30);
+    it('has the Oracle say one of the seven things she said before June 2007', () => {
+        expect(ANSWERS).toHaveLength(7);
+        expect(ANSWERS.map(([, words]) => words)).not.toContain('Jas left a stone behind.');
     });
 
     describe('the armour of heroes', () => {
