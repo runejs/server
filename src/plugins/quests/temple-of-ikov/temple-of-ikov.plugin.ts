@@ -31,29 +31,25 @@ import { WARRIORS_DOOR, laughsAtWeapon, mayAttackWarrior, opensWarriorsDoor, tal
 import { talkToWinelda } from './winelda';
 
 setPickupRule('temple-of-ikov staff', guardsTheStaff);
-/** Refused in a talk box, and so without a line: an empty one. Asked at every swing, as the pendant and the arrows may come off in the fight. */
-setAttackRule(
-    'temple-of-ikov',
-    (player, target, means, moment) => {
-        if (!isNpc(target)) {
-            return undefined;
-        }
-        const refuses =
-            target.key === LUCIEN.atHouse && !mayAttackLucien(player)
-                ? refusesFight
-                : target.key === WARRIOR && !mayAttackWarrior(player, means)
-                  ? laughsAtWeapon
-                  : null;
-        if (!refuses) {
-            return undefined;
-        }
-        if (moment !== 'unasked') {
-            void refuses(player, target);
-        }
-        return '';
-    },
-    { everySwing: true },
-);
+/** Refused in a talk box, and so without a line: an empty one. Whoever takes the pendant or the arrows off ends the fight by that click, and is asked anew. */
+setAttackRule('temple-of-ikov', (player, target, means, moment) => {
+    if (!isNpc(target)) {
+        return undefined;
+    }
+    const refuses =
+        target.key === LUCIEN.atHouse && !mayAttackLucien(player)
+            ? refusesFight
+            : target.key === WARRIOR && !mayAttackWarrior(player, means)
+              ? laughsAtWeapon
+              : null;
+    if (!refuses) {
+        return undefined;
+    }
+    if (moment !== 'unasked') {
+        void refuses(player, target);
+    }
+    return '';
+});
 
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
 const clicked = { type: 'object_interaction', walkTo: true } as const;
