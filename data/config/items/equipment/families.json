@@ -74,7 +74,7 @@
                 "equipment_slot": "quiver",
                 "requirements": {
                     "skills": {
-                        "ranged": 1
+                        "ranged": 26
                     }
                 },
                 "offensive_bonuses": {
@@ -2759,7 +2759,7 @@
                 "equipment_slot": "quiver",
                 "requirements": {
                     "skills": {
-                        "ranged": 61
+                        "ranged": 46
                     }
                 },
                 "offensive_bonuses": {
