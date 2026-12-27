@@ -49,13 +49,19 @@ describe('what monsters cast', () => {
         begins(npc);
         turnOn(npc, player);
         const seen: Observation[] = [];
+        // As low as they went: a point a minute comes back by itself
+        const lowest = { attack: Number.POSITIVE_INFINITY, defence: Number.POSITIVE_INFINITY };
         for (let tick = 0; tick < ticks; tick++) {
             seen.push(...(await time.advance(1)).observations);
             setHitpoints(player, 99);
+            for (const skill of ['attack', 'defence'] as const) {
+                lowest[skill] = Math.min(lowest[skill], player.skills.getLevel(skill));
+            }
         }
         const of = (type: string) => seen.filter(observation => observation.type === type);
         return {
             npc,
+            lowest,
             casts: of('npc.animation')
                 .filter(({ index }) => index === npc.worldIndex)
                 .map(({ animation }) => Number(animation)),
@@ -110,9 +116,9 @@ describe('what monsters cast', () => {
         // Confuse and Curse took once each and no more; what his aura takes of Strength, without a word, may leave Weaken nothing to do
         expect(ahrim.told.filter(line => line === 'You feel confused.')).toHaveLength(1);
         expect(ahrim.told).toContain('You feel weakened.');
-        for (const skill of ['attack', 'defence'] as const) {
-            expect(self().skills.getLevel(skill)).toBeGreaterThanOrEqual(56);
-            expect(self().skills.getLevel(skill)).toBeLessThan(60);
+        for (const lowered of [ahrim.lowest.attack, ahrim.lowest.defence]) {
+            expect(lowered).toBeGreaterThanOrEqual(56);
+            expect(lowered).toBeLessThan(60);
         }
     }, 180_000);
 
