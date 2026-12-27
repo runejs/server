@@ -386,9 +386,9 @@ describe("Shades of Mort'ton", () => {
             gives('rs:serum_207_2', 'rs:serum_207_3');
             await walker.step();
             journal.splice(0);
-            // OSRS 1846, t7391
+            // OSRS 1846, t7391, but for its "four": the films of the time have the figure
             await walker.combine('rs:serum_207_2', 'rs:serum_207_3');
-            const [poured] = heard('You have combined the liquid into four doses.');
+            const [poured] = heard('You have combined the liquid into 4 doses.');
             expect(ticksOf(journal, 'sound', Sound.liquid)).toEqual([poured]);
             expect([walker.count('rs:serum_207_4'), walker.count('rs:serum_207_1')]).toEqual([1, 1]);
 
