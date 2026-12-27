@@ -256,10 +256,11 @@
         "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
         "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:blandebir","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:smokin_joe","rs:tati","rs:vermundi"]
     },
-    "quest: The Grand Tree": {
+    "the Gnome Stronghold's upper floors, which players do get to: the bankers stand behind their booths, and the walk does not find the others": {
         "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
-        "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"],
-        "38_154 under the Grand Tree": ["object 2092","object 2093","object 2096","object 2097","object 2098","object 2100","object 2102","object 2103","object 2105","object 2108","object 2109","rs:giant_bat","rs:Giant_rat","rs:gnome_guard","rs:king_narnode_shareen","rs:rat"],
+        "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"]
+    },
+    "the shipyard on Karamja: by a charter ship, or by the password at its gate in the middle of The Grand Tree": {
         "46_47 the shipyard": ["rs:foreman","rs:g_l_o_caranock","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
     },
     "quest: The Hand in the Sand": {
