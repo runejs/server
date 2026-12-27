@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
+import { endFightsWith } from '@plugins/combat/core/call-off';
 import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { bestPickaxe } from '@plugins/skills/mining/pickaxes';
 import { type ElidState, stateOf, update } from './stages';
@@ -82,24 +83,37 @@ export const clearsRocks: objectInteractionActionHandler = async ({ player }) =>
 /** One and the same for everybody: each sees it whole or shot down by their own varbit. */
 export const TARGET = 'rs:unnamed_3049';
 
+/** Those for whom it is about to come down. */
+const falling = new WeakSet<Player>();
+
 setAttackRule('spirits-of-the-elid-target', (player, target) => {
     if (!isNpc(target) || target.key !== TARGET) {
         return undefined;
     }
-    if (stateOf(player).rangingChannel) {
+    if (stateOf(player).rangingChannel || falling.has(player)) {
         return '';
     }
     return player.skills.getLevel('ranged') < LEVEL ? `You need a Ranged level of ${LEVEL} to do that.` : undefined;
 });
 
-/** Its one hitpoint gone, it is down for whoever shot, and stands for the next. */
+/** From the arrow that hits it until it is down (OSRS 1788, t5249 and t5251). */
+const FALLS_AFTER = 1;
+
+/** Its one hitpoint gone, whoever shot it shoots no more, and two ticks later it is down for them; it stands for the next who comes. */
 export const targetIsHit: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
     spare();
     setHitpoints(npc, 1);
+    endFightsWith(npc);
     combatStateOf(npc).attackers.clear();
-    if (!killer || !isPlayer(killer) || stateOf(killer).rangingChannel) {
+    if (!killer || !isPlayer(killer) || stateOf(killer).rangingChannel || falling.has(killer)) {
         return;
     }
-    killer.sendMessage('You manage to shoot down the target.');
-    await waterFlows(killer, 'rangingChannel');
+    falling.add(killer);
+    try {
+        await killer.delayManager.scriptDelay(FALLS_AFTER);
+        killer.sendMessage('You manage to shoot down the target.');
+        await waterFlows(killer, 'rangingChannel');
+    } finally {
+        falling.delete(killer);
+    }
 };

@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import {
@@ -22,6 +23,8 @@ import { Walker } from './util/walker/walker';
 describe('Spirits of the Elid', () => {
     const PLAY = 1_200_000;
     const VARP = 616;
+    const MAGIC_TAB = 6;
+    const TELEKINETIC_GRAB = (192 << 16) | 16;
     const Seq = { ROPE: 2910, CLIMBS: 2909, PICKS: 832, TOP: 2913, BOTTOMS: 2914 };
 
     let scene: Scene;
@@ -126,8 +129,24 @@ describe('Spirits of the Elid', () => {
             expect((await walker.talk('Shiratti the Custodian', ['What is that key on display?'])).join(' ')).toContain(
                 'Keep your hands off it.',
             );
-            // Fetched by Telekinetic Grab, which has scenes of its own
-            give('rs:ancestral_key');
+            // Behind the railing, where no hand gets at it (1788, t4854)
+            give('rs:law_rune', 'rs:air_rune');
+            await walker.go(3429, 2929, 1);
+            const key = (await player.look(8)).groundItems.find(({ id }) => id === gameId('rs:ancestral_key'))!;
+            expect(key).toBeDefined();
+            const offered = async (row: string): Promise<string> =>
+                (await player.menuFor(key.ref)).menu.find(({ option }) => option.startsWith(row))!.option;
+            await player.click(key.ref, await offered('Take'));
+            await time.advance(8);
+            expect(walker.count('rs:ancestral_key')).toBe(0);
+            await walker.go(3429, 2929, 1);
+            await player.openTab(MAGIC_TAB);
+            await time.advance(1);
+            await player.click(`widget:${TELEKINETIC_GRAB}`);
+            await time.advance(1);
+            await player.click(key.ref, await offered('Cast'));
+            await time.advance(10);
+            expect([walker.count('rs:ancestral_key'), walker.count('rs:law_rune')]).toEqual([1, 0]);
         },
         PLAY,
     );
@@ -206,20 +225,42 @@ describe('Spirits of the Elid', () => {
             await walker.item('rs:magic_shortbow', 'Wield');
             await time.advance(2);
             journal.splice(0);
-            await walker.useNpc('Target', 'Shoot', { quiet: 1 });
-            // As the client hears it: the target falls in the NPCs' turn, before the player's own count goes on
-            const heard: Record<string, number> = {};
-            for (let tick = 0; tick < 200 && heard['You hear the whirr of machinery.'] === undefined; tick++) {
-                for (const { type, message, tick: at } of (await time.advance(1)).observations) {
-                    if (type === 'message.ReceiveChatboxMessage') {
-                        heard[String(message)] ??= at;
-                    }
-                }
-            }
-            const down = heard['You manage to shoot down the target.'];
-            expect(heard['The water flows into the hole.'] - down).toBe(0);
-            expect(heard['You hear the whirr of machinery.'] - down).toBe(3);
+            // By the world's own clock: the arrows, the hits and the lines
             const target = scene.world.findNpcsByKey('rs:unnamed_3049', self().instance.instanceId).find(({ exists }) => exists)!;
+            const hits: number[] = [];
+            const shots: number[] = [];
+            const lines: Record<string, number> = {};
+            const { addDamage } = target.updateFlags;
+            target.updateFlags.addDamage = (...splat: Parameters<typeof addDamage>) => {
+                hits.push(activeWorld.currentTick);
+                return addDamage.apply(target.updateFlags, splat);
+            };
+            const me = self();
+            const { playAnimation, sendMessage } = me;
+            me.playAnimation = animation => {
+                shots.push(activeWorld.currentTick);
+                return playAnimation.call(me, animation);
+            };
+            me.sendMessage = (...said: Parameters<typeof sendMessage>) => {
+                lines[String(said[0])] ??= activeWorld.currentTick;
+                return sendMessage.apply(me, said);
+            };
+            const WHIRR = 'You hear the whirr of machinery.';
+            await walker.useNpc('Target', 'Shoot', { quiet: 1 });
+            for (let tick = 0; tick < 200 && lines[WHIRR] === undefined; tick++) {
+                await time.advance(1);
+            }
+            await time.advance(8);
+            Object.assign(me, { playAnimation, sendMessage });
+            target.updateFlags.addDamage = addDamage;
+
+            // One hit of all the arrows, and none shot after it; down two ticks later (1788, t5249 to t5254)
+            const down = lines['You manage to shoot down the target.'];
+            const taken = hits.filter(tick => tick === down - 2);
+            expect(taken).toHaveLength(1);
+            expect(hits.filter(tick => tick > down - 2)).toEqual([]);
+            expect(shots.filter(tick => tick > down - 2)).toEqual([]);
+            expect([lines['The water flows into the hole.'] - down, lines[WHIRR] - down]).toEqual([0, 3]);
             expect([target.position.x, target.position.y, target.skills.hitpoints.level]).toEqual([3379, 9556, 1]);
         },
         PLAY,
