@@ -204,7 +204,7 @@ describe('Sheep Herder', () => {
             await walker.step(2);
             const scroll = said(await walker.screen());
             expect(scroll).toContain('You have completed the Sheep Herder Quest!');
-            expect(scroll).toContain('3,100 Coins');
+            expect(scroll).toContain('3100 coins');
             await walker.closeScreen();
             expect([isDone(walker.me), walker.count('rs:coins'), await varp(60)]).toEqual([true, 3150, 3]);
             expect(said(await walker.talk('Councillor Halgrive'))).toContain('Sadly some more diseased sheep have appeared');

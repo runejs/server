@@ -27,10 +27,10 @@ export default {
             journalHandler: HERDER_JOURNAL,
             varps: herderVarps,
             onComplete: {
-                /** UNVERIFIED (MF-194): Lost City's lines, and the jingle, which nobody has heard. salmoneus.net's picture of 13 February 2007 would settle the lines. */
+                /** As on the RuneScape wiki's picture of 20 April 2007. UNVERIFIED (MF-194): the jingle, which nobody has heard. */
                 questCompleteWidget: {
                     title: 'You have completed the Sheep Herder Quest!',
-                    rewardText: ['3,100 Coins'],
+                    rewardText: ['3100 coins'],
                     itemId: gameId(COINS),
                     modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
