@@ -2,24 +2,18 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
-import { Seq, directionOf, hasAgility, hurt, jumpOver, scramble, squeezeCrevice, squeezePipe, towards } from './shortcut-moves';
+import { Seq, directionOf, hasAgility, hurt, scramble, squeezeCrevice, squeezePipe, towards } from './shortcut-moves';
 
 /**
  * UNRECORDED: the agility shortcuts of 2005 and 2006 nobody was recorded using. Where the 2006 map has them, on the 435
  * cache's ids, they run from end to end as OSRS's transports have them (the Shortest Path data, by Jagex's names), at
  * the OSRS wiki's levels, XP and slip rates (Mod Ash's, research NS-49..58), each with the move of the recorded
- * shortcut most like it. A slip is shown by its hurt alone: no source gives its message or animation. Where no source
- * gives the hurt either (Taverley's floor), it is this file's stand-in. None asks for a quest: Jagex's Knowledge Base of
- * 22 Oct 2006 (article 1919), which names Fishing Contest for the Catherby cliffs, says None for the way down from Trollheim
- * and for the Arandar pass, though OSRS has a lock on both today.
+ * shortcut most like it. A slip is shown by its hurt alone: no source gives its message or animation. None asks for a
+ * quest: Jagex's Knowledge Base of 22 Oct 2006 (article 1919), which names Fishing Contest for the Catherby cliffs, says None
+ * for the way down from Trollheim and for the Arandar pass, though OSRS has a lock on both today.
  */
 
-type Move =
-    | { kind: 'scramble'; ticks: number }
-    | { kind: 'crevice' }
-    | { kind: 'jump' }
-    | { kind: 'pipe'; squeezes: number[] }
-    | { kind: 'jutting-wall' };
+type Move = { kind: 'scramble'; ticks: number } | { kind: 'crevice' } | { kind: 'pipe'; squeezes: number[] } | { kind: 'jutting-wall' };
 
 interface Crossing {
     /** Where on the map, for the messages and the reader. */
@@ -38,9 +32,6 @@ interface Crossing {
     oneWay?: boolean;
 }
 
-// UNVERIFIED (CW-2): the slip and its rate are sourced, the hurt is not: it is the Trollheim scrambles' 1 to 4. A recording
-// or video of a slip on Taverley's floor would settle it.
-const STAND_IN_HURT: [number, number] = [1, 4];
 const TROLLHEIM_SLIP = { low: 170, high: 253, xp: 0 };
 
 // UNVERIFIED (CW-1): how every shortcut below moves the player, with its sounds and timing, is a recorded shortcut's most
@@ -190,21 +181,6 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             move: { kind: 'crevice' },
         },
     ],
-    // Taverley Dungeon's strange floor (taverly_dungeon_floor_spikes_sc)
-    'rs:object/9294': [
-        {
-            name: 'Taverley strange floor',
-            at: [[2879, 9813]],
-            ends: [
-                [2877, 9813],
-                [2881, 9813],
-            ],
-            level: 80,
-            xp: 12.5,
-            move: { kind: 'jump' },
-            slip: { low: 0, high: 220, hurt: STAND_IN_HURT, xp: 0 },
-        },
-    ],
     // The jutting walls on the way south from Zanaris to the Cosmic Altar (fairy_sc_juttingwall): one medium, and the
     // two of the advanced way, which in 2006 still had two
     'rs:object/12127': [
@@ -328,8 +304,6 @@ const travel = async (player: Player, crossing: Crossing, from: Position, to: Po
             return scramble(player, to, move.ticks);
         case 'crevice':
             return squeezeCrevice(player, dx, dy, tiles);
-        case 'jump':
-            return jumpOver(player, to);
         case 'pipe':
             return squeezePipe(player, dx, dy, dy < 0 || dx < 0 ? [...move.squeezes].reverse() : move.squeezes);
         case 'jutting-wall':

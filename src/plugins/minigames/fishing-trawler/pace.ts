@@ -7,7 +7,9 @@ import { serverConfig } from '@server/game/game-server';
  * UNVERIFIED (MF-171): how fast it leaks and how many leaks there are at once. Lost City calls its own odds a "complete guess". A film that shows a trip
  * from end to end, with its water, would settle them.
  * UNVERIFIED (MF-172): how often the net rips and how often a fish comes: Lost City's, the fish reckoned by its authors from one film (Yzu2wp2hJOw, 24 March 2007:
- * 1,697 fish, twenty for each). The same film would settle both.
+ * 1,697 fish, twenty for each). THAT IS MOST LIKELY TOO MANY for October 2006: Jagex raised the catch on 20 March 2007, four days before that film ("Increased
+ * quantity of fish caught", the OSRS wiki). By how much nobody says, neither Jagex's manual nor tip.it's guide has a number, and so it is left. The counter on a film
+ * from before that day would settle it: KnnwpHjwG7A (29 September 2006), whose text alone is here, unreadable.
  */
 export const RECKONED_EVERY = 5;
 export const RECKONINGS = 200;

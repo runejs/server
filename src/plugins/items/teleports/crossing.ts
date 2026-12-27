@@ -39,11 +39,17 @@ export const landByTeleport = (player: Player, landing: Position): boolean => {
 // the depot, the Mage of Zamorak's, the Wilderness obelisks'. The transcript names spells and teleport items only. A
 // recording of one with rum in the pack would settle it.
 export const breakRum = (player: Player): void => {
-    const slots = player.inventory.findAll(gameId(KARAMJAN_RUM));
-    if (slots.length === 0) {
-        return;
+    if (losesRum(player) > 0) {
+        player.sendMessage('Your Karamjan rum gets broken and spilled.');
     }
-    slots.forEach(slot => player.inventory.remove(slot, false));
-    player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
-    player.sendMessage('Your Karamjan rum gets broken and spilled.');
+};
+
+/** Every bottle in the pack is gone, but those with a banana in them, which are other items. How many it was. */
+export const losesRum = (player: Player): number => {
+    const slots = player.inventory.findAll(gameId(KARAMJAN_RUM));
+    if (slots.length > 0) {
+        slots.forEach(slot => player.inventory.remove(slot, false));
+        player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
+    }
+    return slots.length;
 };

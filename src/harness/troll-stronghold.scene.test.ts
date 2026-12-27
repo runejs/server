@@ -216,7 +216,10 @@ describe('its guards', () => {
                 const { observations } = await time.advance(60);
                 // One who sleeps strikes nobody, however near
                 expect(observations.filter(({ type, animation }) => type === 'npc.animation' && Number(animation) === 284)).toEqual([]);
-                const heard = observations.filter(({ type, soundId }) => type.startsWith('message.PlaySound') && Number(soundId) === SNORE);
+                // Mushroom's snore is placed on his tile; those near Twig and Berry hear theirs as their own
+                const heard = observations.filter(
+                    ({ type, soundId }) => /^message\.PlaySound(AtPosition)?$/.test(String(type)) && Number(soundId) === SNORE,
+                );
                 expect(config.findNpc(guard.key).animations?.stand).toBe(stance);
                 expect(heard.length).toBeGreaterThanOrEqual(atLeast);
                 // Every 8 to 16 ticks; seen a tick before it is heard with Twig and Berry (OSRS 740 and 741), with Mushroom as it is heard
