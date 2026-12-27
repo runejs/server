@@ -44,7 +44,7 @@ describe("Gertrude's Cat", () => {
     const crate = () => CRATES[walker.me.getQuest('rs:gertrudes_cat').metadata.crate as number];
     const searches = async () => {
         const [x, y] = crate();
-        return said(walker.useNpc('Crate', 'Search', { near: { x, y }, quiet: 6 }));
+        return said(walker.useNpc('Crate', 'Search', { near: { x, y }, quiet: 12 }));
     };
 
     beforeAll(async () => {
