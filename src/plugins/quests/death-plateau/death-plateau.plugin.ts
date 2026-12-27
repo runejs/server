@@ -19,7 +19,7 @@ import {
     readsIou,
 } from './castle';
 import { talkToDenulth } from './denulth';
-import { CONTINUE, ROLL, TABLE, clicksAtTable } from './dice';
+import { CONTINUE, ROLL, TABLE, clicksAtTable, goesOnAtTable } from './dice';
 import { talkToDunstan } from './dunstan';
 import { talkToEohric } from './eohric';
 import { DRINKS, offersHaroldADrink, talkToHarold } from './harold';
@@ -107,7 +107,8 @@ export default {
         ]),
         { type: 'item_on_npc', npcs: HAROLD, itemIds: DRINKS, walkTo: true, handler: offersHaroldADrink },
         { type: 'item_on_npc', npcs: DUNSTAN, walkTo: true, handler: mendWornItem },
-        { type: 'button', widgetId: TABLE, buttonIds: [ROLL, CONTINUE], handler: clicksAtTable },
+        { type: 'button', widgetId: TABLE, buttonIds: ROLL, handler: clicksAtTable },
+        { type: 'widget_interaction', widgetIds: TABLE, childIds: CONTINUE, handler: goesOnAtTable },
         { type: 'item_interaction', itemIds: IOU, options: 'read', handler: readsIou },
         { type: 'item_interaction', itemIds: COMBINATION, options: 'read', handler: readsCombination },
         {
