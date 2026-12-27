@@ -73,7 +73,7 @@
         "npc": "rs:unnamed_3049",
         "spawn_x": 3379,
         "spawn_y": 9556,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     }
 ]

@@ -6,7 +6,7 @@ import * as quests from './recorded-faces.json';
 
 /**
  * Every line whose face an OSRS recording proves, of the quests and of everybody else, by its file: the mood, and the recording and tick it was seen at
- * (wt/cutscenes-tools/faces, from 26,881 spoken boxes of 562 recordings, 27 December 2026: each face with the words put into the same box, as two
+ * (wt/cutscenes-tools/faces, from 28,522 spoken boxes of 681 recordings, 27 December 2026: each face with the words put into the same box, as two
  * boxes may come in one tick). Over a hundred of them were wrong until then, and
  * nothing could tell. Lines that are not here have no proof of their face. A line that is said otherwise, or not at all any more, comes off
  * the list when the script is run again; a film of 2006 or 2007 that shows another face goes before a recording, and its line off the list.

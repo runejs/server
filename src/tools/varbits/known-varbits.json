@@ -12,6 +12,7 @@
     },
     "byDeed": {
         "The Golem": [348, 349, 350, 351, 352, 354, 355],
+        "Spirits of the Elid": [1449, 1450, 1451],
         "Shadow of the Storm": [1380, 1381, 1382],
         "Demon Slayer": [2569],
         "Ernest the Chicken": [1788, 1789, 1790, 1791, 1792, 1793, 1794, 1795, 1796, 1797, 1798, 1799, 1800, 1801, 1802]
@@ -59,9 +60,7 @@
         "Rum Deal": [1354, 1355, 1366],
         "Sea Slug Quest": ["varp 159"],
         "Sheep Herder": [2231, 2232, 2233, 2234],
-        "Skippy and the Mogres": [1344],
         "Slug Menace": [2610, 2614, 2618],
-        "Spirits of the Elid": [1444, 1449, 1450, 1451],
         "Swan Song": [2098, 2099, 2100, 2101, 2102, 2103, 2104, 2105, 2109, 2110],
         "The Eyes of Glouphrie": [2502, 2503, 2504, 2505, 2506, 2507, 2508, 2509],
         "The Feud": [334, 335, 336, 338, 340, 344],
@@ -93,6 +92,8 @@
         "Waterbirth Island: Jarvald's passage": [814]
     },
     "unseen": {
+        "Spirits of the Elid: no stage is 1, or any other of the values between the game's own": ["object 10388 as nothing", "object 10389 as nothing"],
+        "Spirits of the Elid: the water of the mining channel, which the map of 2006 has not": ["object 10397"],
         "Shadow of the Storm: the kilns are looked into at one stage and at no other; no stage is 1": ["object 10242 as nothing", "object 10243 as nothing", "object 10244 as nothing", "object 10245 as nothing"],
         "Shadow of the Storm: put there for their player alone, walking off to the temple (Dave, Badden, Reen, the golem) or in the scene of Tanya's end": ["NPC 2923", "NPC 2924", "NPC 2925", "NPC 2926", "NPC 2929", "NPC 2930"],
         "Demon Slayer: the key is in the sewer once its player has washed it down": ["object 17431 as 17429"],

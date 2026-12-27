@@ -37,7 +37,7 @@ import { colors, hexToRgb, rgbTo16Bit } from '@engine/util/colors';
 import { chatHuffman } from '@engine/util/huffman';
 import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
-import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
+import { getVarbitMorphIndex, isForm, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Interruption } from '@engine/world/actor/interruption';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
@@ -165,22 +165,6 @@ export const defaultPlayerTabWidgets = () => [
  */
 const SONGS_FROM_THE_START: readonly number[] = [0, 400, 547, 321, 62, 466, 621];
 
-export enum SidebarTab {
-    COMBAT,
-    SKILL,
-    QUEST,
-    INVENTORY,
-    EQUIMENT,
-    PRAYER,
-    MAGIC,
-    FRIENDS,
-    IGNORE,
-    LOGOUT,
-    SETTINGS,
-    EMOTES,
-    MUSIC,
-}
-
 export { Rights };
 
 /**
@@ -279,7 +263,7 @@ export class Player extends Actor {
     /** A client took this character up again since its last update: what was sent while it was gone went nowhere. */
     private cameBack = false;
     private readonly logoutListeners = new Set<() => void>();
-    private readonly sidebarWidgets = new Map<SidebarTab, number | null>();
+    private readonly sidebarWidgets = new Map<number, number | null>();
     private readonly _outgoingPackets: OutboundPacketHandler;
     private readonly _equipment: ItemContainer;
     private _rights: Rights;
@@ -1219,7 +1203,7 @@ export class Player extends Actor {
      * What a side tab holds, as content last set it: what a cutscene that hid the tabs puts back. The login's tabs, the
      * combat tab's attack styles and the spellbook all go through {@link setSidebarWidget}.
      */
-    public sidebarWidget(sidebarId: SidebarTab): number | null {
+    public sidebarWidget(sidebarId: number): number | null {
         return this.sidebarWidgets.get(sidebarId) ?? null;
     }
 
@@ -1228,7 +1212,7 @@ export class Player extends Actor {
      * @param sidebarId The sidebar to change.
      * @param widgetId The widget to insert into the sidebar.
      */
-    public setSidebarWidget(sidebarId: SidebarTab, widgetId: number | null): void {
+    public setSidebarWidget(sidebarId: number, widgetId: number | null): void {
         this.sidebarWidgets.set(sidebarId, widgetId || null);
         this.outgoingPackets.sendTabWidget(sidebarId, widgetId || null);
 
@@ -1917,7 +1901,8 @@ export class Player extends Actor {
     }
 
     /**
-     * Returns the morphed NPC details for a specific player based on his client settings
+     * Returns the morphed NPC details for a specific player based on his client settings: none for one that has no other forms, and none
+     * while this player is shown nobody there
      * @param originalNpc
      */
     public getMorphedNpcDetails(originalNpc: Npc) {
@@ -1938,7 +1923,8 @@ export class Player extends Actor {
             return null;
         }
 
-        return findNpc(originalNpc.childrenIds[morphIndex]);
+        const form = originalNpc.childrenIds[morphIndex];
+        return isForm(form) ? findNpc(form) : null;
     }
 
     public equals(player: Player): boolean {

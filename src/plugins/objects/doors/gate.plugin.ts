@@ -107,7 +107,7 @@ const action: objectInteractionActionHandler = details => {
         openings.delete(gateKey(player.instance, metadata.originalMain));
         player.instance.toggleGameObjects(metadata.originalMain, metadata.main, true);
         player.instance.toggleGameObjects(metadata.originalSecond, metadata.second, true);
-        // UNVERIFIED (MT-64), heard in no recording and on no film: gate_close by Jagex's name for the sound alone.
+        // Recorded at the members' gate east of Varrock (OSRS 3226, t5517 and t5524)
         player.playSound(soundIds.closeGate);
     } else {
         let details = gates.find(g => g.main === gate.objectId);

@@ -6,6 +6,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { SentToPlayer } from './util/sent';
+import { expectServerError } from './util/server-errors';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -148,26 +149,31 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             let faded = false;
             let chased = 0;
             let stepsBefore = 0;
+            // Clicked in the very turn he fades: the client goes up to where he was, and what he is by then cannot be struck. No flight to judge
+            let late = false;
+            expectServerError(/Invalid npc 1541 option 2/);
             for (let turn = 0; turn < 1500 && his() && !isDying(his()!); turn++) {
                 whole();
                 const ghost = his()!;
-                if (ghost.key !== DAYTH && !faded) {
+                if (ghost.key !== DAYTH && !faded && !late) {
                     fled++;
                 }
                 const wasFaded = faded;
                 faded = ghost.key !== DAYTH;
                 const steps = ticksOf(journal, 'step').length;
-                if (faded && wasFaded) {
+                if (faded && wasFaded && !late) {
                     // Whoever struck him lets go in the turn after his change, and takes no step until they click again (t5945 to 5947); a
                     // cart that throws them off the rails is none
                     chased += Number(walker.me.interaction.active || steps !== stepsBefore);
                 }
                 stepsBefore = steps;
+                let clicked = false;
                 if (!faded && !walker.me.interaction.active) {
                     // Up to him first: from across the room he may be out of the picture
                     await walker.go(ghost.position.x, ghost.position.y, 4);
                     const seen = await walker.seen('Treus Dayth', 'npc', { option: 'Attack' });
                     if (seen) {
+                        clicked = true;
                         await clickInView(player, time, seen.ref, 'Attack').catch(() => null);
                     }
                 }
@@ -176,6 +182,7 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
                     setHitpoints(ghost, 100);
                 }
                 await walker.step();
+                late = his()?.key !== DAYTH && (late || clicked);
             }
             expect(fled).toBeGreaterThanOrEqual(3);
             expect(chased).toBe(0);
@@ -188,13 +195,15 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             expect(flights.length).toBeGreaterThanOrEqual(3);
             expect(flights.filter(ticks => ticks < 11 || ticks > 18)).toEqual([]);
             // The blow, and a tick on his fall and the box together (t6008, 6009): he does not wait for it to be read
-            const said = await walker.outcome();
+            await walker.outcome();
             const boxes = sent.strings.filter(({ text }) => text.includes('killing strike')).map(({ tick }) => tick);
             expect(boxes).toHaveLength(1);
             // He does not fade at the blow that kills him, a tick before the box
             expect(sent.sounds.filter(({ id, tick }) => id === Sound.fades && tick >= boxes[0] - 1)).toEqual([]);
             expect(sent.sounds.filter(({ id }) => id === Sound.falls).map(({ tick }) => tick)).toEqual(boxes);
-            expect(said).toContain('As you make the killing strike, the machinery within the room falls silent.');
+            // As it was sent: a pickaxe on its way when he falls still lands, and shuts the box as any blow does (gone in its own tick at t6009)
+            const inTheBox = sent.strings.filter(({ tick }) => tick === boxes[0]).map(({ text }) => text);
+            expect(inTheBox.join(' ')).toContain('As you make the killing strike, the machinery within the room falls silent.');
             expect(await stage()).toBe(9);
             const silent = scene.world.currentTick;
             await walker.step(15);

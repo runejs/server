@@ -80,4 +80,24 @@ describe('the lines of a dialogue', () => {
     it('breaks a box without a face as on film', async () => {
         expect(await drawn([text => BOX.join(' ')])).toEqual(BOX);
     });
+
+    it("shows no prompt in an item's box that goes by itself, and shows it again in the next", async () => {
+        const self = scene.world.findPlayer(scene.username)!;
+        const prompts = async (held: boolean): Promise<[box: boolean, prompt: boolean]> => {
+            void dialogue([self], [item => ['rs:nettle_tea', 'Skippy drinks the tea.']], { held });
+            await time.advance(2);
+            const { widgets } = await player.interfaces();
+            const shown = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])]
+                .filter(({ visible }) => visible)
+                .map(({ text }) => text);
+            self.interfaceState.closeAllSlots();
+            await time.advance(2);
+            return [shown.includes('Skippy drinks the tea.'), shown.includes('Click here to continue')];
+        };
+        expect([await prompts(false), await prompts(true), await prompts(false)]).toEqual([
+            [true, true],
+            [true, false],
+            [true, true],
+        ]);
+    });
 });

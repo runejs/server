@@ -442,6 +442,42 @@
             "scale_x": 150,
             "scale_y": 150,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 80,
+            "strength": 30,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 300,
+            "slash": 300,
+            "crush": 1,
+            "magic": 300,
+            "ranged": 300
+        },
+        "animations": {
+            "attack": 2917,
+            "defend": 2918,
+            "death": 2919
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 474,
+                "defend": 476,
+                "death": 475
+            }
         }
     },
     "rs:white_golem": {
@@ -458,6 +494,42 @@
             "scale_x": 150,
             "scale_y": 150,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 80,
+            "strength": 30,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 1,
+            "slash": 300,
+            "crush": 300,
+            "magic": 300,
+            "ranged": 300
+        },
+        "animations": {
+            "attack": 2917,
+            "defend": 2918,
+            "death": 2919
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 474,
+                "defend": 476,
+                "death": 475
+            }
         }
     },
     "rs:grey_golem": {
@@ -474,6 +546,42 @@
             "scale_x": 150,
             "scale_y": 150,
             "render_priority": true
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 80,
+            "strength": 30,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 300,
+            "slash": 1,
+            "crush": 300,
+            "magic": 300,
+            "ranged": 300
+        },
+        "animations": {
+            "attack": 2917,
+            "defend": 2918,
+            "death": 2919
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 474,
+                "defend": 476,
+                "death": 475
+            }
         }
     },
     "rs:ghaslor_the_elder": {
@@ -941,6 +1049,26 @@
                 "varp": null,
                 "children": ["rs:target", "rs:target:3048"]
             }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 1,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
         }
     },
     "rs:larxus": {

@@ -573,8 +573,8 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2498,
-                "defend": 12,
-                "death": 1976
+                "defend": 1973,
+                "death": 1977
             }
         },
         "drop_table": [

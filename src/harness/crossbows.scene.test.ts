@@ -36,6 +36,9 @@ describe.each([
     ['the Dorgeshuun crossbow', 'rs:dorgeshuun_c_bow', 'rs:bone_bolts', { animation: 4230, travel: 696, sound: 1081 }],
     ["Karil's crossbow", 'rs:karils_crossbow', 'rs:bolt_rack', { animation: 2075, travel: 27, sound: 2695 }],
     ['the blurite crossbow', 'rs:blurite_c_bow', 'rs:blurite_bolt', { animation: 4230, travel: 27, sound: 2695 }],
+    // Refused until 27 December 2026: their gems stood on a harder metal than Jagex's manual (2733) puts them on
+    ['the adamantite crossbow', 'rs:adamant_crossbow', 'rs:diamond_bolts', { animation: 4230, travel: 27, sound: 2695 }],
+    ['the mithril crossbow', 'rs:mithril_crossbow', 'rs:emerald_bolt', { animation: 4230, travel: 27, sound: 2695 }],
 ])('%s', (_name, weapon, ammunition, expected) => {
     let scene: Scene;
     let seen: Observation[];
