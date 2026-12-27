@@ -36,7 +36,8 @@ describe('Temple of Ikov, for Lucien and cut short', () => {
     const BY_TRAP_LEVER = new Position(2665, 9854, 0);
     const BY_WARRIORS_DOOR = new Position(2646, 9870, 0);
     const WITH_WINELDA = new Position(2655, 9874, 0);
-    const BY_THE_STAFF = new Position(2638, 9905, 0);
+    /** Behind the table it lies on. */
+    const BY_THE_STAFF = new Position(2638, 9907, 0);
     const AT_LUCIENS = new Position(3176, 3478, 0);
 
     let scene: Scene;
@@ -234,7 +235,7 @@ describe('Temple of Ikov, for Lucien and cut short', () => {
         async () => {
             carries();
             await put(BY_THE_STAFF);
-            guardians()[0].teleport(new Position(2640, 9905, 0));
+            guardians()[0].teleport(new Position(2637, 9908, 0));
             await time.advance(1);
             await takesStaff();
             expect([held(STAFF), guardians().some(npc => combatStateOf(npc).target === hero.player)]).toEqual([0, true]);
