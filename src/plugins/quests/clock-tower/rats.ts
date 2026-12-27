@@ -38,9 +38,13 @@ const livesOn = async (rat: Npc, ticks: number): Promise<boolean> => {
     await activeWorld.ticks(ticks);
     return rat.exists && !isDying(rat);
 };
-const makesFor = (rat: Npc, to: Position): void => {
+/** The nearest it can get to a tile, which may be a thing's own: npc_walk goes straight at it and is held before it. */
+const makesFor = (rat: Npc, { x, y }: Position): void => {
+    const isBeside = (atX: number, atY: number): boolean => Math.max(Math.abs(atX - x), Math.abs(atY - y)) <= 1;
     rat.haltRandomMovement();
-    rat.pathfinding.walkTo(to.copy(), { pathingSearchRadius: 16, ignoreDestination: true });
+    if (!isBeside(rat.position.x, rat.position.y)) {
+        rat.pathfinding.walkToReach(isBeside, 16, { x, y, width: 1, length: 1 });
+    }
 };
 
 /**

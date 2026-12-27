@@ -155,7 +155,6 @@
     },
     "quest: Icthlarin's Little Helper": {
         "50_145 under Sophanem": ["object 6552","rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
-        "51_43 Sophanem": ["object 2644","rs:linen_worker","rs:locust","rs:plague_frog"],
         "51_143 under Sophanem": ["rs:mummy:2015","rs:mummy:2016","rs:mummy:2017","rs:mummy:2018","rs:mummy:2019","rs:unnamed_2003","rs:unnamed_2004"]
     },
     "quest: In Search of the Myreque": {
@@ -260,13 +259,6 @@
         "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
         "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:blandebir","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:smokin_joe","rs:tati","rs:vermundi"]
     },
-    "the Gnome Stronghold's upper floors, which players do get to: the bankers stand behind their booths, and the walk does not find the others": {
-        "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
-        "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"]
-    },
-    "the shipyard on Karamja: by a charter ship, or by the password at its gate in the middle of The Grand Tree": {
-        "46_47 the shipyard": ["rs:foreman","rs:g_l_o_caranock","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
-    },
     "quest: The Hand in the Sand": {
         "45_73": ["rs:guard_captain"]
     },
@@ -313,6 +305,10 @@
         "38_47 Jiggig": ["rs:skogre","rs:skogre:2056","rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2051","rs:zogre:2052","rs:zogre:2053","rs:zogre:2054","rs:zogre:2055"],
         "38_146 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048"],
         "38_147 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048","rs:zogre:2049"]
+    },
+    "the Gnome Stronghold's upper floors, which players do get to: the bankers stand behind their booths, and the walk does not find the others": {
+        "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
+        "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"]
     },
     "the Ranging Guild's four closed towers: their archers shoot at the central one, and are shot from it": {
         "41_53 Ranging Guild": ["rs:tower_archer","rs:tower_archer:689","rs:tower_archer:690","rs:tower_archer:691"]

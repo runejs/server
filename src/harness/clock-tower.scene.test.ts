@@ -225,9 +225,22 @@ describe('Clock Tower', () => {
                     kill(respawn);
                 };
             }
+            /** How far each is from its supper when it is laid, and how near it comes before it makes for the gate. */
+            const SUPPER = { x: 2586, y: 9654 };
+            const fromSupper = ({ position: { x, y } }: Npc): number => Math.max(Math.abs(x - SUPPER.x), Math.abs(y - SUPPER.y));
+            const comes = new Map<Npc, number[]>(eaters.map(rat => [rat, []]));
+            const watch = scene.world.tickComplete.subscribe(() => {
+                if (stateOf(walker.me).ratsPoisoned) {
+                    comes.forEach((away, rat) => away.length < 6 && away.push(fromSupper(rat)));
+                }
+            });
             journal.splice(0);
             await walker.useOn('rs:rat_poison', 'Food trough', 'object');
             await walker.step(16);
+            watch.unsubscribe();
+            const far = [...comes.values()].filter(([first]) => first > 1);
+            expect(far.length).toBeGreaterThan(4);
+            expect(far.filter(away => Math.min(...away) < away[0]).length).toBeGreaterThan(far.length / 2);
             const fed = [
                 'The rats swarm towards the poisoned food...',
                 '...and devour it hungrily.',
