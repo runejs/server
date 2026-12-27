@@ -262,6 +262,26 @@ describe('Fishing Contest, cut short', () => {
         PLAY,
     );
 
+    it.each([
+        ['Vestri', new Position(2820, 9882, 0), new Position(2820, 3486, 0)],
+        ['Austri', new Position(2876, 9878, 0), new Position(2877, 3482, 0)],
+    ])(
+        "lets out by %s's stairs whoever has not begun it and logs in under the mountain, and halts them on the way down",
+        async (dwarf, below, above) => {
+            set(Stage.notStarted);
+            await put(below);
+            await leavesAndComesBack();
+            expect(hero.player.position.equals(below)).toBe(true);
+            await hero.clicks('Climb-up', ({ type, name }) => type === 'object' && name === 'Stairs');
+            await until(() => hero.player.position.equals(above), 12);
+            await hero.clicks('Climb-down', ({ type, name }) => type === 'object' && name === 'Stairs');
+            await until(async () => (await box()).includes('Hoi there! Halt!'), 12);
+            expect(await box()).toContain(dwarf);
+            expect(hero.player.position.y).toBeLessThan(6400);
+        },
+        PLAY,
+    );
+
     it(
         'is done once, by the last box alone, and the trophy goes with it',
         async () => {
