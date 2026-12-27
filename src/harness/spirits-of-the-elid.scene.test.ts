@@ -242,10 +242,10 @@ describe('Spirits of the Elid', () => {
                 shots.push(activeWorld.currentTick);
                 return playAnimation.call(me, animation);
             };
-            me.sendMessage = (...said: Parameters<typeof sendMessage>) => {
+            me.sendMessage = ((...said: Parameters<typeof sendMessage>) => {
                 lines[String(said[0])] ??= activeWorld.currentTick;
                 return sendMessage.apply(me, said);
-            };
+            }) as typeof sendMessage;
             const WHIRR = 'You hear the whirr of machinery.';
             await walker.useNpc('Target', 'Shoot', { quiet: 1 });
             for (let tick = 0; tick < 200 && lines[WHIRR] === undefined; tick++) {
