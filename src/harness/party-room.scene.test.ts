@@ -217,7 +217,9 @@ describe('the Party Room', () => {
         expect(found).toBeGreaterThan(0);
         expect(found + partyChest().count).toBe(8);
         await comesDown(480);
-        expect(ever.size).toBe(200);
+        // Four tries a tick until there are 200, as in Lost City 377: the last tick may bring up to three more
+        expect(ever.size).toBeGreaterThanOrEqual(200);
+        expect(ever.size).toBeLessThanOrEqual(203);
         expect(balloons()).toHaveLength(0);
     }, 600_000);
 
