@@ -4557,7 +4557,12 @@
             "attack_type": "slash",
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
-            "aggression_radius": 2
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 381,
+                "defend": 383,
+                "death": 382
+            }
         },
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"

@@ -22,12 +22,16 @@ const BLOSSOMS_FOR = 25;
 const SHOWS = 263;
 const Sound = {
     cast: 'rs:sound/cast_bloom',
-    mushroom: 'rs:sound/bloom_mushroom',
-    pears: 'rs:sound/bloom_pears',
     pick: 'rs:sound/pick',
 } as const;
-/** How often each is played, and at once: 1638 t4252 and t4253, and 17 and 18 of them in all recordings. */
-const PLAYS = { cast: 35, blossom: 30 };
+/** How often the cast is played, and at once: 17 of 17 in all recordings. */
+const PLAYS = { cast: 35 };
+/** What each is heard with as it blossoms, and how often that is played: 30 logs, 11 branches and 6 bushes in OSRS's recordings (1638, 1698, 1108, 1635, 1639). */
+const HEARD: Record<number, [sound: string, plays: number]> = {
+    [LOG.bare]: ['rs:sound/bloom_mushroom', 30],
+    [BRANCH.bare]: ['rs:sound/bloom_branch', 1],
+    [BUSH.bare]: ['rs:sound/bloom_pears', 1],
+};
 const SPELL = { movement: { id: 811, delay: 30 }, light: { height: 30, delay: 46 }, on: [LOG] };
 const SICKLE = { movement: { id: 1100, delay: 10 }, light: { height: 150, delay: 15 }, on: [LOG, BRANCH, BUSH] };
 const OVER_PLAYER = { id: 264, height: 200, delay: 30 };
@@ -57,7 +61,7 @@ const blossoms = (
                 const { object } = activeWorld.findObjectAtLocation(player, kind.bare, at);
                 if (object && (!isAny || random() < 0.5)) {
                     isAny = true;
-                    player.playSound(kind === LOG ? Sound.mushroom : Sound.pears, PLAYS.blossom);
+                    player.playSound(...HEARD[kind.bare]);
                     void showStage(instance, object, kind.blossoming, BLOSSOMS_FOR);
                 }
             }
