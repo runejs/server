@@ -210,12 +210,14 @@ export const isBeaten = async ({ npc, killer, spare }: NpcDefeatAction): Promise
     }
     speaksHisLast.add(npc);
     endFightsWith(npc);
-    const ends = evenIfTheyLeave(hero, () => completes(hero, 'forArmadyl'));
+    const ends = evenIfTheyLeave(hero, () => {
+        completes(hero, 'forArmadyl');
+        speaksHisLast.delete(npc);
+        void die(npc, hero, { atOnce: true });
+    });
     await dialogue(
         [hero, { npc, key: 'lucien' }],
         [lucien => [Mood.angry, `You have defeated me for now! I shall reappear in the North!`]],
     ).catch(() => false);
     ends();
-    speaksHisLast.delete(npc);
-    void die(npc, hero, { atOnce: true });
 };

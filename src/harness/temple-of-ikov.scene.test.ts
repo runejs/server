@@ -139,11 +139,18 @@ describe('Temple of Ikov, for Armadyl', () => {
             expect(ticksOf(journal, 'sound', 1630)).toEqual([gives]);
             expect(heard('Good thing that lava was shallow!')).toHaveLength(1);
             expect(walker.at).toEqual({ x: 2648, y: 9826, level: 0 });
+            // The ledge has one way on: out of the dungeon, by a trapdoor that opens from below alone
+            await walker.go(2637, 9809, 1);
+            await walker.climb('Climb-up', { x: 2637, y: 9808 });
+            await walker.go(2677, 3404, 1);
+            await walker.climb('Climb-down', { x: 2677, y: 3405 });
 
-            await walker.go(2638, 9820, 1);
-            await walker.take(LEVER);
             await wears(BOOTS);
             expect(walker.me.carryWeight).toBeLessThan(0);
+            await stepsOnBridge([2652, 9828], [2646, 9828]);
+            expect([walker.at.x <= 2647, heard('The bridge gives way')]).toEqual([true, []]);
+            await walker.go(2638, 9820, 1);
+            await walker.take(LEVER);
             await stepsOnBridge([2646, 9828], [2652, 9828]);
             expect([walker.at.x >= 2651, heard('The bridge gives way')]).toEqual([true, []]);
         },
@@ -227,7 +234,7 @@ describe('Temple of Ikov, for Armadyl', () => {
     it(
         'is thrown from his door by the Fire Warrior, who laughs at anything but ice',
         async () => {
-            await walker.go(2646, 9869);
+            await walker.go(2646, 9870);
             heals();
             journal.splice(0);
             const words: { tick: number; says: string }[] = [];
@@ -245,7 +252,7 @@ describe('Temple of Ikov, for Armadyl', () => {
             const [smoke] = ticksOf(journal, 'sound', 1930);
             expect(ticksOf(journal, 'sound', 1629)).toEqual([smoke + 1]);
             expect(ticksOf(journal, 'sound', 2336)).toEqual([smoke + 4]);
-            expect([walker.at.y, stageOf(walker.me)]).toEqual([9868, Stage.pulledLever]);
+            expect([walker.at.y, stageOf(walker.me)]).toEqual([9869, Stage.pulledLever]);
             expect(walker.me.camera.active).toBe(false);
 
             const laughs = said(await walker.useNpc('Fire Warrior of Lesarkus', 'Attack'));
@@ -266,9 +273,9 @@ describe('Temple of Ikov, for Armadyl', () => {
             await walker.fight('Fire Warrior of Lesarkus');
             await walker.step(3);
             expect(await at()).toEqual([Stage.beatWarrior, 40]);
-            await walker.go(2646, 9869);
+            await walker.go(2646, 9870);
             await walker.use('Door', 'Open', { near: WARRIORS_DOOR });
-            expect(walker.at.y).toBeGreaterThanOrEqual(9870);
+            expect(walker.at.y).toBeGreaterThanOrEqual(9871);
         },
         PLAY,
     );

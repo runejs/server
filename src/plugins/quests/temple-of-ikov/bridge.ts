@@ -9,6 +9,7 @@ import { placeTimer } from '@plugins/world/place-timer';
 
 /**
  * The bridge over the lava to the lever's room, which bears nobody who weighs anything: ikov_dungeon.rs2. Whoever steps on it is walked over.
+ * Who falls comes to a ledge below, whose only way on is the ladder out of the dungeon at 2637,9808.
  * tip.it (16 July 2006): "make sure your weight is less than 0kg"; the film sCl0GprumNE, 1:53: "you will lose 20 hitpoints".
  */
 const DUNGEON: Area = { x: 2624, y: 9792, w: 64, h: 64, level: 0 };
