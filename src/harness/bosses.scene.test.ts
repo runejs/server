@@ -1,3 +1,4 @@
+import { findNpc } from '@engine/config/config-handler';
 import type { BossFight, BossOutcome } from '@plugins/bosses/boss-fight';
 import { startBossFight } from '@plugins/bosses/boss-fight';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
@@ -5,7 +6,6 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { findNpc } from '@engine/config/config-handler';
 
 /**
  * Sir Mordred, a boss written as data (data/config/bosses/keep-le-faye.json), fought in an arena of the player's own:
