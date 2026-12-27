@@ -256,28 +256,20 @@ describe('Nature Spirit, cut short', () => {
     it(
         'has another pouch from the Nature Spirit once theirs is lost, and only then',
         async () => {
-            set(Stage.sickleBlessed);
-            carries('rs:druid_pouch');
-            const asks = async (): Promise<void> => {
+            const asks = async (): Promise<string> => {
                 await put(BELOW);
                 await searches();
-                await talksUntil(
-                    () => !hero.player.interfaceState.widgetOpen('chatbox') && hasAsked,
-                    ["What's this pouch for?", 'Ok, thanks.'],
-                );
+                await until(isTalking);
+                const talk = await new Conversation(hero.channel, time).through(["What's this pouch for?", 'Ok, thanks.']);
+                return talk.join(' ');
             };
-            let hasAsked = false;
-            const { player } = hero;
-            const lines = player.outgoingPackets.updateWidgetString.bind(player.outgoingPackets);
-            player.outgoingPackets.updateWidgetString = ((...sent: Parameters<typeof lines>) => {
-                hasAsked ||= String(sent[2]).includes('Ok thanks.');
-                return lines(...sent);
-            }) as typeof lines;
-            await asks();
+            const GIVEN = 'The nature spirit gives you an empty pouch.';
+            set(Stage.sickleBlessed);
+            carries('rs:druid_pouch');
+            expect(await asks()).not.toContain(GIVEN);
             expect(held('rs:druid_pouch')).toBe(1);
             carries();
-            hasAsked = false;
-            await asks();
+            expect(await asks()).toContain(GIVEN);
             expect(held('rs:druid_pouch')).toBe(1);
         },
         PLAY,
