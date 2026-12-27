@@ -111,21 +111,31 @@ describe('what moves in the Haunted Mine by itself', () => {
 
     // The corpse last: it follows whom it has struck, and nobody else gets up for them meanwhile
     it.each([
-        ['a haze', { x: 2796, y: 4587 }, 'rs:ghost:1549', 1438, 123],
-        ['a pickaxe', { x: 2785, y: 4598 }, 'rs:possessed_pickaxe', 1446, 185],
-        ['a corpse', { x: 2800, y: 4573 }, 'rs:skeletal_miner', 1443, 260],
+        ['a haze', { x: 2796, y: 4587 }, 'rs:ghost:1549', 1438, 123, 0],
+        // Out of the first one's reach, who is up still
+        ['a haze a tile off', { x: 2786, y: 4571 }, 'rs:ghost:1549', 1438, 123, 1],
+        ['a pickaxe', { x: 2785, y: 4598 }, 'rs:possessed_pickaxe', 1446, 185, 0],
+        ['a corpse', { x: 2800, y: 4573 }, 'rs:skeletal_miner', 1443, 260, 0],
     ])(
         'has %s get up for somebody weaker, and its first blow is seen',
-        async (_, lies, awake, wakes, strikes) => {
+        async (_, lies, awake, wakes, strikes, stepsAway) => {
             fightsAt(99);
-            await puts(...beside(lies));
+            // Hazes drift about, and one that wakes a tile off strikes a tick later: they are kept where they lie
+            for (const haze of scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:haze')) {
+                haze.movementRadius = 0;
+                haze.teleport(haze.initialPosition.copy());
+            }
+            const [x, y] = beside(lies);
+            await puts(x + (x - lies.x) * stepsAway, y + (y - lies.y) * stepsAway);
             // Of level 52: under twice the ghost's 29
             fightsAt(30);
-            const up = () => scene.world.npcList.find(npc => npc?.exists && npc.key === awake);
-            for (let tick = 0; tick < 10 && !up(); tick++) {
+            const npc = scene.world.npcList.find(
+                each => each?.exists && each.initialPosition.x === lies.x && each.initialPosition.y === lies.y,
+            )!;
+            for (let tick = 0; tick < 10 && npc.key !== awake; tick++) {
                 await time.advance(1);
             }
-            const npc = up()!;
+            expect(npc.key).toBe(awake);
             // The client hears of it in the tick after
             await time.advance(1);
             const drawn = async () =>
@@ -136,7 +146,7 @@ describe('what moves in the Haunted Mine by itself', () => {
             for (let struck = false; !struck && waited < 12; waited++) {
                 struck = isStruck((await time.advance(1)).observations);
             }
-            expect(waited).toBe(3);
+            expect(waited).toBe(3 + stepsAway);
             // What the client draws, not what it was told: it leaves a movement for none that counts for less
             expect(await drawn()).toBe(strikes);
             fightsAt(99);
