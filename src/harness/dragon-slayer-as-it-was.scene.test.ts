@@ -172,9 +172,11 @@ describe('Dragon Slayer as it was', () => {
                 ({ type, options, at: { x, y } }) =>
                     type === 'object' && options.includes('Open') && x === SECRET_WALL.x && y === SECRET_WALL.y,
             )!.ref;
+        const heard: number[] = [];
         const opens = async (): Promise<number> => {
             await clickInView(player, time, await wall(), 'Open');
-            await time.advance(8);
+            const { observations } = await time.advance(8);
+            heard.push(...observations.filter(({ type }) => type === 'message.PlaySound').map(({ soundId }) => Number(soundId)));
             return q.me().position.y;
         };
         at(SAILED, { knowsTheWall: false });
@@ -183,6 +185,8 @@ describe('Dragon Slayer as it was', () => {
         await q.goTo(crandor);
         expect(await opens()).toBe(karamja.y);
         expect(await opens()).toBe(crandor.y);
+        // It scrapes, and is no door (OSRS 1858 t20852)
+        expect(heard.filter(sound => sound === 2410)).toHaveLength(2);
     }, 240_000);
 
     it("opens Elvarg's gates to nobody but who is sent to her, and the secret wall to whoever has slain her", async () => {
