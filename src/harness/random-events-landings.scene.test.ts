@@ -27,22 +27,28 @@ interface Landing {
     box: number;
     /** Heard in the tick of the landing. */
     smoke: boolean;
-    /** Which tab is shut there. */
-    shut?: number;
+    /** The side tabs that are there, all others being shut. */
+    tabs: number[];
     /** Heard as they are swept off. */
     swept?: number;
 }
 
+const ALL = Object.values(tabIndex).sort((a, b) => a - b);
+const { inventory, spells, friends, ignores, logout, settings, music } = tabIndex;
+const FEW = [friends, ignores, logout, music];
+const ALL_BUT_SPELLS = ALL.filter(tab => tab !== spells);
+
+/** The tabs by films: of 25 July 2006 (mime), 27 July and 20 October (graves), 6 July (Bob), 13 July (Pete), and of 2007 (maze, drill, forester). */
 const LANDINGS: Landing[] = [
-    { event: 'mime', box: 0, smoke: true, shut: tabIndex.inventory },
-    { event: 'maze', box: 0, smoke: true, shut: tabIndex.inventory },
-    { event: 'drill demon', box: 1, smoke: true, shut: tabIndex.inventory },
-    { event: 'forester', box: 1, smoke: true },
-    { event: 'gravedigger', work: 'burying', box: 1, smoke: false },
-    { event: 'beekeeper', work: 'flax', box: 2, smoke: true, shut: tabIndex.inventory },
-    { event: 'quiz', box: 5, smoke: true, shut: tabIndex.inventory },
-    { event: 'evil bob', work: 'spells', box: 1, smoke: false, swept: SPELL },
-    { event: 'prison pete', work: 'spells', box: -1, smoke: false, shut: tabIndex.emotes, swept: SPELL_BACKWARDS },
+    { event: 'mime', box: 0, smoke: true, tabs: FEW },
+    { event: 'maze', box: 0, smoke: true, tabs: FEW },
+    { event: 'drill demon', box: 1, smoke: true, tabs: ALL },
+    { event: 'forester', box: 1, smoke: true, tabs: ALL },
+    { event: 'gravedigger', work: 'burying', box: 1, smoke: false, tabs: [inventory, friends, ignores, logout, settings, music] },
+    { event: 'beekeeper', work: 'flax', box: 2, smoke: true, tabs: FEW },
+    { event: 'quiz', box: 5, smoke: true, tabs: FEW },
+    { event: 'evil bob', work: 'spells', box: 1, smoke: false, swept: SPELL, tabs: ALL_BUT_SPELLS },
+    { event: 'prison pete', work: 'spells', box: -1, smoke: false, swept: SPELL_BACKWARDS, tabs: ALL_BUT_SPELLS },
 ];
 
 describe("the landing in a random event's room", () => {
@@ -76,7 +82,7 @@ describe("the landing in a random event's room", () => {
 
     it.each(LANDINGS)(
         'is as recorded: $event',
-        async ({ event, work, box, smoke, shut, swept }) => {
+        async ({ event, work, box, smoke, tabs, swept }) => {
             expect(bringEvent(me(), event, work && { work })).toBe(true);
             let landing: Observation[] = [];
             const before: Observation[] = [];
@@ -89,9 +95,8 @@ describe("the landing in a random event's room", () => {
             if (swept) {
                 expect(heard(before)).toContain(swept);
             }
-            if (shut !== undefined) {
-                expect(me().sidebarWidget(shut)).toBeNull();
-            }
+            // In the tick of the landing itself
+            expect(ALL.filter(tab => me().sidebarWidget(tab) !== null)).toEqual(tabs);
             const boxes: number[] = [];
             for (let since = 0; since <= 6; since++) {
                 const { observations } = since === 0 ? { observations: landing } : await time.advance(1);
@@ -100,11 +105,21 @@ describe("the landing in a random event's room", () => {
                 }
             }
             expect(boxes[0] ?? -1).toBe(box);
-            // Wherever they are held, they may leave the game
-            expect(await tabsOpen(player)).toContain(tabIndex.logout);
+            expect(await tabsOpen(player)).toEqual(tabs);
         },
         120_000,
     );
+
+    it('leaves the options to one who is to catch an evil twin, and gives every tab back at home', async () => {
+        expect(bringEvent(me(), 'evil twin')).toBe(true);
+        for (let tick = 0; tick < 14 && me().instance === scene.world.globalInstance; tick++) {
+            await time.advance(1);
+        }
+        await time.advance(2);
+        expect(await tabsOpen(player)).toEqual([friends, ignores, logout, settings, music]);
+        await leaveRoom(me(), time);
+        expect(await tabsOpen(player)).toEqual(ALL);
+    }, 120_000);
 
     it('lets the player out when nobody can come to the room, and tells of it', async () => {
         const told = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
