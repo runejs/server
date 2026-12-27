@@ -10,8 +10,8 @@ import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
  * The shopkeepers who opened between May and November 2006, spoken to: the OSRS wiki's transcripts, standard dialogue. What
  * the Warriors' Guild's three call out now and then is not built, nor is Nardok's special technique, which Zanik teaches.
  *
- * UNVERIFIED (MF-61): the moods are ours, but for what Hura and Hirko say of crossbows and the bank, recorded (OSRS 3241 t9295 to
- * t9953, 3250 t5910). Recordings of the others would settle them.
+ * UNVERIFIED (MF-61): the moods are ours, but for Nardok's (OSRS 3187 t1958 to t2435) and what Hura and Hirko say of crossbows and the bank
+ * (3241 t9295 to t9953, 3250 t5910), which are recorded. Recordings of the others would settle them.
  */
 /** The wave emote (its seq 863, as in the player's emote tab). */
 const WAVE = 863;
@@ -131,13 +131,13 @@ const lovecraft = (shop: DialogueTree): DialogueTree => [
 // Transcript:Nardok (rev 15093789)
 const nardokNo: DialogueTree = [player => [Mood.neutral, `No thanks.`], keeper => [Mood.neutral, `Yeah, you stay out of trouble.`]];
 const nardok = (shop: DialogueTree): DialogueTree => [
-    keeper => [Mood.quiz, `Psst... wanna buy some weapons?`],
+    keeper => [Mood.shifty, `Psst... wanna buy some weapons?`],
     options => [
         `What have you got?`,
         [
             player => [Mood.quiz, `What have you got?`],
             keeper => [
-                Mood.neutral,
+                Mood.shifty,
                 `Well, first up there's the normal bone club and bone spear. Good, solid frog-bone, and the spear has an iron tip. Can withstand a lot of punishment, if you know what I mean!`,
             ],
             keeper => [
@@ -151,7 +151,7 @@ const nardok = (shop: DialogueTree): DialogueTree => [
             keeper => [Mood.quiz, `So, you interested?`],
             options => [
                 `I might be.`,
-                [player => [Mood.neutral, `I might be.`], ...shop],
+                [player => [Mood.shifty, `I might be.`], ...shop],
                 `No thanks.`,
                 nardokNo,
                 `What is this special technique?`,
@@ -162,15 +162,15 @@ const nardok = (shop: DialogueTree): DialogueTree => [
                         `Special aiming technique. If you hit an enemy with it their defence will get weaker so you can hit them again!`,
                     ],
                     keeper => [
-                        Mood.quiz,
+                        Mood.happy,
                         `Plus, if you use this technique on an enemy who isn't expecting it, you'll always hit them! Pretty good, eh?`,
                     ],
                     keeper => [
-                        Mood.neutral,
+                        Mood.shifty,
                         `'Course, there's only a few people who know it, so unless you can get someone to show you you won't be able to do it.`,
                     ],
                     keeper => [Mood.quiz, `So, are you interested?`],
-                    options => [`I might be.`, [player => [Mood.neutral, `I might be.`], ...shop], `No thanks.`, nardokNo],
+                    options => [`I might be.`, [player => [Mood.shifty, `I might be.`], ...shop], `No thanks.`, nardokNo],
                 ],
             ],
         ],
@@ -179,15 +179,15 @@ const nardok = (shop: DialogueTree): DialogueTree => [
         `Why are you whispering?`,
         [
             player => [Mood.quiz, `Why are you whispering?`],
-            keeper => [Mood.quiz, `Well, y'know, it's not the most reputable profession, is it? Selling weapons?`],
+            keeper => [Mood.neutral, `Well, y'know, it's not the most reputable profession, is it? Selling weapons?`],
             player => [Mood.quiz, `Why not?`],
             keeper => [
-                Mood.neutral,
+                Mood.shifty,
                 `Well, they're used to hurt people, aren't they? That's not considered very, y'know, respectable. Even though the guards use them, and the hunters, they're still considered a bit, y'know, dirty.`,
             ],
             keeper => [Mood.quiz, `Isn't it like that where you come from?`],
             player => [Mood.neutral, `No, on the surface weapon-making is considered a noble profession.`],
-            keeper => [Mood.neutral, `I don't know, you surface people are strange!`],
+            keeper => [Mood.laugh, `I don't know, you surface people are strange!`],
         ],
     ],
 ];

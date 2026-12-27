@@ -502,6 +502,28 @@
         "npc: Most certainly, but I must charge you the sum of 875 coins first.": ["neutral", "1102 t172"]
     },
     "npcs/later-shops/shopkeeper-talk.plugin.ts": {
+        "npc: Psst... wanna buy some weapons?": ["shifty", "3187 t2391"],
+        "player: What have you got?": ["quiz", "3187 t1958"],
+        "npc: Well, first up there's the normal bone club and bone spear. Good, solid frog-bone, and the spear has an iron tip. Can withstand a lot of punishment, if you know what I mean!": [
+            "shifty",
+            "3187 t1959"
+        ],
+        "player: I might be.": ["shifty", "3187 t2354"],
+        "npc: Plus, if you use this technique on an enemy who isn't expecting it, you'll always hit them! Pretty good, eh?": [
+            "happy",
+            "3187 t2159"
+        ],
+        "npc: 'Course, there's only a few people who know it, so unless you can get someone to show you you won't be able to do it.": [
+            "shifty",
+            "3187 t2160"
+        ],
+        "npc: Yeah, you stay out of trouble.": ["neutral", "3187 t2398"],
+        "npc: Well, y'know, it's not the most reputable profession, is it? Selling weapons?": ["neutral", "3187 t2430"],
+        "npc: Well, they're used to hurt people, aren't they? That's not considered very, y'know, respectable. Even though the guards use them, and the hunters, they're still considered a bit, y'know, dirty.": [
+            "shifty",
+            "3187 t2432"
+        ],
+        "npc: I don't know, you surface people are strange!": ["laugh", "3187 t2435"],
         "npc: Do you want to buy some garden plants?": ["happy", "3150 t8092"],
         "player: No thanks.": ["neutral", "3187 t2397"],
         "npc: Yeah, you stay out of trouble.": ["neutral", "3187 t2398"],

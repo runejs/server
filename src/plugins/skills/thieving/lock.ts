@@ -6,7 +6,7 @@ import { drainCurrentStat } from '@plugins/combat/core/effects';
 import { ThievingSound, thievingLevel } from './thieving';
 
 /**
- * A lock that is worked at by itself, a try every seven ticks, until it gives or the player does something else: the H.A.M.
+ * A lock that is worked at by itself, try after try, until it gives or the player does something else: the H.A.M.
  * hideout's trapdoor and jail door, and the cells of Port Sarim's jail. Jagex calls one's code a copy of another's with other
  * numbers (Mod Ash, on the OSRS wiki's Door (H.A.M. Hideout Jail)); the ticks and sounds are recorded at the hideout.
  */
@@ -22,7 +22,7 @@ export interface Odds {
 const FAILURE_XP = 0.5;
 /** One failure in this many numbs the fingers: a Thieving level gone until it wears back (the RuneScape wiki's 20%). */
 const NUMB_ONE_IN = 5;
-/** From the hand going to the lock to how the try ends. */
+/** From the hand going to the lock to how the try ends, at the H.A.M. hideout. */
 const TRY_TICKS = 6;
 
 export const wait = (player: Player, ticks: number): Promise<void> => player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
@@ -44,6 +44,7 @@ const failed = (player: Player): void => {
 
 interface Lock {
     odds: Odds;
+    tryTicks?: number;
     attempt: string;
     success: string;
     /** The hand going to the lock, and coming away from it at the end of a try. */
@@ -52,12 +53,12 @@ interface Lock {
 }
 
 /** Tries the lock until it gives, from the hand going to it: false if the player left off, walking away or clicking elsewhere. */
-export const workLock = async (player: Player, { odds, attempt, success, reach, letGo }: Lock): Promise<boolean> => {
+export const workLock = async (player: Player, { odds, tryTicks = TRY_TICKS, attempt, success, reach, letGo }: Lock): Promise<boolean> => {
     try {
         for (let failures = 0; ; failures++) {
             reach();
             player.playSound(ThievingSound.LOCKED);
-            await wait(player, TRY_TICKS);
+            await wait(player, tryTicks);
             player.sendMessage(attempt);
             letGo();
             const [low, high] = chanceOf(odds, player.hasItemInInventory('rs:lockpick'), failures);
