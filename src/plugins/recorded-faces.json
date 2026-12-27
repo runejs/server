@@ -648,6 +648,9 @@
         "npc: Of courssse you may... I have very little ussse for it nowadaysss...": ["neutral", "321 t3831"],
         "player: Uh... Thanks, I guess.": ["confused", "321 t3832"]
     },
+    "npcs/port-sarim/malignius/malignius.plugin.ts": {
+        "npc: Oi - stop waving your items at me!": ["angry", "465 t11089"]
+    },
     "npcs/talk/mages.plugin.ts": {
         "player: Who are you?": ["quiz", "469 t1938"],
         "player: Ok, I was going anyway.": ["neutral", "469 t1881"],
