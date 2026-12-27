@@ -39,6 +39,8 @@ describe("Gertrude's Cat", () => {
         await walker.step(4);
     };
     const said = async (lines: Promise<string[]>): Promise<string> => (await lines).join(' ');
+    /** Seven ticks from the reaching hand to the box: a hiss, a scratch, and time to think. */
+    const reachesForFluffs = () => walker.useNpc("Gertrude's cat", 'Pick-up', { quiet: 10 });
     const crate = () => CRATES[walker.me.getQuest('rs:gertrudes_cat').metadata.crate as number];
     const searches = async () => {
         const [x, y] = crate();
@@ -91,19 +93,19 @@ describe("Gertrude's Cat", () => {
             await walker.climb('Climb-up', { x: 3310, y: 3509 });
             expect(walker.at.level).toBe(1);
             const hitpoints = walker.me.skills.hitpoints.level;
-            expect(await said(walker.useNpc("Gertrude's cat", 'Pick-up'))).toContain('Maybe the cat is thirsty?');
+            expect(await said(reachesForFluffs())).toContain('Maybe the cat is thirsty?');
             expect(walker.me.skills.hitpoints.level).toBe(hitpoints - 3);
             await walker.useOn('rs:raw_trout', "Gertrude's cat", 'npc');
             await walker.useOn('rs:bucket_of_milk', "Gertrude's cat", 'npc');
             expect([await stage(), walker.count('rs:bucket')]).toEqual([3, 1]);
-            expect(await said(walker.useNpc("Gertrude's cat", 'Pick-up'))).toContain('Maybe the cat is hungry?');
+            expect(await said(reachesForFluffs())).toContain('Maybe the cat is hungry?');
 
             expect(await said(walker.combine('rs:doogle_leaves', 'rs:raw_sardine'))).toContain(
                 'You rub the doogle leaves over the sardine.',
             );
             await walker.useOn('rs:seasoned_sardine', "Gertrude's cat", 'npc');
             expect([await stage(), walker.count('rs:seasoned_sardine')]).toEqual([4, 0]);
-            const afraid = await said(walker.useNpc("Gertrude's cat", 'Pick-up'));
+            const afraid = await said(reachesForFluffs());
             expect(afraid).toContain('The cat seems afraid to leave.');
             expect(afraid).toContain('In the distance you can hear kittens mewing...');
         },

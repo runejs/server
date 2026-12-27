@@ -232,13 +232,16 @@ describe('a kitten of one’s own', () => {
             await interacts('Shoo-away.', "No I'm not.");
             expect([heard('You choose not to shoo away the cat.'), !!cat()]).toEqual([1, true]);
             Object.assign(lifeOf(walker.me), { hunger: 19, lonely: 0 });
-            await time.advance(155);
-            expect([heard('Your kitten has run away to look for food.'), followerOf(walker.me)]).toEqual([1, undefined]);
+            // Its clock stands while a box is open
+            for (let tick = 0; tick < 200 && followerOf(walker.me); tick++) {
+                await time.advance(1);
+            }
+            expect([heard('Your kitten has run away to look for food.'), !!followerOf(walker.me)]).toEqual([1, false]);
 
             await walker.item('rs:pet_cat', 'Drop');
             await time.advance(3);
             await walker.useNpc('Cat', 'Interact-with', { choices: ['Shoo-away.', 'Yes I am.'] });
-            expect([heard('The cat has run away.'), followerOf(walker.me)]).toEqual([1, undefined]);
+            expect([heard('The cat has run away.'), !!followerOf(walker.me)]).toEqual([1, false]);
         },
         PLAY,
     );
