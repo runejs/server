@@ -44,8 +44,9 @@ const BOOST = 2;
  * Elidinis' shrine in Nardah, once Spirits of the Elid has put her statuette back, which "gives you some hitpoints over your maximum" (tip.it, 7 December 2005):
  * from 99 to 106, 4 of 4 in OSRS 333 and 1788, whether there was prayer to recharge or not.
  *
- * UNVERIFIED (SE-I): that it is seven at every level, which nobody recorded but at 99; and Old School's "You feel invigorated.", 2 of 4, is left out, for no source of
- * the time has it. A recording at a lower level and a film of 2005-07 would settle them.
+ * UNVERIFIED (SE-I): that it is seven at every level, which nobody recorded but at 99. And Old School's shrine gives back the special attack too (333, t2326), and says
+ * "You feel invigorated." when it has given something back: neither is here, for no source of the time has it. A recording at a lower level and a film of 2005-07
+ * would settle them.
  */
 export const SHRINE = 'rs:object/10389';
 const HEALTHIER = 7;
