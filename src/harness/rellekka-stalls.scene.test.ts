@@ -142,7 +142,9 @@ describe("Rellekka's market stalls", () => {
             await stand(2641, 3673);
             await stealFrom(FISH);
             expect(total()).toBe(0);
-            expect(lines()).toEqual([]);
+            expect(lines()).toEqual([
+                'The fishmonger is staring at you suspiciously. You cannot steal from his stall while he distrusts you.',
+            ]);
             expect(await standsAs(FISH)).toContain(FISH.id);
             self().quests.push({ questId: QUEST, progress: 'complete', complete: true } as unknown as PlayerQuest);
             await stealFrom(FISH);
