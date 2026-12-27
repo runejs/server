@@ -2,6 +2,7 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { BOLT, flightCycles } from '@plugins/combat/core/projectiles';
 import { throwsStone } from '@plugins/npcs/gnome-village/siege';
 import { Mood } from '@plugins/quests/mesanim';
 import { onObstacle, pDelay } from '@plugins/skills/agility/obstacles';
@@ -17,15 +18,19 @@ import { NUMBERS, Stage, goesFrom, heard, heardAllTrackers, stageOf, xOf } from 
 export const BALLISTA = 2181;
 /** catabow_launch and ballista_travel. */
 const LAUNCH = 730;
+/**
+ * It is let go as the bow's first frame has stood its 101 cycles. Its script is lost in Lost City, whose spear lands in the cycle it sets off in and is
+ * never seen. UNVERIFIED (CQ-120): that it flies as every arrow and bolt of the game, five cycles and five for each tile.
+ */
+const NORTH = 41;
 const SPEAR = {
     id: 182,
     from: new Position(2509, 3213, 0),
-    north: 41,
     startHeight: 23,
     endHeight: 0,
     delay: 110,
     slope: 7,
-    lands: 110,
+    lands: flightCycles({ ...BOLT, delay: 110 }, NORTH),
     offset: 0,
 };
 
@@ -94,7 +99,7 @@ const asksForX = async (player: Player): Promise<number | undefined> => {
 const shoots = ({ player, object }: ObjectInteractionAction): Promise<void> =>
     onObstacle(player, async () => {
         player.instance.animateGameObject(object, LAUNCH);
-        throwsStone(player.instance, SPEAR, new Position(SPEAR.from.x, SPEAR.from.y + SPEAR.north, 0));
+        throwsStone(player.instance, SPEAR, new Position(SPEAR.from.x, SPEAR.from.y + NORTH, 0));
         await pDelay(1);
     });
 

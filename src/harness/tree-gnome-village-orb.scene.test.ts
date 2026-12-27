@@ -147,7 +147,18 @@ describe('Tree Gnome Village, to the first orb', () => {
         async () => {
             await walker.go(...BALLISTA_AT, 1);
             const right = xOf(walker.me);
+            // The spear is seen to fly: it comes down later than it is let go
+            const spears: number[][] = [];
+            const { outgoingPackets } = walker.me;
+            const sends = outgoingPackets.sendProjectile.bind(outgoingPackets);
+            outgoingPackets.sendProjectile = (...shot: Parameters<typeof sends>) => {
+                const [from, dx, dy, id, , , lands, , letGo] = shot;
+                spears.push([id, from.x + dx, from.y + dy, letGo, lands - letGo]);
+                sends(...shot);
+            };
             const missed = said(await walker.use('Ballista', 'Fire', { choices: [NUMBERS[(right + 1) % NUMBERS.length]], quiet: 8 }));
+            outgoingPackets.sendProjectile = sends;
+            expect(spears.filter(([id]) => id === 182)).toEqual([[182, 2509, 3254, 110, 210]]);
             expect(missed).toContain('You enter the height and y coordinates you got from the tracker gnomes.');
             expect(missed).toContain("Evidently that wasn't the right x coordinate.");
             const hit = said(await walker.use('Ballista', 'Fire', { choices: [NUMBERS[right]], quiet: 8 }));
