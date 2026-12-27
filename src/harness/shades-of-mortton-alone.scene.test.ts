@@ -74,6 +74,8 @@ describe("Mort'ton's temple, by one alone and by a few", () => {
             const all: Player[] = [me];
             for (let nth = 2; nth <= builders; nth++) {
                 const { player } = await placeBystander(scene.world, `builder${nth}`, first);
+                // With its experience: a level above that is a boost, which wears off, and at 19 nobody builds
+                player.skills.setExp('crafting', player.skills.getExpForLevel(crafting));
                 player.skills.setLevel('crafting', crafting);
                 player.giveItem({ itemId: gameId(hammer), amount: 1 });
                 all.push(player);
