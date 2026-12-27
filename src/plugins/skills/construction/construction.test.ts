@@ -113,6 +113,11 @@ describe("the rooms' data", () => {
             expect([key, gameId(key) > 0]).toEqual([key, true]);
         }
     });
+
+    it('gilds a throne of oak, as until April 2007', () => {
+        const throne = pieces.find(({ piece }) => piece.key === 'gilded_throne')!.piece;
+        expect(throne.materials).toEqual({ 'rs:oak_plank': 5, 'rs:marble_block': 2, 'rs:gold_leaf:8784': 3 });
+    });
 });
 
 describe('the roofs', () => {
