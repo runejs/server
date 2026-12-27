@@ -84,7 +84,7 @@ export default {
         },
         { type: 'item_on_object', objectIds: [object(STONES.nature), object(STONES.spirit)], walkTo: true, handler: laysOnStone },
         { ...inPack, itemIds: SPELL, options: 'cast', handler: castsScroll },
-        { ...inPack, itemIds: BLESSED_SICKLE, options: 'cast bloom', handler: castsSickle },
+        { ...inPack, itemIds: BLESSED_SICKLE, options: 'cast-bloom', handler: castsSickle },
         {
             type: 'object_interaction',
             objectIds: [LOG, BUSH].map(({ blossoming }) => object(blossoming)),
