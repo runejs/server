@@ -35,6 +35,12 @@ describe('The Grand Tree, to the wreck of the glider', () => {
         return text;
     };
     const toKing = () => walker.go(...IN_THE_TREE, 1);
+    /** By a click of its own: the gate is two tiles deep, and the walker finds no way into the inner one. */
+    const leavesStronghold = async () => {
+        await walker.go(2461, 3386, 1);
+        await walker.use('Gate', 'Open', { near: { x: 2459, y: 3383 }, quiet: 6 });
+        expect(walker.at.y).toBeLessThan(3383);
+    };
     const upToCharlie = async () => {
         for (let level = 0; level < 3; level++) {
             await walker.climb('Climb-up', TREE_LADDER);
@@ -105,6 +111,7 @@ describe('The Grand Tree, to the wreck of the glider', () => {
     it(
         'hears Hazelmere, and has his words on a scroll',
         async () => {
+            await leavesStronghold();
             await walker.go(2677, 3089, 1);
             await walker.climb('Climb-up', HAZELMERES_LADDER);
             const heard = said(await walker.talk('Hazelmere'));

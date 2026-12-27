@@ -25,6 +25,8 @@ import { DEMON, GLOUGH, Stage, goesFrom } from './stages';
  */
 const GLOUGH_COMES_FROM = new Position(2474, 9864, 0);
 const GLOUGH_STAYS = 500;
+/** The tunnel is full of them, and nobody walks through another. */
+const RATS_HOLD_UP = 15;
 const GLOUGH_STANDS_BACK = new Position(2490, 9862, 0);
 const DEMON_COMES_AT = new Position(2479, 9867, 0);
 const DEMON_STAYS = 1000;
@@ -111,8 +113,13 @@ export const springsTrap = async (player: Player): Promise<void> => {
     player.sendMessage('You can hear footsteps approaching.');
     const glough = await comesDown(player);
     const { x, y } = player.position;
-    void goesTo(glough, new Position(x - 1, y, 0));
-    if (!(await waitsThere(player, x - GLOUGH_COMES_FROM.x)) || !glough.exists) {
+    const comes = goesTo(glough, new Position(x - 1, y, 0), RATS_HOLD_UP);
+    if (!(await waitsThere(player, x - GLOUGH_COMES_FROM.x))) {
+        return;
+    }
+    // At once, but for a rat in his way
+    await comes;
+    if (!glough.exists || !player.position.withinInteractionDistance(glough.position, 2)) {
         return;
     }
     const people = [player, { npc: glough, key: 'glough' }];

@@ -29,14 +29,17 @@ export const comesFor = async ({ instance }: Player, key: string, at: Position, 
 
 /** No longer than its way is, and this much more for whoever is held up on it. */
 const HELD_UP_AT_MOST = 3;
-/** Off to a tile, for nobody and nothing else, until they stand there or have been held up for too long. */
-export const goesTo = async (npc: Npc, to: Position): Promise<void> => {
+/** Off to a tile, for nobody and nothing else, until they stand there or have been held up for too long. Whoever is stopped sets off again. */
+export const goesTo = async (npc: Npc, to: Position, heldUpAtMost = HELD_UP_AT_MOST): Promise<void> => {
     npc.haltRandomMovement();
     npc.face(null);
     npc.pathfinding.walkTo(to, {});
     const steps = Math.max(Math.abs(npc.position.x - to.x), Math.abs(npc.position.y - to.y));
-    for (let waited = 0; waited < steps + HELD_UP_AT_MOST && npc.exists && !npc.position.equals(to); waited++) {
+    for (let waited = 0; waited < steps + heldUpAtMost && npc.exists && !npc.position.equals(to); waited++) {
         await tick();
+        if (npc.exists && !npc.walkingQueue.moving()) {
+            npc.pathfinding.walkTo(to, {});
+        }
     }
 };
 
