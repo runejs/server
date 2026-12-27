@@ -241,7 +241,24 @@ describe('a kitten of one’s own', () => {
 
             await walker.item('rs:pet_cat', 'Drop');
             await time.advance(3);
-            await walker.useNpc('Cat', 'Interact-with', { choices: ['Shoo-away.', 'Yes I am.'] });
+            const chased = cat();
+            const flees: { tick: number; off: number; gone: boolean }[] = [];
+            const { advance } = time;
+            time.advance = async (...args) => {
+                const seen = await advance.apply(time, args);
+                const { x, y } = walker.me.position;
+                const off = Math.max(Math.abs(chased.position.x - x), Math.abs(chased.position.y - y));
+                flees.push({ tick: walker.me.tickQueue.currentTick, off, gone: !chased.exists });
+                return seen;
+            };
+            await walker.useNpc('Cat', 'Interact-with', { choices: ['Shoo-away.', 'Yes I am.'], quiet: 6 });
+            time.advance = advance;
+            // It runs two steps from them and is gone four ticks after the line (OSRS 3219, t24008 to t24012)
+            const [left] = ticksOf(journal, 'line', 'The cat has run away.');
+            const goneAt = flees.find(({ gone }) => gone)!.tick;
+            expect(goneAt - left).toBe(4);
+            const offAt = (tick: number) => flees.find(each => each.tick === tick)!.off;
+            expect(offAt(left + 2)).toBeGreaterThan(offAt(left));
             // Heard with the line (OSRS 3219, t24008)
             expect(ticksOf(journal, 'sound', 339).at(-1)).toBe(ticksOf(journal, 'line', 'The cat has run away.')[0]);
             expect([heard('The cat has run away.'), !!followerOf(walker.me)]).toEqual([1, false]);

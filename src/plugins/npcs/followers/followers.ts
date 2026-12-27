@@ -1,7 +1,7 @@
 import { activeWorld } from '@engine/world';
 import { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import type { Position } from '@engine/world/position';
+import { Position } from '@engine/world/position';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { tileBeside } from '@plugins/random-events/core/visitors';
 import { logger } from '@runejs/common';
@@ -82,15 +82,19 @@ const keepsUp = async (it: Following): Promise<void> => {
 };
 
 /** Followers that content has something else for just now: they are not called back to heel. */
-const busy = new WeakSet<Npc>();
+const busy = new WeakMap<Npc, symbol>();
 
 /** Has a follower do something of its own, and come back to its player after it. */
 export const doesItsOwn = async (npc: Npc, what: () => Promise<void>): Promise<void> => {
-    busy.add(npc);
+    const turn = Symbol('its own');
+    busy.set(npc, turn);
     try {
         await what();
     } finally {
-        busy.delete(npc);
+        // Unless it has begun something else meanwhile
+        if (busy.get(npc) === turn) {
+            busy.delete(npc);
+        }
     }
 };
 
@@ -123,12 +127,43 @@ export const becomes = (player: Player, npcKey: string): void => {
     }
 };
 
-/** Theirs no more, and gone from the world: picked up, chased off or lost. */
-export const partWith = (player: Player): void => {
+/** Theirs no more, though it is still about: it follows nobody, and whoever lets it go sees to what becomes of it. */
+const letGo = (player: Player): Npc | undefined => {
     const npc = followerOf(player);
     following.delete(player);
     player.savedMetadata[SAVED] = undefined;
-    npc?.despawn();
+    npc?.interaction.cancel();
+    return npc;
+};
+
+/** Theirs no more, and gone from the world: picked up or lost. */
+export const partWith = (player: Player): void => letGo(player)?.despawn();
+
+const FLEES = { steps: 2, goneAfter: 4 };
+
+/** Chased off: it runs from them, two steps, and is gone four ticks after (OSRS 3219, t24008 to t24012). */
+export const chasesOff = async (player: Player): Promise<void> => {
+    const npc = letGo(player);
+    if (!npc) {
+        return;
+    }
+    const from = player.position.copy();
+    for (let tick = 1; tick <= FLEES.goneAfter; tick++) {
+        await activeWorld.ticks(1);
+        if (!npc.exists) {
+            return;
+        }
+        if (tick <= FLEES.steps) {
+            const { x, y, level } = npc.position;
+            const step = npc.pathfinding.naiveStep(npc.position, new Position(2 * x - from.x, 2 * y - from.y, level));
+            if (step) {
+                npc.walkingQueue.clear();
+                npc.walkingQueue.valid = true;
+                npc.walkingQueue.add(step.x, step.y);
+            }
+        }
+    }
+    npc.despawn();
 };
 
 const REACHES_DOWN = 827;

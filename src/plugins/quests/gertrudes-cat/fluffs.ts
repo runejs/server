@@ -119,8 +119,11 @@ const eats = async (player: Player, npc: Npc, food: string, next: number, leaves
     }
 };
 
+const RUNS_WITHIN = 16;
+/** As near to it as can be got: a ladder stands on the one tile, and a crate on the other. */
 const runsFor = (npc: Npc, { x, y }: { x: number; y: number }): void => {
-    npc.pathfinding.walkTo(new Position(x, y, npc.position.level), { pathingSearchRadius: 16 });
+    npc.interaction.cancel();
+    npc.pathfinding.walkToReach(() => false, RUNS_WITHIN, { x, y, width: 1, length: 1 });
 };
 
 /** Her kitten beside her again, both purr, and run for the ladder. */

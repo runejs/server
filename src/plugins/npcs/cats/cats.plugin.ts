@@ -15,9 +15,9 @@ import { setDropRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import * as cooking from '../../../../data/config/cooking.json';
 import * as fishing from '../../../../data/config/fishing.json';
-import { hasFollower, isTheirs, savedFollower, takesUp } from '../followers/followers';
+import { chasesOff, hasFollower, isTheirs, savedFollower, takesUp } from '../followers/followers';
 import { CAT_NPCS, kindOfItem, kindOfNpc } from './kinds';
-import { ATTENTION, comesOut, isLost, lifeOf } from './life';
+import { ATTENTION, beginsAnew, comesOut, isLost, lifeOf } from './life';
 import { chases } from './vermin';
 
 /**
@@ -134,7 +134,8 @@ const shoo = async (player: Player, npc: Npc): Promise<void> => {
     npc.say('Meeeooow!');
     player.playSound(Sound.LEAVES);
     player.sendMessage('The cat has run away.');
-    isLost(player);
+    beginsAnew(player);
+    await chasesOff(player);
 };
 
 const interactWith: npcInteractionActionHandler = async ({ player, npc }) => {

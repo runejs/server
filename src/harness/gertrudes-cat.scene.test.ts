@@ -3,7 +3,7 @@ import { Position } from '@engine/world/position';
 import { kindOfNpc } from '@plugins/npcs/cats/kinds';
 import { lifeOf } from '@plugins/npcs/cats/life';
 import { followerOf } from '@plugins/npcs/followers/followers';
-import { CRATES } from '@plugins/quests/gertrudes-cat/fluffs';
+import { CRATES, FLUFFS } from '@plugins/quests/gertrudes-cat/fluffs';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -33,6 +33,14 @@ describe("Gertrude's Cat", () => {
     /** Each mew of a crate, as it is said and as it is heard. */
     const mews: { tick: number; tile: string }[] = [];
     const heardAt: typeof mews = [];
+    /** Whom to watch, where they are to run to, and how far from it they were first and at their nearest. */
+    const watched = new Map<string, { to: { x: number; y: number }; first?: number; nearest: number }>();
+    const follows = (npc: string, to: { x: number; y: number }) => watched.set(npc, { to, nearest: Number.POSITIVE_INFINITY });
+    /** How many tiles nearer they have come. */
+    const nearer = (npc: string): number => {
+        const { first = 0, nearest } = watched.get(npc)!;
+        return first - nearest;
+    };
 
     const heard = (line: string): number => ticksOf(journal, 'line', line).length;
     const stage = async () => (await player.varp(VARP)).value;
@@ -62,6 +70,19 @@ describe("Gertrude's Cat", () => {
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
         const { world } = scene;
+        const { advance } = time;
+        time.advance = async (...args) => {
+            const seen = await advance.apply(time, args);
+            for (const [key, watch] of watched) {
+                const npc = world.findNpcsByKey(key).find(each => each.exists);
+                if (npc) {
+                    const off = Math.max(Math.abs(npc.position.x - watch.to.x), Math.abs(npc.position.y - watch.to.y));
+                    watch.first ??= off;
+                    watch.nearest = Math.min(watch.nearest, off);
+                }
+            }
+            return seen;
+        };
         const { playLocationSound } = world;
         world.playLocationSound = (position, instanceId, sound, ...rest) => {
             if (sound === 'rs:sound/kittens_mew') {
@@ -140,9 +161,28 @@ describe("Gertrude's Cat", () => {
 
             expect(await searches()).toContain('You find a kitten!');
             expect(walker.count(KITTEN)).toBe(1);
+            // Some tiles off, to see it run
+            const [crateX, crateY] = crate();
+            for (const [dx, dy] of [
+                [4, 0],
+                [-4, 0],
+                [0, 4],
+                [0, -4],
+                [3, 3],
+                [-3, -3],
+                [3, -3],
+                [-3, 3],
+            ]) {
+                if (walker.me.pathfinding.search(12).to((x, y) => x === crateX + dx && y === crateY + dy)) {
+                    await walker.go(crateX + dx, crateY + dy);
+                    break;
+                }
+            }
+            follows('rs:kitten', { x: crateX, y: crateY });
             await walker.item(KITTEN, 'Drop');
             expect(await said(walker.outcome([], 14))).toContain('The kitten has run off!');
             expect([heard('You place the kitten on the floor.'), walker.count(KITTEN)]).toEqual([1, 0]);
+            expect(nearer('rs:kitten')).toBeGreaterThanOrEqual(2);
             expect(await searches()).toContain('You find a kitten!');
         },
         PLAY,
@@ -152,10 +192,15 @@ describe("Gertrude's Cat", () => {
         'sends the two of them home, once and for this player',
         async () => {
             await walker.climb('Climb-up', { x: 3310, y: 3509 });
+            const ladder = { x: 3310, y: 3509 };
+            follows('rs:kitten', ladder);
+            follows(FLUFFS, ladder);
             expect(await said(walker.useOn(KITTEN, "Gertrude's cat", 'npc', { quiet: 18 }))).toContain(
                 'Fluffs has run off home with her offspring.',
             );
             expect([await stage(), walker.count(KITTEN)]).toEqual([5, 0]);
+            // Both have run for the ladder before they are gone
+            expect([nearer('rs:kitten'), nearer(FLUFFS)].filter(tiles => tiles < 1)).toEqual([]);
             expect(scene.world.findNearbyNpcs(walker.me.position, 21).filter(({ key }) => key === 'rs:kitten')).toEqual([]);
         },
         PLAY,

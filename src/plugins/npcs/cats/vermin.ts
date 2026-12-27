@@ -21,6 +21,8 @@ import { lifeOf } from './life';
  *
  * "Like ordinary rats, your cat will hunt clockwork mice", and "will also destroy them" (2580).
  *
+ * UNVERIFIED (GC-41): how long the spring takes, which another recording, of May 2025, has otherwise (321: 51 to 71 cycles). A film of 2006 would settle it.
+ *
  * UNVERIFIED (GC-34): that a mouse has a rat's odds, is told of as one when it gets away, says nothing itself, and counts neither as food nor for the
  * medal. A film of a cat set on one would settle it.
  */
@@ -32,7 +34,10 @@ export const MEDAL_RATS = 100;
 
 const Seq = { POUNCES: 319 };
 const Sound = { CRIES: 'rs:sound/cat_attack', RAT_HIT: 'rs:sound/rat_hit', PROUD: 'rs:sound/kittens_mew' };
-const POUNCE_CYCLES = 15;
+/** Its spring takes longer the farther it springs: 119 times of 119 (OSRS 3219), from none to thirteen tiles. */
+const POUNCE_CYCLES_A_TILE = 15;
+/** How long it stays by the rat that got away: its first step back is seven ticks after its cry, 109 times of 113. */
+const LOOKS_AFTER_IT = 3;
 
 const farOff = ({ position: a }: Player, { position: b }: Npc): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
@@ -74,12 +79,15 @@ export const chases = async (player: Player, cat: Npc, { age }: Kind): Promise<v
             return;
         }
         cat.interaction.cancel();
+        const { x, y } = cat.position;
+        const springs = Math.max(Math.abs(rat.position.x - x), Math.abs(rat.position.y - y));
         cat.teleport(rat.position.clone());
-        cat.playAnimation({ id: Seq.POUNCES, delay: POUNCE_CYCLES });
+        cat.playAnimation({ id: Seq.POUNCES, delay: springs * POUNCE_CYCLES_A_TILE });
         const isCaught = randomBetween(1, ONE_IN[age]) === 1;
         await activeWorld.ticks(2);
         if (!isCaught || !rat.exists || isDying(rat)) {
             player.sendMessage('The rat manages to get away!');
+            await activeWorld.ticks(LOOKS_AFTER_IT);
             return;
         }
         if (isMouse) {
