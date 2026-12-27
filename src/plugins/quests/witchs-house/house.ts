@@ -1,5 +1,5 @@
 import { PASS } from '@engine/action/hook/action-hook';
-import type { ItemInteractionAction, itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
+import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
@@ -8,12 +8,12 @@ import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Item } from '@engine/world/items/item';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { handler as drops } from '@plugins/items/drop-item.plugin';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { showStage } from '@plugins/objects/staged-object';
@@ -122,9 +122,13 @@ const luresMouse = async (player: Player, which: 'a' | 'the'): Promise<void> => 
 export const cheeseOnHole = ({ player }: ItemOnObjectAction): Promise<void> => luresMouse(player, 'the');
 
 /** Cheese let fall in the porch is the mouse's; anywhere else it is only cheese. */
-export const dropsCheese = (action: ItemInteractionAction): unknown => {
-    const { position } = action.player;
-    return position.level === 0 && areaContains(PORCH, position) ? luresMouse(action.player, 'a') : drops(action);
+export const cheeseFalls = (player: Player, { itemId }: Item): boolean => {
+    const { position } = player;
+    if (itemId !== gameId(CHEESE) || position.level !== 0 || !areaContains(PORCH, position)) {
+        return false;
+    }
+    void luresMouse(player, 'a');
+    return true;
 };
 
 export const magnetOnMouse = async ({ player, npc }: ItemOnNpcAction): Promise<void> => {

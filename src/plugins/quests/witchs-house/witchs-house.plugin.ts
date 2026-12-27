@@ -2,6 +2,7 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
+import { setDropRule } from '@plugins/items/item-rules';
 import { talkToBoy } from './boy';
 import { FORMS, LAST_FORM, changesForm, isKilled } from './experiment';
 import { FOUNTAIN, SHED_DOOR, reachesForBall, searchesFountain, triesShedDoor, unlocksShed } from './garden';
@@ -12,8 +13,8 @@ import {
     GATES,
     MOUSE_HOLE,
     PLANT,
+    cheeseFalls,
     cheeseOnHole,
-    dropsCheese,
     looksUnderPlant,
     magnetOnMouse,
     opensBackDoor,
@@ -27,6 +28,8 @@ import {
 import { BALL_JOURNAL } from './journal';
 import { keepsWatch } from './nora';
 import { BALL, CHEESE, DIARY, DOOR_KEY, MAGNET, MOUSE, NORA, QUEST_ID, SHED_KEY, ballVarps } from './stages';
+
+setDropRule('witchs-house cheese', cheeseFalls);
 
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
 const clicked = { type: 'object_interaction', walkTo: true } as const;
@@ -68,14 +71,6 @@ export default {
         { ...clicked, objectIds: object(CUPBOARD.open), options: 'search', handler: searchesCupboard },
         { ...clicked, objectIds: object(CUPBOARD.open), options: 'shut', handler: shutsCupboard },
         { type: 'item_on_object', objectIds: object(MOUSE_HOLE), itemIds: CHEESE, walkTo: true, handler: cheeseOnHole },
-        {
-            type: 'item_interaction',
-            widgets: widgets.inventory,
-            itemIds: CHEESE,
-            options: 'drop',
-            handler: dropsCheese,
-            cancelOtherActions: false,
-        },
         // The book itself is the books': this only takes note of it
         {
             type: 'item_interaction',
