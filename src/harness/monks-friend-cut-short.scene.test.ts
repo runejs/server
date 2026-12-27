@@ -149,7 +149,7 @@ describe("Monk's Friend, cut short", () => {
             carries();
             await (await talksUntil('Brother Omad', WITH_OMAD, "OK, let's party!")).click(CONTINUE);
             await time.advance(10);
-            expect(hero.stands().held).toBe(true);
+            expect(hero.player.delayManager.isDelayed()).toBe(true);
             await leavesAndComesBack();
             await time.advance(40);
             expect([stage(), held(LAW_RUNE), hero.stands().held]).toEqual([Stage.cartIsMended, 0, false]);
