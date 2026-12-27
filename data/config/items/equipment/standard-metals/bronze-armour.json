@@ -198,7 +198,7 @@
                 "slash": 4,
                 "crush": 2,
                 "magic": -1,
-                "ranged": 3
+                "ranged": 4
             },
             "skill_bonuses": {
                 "strength": 0,

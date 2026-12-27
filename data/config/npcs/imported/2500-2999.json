@@ -19505,7 +19505,7 @@
             "slash": 10,
             "crush": 10,
             "magic": 255,
-            "ranged": 550
+            "ranged": 255
         },
         "animations": {
             "defend": 2852,

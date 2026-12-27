@@ -9367,9 +9367,9 @@
             "strength": 0
         },
         "defensive_stats": {
-            "stab": 50,
-            "slash": 60,
-            "crush": -20,
+            "stab": 20,
+            "slash": 20,
+            "crush": 0,
             "magic": 20,
             "ranged": 20
         },
@@ -9562,9 +9562,9 @@
             "strength": 0
         },
         "defensive_stats": {
-            "stab": 50,
-            "slash": 60,
-            "crush": -20,
+            "stab": 20,
+            "slash": 20,
+            "crush": 0,
             "magic": 20,
             "ranged": 20
         },

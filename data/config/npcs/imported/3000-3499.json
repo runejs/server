@@ -18907,7 +18907,7 @@
             "strength": 0
         },
         "defensive_stats": {
-            "stab": 0,
+            "stab": 30,
             "slash": 50,
             "crush": 50,
             "magic": 40,
