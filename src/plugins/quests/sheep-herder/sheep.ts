@@ -187,7 +187,7 @@ const eats = async (player: Player, npc: Npc, flock: Flock): Promise<void> => {
         [player],
         [
             text =>
-                `You feed the poisoned food to the sheep.\nIt happily eats it all up.\nYou watch as the sheep collapses dead onto the floor.`,
+                `You feed some poisoned sheep-food to the sheep.\nIt happily eats it.\nYou watch as the sheep collapses dead onto the floor.`,
         ],
     );
     // Somebody else's by now, or gone out of the pen again

@@ -223,11 +223,11 @@ describe('Sheep Herder, cut short', () => {
             const [sheep] = penned();
             await put(IN_PEN);
             await uses(hero, FEED, { npc: sheep });
-            await boxSays('You feed the poisoned food to the sheep.');
+            await boxSays('You feed some poisoned sheep-food to the sheep.');
             await leavesAndComesBack();
             expect([sheep.exists, held(FEED)]).toEqual([true, 1]);
             await uses(hero, FEED, { npc: sheep });
-            await boxSays('You feed the poisoned food to the sheep.');
+            await boxSays('You feed some poisoned sheep-food to the sheep.');
             await time.advance(1);
             await new Conversation(hero.channel, time).click(CONTINUE);
             await time.advance(2);
