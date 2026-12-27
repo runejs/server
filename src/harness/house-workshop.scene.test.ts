@@ -11,7 +11,7 @@ import { AtHome } from './util/at-home';
 describe("a house's workshop", () => {
     const WORKSHOP = { x: 0, y: 1 };
     const PARLOUR = { x: 0, y: 2 };
-    const Bench = { work: 13705, clock: 13711, tools: 13699, moreTools: 13700, armour: 13715 };
+    const Bench = { work: 13705, clock: 13711, tools: 13699, moreTools: 13700, armour: 13715, plain: 13713 };
     const Screen = { kinds: 397, chairs: 111 };
     const SEATED = 4107;
     const WORN_HELM = gameId('rs:dharoks_helm_50');
@@ -127,6 +127,15 @@ describe("a house's workshop", () => {
         await home.until(() => home.held('rs:clockwork') === 1);
         expect(home.held('rs:steel_bar')).toBe(0);
         await time.advance(2);
+        // Without its plank
+        expect(takeItems(home.self, gameId('rs:plank'), 1)).toBeTruthy();
+        await home.use(Bench.clock, 'Craft');
+        await home.choose('Clockwork Devices');
+        await home.choose('Clockwork Soldier');
+        await home.says('To make that you need a wood plank and a clockwork mechanism.');
+        await home.choose('Click here to continue');
+        give('rs:plank');
+        await time.advance(2);
         await home.use(Bench.clock, 'Craft');
         await home.choose('Clockwork Devices');
         await home.choose('Clockwork Soldier');
@@ -151,6 +160,21 @@ describe("a house's workshop", () => {
         const mended = ARROWS.reduce((sum, key) => sum + home.held(key), 0);
         expect(mended).toBeGreaterThan(0);
         expect(xp('fletching') - before).toBe(8 * mended);
+    });
+
+    it('says of what cannot be mended that it cannot, and keeps armour for the stand', async () => {
+        await bySpot({ x: 5, y: 4 });
+        await home.useOn('rs:hammer', Bench.armour);
+        await home.says("That can't be repaired.");
+        await home.settle([{ kind: 'workshop', ...WORKSHOP, turn: 0, pieces: { repair: 'repair_bench' } }]);
+        await bySpot({ x: 5, y: 4 });
+        give('rs:damaged_armour');
+        await time.advance(1);
+        await home.useOn('rs:damaged_armour', Bench.plain);
+        await home.says('You need an armour repair stand to repair armour.');
+        expect(home.held('rs:damaged_armour')).toBe(1);
+        await home.settle([{ kind: 'workshop', ...WORKSHOP, turn: 0, pieces: { repair: 'armour_stand' } }]);
+        await bySpot({ x: 5, y: 4 });
     });
 
     it('mends Barrows armour for less than a smith asks, and only once it is paid', async () => {

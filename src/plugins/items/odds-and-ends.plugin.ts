@@ -22,9 +22,7 @@ const OTHER_VIALS = [
     ...[4, 3, 2, 1].flatMap(doses => [`rs:olive_oil_${doses}`, `rs:sacred_oil_${doses}`]),
     'rs:plant_cure',
     ...[4, 3, 2, 1].flatMap(doses =>
-        ['relicym_s_balm', 'antidote_plus', 'antidote_plus_plus', 'compost_potion', 'guthix_balance', 'serum_207', 'serum_208'].map(
-            vial => `rs:${vial}_${doses}`,
-        ),
+        ['relicym_s_balm', 'compost_potion', 'guthix_balance', 'serum_207', 'serum_208'].map(vial => `rs:${vial}_${doses}`),
     ),
     'rs:cat_antipoison',
     'rs:coconut_milk',

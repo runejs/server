@@ -7,12 +7,13 @@ import { SCARECROW_LEVEL, swaps } from './acts';
 
 /**
  * A scarecrow is an empty sack filled with straw from a bale, driven onto a bronze spear, with a watermelon for a head (Jagex's manual, 1875,
- * 2 November 2006).
+ * 2 November 2006). The filling is recorded (OSRS 1846, t11508 to t11510).
  *
- * UNVERIFIED (MR-81): that nothing is said of it, nor learned by it. A film of one being made would settle it.
+ * UNVERIFIED (MR-81): that nothing is said of the spear and the melon, nor learned by any of it. A film of one being made would settle it.
  */
 const BALES = [298, 299, 300, 304, 8713, 8714, 8715, 8716].map(id => `rs:object/${id}`);
 const [EMPTY, FILLED, ON_SPEAR, WHOLE] = ['rs:empty_sack', 'rs:hay_sack', 'rs:hay_sack:6058', 'rs:scarecrow'];
+const FILLS_SACK = 832;
 const STEPS = [
     { from: FILLED, with: 'rs:bronze_spear', to: ON_SPEAR },
     { from: ON_SPEAR, with: 'rs:watermelon', to: WHOLE },
@@ -27,8 +28,10 @@ const isAble = (player: Player): boolean => {
 };
 
 const stuffs: itemOnObjectActionHandler = ({ player }) => {
-    if (isAble(player)) {
-        swaps(player, EMPTY, FILLED);
+    if (isAble(player) && swaps(player, EMPTY, FILLED)) {
+        player.playAnimation(FILLS_SACK);
+        player.playSound('rs:sound/sand_bucket', 1, 10);
+        player.sendMessage('You fill the sack with straw.');
     }
 };
 

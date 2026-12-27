@@ -22,12 +22,8 @@ import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
  */
 
 const CAULDRON = new Position(3085, 3258, 0);
-/** Where she stirs it from, whichever is nearest: the three tiles recorded. */
-const BY_THE_CAULDRON = [new Position(3086, 3259, 0), new Position(3086, 3258, 0), new Position(3085, 3259, 0)];
 /** aggie_dye_making, in the 435 cache. */
 const DYE_MAKING = 4352;
-/** Longer than she needs from anywhere in her house. */
-const WALK_TICKS = 8;
 const HUMAN_PICKPOCKET = 881;
 const PICK_SOUND = 'rs:sound/pick';
 const DYE_PRICE = 5;
@@ -83,33 +79,36 @@ const OTHER_COLOURS = `What other colours can you make?`;
 /** The ingredient as the player asks after it. */
 const gathered = (dye: Dye): string => (dye.colour === 'red' ? 'redberries' : dye.short);
 
+const isBeside = ({ x, y }: Position): boolean => Math.max(Math.abs(CAULDRON.x - x), Math.abs(CAULDRON.y - y)) <= 1;
+
+/** A tile nearer to the cauldron than this one, if the map has a way there: across, or else along the one side or the other. */
+const nearer = ({ position, pathfinding }: Npc): Position | undefined => {
+    const [dx, dy] = [Math.sign(CAULDRON.x - position.x), Math.sign(CAULDRON.y - position.y)];
+    return [
+        [dx, dy],
+        [dx, 0],
+        [0, dy],
+    ]
+        .filter(([x, y]) => x !== 0 || y !== 0)
+        .map(([x, y]) => new Position(position.x + x, position.y + y, position.level))
+        .find(tile => pathfinding.canMoveTo(position, tile));
+};
+
 /**
- * She goes up to her cauldron as the box opens, and stirs it: at once if she stands by it, else the tick after she is there
- * (OSRS recordings 90, t5341 to 5342, and 549, t3355 to 3357 and t3360).
+ * She is put beside her cauldron as the box opens, a tile a tick from wherever she strolls, and stirs it: at once if she stands by it, else the
+ * tick after she is there. Nobody is in her way: she comes to stand on the very tile of whoever asked her (OSRS 90 t5341 and 5346; 549 t3355,
+ * 3361 and 3371; 3198 t4214, 6708 and 6722).
  */
 const stirTheCauldron = async (npc: Npc): Promise<void> => {
-    const places = [...BY_THE_CAULDRON].sort((a, b) => npc.position.distanceBetween(a) - npc.position.distanceBetween(b));
-    const isThere = (): boolean => places.some(place => npc.position.equals(place));
-    if (!isThere()) {
+    if (!isBeside(npc.position)) {
         npc.haltRandomMovement();
         npc.face(null);
         npc.walkingQueue.clear();
-        npc.pathfinding.walkTo(places[0], { pathingSearchRadius: WALK_TICKS });
         try {
-            let inTheWay = false;
-            for (let tick = 0; tick < WALK_TICKS && !isThere(); tick++) {
-                const from = npc.position.copy();
+            for (let tile = nearer(npc); tile && !isBeside(npc.position); tile = nearer(npc)) {
+                npc.teleport(tile);
                 await npc.tickQueue.requestTicks({ ticks: 1 });
-                // Somebody stands where she would step, as whoever asked her may: she goes round them, to whichever side is free
-                inTheWay ||= npc.position.equals(from);
-                const step = places.map(place => npc.pathfinding.naiveStep(npc.position, place)).find(step => step !== null);
-                if (inTheWay && !isThere() && step) {
-                    npc.walkingQueue.clear();
-                    npc.walkingQueue.valid = true;
-                    npc.walkingQueue.add(step.x, step.y);
-                }
             }
-            await npc.tickQueue.requestTicks({ ticks: 1 });
         } catch {
             // She has left the world
             return;
@@ -117,11 +116,8 @@ const stirTheCauldron = async (npc: Npc): Promise<void> => {
             npc.resumeWandering();
         }
     }
-    // Somebody may stand on all her ways to it: its corner will do, and from further off there is nothing to stir
-    if (npc.position.withinInteractionDistance(CAULDRON, 1)) {
-        npc.face(CAULDRON, false);
-        npc.playAnimation(DYE_MAKING);
-    }
+    npc.face(CAULDRON, false);
+    npc.playAnimation(DYE_MAKING);
 };
 
 /** 2004scape's @aggie_red_dye and the like: the ingredients and the coins are checked first, then she makes it. */

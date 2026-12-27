@@ -57,7 +57,8 @@ const CHEST_CLOSE_SOUND = 'rs:sound/chest_close';
 const LOCKED_SOUND = 'rs:sound/locked';
 
 /** Where the ladder up from the hideout lands (377's 0_50_52_44_54), and its reach-up animation. */
-const LADDER_TOP = new Position(3244, 3382, 0);
+/** As recorded (OSRS 3218 t524); Lost City 377 has 3244,3382. */
+const LADDER_TOP = new Position(3243, 3383, 0);
 const CLIMB_UP_ANIMATION = 828;
 const CLIMB_TICKS = 1;
 

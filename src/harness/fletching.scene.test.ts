@@ -316,6 +316,14 @@ describe('fletching', () => {
         expect(count('rs:wooden_stock')).toBe(1);
         expect((await player.look(1)).chat.map(line => line.text)).toContain('You carefully cut the wood into a crossbow stock.');
 
+        self().removeFirstItem('rs:hammer');
+        await useOn('rs:wooden_stock', 'rs:bronze_limbs');
+        await time.advance(2);
+        expect((await player.look(1)).chat.map(line => line.text)).toContain("You'll need a hammer to do that.");
+        expect(count('rs:wooden_stock')).toBe(1);
+        self().giveItem('rs:hammer');
+        await time.advance(1);
+
         const animation = jest.spyOn(self(), 'playAnimation');
         const sound = jest.spyOn(self().outgoingPackets, 'playSound');
         try {
@@ -334,6 +342,7 @@ describe('fletching', () => {
 
         await useOn('rs:crossbow_string', 'rs:bronze_c_bow_u');
         expect(count('rs:bronze_crossbow')).toBe(1);
+        expect((await player.look(1)).chat.map(line => line.text)).toContain('You add a string to the crossbow.');
     });
 
     it('cuts opal tips with the opal-cutting animation and the chisel, and tips bronze bolts with barbs', async () => {
