@@ -156,14 +156,15 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',
+        // UNVERIFIED (CQ-113): nobody has heard it
+        'rs:nature_spirit',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
         'rs:the_golem',
         'rs:the_restless_ghost',
-        // UNVERIFIED (CQ-113, CQ-114): nobody has heard these two
-        'rs:nature_spirit',
+        // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],
     'rs:quest_complete_2': [
