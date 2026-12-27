@@ -207,13 +207,18 @@ describe('Spirits of the Elid', () => {
             await time.advance(2);
             journal.splice(0);
             await walker.useNpc('Target', 'Shoot', { quiet: 1 });
-            for (let tick = 0; tick < 200 && !stateOf(self()).rangingChannel; tick++) {
-                await time.advance(1);
+            // As the client hears it: the target falls in the NPCs' turn, before the player's own count goes on
+            const heard: Record<string, number> = {};
+            for (let tick = 0; tick < 200 && heard['You hear the whirr of machinery.'] === undefined; tick++) {
+                for (const { type, message, tick: at } of (await time.advance(1)).observations) {
+                    if (type === 'message.ReceiveChatboxMessage') {
+                        heard[String(message)] ??= at;
+                    }
+                }
             }
-            const down = first('line', 'You manage to shoot down the target.');
-            await time.advance(4);
-            expect(from(down, 'line', 'The water flows into the hole.')).toEqual([0]);
-            expect(from(down, 'line', 'You hear the whirr of machinery.')).toEqual([3]);
+            const down = heard['You manage to shoot down the target.'];
+            expect(heard['The water flows into the hole.'] - down).toBe(0);
+            expect(heard['You hear the whirr of machinery.'] - down).toBe(3);
             const target = scene.world.findNpcsByKey('rs:unnamed_3049', self().instance.instanceId).find(({ exists }) => exists)!;
             expect([target.position.x, target.position.y, target.skills.hitpoints.level]).toEqual([3379, 9556, 1]);
         },
@@ -288,6 +293,7 @@ describe('Spirits of the Elid', () => {
             expect(walker.count('rs:sole')).toBe(2);
             expect((await walker.talk('Genie')).join(' ')).toContain('You trade the sole for the statuette.');
             expect([walker.count('rs:sole'), walker.count(STATUETTE)]).toEqual([1, 1]);
+            await walker.use('Door', 'Open', { near: { x: 3371, y: 9312 } });
             await walker.use('Rope', 'Climb');
             expect(at()).toEqual([3375, 2904]);
         },
