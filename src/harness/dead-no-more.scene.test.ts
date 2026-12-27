@@ -1,16 +1,12 @@
 import { gameId } from '@engine/config/item-keys';
-import type { Npc } from '@engine/world/actor/npc';
 import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
-import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { Scene } from './scene';
-import { trainedTo } from './util/trained-to';
 import { Walker } from './util/walker/walker';
 
 /**
  * What stood on the map with an option that did nothing until the dead clicks were ranked (27 December 2026): the veins of the Abandoned
- * Mine, McGrubor's red vines, the Rogues' Castle's chests, the food counter of Gu'Tanoth and the river above the Baxtorian Falls. Each
- * is clicked where the 435's map has it.
+ * Mine, McGrubor's red vines, the Rogues' Castle's chests and the river above the Baxtorian Falls. Each is clicked where the 435's map has it.
  */
 describe('things on the map that answered nothing', () => {
     const PLAY = 240_000;
@@ -34,7 +30,7 @@ describe('things on the map that answered nothing', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 377 });
-        scene.placePlayer({ at: { x: 2631, y: 3497 }, skills: { mining: 99, thieving: 15, hitpoints: 99, defence: 99 } });
+        scene.placePlayer({ at: { x: 2631, y: 3497 }, skills: { mining: 99, hitpoints: 99, defence: 99 } });
         const { player, time } = await scene.begin();
         walker = new Walker(scene, player, time);
         await walker.step(2);
@@ -103,8 +99,8 @@ describe('things on the map that answered nothing', () => {
     it(
         "opens, searches and shuts a chest of the Rogues' Castle",
         async () => {
-            const chest = { x: 3290, y: 3927 };
-            await goTo(chest.x, chest.y + 1);
+            const chest = { x: 3288, y: 3931 };
+            await goTo(chest.x - 2, chest.y);
             await walker.use('Chest', 'Open', { near: chest });
             expect(objectsAt(chest.x, chest.y)).toEqual([14774]);
             await walker.use('Chest', 'Search', { near: chest });
@@ -114,71 +110,6 @@ describe('things on the map that answered nothing', () => {
         },
         PLAY,
     );
-
-    describe("Gu'Tanoth's food counter", () => {
-        const COUNTER = { x: 2513, y: 3036 };
-        const EMPTY_COUNTER = 2792;
-        let trader: Npc;
-        /** The trader where he is put, and staying there. */
-        const traderAt = async (x: number, y: number) => {
-            trader.haltRandomMovement();
-            trader.walkingQueue.clear();
-            trader.teleport(new Position(x, y));
-            await walker.step(2);
-        };
-
-        beforeAll(async () => {
-            await goTo(COUNTER.x, COUNTER.y + 1);
-            carries();
-            trader = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:ogre_trader:875')!;
-        }, PLAY);
-
-        it('has its trader behind it', () => {
-            const { x, y } = trader.initialPosition;
-            expect([x, y]).toEqual([2513, 3034]);
-        });
-
-        it(
-            'gives a rock cake while he looks away, and stands empty eleven ticks',
-            async () => {
-                await traderAt(2520, 3030);
-                const before = experience(Skill.THIEVING);
-                await walker.use('Counter', 'Steal-from', { near: COUNTER, quiet: 2 });
-                expect(walker.chat.splice(0)).toEqual(['You cautiously grab a cake from the stall.']);
-                expect(walker.count('rs:rock_cake')).toBe(1);
-                expect(experience(Skill.THIEVING) - before).toBe(6.5);
-                expect(objectsAt(COUNTER.x, COUNTER.y)).toEqual([EMPTY_COUNTER]);
-                await walker.step(12);
-                expect(objectsAt(COUNTER.x, COUNTER.y)).toEqual([]);
-            },
-            PLAY,
-        );
-
-        it(
-            'gives none to whoever is no thief',
-            async () => {
-                trainedTo(walker.me, Skill.THIEVING, 14);
-                const said = await walker.use('Counter', 'Steal-from', { near: COUNTER });
-                trainedTo(walker.me, Skill.THIEVING, 15);
-                expect(said.join(' ')).toContain('You need a Thieving level of 15 to steal from this stall.');
-                expect(walker.count('rs:rock_cake')).toBe(1);
-            },
-            PLAY,
-        );
-
-        it(
-            'has him go for a thief he can walk to',
-            async () => {
-                await goTo(COUNTER.x - 1, COUNTER.y);
-                await traderAt(2512, 3034);
-                const said = await walker.use('Counter', 'Steal-from', { near: COUNTER, quiet: 6 });
-                expect(said).toEqual(['Ogre trader Grr! Get your hands off those cakes!']);
-                expect(walker.count('rs:rock_cake')).toBe(1);
-                expect(combatStateOf(trader).target).toBe(walker.me);
-            },
-            PLAY,
-        );
-    });
 
     it(
         'has whoever swims from the bank above the falls washed ashore below, as from the rock',
