@@ -5,6 +5,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
+import { expectServerError } from './util/server-errors';
 import { SentToPlayer } from './util/sent';
 import { Walker } from './util/walker/walker';
 
@@ -148,26 +149,31 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             let faded = false;
             let chased = 0;
             let stepsBefore = 0;
+            // Clicked in the very turn he fades: the client goes up to where he was, and what he is by then cannot be struck. No flight to judge
+            let late = false;
+            expectServerError(/Invalid npc 1541 option 2/);
             for (let turn = 0; turn < 1500 && his() && !isDying(his()!); turn++) {
                 whole();
                 const ghost = his()!;
-                if (ghost.key !== DAYTH && !faded) {
+                if (ghost.key !== DAYTH && !faded && !late) {
                     fled++;
                 }
                 const wasFaded = faded;
                 faded = ghost.key !== DAYTH;
                 const steps = ticksOf(journal, 'step').length;
-                if (faded && wasFaded) {
+                if (faded && wasFaded && !late) {
                     // Whoever struck him lets go in the turn after his change, and takes no step until they click again (t5945 to 5947); a
                     // cart that throws them off the rails is none
                     chased += Number(walker.me.interaction.active || steps !== stepsBefore);
                 }
                 stepsBefore = steps;
+                let clicked = false;
                 if (!faded && !walker.me.interaction.active) {
                     // Up to him first: from across the room he may be out of the picture
                     await walker.go(ghost.position.x, ghost.position.y, 4);
                     const seen = await walker.seen('Treus Dayth', 'npc', { option: 'Attack' });
                     if (seen) {
+                        clicked = true;
                         await clickInView(player, time, seen.ref, 'Attack').catch(() => null);
                     }
                 }
@@ -176,6 +182,7 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
                     setHitpoints(ghost, 100);
                 }
                 await walker.step();
+                late = his()?.key !== DAYTH && (late || clicked);
             }
             expect(fled).toBeGreaterThanOrEqual(3);
             expect(chased).toBe(0);
