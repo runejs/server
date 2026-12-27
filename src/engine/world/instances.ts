@@ -295,7 +295,7 @@ export class WorldInstance {
      */
     public worldItemAdded(worldItem: WorldItem, excludePlayer?: Player): void {
         this.playersSyncedWith(worldItem.position).forEach(player => {
-            if (excludePlayer && excludePlayer.equals(player)) {
+            if (excludePlayer && excludePlayer.isSamePerson(player)) {
                 return;
             }
 
@@ -310,7 +310,7 @@ export class WorldInstance {
      */
     public worldItemRemoved(worldItem: WorldItem): void {
         this.playersSyncedWith(worldItem.position)
-            .filter(player => !worldItem.owner || worldItem.owner.equals(player))
+            .filter(player => !worldItem.owner || worldItem.owner.isSamePerson(player))
             .forEach(player => player.outgoingPackets.removeWorldItem(worldItem, worldItem.position));
     }
 

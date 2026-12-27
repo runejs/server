@@ -98,12 +98,12 @@ export const climbsDownTree = ({ player, object }: ObjectInteractionAction): Pro
 const LIES_FOR = 500;
 const FIRST_PILLAR = new Position(2485, 3467, 2);
 
-/** Whether the player's own twigs lie on the four as they spell it. */
+/** Whether the player's own twigs lie on the four as they spell it, though they have logged in again since. */
 const spellsTuzo = (player: Player): boolean =>
     TWIGS.every((twig, place) => {
         const at = new Position(FIRST_PILLAR.x + place, FIRST_PILLAR.y, FIRST_PILLAR.level);
         const { worldItems } = player.instance.getTileModifications(at).mods;
-        return worldItems.some(({ itemId, owner }) => itemId === gameId(twig) && owner === player);
+        return worldItems.some(({ itemId, owner }) => itemId === gameId(twig) && owner?.isSamePerson(player));
     });
 
 export const putsOnPillar = async ({ player, object, item }: ItemOnObjectAction): Promise<void> => {
