@@ -22,13 +22,13 @@ const MOST_PRODS = 500;
 const WAITS_FOR = 45;
 const keyOf = ([x, y]: Tile): string => `${x},${y}`;
 
-/** Whether a sheep can go from a tile to the next, asked of the map once each. */
+/** Whether a sheep can go from a tile to the next, asked of the ground once each: whoever stands there just now is gone when it comes to it. */
 const stepsOf = (sheep: Npc): ((from: Tile, to: Tile) => boolean) => {
     const { level } = sheep.position;
     const known = new Map<string, boolean>();
     return (from, to) => {
         const key = `${keyOf(from)}>${keyOf(to)}`;
-        const can = known.get(key) ?? sheep.pathfinding.canStep(new Position(...from, level), new Position(...to, level));
+        const can = known.get(key) ?? sheep.pathfinding.groundLets(new Position(...from, level), new Position(...to, level));
         known.set(key, can);
         return can;
     };

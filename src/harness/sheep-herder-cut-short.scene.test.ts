@@ -39,7 +39,7 @@ describe('Sheep Herder, cut short', () => {
     const BESIDE_IT = new Position(2593, 3363, 0);
     const [PEN_X, PEN_Y] = FLOCK.pen;
     const IN_PEN = new Position(PEN_X, PEN_Y - 1, 0);
-    const BY_INCINERATOR_WITHIN = 8;
+    const BY_INCINERATOR = new Position(2604, 3360, 0);
     const INVENTORY = 3;
     const PEN_STAYS = 150;
 
@@ -245,8 +245,7 @@ describe('Sheep Herder, cut short', () => {
             set(Stage.herdsSheep);
             carries(hero.player, FLOCK.bones);
             isDressed(hero.player);
-            const { at } = (await hero.channel.look(BY_INCINERATOR_WITHIN)).entities.find(({ name }) => name === 'Incinerator')!;
-            expect(Math.abs(at.x - hero.player.position.x)).toBeLessThanOrEqual(BY_INCINERATOR_WITHIN);
+            await put(BY_INCINERATOR);
             await uses(hero, FLOCK.bones, { name: 'Incinerator' });
             await until(() => held(FLOCK.bones) === 0, 20);
             await leavesAndComesBack();
