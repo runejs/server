@@ -64,7 +64,7 @@ export const SPIRITS_OF_THE_ELID_JOURNAL: QuestJournalHandler = {
         learnedWhy,
         learnedWhere,
         metTheGenie,
-        `I should find the ${red('genie')} the ${red('sole')} of the mayor of Nardah.`,
+        `I should bring the ${red('genie')} the ${red('sole')} of the mayor of Nardah.`,
     ),
     [Stage.hasStatuette]: (player: Player) =>
         journal(

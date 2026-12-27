@@ -89,7 +89,9 @@
             "Now I can continue my search for the crystals.",
             "The lower levels of the mine were too dark to navigate.",
             "I had to use a glowing fungus from the upper levels to Light the way.",
-            "I used this key to reach the legendary crystals, from which I cut a salve shard to aid in fighting the undead."
+            "I used this key to reach the legendary crystals, from which I cut a salve shard to aid in fighting the undead.",
+            "I met a fanatic Saradominist just outside the Morytanian mines. He told me that the mines had been sealed, but contained within them crystals of a great power over evil.",
+            "I managed to get into the mines via a thin tunnel high up in the mountains."
         ]
     },
     "hazeel-cult": {
@@ -116,7 +118,8 @@
             "Alomone told me to find a spell scroll that is hidden somewhere within the Carnillean household",
             "I found the scroll needed to revive Hazeel in a secret compartment upstairs at the Carnillean Mansion.",
             "I should take the scroll to Alomone so they can perform the ceremony to revive Hazeel and get my reward.",
-            "I gave Alomone the scroll from the Carnillean Mansion and helped perform the revivification of Hazeel. I was rewarded for all of my help in returning Hazeel to his followers."
+            "I gave Alomone the scroll from the Carnillean Mansion and helped perform the revivification of Hazeel. I was rewarded for all of my help in returning Hazeel to his followers.",
+            "Having decided to assist the cult in their mission to revive Hazeel, I tried to poison the Carnilleans but instead only managed to kill their pet dog."
         ]
     },
     "imp-catcher": {
@@ -434,6 +437,12 @@
             "I met a genie down the crevice. He told me that he had the statuette which he would give it to me exchange for the sole of Awusah!",
             "I have cut the soles from Awusah's shoes. Fortunately the genie wanted Awusah's soles and not Awusah's soul. We have completed the trade.",
             "I have returned the statuette to the shrine of Elidinis. The curse is lifted and the town has its water supply back."
+        ]
+    },
+    "nature-spirit": {
+        "RuneScape": [
+            "Drezel, a priest of Saradomin, asked me to look for the druid Filliman Tarlock in the swamps of Mort Myre. However Filliman had been slain and appeared as a ghost. After persuading Filliman that he was in fact dead I helped him to make a transformation into a Nature Spirit.",
+            "In return for this help Filliman blessed a silver sickle and showed me how to defeat the ghasts of Mort Myre."
         ]
     }
 }

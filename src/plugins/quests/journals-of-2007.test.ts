@@ -4,7 +4,7 @@ import * as transcribed from './journals-of-2007.json';
 
 /**
  * Our journals held against both games' of today. RuneScape and Old School parted from the game of August 2007, and their wikis have the pages of
- * 34 and 13 of our quests (Transcript:<quest>/Journal). The json has every line of theirs that stands in ours, letter for letter: 235 and 73. What
+ * 34 and 13 of our quests (Transcript:<quest>/Journal). The json has every line of theirs that stands in ours, letter for letter: 240 and 73. What
  * is not in it they have in other words, for a quest rewritten since or a page only one of them has: plans/server/review/journals-of-2007.md.
  */
 jest.mock('@server/game/game-server', () => ({ serverConfig: {} }));

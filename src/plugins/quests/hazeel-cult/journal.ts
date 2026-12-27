@@ -4,7 +4,8 @@ import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text
 import { MARK, Stage, isForHazeel, owns } from './stages';
 
 /**
- * Lost City 377's hazeelcult_journal.rs2, from pictures, Old School before 2023 and RuneScape 3.
+ * Lost City 377's hazeelcult_journal.rs2, from pictures, Old School before 2023 and RuneScape 3; and from Alomone's talk on that the poison only
+ * killed the dog, which RuneScape's page has and Lost City's does not (JN-3).
  *
  * UNVERIFIED (CQ-118): every page: none of 2006 is known. A picture of each would settle it.
  */
@@ -23,6 +24,9 @@ const notBelieved = done(
 
 const poisoned = done(
     'Having decided to assist the cult in their mission\nto revive Hazeel, I have poisoned some food to\ntry and poison the Carnilleans.',
+);
+const killedTheDog = done(
+    'Having decided to assist the cult in their mission to revive Hazeel, I tried to poison the Carnilleans but instead only managed to kill their pet dog.',
 );
 const hasFailed = done('I spoke to Clivet and he told me that I had failed, but he\ngave me an amulet anyway.');
 const tookRafts = done('Then I managed to take the sewer rafts to the cult hideout.');
@@ -62,7 +66,7 @@ export const CULT_JOURNAL: QuestJournalHandler = {
         isForHazeel(player)
             ? journal(
                   met,
-                  poisoned,
+                  killedTheDog,
                   hasFailed,
                   tookRafts,
                   `${red('Alomone')} told me to find a ${red('spell scroll')} that is hidden\nsomewhere within the ${red('Carnillean household')}`,
@@ -72,7 +76,7 @@ export const CULT_JOURNAL: QuestJournalHandler = {
         isForHazeel(player)
             ? journal(
                   met,
-                  poisoned,
+                  killedTheDog,
                   hasFailed,
                   tookRafts,
                   foundScroll,
@@ -89,7 +93,7 @@ export const CULT_JOURNAL: QuestJournalHandler = {
         isForHazeel(player)
             ? journal(
                   met,
-                  poisoned,
+                  killedTheDog,
                   hasFailed,
                   tookRafts,
                   foundScroll,
