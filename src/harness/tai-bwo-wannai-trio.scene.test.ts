@@ -363,6 +363,8 @@ describe('Tai Bwo Wannai Trio', () => {
             expect(pictures.map(tick => tick - pictures[0])).toEqual([0, 4, 8, 12, 16, 20]);
             expect(camera.active).toBe(false);
             expect(Math.abs(walker.at.x - TAMAYU.x)).toBeLessThan(12);
+            // Turned to him once after the hunt, not kept looking at him
+            expect(walker.me.metadata.faceActor).toBeUndefined();
 
             gives('rs:agility_potion_4');
             expect((await walker.useOn('rs:agility_potion_4', 'Tamayu', 'npc', { quiet: 6 })).join(' ')).toContain(
