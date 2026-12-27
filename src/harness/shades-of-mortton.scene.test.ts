@@ -25,7 +25,18 @@ describe("Shades of Mort'ton", () => {
     const ULSQUIRE = /ulsquire/i;
     const TEMPLE = { x: 3506, y: 3312 };
     const Seq = { hands: 832, mixes: 363, lights: 733 };
-    const Sound = { grind: 2608, pours: 1772, brick: 1768, logs: 1771, pick: 2581, lit: 2596, puff: 1930, locked: 2402, doors: 71 };
+    const Sound = {
+        grind: 2608,
+        pours: 1772,
+        liquid: 2401,
+        brick: 1768,
+        logs: 1771,
+        pick: 2581,
+        lit: 2596,
+        puff: 1930,
+        locked: 2402,
+        doors: 71,
+    };
     const COMPLETE_JINGLE = 154;
     const ALTAR_AT = { x: 3506, y: 3316 };
     const PYRE = { x: 3507, y: 3276 };
@@ -363,6 +374,39 @@ describe("Shades of Mort'ton", () => {
             await walker.go(3493, 9725, 1);
             await walker.use('Solid bronze door', 'Open', { near: { x: 3493, y: 9726 } });
             expect(walker.at).toEqual({ x: 3485, y: 3322, level: 0 });
+        },
+        PLAY,
+    );
+
+    it(
+        'pours two serums together, and cures a villager for fifty ticks',
+        async () => {
+            const { inventory } = walker.me;
+            inventory.clear();
+            gives('rs:serum_207_2', 'rs:serum_207_3');
+            await walker.step();
+            journal.splice(0);
+            // OSRS 1846, t7391, but for its "four": the films of the time have the figure
+            await walker.combine('rs:serum_207_2', 'rs:serum_207_3');
+            const [poured] = heard('You have combined the liquid into 4 doses.');
+            expect(ticksOf(journal, 'sound', Sound.liquid)).toEqual([poured]);
+            expect([walker.count('rs:serum_207_4'), walker.count('rs:serum_207_1')]).toEqual([1, 1]);
+
+            const AFFLICTED = 'rs:afflicted';
+            const HERSELF = 'rs:mort_ton_local';
+            const villager = scene.world.findNpcsByKey(AFFLICTED).find(npc => npc.exists)!;
+            await walker.go(villager.position.x, villager.position.y, 2);
+            journal.splice(0);
+            const thanked = said(await walker.useOn('rs:serum_207_4', villager.id, 'npc'));
+            expect(thanked).toContain('Oh... thank you, you used the serum on me. Here have something for your trouble.');
+            expect(thanked).toContain('The local gives you');
+            const [cured] = ticksOf(journal, 'sound', Sound.pours);
+            expect(walker.count('rs:serum_207_3')).toBe(1);
+            const one = scene.world.findNpcsByKey(HERSELF).filter(npc => npc.exists);
+            expect(one).toHaveLength(1);
+            await waitsUntil(() => (one[0].key as string) === AFFLICTED, 60);
+            expect(now() - cured).toBeGreaterThanOrEqual(50);
+            expect(now() - cured).toBeLessThanOrEqual(52);
         },
         PLAY,
     );

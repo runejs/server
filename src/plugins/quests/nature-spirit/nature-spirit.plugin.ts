@@ -42,12 +42,17 @@ export default {
             journalHandler: SPIRIT_JOURNAL,
             varps: spiritVarps,
             onComplete: {
-                /** Word for word salmoneus.net's picture, kept 5 February 2007. */
+                /**
+                 * Word for word salmoneus.net's picture, kept 5 February 2007.
+                 *
+                 * UNVERIFIED (CQ-113): its jingle, the first of the three that quests have: no recording or film with sound has this one's end.
+                 */
                 questCompleteWidget: {
                     title: 'You have completed the Nature Spirit Quest!',
                     rewardText: ['3000 Crafting XP', '2000 Hitpoints XP', '2000 Defence XP'],
                     itemId: gameId(BLESSED_SICKLE),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
                     player.skills.addExp('crafting', 3000);
@@ -61,8 +66,8 @@ export default {
         { type: 'npc_interaction', npcs: 'rs:ulizius', options: 'talk-to', walkTo: true, handler: talkToUlizius },
         { type: 'npc_interaction', npcs: [FILLIMAN, NATURE_SPIRIT], options: 'talk-to', walkTo: true, handler: talkToEither },
         { type: 'item_on_npc', npcs: FILLIMAN, walkTo: true, handler: showsHim },
-        { type: 'object_interaction', objectIds: object(3517), options: 'look-at', walkTo: true, handler: looksAtTree },
-        { type: 'object_interaction', objectIds: object(3517), options: 'search', walkTo: true, handler: searchesTree },
+        { type: 'object_interaction', objectIds: 'rs:object/3517', options: 'look-at', walkTo: true, handler: looksAtTree },
+        { type: 'object_interaction', objectIds: 'rs:object/3517', options: 'search', walkTo: true, handler: searchesTree },
         { ...inPack, itemIds: JOURNAL, options: 'read', handler: readsJournal },
         {
             type: 'object_interaction',

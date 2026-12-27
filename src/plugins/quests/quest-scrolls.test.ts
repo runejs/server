@@ -159,6 +159,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shadow_of_the_storm',
         'rs:the_golem',
         'rs:the_restless_ghost',
+        // UNVERIFIED (CQ-113): nobody has heard it
+        'rs:nature_spirit',
     ],
     'rs:quest_complete_2': [
         'rs:goblin_diplomacy',
