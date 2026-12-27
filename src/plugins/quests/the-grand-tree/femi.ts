@@ -128,7 +128,8 @@ const FARE = 1000;
 const sneaksIn = async (player: Player): Promise<void> => {
     await onObstacle(player, async () => {
         await Promise.all([walkUpTo(player, BEHIND_CART), pDelay(4)]);
-        player.face(new Position(BEHIND_CART.x + 1, BEHIND_CART.y, 0));
+        // UNVERIFIED (CQ-119): Lost City turns them east, away from the cart, as nowhere else in the script
+        player.face(CART.at.copy());
         player.playAnimation(CLIMBS);
         await tick();
         player.teleport(INSIDE.copy());
