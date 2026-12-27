@@ -8,8 +8,8 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
-import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { untilUnfought } from '@plugins/combat/core/unfought';
 import { takeOne } from '@plugins/items/take-one';
 import { Mood } from '@plugins/quests/mesanim';
 import { QUEST_ID as SKIPPYS_TALE } from '@plugins/quests/skippy-and-the-mogres/stages';
@@ -43,11 +43,6 @@ const THROW_RANGE = 10;
 const TOO_CLOSE = 2;
 const BLAST_TICKS = 3;
 const CLIMB_OUT_TICKS = 2;
-/**
- * How often a mogre looks whether it still has someone to fight: the two that left did so 130 and 390 ticks after they
- * came, long after they had lost the player.
- */
-const LOOK_TICKS = 130;
 /** All seven recorded (OSRS 3299). */
 const SHOUTS = [
     'Da boom-boom kill all da fishies!',
@@ -67,9 +62,7 @@ const chebyshev = (a: Position, b: Position): number => Math.max(Math.abs(a.x - 
 /** Back into the water once there is nobody left to fight, and its player told so the tick after. */
 const diveBack = async (mogre: Npc, player: Player): Promise<void> => {
     try {
-        do {
-            await mogre.tickQueue.requestTicks({ ticks: LOOK_TICKS, type: QueueType.SOFT });
-        } while (combatStateOf(mogre).target !== null || isDying(mogre));
+        await untilUnfought(mogre);
         mogre.despawn();
         await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT });
         player.sendMessage('Splash! The Mogre dives back into the water to search for fish.');

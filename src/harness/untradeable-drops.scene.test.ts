@@ -80,6 +80,12 @@ describe('a Holy Grail dropped beside another player', () => {
         expect(grailOwnerAfterReveal).toBe(scene.username);
     });
 
+    it('is still there for them when they have logged in again', async () => {
+        await scene.relog(time);
+        await time.advanceAll(2);
+        expect(await groundIds(a)).toContain(HOLY_GRAIL);
+    });
+
     it('can be picked up again by the one who dropped it', async () => {
         const grail = (await a.look(2)).groundItems.find(item => item.id === HOLY_GRAIL)!;
         await a.click(grail.ref, 'Take');

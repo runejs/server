@@ -55,6 +55,7 @@ const innkeeper: DialogueTree = [
                 `Yes, that is normally the case. But here in Port Phasmatys, we of this town once chose freely to become ghosts!`,
             ],
             player => [Mood.shock, `Why on earth would you do such a thing?`],
+            // UNVERIFIED (RW-1): "of Gielinor" is Old School's; RuneScape's transcript ends at "the eastern lands." A film of 2006 or 2007 would settle it
             npc => [
                 Mood.neutral,
                 `It is a long story. Many years ago, this was a thriving port, a trading centre to the eastern lands of Gielinor. We became rich on the profits made from the traders that came across the eastern seas.`,

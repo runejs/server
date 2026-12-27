@@ -1,10 +1,17 @@
+import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
 import { journalEntryFor } from '@engine/world/actor/player/quest';
-import { atDigSpot, digOutcome } from './dig';
+import { Position } from '@engine/world/position';
+import { atDigSpot, digOutcome, digWithSpade } from './dig';
 import { MESSAGE } from './hectors-chest';
 import { PIRATES_TREASURE_JOURNAL, fetchRumJournal, keyJournal } from './journal';
 import { paidFor } from './luthas';
 import { crateContents, rumIntoCrate } from './plantation';
 import { CrateRum, Employer, Stage } from './stages';
+
+jest.mock('@engine/world', () => ({ activeWorld: { spawnNpc: jest.fn(), findPlayer: () => undefined } }));
+jest.mock('@plugins/combat/core/turn-on', () => ({ turnOn: jest.fn() }));
 
 /** The journal's text without its line breaks. */
 const unbroken = (text: string): string => text.replace(/\n/g, ' ');
@@ -65,6 +72,31 @@ describe("Pirate's Treasure", () => {
         expect(digOutcome(Stage.readNote, false, false)).toBe('gardenerComes');
         expect(digOutcome(Stage.readNote, true, true)).toBe('beingAttacked');
         expect(digOutcome(Stage.readNote, true, false)).toBe('treasure');
+    });
+
+    it('has the second of two digs that come together find the gardener on his way, and no treasure', async () => {
+        const quest = { progress: Stage.readNote, complete: false, metadata: {} };
+        const told: string[] = [];
+        const player = {
+            position: new Position(2999, 3383, 0),
+            getQuest: () => quest,
+            setQuestProgress: jest.fn(),
+            playAnimation: jest.fn(),
+            playSound: jest.fn(),
+            sendMessage: (line: string) => told.push(line),
+            outgoingPackets: { showNpcHintIcon: jest.fn(), hideHintIcon: jest.fn() },
+            delayManager: { scriptDelay: async () => undefined },
+        } as unknown as Player;
+        const gardener = { exists: false, say: jest.fn() } as unknown as Npc;
+        let comes: (npc: Npc) => void = () => undefined;
+        const spawn = activeWorld.spawnNpc as jest.Mock;
+        spawn.mockReturnValue(new Promise(resolve => (comes = resolve)));
+        const digs = [digWithSpade({ player } as never), digWithSpade({ player } as never)];
+        comes(gardener);
+        await Promise.all(digs);
+        expect(spawn).toHaveBeenCalledTimes(1);
+        expect(told).toEqual(["I can't dig up anything with him attacking me!"]);
+        expect(player.setQuestProgress).not.toHaveBeenCalled();
     });
 
     it("puts the message on the scroll's fourth and fifth lines", () => {

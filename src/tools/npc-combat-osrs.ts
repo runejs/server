@@ -207,6 +207,9 @@ interface CapturedAttack {
     miss_sound?: number;
     // How far around the NPC everyone hears the attack, where that is recorded, in place of the target alone
     sound_radius?: number;
+    // The nearest it is made from, and a magic attack that strikes as a blow does (see the combat config)
+    min_range?: number;
+    as_a_blow?: boolean;
 }
 
 interface CapturedNpc {
@@ -586,8 +589,7 @@ const CAPTURED: Record<string, CapturedNpc> = {
             },
         ],
     },
-    // The crystal bow in their hands, by the cache's graphics for it. UNVERIFIED (CB-22): its flight is another bow's. A
-    // recording of one shooting would settle it
+    // The crystal bow in their hands, by the cache's graphics for it, at an ordinary bow's flight (cap2969)
     'elf warrior': {
         attacks: [
             {
@@ -637,8 +639,10 @@ const CAPTURED: Record<string, CapturedNpc> = {
         ignores_tolerance: true,
         attacks: [melee('crush', 2733), { style: 'magic', attack_type: 'magic', animation: 2733, attack_range: 8, weight: 0 }],
     },
-    // tzhaar_mej5 and mej7 (8 casts): 46+10 per tile. How often the staff strikes instead is not recorded
-    // UNVERIFIED (CB-17): as often as the spell. Recordings of a city Mej fought hand to hand would settle it
+    // tzhaar_mej5 and mej7 (8 casts): 46+10 per tile. Beside a player he throws nothing: he breathes tzhaar_firebreath_attack, which burns
+    // in the same tick, blocked and shown as a blow (cap558, five of five)
+    // UNVERIFIED (CB-17): the breath as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for
+    // 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both
     'tzhaar-mej': {
         attacks: [
             {
@@ -646,11 +650,32 @@ const CAPTURED: Record<string, CapturedNpc> = {
                 attack_type: 'magic',
                 animation: 2613,
                 attack_range: 8,
+                min_range: 2,
                 projectile: {
                     travel: 440,
                     profile: { start_height: 43, end_height: 31, delay: 51, slope: 16, length: -5, offset: 64, step: 10 },
                 },
                 miss_sound: 227,
+            },
+            {
+                style: 'magic',
+                attack_type: 'magic',
+                animation: 2613,
+                attack_range: 1,
+                as_a_blow: true,
+                projectile: {
+                    launch: 439,
+                    profile: {
+                        start_height: 43,
+                        end_height: 31,
+                        delay: 51,
+                        slope: 16,
+                        length: -5,
+                        offset: 64,
+                        step: 10,
+                        launch_height: 160,
+                    },
+                },
             },
             { ...melee('crush', 2612), sound: 262 },
         ],

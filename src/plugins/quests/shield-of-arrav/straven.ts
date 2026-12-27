@@ -200,7 +200,8 @@ export const talkToStraven: npcInteractionActionHandler = async ({ player, npc }
 export const reportOnStraven: itemOnNpcActionHandler = async ({ player, npc }) => {
     const { phoenix } = gangsOf(player);
     if (phoenix === Phoenix.spokenStraven) {
-        await talkWithStraven(player, npc, mission(player));
+        // 377 asks nothing of a Black Arm here, though its talk and its door turn them away
+        await talkWithStraven(player, npc, isBlackArm(player) ? blackArmDog : mission(player));
     } else if (phoenix >= Phoenix.joined) {
         await talkWithStraven(player, npc, [
             straven => [Mood.quiz, `You've already given me that intelligence report! Why are you offering me another copy of it?`],

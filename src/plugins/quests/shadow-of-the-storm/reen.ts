@@ -1,6 +1,6 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { type DialogueTree, execute, leadTo, titled } from '@engine/world/actor/dialogue';
+import { type DialogueTree, execute, leadTo } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
@@ -103,15 +103,19 @@ const firstTalk = (player: Player): DialogueTree => {
     return hasCraft(player) ? looksForThem(player) : lacksCraft(player);
 };
 
+/**
+ * UNVERIFIED (CQ-110 p): the two answers are the player's own next lines, as in the quests whose start is on film: The Restless Ghost (12 December
+ * 2006) and Black Knights' Fortress (2007). OSRS asks "Start the Shadow of the Storm quest?" here (572 t604, 3333), as it does before every quest
+ * since some later year. A film of 2006 or 2007 of the start would settle it.
+ */
 const looksForThem = (player: Player, whom = him(player)): DialogueTree => [
     reen => [Mood.confused, `Excuse me, I'm looking for ${player.displayName}. I have an urgent job for ${whom}.`],
-    options =>
-        titled('Start the Shadow of the Storm quest?', [
-            `Yes.`,
-            [leadTo(theJob)],
-            `No.`,
-            [player => [Mood.neutral, `I'll let you know if I see ${whom}.`]],
-        ]),
+    options => [
+        `That's me!`,
+        [leadTo(theJob)],
+        `I'll let you know if I see ${whom}.`,
+        [player => [Mood.neutral, `I'll let you know if I see ${whom}.`]],
+    ],
 ];
 
 /** UNVERIFIED (CQ-110 a): that he has it again and again, at every stage before the demon is dead, and for the black one too. */

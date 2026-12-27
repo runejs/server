@@ -1806,6 +1806,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -1816,6 +1817,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -1829,6 +1831,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -1980,6 +2004,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -1990,6 +2015,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2003,6 +2029,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2154,6 +2202,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2164,6 +2213,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2177,6 +2227,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2240,6 +2312,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2250,6 +2323,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2263,6 +2337,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2326,6 +2422,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2336,6 +2433,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2349,6 +2447,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2500,6 +2620,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2510,6 +2631,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2523,6 +2645,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -2586,6 +2730,7 @@
             "defend": 2606,
             "death": 2608
         },
+        "___unverified": "UNVERIFIED (CB-17): his fire beside a player as often as the staff (5 to 10 in cap558, a League world), and as strong as the thrown fire (it burnt for 4 and 5). Longer recordings of a city Mej fought hand to hand would settle both",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -2596,6 +2741,7 @@
                     "attack_type": "magic",
                     "animation": 2613,
                     "attack_range": 8,
+                    "min_range": 2,
                     "projectile": {
                         "travel": 440,
                         "profile": {
@@ -2609,6 +2755,28 @@
                         }
                     },
                     "miss_sound": 227,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 2613,
+                    "attack_range": 1,
+                    "as_a_blow": true,
+                    "projectile": {
+                        "launch": 439,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 160
+                        }
+                    },
                     "weight": 1,
                     "max_hit": 13
                 },
@@ -23981,7 +24149,10 @@
             "magic": 50,
             "ranged": 50
         },
-        "animations": {},
+        "animations": {
+            "defend": 2869,
+            "death": 2866
+        },
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
@@ -24032,7 +24203,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 10
+            "aggression_radius": 10,
+            "sounds": {
+                "defend": 900,
+                "death": 899
+            }
         },
         "drop_table": [
             {
@@ -24041,7 +24216,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-29): its block, its fall and their sounds are Jagex's by name (dagannoth_water_creature_defend and _death, water_creature_hit and _death); nobody is recorded killing one, but what heals TzKal-Zuk falls with both (OSRS 3299, four times). A film or a recording of one killed would settle it"
     },
     "rs:suspicious_water:2893": {
         "cache": {
@@ -24090,7 +24266,10 @@
             "magic": 50,
             "ranged": 50
         },
-        "animations": {},
+        "animations": {
+            "defend": 2869,
+            "death": 2866
+        },
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
@@ -24141,7 +24320,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 10
+            "aggression_radius": 10,
+            "sounds": {
+                "defend": 900,
+                "death": 899
+            }
         },
         "drop_table": [
             {
@@ -24150,7 +24333,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-29): its block, its fall and their sounds are Jagex's by name (dagannoth_water_creature_defend and _death, water_creature_hit and _death); nobody is recorded killing one, but what heals TzKal-Zuk falls with both (OSRS 3299, four times). A film or a recording of one killed would settle it"
     },
     "rs:suspicious_water:2895": {
         "cache": {
@@ -24199,7 +24383,10 @@
             "magic": 50,
             "ranged": 50
         },
-        "animations": {},
+        "animations": {
+            "defend": 2869,
+            "death": 2866
+        },
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
@@ -24250,7 +24437,11 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 10
+            "aggression_radius": 10,
+            "sounds": {
+                "defend": 900,
+                "death": 899
+            }
         },
         "drop_table": [
             {
@@ -24259,7 +24450,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Spinolyp\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-29): its block, its fall and their sounds are Jagex's by name (dagannoth_water_creature_defend and _death, water_creature_hit and _death); nobody is recorded killing one, but what heals TzKal-Zuk falls with both (OSRS 3299, four times). A film or a recording of one killed would settle it"
     },
     "rs:unnamed_2897": {
         "cache": {

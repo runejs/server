@@ -40,6 +40,14 @@ const SCROLLS: { [questId: string]: string[] } = {
         '2,175 Thieving XP',
     ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
+    // Kept 4 February 2007
+    'rs:the_grand_tree': [
+        'You have completed the Grand Tree Quest!',
+        '5 Quest Points',
+        '7900 Agility XP',
+        '18,400 Attack XP',
+        '2150 Magic XP',
+    ],
     // Not among those looked at: Old School's of May and June 2013, by the OSRS wiki's pictures
     'rs:gertrudes_cat': [
         "You have completed the Gertrude's Cat Quest!",
@@ -143,6 +151,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
     'rs:the_golem': 260,
+    'rs:the_grand_tree': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
@@ -211,6 +220,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-117): nobody has heard it
         'rs:temple_of_ikov',
         'rs:the_golem',
+        // UNVERIFIED (CQ-119): nobody has heard it
+        'rs:the_grand_tree',
         'rs:the_restless_ghost',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',

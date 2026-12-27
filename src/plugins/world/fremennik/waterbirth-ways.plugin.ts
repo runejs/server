@@ -1,9 +1,13 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { darken, lighten } from '@engine/interface/fade';
 import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
+import { activeWorld } from '@engine/world';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
+import { Glide, onObstacle } from '@plugins/skills/agility/obstacles';
 import { LADDERS, type Tile } from './waterbirth-ladders';
 
 /**
@@ -24,7 +28,9 @@ const LADDER_ROOM: Tile = [2545, 10143, 0];
 // UNVERIFIED (CW-73): 2009scape's tile. A recording or a film of the iron ladder climbed up would settle it.
 const MOUNTAIN_TOP: Tile = [2544, 3741, 0];
 const FIRST_FLOOR: Tile = [1799, 4406, 3];
-const LIGHTHOUSE_CELLAR: Tile = [2510, 10019, 0];
+/** In the water under the lighthouse, and its shore four tiles east. */
+const LIGHTHOUSE_WATER: Tile = [2506, 10018, 0];
+const LIGHTHOUSE_SHORE: Tile = [2510, 10018, 0];
 const HORROR_FROM_THE_DEEP = 'rs:horror_from_the_deep';
 
 const setDown = (player: Player, [x, y, level]: Tile): void => {
@@ -84,18 +90,49 @@ const askWhichWay: objectInteractionActionHandler = async ({ player }) => {
     }
 };
 
+/** human_swim_ready and human_swim, and pool_plop. */
+const SWIMS = scriptedStance(773, 772);
+const PLOP_SOUND = 'rs:sound/pool_plop';
+/** A stroke's forced movement, in client cycles, as recorded: the client draws the swimmer towards the tile they left till the first. */
+const STROKE = { from: 58, to: 60 };
+
 /**
  * The ladder at the far end: "you will find you swim a little and end up in the Lighthouse dungeon" (Jagex's article 2595). There is
- * no way back, and the cellar's own ladders wait for Horror from the Deep, so nobody is let into it without the quest.
+ * no way back, and the cellar's own ladders wait for Horror from the Deep, so nobody is let into it without the quest. Recorded in OSRS
+ * (1851 t20144 to t20150): it goes dark, a tick later the player is in the water and it lightens, two ticks after that comes the first of
+ * four strokes east, a tick each, and with the last they stand.
  */
-// UNVERIFIED (CW-75): that the quest is asked for, and the line, both 2009scape's. A film of 2006 of one climbing it without would
-// settle it.
-const toTheLighthouse: objectInteractionActionHandler = ({ player }) => {
+// UNVERIFIED (CW-75): that the quest is asked for, and the line, both 2009scape's; and of the swim the dark, the sound and the pace, which
+// are Old School's alone. A film of 2006 of one climbing it, with the quest and without, would settle them.
+const toTheLighthouse: objectInteractionActionHandler = async ({ player }) => {
     if (!questStageReached(questProgressOf(player, HORROR_FROM_THE_DEEP), 'complete')) {
         player.sendMessage('You need to have completed Horror from the Deep in order to do this.');
         return;
     }
-    setDown(player, LIGHTHOUSE_CELLAR);
+    await onObstacle(player, async () => {
+        void darken(player);
+        await activeWorld.ticks(1);
+        if (!activeWorld.playerOnline(player)) {
+            return;
+        }
+        setDown(player, LIGHTHOUSE_WATER);
+        // Whoever leaves the world in the water is found on the shore
+        const comesOut = player.onLogout(() => setDown(player, LIGHTHOUSE_SHORE));
+        player.overrideStance(SWIMS);
+        player.playSound(PLOP_SOUND);
+        void lighten(player);
+        await activeWorld.ticks(1);
+        const [shore, y, level] = LIGHTHOUSE_SHORE;
+        for (let x = LIGHTHOUSE_WATER[0] + 1; x <= shore; x++) {
+            await activeWorld.ticks(1);
+            if (!activeWorld.playerOnline(player)) {
+                return;
+            }
+            player.exactMove(new Position(x, y, level), STROKE.to, Glide.EAST, false, STROKE.from);
+        }
+        comesOut();
+        player.overrideStance(null);
+    });
 };
 
 const way = (
