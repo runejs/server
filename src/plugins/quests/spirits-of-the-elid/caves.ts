@@ -83,6 +83,7 @@ export const leavesCave: objectInteractionActionHandler = ({ player }) => {
 const isCladForShe = (player: Player): boolean =>
     player.isItemEquipped(ROBE_TOP) && player.isItemEquipped(ROBE_BOTTOMS) && carries(player, BALLAD);
 
+const LOCKED = 'The door appears to be locked.';
 const isInside = (player: Player, { y }: { y: number }): boolean => player.position.y > y;
 
 /** The door is unlocked anew each time, after the quest as well (3023, t331 and t402). */
@@ -92,8 +93,8 @@ export const opensRobedDoor = async ({ player, object }: Pick<ObjectInteractionA
         return;
     }
     if (!carries(player, ANCESTRAL_KEY)) {
-        // UNVERIFIED (SE-B): the words to somebody without the key, which nobody recorded: ours, a door's own. A film or recording would settle them
-        player.sendMessage('The door is locked.');
+        // 3023, t308
+        player.sendMessage(LOCKED);
         return;
     }
     if (!isCladForShe(player) && !(isDone(player) && player.isItemEquipped(ROBE_TOP) && player.isItemEquipped(ROBE_BOTTOMS))) {
@@ -118,8 +119,8 @@ const isOpened = (player: Player): boolean => {
 
 export const opensLakeDoor: objectInteractionActionHandler = async ({ player, object }) => {
     if (!isInside(player, object) && !isOpened(player) && !isDone(player)) {
-        // UNVERIFIED (SE-B): what one hears at the lake's door before the water runs, as above
-        player.sendMessage('The door is locked.');
+        // UNVERIFIED (SE-B): that the lake's door says the same before the water runs. A film or a recording of it would settle it
+        player.sendMessage(LOCKED);
         return;
     }
     await passes(player, object);

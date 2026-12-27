@@ -11,7 +11,19 @@ import { TARGET, clearsRocks, clearsSpikes, targetIsHit } from './channels';
 import { climbsDown, climbsUp, opensGeniesDoor, ropeOnCrevice } from './crevice';
 import { GENIE, talkToGenie } from './genie';
 import { DOORS, leavesGolem, triesGuardedDoor } from './golems';
-import { CUPBOARD, OPEN_CUPBOARD, cutsShoes, mendsBottoms, mendsTop, opensCupboard, searchesCupboard, shutsCupboard } from './house';
+import {
+    CUPBOARD,
+    EMPTY_CUPBOARD,
+    OPEN_CUPBOARD,
+    OPEN_EMPTY_CUPBOARD,
+    cutsShoes,
+    mendsBottoms,
+    mendsTop,
+    opensCupboard,
+    searchesCupboard,
+    searchesEmptyCupboard,
+    shutsCupboard,
+} from './house';
 import { SPIRITS_OF_THE_ELID_JOURNAL } from './journal';
 import { MAYOR, knifeOnMayor, talkToMayor } from './mayor';
 import { readsBallad, statuetteOnPlinth } from './shrine';
@@ -94,9 +106,10 @@ export default {
         ...classicTalkHooks(SHIRATTI, QUEST_ID, talkToShiratti),
         { type: 'npc_interaction', npcs: NEIGHBOURS, options: 'talk-to', walkTo: true, priority: 10, mayPass: true, handler: ofTheCurse },
         { type: 'item_on_npc', npcs: MAYOR, itemIds: KNIFE, walkTo: true, handler: knifeOnMayor },
-        click(CUPBOARD, 'open', opensCupboard),
+        click([CUPBOARD, EMPTY_CUPBOARD], 'open', opensCupboard),
         click(OPEN_CUPBOARD, 'search', searchesCupboard),
-        click(OPEN_CUPBOARD, 'shut', shutsCupboard),
+        click(OPEN_EMPTY_CUPBOARD, 'search', searchesEmptyCupboard),
+        click([OPEN_CUPBOARD, OPEN_EMPTY_CUPBOARD], 'shut', shutsCupboard),
         { type: 'item_on_item', items: [{ item1: NEEDLE, item2: TORN_TOP }], handler: mendsTop },
         { type: 'item_on_item', items: [{ item1: NEEDLE, item2: TORN_BOTTOMS }], handler: mendsBottoms },
         { type: 'item_on_item', items: [{ item1: KNIFE, item2: SHOES }], handler: cutsShoes },

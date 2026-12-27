@@ -12,9 +12,13 @@ import { ROBE_BOTTOMS, ROBE_TOP, SHOES, SOLE, TORN_BOTTOMS, TORN_TOP } from './s
 /** What is to be had in Nardah: the torn robes in the shrine's cupboard, mended with a needle, and the mayor's shoes (OSRS 1788, t4829 to t4846 and t5381). */
 export const CUPBOARD = 'rs:object/10384';
 export const OPEN_CUPBOARD = 'rs:object/10385';
-const OPEN = 10385;
-const SHUT = 10384;
+/** The other one beside it, with nothing in it (OSRS 333, t1396 to t1404). */
+export const EMPTY_CUPBOARD = 'rs:object/10382';
+export const OPEN_EMPTY_CUPBOARD = 'rs:object/10383';
+/** What each looks like open, and shut. */
+const TURNS_TO: Record<number, number> = { 10384: 10385, 10385: 10384, 10382: 10383, 10383: 10382 };
 const OPENS = 536;
+const SHUTS = 535;
 const Sound = { OPENS: 'rs:sound/cupboard_open', SHUTS: 'rs:sound/cupboard_close', MENDS: 'rs:sound/stiching' };
 /** UNVERIFIED (SE-E): how long it stands open, on no recording to its end: as long as others do. */
 const STANDS_OPEN = 300;
@@ -23,16 +27,23 @@ export const opensCupboard: objectInteractionActionHandler = async ({ player, ob
     player.playAnimation(OPENS);
     player.playSound(Sound.OPENS);
     await player.delayManager.scriptDelay(0);
-    void player.instance.replaceGameObject(OPEN, object, STANDS_OPEN);
+    void player.instance.replaceGameObject(TURNS_TO[object.objectId], object, STANDS_OPEN);
 };
 
-export const shutsCupboard: objectInteractionActionHandler = ({ player, object }) => {
+export const shutsCupboard: objectInteractionActionHandler = async ({ player, object }) => {
+    player.playAnimation(SHUTS);
     player.playSound(Sound.SHUTS);
-    void player.instance.replaceGameObject(SHUT, object);
+    await player.delayManager.scriptDelay(0);
+    void player.instance.replaceGameObject(TURNS_TO[object.objectId], object);
 };
 
 const hasAnywhere = (player: Player, ...keys: string[]): boolean =>
     keys.some(key => player.inventory.has(key) || player.bank.has(key) || player.isItemEquipped(key));
+
+const findsNothing = (player: Player): void => {
+    player.sendMessage('You search the cupboard but find nothing.');
+};
+export const searchesEmptyCupboard: objectInteractionActionHandler = ({ player }) => findsNothing(player);
 
 /** One of the two at each search, the top first. */
 export const searchesCupboard: objectInteractionActionHandler = async ({ player }) => {
@@ -46,7 +57,7 @@ export const searchesCupboard: objectInteractionActionHandler = async ({ player 
         await dialogue([player], [item => [TORN_BOTTOMS, 'You find some torn robe bottoms.']]);
         return;
     }
-    player.sendMessage('You find nothing of interest.');
+    findsNothing(player);
 };
 
 /** elid_robetop_crafting and elid_robebottoms_crafting. No thread until 2 April 2012. */

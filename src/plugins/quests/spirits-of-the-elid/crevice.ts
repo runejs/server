@@ -15,16 +15,20 @@ export const ropeOnCrevice = async ({ player }: Pick<ItemOnObjectAction, 'player
     }
 };
 
-/** UNVERIFIED (SE-F): what "Climb-down" says to somebody without a rope; one without needs none since 2018. A film or recording of 2006-07 would settle it. */
+/** With a rope in the pack the click is as good as the rope used on it, without one it is refused (3199, t10382 and t8616). */
 export const climbsDown: objectInteractionActionHandler = async ({ player }) => {
     if (player.inventory.has('rs:rope')) {
         await ropeOnCrevice({ player });
     } else {
-        player.sendMessage('You need a rope to climb down the crevice.');
+        await dialogue([player], [text => 'That looks too steep to safely climb down with just your bare hands.']);
     }
 };
 
-export const climbsUp: objectInteractionActionHandler = ({ player }) => {
+const CLIMBS = 828;
+export const climbsUp: objectInteractionActionHandler = async ({ player }) => {
+    player.playAnimation(CLIMBS);
+    await player.delayManager.scriptDelay(0);
+    player.sendMessage('You climb up the rope.');
     player.teleport(AT_THE_TOP.copy());
 };
 

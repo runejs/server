@@ -1,6 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Position } from '@engine/world/position';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { prayAtAltar } from './prayers';
 
@@ -23,7 +24,6 @@ export const ALTARS = [
     'rs:object/4008',
     'rs:object/4859',
     'rs:object/8749',
-    'rs:object/10389',
     'rs:object/10638',
     'rs:object/18254',
 ];
@@ -40,6 +40,15 @@ const TRAP_SOUND = 'rs:sound/door_open';
 /** The one Filliman Tarlock's grotto becomes: Lost City 377's quest_druidspirit.rs2, a film of 17 October 2007 (9FWqA3_PG0c) and tip.it (4 July 2006). */
 export const NATURE = 'rs:object/3521';
 const BOOST = 2;
+/**
+ * Elidinis' shrine in Nardah, once Spirits of the Elid has put her statuette back, which "gives you some hitpoints over your maximum" (tip.it, 7 December 2005):
+ * from 99 to 106, 4 of 4 in OSRS 333 and 1788, whether there was prayer to recharge or not.
+ *
+ * UNVERIFIED (SE-I): that it is seven at every level, which nobody recorded but at 99; and Old School's "You feel invigorated.", 2 of 4, is left out, for no source of
+ * the time has it. A recording at a lower level and a film of 2005-07 would settle them.
+ */
+export const SHRINE = 'rs:object/10389';
+const HEALTHIER = 7;
 
 /**
  * The player's praying animation.
@@ -63,6 +72,16 @@ const prayAtNature: objectInteractionActionHandler = ({ player }) => {
     prayAtAltar(player, PRAY, levelForExp + BOOST);
 };
 
+const prayAtShrine: objectInteractionActionHandler = ({ player }) => {
+    prayAtAltar(player, PRAY);
+    const { hitpoints } = player.skills;
+    const healthier = hitpoints.levelForExp + HEALTHIER;
+    if (hitpoints.level < healthier) {
+        setHitpoints(player, healthier);
+    }
+    player.sendMessage('You feel much healthier after praying in the shrine.');
+};
+
 /** The trap opens on whoever has prayed, and on whoever had nothing to pray for. */
 const prayOverTrap: objectInteractionActionHandler = async ({ player }) => {
     prayAtAltar(player);
@@ -83,6 +102,7 @@ const plugin: ContentPlugin = {
         { type: 'object_interaction', objectIds: ALTARS, options: ['pray-at', 'pray'], walkTo: true, handler: pray },
         { type: 'object_interaction', objectIds: MONASTERY, options: 'pray-at', walkTo: true, handler: prayAtMonastery },
         { type: 'object_interaction', objectIds: TRAPPED, options: 'pray-at', walkTo: true, handler: prayOverTrap },
+        { type: 'object_interaction', objectIds: SHRINE, options: 'pray-at', walkTo: true, handler: prayAtShrine },
         { type: 'object_interaction', objectIds: NATURE, options: 'pray-at', walkTo: true, handler: prayAtNature },
     ],
 };

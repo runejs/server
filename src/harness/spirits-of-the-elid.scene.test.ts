@@ -305,6 +305,8 @@ describe('Spirits of the Elid', () => {
             expect([walker.count(STATUETTE), walker.count('rs:ballad'), walker.count('rs:sole')]).toEqual([0, 0, 0]);
             expect(self().getQuest(QUEST_ID).complete).toBe(true);
             await walker.closeScreen();
+            await walker.use('Elidinis Statuette', 'Pray-at');
+            expect(self().skills.hitpoints.level).toBe(106);
             await put(3440, 2915);
             expect((await walker.talk('Awusah the Mayor')).join(' ')).toContain('the water is flowing freely.');
         },

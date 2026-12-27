@@ -12,7 +12,7 @@ import { passes } from './doors';
 import { type ElidState, stateOf, update } from './stages';
 
 /**
- * The three golems, each before a door of its own: OSRS 1788, t5078 to t5216, four fights. One is there in a puff of smoke as its door is clicked, forbids it, strikes
+ * The three golems, each before a door of its own: OSRS 1788, t5078 to t5216, four fights. One is there in a silent puff of smoke as its door is clicked, forbids it, strikes
  * from the next tick on, and is gone two ticks after it began to fall; from then on its door opens. Their numbers are the OSRS wiki's, which make the level 75 of the
  * cache, and the recording bears out hitpoints, speed and hardest blow.
  *
@@ -31,7 +31,6 @@ export const DOORS: Record<string, Guarded> = {
 export const GOLEMS = Object.values(DOORS).map(({ golem }) => golem);
 
 const SMOKEPUFF = 86;
-const COMES_WITH = 'rs:sound/smokepuff';
 const CLICKS = 'rs:sound/lever';
 
 const guards = new WeakMap<Npc, Player>();
@@ -59,7 +58,6 @@ const comes = async (player: Player, { golem, at, beaten }: Guarded): Promise<vo
         }
     });
     player.instance.playGraphic(at.copy(), SMOKEPUFF, 0);
-    player.playSound(COMES_WITH);
     npc.say('You may not pass!');
     await activeWorld.ticks(1);
     if (npc.exists && !isDying(npc) && !player.hasLeft) {
