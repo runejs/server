@@ -2902,7 +2902,7 @@
             "attack_type": "crush",
             "max_range": 7,
             "sounds": {
-                "attack": 2498,
+                "attack": 2567,
                 "defend": 513,
                 "death": 512
             }
@@ -15053,7 +15053,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2508,
+                "attack": 2567,
                 "defend": 14,
                 "death": 512
             }
@@ -27271,7 +27271,7 @@
             "attack_type": "crush",
             "max_range": 10,
             "sounds": {
-                "attack": 2497,
+                "attack": 2567,
                 "defend": 29,
                 "death": 512
             }
@@ -27386,7 +27386,7 @@
             "attack_type": "crush",
             "max_range": 10,
             "sounds": {
-                "attack": 2497,
+                "attack": 2567,
                 "defend": 29,
                 "death": 512
             }
