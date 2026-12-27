@@ -242,6 +242,7 @@ describe('a kitten of one’s own', () => {
             await walker.item('rs:pet_cat', 'Drop');
             await time.advance(3);
             const chased = cat();
+            const index = chased.worldIndex;
             /** After each tick: whether the line has come, how far off it is, and whether it is gone. */
             const flees: { told: boolean; off: number; gone: boolean }[] = [];
             const { advance } = time;
@@ -249,7 +250,9 @@ describe('a kitten of one’s own', () => {
                 const seen = await advance.apply(time, args);
                 const { x, y } = walker.me.position;
                 const off = Math.max(Math.abs(chased.position.x - x), Math.abs(chased.position.y - y));
-                flees.push({ told: heard('The cat has run away.') > 0, off, gone: !chased.exists });
+                // As the client has it: the server takes it away between two ticks, and tells of it in the later one
+                const isSeen = (await player.look(15)).entities.some(({ ref }) => ref === `npc:${index}`);
+                flees.push({ told: heard('The cat has run away.') > 0, off, gone: !isSeen });
                 return seen;
             };
             await walker.useNpc('Cat', 'Interact-with', { choices: ['Shoo-away.', 'Yes I am.'], quiet: 6 });
