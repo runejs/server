@@ -49,7 +49,7 @@ const STEP_BACK_CYCLES = 60;
 const SOUTH = 0;
 
 const CORNER = new Position(2849, 3534, 0);
-/** Long enough to cross the room; held up for longer, it turns round where it is. */
+/** Long enough to cross the room. */
 const RUNS_FOR = 20;
 const NEARLY_BEATEN = 0.1;
 const RUNS_ONE_IN = 5;
@@ -237,7 +237,13 @@ export const useAnimator: itemOnObjectActionHandler = async ({ player, item, obj
 export const losesHeart = (left: number, of: number): boolean =>
     left > 0 && left < of * NEARLY_BEATEN && randomBetween(1, RUNS_ONE_IN) === 1;
 
-/** To the corner, fighting nobody and not to be hit on the way; there it turns on its owner again. */
+/** Whether it could set out for the corner: between its two posts its owner may stand on the only way there is. */
+const hasWayOut = ({ pathfinding, position }: Npc): boolean => {
+    const first = pathfinding.search(RUNS_FOR).to((x, y) => x === CORNER.x && y === CORNER.y)?.[0];
+    return !!first && pathfinding.canStep(position, new Position(first.x, first.y, position.level));
+};
+
+/** To the corner, fighting nobody and not to be hit on the way; there, or where it is held up, it turns on its owner again. */
 const runsAway = async (armour: Npc, owner: Player): Promise<void> => {
     running.add(armour);
     const state = combatStateOf(armour);
@@ -248,7 +254,7 @@ const runsAway = async (armour: Npc, owner: Player): Promise<void> => {
     // Onto the very tile: `walkTo` of an actor stops beside it
     armour.pathfinding.walkTo(CORNER, { pathingSearchRadius: RUNS_FOR });
     try {
-        for (let tick = 0; tick < RUNS_FOR && !armour.position.equals(CORNER); tick++) {
+        for (let tick = 0; tick < RUNS_FOR && armour.walkingQueue.moving(); tick++) {
             await armour.tickQueue.requestTicks({ ticks: 1 });
         }
     } catch {
@@ -271,7 +277,7 @@ const runsAway = async (armour: Npc, owner: Player): Promise<void> => {
 export const armourStruck: combatHitActionHandler = ({ target }) => {
     const armour = target as Npc;
     const owner = owners.get(armour);
-    if (owner && !running.has(armour) && losesHeart(hitpointsOf(armour), maxHitpointsOf(armour))) {
+    if (owner && !running.has(armour) && losesHeart(hitpointsOf(armour), maxHitpointsOf(armour)) && hasWayOut(armour)) {
         void runsAway(armour, owner);
     }
 };

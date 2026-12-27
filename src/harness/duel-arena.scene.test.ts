@@ -208,8 +208,18 @@ describe('duels at the Duel Arena', () => {
         expect(areaContains(HOSPITAL, loser.position)).toBe(true);
         expect(held(winner)).toEqual({ [COINS]: 100 });
         // Walking off closes the screen, and that gives the spoils as well
-        await d.first.walkTo(winner.position.x + 1, winner.position.y);
+        const { x, y, level } = winner.position;
+        // They are put down anywhere in the hospital: to whichever side no bed stands
+        const beside = [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+        ].map(([dx, dy]) => new Position(x + dx, y + dy, level));
+        const free = beside.find(tile => winner.pathfinding.canStep(winner.position, tile))!;
+        await d.first.walkTo(free.x, free.y);
         await d.time.advance(4);
+        expect(winner.position.equals(free)).toBe(true);
         expect(held(winner)).toEqual({ [COINS]: 100, [LOBSTER]: 1 });
         expect(held(loser)).toEqual({});
     }, 400_000);
