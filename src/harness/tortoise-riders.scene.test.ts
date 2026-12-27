@@ -13,7 +13,8 @@ import { clickInView } from './util/click-in-view';
  * gone, then fight whoever killed it one after the other, whatever their level (npcs/gnome-stronghold/tortoise-riders.plugin.ts; tip.it, October
  * 2006, and OSRS 4155). Until 27 December 2026 it fell as a man does and nobody came off it.
  */
-const AT = { x: 3222, y: 3218 };
+/** A field with nothing built on it, south of Hemenster: each lands where they should only if nothing is in the way. */
+const AT = { x: 2604, y: 3376 };
 const TORTOISE = { x: AT.x + 3, y: AT.y - 1 };
 const FALLS = 3962;
 const FALL_SOUND = 460;
