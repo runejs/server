@@ -41,6 +41,7 @@ describe('Death Plateau, cut short', () => {
     const BY_STONES = new Position(2893, 3563, 0);
     const BY_SIGN = new Position(2840, 3594, 0);
     const STAKE = 40;
+    const PACK_TAB = 3;
     const THROWS_FIRST = 'Harold rolls...';
 
     let scene: Scene;
@@ -222,6 +223,8 @@ describe('Death Plateau, cut short', () => {
             const balls = Object.keys(ORDER);
             const stones = Object.values(ORDER);
             const lays = async (key: string, [x, y]: [number, number]): Promise<void> => {
+                await hero.channel.openTab(PACK_TAB);
+                await time.advance(1);
                 await hero.channel.click(`item:${hero.player.inventory.findIndex(gameId(key))}`, 'Use');
                 const { ref } = (await hero.channel.look(6)).entities.find(
                     ({ type, at, name }) => type === 'object' && name === 'Stone Mechanism' && at.x === x && at.y === y,
