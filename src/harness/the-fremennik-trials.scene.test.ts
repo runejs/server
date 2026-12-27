@@ -637,7 +637,8 @@ describe('The Fremennik Trials', () => {
         "refuses an outerlander the town's own fires and tools, but not Borrokar's fire",
         async () => {
             begun();
-            give('rs:raw_shrimp', 'rs:raw_shrimp', 'rs:soft_clay', 'rs:bronze_bar', 'rs:hammer');
+            // One shrimp: of two one is asked how many
+            give('rs:raw_shrimp', 'rs:soft_clay', 'rs:bronze_bar', 'rs:hammer');
             await put(2658, 3669);
             const refused = 'Only members of the Fremennik may use this fire.';
             expect(await hears(walker.useOn('rs:raw_shrimp', 'Fire', 'object'))).toContain(refused);

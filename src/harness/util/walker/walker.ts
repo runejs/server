@@ -338,7 +338,8 @@ export class Walker {
                 still = 0;
                 continue;
             }
-            const busy = this.me.lock.locked || (this.view.self.animation ?? -1) !== -1;
+            // A script that holds the player, as one searching a cupboard, says nothing for as long as it likes
+            const busy = this.me.lock.locked || this.me.delayManager.isDelayed() || (this.view.self.animation ?? -1) !== -1;
             still = far(before, this.at) === 0 && before.level === this.at.level && !busy ? still + 1 : 0;
         }
         return said;
