@@ -201,6 +201,21 @@ describe('Farming and Brewing, click by click', () => {
         judged();
     }, 240_000);
 
+    it.each([
+        ['yew', 'a yew tree seed', 'yew seed'],
+        ['magic', 'a Magic Tree seed', 'magic tree seed'],
+        ['spirit', 'a Spirit Tree seed', 'spirit tree seed'],
+    ])('sows and waters the seed of a %s tree in a pot, as recorded', async (tree, sown, watered) => {
+        q.give({ [`rs:${tree}_seed`]: 1, 'rs:plant_pot:5354': 1, 'rs:gardening_trowel': 1, 'rs:watering_can': 1, 'rs:watering_can_1': 1 });
+        await q.uses(`rs:${tree}_seed`, itemRef('rs:plant_pot:5354'));
+        expect(await q.told(2)).toContain(`You sow ${sown} in the plantpot.`);
+        const seedling = `rs:${tree}_seedling`;
+        await q.uses('rs:watering_can', itemRef(seedling));
+        expect(await q.told(2)).toEqual(['You need to fill the watering can first.']);
+        await q.uses('rs:watering_can_1', itemRef(seedling));
+        expect(await q.told(2)).toEqual([`You water the ${watered}.`]);
+    });
+
     it('makes a scarecrow, from the sack to the flower patch, and fills a can', async () => {
         const { x, y } = { x: 3014, y: 3296 };
         q.give({ 'rs:empty_sack': 1, 'rs:bronze_spear': 1, 'rs:watermelon': 1 });
