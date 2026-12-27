@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
-import type { Actor } from '@engine/world/actor/actor';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { LADDER, LADDER_AT } from '@plugins/quests/monks-friend/ladder';
 import { CEDRIC, MONK, OMAD, Stage, isDone, stageOf } from '@plugins/quests/monks-friend/stages';
@@ -50,17 +51,23 @@ describe("Monk's Friend", () => {
         return lying;
     };
     /** Writes down what somebody says over their head, and whether they dance to it. */
-    const hearsOverhead = (who: string, actor: Actor) => {
+    const hearsOverhead = (who: string, actor: Player | Npc) => {
         let danced = -1;
-        const [plays, speaks] = [actor.playAnimation.bind(actor), actor.overhead.bind(actor)];
+        const plays = actor.playAnimation.bind(actor);
         actor.playAnimation = animation => {
             danced = animation === DANCE ? time.tick : danced;
             plays(animation);
         };
-        actor.overhead = says => {
+        const hears = (speaks: (says: string) => void) => (says: string) => {
             words.push({ tick: time.tick, who, says, dances: danced === time.tick });
             speaks(says);
         };
+        // An NPC's overhead is its say
+        if ('say' in actor) {
+            actor.say = hears(actor.say.bind(actor));
+        } else {
+            actor.overhead = hears(actor.overhead.bind(actor));
+        }
     };
     const page = async (): Promise<string> => {
         const { text, clipped } = await readJournal(player, time, "Monk's Friend");
@@ -155,6 +162,7 @@ describe("Monk's Friend", () => {
         async () => {
             await walker.climb('Climb-down', LADDER_AT);
             expect(walker.at).toEqual({ x: 2561, y: 9621, level: 0 });
+            await walker.go(2570, 9603);
             await walker.take('rs:child_s_blanket');
             await walker.go(2561, 9621);
             await walker.climb('Climb-up', { x: 2561, y: 9622 });
