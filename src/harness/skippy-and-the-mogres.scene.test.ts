@@ -45,29 +45,58 @@ describe('Skippy and the Mogres', () => {
             text: string;
             ref: string;
         }[];
+    let drawn = '';
+    /** The box once the client has it to click on, which is the tick after it came: nothing before that. */
+    const standing = async () => {
+        const shown = await box();
+        const text = shown.map(each => each.text).join(' ');
+        const stood = text === drawn;
+        drawn = text;
+        return stood ? shown : [];
+    };
+    const press = async (ref: string) => {
+        await player.click(ref);
+        drawn = '';
+    };
     const shut = async () => {
         walker.me.interfaceState.closeAllSlots();
+        drawn = '';
         await walker.step(2);
         walker.chat.splice(0);
     };
-    const click = async (option: string) => clickInView(player, time, `npc:${skippy.worldIndex}`, option);
+    const click = async (option: string) => {
+        drawn = '';
+        await clickInView(player, time, `npc:${skippy.worldIndex}`, option);
+    };
+    /** Clicks a box away that can be, and lets a tick pass. */
+    const readOn = async (shown: { text: string; ref: string }[]) => {
+        const next = shown.find(({ text }) => text === CONTINUE);
+        if (next) {
+            await press(next.ref);
+        }
+        await walker.step();
+    };
     /** Through the lines until this one is offered or said, which is left standing. */
     const until = async (text: string) => {
         for (let n = 0; n < 60; n++) {
-            const shown = await box();
+            const shown = await standing();
             // A choice or a button by itself, and what is said over however many lines
             const said = shown.map(each => each.text).join(' ');
             const found = shown.find(each => each.text === text) ?? (said.includes(text) ? shown[0] : undefined);
             if (found) {
                 return found;
             }
-            const next = shown.find(each => each.text === CONTINUE);
-            if (next) {
-                await player.click(next.ref);
-            }
-            await walker.step();
+            await readOn(shown);
         }
         throw new Error(`"${text}" never came`);
+    };
+    /** Through the lines until he drinks, stopping in the very tick his box comes: it is up for four. */
+    const untilHeDrinks = async () => {
+        const isUp = async () => (await box()).some(({ text }) => text.includes('Skippy drinks the tea'));
+        for (let n = 0; n < 20 && !(await isUp()); n++) {
+            await readOn(await standing());
+        }
+        expect(await isUp()).toBe(true);
     };
     /** Until his next step is one of the round's that `fits`. */
     const waitsFor = async (fits: () => boolean) => {
@@ -76,7 +105,7 @@ describe('Skippy and the Mogres', () => {
         }
         expect(fits()).toBe(true);
     };
-    const chooses = async (option: string) => player.click((await until(option)).ref);
+    const chooses = async (option: string) => press((await until(option)).ref);
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2795, leaveOutNpcSpawns: [] });
@@ -159,7 +188,7 @@ describe('Skippy and the Mogres', () => {
             await waitsFor(
                 () => at(skippy).endsWith(',3195') && Number(at(skippy).slice(0, 4)) > 2977 && Number(at(skippy).slice(0, 4)) < 2982,
             );
-            await player.click(ref);
+            await press(ref);
             await walker.step(2);
             expect(walker.chat.splice(0)).toEqual(['He seems to be moving too fast, try again when he has stumbled to a halt.']);
             expect([count('rs:bucket_of_water'), await state()]).toEqual([1, 0]);
@@ -189,9 +218,9 @@ describe('Skippy and the Mogres', () => {
             const stands = ROUND[THROWS_AT - 3]!.join();
             await waitsFor(() => at(skippy) === stands);
             await walker.step();
-            await player.click(ref);
+            await press(ref);
             await until('What?');
-            await player.click((await until(CONTINUE)).ref);
+            await press((await until(CONTINUE)).ref);
             await walker.step();
             expect(await state()).toBe(1);
             const [{ tick: drenched, graphic }] = splashes.filter(each => (each.graphic as { id: number }).id === 456);
@@ -222,14 +251,7 @@ describe('Skippy and the Mogres', () => {
             await click('Use');
             await until(`Excellent! I was thinking I was going to freeze out here!`);
             // His box stands four ticks with nothing to click, the tea in it and still in the pack
-            const isUp = async () => (await box()).some(({ text }) => text.includes('Skippy drinks the tea'));
-            for (let n = 0; n < 20 && !(await isUp()); n++) {
-                const next = (await box()).find(({ text }) => text === CONTINUE);
-                if (next) {
-                    await player.click(next.ref);
-                }
-                await walker.step();
-            }
+            await untilHeDrinks();
             expect((await box()).some(({ text }) => text === CONTINUE)).toBe(false);
             expect([await state(), count('rs:nettle_tea')]).toEqual([1, 1]);
             const said = (text: string) => sent.strings.find(each => each.text.includes(text))?.tick;
@@ -322,9 +344,10 @@ describe('Skippy and the Mogres', () => {
         async () => {
             walker.me.setQuestProgress(QUEST_ID, Stage.damp);
             carries('rs:nettle_tea');
-            await walker.step(2);
+            walker.me.teleport(new Position(2979, 3198));
+            await walker.step(4);
             await click('Talk-To');
-            await until('Skippy drinks the tea');
+            await untilHeDrinks();
             await scene.relog(time);
             await walker.step(6);
             expect([stageOf(walker.me), count('rs:nettle_tea')]).toEqual([Stage.damp, 1]);
