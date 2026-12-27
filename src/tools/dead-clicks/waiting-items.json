@@ -34,7 +34,6 @@
         "rs:red_monkey talk-to",
         "rs:teleport_crystal_1 activate",
         "rs:ana_in_a_barrel look",
-        "rs:demonic_sigil chant",
         "rs:silvthrill_rod:7637 look-at"
     ],
     "A pet fish: what is said is OSRS's, of its own kind of pet; how playing and feeding look is not known": [
@@ -68,8 +67,6 @@
         "rs:burnt_diary read",
         "rs:cadarn_lineage read",
         "rs:crystal_of_seren read",
-        "rs:demonic_tome read",
-        "rs:diary:3395 read",
         "rs:diary:3846 read",
         "rs:dwarven_lore read",
         "rs:eastern_discovery read",
