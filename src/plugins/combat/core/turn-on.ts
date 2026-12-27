@@ -42,9 +42,13 @@ export const turnOn = (npc: Npc, player: Player, options: TurnOnOptions = {}): b
         npc.changeType(options.as);
         state.maxHitpoints = npc.skills.hitpoints.level;
     }
-    if (!npcDetailsOf(npc)?.combat || isDying(npc) || isDying(player)) {
+    const details = npcDetailsOf(npc);
+    if (!details?.combat || isDying(npc) || isDying(player)) {
         return false;
     }
+    // One who came into the world as no fighter (a strange plant, a rock) has nothing on record of what full is, and its health bar would stay
+    // whole however it is struck
+    combatStateOf(npc).maxHitpoints ??= details.skills?.hitpoints ?? npc.skills.hitpoints.level;
     npc.haltRandomMovement();
     combatStateOf(npc).leash = { x: npc.position.x, y: npc.position.y, range: options.leash ?? TURN_LEASH };
     combatStateOf(npc).besideOthers = options.besideOthers;
