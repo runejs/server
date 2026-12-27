@@ -1,6 +1,7 @@
 import { activeWorld } from '@engine/world';
 import { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Position } from '@engine/world/position';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { tileBeside } from '@plugins/random-events/core/visitors';
 import { logger } from '@runejs/common';
@@ -39,8 +40,8 @@ const apart = ({ position: a }: Npc, { position: b }: Player): number => Math.ma
 const isLeftBehind = ({ player, npc }: Following): boolean =>
     npc.instance !== player.instance || npc.position.level !== player.position.level || apart(npc, player) >= LEFT_BEHIND_FROM;
 
-const stands = async (player: Player, npcKey: string): Promise<Npc> => {
-    const npc = await activeWorld.spawnNpc(npcKey, tileBeside(player) ?? player.position.clone(), 'SOUTH', 0, player.instance, {
+const stands = async (player: Player, npcKey: string, at = tileBeside(player) ?? player.position.clone()): Promise<Npc> => {
+    const npc = await activeWorld.spawnNpc(npcKey, at, 'SOUTH', 0, player.instance, {
         respawn: false,
     });
     owners.set(npc, player);
@@ -93,8 +94,8 @@ export const doesItsOwn = async (npc: Npc, what: () => Promise<void>): Promise<v
     }
 };
 
-/** Gives them a follower beside them. Undefined where they have one already. */
-export const letFollow = async (player: Player, npcKey: string): Promise<Npc | undefined> => {
+/** Gives them a follower, beside them unless said. Undefined where they have one already. */
+export const letFollow = async (player: Player, npcKey: string, at?: Position): Promise<Npc | undefined> => {
     if (following.has(player)) {
         return undefined;
     }
@@ -102,7 +103,7 @@ export const letFollow = async (player: Player, npcKey: string): Promise<Npc | u
     // Taken before the first wait, so that two clicks in a tick let out one
     following.set(player, it);
     player.savedMetadata[SAVED] = npcKey;
-    const npc = await stands(player, npcKey);
+    const npc = await stands(player, npcKey, at);
     if (following.get(player) !== it) {
         npc.despawn();
         return undefined;
@@ -128,4 +129,17 @@ export const partWith = (player: Player): void => {
     following.delete(player);
     player.savedMetadata[SAVED] = undefined;
     npc?.despawn();
+};
+
+const REACHES_DOWN = 827;
+const PICK = { sound: 'rs:sound/pick2', delay: 20 };
+
+/** They reach down for it and have it in the pack: gone from the ground the tick after (OSRS 1710, 2598, 3216 and 3219, all alike). */
+export const takesUp = async (player: Player, npc: Npc, item: string): Promise<void> => {
+    player.playAnimation(REACHES_DOWN);
+    player.playSound(PICK.sound, 1, PICK.delay);
+    await player.delayManager.scriptDelay(0);
+    if (isTheirs(player, npc) && player.giveItem(item)) {
+        partWith(player);
+    }
 };

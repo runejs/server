@@ -210,7 +210,11 @@ describe('a kitten of one’s own', () => {
             await time.advance(155);
             expect(kindOfNpc(cat().key)).toMatchObject({ age: 'cat', item: 'rs:pet_cat' });
             await walker.outcome();
+            journal.splice(0);
             await walker.useNpc('Cat', 'Pick-up');
+            // One reaches down for it, and is heard in the same tick (OSRS 3219, t13085)
+            expect(ticksOf(journal, 'sound', 2582)).toEqual(ticksOf(journal, 'gesture', 827));
+            expect(ticksOf(journal, 'gesture', 827)).toHaveLength(1);
             expect([followerOf(walker.me), walker.count('rs:pet_cat')]).toEqual([undefined, 1]);
         },
         PLAY,

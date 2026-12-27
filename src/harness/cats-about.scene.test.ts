@@ -5,7 +5,7 @@ import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { mayAttackNpc } from '@plugins/combat/core/npc-rules';
 import { caveRunOf } from '@plugins/minigames/tzhaar/fight-cave.plugin';
-import { followerOf, letFollow } from '@plugins/npcs/followers/followers';
+import { followerOf, letFollow, partWith } from '@plugins/npcs/followers/followers';
 import { giveHouse } from '@plugins/skills/construction/owned-house';
 import { arriveHome } from '@plugins/skills/construction/visits';
 import type { PlayerChannel } from './player';
@@ -108,6 +108,28 @@ describe('a cat at heel, about the world', () => {
         await time.advance(5);
         expect([isAtHeel(), cats()]).toEqual([true, 1]);
     }, 300_000);
+
+    it('is not alone in following: a clockwork cat does, let go and picked up again', async () => {
+        await q.goTo(HOME);
+        const alive = cat();
+        q.give({ 'rs:toy_cat': 1 });
+        await q.clicksItem('rs:toy_cat', 'Release');
+        expect(await q.told(3)).toContain('You already have a follower.');
+        expect([q.held('rs:toy_cat'), cat() === alive]).toEqual([1, true]);
+
+        partWith(q.me());
+        await q.clicksItem('rs:toy_cat', 'Release');
+        await time.advance(3);
+        expect([q.held('rs:toy_cat'), cat().key, isAtHeel()]).toEqual([0, 'rs:clockwork_cat', true]);
+        await scene.relog(time);
+        await time.advance(5);
+        expect([cat().key, isAtHeel()]).toEqual(['rs:clockwork_cat', true]);
+        await clickInView(player, time, `npc:${cat().worldIndex}`, 'Pick-up');
+        await time.advance(4);
+        expect([q.held('rs:toy_cat'), followerOf(q.me())]).toEqual([1, undefined]);
+        await letFollow(q.me(), CAT);
+        await time.advance(3);
+    }, 200_000);
 
     it('is lost with its player’s death', async () => {
         await q.goTo(HOME);

@@ -15,7 +15,7 @@ import { setDropRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import * as cooking from '../../../../data/config/cooking.json';
 import * as fishing from '../../../../data/config/fishing.json';
-import { hasFollower, isTheirs, partWith, savedFollower } from '../followers/followers';
+import { hasFollower, isTheirs, savedFollower, takesUp } from '../followers/followers';
 import { CAT_NPCS, kindOfItem, kindOfNpc } from './kinds';
 import { ATTENTION, comesOut, isLost, lifeOf } from './life';
 import { chases } from './vermin';
@@ -29,7 +29,7 @@ import { chases } from './vermin';
  * is said of a full pack, which is its own guess. A film of two players' cats would settle them.
  */
 const Seq = { REACHES_DOWN: 827, ROLLS_OVER: 318 };
-const Sound = { PURR: 'rs:sound/purr', PUT_DOWN: 'rs:sound/put_down', PICK: 'rs:sound/pick' };
+const Sound = { PURR: 'rs:sound/purr', PUT_DOWN: 'rs:sound/put_down' };
 const NOT_THEIRS = 'This is not your cat.';
 
 const answers = (player: Player, npc: Npc, refusal = NOT_THEIRS): boolean => {
@@ -78,11 +78,7 @@ const pickUp: npcInteractionActionHandler = async ({ player, npc }) => {
         player.sendMessage("You don't have enough inventory space to pick up your cat.");
         return;
     }
-    await player.delayManager.scriptDelay(0);
-    if (isTheirs(player, npc) && player.giveItem(item)) {
-        player.playSound(Sound.PICK);
-        partWith(player);
-    }
+    await takesUp(player, npc, item);
 };
 
 const talkTo: npcInteractionActionHandler = async ({ player, npc }) => {
