@@ -254,23 +254,19 @@ describe('Nature Spirit, cut short', () => {
     );
 
     it(
-        'has another pouch from the Nature Spirit once theirs is lost, and only then',
+        'finds another pouch by the pool once theirs is lost, before the end and after it',
         async () => {
-            const asks = async (): Promise<string> => {
-                await put(BELOW);
-                await searches();
-                await until(isTalking);
-                const talk = await new Conversation(hero.channel, time).through(["What's this pouch for?", 'Ok, thanks.']);
-                return talk.join(' ');
-            };
-            const GIVEN = 'The nature spirit gives you an empty pouch.';
-            set(Stage.sickleBlessed);
-            carries('rs:druid_pouch');
-            expect(await asks()).not.toContain(GIVEN);
-            expect(held('rs:druid_pouch')).toBe(1);
-            carries();
-            expect(await asks()).toContain(GIVEN);
-            expect(held('rs:druid_pouch')).toBe(1);
+            for (const [at, level] of [
+                [Stage.sickleBlessed, 0],
+                ['complete', 1],
+            ] as const) {
+                set(at);
+                carries();
+                await put(new Position(3443, 9739, level));
+                const lies = (await hero.channel.look(10)).groundItems.find(({ id }) => id === gameId('rs:druid_pouch'));
+                await hero.channel.click(lies!.ref, 'Take');
+                await until(() => held('rs:druid_pouch') === 1, 10);
+            }
         },
         PLAY,
     );

@@ -17,7 +17,6 @@ import { changes } from './ritual';
 import {
     BLESSED_SICKLE,
     EMPTY_POUCH,
-    FILLED_POUCH,
     FILLIMAN,
     NATURE_SPIRIT,
     QUEST_ID,
@@ -195,18 +194,6 @@ const ofTheSickle = (player: Player): DialogueTree => [
     ],
 ];
 
-/**
- * UNVERIFIED (CQ-113 d): that he gives another to whoever has lost theirs. Lost City has no way to one, and the quest would end there for good
- * (settled, coordinator, 27 December 2026). A film of somebody who asks him without a pouch would settle it.
- */
-const anotherPouch = (player: Player): DialogueTree =>
-    [EMPTY_POUCH, FILLED_POUCH].some(pouch => player.inventory.has(pouch) || player.bank.has(pouch))
-        ? []
-        : [
-              execute(() => giveOrDrop(player, { itemId: gameId(EMPTY_POUCH), amount: 1 })),
-              item => [EMPTY_POUCH, `The nature spirit gives you an empty pouch.`],
-          ];
-
 const ofTheGhasts = (player: Player): DialogueTree => [
     options => [
         `How do I get to attack the Ghasts?`,
@@ -225,7 +212,6 @@ const ofTheGhasts = (player: Player): DialogueTree => [
                 Mood.neutral,
                 `It is for collecting natures bounty, once it contains the blossomed items of the swamp, it will make the Ghasts appear and you can then attack them.`,
             ],
-            ...anotherPouch(player),
             leadTo(ofTheGhasts),
         ],
         `What can I do with this sickle?`,
