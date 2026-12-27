@@ -326,6 +326,13 @@ describe('Shadow of the Storm, cut short', () => {
             expect([stage(), stateOf(hero.player).skill]).toEqual([124, undefined]);
             // The golem went home as the demon fell, and is there (The Golem's varbit 348)
             expect(golemStateOf(hero.player).clay).toBe(4);
+            // And speaks as after his own quest, no more of the storm
+            const golem = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:unnamed_1907')!;
+            golem.haltRandomMovement();
+            await put(new Position(golem.position.x, golem.position.y - 1, 0));
+            await hero.clicks('Talk-to', ({ type, name }) => type === 'npc' && /clay golem/i.test(name ?? ''));
+            const spoken = (await new Conversation(hero.channel, time).through([], 40)).join(' ');
+            expect(spoken).toContain('A golem can have no greater satisfaction than knowing that its task is complete.');
             const before = hero.player.skills.ranged.exp;
             await goesIn();
             await talksUntil(() => stage() === 'complete', ['--- More ---', '* Ranged *']);
