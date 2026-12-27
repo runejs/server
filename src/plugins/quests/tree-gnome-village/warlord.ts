@@ -8,7 +8,7 @@ import { turnOn } from '@plugins/combat/core/turn-on';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import type { PickupRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
-import { COMPLETE, ORBS, Stage, goesFrom, owns, stageOf } from './stages';
+import { COMPLETE, ORBS, Stage, goesFrom, orbsAreBack, owns, stageOf } from './stages';
 
 /** The Khazard warlord in the hills west of West Ardougne, who has the other two orbs: khazard_warlord.rs2. UNVERIFIED (CQ-120). */
 const says = (player: Player): DialogueTree => {
@@ -57,7 +57,7 @@ export const warlordIsKilled: npcDeathActionHandler = async ({ killer: player })
         return;
     }
     const stage = stageOf(player);
-    if (stage !== Stage.returnedOrb && stage !== Stage.beatWarlord) {
+    if ((stage !== Stage.returnedOrb && stage !== Stage.beatWarlord) || orbsAreBack(player)) {
         return;
     }
     if (owns(player, ORBS)) {

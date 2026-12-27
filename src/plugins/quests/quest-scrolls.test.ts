@@ -212,6 +212,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
         'rs:the_restless_ghost',
+        // UNVERIFIED (CQ-120): nobody has heard it
+        'rs:tree_gnome_village',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',
         // UNVERIFIED (CQ-114): nobody has heard it

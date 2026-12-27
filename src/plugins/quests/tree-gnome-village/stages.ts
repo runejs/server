@@ -57,11 +57,19 @@ export const drawsX = (player: Player): void => {
 /** Which of the four is right for this player. */
 export const xOf = (player: Player): number => Number(player.getQuest(QUEST_ID).metadata.x ?? 0);
 
+/** The orbs are back in the tree, and the King has yet to thank them: kept, so that whoever leaves in the midst of it is thanked when they come back. */
+export const orbsAreBack = (player: Player): boolean => player.getQuest(QUEST_ID).metadata.orbsAreBack === true;
+export const putsOrbsBack = (player: Player): void => {
+    loses(player, ORBS);
+    player.getQuest(QUEST_ID).metadata.orbsAreBack = true;
+    player.sendQuestVarps(QUEST_ID);
+};
+
 /** Jagex's bolren_got_orbs, gnometracker_h, _y and _x, and ballista. */
 const Varbit = { orbsReturned: 598, trackers: { height: 599, y: 600, x: 601 }, ballista: 602 } as const;
 export const villageVarps: QuestVarps = (quest, player) => {
     const stage = quest.complete ? COMPLETE : Number(quest.progress);
-    const orbsReturned = stage === COMPLETE ? 2 : stage >= Stage.returnedOrb ? 1 : 0;
+    const orbsReturned = stage === COMPLETE || quest.metadata.orbsAreBack ? 2 : stage >= Stage.returnedOrb ? 1 : 0;
     return [
         { varp: 111, value: stage },
         { varbit: Varbit.orbsReturned, value: orbsReturned },

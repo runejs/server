@@ -61,10 +61,19 @@ const chants = async (player: Player): Promise<void> => {
     }
 };
 
+/** How many hold it with the King at once: he is let go of by the last. */
+const holding = new WeakMap<Npc, number>();
+const holds = (king: Npc, more: 1 | -1): number => {
+    const now = (holding.get(king) ?? 0) + more;
+    holding.set(king, now);
+    return now;
+};
+
 /** Up to the words over it. Says whether they were there to the end. */
 export const holdsCeremony = async (player: Player, king: Npc): Promise<boolean> => {
     await onObstacle(player, async () => {
         const { camera } = player;
+        holds(king, 1);
         try {
             camera.moveTo(CAMERA, SWINGS);
             camera.lookAt(LOOKS_AT, SWINGS);
@@ -80,7 +89,9 @@ export const holdsCeremony = async (player: Player, king: Npc): Promise<boolean>
             treeMoves(player, TREE.holdsOrbs);
             await activeWorld.ticks(TICKS_TO_WORDS);
         } finally {
-            king.resumeWandering();
+            if (!holds(king, -1)) {
+                king.resumeWandering();
+            }
             if (activeWorld.playerOnline(player)) {
                 camera.reset();
                 treeMoves(player, TREE.stirs);

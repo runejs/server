@@ -155,6 +155,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [102, 1538],
     ],
     'quests/temple-of-ikov/warrior.ts': [[93, 1532]],
+    'quests/tree-gnome-village/stronghold.ts': [[2184, 1532]],
     'quests/tribal-totem/mansion.ts': [[2705, 1532]],
     'quests/waterfall/falls.ts': [[2002, 2003]],
     'quests/waterfall/golrie.ts': [[1991, 1541]],

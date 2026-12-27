@@ -1,12 +1,13 @@
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { holdsCeremony } from './ceremony';
 import { leadsOutFor } from './elkoy';
-import { AMULET, COMPLETE, ORB, ORBS, QUEST_ID, Stage, goesFrom, loses, owns, stageOf } from './stages';
+import { AMULET, COMPLETE, ORB, ORBS, QUEST_ID, Stage, goesFrom, loses, orbsAreBack, owns, putsOrbsBack, stageOf } from './stages';
 
 /** King Bolren, under his tree in the middle of the maze: king_bolren.rs2. UNVERIFIED (CQ-120). */
 const outToBattlefield: DialogueTree = [
@@ -176,9 +177,11 @@ export const talkToBolren = async ({ player, npc }: NpcInteractionAction): Promi
                     bolren => [Mood.sad, `The orbs are gone,\ntaken north of the battlefield by a Khazard warlord.\nWe're all doomed.`],
                 ];
             case Stage.beatWarlord:
-                return beginsCeremony(player, () => {
-                    begins = true;
-                });
+                return orbsAreBack(player)
+                    ? thanks
+                    : beginsCeremony(player, () => {
+                          begins = true;
+                      });
             case COMPLETE:
                 return greetsFriend(player);
             default:
@@ -189,7 +192,15 @@ export const talkToBolren = async ({ player, npc }: NpcInteractionAction): Promi
         }
     };
     const participants = [player, { npc, key: 'bolren' }];
-    if (!(await dialogue(participants, says()))) {
+    // Whoever walks off from his thanks has done it all the same, as with Lost City
+    const isDone = (): void => {
+        if (orbsAreBack(player) && activeWorld.playerOnline(player)) {
+            player.setQuestProgress(QUEST_ID, 'complete');
+        }
+    };
+    const heardOut = await dialogue(participants, says());
+    isDone();
+    if (!heardOut) {
         return;
     }
     if (out) {
@@ -199,8 +210,7 @@ export const talkToBolren = async ({ player, npc }: NpcInteractionAction): Promi
     if (!begins || !(await holdsCeremony(player, npc)) || !player.inventory.has(ORBS)) {
         return;
     }
-    // The orbs are in the tree: whoever walks off from his thanks has done it all the same, as with Lost City
-    loses(player, ORBS);
+    putsOrbsBack(player);
     await dialogue(participants, thanks);
-    player.setQuestProgress(QUEST_ID, 'complete');
+    isDone();
 };

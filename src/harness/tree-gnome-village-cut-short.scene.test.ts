@@ -1,8 +1,21 @@
 import { gameId } from '@engine/config/item-keys';
-import { MONTAI, ORBS, QUEST_ID, Stage, WARLORD, isFriendOfGnomes, stageOf } from '@plugins/quests/tree-gnome-village/stages';
+import { Position } from '@engine/world/position';
+import {
+    AMULET,
+    MONTAI,
+    ORBS,
+    QUEST_ID,
+    Stage,
+    WARLORD,
+    isFriendOfGnomes,
+    orbsAreBack,
+    stageOf,
+} from '@plugins/quests/tree-gnome-village/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
+import { Fighter } from './util/cut-short';
 import { Walker } from './util/walker/walker';
 
 /** Tree Gnome Village where something goes otherwise: a full pack, orbs lost, the thanks walked away from; and Montai's catapult, for everybody. */
@@ -15,6 +28,8 @@ describe('Tree Gnome Village, cut short', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let walker: Walker;
+    /** The second player, whose client can be lost and opened again. */
+    let hero: Fighter;
     const said = (lines: string[]): string => lines.join(' / ');
     const one = (key: string) => ({ itemId: gameId(key), amount: 1 });
 
@@ -27,8 +42,11 @@ describe('Tree Gnome Village, cut short', () => {
             equipment: { main_hand: one('rs:abyssal_whip'), torso: one('rs:rune_platebody'), legs: one('rs:rune_platelegs') },
             inventory: Array.from({ length: 28 }, () => one('rs:logs')),
         });
-        ({ player, time } = await scene.begin());
+        scene.placeSecondPlayer({ at: { x: 2541, y: 3170 }, skills: { attack: 60, hitpoints: 60 } });
+        const begun = await scene.begin();
+        ({ player, time } = begun);
         walker = new Walker(scene, player, time);
+        hero = new Fighter(scene, time, begun.second!);
     }, 240_000);
 
     afterAll(async () => {
@@ -78,6 +96,42 @@ describe('Tree Gnome Village, cut short', () => {
             expect(heard).not.toContain('Thank you King Bolren.');
             await walker.step(3);
             expect(isFriendOfGnomes(walker.me)).toBe(true);
+        },
+        PLAY,
+    );
+
+    it(
+        'thanks whoever left the world in the midst of it, when they are back',
+        async () => {
+            const { player: him } = hero;
+            him.setQuestProgress(QUEST_ID, Stage.beatWarlord);
+            him.giveItem(one(ORBS));
+            him.teleport(new Position(BY_BOLREN.x, BY_BOLREN.y, 0));
+            await time.advance(2);
+            const readsUntil = async (last: string) => {
+                await hero.clicks('Talk-to', ({ type, name }) => type === 'npc' && name === KING);
+                const talk = new Conversation(hero.channel, time);
+                const box = async () => (await talk.text()).join(' ');
+                for (let step = 0; step < 160 && !(await box()).includes(last); step++) {
+                    await talk.click('Click here to continue').catch(() => time.advance(1));
+                }
+                expect(await box()).toContain(last);
+                return talk;
+            };
+            await readsUntil('come to rest gently');
+            await hero.isTakenOut();
+            await hero.comesBack();
+            const held = () => hero.player.inventory.amount(gameId(ORBS));
+            expect([stageOf(hero.player), orbsAreBack(hero.player), held(), hero.player.lock.locked]).toEqual([
+                Stage.beatWarlord,
+                true,
+                0,
+                false,
+            ]);
+            await readsUntil('come to rest gently');
+            hero.player.interfaceState.closeAllSlots();
+            await time.advance(3);
+            expect([isFriendOfGnomes(hero.player), hero.player.inventory.amount(gameId(AMULET))]).toEqual([true, 1]);
         },
         PLAY,
     );
