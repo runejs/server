@@ -101,12 +101,13 @@ describe("Witch's House", () => {
             await walker.use('Door', 'Open', { near: { x: 2900, y: 3473 } });
             expect(walker.at).toEqual({ x: 2901, y: 3473, level: 0 });
             await walker.climb('Climb-down', { x: 2907, y: 3476 });
-            const before = walker.me.skills.hitpoints.level;
             await walker.go(2903, 9874);
+            const { level } = walker.me.skills.hitpoints;
+            journal.splice(0);
             const shock = said(await walker.use('Gate', 'Open', { near: { x: 2902, y: 9874 } }));
             expect(shock).toContain('As your bare hands touch the gate you feel a shock.');
             await walker.step(2);
-            expect(before - walker.me.skills.hitpoints.level).toBe(Math.floor(before / 10) + 1);
+            expect(journal.filter(({ what }) => what === 'hurt').map(({ detail }) => detail)).toEqual([Math.floor(level / 10) + 1]);
             expect(walker.at.x).toBe(2903);
             await walker.item('rs:leather_gloves', 'Wear');
             await walker.step(2);
