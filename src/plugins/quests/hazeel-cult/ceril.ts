@@ -10,7 +10,10 @@ import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { ARMOUR, CERIL, COINS, COMPLETE, GUARD, JONES, QUEST_ID, Stage, goesFrom, isForHazeel, stageOf } from './stages';
 
-/** Sir Ceril Carnillean, who will have his armour back: ceril_carnillean.rs2, and the cupboard's end from quest_hazeelcult.rs2. UNVERIFIED (CQ-118). */
+/**
+ * Sir Ceril Carnillean, who will have his armour back: ceril_carnillean.rs2, and the cupboard's end from quest_hazeelcult.rs2. The words are in the two
+ * later games' transcripts too, so of August 2007 at the latest, but for four lines; the faces are Lost City's.
+ */
 const WITHIN_REACH = 6;
 const nearby = (player: Player, key: string): Npc | undefined =>
     activeWorld
@@ -237,7 +240,8 @@ const upstairs: DialogueTree = [
 
 const FIVE_COINS = 5;
 /**
- * The scroll of an end that is none yet, with a dirge. UNVERIFIED (CQ-118): so in Lost City, which has it from a picture of early 2005.
+ * The scroll of an end that is none yet, with a dirge: Lost City's, from a picture of early 2005; "Congratulations! You have - kind of - completed the
+ * Hazeel Cult!" in RuneScape's transcript, and in Old School "Oh Dear!" plays to it.
  */
 const showsMockScroll = (player: Player): void => {
     const { questReward } = widgets;

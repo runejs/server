@@ -82,7 +82,7 @@ const brewsPotions = (player: Player): DialogueTree => [
         ],
         `Can you make a potion that makes it seem like I'm dead?`,
         [
-            // UNVERIFIED (MR-94): this question and his two answers are 2009scape's words alone. A film would settle it.
+            // This question and his two answers are 2009scape's, and word for word on RuneScape's page of him
             player => [Mood.neutral, `Can you make a potion that makes it seem like I'm dead?`],
             apothecary => [
                 Mood.neutral,

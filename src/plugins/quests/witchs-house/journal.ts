@@ -5,7 +5,7 @@ import { Stage } from './stages';
 /**
  * Lost City 377's ball_journal.rs2, which has the second page off a film, and the rest from RuneScape 3 and Old School.
  *
- * UNVERIFIED (CQ-114): every page but that one. A picture of each would settle it.
+ * The two later games' journals have all but one of its texts, one of them nearly.
  */
 const agreed = done('A small boy has kicked his ball over the fence into the\nnearby garden, and I have agreed to retrieve it for him.');
 const intoTheGarden = journal(

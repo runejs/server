@@ -18,7 +18,7 @@ const REASONS: Record<Colour, string> = {
 const GENERAL: Record<Colour, string> = { red: 'General Bentnoze', green: 'General Wartface' };
 
 /** Asked of one that is quarrelling, who answers and is answered back (the OSRS wiki's transcript, its third dialogue). */
-// UNVERIFIED (CQ-44): that it was there in 2006, and the faces; Lost City 377 has no such talk. A film of it would settle both.
+// Both later games have it, so August 2007 had; Lost City 377 has no such talk. The faces are ours.
 const askWhy = (player: Player, goblin: Npc, rival: Npc): Promise<boolean> => {
     const [mine, theirs] = [colourOf(goblin), colourOf(rival)];
     return dialogue(

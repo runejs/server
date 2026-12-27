@@ -20,7 +20,10 @@ import { showStage } from '@plugins/objects/staged-object';
 import { Mood } from '@plugins/quests/mesanim';
 import { CHEESE, DOOR_KEY, GLOVES, MAGNET, MOUSE, QUEST_ID, Stage, goesFrom, isUnderWay, owns, stageOf } from './stages';
 
-/** Into the house, down to the magnet, and out by the mouse's door: quest_ball.rs2. UNVERIFIED (CQ-114). */
+/**
+ * Into the house, down to the magnet, and out by the mouse's door: quest_ball.rs2. The words are in a later game's transcript too. UNVERIFIED (CQ-114): the
+ * ticks, movements and sounds, Lost City's alone.
+ */
 export const PLANT = 2867;
 export const FRONT_DOOR = 2861;
 export const BACK_DOOR = 2862;

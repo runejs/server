@@ -35,7 +35,8 @@ import { type Star, flies } from './stars';
  * player calls one of their own, whom nobody else sees: his looks are that player's stage (the coordinator, 27 December 2026). Whatever cuts
  * one of the three short leaves the stage as it was, and calling him again begins it anew.
  *
- * quest_druidspirit.rs2 and filliman.rs2, which says of its stars that they do set out from fixed tiles. UNVERIFIED (CQ-113), all of it.
+ * quest_druidspirit.rs2 and filliman.rs2, which says of its stars that they do set out from fixed tiles. The words are recorded or in
+ * both later games, but for two. UNVERIFIED (CQ-113): the ticks, tiles, movements and sounds, Lost City's alone.
  */
 export const GROTTO = { enter: 3516, water: 3520, altar: 3521, exits: [3525, 3526] } as const;
 const INSIDE = { x: 3442, y: 9734 };

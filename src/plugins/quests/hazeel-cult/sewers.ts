@@ -5,7 +5,10 @@ import { Position } from '@engine/world/position';
 import { Sound, onObstacle, tick } from '@plugins/skills/agility/obstacles';
 import { QUEST_ID } from './stages';
 
-/** The cave, the raft and the five valves above it, which send it farther the more of them are right: quest_hazeelcult.rs2. UNVERIFIED (CQ-118). */
+/**
+ * The cave, the raft and the five valves above it, which send it farther the more of them are right: quest_hazeelcult.rs2. The words are in a later game's
+ * transcript too, but for one. UNVERIFIED (CQ-118): the ticks and sounds, Lost City's alone.
+ */
 export const CAVE = 2852;
 export const CAVE_STAIRS = 2853;
 export const RAFT = 2849;

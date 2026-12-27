@@ -6,7 +6,10 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { COMPLETE, MARK, POISON, SCROLL, Stage, goesFrom, isForHazeel, manOrLady, stageOf, takesSide } from './stages';
 
-/** Clivet, by the raft in the cave, where the player takes a side: clivet.rs2. UNVERIFIED (CQ-118). */
+/**
+ * Clivet, by the raft in the cave, where the player takes a side: clivet.rs2. The words are in the two later games' transcripts too, so of August 2007 at
+ * the latest; the faces are Lost City's.
+ */
 const gives = (player: Player, key: string): void => giveOrDrop(player, { itemId: gameId(key), amount: 1 });
 
 const talksOfRubbish = (): DialogueTree => [

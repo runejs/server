@@ -13,10 +13,9 @@ import { EMPTY_ORB, FULL_ORB, QUEST_ID, RESEARCH_NOTES, SMALL_POUCH, Stage, stag
  * The Mage of Zamorak in Varrock's Chaos Temple. Box by box as the films have him (stages.ts), and where they do not go the RuneScape
  * wiki's transcript of the miniquest, whose older words are the films'.
  */
-// UNVERIFIED (CQ-65): what no film picks: buying runes and annoying him, "All hail Zamorak!", "No" to helping him, three of the four
-// questions about the orb, the talk about a lost orb, one in the bank and a full inventory, "So what is this 'abyss' stuff?" past its first box,
-// the danger, and the menus after those; the RuneScape wiki's, and for the danger the OSRS transcript of 2021, which still has the
-// skull. His faces and his cast at "Be QUIET or be DEAD!" are Lost City 377's. A film that picks them would settle each.
+// What no film picks (buying runes and annoying him, "All hail Zamorak!", "No" to helping him, most about the orb, the danger) is recorded or in a later
+// game's transcript, word for word: the RuneScape wiki's, and for the danger Old School's of 2021, which still has the skull. His faces there, and his
+// cast at "Be QUIET or be DEAD!", are Lost City 377's.
 
 type Label =
     | 'intro'

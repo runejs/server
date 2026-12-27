@@ -12,7 +12,7 @@ import { MOULD, Stage, drawWords, isBetween, isDone, reach, sigilsOf, sigilsWant
  * Denath and his disciples in the throne room, but for Matthew. Their talks are Old School's transcript, where the recordings have not got
  * them: 572 t862 to 905, 3333 t1842 to 1870.
  *
- * UNVERIFIED (CQ-110 c): so all that is said to choices no recording took. A film of the room from 2005 to 2007 would settle it.
+ * What is said to choices no recording took is in both later games' transcripts, but for four lines, so of August 2007 at the latest.
  */
 const him = (player: Player): string => (player.appearance.gender === 0 ? 'him' : 'her');
 

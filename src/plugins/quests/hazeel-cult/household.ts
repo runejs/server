@@ -4,7 +4,10 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { COMPLETE, Stage, isForHazeel, manOrLady, stageOf } from './stages';
 
-/** The guard, the boy and the chef: carnillean_guard.rs2, philipe_carnillean.rs2 and claus_the_chef.rs2. UNVERIFIED (CQ-118). */
+/**
+ * The guard, the boy and the chef: carnillean_guard.rs2, philipe_carnillean.rs2 and claus_the_chef.rs2. The two later games have nearly all their words
+ * too, so of August 2007 at the latest; the faces are Lost City's.
+ */
 const guardSays = (player: Player): DialogueTree => {
     const forHazeel = isForHazeel(player);
     switch (stageOf(player)) {
@@ -234,7 +237,7 @@ const clausSays = (player: Player): DialogueTree => {
 
 /**
  * Lost City has none of hers. While the quest is on, Old School's words from before it rewrote the quest, of which RuneScape has those for Hazeel's
- * side too; before and after it, 2009scape's. UNVERIFIED (CQ-118): the faces, and that 2006 had them.
+ * side too; before and after it, 2009scape's, which RuneScape has as well. The faces are ours.
  */
 const henryetaSays = (player: Player): DialogueTree => {
     const HELLO_LADY: DialogueTree[number] = player => [Mood.neutral, `Hello.`];

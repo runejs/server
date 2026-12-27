@@ -17,7 +17,8 @@ import { ARMOUR, COMPLETE, HAZEEL, SCROLL, Stage, goesFrom, isForHazeel, owns, s
 
 /**
  * Alomone, his cultists and Hazeel himself: alomone.rs2 and hazeel_cultist.rs2. The words of the end are the film's (NqgES3kGOHI, 4 March 2007),
- * which has two of Lost City's boxes otherwise: "reading the scroll" and "at you directly". UNVERIFIED (CQ-118): all else.
+ * which has two of Lost City's boxes otherwise: "reading the scroll" and "at you directly". The rest is in the later games'
+ * transcripts too, but for four lines; the faces, and every tick of the end the film does not show, are Lost City's: UNVERIFIED (CQ-118).
  */
 const talksTo = async ({ player, npc }: NpcInteractionAction, key: string, tree: (sets: () => void) => DialogueTree): Promise<boolean> => {
     let isAngered = false;
