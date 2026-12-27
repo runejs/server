@@ -2,6 +2,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import { ambientOf } from '@engine/world/actor/ambient/runner';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
+import { attackRefused } from './attack-rules';
 import { combatStateOf, isDying, markInCombat, rememberAttack } from './combat-state';
 import { missesUnnoticed } from './npc-details';
 import { brokenOff } from './npc-rules';
@@ -91,6 +92,10 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             const now = attacker.tickQueue.currentTick;
             if (verdict === 'wait' || (now < state.nextAttackTick && !strategy.hastens?.(attacker))) {
                 return;
+            }
+            if (isPlayer(attacker) && attackRefused(attacker, target, strategy.means === 'magic' ? 'magic' : 'other', 'swing')) {
+                end();
+                return false;
             }
             state.nextAttackTick = now + strategy.speed(attacker);
             markInCombat(attacker);

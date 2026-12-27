@@ -232,10 +232,10 @@ describe('a random event of a skill', () => {
             // 40 all round and 99 hitpoints is level 56 or so: the one for 41 to 60
             expect(guardian.combatLevel).toBe(79);
             expect(combatStateOf(guardian).target).toBe(me());
-            expect(attackRefused(me(), guardian, 'other', true)).toBe(false);
+            expect(attackRefused(me(), guardian, 'other', 'unasked')).toBe(false);
             // Somebody else, who stands where they stand
             const stranger: Player = Object.create(me(), { sendMessage: { value: () => undefined } });
-            expect(attackRefused(stranger, guardian, 'other', true)).toBe(true);
+            expect(attackRefused(stranger, guardian, 'other', 'unasked')).toBe(true);
 
             me().teleport(new Position(FIELD.x + 20, FIELD.y, 0));
             await time.advance(25);

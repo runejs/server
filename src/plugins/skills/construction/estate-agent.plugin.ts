@@ -53,7 +53,7 @@ const buy = (player: Player): void => {
 const sale = (player: Player): DialogueTree => [
     player => [Mood.quiz, `How can I get a house?`],
     agent => [
-        Mood.happy,
+        Mood.neutral,
         `I can sell you a starting house in Rimmington for 1000 coins. As you increase your construction skill you will be able to have your house moved to other areas and redecorated in other styles.`,
     ],
     agent => [Mood.quiz, `Do you want to buy a starter house?`],
@@ -69,11 +69,11 @@ const sale = (player: Player): DialogueTree => [
                 : [
                       execute(() => buy(player)),
                       agent => [
-                          Mood.happy,
+                          Mood.neutral,
                           `Thank you. Go through the Rimmington house portal and you will find your house ready for you to start building in it.`,
                       ],
                       execute(() => giveOrDrop(player, { itemId: gameId(GUIDE), amount: 1 })),
-                      agent => [Mood.happy, `This book will help you to start building your house.`],
+                      agent => [Mood.neutral, `This book will help you to start building your house.`],
                   ]),
         ],
         `No thanks`,
@@ -88,9 +88,9 @@ const sale = (player: Player): DialogueTree => [
 const guidebook = (player: Player): DialogueTree => [
     player => [Mood.quiz, `Could I have a Construction guide book?`],
     ...(player.hasItemInInventory(GUIDE)
-        ? [agent => [Mood.neutral, `You've already got one!`]]
+        ? [agent => [Mood.angry, `You've already got one!`]]
         : player.inventory.hasSpace()
-          ? [agent => [Mood.happy, `Certainly.`], execute(() => player.giveItem(GUIDE))]
+          ? [agent => [Mood.neutral, `Certainly.`], execute(() => player.giveItem(GUIDE))]
           : [agent => [Mood.neutral, `Not until you free up some inventory space.`]]),
 ];
 
@@ -224,7 +224,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
         [player, { npc, key: 'agent' }],
         [
-            agent => [Mood.happy, `Hello. Welcome to the Gielinor Housing Agency! What can I do for you?`],
+            agent => [Mood.neutral, `Hello. Welcome to the Gielinor Housing Agency! What can I do for you?`],
             options =>
                 houseOf(player)
                     ? [

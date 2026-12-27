@@ -143,9 +143,6 @@
     "quest: Ghosts Ahoy": {
         "57_54 the ghost ship's deck": ["rs:ghost_sailor"]
     },
-    "quest: Hazeel Cult": {
-        "40_151 the cult's cave, and the Clock Tower's rats": ["rs:alomone","rs:clivet","rs:dungeon_rat","rs:hazeel_cultist","rs:rat"]
-    },
     "quest: Heroes' Quest": {
         "42_148 the lava eels' pool": ["object 2630"],
         "43_49 Scarface Pete's mansion": ["rs:grip","rs:guard_dog","rs:pirate_guard"],
@@ -180,9 +177,6 @@
         "32_61 Lunar Isle": ["object 2646","object 16700","rs:baba_yaga","rs:melana_moonlander","rs:rimae_sirsalis"],
         "33_60 Lunar Isle": ["object 2646","object 17010"],
         "33_61 Lunar Isle": ["object 2646"]
-    },
-    "quest: Monk's Friend": {
-        "40_150 the thieves' cave, and the Clock Tower's cellars": ["rs:head_thief","rs:thief:282"]
     },
     "quest: Monkey Madness": {
         "37_154": ["rs:daero"],
@@ -254,12 +248,6 @@
     "quest: Swan Song": {
         "36_56 south of Piscatoris": ["object 1281","object 1309","object 14902","object 14903","object 14904","object 14905","object 14906","object 14907","object 14913","object 14914"],
         "36_57 Piscatoris": ["object 14921","rs:arnold_lydspor","rs:devin_mendelberg","rs:fishing_spot:3848","rs:skeleton_mage:3851"]
-    },
-    "quest: Temple of Ikov": {
-        "41_153": ["rs:scorpion","rs:skeleton:93"],
-        "41_154": ["rs:guardian_of_armadyl","rs:guardian_of_armadyl:275","rs:lesser_demon","rs:skeleton:92","rs:skeleton:93"],
-        "42_153": ["rs:ice_spider"],
-        "49_54 Lucien's house": ["rs:lucien","rs:rat"]
     },
     "quest: The Dig Site": {
         "52_152 under the Dig Site": ["object 17385","rs:doug_deeping","rs:skeleton"],

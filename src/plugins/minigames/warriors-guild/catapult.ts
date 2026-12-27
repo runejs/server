@@ -193,7 +193,7 @@ const dodges = async (player: Player): Promise<void> => {
         [player, { npc: 'rs:gamfred', key: 'gamfred' }],
         [
             gamfred => [
-                Mood.angry,
+                Mood.shock,
                 `Watch out! You'll need to equip the shield as soon as you're on the target spot else you could get hit! Speak to me to get one, and make sure both your hands are free to equip it.`,
             ],
         ],

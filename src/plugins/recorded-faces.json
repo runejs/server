@@ -1,0 +1,797 @@
+{
+    "items/capes/skillcape-sale.ts": {
+        "player: But, unfortunately, I don't have enough money with me.": ["sad", "3129 t462"],
+        "npc: Well, come back and see me when you do.": ["neutral", "3129 t463"]
+    },
+    "items/mend-worn-items.ts": {
+        "npc: There you go, happy doing business with you!": ["happy", "1757 t18900"]
+    },
+    "items/odds-and-ends.plugin.ts": {
+        "player: Err, why am I searching an empty tray?": ["quiz", "3231 t3074"]
+    },
+    "minigames/gnomeball/referee.ts": {
+        "npc: You can pass to the green winger gnomes. Then you can make a run and they'll pass back. Otherwise, if you're feeling brave, you can just charge and dodge.": [
+            "neutral",
+            "3275 t10278"
+        ],
+        "player: Sounds easy enough.": ["neutral", "3275 t10279"],
+        "npc: The main aim is to leave with no broken limbs. I think you should be fine.": ["neutral", "3275 t10280"],
+        "npc: It's a rough game but great fun. It's also great for improving agility. So do you fancy a game?": ["neutral", "3275 t10269"],
+        "player: Looks too dangerous for me!": ["neutral", "3275 t10271"],
+        "player: Okay then, I'll have a go.": ["neutral", "3275 t10276"],
+        "npc: Great stuff! There are few rules to Gnomeball, so it can get a bit rough.": ["neutral", "3275 t10277"]
+    },
+    "minigames/mage-training-arena/guardians.plugin.ts": {
+        "npc: Greetings. What wisdom do you seek?": ["neutral", "1757 t16849"],
+        "player: Who created it?": ["quiz", "1757 t16854"],
+        "npc: Good question. It was originally made by the ancestors of the wizards in the Wizards Tower. However, it was destroyed by melee and ranged warriors who took offence at the use of this new 'Magic Art'. Recently,": [
+            "neutral",
+            "1757 t16855"
+        ],
+        "npc: the current denizens of the Wizards Tower have resurrected the arena including various Guardians you will see as you look around. We are here to help and to ensure things run smoothly.": [
+            "neutral",
+            "1757 t16856"
+        ],
+        "player: Interesting. So what can I do here?": ["quiz", "1757 t16856"],
+        "npc: Well young one, you have entered the Magic Training Arena. It was built at the start of the Fifth Age, when runestones were first discovered. It was made because of the many pointless accidents caused by inexperienced": [
+            "neutral",
+            "1757 t16853"
+        ],
+        "npc: mages.": ["neutral", "1757 t16854"],
+        "npc: You may train up your skill in the magic arts by travelling through one of the portals at the back of this entrance hall. By training up in one of these areas you will be awarded special Pizazz Points unique to each": [
+            "neutral",
+            "1757 t16857"
+        ],
+        "npc: room. With these points you may claim a variety of items from my fellow guardian up the stairs.": ["neutral", "1757 t16858"],
+        "player: How do you record the points I have earned?": ["quiz", "1757 t16859"],
+        "npc: You really are full of questions! You will need a special Pizazz Progress Hat! I can give you one if you so wish to train here.": [
+            "neutral",
+            "1757 t16860"
+        ],
+        "player: Yes please!": ["happy", "1757 t16861"],
+        "player: Can you explain the different portals?": ["quiz", "1757 t16867"],
+        "npc: They lead to four areas to train your magic: The Telekinetic Theatre, The Alchemists' Playground, The Enchanting Chamber, and The Creature Graveyard.": [
+            "neutral",
+            "1757 t16868"
+        ],
+        "player: Talk to it?": ["shock", "1757 t16863"],
+        "npc: Well of course, it's a magic Pizazz Progress Hat! Mind your manners though, hats have feelings too!": [
+            "neutral",
+            "1757 t16864"
+        ],
+        "player: Er... if you insist.": ["quiz", "1757 t16865"],
+        "npc: Oh, and a word of warning: should you decide to leave the rooms by any method other than the exit portals, you will be teleported to the entrance and have any items that you picked up in the room removed.": [
+            "neutral",
+            "1757 t16866"
+        ]
+    },
+    "minigames/mage-training-arena/shop.plugin.ts": {
+        "npc: Have you spoken to my fellow guardian downstairs?": ["neutral", "1757 t16832"],
+        "player: Nope.": ["neutral", "1757 t16834"],
+        "npc: Well, you need to talk to him first.": ["neutral", "1757 t16836"],
+        "player: Hi.": ["neutral", "1757 t16848"],
+        "npc: Greetings. What wisdom do you seek?": ["neutral", "1757 t16849"]
+    },
+    "minigames/pyramid-plunder/game.ts": {
+        "npc: You've had your five minutes of plundering. Now be off with you!": ["neutral", "549 t1555"]
+    },
+    "minigames/pyramid-plunder/talk.ts": {
+        "npc: You shouldn't have that thing in the first place, thief!": ["angry", "552 t12190"],
+        "npc: *sigh* Not another one.": ["bored", "1788 t5679"],
+        "player: Another what?": ["quiz", "1788 t5681"],
+        "npc: Another 'archaeologist'.": ["bored", "1788 t5682"],
+        "player: That's a shame, have you got anything else I could do while I'm here?": ["quiz", "1788 t5685"],
+        "npc: If it will keep you out of mischief I suppose I could set something up for you...": ["bored", "1788 t5686"],
+        "npc: I have a few rooms full of some things you humans might consider valuable, do you want to give it a go?": [
+            "neutral",
+            "1788 t5687"
+        ],
+        "player: I know what I'm doing - let's get on with it.": ["happy", "1788 t5693"],
+        "npc: Fine, I'll take you to the first room now...": ["bored", "1788 t5694"],
+        "npc: Ouch!": ["scared", "331 t5732"],
+        "player: Are you alright?": ["quiz", "331 t5735"],
+        "npc: I'm fine, I'm fine. Just a scratch.": ["neutral", "331 t5736"],
+        "npc: Me? I'm Tarik.": ["quiz", "331 t5738"],
+        "player: That hat you're wearing doesn't look like it comes from around here?": ["quiz", "331 t5739"],
+        "player: Yes, show me the money.": ["happy", "1788 t5800"],
+        "npc: You wanna sell that mate?": ["happy", "1788 t5797"],
+        "npc: Cheers mate!": ["happy", "1788 t5801"]
+    },
+    "minigames/warriors-guild/catapult.ts": {
+        "npc: Watch out! You'll need to equip the shield as soon as you're on the target spot else you could get hit! Speak to me to get one, and make sure both your hands are free to equip it.": [
+            "shock",
+            "2262 t904"
+        ]
+    },
+    "minigames/warriors-guild/cyclopes.ts": {
+        "npc: Well, since you haven't shown me a defender to prove your prowess as a warrior,": ["happy", "3276 t2001"],
+        "npc: I'll release some cyclopes which might drop bronze defenders for you to start off with, unless you show me another. Have fun in there.": [
+            "happy",
+            "3276 t2004"
+        ]
+    },
+    "minigames/warriors-guild/people.ts": {
+        "npc: Ah, but I can see you are already as strong as is possible! Perhaps you have come to me to purchase a Cape of Strength, and thus join the elite few who have mastered this exacting skill?": [
+            "neutral",
+            "1698 t3664"
+        ],
+        "npc: Why hello there! I'm Kamfreena. Like the look of my pets? I think they're eyeing you up.": ["happy", "3276 t2070"]
+    },
+    "npcs/al-kharid/leaflet-dropper.plugin.ts": {
+        "npc: Here! Take one and let me get back to work.": ["bored", "3172 t807"],
+        "npc: I still have hundreds of these flyers to hand out, I wonder if Ali would notice if I quietly dumped them somewhere?": [
+            "quiz",
+            "3172 t809"
+        ],
+        "npc: I don't have time to talk right now! Ali Morrisane is paying me to hand out these flyers.": ["neutral", "3172 t786"]
+    },
+    "npcs/ardougne/shopkeeper-talk.plugin.ts": {
+        "player: No thanks.": ["neutral", "3216 t2106"]
+    },
+    "npcs/barbarian-village/litara.plugin.ts": {
+        "npc: Hello there. You look lost, are you okay?": ["happy", "1858 t29021"]
+    },
+    "npcs/barbarian-village/oracle-wisdom.ts": {
+        "player: Can you impart your wise knowledge to me, O Oracle?": ["quiz", "3243 t204"]
+    },
+    "npcs/barbarian-village/tassie-slipcast.plugin.ts": {
+        "npc: Please feel free to use the pottery wheel, I won't be using it all the time. Put your pots in the kiln when you've made one.": [
+            "neutral",
+            "3211 t269"
+        ],
+        "npc: And make sure you tidy up after yourself!": ["angry", "3211 t271"]
+    },
+    "npcs/burthorpe/rogues-den-people.plugin.ts": {
+        "npc: You know it's sometimes funny how things work out, I lose some gold but find an item, or I lose an item and find some gold... no-one ever knows what's gone where ya know.": [
+            "shifty",
+            "3131 t17437"
+        ],
+        "player: Okay... I'll be going now.": ["shock", "3131 t17823"]
+    },
+    "npcs/burthorpe/townsfolk.plugin.ts": {
+        "npc: Oh...er...nothing!": ["shifty", "3250 t4780"]
+    },
+    "npcs/canifis/shopkeeper-talk.plugin.ts": {
+        "npc: You are looking for clothes, yes? You look at my products! I have very many nice clothes, yes?": ["neutral", "1885 t1624"]
+    },
+    "npcs/catherby/hickton.plugin.ts": {
+        "npc: Welcome to Hickton's Archery Store. Do you want to see my wares?": ["neutral", "3131 t9869"],
+        "player: No, I prefer to bash things close up.": ["neutral", "3131 t9922"]
+    },
+    "npcs/cats/cats.plugin.ts": {
+        "player: That cat sure loves to be stroked.": ["happy", "1704 t967"],
+        "player: That kitten loves to play with that ball of wool. I think it is its favourite.": ["happy", "3213 t901"]
+    },
+    "npcs/crafting-guild/master-crafters.plugin.ts": {
+        "player: Are you the person I need to talk to about buying a Skillcape of Crafting?": ["quiz", "3131 t70"],
+        "player: 99000 gold! Are you mad?": ["quiz", "3131 t487"],
+        "npc: Not at all; there are many other adventurers who would love the opportunity to purchase such a prestigious item! You can find me here if you change your mind.": [
+            "neutral",
+            "3131 t488"
+        ],
+        "player: That's fine.": ["happy", "3131 t598"],
+        "player: May I have another hood for my cape, please?": ["quiz", "3129 t295"],
+        "npc: Most certainly, and free of charge!": ["neutral", "3129 t297"],
+        "player: But, unfortunately, I don't have enough money with me.": ["sad", "3129 t462"],
+        "npc: Well, come back and see me when you do.": ["neutral", "3129 t463"],
+        "npc: Unfortunately all Skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.": [
+            "sad",
+            "3129 t1288"
+        ],
+        "npc: Excellent! Wear that cape with pride my friend.": ["happy", "3129 t1408"]
+    },
+    "npcs/desert/shopkeeper-talk.plugin.ts": {
+        "player: No thanks.": ["neutral", "3216 t2106"],
+        "player: Hello.": ["neutral", "331 t6414"],
+        "npc: What can I do for you?": ["quiz", "331 t6524"],
+        "player: What do you have for sale?": ["quiz", "331 t6526"],
+        "npc: All sorts of things. Why don't you have a look?": ["quiz", "331 t6527"]
+    },
+    "npcs/desert/zahur.plugin.ts": {
+        "npc: I didn't find anything that I could clean.": ["sad", "333 t4006"],
+        "npc: I'll want 200 coins to clean each herb.": ["neutral", "3159 t101"]
+    },
+    "npcs/draynor/bank-robbery/bank-guard.plugin.ts": {
+        "npc: Yes?": ["neutral", "321 t2702"],
+        "player: That wall doesn't look very good.": ["quiz", "321 t2707"],
+        "npc: No, it doesn't.": ["neutral", "321 t2708"],
+        "player: Are you going to tell me what happened?": ["quiz", "321 t2712"],
+        "npc: I could do.": ["neutral", "321 t2713"],
+        "player: Ok, go on!": ["happy", "321 t2714"],
+        "npc: Someone smashed the wall when they were robbing the bank.": ["neutral", "321 t2715"],
+        "player: Someone's robbed the bank?": ["shock", "321 t2716"],
+        "npc: Yes.": ["neutral", "321 t2717"],
+        "player: But... was anyone hurt? Did they get anything valuable?": ["shock", "321 t2718"],
+        "npc: Yes, but we were able to get more staff and mend the wall easily enough.": ["neutral", "321 t2719"],
+        "npc: The Bank has already replaced all the stolen items that belonged to customers.": ["neutral", "321 t2720"],
+        "player: Oh, good... but the bank staff got hurt?": ["shock", "321 t2721"],
+        "npc: Yes, but the new ones are just as good.": ["neutral", "321 t2722"],
+        "player: You're not very nice, are you?": ["neutral", "321 t2723"],
+        "npc: No-one's expecting me to be nice.": ["neutral", "321 t2724"],
+        "player: Anyway... So, someone's robbed the bank?": ["confused", "321 t2725"],
+        "player: Do you know who did it?": ["quiz", "321 t2727"],
+        "npc: We are fairly sure we know who the robber was. The security recording was damaged in the attack, but it still shows his face clearly enough.": [
+            "neutral",
+            "321 t2728"
+        ],
+        "player: You've got a security recording?": ["quiz", "321 t2729"],
+        "npc: Yes. Our insurers insisted that we install a magical scrying orb.": ["neutral", "321 t2730"],
+        "player: Can I see the recording?": ["happy", "321 t2733"],
+        "npc: I suppose so. But it's quite long.": ["neutral", "321 t2734"],
+        "player: That's ok, show me the recording.": ["happy", "321 t2737"],
+        "npc: Alright... The bank's magical playback device will feed the recorded images into your mind. Just shut your eyes.": [
+            "neutral",
+            "321 t2738"
+        ]
+    },
+    "npcs/draynor/bank-robbery/telescope.plugin.ts": {
+        "player: Well, you robbed a bank, and I bet you're now planning something to do with that Tower!": ["angry", "3202 t11455"],
+        "npc: Robbed a bank? What in the world could make you think I robbed a bank?": ["shock", "3202 t11456"],
+        "player: I've seen the bank's security recording! You broke into the bank, killed a load of people and you even stole that party hat! And I bet that's how you got all this fancy furniture!": [
+            "angry",
+            "3202 t11457"
+        ],
+        "npc: The bank showed you their security recording?": ["shifty", "3202 t11458"],
+        "npc: Oh well, at least you'll never be able to tell the bank about me. They'll never listen.": ["sad", "3202 t11459"],
+        "player: So you're just going to get away with it?": ["quiz", "3202 t11460"],
+        "npc: I certainly hope so!": ["happy", "3202 t11461"],
+        "player: But that's... well, it's WRONG!": ["sad", "3202 t11462"],
+        "npc: Wrong? WRONG? I'll tell you what's wrong!": ["angry", "3202 t11463"],
+        "npc: I've spent my whole life travelling the world, doing quests for people, saving lives, saving villages from terrifying monsters and all that sort of thing.": [
+            "angry",
+            "3202 t11464"
+        ],
+        "npc: Now I'm old, and where do I have to live? In this freezing old house next to a pig-sty, with a bunch of yobs outside who can't keep their hands off the market stalls! What sort of reward is that?": [
+            "angry",
+            "3202 t11465"
+        ],
+        "npc: So don't talk to me about right and wrong!": ["angry", "3202 t11466"],
+        "player: Maybe someone SHOULD talk to you about right and wrong...": ["angry", "3202 t11467"],
+        "npc: Bah!": ["angry", "3202 t11468"],
+        "player: I see you've got your telescope pointing at the Wizards' Tower.": ["quiz", "3202 t11449"],
+        "npc: Oh, do I? Well, why does that interest you?": ["shifty", "3202 t11453"]
+    },
+    "npcs/draynor/master-gardener.plugin.ts": {
+        "player: Can I buy a Skillcape of Farming from you?": ["quiz", "3131 t5565"],
+        "player: I'm not paying that.": ["neutral", "3131 t5869"],
+        "npc: No skin off my teeth, but if you change your mind, the price will still be the same.": ["neutral", "3131 t5870"],
+        "player: Sure, not many people own one.": ["happy", "3131 t5990"]
+    },
+    "npcs/edgeville/brother-althric.plugin.ts": {
+        "player: Very nice rosebushes you have here.": ["neutral", "3243 t48"],
+        "npc: Yes, it has taken me many long hours in this garden to bring them to this state of near-perfection.": ["neutral", "3243 t49"]
+    },
+    "npcs/edgeville/brother-jered.plugin.ts": {
+        "player: No thanks, I can't afford one of those.": ["sad", "3131 t14245"],
+        "npc: I am sorry to hear that. If you should find yourself in wealthier times come back and see me.": ["neutral", "3131 t14246"],
+        "player: Yes, please. So few people have Skillcapes of Prayer!": ["happy", "3131 t14449"],
+        "npc: One as pious as you has certainly earned the right to wear one, but the monastery requires a donation of 99000 coins for the privilege.": [
+            "neutral",
+            "3131 t14450"
+        ],
+        "player: I am always happy to contribute towards the monastery's upkeep.": ["happy", "3131 t14673"],
+        "player: But, unfortunately, I don't have enough money with me.": ["sad", "3129 t462"],
+        "npc: Well, come back and see me when you do.": ["neutral", "3129 t463"],
+        "npc: Unfortunately all Skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.": [
+            "sad",
+            "3129 t1288"
+        ],
+        "npc: Excellent! Wear that cape with pride my friend.": ["happy", "3129 t1408"]
+    },
+    "npcs/entrana/entrana.plugin.ts": {
+        "npc: Hello, how can I help you?": ["neutral", "3249 t2376"],
+        "player: You can't; I'm beyond help.": ["sad", "3249 t2378"],
+        "player: I'm okay, thank you.": ["neutral", "3249 t2399"]
+    },
+    "npcs/falador/mining-guild-dwarf.plugin.ts": {
+        "player: I believe I can buy a Skillcape of Mining from you?": ["quiz", "3131 t13209"],
+        "player: Sorry, that's overpriced.": ["neutral", "3131 t13216"],
+        "npc: I'm sorry you feel that way; come back if you change your mind.": ["neutral", "3131 t13217"],
+        "player: Okay then.": ["neutral", "3131 t13404"]
+    },
+    "npcs/falador/rising-sun.plugin.ts": {
+        "player: What ales are you serving?": ["quiz", "1636 t872"],
+        "npc: Well, we've got Asgarnian Ale, Wizard's Mind Bomb and Dwarven Stout, all for only 3 coins.": ["happy", "1636 t873"],
+        "npc: Heya! What can I get you?": ["happy", "1636 t869"]
+    },
+    "npcs/falador/workmen-and-drunk.plugin.ts": {
+        "player: Hiya.": ["happy", "3237 t5070"],
+        "npc: What do you want? I've got work to do!": ["angry", "3237 t5071"],
+        "player: Can you teach me anything?": ["quiz", "3237 t5072"],
+        "npc: No - I've got one lousy apprentice already, and that's quite enough hassle! Go away!": ["angry", "3237 t5073"],
+        "player: Hello.": ["happy", "3241 t43"],
+        "npc: ... whassup?": ["drunk", "3241 t45"],
+        "player: Are you alright?": ["quiz", "3241 t46"],
+        "npc: ... see... two of you... why there two of you?": ["drunk", "3241 t47"],
+        "player: There's only one of me, friend.": ["confused", "3241 t48"],
+        "npc: ... no, two of you... you can't count... ... maybe you drunk too much...": ["drunk", "3241 t50"],
+        "player: Whatever you say, friend.": ["laugh", "3241 t51"],
+        "npc: ... giant hairy cabbages...": ["shock", "3241 t52"]
+    },
+    "npcs/farming/shopkeeper-talk.plugin.ts": {
+        "npc: Hello. How can I help you?": ["neutral", "465 t10318"],
+        "player: Can you give me any Farming advice?": ["quiz", "465 t10320"],
+        "npc: Yes - ask a gardener.": ["neutral", "465 t10321"],
+        "player: Thank you, that's very kind.": ["happy", "465 t10355"],
+        "player: What are you selling?": ["quiz", "465 t10305"],
+        "player: Can you tell me how to use the loom?": ["quiz", "465 t10339"],
+        "npc: Well, it's actually my loom, but I don't mind you using it, if you like. You can use it to weave sacks and baskets in which you can put vegetables and fruit.": [
+            "neutral",
+            "465 t10340"
+        ],
+        "player: What do I need to weave sacks?": ["quiz", "465 t10353"],
+        "npc: Well, the best sacks are made with jute fibres; you can grow jute yourself in a hops patch. I'd say about 4 jute fibres should be enough to weave a sack.": [
+            "neutral",
+            "465 t10354"
+        ],
+        "player: What do I need to weave baskets?": ["quiz", "465 t10386"],
+        "npc: Well, the best baskets are made with young branches cut from a willow tree. You'll need a very young willow tree; otherwise, the branches will have grown too thick to be able to weave. I suggest growing your own.": [
+            "neutral",
+            "465 t10387"
+        ],
+        "npc: You can cut the branches with a standard pair of secateurs. You will probably need about 6 willow branches to weave a complete basket.": [
+            "neutral",
+            "465 t10388"
+        ]
+    },
+    "npcs/gnome-stronghold/restaurant-folk.plugin.ts": {
+        "player: Hello, what are you doing here, so far from home?": ["quiz", "3250 t9368"],
+        "npc: I'm enjoyn' the local hoschpitalieee. hee hee.": ["happy", "3250 t9369"],
+        "player: Looks like you've enjoyed more than your fair share of hospitality.": ["happy", "3250 t9370"],
+        "npc: tee hee, I probblie schoodn' 'av anuva drinkie right now. But dis dwarven beer ish kind of moreish after the fiff pint.": [
+            "happy",
+            "3250 t9371"
+        ],
+        "player: I'd go easy on the dwarven stout if I were you.": ["happy", "3250 t9372"],
+        "npc: I yousht to be a tesht pilot yoo know. I reeel hero.": ["sad", "3250 t9373"],
+        "npc: But I loscht my bottle. Scho I now ffind scholiss in the bottle.": ["sad", "3250 t9374"],
+        "player: What happened? Did you have a glider crash or get attacked by huge flying birds or something?": ["quiz", "3250 t9375"],
+        "npc: Naaah, I realished I woz scared ov heightsh.": ["sad", "3250 t9376"],
+        "player: Ah, I can see that would be a problem ... You should keep an eye on your drinking, though.": ["sad", "3250 t9377"],
+        "npc: I'll try. Bofe eyez...": ["sad", "3250 t9378"]
+    },
+    "npcs/hemenster/hemenster.plugin.ts": {
+        "player: What are you sitting around here for?": ["confused", "1441 t33554"],
+        "npc: I'm making sure only those with a competition pass enter the fishing contest.": ["neutral", "1441 t33556"]
+    },
+    "npcs/hemenster/master-fisher.plugin.ts": {
+        "npc: Hello, welcome to the fishing guild. Please feel free to make use of any of our facilities.": ["happy", "3131 t7043"],
+        "player: Yes, please.": ["neutral", "3131 t7328"],
+        "player: No, thanks.": ["neutral", "3131 t7264"]
+    },
+    "npcs/karamja/saniboch.plugin.ts": {
+        "player: Can I go through that door please?": ["quiz", "1102 t171"],
+        "npc: Most certainly, but I must charge you the sum of 875 coins first.": ["neutral", "1102 t172"]
+    },
+    "npcs/later-shops/shopkeeper-talk.plugin.ts": {
+        "npc: Do you want to buy some garden plants?": ["happy", "3150 t8092"],
+        "player: Oh my poor bank, how will I store all those?!": ["quiz", "3241 t9952"],
+        "npc: Find Hirko in Keldagrim, he also sells crossbow parts and I'm sure he has something you can use to store bolts in.": [
+            "happy",
+            "3241 t9953"
+        ],
+        "player: Thanks for the info.": ["happy", "3241 t9954"],
+        "player: Hello, what's that you've got there?": ["quiz", "3241 t9297"],
+        "npc: A crossbow, are you interested?": ["neutral", "3241 t9299"],
+        "player: Maybe, are they any good?": ["neutral", "3241 t9300"],
+        "npc: Are they any good?! They're dwarven engineering at its best!": ["laugh", "3241 t9301"],
+        "npc: Oh, hello.": ["neutral", "3250 t5907"],
+        "player: Hello, what's in those boxes?": ["quiz", "3250 t5909"],
+        "npc: Crossbows, are you interested?": ["neutral", "3250 t5910"]
+    },
+    "npcs/lumbridge/candle-seller.plugin.ts": {
+        "npc: Do you want a lit candle for 1000 gold?": ["neutral", "75 t11659"],
+        "player: Yes please.": ["neutral", "75 t11662"],
+        "npc: Here you go then.": ["happy", "75 t11663"],
+        "npc: I should warn you, though, it can be dangerous to take a naked flame down there. You'd be better off making a lantern.": [
+            "neutral",
+            "75 t11664"
+        ]
+    },
+    "npcs/lumbridge/hans.plugin.ts": {
+        "npc: Hello. What are you doing here?": ["neutral", "1718 t740"]
+    },
+    "npcs/lumbridge/seth-groats.plugin.ts": {
+        "npc: M'arnin'....going to milk me cowsies!": ["neutral", "3179 t14989"]
+    },
+    "npcs/makeover/hairdresser.plugin.ts": {
+        "player: I'd like a haircut please.": ["happy", "3241 t784"],
+        "player: No thank you.": ["neutral", "3241 t749"],
+        "npc: Very well. Come back if you change your mind.": ["neutral", "3241 t750"]
+    },
+    "npcs/morytania/ghost-shopkeeper.plugin.ts": {
+        "player: No thanks.": ["neutral", "3216 t2106"]
+    },
+    "npcs/port-khazard/fight-arena.plugin.ts": {
+        "player: Hello.": ["neutral", "1694 t6292"],
+        "npc: Hi, what can I get you? We have a range of quality brews.": ["happy", "1694 t6294"]
+    },
+    "npcs/ranging-guild/armour-salesman.plugin.ts": {
+        "player: Can you tell me about your cape?": ["quiz", "3131 t9872"],
+        "npc: Certainly! Skillcapes are a symbol of achievement. Only people who have mastered a skill and reached level 99 can get their hands on them and gain the benefits they carry.": [
+            "happy",
+            "3131 t9873"
+        ]
+    },
+    "npcs/rimmington/anja-and-hengel.plugin.ts": {
+        "player: Hello.": ["neutral", "328 t1588"]
+    },
+    "npcs/seers-village/ignatius-vulcan.plugin.ts": {
+        "player: Can I buy a Skillcape of Firemaking?": ["quiz", "3131 t6315"],
+        "player: No thanks, that's too much.": ["quiz", "3131 t6319"],
+        "npc: Sorry to hear that, I'll be here if you change your mind.": ["neutral", "3131 t6320"],
+        "player: Okay, that seems reasonable.": ["happy", "3131 t6568"],
+        "npc: Can I help you at all?": ["quiz", "3131 t6309"]
+    },
+    "npcs/shops/crossbow-talk.ts": {
+        "player: Thanks for telling me. Bye!": ["happy", "3241 t9830"],
+        "npc: Take care, straight shooting.": ["happy", "3241 t9831"],
+        "player: How do I make one for myself?": ["quiz", "3241 t9519"],
+        "npc: Well, firstly you'll need to chop yourself some wood, then use a knife on the wood to whittle out a nice crossbow stock like these here.": [
+            "happy",
+            "3241 t9520"
+        ],
+        "player: Wood fletched into stock... check.": ["happy", "3241 t9521"],
+        "npc: Then get yourself some metal and a hammer and smith yourself some limbs for the bow, mind that you use the right metals and woods though as some wood is too light to use with some metal and vice versa.": [
+            "happy",
+            "3241 t9522"
+        ],
+        "player: Which goes with which?": ["quiz", "3241 t9523"],
+        "npc: Wood and Bronze as they're basic materials, Oak and Blurite, Willow and Iron, Steel and Teak, Mithril and Maple, Adamantite and Mahogany and finally Runite and Yew.": [
+            "happy",
+            "3241 t9524"
+        ],
+        "player: Ok, so I have my stock and a pair of limbs... what now?": ["quiz", "3241 t9525"],
+        "player: What about magic logs?": ["quiz", "3241 t9827"]
+    },
+    "npcs/shops/shopkeeper-talk.plugin.ts": {
+        "player: Do you want to trade?": ["neutral", "3241 t10506"],
+        "npc: 'Ello matey! D'ya wanna buy some exciting new toys?": ["happy", "90 t6547"],
+        "npc: 'Ello, welcome to my Mining shop, friend!": ["happy", "3241 t10398"],
+        "player: Hello, shorty.": ["happy", "3241 t10534"],
+        "npc: I may be short, but at least I've got manners.": ["angry", "3241 t10535"],
+        "player: Why don't you ever restock ores and bars?": ["quiz", "3241 t10571"],
+        "npc: The only ores and bars I sell are those sold to me.": ["happy", "3241 t10572"],
+        "npc: Greetings and welcome to my pickaxe shop. Do you want to buy my premium quality pickaxes?": ["happy", "3241 t6171"],
+        "player: No, thank you.": ["neutral", "3241 t6317"],
+        "player: Are your pickaxes better than other pickaxes, then?": ["neutral", "3241 t6336"],
+        "npc: Of course they are! My pickaxes are made of higher grade metal than your ordinary bronze pickaxes, allowing you to mine that ore just a little bit faster than normal.": [
+            "happy",
+            "3241 t6337"
+        ]
+    },
+    "npcs/talk/keepers.plugin.ts": {
+        "npc: HALT! Who goes there?": ["angry", "465 t3077"],
+        "player: Don't worry, I'm not going to cause trouble.": ["happy", "465 t3055"],
+        "npc: But you shouldn't be here - be off with you!": ["neutral", "465 t3056"],
+        "player: I was going anyway.": ["neutral", "465 t3057"],
+        "npc: Mighty? You look like another of those silly adventurers who thinks they're the bee's knees just because they've done a few lousy quests!": [
+            "neutral",
+            "465 t3082"
+        ],
+        "player: Well it sounds better than sitting on this rooftop all day looking at trees!": ["neutral", "465 t3083"],
+        "npc: I'll have you know it's a very important job guarding this jail!": ["angry", "465 t3084"],
+        "npc: If anyone comes sneaking in here to mess around with the prisoners, the lads downstairs will make mincemeat of them, and I'll be here to pick them off if they try to escape.": [
+            "neutral",
+            "465 t3085"
+        ],
+        "player: You mean people aren't meant to be able to shoot the prisoners in the cells?": ["quiz", "465 t3086"],
+        "npc: Yes, that's right.": ["neutral", "465 t3087"],
+        "player: Okay, it's been nice talking to you.": ["laugh", "465 t3088"],
+        "player: No-one, there's no-one here.": ["happy", "465 t3141"],
+        "npc: What? I can see you!": ["neutral", "465 t3142"],
+        "player: No, you're just imagining it. Perhaps you've been up here in the sun for too long?": ["happy", "465 t3143"],
+        "npc: So who am I talking to?": ["confused", "465 t3144"],
+        "player: Oh dear, you've started talking to yourself. That's a common sign that you're going mad!": ["happy", "465 t3145"],
+        "npc: But... but... you're standing right there...": ["confused", "465 t3146"],
+        "npc: You ssshould not be down here...": ["neutral", "321 t3828"],
+        "player: Can I use your anvil?": ["quiz", "321 t3830"],
+        "npc: Of courssse you may... I have very little ussse for it nowadaysss...": ["neutral", "321 t3831"],
+        "player: Uh... Thanks, I guess.": ["confused", "321 t3832"]
+    },
+    "npcs/talk/mages.plugin.ts": {
+        "player: Who are you?": ["quiz", "469 t1938"],
+        "player: Ok, I was going anyway.": ["neutral", "469 t1881"],
+        "npc: Good! And don't forget to close the door behind you!": ["angry", "469 t1882"],
+        "player: No, I think I'll stay for a bit.": ["neutral", "469 t1943"],
+        "npc: Actually, that wasn't an invitation. I've tried being polite, now we'll do it the hard way!": ["angry", "469 t1944"],
+        "player: Zamorak curse that mage!": ["angry", "469 t1946"],
+        "player: Actually, I guess he already has!": ["laugh", "469 t1948"],
+        "npc: Oi - stop waving your items at me!": ["angry", "465 t11089"]
+    },
+    "npcs/talk/members-folk.plugin.ts": {
+        "player: Hello.": ["neutral", "3250 t2326"],
+        "npc: What want you, with the Lord of the Kinshra? Speak!": ["quiz", "3250 t2328"],
+        "player: Erm, nothing actually.": ["neutral", "3250 t2330"],
+        "npc: Then begone knave, before I have my Knights put you to the sword!": ["angry", "3250 t2331"]
+    },
+    "npcs/tanners/tanners.plugin.ts": {
+        "npc: Hello stranger. Would you like me to tan any hides for you?": ["neutral", "1885 t1643"],
+        "npc: Soft leather - 2 gp per hide Hard leather - 5 gp per hide Snakeskins - 25 gp per hide Dragon leather - 45 gp per hide.": [
+            "happy",
+            "1885 t1645"
+        ],
+        "player: No thanks, I haven't any hides.": ["neutral", "1885 t1650"],
+        "npc: Fair enough. I can't tan what you don't bring me.": ["neutral", "1885 t1651"]
+    },
+    "npcs/taverley/taverley-shops.plugin.ts": {
+        "npc: Welcome to my two-handed sword shop.": ["happy", "3249 t4091"],
+        "player: Thanks, but not today.": ["neutral", "3249 t4094"],
+        "npc: Very well, but do please call again.": ["happy", "3249 t4095"],
+        "npc: Hello, how can I help you?": ["neutral", "3249 t2376"],
+        "player: You can't; I'm beyond help.": ["sad", "3249 t2378"],
+        "player: I'm okay, thank you.": ["neutral", "3249 t2399"]
+    },
+    "npcs/taverley/tegid.plugin.ts": {
+        "player: So, you're doing laundry, eh?": ["happy", "3249 t603"],
+        "npc: Yes. What is it to you?": ["neutral", "3249 t604"],
+        "player: Nice day for it.": ["happy", "3249 t605"],
+        "npc: I suppose it is.": ["neutral", "3249 t606"]
+    },
+    "npcs/varrock/blue-moon-inn.plugin.ts": {
+        "npc: What can I do yer for?": ["quiz", "1723 t12401"],
+        "player: A glass of your finest ale please.": ["happy", "1723 t12404"],
+        "npc: No problemo. That'll be 2 coins.": ["happy", "1723 t12405"]
+    },
+    "npcs/varrock/east-gate-guard.plugin.ts": {
+        "npc: Please don't disturb me, I've got to keep any eye out for suspicious individuals.": ["neutral", "3218 t3784"]
+    },
+    "npcs/varrock/head-chef.plugin.ts": {
+        "player: May I have another hood for my cape, please?": ["quiz", "3129 t295"],
+        "npc: Most certainly, and free of charge!": ["neutral", "3129 t297"],
+        "player: But, unfortunately, I don't have enough money with me.": ["sad", "3129 t462"],
+        "npc: Well, come back and see me when you do.": ["neutral", "3129 t463"],
+        "npc: Unfortunately all Skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.": [
+            "sad",
+            "3129 t1288"
+        ]
+    },
+    "npcs/varrock/lowe.plugin.ts": {
+        "player: No, I prefer to bash things close up.": ["neutral", "3131 t9922"]
+    },
+    "npcs/varrock/sawmill-operator.plugin.ts": {
+        "npc: Do you want me to make some planks for you? I can make planks from wood, oak, teak and mahogany logs. Or would you like to buy some other housing supplies?": [
+            "neutral",
+            "73 t5055"
+        ]
+    },
+    "npcs/varrock/sword-shop.plugin.ts": {
+        "npc: Hello, bold adventurer! Can I interest you in some swords?": ["happy", "3219 t4416"],
+        "player: No, I'm okay for swords right now.": ["neutral", "3219 t4419"],
+        "npc: Come back if you need any.": ["neutral", "3219 t4420"]
+    },
+    "npcs/varrock/tea-seller.plugin.ts": {
+        "npc: Greetings! Are you in need of refreshment?": ["happy", "1693 t3950"]
+    },
+    "npcs/varrock/thessalia.plugin.ts": {
+        "player: No, thank you.": ["neutral", "3219 t8904"],
+        "npc: Well, please return if you change your mind.": ["happy", "3219 t8905"],
+        "npc: Do you want to buy any fine clothes?": ["happy", "3219 t9004"],
+        "player: What have you got?": ["quiz", "3219 t8755"],
+        "player: Tell me more about this makeover.": ["quiz", "3219 t8367"],
+        "npc: Certainly!": ["happy", "3219 t8368"]
+    },
+    "npcs/zanaris/market-doors.plugin.ts": {
+        "npc: You may not pass through this door without paying the trading tax.": ["neutral", "86 t10340"],
+        "player: So how much is the tax?": ["quiz", "86 t10341"],
+        "npc: The cost is one diamond.": ["neutral", "86 t10342"],
+        "player: Okay...": ["neutral", "86 t10345"]
+    },
+    "objects/furniture/furniture.plugin.ts": {
+        "player: Ow! There's something sharp in there!": ["sad", "3179 t13948"],
+        "player: Wow! A needle! Now what are the chances of finding that?": ["happy", "1718 t2102"]
+    },
+    "objects/ladders/ladder.plugin.ts": {
+        "player: Hmmm... I don't trust that ladder. I'm not going to climb down it.": ["neutral", "465 t7800"]
+    },
+    "objects/scenery/talking-scenery.plugin.ts": {
+        "npc: Gosh, that's very kind of you! Here, have a few coins for your trouble...": ["happy", "3202 t7754"],
+        "player: I think I should leave him in peace to finish his stew!": ["neutral", "3202 t8168"],
+        "player: This is about the bank robbery, right?": ["neutral", "3202 t7154"],
+        "npc: Yes, that's right. We're keeping the suspect under tight observation for the moment.": ["neutral", "3202 t7155"],
+        "player: Can't you just... I dunno... arrest him?": ["confused", "3202 t7156"],
+        "npc: I'm not meant to discuss the case. You know what confidentiality rules are like.": ["neutral", "3202 t7157"],
+        "player: Fair enough.": ["neutral", "3202 t7158"],
+        "player: You're not being very subtle up there.": ["laugh", "3202 t7272"],
+        "npc: I'd be doing a lot better if nits like you didn't come crowding around me all day!": ["angry", "3202 t7273"],
+        "player: But your legs are hanging down!": ["laugh", "3202 t7274"],
+        "npc: Go away!": ["angry", "3202 t7275"],
+        "player: Please yourself!": ["sad", "3202 t7276"],
+        "player: Can I do anything to help?": ["quiz", "3202 t7371"],
+        "npc: That's very kind of you. I'd rather like a nice bowl of stew, if you could fetch me one. I don't get many meal breaks.": [
+            "quiz",
+            "3202 t7372"
+        ],
+        "player: You want a bowl of stew?": ["confused", "3202 t7373"],
+        "npc: If you wouldn't mind...": ["happy", "3202 t7374"],
+        "player: I'll think about it!": ["shifty", "3202 t7375"],
+        "player: Hello?": ["quiz", "3202 t6700"],
+        "npc: Ssshhh! What do you want?": ["angry", "3202 t6702"],
+        "player: Well, it's not every day you see a man up a tree.": ["quiz", "3202 t6703"],
+        "npc: I'm trying to observe a suspect. Leave me alone!": ["angry", "3202 t6704"],
+        "npc: Yes, what do you... I say, is that stew for me?": ["neutral", "3202 t7564"],
+        "player: Ok, take the stew!": ["happy", "3202 t7753"],
+        "player: No, I want to keep this stew!": ["neutral", "3202 t7569"],
+        "npc: Fair enough. But if you change your mind, I'll probably still be here.": ["sad", "3202 t7570"]
+    },
+    "random-events/capt-arnav.plugin.ts": {
+        "npc: Problem is, these old hands o'mine aren't as useful as they used t'be, and the lock on that chest is a little bit too fiddly for ol' Cap'n Arnav. Could you help me out?": [
+            "neutral",
+            "91 t23008"
+        ],
+        "player: Yes, I'll help you unlock your chest.": ["neutral", "91 t23011"]
+    },
+    "random-events/evil-bob.plugin.ts": {
+        "player: Huh?": ["quiz", "73 t1016"],
+        "player: Where am I?": ["angry", "73 t1017"],
+        "npc: On my island.": ["happy", "73 t1018"],
+        "player: Take me to your leader!": ["angry", "73 t1019"],
+        "npc: I am your leader, you are but a slave!": ["happy", "73 t1020"],
+        "player: I am not a slave! I am a free person!": ["angry", "73 t1021"],
+        "npc: Ah-ha-ha-ha-ha-ha!": ["evillaugh", "73 t1022"],
+        "player: Now what was that all about? Did any of that really happen?": ["quiz", "73 t1094"],
+        "player: I need help, I've been kidnapped by an evil cat!": ["angry", "73 t1024"],
+        "npc: Meow! Errr... I c-c-c-can't help you... He'll kill us all!": ["scared", "73 t1025"],
+        "player: Now you listen to me! He's just a little cat! There must be something I can do!": ["angry", "73 t1026"],
+        "npc: Look... over t-t-there! That fishing spot c-c-contains the f-f-f-fish he likes.": ["scared", "73 t1028"],
+        "player: Let me out of here!": ["angry", "1718 t6596"],
+        "npc: Mmm, mmm... that's... mmm... delicious...": ["bored", "73 t1078"],
+        "npc: Now, let me take... a little... catnap...": ["bored", "73 t1080"]
+    },
+    "random-events/evil-twin.plugin.ts": {
+        "npc: Through that door is a room with a cage and a control panel that operates a giant mechanical claw.": ["neutral", "75 t23540"],
+        "npc: I lured my sister into the room so I could imprison her in the cage by using the claw. The problem is my sister managed to herd some innocent civilians in there with her.": [
+            "neutral",
+            "75 t23541"
+        ],
+        "player: So what do you need me to do?": ["quiz", "75 t23542"],
+        "npc: I need you to go next door and use the claw to catch my sister.": ["neutral", "75 t23543"],
+        "npc: Once she's in prison, she won't be causing me anymore bother!": ["angry", "75 t23544"],
+        "player: Sounds easy enough to me.": ["neutral", "75 t23545"],
+        "npc: Fabulous! Now take a good long look at me because the door will be locked behind you. My twin looks exactly like me, even her clothes!": [
+            "happy",
+            "75 t23546"
+        ],
+        "npc: One more thing to make your life difficult; the magic powering the claw is running low so you'll only have two attempts to catch her.": [
+            "neutral",
+            "75 t23547"
+        ],
+        "player: I'll do my best then!": ["neutral", "75 t23548"],
+        "npc: By the way, would you like me to run through the controls for you, or do you think you'll manage?": ["neutral", "75 t23549"],
+        "player: Yes please. I mean, it's always best to be prepared, right?": ["neutral", "75 t23553"],
+        "npc: To move the claw's current location, click on the direction you want it to move in, as indicated on the right hand panel.": [
+            "neutral",
+            "75 t23558"
+        ],
+        "npc: You'll know which way the claw will go as the lever will point that way to show you.": ["happy", "75 t23559"],
+        "npc: When you see someone on top of the glowing mark, then hit the button on the right hand panel, as this will send the claw down to pick them up.": [
+            "neutral",
+            "75 t23560"
+        ],
+        "npc: Do be careful and make sure that there is someone on the mark, and not just walking past it.": ["neutral", "75 t23561"],
+        "npc: Oh, and make sure that the person is my sister, so you don't end up catching a random civilian.": ["neutral", "75 t23562"],
+        "npc: Does that help?": ["quiz", "75 t23563"],
+        "player: Yes, that covers everything. Thanks!": ["happy", "75 t23564"],
+        "npc: Good luck!": ["happy", "75 t23565"],
+        "npc: Thanks for coming!": ["happy", "75 t23534"],
+        "player: What's the problem then?": ["neutral", "75 t23536"],
+        "player: Well what's all this got to do with me then?": ["quiz", "75 t23538"],
+        "npc: I'm glad you asked!": ["happy", "75 t23539"],
+        "player: Well, I've managed to get her into the cage.": ["neutral", "75 t23677"],
+        "npc: Fantastic! For so many years I've had to put up with her and now she's locked up for good.": ["laugh", "75 t23678"],
+        "npc: Thank you for all your help. Take this as a reward.": ["happy", "75 t23679"],
+        "npc: You need to finish grabbing my twin before you come back through!": ["neutral", "75 t23613"],
+        "npc: Wait! Do you know what you're doing here?": ["neutral", "75 t23567"],
+        "player: Yes, I know, I've been here before.": ["neutral", "75 t23580"],
+        "npc: Well good luck then!": ["neutral", "75 t23581"],
+        "npc: Well done! You managed to catch my sister!": ["happy", "75 t23664"],
+        "npc: Come next door and talk to me.": ["happy", "75 t23666"]
+    },
+    "random-events/pinball.plugin.ts": {
+        "player: So...I'm free to go now, right?": ["quiz", "1844 t5695"]
+    },
+    "random-events/prison-pete.plugin.ts": {
+        "npc: Some of these balloon animals have keys in them, and if you pull the big lever it tells you which shape animal contains the correct key, but I can never find it.": [
+            "sad",
+            "555 t6033"
+        ],
+        "player: Thanks! See you around!": ["happy", "555 t6181"],
+        "npc: That's right, pull it. Then remember what kind of animal shape you see. That's the animal that contains the right key.": [
+            "happy",
+            "555 t6044"
+        ],
+        "npc: You're meant to pull the lever to find out which sort of animal to pop!": ["angry", "4067 t5119"],
+        "npc: Great, now you've got a key! Bring it to me so I can try it on the doors.": ["happy", "555 t6069"],
+        "npc: Ooh, thanks! I'll see if it's the right one...": ["happy", "555 t6072"],
+        "player: Let's get out of here before that cat notices.": ["happy", "555 t6161"]
+    },
+    "skills/brewing/brewers.plugin.ts": {
+        "player: Hello, I wonder if you could help me on this whole brewing thing...": ["quiz", "378 t3506"],
+        "npc: I might be able to - what do you need to know?": ["neutral", "378 t3508"]
+    },
+    "skills/construction/estate-agent.plugin.ts": {
+        "player: How can I get a house?": ["quiz", "1098 t15330"],
+        "npc: I can sell you a starting house in Rimmington for 1000 coins. As you increase your construction skill you will be able to have your house moved to other areas and redecorated in other styles.": [
+            "neutral",
+            "3275 t26724"
+        ],
+        "npc: Do you want to buy a starter house?": ["quiz", "1098 t15332"],
+        "player: Yes please!": ["happy", "1098 t15335"],
+        "npc: Thank you. Go through the Rimmington house portal and you will find your house ready for you to start building in it.": [
+            "neutral",
+            "3275 t26728"
+        ],
+        "npc: This book will help you to start building your house.": ["neutral", "1098 t15338"],
+        "player: Could I have a Construction guide book?": ["quiz", "2541 t1303"],
+        "npc: You've already got one!": ["angry", "2541 t1311"],
+        "npc: Certainly.": ["neutral", "2541 t1304"],
+        "player: Can you sell me a Skillcape of Construction?": ["quiz", "3129 t455"],
+        "player: I'm not paying that!": ["angry", "3129 t1352"],
+        "npc: Suit yourself. There are many other heroes who would love the opportunity to purchase one. You can find me here if you change your mind.": [
+            "neutral",
+            "3129 t1353"
+        ],
+        "player: Certainly, that sounds fair.": ["happy", "3129 t461"],
+        "npc: Hello. Welcome to the Gielinor Housing Agency! What can I do for you?": ["neutral", "1098 t15327"]
+    },
+    "skills/construction/jester.plugin.ts": {
+        "npc: Have you had enough fun for now?": ["quiz", "2742 t602"]
+    },
+    "skills/runecrafting/abyss-inner.plugin.ts": {
+        "player: Hello there.": ["neutral", "1693 t4007"],
+        "npc: Quiet! You must not break my concentration!": ["angry", "1693 t4008"]
+    },
+    "skills/slayer/slayer.plugin.ts": {
+        "player: Got any tips for me?": ["quiz", "1104 t18935"],
+        "player: Okay, great!": ["happy", "75 t33434"],
+        "npc: Good luck! Don't forget to come back when you need a new assignment.": ["happy", "75 t33435"],
+        "player: Who are you?": ["quiz", "1104 t18911"],
+        "npc: I'm one of the elite Slayer Masters.": ["happy", "1104 t18914"],
+        "player: What's a slayer?": ["quiz", "1104 t18918"],
+        "npc: Oh dear, what do they teach you in school?": ["confused", "1104 t18919"],
+        "player: Well... er...": ["sad", "1104 t18920"],
+        "npc: I suppose I'll have to educate you then. A slayer is someone who is trained to fight specific creatures. They know these creatures' every weakness and strength. As you can guess it makes killing them a lot easier.": [
+            "happy",
+            "1104 t18921"
+        ],
+        "player: Wow, can you teach me?": ["happy", "1104 t18924"],
+        "npc: Hmmm well I'm not so sure...": ["shifty", "1104 t18926"],
+        "player: Pleeeaasssse!": ["shock", "1104 t18927"],
+        "npc: Oh okay then, you twisted my arm. You'll have to train against specific groups of creatures.": ["happy", "1104 t18928"],
+        "player: Okay, what's first?": ["quiz", "1104 t18929"],
+        "npc: You'll also need this enchanted gem, it allows Slayer Masters like myself to contact you and update you on your progress. Don't worry if you lose it, you can buy another from any Slayer Master.": [
+            "neutral",
+            "1104 t18931"
+        ],
+        "player: I need another assignment.": ["neutral", "1141 t14067"],
+        "player: May I buy a Slayer's Skillcape, please?": ["quiz", "1040 t189"],
+        "npc: That will be 99000 coins, please.": ["neutral", "1040 t191"],
+        "player: Great, I've always wanted one!": ["happy", "1040 t196"],
+        "player: But, unfortunately, I don't have enough money with me.": ["sad", "3129 t462"],
+        "npc: Well, come back and see me when you do.": ["neutral", "3129 t463"],
+        "npc: Unfortunately all Skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.": [
+            "sad",
+            "3129 t1288"
+        ],
+        "npc: 'Ello, and what are you after then?": ["quiz", "1040 t183"]
+    },
+    "travel/rug-merchants.plugin.ts": {
+        "npc: Fair enough, magic carpet travel isn't for everyone. Enjoy the walk.": ["neutral", "328 t1716"],
+        "player: Hello.": ["neutral", "328 t124"],
+        "npc: Greetings, desert traveler. Do you require the services of Ali Morrisane's flying carpet fleet?": ["neutral", "328 t126"],
+        "npc: Come back anytime.": ["neutral", "328 t569"],
+        "player: I have some questions.": ["neutral", "328 t599"],
+        "npc: I'll try help you as much as I can.": ["neutral", "328 t601"]
+    },
+    "travel/waterbirth-ship.plugin.ts": {
+        "player: Can I come?": ["quiz", "1710 t8412"]
+    },
+    "world/morytania/ectofuntus/temple-ghosts.plugin.ts": {
+        "player: Can I have the tokens I have earned?": ["quiz", "377 t2037"],
+        "player: How do I use the bone grinder?": ["quiz", "376 t5618"],
+        "npc: Put bones of any type into the machine's hopper, and then turn the handle to grind them. You will need a pot to empty the machine of ground up bones.": [
+            "neutral",
+            "376 t5619"
+        ]
+    }
+}

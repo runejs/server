@@ -70,6 +70,11 @@ describe('cooking', () => {
             cooked: 'You roast a lobster.',
             burnt: 'You accidentally burn the lobster.',
         });
+        // On film, 17 October 2006: not "the cooked chicken"
+        expect(cookingLines(food('rs:raw_chicken'), 'range', 'Cooked chicken')).toMatchObject({
+            cooked: 'You cook some chicken.',
+            burnt: 'You accidentally burn the chicken.',
+        });
         expect(cookingLines(food('rs:raw_beef'), 'range', 'Cooked meat').cooked).toBe('You cook a piece of beef.');
         expect(cookingLines(food('rs:cooked_meat'), 'fire', 'Burnt meat').cooked).toBe('You deliberately burn the nicely cooked meat.');
         expect(cookingLines(food('rs:uncooked_berry_pie'), 'range', 'Redberry pie').cooked).toBe(

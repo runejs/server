@@ -9,7 +9,9 @@
             "defence": 1
         },
         "offensive_stats": {
-            "speed": 4
+            "speed": 4,
+            "attack": -47,
+            "strength": -42
         },
         "defensive_stats": {
             "stab": -42,

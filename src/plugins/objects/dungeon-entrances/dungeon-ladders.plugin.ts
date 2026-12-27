@@ -44,6 +44,12 @@ export const enterDungeon: objectInteractionActionHandler = details => climb(det
 
 export const reachDownIntoDungeon: objectInteractionActionHandler = details => climb(details, DUNGEON_OFFSET_Y, CLIMB_UP_ANIMATION);
 
+/** Down one of these to where it lands everybody, whatever side they climb from. */
+export const climbsDownTo =
+    (lands: Position): objectInteractionActionHandler =>
+    details =>
+        climb(details, 0, CLIMB_DOWN_ANIMATION, lands);
+
 /** Out of Varrock's sewers one stands beside the manhole and not on it (OSRS 3275 t21610). */
 const VARROCK_SEWERS = { ladder: { x: 3237, y: 9858 }, lands: new Position(3236, 3458, 0) };
 

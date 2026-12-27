@@ -26,8 +26,8 @@ export type QuestVarps = (quest: PlayerQuest, player: Player) => QuestVarpValue[
 export interface QuestCompletion {
     /** The scroll shown on completion, with its jingle. A quest without one (a miniquest) completes quietly. */
     questCompleteWidget?: {
-        /** The line under "Congratulations!", for a quest whose scroll does not say the usual one (questScrollTitle). */
-        title?: string;
+        /** The line under "Congratulations!", for a quest whose scroll does not say the usual one (questScrollTitle); by the player where it has two ends. */
+        title?: string | ((player: Player) => string);
         /** The points' line, for a scroll that does not say the usual one (questScrollPoints). */
         pointsText?: string;
         /** By the player where they had a choice of what they were given. */

@@ -118,6 +118,7 @@
             }
         },
         "rs:raw_chicken": {
+            "___source": "Both lines are on a film of 17 October 2006 (upmpbF8tLVA, 3:17 and 3:18).",
             "___unverified": "UNVERIFIED (CK-20): no better roll on the Lumbridge range, as Lost City has it; the OSRS wiki gives it one (burning stops at 31 there). A 2005-07 guide would settle it.",
             "cooked": "rs:chicken",
             "burnt": "rs:burnt_chicken",
@@ -125,7 +126,8 @@
             "experience": 30,
             "fire": [128, 512],
             "messages": {
-                "cooked": "You cook some chicken."
+                "cooked": "You cook some chicken.",
+                "burnt": "You accidentally burn the chicken."
             }
         },
         "rs:raw_lava_eel": {
@@ -221,6 +223,7 @@
             }
         },
         "rs:uncooked_pizza": {
+            "___unverified": "UNVERIFIED (MF-190): the line for a burnt one, \"the plain pizza\", is Lost City's rule of the cooked item's name, which a film shows wrong for the chicken. A recording or a film of a pizza burnt would settle it.",
             "cooked": "rs:plain_pizza:0",
             "burnt": "rs:burnt_pizza",
             "level": 35,

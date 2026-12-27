@@ -247,7 +247,7 @@ const sellCape = async (player: Player, participants: Parameters<typeof dialogue
     if (!hasRoomForSkillcape(player)) {
         await dialogue(participants, [
             kaqemeex => [
-                Mood.neutral,
+                Mood.sad,
                 `Unfortunately all Skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.`,
             ],
         ]);

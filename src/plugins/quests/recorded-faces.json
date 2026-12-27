@@ -59,6 +59,10 @@
         ],
         "player: Wally doesn't sound a very heroic name.": ["happy", "1723 t10403"],
         "npc: Yes I know. Maybe that is why history doesn't remember him. However he was a very great hero.": ["neutral", "1723 t10404"],
+        "npc: Who knows how much pain and suffering Delrith would have brought forth without Wally to stop him!": [
+            "neutral",
+            "1723 t10405"
+        ],
         "npc: It looks like you are going to need to perform similar heroics.": ["neutral", "1723 t10405"],
         "player: So how did Wally kill Delrith?": ["quiz", "1723 t10408"],
         "player: How am I meant to fight a demon who can destroy cities?!": ["scared", "1723 t10395"],
@@ -105,6 +109,8 @@
         "npc: Delrith? I thought the world was rid of him, thanks to my great-grandfather.": ["neutral", "1723 t10582"],
         "player: He's back and unfortunately I've got to deal with him.": ["sad", "1723 t10585"],
         "npc: You don't look up to much. I suppose Silverlight may be good enough to carry you through though.": ["neutral", "1723 t10586"],
+        "npc: The problem is getting Silverlight.": ["neutral", "1723 t10587"],
+        "player: You mean you don't have it?": ["sad", "1723 t10587"],
         "npc: Oh I do have it, but it is so powerful that the king made me put it in a special box which needs three different keys to open it. That way it won't fall into the wrong hands.": [
             "neutral",
             "1723 t10588"
@@ -112,6 +118,7 @@
         "player: So give me the keys!": ["angry", "1723 t10591"],
         "npc: Um, well, it's not so easy.": ["sad", "1723 t10592"],
         "npc: I kept one of the keys. I gave the other two to other people for safe keeping.": ["neutral", "1723 t10593"],
+        "npc: One I gave to Rovin, the captain of the palace guard.": ["neutral", "1723 t10594"],
         "npc: I gave the other to the wizard Traiborn.": ["neutral", "1723 t10594"],
         "npc: Hello, who are you?": ["neutral", "1723 t10572"],
         "npc: So how are you doing with getting the keys?": ["neutral", "1843 t10046"],
@@ -203,6 +210,10 @@
         "player: Okay, here's 99,000 coins.": ["happy", "3131 t12121"],
         "player: But, unfortunately, I don't have enough money with me.": ["sad", "3129 t462"],
         "npc: Well, come back and see me when you do.": ["neutral", "3129 t463"],
+        "npc: Unfortunately all Skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So you'll need to free up some inventory space before I can sell you one.": [
+            "sad",
+            "3129 t1288"
+        ],
         "npc: Hello again. How is the Herblore going?": ["neutral", "3131 t10468"],
         "player: Very well, thank you.": ["neutral", "3131 t11148"],
         "npc: That is good to hear.": ["neutral", "3131 t11149"],
@@ -241,6 +252,16 @@
         "player: Hello.": ["neutral", "1694 t6292"],
         "npc: Hi, what can I get you? We have a range of quality brews.": ["happy", "1694 t6294"]
     },
+    "gertrudes-cat/gertrude.ts": {
+        "player: Hello again.": ["happy", "1723 t10282"],
+        "player: Do you have any more kittens?": ["happy", "1723 t10290"],
+        "npc: Indeed I have. They are 100 coins each, do you want one?": ["happy", "1723 t10291"],
+        "player: Yes please.": ["happy", "1723 t10294"],
+        "npc: Okay then, here you go.": ["happy", "1723 t10295"],
+        "player: Thanks.": ["happy", "1723 t10296"],
+        "player: No thanks, I've paid that boy enough already.": ["neutral", "3219 t12398"],
+        "player: Oops, looks like I'm a bit short. I'll have to come back later.": ["neutral", "3219 t12438"]
+    },
     "goblin-diplomacy/aggie.ts": {
         "player: I don't think I have all the ingredients yet.": ["confused", "3198 t2955"],
         "player: Thanks.": ["happy", "1694 t1385"],
@@ -278,16 +299,28 @@
             "1768 t4999"
         ],
         "player: What quest is that then?": ["quiz", "1768 t5002"],
-        "npc: The mines are also the site where the legendary artefact, the salve amulet, was thought to have been carved from the crystals that grow in the lower levels of the mine.": [
+        "npc: Well, below the very ground you stand upon lies an intricate network of tunnels that make up the abandoned Mort Ridge mines. These mines used to be a valuable resource to the inhabitants of Morytania.": [
+            "shifty",
+            "1768 t5004"
+        ],
+        "npc: As with many things, this changed when Misthalin was finally able to push the minions of Morytania back, and Saradomin himself blessed the river Salve.": [
             "neutral",
+            "1768 t5005"
+        ],
+        "npc: The mines are also the site where the legendary artefact, the salve amulet, was thought to have been carved from the crystals that grow in the lower levels of the mine.": [
+            "happy",
             "1768 t5005"
         ],
         "npc: These crystals are thought to be formed by the blessed water of the river Salve as it percolates through the rocks to the lower levels of the mine.": [
             "happy",
             "1768 t5006"
         ],
-        "npc: Saradomin has entrusted me alone with the task of regaining access to the mines, whatever the dangers.": [
+        "npc: It is not known what happened to the salve amulet, but it is generally believed that by encapsulating within it some of the goodness of Saradomin himself, it afforded the bearer power over evil.": [
             "neutral",
+            "1768 t5007"
+        ],
+        "npc: Saradomin has entrusted me alone with the task of regaining access to the mines, whatever the dangers.": [
+            "angry",
             "1768 t5007"
         ],
         "player: How can an abandoned mine be dangerous?": ["quiz", "1768 t5008"],
@@ -299,8 +332,12 @@
             "neutral",
             "1768 t5010"
         ],
-        "npc: Further, Zamorak's then ruler upon the land ordered the slaughter of anyone within the mines and that the mines be sealed.": [
+        "npc: Zamorak, furious at his mage, condemned Dayth's soul indefinitely to an existence of turmoil in the mines. Dayth's soul is bound to prevent the crystals from ever being reached again.": [
             "neutral",
+            "1768 t5011"
+        ],
+        "npc: Further, Zamorak's then ruler upon the land ordered the slaughter of anyone within the mines and that the mines be sealed.": [
+            "sad",
             "1768 t5011"
         ],
         "player: Is there any other way into the mines?": ["quiz", "1768 t5013"],
@@ -328,6 +365,11 @@
         "npc: You should deliver the good news to Bwana Timfraku, Chief of Tai Bwo Wannai. He lives in a raised hut not far from here.": [
             "neutral",
             "1102 t14739"
+        ],
+        "player: Hello Bwana!": ["neutral", "1102 t14859"],
+        "npc: Greetings! I hope things are going well for you now. I have no new information since last we spoke. Needless to say, that if something does come up I will certainly get in touch directly.": [
+            "neutral",
+            "1102 t14861"
         ]
     },
     "lost-city/adventurers.ts": {
@@ -354,12 +396,19 @@
         "npc: Hahaha you're such an amateur!": ["happy", "3174 t1853"],
         "npc: Go away and play with some cabbage amateur!": ["happy", "3174 t1854"]
     },
+    "nature-spirit/gate-guard.ts": {
+        "npc: Yes of course my friend, you seem to be able to handle yourself with those ghasts really well.": ["happy", "365 t7764"],
+        "player: Hello there.": ["neutral", "365 t7760"],
+        "npc: What... Oh, don't creep up on me like that... I thought you were a Ghast!": ["scared", "365 t7762"],
+        "player: Can I go through the gate please?": ["neutral", "365 t7763"]
+    },
     "pirates-treasure/luthas.ts": {
         "npc: Yes, I can sort something out. There's a crate ready to be loaded onto the ship.": ["happy", "1102 t14495"],
         "npc: You wouldn't believe the demand for bananas from Wydin's shop over in Port Sarim. I think this is the third crate I've shipped him this month..": [
             "neutral",
-            "1710 t6238"
+            "1102 t14496"
         ],
+        "npc: If you could fill it up with bananas, I'll pay you 30 gold.": ["happy", "1102 t14496"],
         "npc: Hello I'm Luthas, I run the banana plantation here.": ["happy", "1102 t14490"],
         "player: I've filled a crate with bananas.": ["happy", "1710 t6253"],
         "npc: Well done, here's your payment.": ["happy", "1710 t6254"]
@@ -399,6 +448,279 @@
     "rune-mysteries/duke-horacio.ts": {
         "npc: Greetings. Welcome to my castle.": ["neutral", "1718 t475"]
     },
+    "shades-of-mortton/cures.ts": {
+        "npc: Ah, excellent, you've made your own serum and it seems to work well! Many thanks for using the Serum on me! But beware, I may start to change back soon!": [
+            "neutral",
+            "1846 t7189"
+        ],
+        "npc: Well done - I feel this serum is really working on me. I think you've cracked it, my friend! I'd like to give you something for your trouble!": [
+            "happy",
+            "1846 t10298"
+        ]
+    },
+    "shades-of-mortton/razmire.ts": {
+        "player: Yes, I'll dispatch those dark and evil creatures.": ["neutral", "1846 t7200"],
+        "npc: Great, that's what I wanted to hear. When you've done it, bring back all the remains, I want to inspect them.": [
+            "neutral",
+            "1846 t7201"
+        ],
+        "player: What are all these shadowy creatures?": ["neutral", "1846 t7195"],
+        "npc: Those disgusting entities are the filth that have ruined my life. They're the restless spirits of the dead who jealously guard their burial treasure yet feed on the life force of the living.": [
+            "angry",
+            "1846 t7196"
+        ],
+        "npc: I've heard that they jealously guard their tomb treasure and that it's worth plundering. I need you to kill five shades and bring me their remains so that I can conduct some experiments. Will you do it?": [
+            "neutral",
+            "1846 t7197"
+        ],
+        "npc: Hey, have you killed the five shades yet?": ["happy", "1846 t7291"],
+        "player: Yes I have actually!": ["neutral", "1846 t7292"],
+        "npc: Great, I'll experiment on these! I think that Ulsquire might be keen to see some shade remains, if you take some over to him, he can possibly give you some extra information about them.": [
+            "happy",
+            "1846 t7294"
+        ],
+        "npc: Now that you've slayed some of those nasty shades, I feel motivated to help you out, I can trade with you now if you like.": [
+            "happy",
+            "1846 t7295"
+        ],
+        "player: Hey, I've laid a Shade to rest, can you tell me where the Shade lair is now?": ["neutral", "1846 t10384"],
+        "player: Hello there, I've started repairing the temple.": ["neutral", "1846 t7821"],
+        "npc: That's great, carry on the good work.": ["happy", "1846 t7822"],
+        "npc: Have you killed those Shades yet?": ["neutral", "1846 t7209"],
+        "player: No, sorry, not yet.": ["neutral", "1846 t7211"]
+    },
+    "shades-of-mortton/ulsquire.ts": {
+        "player: What are all these shadowy creatures?": ["neutral", "1846 t7195"],
+        "player: Razmire said to come and talk to you.": ["neutral", "1846 t7454"],
+        "npc: Oh yes, well, that's very nice.": ["sad", "1846 t7457"],
+        "player: I just slayed 5 shades for Razmire, he said you might be interested in seeing some shade remains?": [
+            "neutral",
+            "1846 t7458"
+        ],
+        "npc: Oh yes, that would be interesting!": ["neutral", "1846 t7459"],
+        "player: What can you tell me about that temple?": ["neutral", "1846 t7468"],
+        "npc: Hmm, interesting question. It is an ancient pagan temple referred to as Flaemtaer. I've studied it quite a lot, one day I hope to be able to rebuild it, who knows what ancient power it could unleash?": [
+            "neutral",
+            "1846 t7469"
+        ],
+        "player: How can you rebuild a totally destroyed temple?": ["neutral", "1846 t7470"],
+        "npc: I couldn't do it alone, I'd need a few expert artisans to help with the construction. I'd also need a good supply of limestone bricks, swamp paste and timber beams. Thankfully Razmire stocks all these items. (Sigh)": [
+            "neutral",
+            "1846 t7471"
+        ],
+        "player: Hello there, I've started repairing the temple.": ["neutral", "1846 t7821"],
+        "player: I've put the Shade's spirit to rest!": ["neutral", "1846 t10422"],
+        "npc: Great! Well done my friend!": ["sad", "1846 t10423"]
+    },
+    "shadow-of-the-storm/badden.ts": {
+        "player: How can I do that?": ["quiz", "572 t756"],
+        "npc: I don't know. You'll have to find some way to convince them you're one of them.": ["neutral", "572 t757"],
+        "player: I'd never take part in a demonic ritual!": ["angry", "3333 t1737"],
+        "player: So what do you want me to do?": ["quiz", "572 t752"],
+        "npc: You have to be in position to kill Agrith-Naar as soon as he is summoned. The best way to do that is to infiltrate the group that is summoning him!": [
+            "neutral",
+            "572 t753"
+        ],
+        "player: Reen sent me.": ["neutral", "572 t747"],
+        "npc: Saradomin be praised! And you have Silverlight! You're willing to help us, then?": ["happy", "572 t748"],
+        "npc: What brings you to this godsforsaken desert?": ["quiz", "572 t744"],
+        "player: Did you see anything happen last night?": ["quiz", "572 t1019"],
+        "npc: What's happening? The wind suddenly picked up! It's a desert sandstorm!": ["quiz", "572 t1240"],
+        "player: Denath was Agrith-Naar all along! We've just sent him back to his own dimension!": ["shock", "572 t1241"],
+        "npc: Saradomin protect us! From his own dimension he'll be able to wreak havoc!": ["scared", "572 t1242"],
+        "player: You've got to help me summon him again, so I can slay him with Silverlight!": ["shock", "572 t1243"],
+        "npc: All right!": ["neutral", "572 t1244"],
+        "player: You'll need to hold this sigil for the ritual.": ["neutral", "572 t1245"]
+    },
+    "shadow-of-the-storm/dave.ts": {
+        "player: I'm evil!": ["happy", "572 t824"],
+        "npc: Yeah, I can see that. That outfit is totally evil!": ["happy", "572 t825"],
+        "npc: And I love that evil black sword!": ["happy", "572 t826"],
+        "npc: Okay, I'll take you through to see Denath.": ["neutral", "572 t826"],
+        "player: I want to join your group.": ["neutral", "572 t820"],
+        "npc: Well we do need one more person now, since... um.": ["shifty", "572 t821"],
+        "npc: But we're an evil group! To join, you have to be evil!": ["angry", "572 t822"],
+        "npc: What do you want?": ["quiz", "572 t816"],
+        "player: Do you have the demonic sigil mould?": ["quiz", "572 t902"],
+        "player: Do you know what happened to Josef?": ["quiz", "572 t911"],
+        "npc: Eric's dead! Agrith-Naar killed him! That's EVIL!": ["shock", "572 t1213"],
+        "npc: I mean, it's bad! In a BAD way!": ["shock", "572 t1214"],
+        "player: You've got to get back to the throne room!": ["neutral", "572 t1217"],
+        "npc: But the portal is closing! We'll be trapped!": ["confused", "572 t1218"],
+        "player: Our only hope is to summon Agrith-Naar again so I can kill him! But I need eight people.": ["neutral", "572 t1219"],
+        "npc: You can kill him?": ["happy", "572 t1220"],
+        "npc: You'd better take this then. It was Eric's sigil. Everyone in the ritual will need one!": ["neutral", "572 t1221"]
+    },
+    "shadow-of-the-storm/golem.ts": {
+        "player: Did you see anything happen last night?": ["quiz", "572 t1019"],
+        "npc: I saw one of the men in dark robes run out of the temple. He looked very frightened and I feared for his safety.": [
+            "neutral",
+            "572 t1020"
+        ],
+        "npc: He was carrying a large book. He started to head out into the desert, but then turned back and hid the book in one of the broken kilns in which my kind were created long ago.": [
+            "neutral",
+            "572 t1021"
+        ],
+        "npc: Then another man came out of the temple. He said magical words and threw a fireball at the first man, turning him to dust!": [
+            "shock",
+            "572 t1021"
+        ],
+        "npc: I should have saved him, but I was not fast enough to throw myself in the path of the fireball.": ["sad", "572 t1022"],
+        "player: Which kiln did he hide the book in?": ["quiz", "572 t1022"],
+        "npc: I cannot remember. The shock of seeing a human being killed wiped the details of the incident from my memory.": [
+            "sad",
+            "572 t1023"
+        ],
+        "npc: It is good to see a friendly face here. The priest has said nothing to me but 'Get ye away, foul construct!'": [
+            "neutral",
+            "572 t1016"
+        ],
+        "npc: I cannot do that. It is forbidden for a golem to enter the portal.": ["sad", "572 t1267"],
+        "npc: What are we waiting for? What do I need to do?": ["happy", "572 t1281"],
+        "player: Take this demonic sigil and go through the portal.": ["neutral", "572 t1282"],
+        "npc: I sensed a great darkness, as of a demon revelling in its moment of triumph.": ["neutral", "572 t1262"],
+        "npc: And now this sandstorm appears, the likes of which I have not seen in three thousand years. What can it mean?": [
+            "neutral",
+            "572 t1263"
+        ],
+        "player: Denath was Agrith-Naar all along! We've accidentally helped him get back to his own dimension!": ["neutral", "572 t1264"],
+        "npc: It is a terrible thing for a demon to be victorious. I wish there was something I could do to rectify the situation.": [
+            "sad",
+            "572 t1265"
+        ],
+        "player: You could help me summon the demon again so I could kill him!": ["quiz", "572 t1266"]
+    },
+    "shadow-of-the-storm/matthew.ts": {
+        "player: Do you have the demonic sigil mould?": ["quiz", "572 t902"],
+        "player: Do you know what happened to Josef?": ["quiz", "572 t911"],
+        "npc: Shh! Listen, Denath doesn't know this...": ["shifty", "572 t912"],
+        "npc: When we joined him, Denath told us we were going to learn all the secrets of demonic magic, but we still don't know anything.": [
+            "neutral",
+            "572 t913"
+        ],
+        "npc: The others, they just think they're terribly evil, with their sigils and the incantation they learned by rote. But Josef and I wanted more - we wanted to know how it worked.": [
+            "sad",
+            "572 t914"
+        ],
+        "npc: Josef was more curious than me. Last night, he secretly read a book that Denath was keeping from us. He didn't know I was awake, but I saw what happened.": [
+            "shifty",
+            "572 t914"
+        ],
+        "npc: I saw him read it, and then his face turned white, and he took the book and ran through the portal.": ["scared", "572 t915"],
+        "npc: But Denath was waking up, and when he saw Josef was gone he went through the portal to look for him. A bit later Denath returned, without Josef or the book.": [
+            "sad",
+            "572 t915"
+        ],
+        "npc: Josef didn't have money for the magic carpet, and he can't have got far in the desert at night with that heavy book.": [
+            "neutral",
+            "572 t916"
+        ],
+        "npc: Josef must have hidden the book somewhere in the ruins, before Denath followed him. If you could find it, we'd know what it was that frightened him. We'd know what Denath is really up to!": [
+            "neutral",
+            "572 t916"
+        ],
+        "npc: Hello. Are you Josef's replacement?": ["happy", "572 t908"],
+        "npc: Did you find that book?": ["quiz", "572 t1075"],
+        "player: This is the demon-slaying sword Silverlight, the only weapon that can kill Agrith-Naar!": ["happy", "572 t1087"],
+        "npc: Thank goodness! I think Denath is nearly ready for the ritual. We must prepare!": ["happy", "572 t1087"],
+        "player: Yes. The golem saw Josef hide it in one of the broken kilns in the city.": ["neutral", "572 t1076"],
+        "npc: Did the golem see what happened to Josef?": ["quiz", "572 t1077"],
+        "player: It said Denath killed him.": ["sad", "572 t1078"],
+        "npc: Oh no!": ["shock", "572 t1079"],
+        "npc: I knew Denath was a dark wizard but I didn't think he'd kill one of his disciples.": ["sad", "572 t1080"],
+        "npc: Let me look at the book then.": ["shifty", "572 t1080"],
+        "npc: I don't understand. What's in here that Denath thought was worth killing over? Josef must have worked something out - but what?": [
+            "confused",
+            "572 t1082"
+        ],
+        "npc: But look at the incantation in the book. The words are in the reverse order to the order that Denath taught us.": [
+            "neutral",
+            "572 t1083"
+        ],
+        "player: The incantation in the book is backwards?": ["quiz", "572 t1084"],
+        "npc: More likely the book has the correct incantation and the one Denath taught us was backwards. But what does that mean?": [
+            "neutral",
+            "572 t1085"
+        ],
+        "player: Don't worry. I'm here to kill the demon!": ["shifty", "572 t1086"],
+        "npc: Are you prepared for the ritual? You must be ready to slay Agrith-Naar when he appears.": ["quiz", "572 t1101"],
+        "player: I'll get ready.": ["scared", "3333 t2040"],
+        "player: Yes.": ["neutral", "572 t1326"],
+        "npc: *gulp* Okay, here we go...": ["scared", "572 t1327"],
+        "npc: We've got eight people now. Are you ready to summon Agrith-Naar and slay him?": ["neutral", "572 t1323"],
+        "npc: This is it! Get to your place in the circle and say the words!": ["scared", "572 t1104"]
+    },
+    "shadow-of-the-storm/reen.ts": {
+        "npc: I believe you still have the magical sword Silverlight?": ["quiz", "572 t609"],
+        "player: The sword I used to defeat the demon Delrith? Yes, I still have it.": ["quiz", "572 t610"],
+        "npc: Now, do you recognise this sword?": ["quiz", "3333 t1344"],
+        "player: Silverlight! That's the sword I used to defeat the demon Delrith!": ["shock", "3333 t1345"],
+        "player: That's me!": ["happy", "572 t606"],
+        "npc: Thank Saradomin I found you!": ["happy", "572 t608"],
+        "npc: There is an urgent task that only you can do - and only with Silverlight!": ["happy", "572 t611"],
+        "npc: My partner Badden and I have been observing the dark wizard Denath, who we believe has been preparing to summon the powerful demon Agrith-Naar.": [
+            "neutral",
+            "572 t612"
+        ],
+        "npc: A week ago he took a group of apprentice dark wizards and moved to Uzer, the lost city in the desert. We think he's going to use the city's ancient temple to summon the demon!": [
+            "neutral",
+            "572 t613"
+        ],
+        "player: So you want me to stop him?": ["quiz", "572 t614"],
+        "npc: Stop him? No! We want you to wait until Agrith-Naar is summoned and then kill him once and for all!": ["shifty", "572 t615"],
+        "npc: Let me explain. Agrith-Naar is not an ordinary demon. He has immense magical powers, and he can use these powers to influence the mortal plane.": [
+            "neutral",
+            "572 t616"
+        ],
+        "npc: This summoning is our chance to rid the world of his evil influence!": ["happy", "572 t617"],
+        "npc: You should go to Uzer and find Badden at once. I'll follow once I've finished some business here.": ["neutral", "572 t618"],
+        "player: Oh, don't be so simple-minded! You'll be summoning a demon in order to kill it, to rid the world of great evil!": [
+            "angry",
+            "572 t1257"
+        ],
+        "npc: Well... all right.": ["sad", "572 t1258"],
+        "player: Now take this demonic sigil, and hurry inside!": ["neutral", "572 t1259"],
+        "npc: What's happening? This sandstorm came out of nowhere!": ["scared", "572 t1250"],
+        "player: Denath was Agrith-Naar all along! Now he's back in his own dimension!": ["neutral", "572 t1251"],
+        "npc: Oh no! What can we do?": ["scared", "572 t1252"],
+        "player: You've got to help me perform the ritual again so I can kill him!": ["neutral", "572 t1253"],
+        "npc: Oh! Oh dear! I don't think I could take part in a demonic ritual!": ["confused", "572 t1254"]
+    },
+    "shadow-of-the-storm/ritual.ts": {
+        "npc: It is time for the ritual to commence!": ["happy", "572 t1103"]
+    },
+    "shadow-of-the-storm/wizards.ts": {
+        "player: What do I have to do?": ["quiz", "572 t875"],
+        "npc: When I have finished preparing the magic circle, we will all recite the incantation that will summon Agrith-Naar.": [
+            "neutral",
+            "572 t876"
+        ],
+        "npc: You will also need to make yourself a demonic sigil to act as a focus of power. One of the group has the mould you need to make it.": [
+            "neutral",
+            "572 t878"
+        ],
+        "npc: Now let me continue with my preparations!": ["angry", "572 t878"],
+        "npc: So you wish to join us? You have made a wise choice. When we summon the demon Agrith-Naar, he will grant all our worldly desires.": [
+            "quiz",
+            "572 t869"
+        ],
+        "npc: An abyssal whip, a dragon chain mail? To conjure these items is trivial for Agrith-Naar.": ["happy", "572 t870"],
+        "npc: But you will not need such weapons or armour, for Agrith-Naar will grant you the power of life and death over all creatures!": [
+            "shifty",
+            "572 t871"
+        ],
+        "npc: You shall have every wish granted, and everyone who has ever wronged you will burn in a hell of your own devising!": [
+            "laugh",
+            "572 t871"
+        ],
+        "npc: Thank you, Dave.": ["neutral", "572 t869"],
+        "npc: It is time for the ritual to commence!": ["happy", "572 t1103"],
+        "player: Do you know what happened to Josef?": ["quiz", "572 t911"],
+        "player: Do you have the demonic sigil mould?": ["quiz", "572 t902"],
+        "npc: Huh. So that's all you want. Here it is.": ["sad", "572 t903"],
+        "player: Thanks!": ["happy", "572 t904"],
+        "npc: Huh.": ["sad", "572 t899"]
+    },
     "shield-of-arrav/curator.ts": {
         "npc: Welcome to the museum of Varrock.": ["neutral", "1695 t7592"]
     },
@@ -411,6 +733,319 @@
         "player: They don't say a lot...": ["quiz", "3219 t3625"],
         "npc: Nope.": ["neutral", "3219 t3626"],
         "player: Teach me to be a top class criminal.": ["neutral", "3219 t3688"]
+    },
+    "tai-bwo-wannai-trio/at-home.ts": {
+        "player: Thanks.": ["neutral", "75 t5105"],
+        "npc: Braaar! Your meals are truly excellent, Bwana ...": ["neutral", "75 t5130"],
+        "player: I'm glad to hear it.": ["neutral", "75 t5131"],
+        "npc: ... but there are some areas which could use some ... improvement.": ["neutral", "75 t5132"],
+        "player: Such as?": ["quiz", "75 t5133"],
+        "npc: Let me show you.": ["neutral", "75 t5134"],
+        "npc: Oh, and before you go: I finally got around to repairing that statue. You might want to take a look. ... Jogre bones!": [
+            "neutral",
+            "75 t5137"
+        ],
+        "player: Ok...": ["neutral", "75 t5138"],
+        "npc: Welcome back to Tai Bwo Wannai, stranger.": ["neutral", "75 t5099"],
+        "player: I no longer feel a stranger here.": ["neutral", "75 t5100"],
+        "npc: And neither do we, thanks to you. My father has requested I give you something of value.": ["neutral", "75 t5101"],
+        "npc: I have not much of worth to give, apart from my fighting technique.": ["neutral", "75 t5102"],
+        "npc: This is the one thing I can give. My family have honoured me with this spear. But the honour is truly yours.": [
+            "neutral",
+            "75 t5104"
+        ],
+        "npc: Take care, Bwana.": ["neutral", "75 t5106"]
+    },
+    "tai-bwo-wannai-trio/lubufu.ts": {
+        "npc: Watch where you're going, young whippersnapper!": ["angry", "75 t3253"],
+        "player: I wasn't going anywhere...": ["neutral", "75 t3256"],
+        "npc: Well then go away from here!": ["angry", "75 t3257"],
+        "player: What do you do?": ["quiz", "75 t3268"],
+        "npc: Nowadays I mostly fish for Karambwan and collect their bait. Collecting the bait has become increasingly tiresome, what with my age and health.": [
+            "neutral",
+            "75 t3269"
+        ],
+        "npc: My, you're keen aren't you?": ["neutral", "75 t3346"],
+        "player: What do you do with your Karambwan?": ["quiz", "75 t3272"],
+        "npc: I eat what I need and sell the rest to the Shrimp and Parrot restaurant.": ["neutral", "75 t3273"],
+        "player: Where is the Shrimp and Parrot?": ["quiz", "75 t3274"],
+        "npc: You don't know anything do you? Just north of here, in Brimhaven!": ["angry", "75 t3275"],
+        "player: What do you use to catch Karambwan?": ["quiz", "75 t3313"],
+        "npc: Well ... since you ask, a specially constructed octopus pot. But don't tell anybody - that's part of the secret!": [
+            "neutral",
+            "75 t3314"
+        ],
+        "player: I could help collect the bait.": ["neutral", "75 t3284"],
+        "npc: And why would you help me?": ["angry", "75 t3285"],
+        "player: You sound like you could do with the help.": ["neutral", "75 t3288"],
+        "npc: Well perhaps you're right. It's nigh time I could do with some help after all.": ["neutral", "75 t3289"],
+        "npc: I have a fair amount of bait left over since last time I collected some, but I will be needing more shortly.": [
+            "neutral",
+            "75 t3290"
+        ],
+        "player: Ok. Where can I find the bait? I don't even know what it is!": ["neutral", "75 t3290"],
+        "npc: Patience. I have kept the nature of the Karambwan a closely guarded secret. There is nobody alive who knows more about them than I do. Furthermore, there is nobody alive who even knows how they feed.": [
+            "neutral",
+            "75 t3291"
+        ],
+        "npc: You must therefore understand that what I am about to tell you is given in complete trust, and that you are to tell nobody else.": [
+            "neutral",
+            "75 t3292"
+        ],
+        "player: I understand.": ["neutral", "75 t3292"],
+        "npc: Very well. The Karambwan are a form of octopus native to our island of Karamja. They feed solely on Karambwanji, a brightly coloured fish which also inhabits the coastal waters surrounding the island.": [
+            "neutral",
+            "75 t3293"
+        ],
+        "npc: Karambwanji congregate in coastal shoals near the Holy Lake. You will find it easiest to fish for them there.": [
+            "neutral",
+            "75 t3294"
+        ],
+        "player: Where is the Holy Lake?": ["quiz", "75 t3294"],
+        "npc: Just to the south of Tai Bwo Wannai Village. I'm sure you've met the locals already.": ["neutral", "75 t3295"],
+        "player: And what do I use to fish for the bait?": ["quiz", "75 t3296"],
+        "npc: Any small net will do. Return here as soon as you have caught 20 Karambwanji.": ["neutral", "75 t3297"],
+        "npc: Have you retrieved the Karambwanji yet?": ["quiz", "75 t3304"],
+        "player: Yes, I have some here.": ["neutral", "75 t3305"],
+        "npc: Thank you! This should tide me over for the next month.": ["happy", "75 t3307"],
+        "npc: How would you feel about becoming my apprentice?": ["quiz", "75 t3352"],
+        "player: That's a slight change in attitude...": ["quiz", "75 t3353"],
+        "npc: As much as I need to protect the secret, I should not carry it to the grave.": ["neutral", "75 t3355"],
+        "npc: You seem a trustworthy type of person. Do you want to train as my apprentice?": ["neutral", "75 t3356"],
+        "player: Yes!": ["neutral", "75 t3359"],
+        "npc: I'm glad to hear it. I'm sure the secrets of the Karambwan will be safe with you.": ["neutral", "75 t3360"],
+        "npc: In our language, Karambwan literally means 'Friend of Karamja.' As a friend of mine I will now show you how to fish for them.": [
+            "neutral",
+            "75 t3362"
+        ],
+        "npc: There are two aspects to fishing for Karambwan. Firstly, you must have the correct bait. Secondly, you must have the correct equipment.": [
+            "neutral",
+            "75 t3363"
+        ],
+        "npc: You already know of the Karambwanji, which shoal in the Holy Lake to the south. As I have explained, the Karambwan feed only on the Karambwanji, which are therefore the perfect bait.": [
+            "neutral",
+            "75 t3363"
+        ],
+        "player: But what kind of equipment do you use?": ["quiz", "75 t3364"],
+        "npc: It is futile to attempt to catch Karambwan with something as basic as a net. They are too strong and vicious to be caught in such a fashion.": [
+            "neutral",
+            "75 t3365"
+        ],
+        "npc: I have spent many years designing a specially shaped vessel, into which Karambwan may pass but from which they may not return.": [
+            "neutral",
+            "75 t3366"
+        ],
+        "npc: If this vessel is loaded with Karambwanji, and then repeatedly lowered into a Karambwan shoal, then you should shortly find a Karambwan octopus trapped inside.": [
+            "neutral",
+            "75 t3366"
+        ],
+        "npc: I will now give you a Karambwan fishing vessel with which you can practise. Make sure you do not lose it. Under no circumstance may you give or show this to anybody. Do you understand?": [
+            "neutral",
+            "75 t3367"
+        ],
+        "player: Yes, I understand.": ["neutral", "75 t3367"],
+        "npc: Feel free to practise on my fishing spot.": ["neutral", "75 t3369"],
+        "player: Actually, I've lost my Karambwan vessel.": ["shifty", "75 t3381"],
+        "npc: You did what!? I hope nobody else has seen it...": ["angry", "75 t3382"],
+        "player: Don't worry - nobody will find it...": ["neutral", "75 t3383"],
+        "npc: In the meantime, you can practise with this.": ["neutral", "75 t3388"],
+        "player: Thank you so much.": ["neutral", "75 t3389"],
+        "npc: How fares my apprentice?": ["quiz", "75 t3378"],
+        "npc: You again! I thought I told you to go away!": ["angry", "75 t3261"],
+        "player: You did. I came back.": ["neutral", "75 t3262"],
+        "npc: So I see. What would a fool like you want with me?": ["angry", "75 t3263"]
+    },
+    "tai-bwo-wannai-trio/tamayu.ts": {
+        "player: Tamayu, I bring good news. Trufitus has communed with the gods - your village is once again safe.": [
+            "neutral",
+            "75 t4469"
+        ],
+        "player: Your father requests that you return to the village.": ["neutral", "75 t3666"],
+        "npc: Then know this, stranger.": ["angry", "75 t4470"],
+        "npc: I vow upon the blood of my fallen kin that I shall not set foot in that godforsaken village till I have slain the Shaikahan.": [
+            "angry",
+            "75 t4471"
+        ],
+        "player: You could slay it after we return to the village.": ["neutral", "75 t4471"],
+        "npc: No! Your pitiful whining tires me. Now let me prepare.": ["angry", "75 t4472"],
+        "player: When will you succeed?": ["quiz", "75 t4508"],
+        "npc: When the gods bless me with success. You may join me on my next hunt, but you may not take part.": ["neutral", "75 t4509"],
+        "player: Lead the way.": ["neutral", "75 t4521"],
+        "player: Take me on your next hunt for the Shaikahan.": ["neutral", "75 t4597"],
+        "npc: Very well, but you must not interfere.": ["neutral", "75 t4598"],
+        "npc: I did it! I, Tamayu, first son of Timfraku, did slay the Shaikahan!": ["neutral", "75 t4646"],
+        "npc: The deaths of my kin have been avenged. You are my witness.": ["neutral", "75 t4648"],
+        "player: Worry not - I am your witness. Shall we return to the village now?": ["quiz", "75 t4650"],
+        "npc: Yes. Go on ahead without me. I have further matters to attend to here.": ["neutral", "75 t4651"],
+        "npc: I will meet you in the village once you have helped my brothers and spoken to my father.": ["neutral", "75 t4652"],
+        "player: Tamayu, first son of Timfraku!": ["angry", "75 t4467"],
+        "npc: What do you want, stranger?": ["angry", "75 t4468"],
+        "npc: Let me guess - you want me to skin that monkey. Very well: I shall, since you have assisted me.": ["neutral", "75 t4692"],
+        "npc: Thank you Bwana. Now I must prepare for my next hunt.": ["neutral", "75 t4573"],
+        "player: Tamayu, try using this weapon.": ["neutral", "75 t4586"]
+    },
+    "tai-bwo-wannai-trio/tiadeche.ts": {
+        "player: Tiadeche, I bring good news. Trufitus has communed with the gods - your village is once again safe.": [
+            "neutral",
+            "75 t3665"
+        ],
+        "player: Your father requests that you return to the village.": ["neutral", "75 t3666"],
+        "npc: I will return only when I have caught a Karambwan.": ["neutral", "75 t3666"],
+        "npc: I cannot return just yet. We witness the change of a turning tide. The secrets of the Karambwan are to be unlocked!": [
+            "angry",
+            "75 t3763"
+        ],
+        "npc: Before I return, I must ask you to do one thing.": ["neutral", "75 t3765"],
+        "player: And that is?": ["quiz", "75 t3766"],
+        "npc: Take a Karambwan vessel to my brother Tinsay. He is the academic amongst us. Tell him I have asked him to study it so that we may craft more of its type.": [
+            "neutral",
+            "75 t3767"
+        ],
+        "player: Can I have the vessel back then?": ["quiz", "75 t3768"],
+        "npc: I need this to practice with. Why don't you craft another one?": ["shifty", "75 t3769"],
+        "player: I ... never mind.": ["shifty", "75 t3770"],
+        "npc: Have you taken the Karambwan vessel to Tinsay?": ["quiz", "75 t4995"],
+        "player: Yes, I have.": ["neutral", "75 t4998"],
+        "npc: Did you ask for crafting instructions as I said?": ["neutral", "75 t4999"],
+        "player: Yes. He gave me this.": ["neutral", "75 t5000"],
+        "npc: Thank you so much. You cannot understand what all of this means to me and our people.": ["happy", "75 t5002"],
+        "player: Will you return to the village now?": ["quiz", "75 t4933"],
+        "npc: Yes. I will do as I promised.": ["neutral", "75 t5004"],
+        "player: I am glad to hear this. Let us go.": ["neutral", "75 t5005"],
+        "npc: Not yet. I will stay here a while to catch more Karambwan.": ["neutral", "75 t5006"],
+        "npc: I will meet you in the village once you have helped my brothers and spoken to my father.": ["neutral", "75 t4652"],
+        "player: Are you Tiadeche?": ["quiz", "75 t3663"],
+        "npc: I am.": ["neutral", "75 t3664"],
+        "player: Can we return to the village now?": ["quiz", "75 t4848"],
+        "npc: What is it?": ["quiz", "75 t3690"],
+        "player: It has been specially constructed to catch Karambwan. Once they enter it, they cannot return..": ["neutral", "75 t3692"],
+        "npc: As you say, Bwana.": ["neutral", "75 t3694"],
+        "npc: Bwana! I cannot believe my eyes!": ["happy", "75 t3707"],
+        "npc: I, Tiadeche, who would never amount to anything, have managed to trap a Karambwan!": ["happy", "75 t3736"],
+        "npc: Let me offer to you my first catch as a sign of gratitude.": ["happy", "75 t3755"],
+        "player: Your father would be proud.": ["happy", "75 t3760"],
+        "npc: Hmph ... my father would not care.": ["angry", "75 t3761"],
+        "player: Speaking of your father, can we make way to the village? He awaits your return.": ["quiz", "75 t3762"],
+        "player: Also, it has been loaded with Karambwanji. The Karambwan will not be able to resist this bait.": ["neutral", "75 t3693"],
+        "player: Tiadeche, instead of using your net, try using this vessel.": ["neutral", "75 t3686"]
+    },
+    "tai-bwo-wannai-trio/timfraku.ts": {
+        "npc: I am the Chief of Tai Bwo Wannai Village! Who dares set foot in my hut?": ["angry", "75 t3068"],
+        "player: Trufitus sent me.": ["neutral", "75 t3075"],
+        "npc: Trufitus Shakaya? What news does he send?": ["quiz", "75 t3077"],
+        "player: Trufitus has communed with the gods. Your village was never cursed and your people are free to return.": [
+            "neutral",
+            "75 t3078"
+        ],
+        "npc: Bwana, do you speak the truth?": ["shock", "75 t3079"],
+        "player: Yes, I helped Trufitus gather ingredients for a commune potion.": ["neutral", "75 t3080"],
+        "npc: Then it must be true.": ["shock", "75 t3081"],
+        "npc: I cannot thank you enough for what you have done so far.": ["happy", "75 t3086"],
+        "player: Your gratitude is all I deserve.": ["happy", "75 t3095"],
+        "npc: No, Bwana, you deserve much more.": ["neutral", "75 t3096"],
+        "npc: I now ask you to do one last thing for our village.": ["neutral", "75 t3097"],
+        "player: And what is that?": ["neutral", "75 t3097"],
+        "npc: I ask you to deliver the good news to my three sons Tamayu, Tinsay & Tiadeche, and then return them to the village.": [
+            "neutral",
+            "75 t3099"
+        ],
+        "player: Ok, I'll do it.": ["neutral", "75 t3103"],
+        "npc: Thank you very much. I shall reward you greatly if you succeed.": ["neutral", "75 t3104"],
+        "player: If I succeed? How hard can it be?": ["neutral", "75 t3105"],
+        "npc: We shall see, Bwana.": ["neutral", "75 t3106"],
+        "player: Is there anything interesting to do here?": ["neutral", "1102 t15019"],
+        "npc: Go and have a chat with Murcaily for information, he's tending the hardwood grove to the east of here.": [
+            "neutral",
+            "1102 t15023"
+        ],
+        "player: I've been doing some work around the village.": ["neutral", "1102 t15007"],
+        "npc: That's good Bwana, I would hate to think that you were just being lazy while you're in my kingdom!": [
+            "neutral",
+            "1102 t15008"
+        ],
+        "player: Ok, thanks.": ["neutral", "75 t5066"],
+        "player: Is there anything I need?": ["quiz", "1102 t14993"],
+        "npc: Patience, Bwana, patience.": ["neutral", "1102 t14994"],
+        "npc: And good conversation skills.": ["neutral", "1102 t14995"],
+        "npc: My sons have returned to the village!": ["neutral", "75 t5043"],
+        "player: Oh it was nothing really.": ["neutral", "75 t5050"],
+        "npc: It was? Very well. I still would that you accept my reward.": ["quiz", "75 t5051"],
+        "player: Of course.": ["neutral", "75 t5052"],
+        "npc: You should go and see my sons in the village. I think they have something for you.": ["neutral", "75 t5061"]
+    },
+    "tai-bwo-wannai-trio/tinsay.ts": {
+        "player: Tinsay, I bring good news. Trufitus has communed with the gods - your village is once again safe.": [
+            "neutral",
+            "75 t4798"
+        ],
+        "player: Your father requests that you return to the village.": ["neutral", "75 t3666"],
+        "npc: I will return only once I have repaired the tribal statue. Bones!!": ["neutral", "75 t4800"],
+        "player: Where is the tribal statue?": ["quiz", "75 t4801"],
+        "npc: Just near my father's hut.": ["neutral", "75 t4802"],
+        "npc: I know.": ["shifty", "75 t4804"],
+        "player: So what are you doing here?": ["quiz", "75 t4805"],
+        "npc: I'm ... er ... collecting materials to repair the statue with.": ["shifty", "75 t4806"],
+        "player: And I suppose you want me to fetch them for you?": ["neutral", "75 t4807"],
+        "npc: Good idea! Yes!": ["happy", "75 t4808"],
+        "player: You mean you were just sitting here waiting for people to bring you things you need?": ["shifty", "75 t4809"],
+        "npc: Yes...": ["neutral", "75 t4810"],
+        "player: And you don't see anything wrong with that?": ["quiz", "75 t4811"],
+        "npc: No...": ["neutral", "75 t4812"],
+        "player: Right ... what do you need?": ["neutral", "75 t4813"],
+        "npc: Hmm ... I think I need banana in Karamjan rum.": ["neutral", "75 t4818"],
+        "player: I see. And you're going to use this to repair the statue?": ["quiz", "75 t4825"],
+        "npc: But of course! Bwahaha!": ["neutral", "75 t4826"],
+        "player: ... I'll be back later.": ["neutral", "75 t4827"],
+        "player: I'll be back later.": ["neutral", "75 t4875"],
+        "player: Yes, I have it right here.": ["neutral", "75 t4838"],
+        "player: Can we return to the village now?": ["quiz", "75 t4848"],
+        "npc: Not yet. I need one more thing...": ["neutral", "75 t4849"],
+        "player: What is it?": ["quiz", "75 t4850"],
+        "npc: I'm thinking...": ["neutral", "75 t4851"],
+        "npc: Seaweed ... Yes - a seaweed sandwich will do the trick.": ["neutral", "75 t4871"],
+        "npc: Aha! A seaweed in monkey skin sandwich!": ["happy", "75 t4872"],
+        "player: Is this really necessary?": ["quiz", "75 t4873"],
+        "npc: Yes. Essential.": ["neutral", "75 t4874"],
+        "npc: Yes ... that's it! Hits just the spot!": ["happy", "75 t4844"],
+        "player: What? I thought you needed that for tribal statue repair!": ["angry", "75 t4846"],
+        "npc: I did!": ["shifty", "75 t4847"],
+        "player: Can we go now?": ["neutral", "75 t4889"],
+        "npc: Erm...": ["shifty", "75 t4890"],
+        "player: ...": ["neutral", "75 t4891"],
+        "npc: ...": ["neutral", "75 t4892"],
+        "player: Say something!": ["neutral", "75 t4895"],
+        "npc: No!": ["neutral", "75 t4896"],
+        "player: Does that mean you're not coming or not saying anything?": ["sad", "75 t4897"],
+        "npc: I'm not coming.": ["neutral", "75 t4898"],
+        "player: Why?": ["quiz", "75 t4899"],
+        "npc: I need one more thing... I need ... Jogre bones ...": ["neutral", "75 t4900"],
+        "player: Jogre bones? Why do you keep-": ["quiz", "75 t4901"],
+        "npc: Indeed. Burnt Jogre bones marinated in... Marinated in...": ["neutral", "75 t4904"],
+        "npc: Marinated in Karambwanji!": ["neutral", "75 t4906"],
+        "npc: Mmm ... Yes ... That will be good ...": ["neutral", "75 t4908"],
+        "player: You're just going to eat it, aren't you?": ["neutral", "75 t4909"],
+        "npc: No! Burnt Jogre bones marinated in Karambwanji are in fact essential in the trade of tribal statue repair!": [
+            "neutral",
+            "75 t4910"
+        ],
+        "player: I'll be back ... eventually.": ["neutral", "75 t4911"],
+        "npc: Yes ... perfect! You really do not understand how necessary that was.": ["happy", "75 t4888"],
+        "npc: Finally! A near lifetime of craving satisfied!": ["happy", "75 t4928"],
+        "player: I assume you're now able to repair the statue...": ["neutral", "75 t4930"],
+        "npc: Perfectly able, my friend, thanks to your ministrations!": ["happy", "75 t4931"],
+        "npc: Probably best you don't go cooking any more Karambwanji from now on, they can be a bit volatile!": ["neutral", "75 t4932"],
+        "player: Will you return to the village now?": ["quiz", "75 t4933"],
+        "npc: Must I ... ?": ["shifty", "75 t4934"],
+        "player: I insist - and so does your father.": ["angry", "75 t4935"],
+        "npc: He will not be pleased with me...": ["shifty", "75 t4936"],
+        "npc: It's complicated - we don't really talk about it.": ["neutral", "75 t4938"],
+        "npc: Very well. I will meet you in the village once you have helped my brothers and spoken to my father.": ["neutral", "75 t4939"],
+        "npc: Braaar! Tinsay's the name!": ["laugh", "75 t4794"],
+        "player: Your brother Tiadeche has sent me. He asks you to study this vessel and produce crafting instructions.": [
+            "neutral",
+            "75 t4941"
+        ],
+        "npc: Very well - hand it over.": ["neutral", "75 t4943"]
     },
     "the-golem/elissa.ts": {
         "player: What do you do here?": ["neutral", "90 t7190"],
@@ -428,11 +1063,12 @@
         "npc: Many great civilizations were destroyed then.": ["sad", "90 t7185"],
         "player: I found a letter in the desert with your name on.": ["quiz", "1788 t4122"],
         "npc: Ah, so you've found the ruins of Uzer.": ["neutral", "1788 t4123"],
-        "npc: I wrote that letter to my late husband when he was exploring there.": ["sad", "3333 t542"],
+        "npc: I wrote that letter to my late husband when he was exploring there.": ["sad", "1788 t4124"],
         "npc: That was a great city as well, but the museum could only fund one excavation and this one was closer to home.": [
             "sad",
             "1788 t4124"
         ],
+        "npc: If you're interested in his expedition, the notes he made are in the library in the Exam Centre.": ["neutral", "1788 t4125"],
         "npc: Hello there.": ["happy", "90 t7162"]
     },
     "the-golem/golem.ts": {
@@ -461,6 +1097,8 @@
     "the-golem/museum.ts": {
         "player: I'm looking for a statuette recovered from the city of Uzer.": ["neutral", "1788 t4203"],
         "npc: Ah yes, a very impressive artefact. The people of that city were excellent sculptors.": ["happy", "1788 t4205"],
+        "npc: It's in the display case upstairs.": ["neutral", "1788 t4206"],
+        "player: No, I need to take it away with me.": ["neutral", "1788 t4206"],
         "npc: What do you want it for?": ["quiz", "1788 t4207"]
     },
     "the-knights-sword/cupboard.ts": {

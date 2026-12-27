@@ -105,7 +105,7 @@ const refuseOil: itemInteractionActionHandler = async ({ player }) => {
 
 /** Lost City's area_digsite.rs2. */
 const searchTray: itemInteractionActionHandler = async ({ player }) => {
-    await dialogue([player], [player => [Mood.confused, 'Err, why am I searching an empty tray?']]);
+    await dialogue([player], [player => [Mood.quiz, 'Err, why am I searching an empty tray?']]);
 };
 
 /** quest_itwatchtower.rs2: the crystal is there once the shamans are dealt with. */

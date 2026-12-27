@@ -99,7 +99,6 @@
     "Fishing Contest, which is not built": ["rs:big_dave talk-to", "rs:bonzo talk-to", "rs:joshua talk-to", "rs:unnamed_226 talk-to"],
     "Garden of Tranquillity, which is not built": ["rs:ellamaria talk-to"],
     "Ghosts Ahoy, which is not built": ["rs:ghost_farmer talk-to", "rs:old_man talk-to", "rs:unnamed_1687 talk-to", "rs:velorina talk-to"],
-    "Hazeel Cult, which is not built": ["rs:alomone talk-to", "rs:clivet talk-to", "rs:hazeel_cultist talk-to"],
     "Heroes' Quest, which is not built": ["rs:grip talk-to", "rs:trobert talk-to"],
     "Holy Grail, which is not built": [
         "rs:black_knight_titan talk-to",
@@ -321,7 +320,6 @@
         "rs:thorhild talk-to",
         "rs:valgerd talk-to"
     ],
-    "Monk's Friend, which is not built": ["rs:brother_cedric talk-to", "rs:brother_omad talk-to"],
     "Monkey Madness, which is not built": [
         "rs:aberab talk-to",
         "rs:awowogei talk-to",
@@ -532,16 +530,8 @@
         "rs:herman_caranos talk-to",
         "rs:kathy_corkat:3831 talk-to",
         "rs:ramara_du_croissant talk-to",
-        "rs:unnamed_3828 talk-to",
         "rs:unnamed_3829 talk-to",
         "rs:unnamed_3832 talk-to"
-    ],
-    "Temple of Ikov, which is not built": [
-        "rs:guardian_of_armadyl talk-to",
-        "rs:guardian_of_armadyl:275 talk-to",
-        "rs:lucien talk-to",
-        "rs:lucien:273 talk-to",
-        "rs:winelda talk-to"
     ],
     "The Champions' Challenge, which is not built": ["rs:larxus talk-to"],
     "The Curse of Zaros, which is not built": [
@@ -610,7 +600,6 @@
     ],
     "The Wise Old Man, which is not built": ["rs:unnamed_3820 talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
-    "Tribal Totem, which is not built": ["rs:kangai_mau talk-to"],
     "Troll Romance, which is not built": [
         "rs:godric talk-to",
         "rs:unnamed_1943 talk-to",

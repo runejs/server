@@ -66,7 +66,7 @@ describe('people of the desert, Phasmatys and elsewhere whose quests are still t
         ['rs:bill_teach', 9, 'would ye like te be a pirate?'],
         ['rs:pirate_pete', 4, 'the kind of monsters I have problems with.'],
         ['rs:cow:3309', 2, 'The cow is studiously ignoring you.'],
-        ['rs:henryeta_carnillean', 3, 'Okay...'],
+        ['rs:henryeta_carnillean', 3, `I just don't feel safe here anymore!`],
         ['rs:the_face', 2, `She looks through you as if you don't exist.`],
         ['rs:grimesquit', 6, 'Em... Ahemm.. Excuse me?'],
         ['rs:phingspet', 6, 'Em... Ahemm.. Excuse me?'],

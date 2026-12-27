@@ -68,7 +68,8 @@ describe('Priest in Peril', () => {
 
     it('lets the Temple guardian be fought only while the voices want him dead, and not with magic', () => {
         const guardian = { type: 'npc', key: TEMPLE_GUARDIAN } as never;
-        const refusal = (progress: QuestKey, means: 'magic' | 'other') => guardianAttackRule(playerAt(progress).player, guardian, means);
+        const refusal = (progress: QuestKey, means: 'magic' | 'other') =>
+            guardianAttackRule(playerAt(progress).player, guardian, means, 'click');
         for (const stage of [Stage.notStarted, Stage.started, Stage.killedDog]) {
             expect(refusal(stage, 'other')).toBe('You have no reason to attack a helpless dog!');
         }
@@ -77,7 +78,7 @@ describe('Priest in Peril', () => {
         for (const stage of [Stage.returnToDrezel, Stage.bringEssence, 'complete' as const]) {
             expect(refusal(stage, 'other')).toBe("I'd better not make the King mad at me again!");
         }
-        expect(guardianAttackRule(playerAt(0).player, { type: 'npc', key: 'rs:rat' } as never, 'other')).toBeUndefined();
+        expect(guardianAttackRule(playerAt(0).player, { type: 'npc', key: 'rs:rat' } as never, 'other', 'click')).toBeUndefined();
     });
 
     describe('the monuments', () => {

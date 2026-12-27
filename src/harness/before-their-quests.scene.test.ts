@@ -78,7 +78,7 @@ describe('people whose quests are still to come', () => {
         ['rs:irena', ['Cheer up, it might never happen.'], `Irena *Sob* And she's not...`],
         ['rs:councillor_halgrive', [`What's wrong?`], 'I am unable to find someone willing to undertake this mission for me.'],
         ['rs:councillor_halgrive', [`That's life for you.`], 'There might not be much life around here soon.'],
-        ['rs:ceril_carnillean', [`What's wrong?`], 'For a modest cash reward of course!'],
+        ['rs:ceril_carnillean', [`What's wrong?`, `No thanks. I've got other plans.`], `you're the one on the streets.`],
         ['rs:ceril_carnillean', ['You probably deserve it.'], `I'm wasting my time talking to you.`],
         ['rs:ceril_carnillean', [`You seem uptight, I'll leave you alone.`], 'Yes, I doubt you could help anyway.'],
         ['rs:garv', ['Can I go in there?'], 'Garv No. In there is private.'],

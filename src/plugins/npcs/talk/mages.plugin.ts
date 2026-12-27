@@ -34,7 +34,7 @@ const zandar: npcInteractionActionHandler = async ({ player, npc }) => {
             `Ok, I was going anyway.`,
             [
                 player => [Mood.neutral, `Ok, I was going anyway.`],
-                zandar => [Mood.neutral, `Good! And don't forget to close the door behind you!`],
+                zandar => [Mood.angry, `Good! And don't forget to close the door behind you!`],
             ],
             `No, I think I'll stay for a bit.`,
             [

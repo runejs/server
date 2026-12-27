@@ -1,4 +1,32 @@
 {
+    "The sewers under Ardougne, by the raft at Clivet's, as far as the valves are right (Hazeel Cult)": {
+        "in": "src/plugins/quests/hazeel-cult/sewers.ts",
+        "from": [[2567, 9680, 0]],
+        "at": [[2578, 9687, 0], [2593, 9694, 0], [2599, 9712, 0], [2616, 9725, 0], [2606, 9692, 0]]
+    },
+    "Over the lava in the Temple of Ikov, by Winelda": {
+        "in": "src/plugins/quests/temple-of-ikov/winelda.ts",
+        "quest": "rs:temple_of_ikov",
+        "from": [[2655, 9874, 0]],
+        "at": [[2664, 9876, 0]]
+    },
+    "Over the bridge in the Temple of Ikov, and the ledge under it, which is stepped on and walks by itself": {
+        "in": "src/plugins/quests/temple-of-ikov/bridge.ts",
+        "from": [[2652, 9828, 0]],
+        "at": [[2648, 9828, 0], [2648, 9826, 0]]
+    },
+    "Lord Handelmort's mansion, by Wizard Cromperty's block, and the sewers under its stairs (Tribal Totem)": {
+        "in": "src/plugins/quests/tribal-totem",
+        "quest": "rs:tribal_totem",
+        "from": [[2683, 3325, 0]],
+        "at": [[2638, 3321, 0], [2640, 9719, 0]]
+    },
+    "The thieves' cave, down the ladder that comes to whoever stands in the ring of stones (Monk's Friend)": {
+        "in": "src/plugins/quests/monks-friend/ladder.ts",
+        "quest": "rs:monks_friend",
+        "from": [[2561, 3221, 0]],
+        "at": [[2561, 9621, 0]]
+    },
     "Where a new player stands after Tutorial Island": { "in": "src/plugins/tutorial-island/leaving.ts", "at": [[3222, 3222, 0]] },
     "The teleport spells": {
         "in": "src/plugins/buttons/magic-teleports.plugin.ts",
