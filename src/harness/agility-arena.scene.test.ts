@@ -242,7 +242,15 @@ describe("Brimhaven's Agility Arena", () => {
         });
 
         it('swings on a rope', async () => {
+            const flies = jest.spyOn(self(), 'exactMove');
+            const moves = jest.spyOn(self(), 'playAnimation');
+            const heard = jest.spyOn(self(), 'playSound');
             expect(await cross([2806, 9588, 3], 3566, [2806, 9585], 'Swing-on', [2806, 9582, 3])).toBeCloseTo(20);
+            // To the cycle, as recorded there: the movement and its sound at 5, the flight from 30 to 55
+            expect(moves).toHaveBeenCalledWith({ id: 751, delay: 5 });
+            expect(heard.mock.calls.filter(([sound]) => sound === 2494)).toEqual([[2494, 1, 5]]);
+            expect(flies.mock.calls.map(([, end, , , start]) => [start, end])).toEqual([[30, 55]]);
+            [flies, moves, heard].forEach(spy => spy.mockRestore());
         });
 
         it('lets nobody under level 20 at the hand holds, and others across', async () => {
