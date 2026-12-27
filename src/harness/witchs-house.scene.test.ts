@@ -1,5 +1,4 @@
 import { gameId } from '@engine/config/item-keys';
-import { Position } from '@engine/world/position';
 import { SHED, Stage, isDone, stageOf } from '@plugins/quests/witchs-house/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -29,21 +28,26 @@ describe("Witch's House", () => {
     const heard = (line: string): number[] => ticksOf(journal, 'line', line);
     const varp = async (): Promise<number> => (await player.varp(226)).value >>> 0;
     const nora = () => scene.world.findNpcsByKey('rs:nora_t_hagg')[0];
-    /** Until she is well past and going away from somewhere along her row. */
-    const untilNoraIs = async (isSo: (x: number) => boolean): Promise<void> => {
-        for (let tick = 0; tick < 200; tick++) {
-            const { x } = nora().position;
+    /** The two ways beside her row, from the house to the shed and on to the fountain, by the hedges that hide whoever stands behind them. */
+    const SOUTH_WAY = [2901, 2908, 2916, 2924, 2931].map(x => [x, 3460] as const);
+    const NORTH_WAY = [2927, 2920, 2914].map(x => [x, 3466] as const);
+    const TO_SHED = [...SOUTH_WAY, [2933, 3463] as const];
+    const TO_FOUNTAIN = [...NORTH_WAY, [2908, 3471] as const];
+    /** She sees three tiles, and walks on while the player goes from one hedge to the next. */
+    const WELL_AWAY = 8;
+    const waitsForNora = async (isAway: (x: number) => boolean): Promise<void> => {
+        for (let tick = 0; tick < 200 && !isAway(nora().position.x); tick++) {
             await walker.step();
-            if (isSo(x)) {
-                return;
-            }
         }
-        throw new Error(`Nora never came where she was wanted: she is at ${nora().position.x},${nora().position.y}`);
+        expect(isAway(nora().position.x)).toBe(true);
     };
-    /** Straight there, out of her sight: what a player does by hedges and patience the scene of her sight looks at by itself. */
-    const slipsPastTo = async (x: number, y: number): Promise<void> => {
-        walker.me.teleport(new Position(x, y, 0));
-        await walker.step(2);
+    /** From hedge to hedge, each time she is far enough from the way between two of them. */
+    const sneaks = async (way: (readonly [number, number])[]): Promise<void> => {
+        for (const [x, y] of way) {
+            const [west, east] = [Math.min(x, walker.at.x), Math.max(x, walker.at.x)];
+            await waitsForNora(at => at < west - WELL_AWAY || at > east + WELL_AWAY);
+            await walker.go(x, y);
+        }
     };
 
     beforeAll(async () => {
@@ -146,9 +150,11 @@ describe("Witch's House", () => {
     it(
         'is caught by Nora and has the door to open again, until the diary is read',
         async () => {
-            await untilNoraIs(x => x > 2908 && x < 2915);
+            await waitsForNora(x => x > 2915);
             await walker.use('Door', 'Open', { near: { x: 2901, y: 3465 } });
             expect(walker.at.y).toBeLessThanOrEqual(3465);
+            // Behind plants, and no hedge
+            await walker.go(2905, 3460);
             journal.splice(0);
             for (let tick = 0; tick < 120 && !ticksOf(journal, 'graphic', 110).length; tick++) {
                 await walker.step();
@@ -167,7 +173,8 @@ describe("Witch's House", () => {
             await walker.useOn('rs:cheese', 2870, 'object', { near: { x: 2903, y: 3466 } });
             await walker.useOn('rs:magnet', 'Mouse', 'npc');
             await walker.go(2905, 3472);
-            await walker.climb('Climb-up', { x: 2906, y: 3469 });
+            await walker.use('Staircase', 'Walk-up');
+            expect(walker.at.level).toBe(1);
             await walker.take('rs:diary');
             await walker.item('rs:diary', 'Read');
             await walker.step(2);
@@ -181,14 +188,13 @@ describe("Witch's House", () => {
     it(
         'finds the key in the fountain and kills the four that guard the ball',
         async () => {
-            await walker.climb('Climb-down', { x: 2906, y: 3469 });
+            await walker.use('Staircase', 'Walk-down');
             await walker.go(...PORCH);
-            await untilNoraIs(x => x > 2925);
             await walker.use('Door', 'Open', { near: { x: 2901, y: 3465 } });
-            await slipsPastTo(2908, 3471);
+            await sneaks([...TO_SHED, ...TO_FOUNTAIN]);
             expect(said(await walker.use('Fountain', 'Check'))).toContain('Inside it you find a small key.');
-            await untilNoraIs(x => x < 2915);
-            await slipsPastTo(2933, 3463);
+            await sneaks([...NORTH_WAY].reverse());
+            await sneaks([[2933, 3463]]);
             await walker.use('Door', 'Open', { near: { x: 2934, y: 3463 } });
             expect(heard('The shed door is locked.').length).toBeGreaterThan(0);
             await walker.useOn('rs:key:2411', 'Door', 'object', { near: { x: 2934, y: 3463 } });
@@ -231,12 +237,16 @@ describe("Witch's House", () => {
     it(
         'brings the ball back to the boy, and has no more business in the house',
         async () => {
-            await untilNoraIs(x => x < 2912);
             await walker.go(2934, 3463);
+            await waitsForNora(x => x < 2920);
             await walker.use('Door', 'Open', { near: { x: 2934, y: 3463 } });
             expect(walker.at.x).toBe(2933);
-            // Seen on the way out it would all be to do again: that is Nora's scene
-            await slipsPastTo(2928, 3455);
+            await sneaks([...SOUTH_WAY].reverse());
+            await walker.use('Door', 'Open', { near: { x: 2901, y: 3465 } });
+            await walker.go(2901, 3473);
+            await walker.use('Door', 'Open', { near: { x: 2900, y: 3473 } });
+            expect([walker.at, walker.count('rs:ball')]).toEqual([{ x: 2900, y: 3473, level: 0 }, 1]);
+            await walker.go(2928, 3455, 1);
             const before = walker.me.skills.hitpoints.exp;
             const thanked = said(await walker.talk(BOY));
             expect(thanked).toContain('It was MUCH harder than I thought it would be.');

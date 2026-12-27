@@ -10,16 +10,17 @@ import { waitsThere } from '@plugins/quests/waits-there';
 import { BALL, SHED_KEY, Stage, goesFrom } from './stages';
 
 /**
- * Nora T. Hagg, who walks up and down her garden and turns out whoever she sees there: witch.rs2 and her patrol in quest_ball's npc config.
+ * Nora T. Hagg, who walks up and down her garden and turns out whoever she sees there: witch.rs2 and her patrol in quest_ball's npc config. The
+ * way through the garden runs beside her row, now behind a hedge and now behind plants that one is seen over.
  *
- * UNVERIFIED (CQ-114): how she sees. Lost City 377: whoever is within three tiles and in her line of sight, unless a hedge stands right beside
- * them on her side; which leaves out whoever stands in the very row she walks. That is taken for a slip here: she sees them. A film of
- * somebody caught, or of somebody who is not, would settle it.
+ * UNVERIFIED (CQ-114): how she sees, Lost City 377's: whoever is within three tiles and in her line of sight, unless a hedge stands right beside
+ * them on her side. A film of somebody caught, or of somebody who is not, would settle it.
  */
 const ROW = 3463;
 const BEAT = [2930, 2921, 2912, 2904, 2912, 2921];
 const SEES = 3;
-const HEDGES = [1116, 1117];
+const HEDGE = 1116;
+const HEDGE_CORNER = 1117;
 
 const OUTSIDE = new Position(2929, 3456, 0);
 const CASTS = { id: 108, height: 92, delay: 0 };
@@ -27,19 +28,28 @@ const FLIES = { id: 109, height: 31, sets: 61, lands: 100, slope: 16, offset: 12
 const STRIKES = { id: 110, height: 124, delay: 100 };
 const CURSE = 'rs:sound/curse_all';
 
-const hasHedge = (player: Player, x: number, y: number): boolean =>
-    HEDGES.some(id => !!activeWorld.findObjectAtLocation(player, id, new Position(x, y, 0)).object);
+const isAt = (player: Player, id: number, x: number, y: number): boolean =>
+    !!activeWorld.findObjectAtLocation(player, id, new Position(x, y, 0)).object;
+
+/** Before the shed the hedge between them stands in her own row. */
+const isHidden = (nora: Npc, player: Player): boolean => {
+    const { x, y } = player.position;
+    const dy = Math.sign(y - nora.position.y);
+    if (dy === 0) {
+        return isAt(player, HEDGE, x - Math.sign(x - nora.position.x), y);
+    }
+    return isAt(player, HEDGE, x, y - dy) || (dy > 0 && isAt(player, HEDGE_CORNER, x, y - dy));
+};
 
 const sees = (nora: Npc, player: Player): boolean => {
     const { x, y, level } = player.position;
-    const dy = Math.sign(y - nora.position.y);
     return (
         level === nora.position.level &&
         Math.max(Math.abs(x - nora.position.x), Math.abs(y - nora.position.y)) <= SEES &&
         !isDying(player) &&
         !player.lock.untouchable &&
         hasLineOfSight(nora.position, player.position, 1, 1, nora.instance) &&
-        (dy === 0 || !hasHedge(player, x, y - dy))
+        !isHidden(nora, player)
     );
 };
 
