@@ -145,7 +145,6 @@
         "rs:vestri talk-to"
     ],
     "Garden of Tranquillity, which is not built": ["rs:bernald talk-to", "rs:ellamaria talk-to"],
-    "Gertrude's Cat, which is not built": ["rs:gertrude talk-to", "rs:gertrude_s_cat talk-to", "rs:varrock_shilop talk-to"],
     "Ghosts Ahoy, which is not built": [
         "rs:ghost_banker talk-to",
         "rs:ghost_captain talk-to",
@@ -521,23 +520,7 @@
         "rs:hammerspike_stoutbeard talk-to",
         "rs:phantuwti_fanstuwi_farsight talk-to"
     ],
-    "Pest Control, which is not built": [
-        "rs:squire:3790 talk-to",
-        "rs:squire:3791 talk-to",
-        "rs:squire:3792 talk-to",
-        "rs:squire:3793 talk-to",
-        "rs:squire:3796 talk-to",
-        "rs:squire:3797 talk-to",
-        "rs:squire:3798 talk-to",
-        "rs:squire:3799 talk-to",
-        "rs:squire:3800 talk-to",
-        "rs:squire:3801 talk-to",
-        "rs:squire:3802 talk-to",
-        "rs:void_knight:3786 talk-to",
-        "rs:void_knight:3787 talk-to",
-        "rs:void_knight:3788 talk-to",
-        "rs:void_knight:3789 talk-to"
-    ],
+    "Pest Control, which is not built": ["rs:squire:3796 talk-to", "rs:squire:3798 talk-to", "rs:squire:3799 talk-to"],
     "Plague City, which is not built": [
         "rs:alrena talk-to",
         "rs:billy_rehnison talk-to",
@@ -822,19 +805,6 @@
         "rs:unnamed_2081 talk-to",
         "rs:unnamed_2085 talk-to"
     ],
-    "The Mage Training Arena, which is not built": [
-        "rs:alchemy_guardian talk-to",
-        "rs:charmed_warrior talk-to",
-        "rs:charmed_warrior:3105 talk-to",
-        "rs:charmed_warrior:3106 talk-to",
-        "rs:charmed_warrior:3107 talk-to",
-        "rs:enchantment_guardian talk-to",
-        "rs:entrance_guardian talk-to",
-        "rs:graveyard_guardian talk-to",
-        "rs:maze_guardian talk-to",
-        "rs:rewards_guardian talk-to",
-        "rs:telekinetic_guardian talk-to"
-    ],
     "The Tourist Trap, which is not built": [
         "rs:al_shabim talk-to",
         "rs:ana talk-to",
@@ -847,7 +817,6 @@
         "rs:rowdy_slave talk-to"
     ],
     "The Wise Old Man, which is not built": ["rs:miss_schism talk-to", "rs:unnamed_3820 talk-to"],
-    "The archery competition, which is not built": ["rs:competition_judge talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Tree Gnome Village, which is not built": ["rs:khazard_warlord talk-to"],
     "Troll Romance, which is not built": [

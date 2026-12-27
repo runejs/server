@@ -21,7 +21,11 @@ describe('talking to the common people', () => {
     const talkTo = async (npc: Npc, choices: string[] = []): Promise<string> => {
         const seen = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.index === npc.worldIndex)!;
         await clickInView(player, time, seen.ref, 'Talk-to');
-        return talkThrough(player, time, choices);
+        const said = await talkThrough(player, time, choices);
+        // Some of what they say ends in a challenge to a fight, and the blows would break off every talk after it
+        npc.despawn();
+        await time.advance(2);
+        return said;
     };
 
     beforeAll(async () => {
@@ -74,9 +78,6 @@ describe('talking to the common people', () => {
             'Yo, wassup!',
         ];
         expect(replies.some(reply => said.includes(reply))).toBe(true);
-        // One reply in 23 is a challenge to a fight, and his blows would break off every talk after it
-        npcs.man.despawn();
-        await time.advance(2);
     });
 
     it('has the two other men of the towns, ids 2 and 3, answer too', async () => {

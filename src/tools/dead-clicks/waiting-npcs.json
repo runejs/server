@@ -19,7 +19,6 @@
         "rs:unnamed_1876 trade"
     ],
     "OSRS has \"Nothing interesting happens.\" here too: he sells camels in The Feud only": ["rs:ali_the_camel_man trade"],
-    "The archery competition, built on feat/archery-competition, which waits for the end of the freeze": ["rs:ticket_merchant trade"],
     "Skippy and the Mogres, which is not built (rune-js-quests)": ["rs:unnamed_2795 sober-up"],
     "Sheep Herder, which is not built (rune-js-quests)": [
         "rs:unnamed_292 prod",

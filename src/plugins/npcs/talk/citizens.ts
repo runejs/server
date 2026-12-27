@@ -64,22 +64,29 @@ export const citizenTalk = (player: Player, npc: Npc): DialogueTree[] => {
     ];
 };
 
-/** The men and women of the towns: every Man and Woman the cache gives Talk-to, by id, but for 663, who is Avan (Family Crest). */
+/** East Ardougne's people, who say all of that and one thing more. */
+export const EAST_ARDOUGNE_CITIZENS = ['rs:man:24', 'rs:woman:25'];
+
+/**
+ * What the people of East Ardougne may say: the common 23, and their own of their king, which the OSRS wiki's Transcript:Woman (East
+ * Ardougne) and Lost City 377's man_east_ardougne.rs2 both have. The transcript's other lines, of the plague, are not in Lost City's.
+ */
+export const eastArdougneTalk = (player: Player, npc: Npc): DialogueTree[] => [
+    ...citizenTalk(player, npc),
+    [npc => [Mood.happy, `I like our king, he's keeping the poor and infected away from us decent folk.`]],
+];
+
+/**
+ * The common men and women of the towns: every Man and Woman the cache gives Talk-to, by id, but for those who have words of their own: Avan
+ * (663, Family Crest), East and West Ardougne's, Canifis's, and the man who keeps its bridge (1037), who stands nowhere.
+ */
 export const CITIZENS = [
     'rs:man',
     'rs:man:0',
     'rs:man:1',
-    'rs:man:24',
-    'rs:man:351',
     'rs:man:726',
     'rs:man:727',
-    'rs:man:728',
-    'rs:man:729',
     'rs:man:730',
-    'rs:man:1024',
-    'rs:man:1025',
-    'rs:man:1026',
-    'rs:man:1037',
     'rs:man:1086',
     'rs:man:2675',
     'rs:man:3223',
@@ -89,17 +96,6 @@ export const CITIZENS = [
     'rs:woman',
     'rs:woman:5',
     'rs:woman:6',
-    'rs:woman:25',
-    'rs:woman:352',
-    'rs:woman:353',
-    'rs:woman:354',
-    'rs:woman:360',
-    'rs:woman:361',
-    'rs:woman:362',
-    'rs:woman:363',
-    'rs:woman:1027',
-    'rs:woman:1028',
-    'rs:woman:1029',
     'rs:woman:2776',
     'rs:woman:3226',
     'rs:woman:3227',
