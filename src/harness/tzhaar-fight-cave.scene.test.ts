@@ -353,6 +353,7 @@ describe('the TzHaar Fight Cave', () => {
             dealDamage(monsters().find(({ key }) => key === JAD)!, { damage: 1000, source: self() });
             await time.advance(after);
             dealDamage(self(), { damage: 5000, unowned: true, atOnce: true });
+            await time.advance(1);
             expect(isDying(self())).toBe(true);
             for (let tick = 0; tick < 20 && caveRunOf(self()); tick++) {
                 await time.advance(1);
