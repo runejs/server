@@ -574,6 +574,30 @@ describe('Shield of Arrav', () => {
         expect((await first.journal()).text).not.toContain('Katrine');
     }, 120_000);
 
+    it('has Straven refuse the report from a Black Arm, who was once let into both gangs for it', async () => {
+        const quest = second.server().getQuest(QUEST);
+        second.server().setQuestProgress(QUEST, 308);
+        second.server().giveItem(id('rs:scroll'));
+        await second.goTo(BY_STRAVEN);
+        const straven = (await second.channel.look(10)).entities.find(seen => seen.type === 'npc' && seen.name === 'Straven')!;
+        await second.useOn('rs:scroll', straven.ref);
+        expect(await talkThrough(second.channel, time, [], 300)).toContain('Black Arm dog!');
+        expect([quest.progress, second.held('rs:scroll')]).toEqual([308, 1]);
+        second.server().inventory.removeFirst(id('rs:scroll'));
+        second.server().setQuestProgress(QUEST, 300);
+    }, 120_000);
+
+    it('makes a Phoenix alone of whoever a save has in both, and lets them out of the other hideout', async () => {
+        first.server().setQuestProgress(QUEST, 309);
+        await first.goTo(BY_STRAVEN);
+        expect(await first.talkTo('Straven', ["Where's the Black Arm Gang hideout?"])).toContain('Greetings fellow gang member.');
+        await first.goTo({ x: 3185, y: 3388, level: 0 });
+        await first.clickAndSee(BLACK_ARM_DOOR, 'Open', 12);
+        expect(first.server().position.y).toBe(3387);
+        expect(await first.clickAndSee(BLACK_ARM_DOOR, 'Open', 6)).toContain('This door seems to be locked from the inside.');
+        // The rest is played so: the curator, the king and the journal take them for a Phoenix
+    }, 120_000);
+
     it('has the Curator write two certificates for the whole shield, and each player claim 600 coins', async () => {
         await second.goTo(BY_CURATOR);
         await trade(second, first, ['rs:broken_shield:765']);

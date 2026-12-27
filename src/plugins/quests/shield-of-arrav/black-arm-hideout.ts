@@ -28,12 +28,14 @@ const CUPBOARD_OPEN_SOUND = 'rs:sound/cupboard_open';
 const CUPBOARD_CLOSE_SOUND = 'rs:sound/cupboard_close';
 
 export const openBlackArmDoor: objectInteractionActionHandler = async ({ player, object }) => {
-    if (!isBlackArm(player)) {
+    const leaving = onDoorAxis(player, object);
+    // Out of it anybody may: who was in both gangs may have stood in there when they became a Phoenix alone
+    if (!isBlackArm(player) && !leaving) {
         player.sendMessage('This door seems to be locked from the inside.');
         return;
     }
     player.sendMessage('You hear heavy bolts being drawn back as the door is unlocked.');
-    await walkThroughDoor(player, object, OPEN_DOOR, onDoorAxis(player, object), GANG_DOOR);
+    await walkThroughDoor(player, object, OPEN_DOOR, leaving, GANG_DOOR);
 };
 
 const asShut = (object: LandscapeObject): LandscapeObject => ({ ...object, objectId: SHUT_CUPBOARD }) as LandscapeObject;
