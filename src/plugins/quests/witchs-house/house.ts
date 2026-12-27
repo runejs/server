@@ -11,7 +11,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
-import { hitpointsOf } from '@plugins/combat/core/combat-state';
+import { hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { handler as drops } from '@plugins/items/drop-item.plugin';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
@@ -61,8 +61,12 @@ export const opensFrontDoor = async ({ player, object }: ObjectInteractionAction
 
 export const opensGate = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     if (!player.isItemEquipped(GLOVES)) {
-        dealDamage(player, { damage: Math.floor(hitpointsOf(player) / 10) + 1, unowned: true });
+        const damage = Math.floor(hitpointsOf(player) / 10) + 1;
         await dialogue([player], [text => `As your bare hands touch the gate you feel a shock.`]);
+        // Behind the box in the script's own line, however that is shut: a blow would shut it
+        if (player.inWorld && !isDying(player)) {
+            dealDamage(player, { damage, unowned: true });
+        }
         return;
     }
     const { leaf, mirrored } = GATE_LEAVES[object.objectId];

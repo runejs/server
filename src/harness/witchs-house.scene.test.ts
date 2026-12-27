@@ -105,6 +105,7 @@ describe("Witch's House", () => {
             await walker.go(2903, 9874);
             const shock = said(await walker.use('Gate', 'Open', { near: { x: 2902, y: 9874 } }));
             expect(shock).toContain('As your bare hands touch the gate you feel a shock.');
+            await walker.step(2);
             expect(before - walker.me.skills.hitpoints.level).toBe(Math.floor(before / 10) + 1);
             expect(walker.at.x).toBe(2903);
             await walker.item('rs:leather_gloves', 'Wear');
