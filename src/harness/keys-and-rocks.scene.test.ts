@@ -89,6 +89,7 @@ describe('keys and rocks', () => {
             await ticks(2);
             expect(said()).toContain('You join the two halves of the key together.');
             expect([has(half), has(other), has('rs:crystal_key')]).toEqual([0, 0, 1]);
+            expect(sent.sounds.splice(0).map(({ id }) => id)).toEqual([soundId('rs:sound/glass_break')]);
             chat.length = 0;
         }
         const chest = await objectOf(CRYSTAL_CHEST);

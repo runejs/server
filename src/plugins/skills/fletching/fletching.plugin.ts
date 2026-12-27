@@ -381,8 +381,7 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
 
 /**
  * A stock on its limbs, a hammer held: the unstrung crossbow, with the pair's own animation and fletch_crossbow, a tick
- * after the use (recorded, r227/cap89). Without a hammer nothing is made.
- * UNVERIFIED (MF-13): nothing is said then either; no source has the line. A 2006-07 video would settle it.
+ * after the use (recorded, r227/cap89); so is what is said to whoever has no hammer (t903).
  * UNVERIFIED (MF-69): the words of too low a level, here and for the string, are the bows'; no source has the crossbows'.
  *
  * UNVERIFIED (N7): one pair a use. OSRS of 2024 attaches one every two ticks in runs (recorded, other players); how a run
@@ -392,6 +391,7 @@ const attachLimbs =
     (limbs: (typeof data.limbs)[number]) =>
     async ({ player }: ItemOnItemAction): Promise<void> => {
         if (!player.inventory.has(gameId('rs:hammer'))) {
+            player.sendMessage("You'll need a hammer to do that.");
             return;
         }
         if (level(player) < limbs.level) {
@@ -419,9 +419,8 @@ const attachLimbs =
     };
 
 /**
- * A crossbow string on an unstrung crossbow strings it.
- * UNVERIFIED (MF-14): in silence and without an animation; OSRS's are not in the 435, and no source has a line. A 2006-07
- * video would settle both.
+ * A crossbow string on an unstrung crossbow strings it, with the line recorded (r227/cap89, t1095).
+ * UNVERIFIED (MF-14): without an animation; OSRS's are not in the 435. A 2006-07 video would settle it.
  */
 const stringCrossbow =
     (bow: (typeof data.crossbowStringing)[number]) =>
@@ -437,6 +436,7 @@ const stringCrossbow =
         player.removeFirstItem(gameId('rs:crossbow_string'));
         player.giveItem(bow.product);
         player.skills.addExp('fletching', bow.xp);
+        player.sendMessage('You add a string to the crossbow.');
     };
 
 const GRAPPLE = data.grapple;
