@@ -370,10 +370,10 @@ describe('Pyramid Plunder', () => {
             for (const id of [Seq.MUMMY_STRIKES, Seq.BITES]) {
                 expect(moves.filter(move => move.id === id && move.tick > since).length).toBeGreaterThan(0);
             }
-            walker.chat.splice(0);
+            page();
             await walker.useNpc('Scarab swarm', 'Attack', { quiet: 0 });
             await endures(6);
-            expect(walker.chat).not.toContain("I'm already under attack.");
+            expect(ticksOf(journal, 'line', "I'm already under attack.")).toEqual([]);
             luck = COMES_OFF;
         },
         PLAY,

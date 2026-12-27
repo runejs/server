@@ -113,7 +113,7 @@ describe("Pyramid Plunder's guards", () => {
             const mummy = awake(MUMMIES);
             expect(mummy).toBeDefined();
             await fights(mummy!, 'Mummy');
-            expect(walker.chat).toContain("The mummy you're fighting vanishes in a cloud of smoke.");
+            expect(ticksOf(journal, 'line', "The mummy you're fighting vanishes in a cloud of smoke.")).toHaveLength(1);
         },
         PLAY,
     );
@@ -135,7 +135,7 @@ describe("Pyramid Plunder's guards", () => {
             const swarm = awake([SCARABS]);
             expect(swarm).toBeDefined();
             await fights(swarm!, 'Scarab swarm');
-            expect(walker.chat).toContain('The scarabs scuttle away.');
+            expect(ticksOf(journal, 'line', 'The scarabs scuttle away.')).toHaveLength(1);
         },
         PLAY,
     );
