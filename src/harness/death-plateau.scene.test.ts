@@ -159,8 +159,13 @@ describe('Death Plateau', () => {
             await upToHarold();
             journal.splice(0);
             const ale = said(
-                await walker.useNpc('Harold', 'Talk-to', { choices: ['Where were you when you last had the combination?'], quiet: 8 }),
+                // Held out to him, which is asked for as if by a talk, with its hello
+                await walker.useOn('rs:asgarnian_ale', 'Harold', 'npc', {
+                    choices: ['Where were you when you last had the combination?'],
+                    quiet: 8,
+                }),
             );
+            expect(ale).toContain('Hello there.');
             expect(ale).toContain("Now you're talking! An Asgarnian Ale please!");
             expect(ale).toContain('You give Harold an Asgarnian Ale.');
             expect(ale).toContain('Arrh. That hit the spot!');
