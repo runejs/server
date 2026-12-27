@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { FORMS, WORDS } from '@plugins/skills/construction/hangman';
 import { homeOf } from '@plugins/skills/construction/home';
 import type { OwnedHouse } from '@plugins/skills/construction/owned-house';
@@ -154,11 +155,19 @@ describe("a house's games room", () => {
         expect([winner.held(COINS) - before, winner.held(KEY), prize()]).toEqual([500, 0, undefined]);
     });
 
-    it('takes up to five letters at once, hangs the figure in the end, and sets it up anew', async () => {
+    it('takes up to five letters at once for the whole word, which spares the figure, hangs it in the end, and sets it up anew', async () => {
         await host.use(Id.machine, 'Activate');
         await time.advance(6);
         await openBoard(host);
         await host.press(Id.board, Id.guess);
+        const said: string[] = [];
+        const guessing = (await figure(host))!;
+        const npc = scene.world.npcList.find(each => each?.exists && each.worldIndex === guessing.index)!;
+        const { say } = npc;
+        npc.say = (line: string) => {
+            said.push(line);
+            say.call(npc, line);
+        };
         const heard = await guest.hears(async () => {
             for (const letter of 'QQXJZVK') {
                 await press(host, letter);
@@ -166,10 +175,21 @@ describe("a house's games room", () => {
         });
         // poh_select and poh_wrong, for all about: a letter twice is no use, and a sixth is one too many
         expect(heard.map(({ id }) => id)).toEqual([970, 990, 970, 970, 970, 970, 990]);
-        await host.press(Id.board, Id.guess);
-        await time.advance(1);
-        expect(await word(host)).toMatch(/^_+$/);
-        for (let wrong = 2; wrong < FORMS; wrong++) {
+        // A word guessed wrongly: poh_wrong again, for all about, and a tick later the figure says whose it was; it is not built up, and the word is not told anew
+        const [form, told] = [(await figure(host))!.id, (await host.chat()).filter(line => line.startsWith('Hangman word')).length];
+        const overheads: string[] = [];
+        const wrongly = await guest.hears(async () => {
+            await host.press(Id.board, Id.guess);
+            overheads.push(
+                ...(await time.advance(1)).observations.filter(({ type }) => type === 'npc.chat').map(({ text }) => String(text)),
+            );
+        });
+        expect(wrongly.map(({ id }) => id)).toEqual([990]);
+        expect(said.concat(overheads)).toContain(`${host.self.displayName} guessed wrongly.`);
+        expect((await figure(host))!.id).toBe(form);
+        expect((await host.chat()).filter(line => line.startsWith('Hangman word'))).toHaveLength(told);
+        expect((await player.look(0)).interfaces.chatbox).not.toBe(Id.board);
+        for (let wrong = 1; wrong < FORMS; wrong++) {
             await openBoard(host);
             await press(host, 'Q');
         }
@@ -199,6 +219,15 @@ describe("a house's games room", () => {
         await hit(guest);
         expect((await guest.hears(() => hit(guest))).filter(({ id }) => id === 990)).toHaveLength(1);
         expect(await guest.chat()).toContain("You've just had your turn.");
+        // The last blow of it, which the other reads of
+        const stone = scene.world.npcList.find(
+            each => each?.exists && each.name === 'Combat stone' && each.instance === host.self.instance,
+        )!;
+        dealDamage(stone, { source: host.self, damage: 200, attackType: 'crush', atOnce: true });
+        await time.advance(1);
+        expect(await host.chat()).toContain('You shatter the stone!');
+        expect(await guest.chat()).toContain(`${host.self.displayName} has shattered the stone!`);
+        expect(await guest.chat()).not.toContain('You shatter the stone!');
     });
 
     it('has ten hoops for each of them, thrown from where they stand, and a board of who scores what', async () => {

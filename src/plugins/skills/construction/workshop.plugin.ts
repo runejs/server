@@ -206,6 +206,8 @@ interface Clockwork {
 const PLANK = 'rs:plank';
 const MECHANISM = 'rs:clockwork';
 const TOY = [MECHANISM, PLANK];
+/** OSRS, rsprox 2598 tick 2841. */
+const TOY_NEEDS = 'To make that you need a wood plank and a clockwork mechanism.';
 const HORSEY: Clockwork = { item: 'rs:toy_horsey', called: 'Toy Horsey', level: 10, xp: 15, materials: [PLANK] };
 const CLOCKWORK: Clockwork = { item: MECHANISM, called: 'Clockwork Mechanism', level: 8, xp: 15, materials: ['rs:steel_bar'] };
 const SOLDIER: Clockwork = { item: 'rs:toy_soldier', called: 'Clockwork Soldier', level: 13, xp: 30, materials: TOY };
@@ -247,14 +249,15 @@ const makeClockwork: objectInteractionActionHandler = async ({ player, object })
     if (!make || homeOf(player) !== home || player.delayManager.isDelayed()) {
         return;
     }
-    // UNVERIFIED (MF-132): the labels and the refusals are 2009scape's. A film of 2006-07 of the bench used would settle them.
+    // UNVERIFIED (MF-132): the labels and the other refusals are 2009scape's. A film of 2006-07 of the bench used would settle them.
     if (!player.skills.hasLevel('crafting', make.level)) {
         await dialogue([player], [text => `You need level ${make.level} crafting to make that.`]);
         return;
     }
     const missing = make.materials.find(key => !player.inventory.has(gameId(key)));
     if (missing) {
-        await dialogue([player], [text => `You need a ${findItem(missing)!.name} to make that!`]);
+        const isToy = make.materials === TOY;
+        await dialogue([player], [text => (isToy ? TOY_NEEDS : `You need a ${findItem(missing)!.name} to make that!`)]);
         return;
     }
     await workAt(player, home, object, () => {
@@ -419,7 +422,8 @@ const mend: itemOnObjectActionHandler = async ({ player, object, item }) => {
         return;
     }
     if (bench < mending.bench) {
-        player.sendMessage("You can't repair that here.");
+        // OSRS, rsprox 2601 tick 1080; of a sword at the bench nobody has recorded what is said
+        player.sendMessage(mending.bench === 2 ? 'You need an armour repair stand to repair armour.' : "You can't repair that here.");
         return;
     }
     mendAt(player, bench);
@@ -476,6 +480,21 @@ const repairArmour: itemOnObjectActionHandler = async ({ player, item }) => {
     player.sendMessage(`You repair your ${name} for ${cost}gp.`);
 };
 
+/** Whatever is brought to a bench: an old thing is mended, worn armour at the stand, and the rest cannot be (OSRS, rsprox 2601 tick 884: Torag's hammers at the bench). */
+const useOnBench: itemOnObjectActionHandler = details => {
+    const { player, object, item } = details;
+    if (findItem(item.itemId)!.key in MENDINGS) {
+        return mend(details);
+    }
+    const family = itemFamilies.familyOf(item.itemId);
+    if (object.objectId === ARMOUR_STAND && family && family.baseId !== item.itemId) {
+        return repairArmour(details);
+    }
+    if (homeOf(player)) {
+        player.sendMessage("That can't be repaired.");
+    }
+};
+
 export default {
     pluginId: 'rs:house_workshop',
     hooks: [
@@ -483,13 +502,6 @@ export default {
         { type: 'button', widgetId: BENCH_SCREEN, buttonIds: KINDS.flatMap(({ buttons }) => buttons), handler: chooseKind },
         { type: 'object_interaction', objectIds: [...tables.keys()], options: 'craft', walkTo: true, handler: makeClockwork },
         { type: 'object_interaction', objectIds: [...toolStores.keys()], options: 'search', walkTo: true, handler: takeTool },
-        { type: 'item_on_object', objectIds: repairBenches, itemIds: Object.keys(MENDINGS), walkTo: true, handler: mend },
-        {
-            type: 'item_on_object',
-            objectIds: ARMOUR_STAND,
-            itemIds: itemFamilies.ids().filter(id => itemFamilies.familyOf(id)!.baseId !== id),
-            walkTo: true,
-            handler: repairArmour,
-        },
+        { type: 'item_on_object', objectIds: repairBenches, walkTo: true, handler: useOnBench },
     ],
 } satisfies ContentPlugin;

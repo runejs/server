@@ -10,9 +10,11 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
+import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { startCombat } from '@plugins/combat/core/combat-loop';
 import { forgetAttackers } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { melee } from '@plugins/combat/core/strategies/melee';
 import { playerStrategy } from '@plugins/combat/core/strategies/player';
 import type { LandscapeObject } from '@runejs/filestore';
 import { AttackStone } from './attack-stone';
@@ -24,7 +26,7 @@ import { watchHouses } from './visits';
 
 /**
  * The attack stones of a games room: set up, a stone of its own stands in the piece's place, to be hit in turns till it shatters. A blow a click, the cracks,
- * the sounds and the five ticks it lies broken are recorded (OSRS, rsprox 2761), and so is the experience, a fortieth of the damage and none in Hitpoints.
+ * the sounds, the lines and the five ticks it lies broken are recorded (OSRS, rsprox 2761), and so is the experience, a fortieth of the damage and none in Hitpoints.
  *
  * UNVERIFIED (MF-159): how two take turns. "You take it in turns to hit your stone" (Jagex's manual, article 2565, 28 August 2006); one player alone is
  * recorded. Ours is hangman's way, with hangman's line. And that a bit of stone flies as often off limestone and marble as off clay: 2 in 104, both off clay.
@@ -92,6 +94,10 @@ const setUp: objectInteractionActionHandler = async ({ player, object }) => {
         player.sendMessage('You cannot set up an attack stone while in building mode.');
         return;
     }
+    if (games.has(home)) {
+        player.sendMessage('The stone is already set up.');
+        return;
+    }
     await offerPrize(player, home, 'attack_stone');
     if (games.has(home) || homeOf(player) !== home || home.building) {
         return;
@@ -120,6 +126,10 @@ const strikeOnce: npcInteractionActionHandler = ({ player, npc }) => {
         return;
     }
     const strategy = playerStrategy(player);
+    if (strategy !== melee) {
+        player.sendMessage('You can only use melee attacks on the stone.');
+        return;
+    }
     startCombat(player, npc, {
         ...strategy,
         perform: async (attacker, target) => {
@@ -168,6 +178,8 @@ const struck: combatHitActionHandler = async ({ hit, source, target }) => {
     npc.transformInto(keyOf(kind.broken));
     heard(npc, Sound.SHATTERS);
     player.sendMessage('You shatter the stone!');
+    // To whoever else is in the house: one who stood by is recorded
+    home.instance.players.forEach(other => other !== player && other.sendMessage(`${player.displayName} has shattered the stone!`));
     endGame(home, 'attack_stone', player);
     await schedule(LIES_TICKS);
     if (games.get(home) === game) {
@@ -179,6 +191,11 @@ const struck: combatHitActionHandler = async ({ hit, source, target }) => {
         }
     }
 };
+
+/** No spell at it, by any way of casting. */
+setAttackRule('house-attack-stone', (player, target, means) =>
+    means === 'magic' && games.get(homeOf(player)!)?.npc === target ? "You can't attack this npc." : undefined,
+);
 
 export default {
     pluginId: 'rs:house_attack_stone',

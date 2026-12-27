@@ -4,8 +4,20 @@ import { type DialogueTree, dialogue, execute, titled } from '@engine/world/acto
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
+import { WARNING } from './furniture.plugin';
 import { type Home, homeOf, ownHomeOf } from './home';
-import { MOST_ROOMS, type OwnedRoom, STAIRS, flightThrough, kindOf, planeOf, roomAt } from './owned-house';
+import {
+    MOST_ROOMS,
+    OUBLIETTE,
+    type OwnedRoom,
+    STAIRS,
+    THRONE_ROOM,
+    flightThrough,
+    kindOf,
+    planeOf,
+    roomAt,
+    throughHatch,
+} from './owned-house';
 import { type RoomKind, piecesOf, rooms } from './rooms';
 import { removeRoom } from './rooms.plugin';
 import { whileLoading } from './visits';
@@ -23,8 +35,6 @@ import { whileLoading } from './visits';
 const NOWHERE = 'These stairs do not lead anywhere.';
 const HALLS = ['skill_hall', 'quest_hall'];
 const DUNGEON_STAIRS = 'dungeon_stairs';
-const THRONE_ROOM = 'throne_room';
-const OUBLIETTE = 'oubliette';
 /** The way into the dungeon from a garden. */
 const ENTRANCE = 'dungeon_entrance';
 /** Which of the house's floors a player is on. */
@@ -164,10 +174,22 @@ const eitherWay: objectInteractionActionHandler = async ({ player }) => {
     }
 };
 
+const ONLY_BUILDING = 'You can only do this in building mode.';
+
+/** Takes away the room above or below this one, if there is one. */
+const removeNextTo = async (player: Player, home: Home, here: OwnedRoom, by: number): Promise<void> => {
+    const other = roomAt(home.house, { ...here, level: here.level + by });
+    if (!other || kindOf(other).open) {
+        await dialogue([player], [text => 'There is no room there to remove.']);
+        return;
+    }
+    await removeRoom(player, home, other);
+};
+
 const removeOther: objectInteractionActionHandler = async ({ player }) => {
     const home = ownHomeOf(player);
     if (!home?.building) {
-        player.sendMessage('You can only do this in building mode.');
+        player.sendMessage(ONLY_BUILDING);
         return;
     }
     const here = home.roomOf(player.position);
@@ -189,13 +211,32 @@ const removeOther: objectInteractionActionHandler = async ({ player }) => {
     if (!here || !by || ownHomeOf(player) !== home || !home.building) {
         return;
     }
-    const other = roomAt(home.house, { ...here, level: here.level + by });
-    if (!other || kindOf(other).open) {
-        await dialogue([player], [text => 'There is no room there to remove.']);
-        return;
-    }
-    await removeRoom(player, home, other);
+    await removeNextTo(player, home, here, by);
 };
+
+/**
+ * A trapdoor and the ladder under it lead one way, and are asked nothing first; the warning is for one that leads there: a treasure room below a throne room has none
+ * (OSRS, rsprox 2864 ticks 531, 1101 and 1209).
+ *
+ * UNVERIFIED (MF-180): that the ladder takes away the room above without a warning, which nobody has recorded. A recording of it would settle it.
+ */
+const removeThrough =
+    (by: number): objectInteractionActionHandler =>
+    async ({ player, object }) => {
+        const home = ownHomeOf(player);
+        const here = home?.building ? home.roomOf(object) : undefined;
+        if (!home || !here) {
+            player.sendMessage(ONLY_BUILDING);
+            return;
+        }
+        if (by < 0 && throughHatch(home.house, here)) {
+            const line = `${WARNING} If you remove this room you may be unable to access the basement from the ground floor.`;
+            if (!(await dialogue([player], [text => line]))) {
+                return;
+            }
+        }
+        await removeNextTo(player, home, here, by);
+    };
 
 const staircases = HALLS.flatMap(hall => piecesOf(hall, STAIRS)).flatMap(({ objects }) => objects);
 const hatches = piecesOf(THRONE_ROOM, 'trapdoor').flatMap(({ objects, open }) => [...objects, open!]);
@@ -221,6 +262,8 @@ export default {
         on('climb-down', go(-1)),
         on('climb', eitherWay),
         on('enter', go(-1), entrances),
-        on('remove-room', removeOther, [...staircases, ...hatches, ...ladders]),
+        on('remove-room', removeOther),
+        on('remove-room', removeThrough(-1), hatches),
+        on('remove-room', removeThrough(1), ladders),
     ],
 } satisfies ContentPlugin;

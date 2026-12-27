@@ -52,6 +52,10 @@ describe("a house's kitchen", () => {
         // Nothing till something is taken, and then a sound to it
         expect(await home.hears(() => home.use(13567, 'Search'))).toEqual([]);
         expect(await home.hears(() => home.choose('Tea Leaves'))).toEqual([{ id: PICK, delay: 0 }]);
+        await home.use(13567, 'Search');
+        await home.choose('Pot of Flour');
+        expect(home.held('rs:pot_of_flour')).toBe(1);
+        expect((await home.chat()).filter(line => line.startsWith('You take'))).toEqual(['You take some flour.']);
         expect(
             ['rs:kettle', 'rs:teapot:7714', 'rs:porcelain_cup:7732', 'rs:beer_glass:7742', 'rs:pie_dish', 'rs:tea_leaves'].map(key =>
                 home.held(key),

@@ -147,6 +147,35 @@ describe('the dungeon under a house', () => {
         expect(await home.see(Id.trapdoor.open)).toHaveLength(1);
     });
 
+    it('warns of what one could not reach any more, before it takes out the way there or the room', async () => {
+        const declines = async (id: number, option: string, warning: string, question: string): Promise<void> => {
+            await home.use(id, option);
+            await home.until(async () => (await home.box()).includes(warning));
+            await home.choose('Click here to continue');
+            await home.until(async () => (await home.box()).includes(question));
+            await home.choose('No');
+        };
+        await declines(
+            Id.trapdoor.open,
+            'Remove',
+            'If you remove this ladder you may be unable to access the room below.',
+            'Really remove it?',
+        );
+        const basement = 'If you remove this room you may be unable to access the basement from the ground floor.';
+        await declines(Id.trapdoor.open, 'Remove-room', basement, 'Remove the oubliette?');
+        expect(below('oubliette').pieces.ladder).toBe('oak_ladder');
+        await goDown();
+        await home.until(() => plane() === GROUND_PLANE - 1);
+        await time.advance(2);
+        await declines(
+            Id.ladder.oak,
+            'Remove',
+            'If you remove this ladder you may be unable to access the room above.',
+            'Really remove it?',
+        );
+        expect(below('oubliette').pieces.ladder).toBe('oak_ladder');
+    });
+
     it('is entered from the garden too, and goes on from room to room', async () => {
         await home.standIn(ENTRANCE, { x: 3, y: 1 });
         await home.use(Id.entrance, 'Enter');
@@ -168,5 +197,19 @@ describe('the dungeon under a house', () => {
         await time.advance(5);
         expect(below('corridor')).toBeDefined();
         expect(home.held(COINS)).toBe(685_000);
+    });
+
+    it('loses its oubliette through the trapdoor, and warns of nothing where nothing leads there', async () => {
+        await home.standIn(THRONE, { x: 1, y: 4 });
+        await home.use(Id.trapdoor.shut, 'Remove-room');
+        await home.choose('Click here to continue');
+        await home.choose('Yes');
+        await home.says('Room deleted!');
+        expect(below('oubliette')).toBeUndefined();
+        await time.advance(5);
+        await home.use(Id.trapdoor.shut, 'Remove');
+        await home.until(async () => (await home.box()).includes('Really remove it?'));
+        await home.choose('No');
+        expect(house().rooms.find(({ kind }) => kind === 'throne_room')!.pieces.trapdoor).toBe('oak_trapdoor');
     });
 });
