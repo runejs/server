@@ -8414,7 +8414,7 @@
             "attack_type": "crush",
             "max_range": 10,
             "sounds": {
-                "attack": 2497,
+                "attack": 2567,
                 "defend": 29,
                 "death": 512
             }
