@@ -1,9 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
-import { Position } from '@engine/world/position';
 import { landByTeleport } from '@plugins/items/teleports/crossing';
 import { Mood } from '@plugins/quests/mesanim';
+import { hasLandedBesideBlock, landsBesideBlock } from '@plugins/quests/tribal-totem/parcels';
 import { castCurseTeleport, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { stageOf } from './stages';
 
@@ -46,14 +46,14 @@ export const talkToDistentor: npcInteractionActionHandler = async ({ player, npc
 
 /**
  * Cromperty's teleportation block sends a player to the RuneScape Parcel Delivery Team's depot in East Ardougne, where
- * the other block waits, with his own incantation and the wizards' curse cast (2004scape's rpdt_teleport). Where it
- * sends them later in Tribal Totem is that quest's, which is not built.
+ * the other block waits, with his own incantation and the wizards' curse cast (2004scape's rpdt_teleport); in Tribal Totem to wherever
+ * it has been delivered.
  */
-const RPDT_DEPOT = new Position(2649, 3271, 0);
 const RPDT_INCANTATION = 'Dipsolum sententa sententi!';
 
 export const talkToCromperty: npcInteractionActionHandler = async ({ player, npc }) => {
-    let destination: 'essence' | 'depot' | null = null;
+    let destination: 'essence' | 'block' | null = null;
+    const block = landsBesideBlock(player);
 
     const teleportMe: DialogueTree = [
         player => [Mood.quiz, `Can I be teleported please?`],
@@ -66,7 +66,9 @@ export const talkToCromperty: npcInteractionActionHandler = async ({ player, npc
             [
                 player => [Mood.neutral, `Yes, that sounds good. Teleport me!`],
                 cromperty => [Mood.happy, `Okey dokey! Ready?`],
-                execute(() => (destination = 'depot')),
+                ...(block
+                    ? [execute(() => (destination = 'block'))]
+                    : [cromperty => [Mood.confused, `Hmm.... that's odd... I can't seem to get a signal...`]]),
             ],
             `That sounds dangerous. Leave me here.`,
             [player => [Mood.shock, `That sounds dangerous. Leave me here.`], cromperty => [Mood.neutral, `As you wish.`]],
@@ -143,7 +145,12 @@ export const talkToCromperty: npcInteractionActionHandler = async ({ player, npc
 
     if (destination === 'essence') {
         await teleportToEssenceMine(player, npc, 'cromperty');
-    } else if (destination === 'depot' && (await castCurseTeleport(player, npc, RPDT_INCANTATION))) {
-        landByTeleport(player, RPDT_DEPOT);
+    } else if (
+        block &&
+        destination === 'block' &&
+        (await castCurseTeleport(player, npc, RPDT_INCANTATION)) &&
+        landByTeleport(player, block)
+    ) {
+        hasLandedBesideBlock(player);
     }
 };

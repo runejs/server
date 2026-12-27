@@ -850,7 +850,6 @@
     "The archery competition, which is not built": ["rs:competition_judge talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Tree Gnome Village, which is not built": ["rs:khazard_warlord talk-to"],
-    "Tribal Totem, which is not built": ["rs:kangai_mau talk-to"],
     "Troll Romance, which is not built": [
         "rs:aga talk-to",
         "rs:arrg talk-to",

@@ -1,11 +1,12 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
+import { horaciosGarden } from '@plugins/quests/tribal-totem/parcels';
 
 /**
  * Horacio, Lord Handelmort's gardener, East Ardougne. His talk is the OSRS wiki's Transcript:Horacio (rev 15094845),
- * which Lost City 377's horacio.rs2 (289's) matches line for line; the moods are its. Not here: the questions about the
- * garden round the back, asked only during Tribal Totem (not built), and his treasure trail lines.
+ * which Lost City 377's horacio.rs2 (289's) matches line for line; the moods are its. The questions about the
+ * garden round the back are Tribal Totem's. Not here: his treasure trail lines.
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
@@ -22,6 +23,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                         Mood.neutral,
                         `My name is Horacio Dobson. I'm the gardener to Lord Handelmort. Take a look around this beautiful garden, all of this is my handiwork.`,
                     ],
+                    ...horaciosGarden(player),
                 ],
             ],
         ],

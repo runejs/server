@@ -149,6 +149,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2307, 1562],
         [2308, 1563],
     ],
+    'quests/tribal-totem/mansion.ts': [[2705, 1532]],
     'quests/waterfall/falls.ts': [[2002, 2003]],
     'quests/waterfall/golrie.ts': [[1991, 1541]],
     'random-events/evil-twin.plugin.ts': [[14982, 14983]],

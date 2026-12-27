@@ -85,6 +85,8 @@ const SCROLLS: { [questId: string]: string[] } = {
         '5000 Fishing XP',
         '5000 Cooking XP',
     ],
+    // Kept 10 February 2007
+    'rs:tribal_totem': ['You have completed the Tribal Totem Quest!', '1 Quest Point', '1775 Thieving XP', 'Swordfish'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
     'rs:waterfall_quest': [
         'You have completed the Waterfall Quest!',
@@ -130,6 +132,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:tai_bwo_wannai_trio': 260,
+    'rs:tribal_totem': 250,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
     'rs:witchs_house': 180,
@@ -169,6 +172,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shadow_of_the_storm',
         'rs:the_golem',
         'rs:the_restless_ghost',
+        // UNVERIFIED (CQ-116): nobody has heard it
+        'rs:tribal_totem',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],
