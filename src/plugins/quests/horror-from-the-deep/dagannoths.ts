@@ -91,8 +91,9 @@ setNpcAttackRule('dagannoth-mother', (npc, _target, attack) => !isMother(npc) ||
 /**
  * Two of her spines at once, by one roll for both.
  *
- * UNVERIFIED (HD-18): that they look the same in every colour. The cache has others, one for each by Jagex's names (graphics 295 to 300); Lost City 289
- * throws 294 always. A film of her throwing in any colour but white would settle it.
+ * UNVERIFIED (HD-18): that they look the same in every colour. The cache has others, made for her colours (graphics 295 to 300). Lost City 289 throws 294
+ * always, and keeps a packet of a 294 that starts twice as high as any recorded from the small ones, so most likely hers; it names neither the
+ * thrower nor her colour. A film of her throwing in any colour but white would settle it.
  */
 const throwsSpines = async (npc: Npc, target: Player, attack: NpcAttackConfig): Promise<void> => {
     const { projectile, maxHit = 0, animation, sound, soundRadius } = attack;
