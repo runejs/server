@@ -178,8 +178,11 @@ describe("Witch's House", () => {
             await walker.take('rs:diary');
             await walker.item('rs:diary', 'Read');
             await walker.step(2);
-            expect(said(await walker.screen())).toContain('Experiment is growing larger daily.');
+            const read = (await walker.screen()).join(' ');
             await walker.closeScreen();
+            expect(read).toContain('Experiment is growing larger daily.');
+            // The fourth begins an opening of its own
+            expect(read).not.toContain('Sausages for dinner tonight!');
             expect([stage(), await varp()]).toEqual([Stage.readDiary, 5]);
         },
         PLAY,
