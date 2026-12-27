@@ -127,12 +127,7 @@ describe('Tree Gnome Village, to the first orb', () => {
         'hears the three trackers, the second through his bars',
         async () => {
             const third = said(await walker.talk('Tracker gnome 3'));
-            const riddles = [
-                'Less than my hands.',
-                'More than my head, less than my',
-                'More than we, less than our feet.',
-                'My legs and your legs',
-            ];
+            const riddles = ['Less than my hands.', 'More than my head.', 'Less than our feet.', 'My legs and your legs'];
             expect(third).toContain(riddles[xOf(walker.me)]);
             expect(await at()).toEqual([Stage.seeksTrackers, 4, 4]);
             await walker.go(2502, 3262, 2);

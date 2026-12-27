@@ -43,7 +43,8 @@ export const goesFrom = (player: Player, from: number, to: number): void => {
 /** What of the stronghold's place each tracker found out: the height, y, and a riddle about x. */
 export const COORDINATES = ['height', 'y', 'x'] as const;
 export type Coordinate = (typeof COORDINATES)[number];
-const heard = (player: Player): Coordinate[] => (player.getQuest(QUEST_ID).metadata.coordinates as Coordinate[] | undefined) ?? [];
+/** The trackers they have heard, by what each found out. */
+export const heard = (player: Player): Coordinate[] => (player.getQuest(QUEST_ID).metadata.coordinates as Coordinate[] | undefined) ?? [];
 export const hears = (player: Player, coordinate: Coordinate): void => {
     player.getQuest(QUEST_ID).metadata.coordinates = [...new Set([...heard(player), coordinate])];
 };

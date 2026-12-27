@@ -27,7 +27,7 @@ export const talkToFirst = talk((player, stage) => {
                 player => [Mood.quiz, `Do you know the coordinates of the Khazard stronghold?`],
                 npc => [Mood.happy, `I managed to get one, although it wasn't easy.`],
                 execute(() => hears(player, 'height')),
-                text => `The gnome tells you the @dbl@height coordinate.`,
+                text => `The gnome tells you the @dbl@height@bla@ coordinate.`,
                 player => [Mood.happy, `Well done.`],
                 npc => [Mood.neutral, `The other two tracker gnomes\nshould have the other coordinates\nif they're still alive.`],
                 player => [Mood.neutral, `OK, take care.`],
@@ -79,7 +79,7 @@ export const talkToSecond = talk((player, stage) => {
                 player => [Mood.sad, `I'm sorry little man.`],
                 npc => [Mood.shifty, `Don't be. I have the position of the stronghold!`],
                 execute(() => hears(player, 'y')),
-                text => `The gnome tells you the @dbl@y coordinate.`,
+                text => `The gnome tells you the @dbl@y@bla@ coordinate.`,
                 player => [Mood.happy, `Well done.`],
                 npc => [Mood.shifty, `Now leave before they find you and all is lost.`],
                 player => [Mood.neutral, `Hang in there.`],
@@ -103,13 +103,11 @@ export const talkToSecond = talk((player, stage) => {
     }
 });
 
-/** What he makes of 0001 to 0004. */
-const RIDDLES = [
-    `Less than my hands.`,
-    `More than my head, less than my fingers.`,
-    `More than we, less than our feet.`,
-    `My legs and your legs, ha ha ha!`,
-] as const;
+/**
+ * What he makes of 0001 to 0004: as short as tip.it has them on 10 May 2006 and the RuneScape wiki on 27 February 2007, in the words of RuneScape's
+ * transcript; Old School's are longer ("More than my head, less than my fingers.", "More than we, less than our feet.").
+ */
+const RIDDLES = [`Less than my hands.`, `More than my head.`, `Less than our feet.`, `My legs and your legs, ha ha ha!`] as const;
 export const talkToThird = talk((player, stage) => {
     switch (stage) {
         case Stage.notStarted:
