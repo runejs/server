@@ -2,6 +2,7 @@ import type { ButtonAction } from '@engine/action/pipe/button.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import { tabIndex } from '@engine/interface/interface-state';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random } from '@engine/util/rng';
@@ -16,7 +17,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { filter, take } from 'rxjs';
 import { addRandomEvent } from './core/events';
 import { oneOf } from './core/rewards';
-import { type Stay, awaited, roomEvent, stayIn, things } from './core/rooms';
+import { type Stay, UPPER_TABS, awaited, roomEvent, stayIn, things } from './core/rooms';
 import { SMOKE_SOUND } from './core/smoke';
 import { farPlace } from './core/thrown';
 import { visitorTicks } from './core/visitors';
@@ -139,6 +140,8 @@ addRandomEvent(
         },
         lands: new Position(1860, 5137, 0),
         bounds: { x: 1859, y: 5123, w: 17, h: 17, level: 0 },
+        // The options stay (the film of 29 September 2006, wxhAwZKPhIc)
+        shuts: [...UPPER_TABS, tabIndex.emotes],
         // Another, perhaps, for one who comes back to the room
         cast: player => [
             { npc: mollyKey(mollies.get(player) ?? meetsMolly(player)), at: new Position(1860, 5135, 0), face: 'NORTH' as const },
