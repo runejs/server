@@ -182,6 +182,7 @@ describe("the Warriors' Guild's first floor", () => {
 
     it('gives whoever dies on the target with the shield up their pack and their logout button back', async () => {
         const tabs = async (): Promise<number[]> => (await player.look(0)).interfaces.tabs;
+        const filled = (all: number[]): number => all.filter(widget => widget > 0).length;
         await q.goTo(BESIDE_IT);
         const before = await tabs();
         // Three dearer things are kept, and the shield is not
@@ -191,7 +192,7 @@ describe("the Warriors' Guild's first floor", () => {
         await q.clicksItem(SHIELD, 'Wield');
         await q.until(() => q.me().isItemEquipped(gameId(SHIELD)), 4);
         await time.advance(1);
-        expect((await tabs()).length).toBeLessThan(before.length);
+        expect(filled(await tabs())).toBeLessThan(filled(before));
         dealDamage(q.me(), { damage: 99 });
         await q.until(() => q.me().position.level === 0, 12);
         await time.advance(2);
