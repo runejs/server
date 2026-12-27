@@ -14,7 +14,8 @@ const dropItemPacket = (player: Player, packet: PacketData) => {
     const containerId = buffer.get('short', 'u', 'le');
     const slot = buffer.get('short', 'u');
     const itemId = buffer.get('short', 'u', 'le');
-    if (!isInItsSlot(player, { widgetId, containerId, itemId, slot })) {
+    // What a script is in the middle of may count on what the player carries: Lost City 377 drops the click without a word (OpHeldHandler.ts)
+    if (player.delayManager.holdsHands() || !isInItsSlot(player, { widgetId, containerId, itemId, slot })) {
         return;
     }
 

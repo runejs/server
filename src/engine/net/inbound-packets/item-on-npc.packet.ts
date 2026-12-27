@@ -14,6 +14,11 @@ const itemOnNpcPacket = (player: Player, packet: PacketData) => {
     const itemWidgetId = buffer.get('short');
     const itemContainerId = buffer.get('short');
 
+    // Dropped while a script holds the player, as in Lost City 377 (OpNpcUHandler.ts)
+    if (player.delayManager.holdsHands()) {
+        return;
+    }
+
     let usedItem;
     if (itemWidgetId === widgets.inventory.widgetId && itemContainerId === widgets.inventory.containerId) {
         if (itemSlot < 0 || itemSlot > 27) {

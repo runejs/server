@@ -128,7 +128,8 @@ const itemInteractionPacket = (player: Player, packet: PacketData) => {
 
     const packetDetails = packets[packetId];
     const click: ItemClick = packetDetails.packetDef(packet.buffer);
-    if (!isInItsSlot(player, click)) {
+    // What a script is in the middle of may count on what the player carries: Lost City 377 drops the click without a word (OpHeldHandler.ts)
+    if (player.delayManager.holdsHands() || !isInItsSlot(player, click)) {
         return;
     }
     const { widgetId, containerId, itemId, slot } = click;

@@ -16,6 +16,11 @@ const itemOnObjectPacket = (player: Player, packet: PacketData) => {
     const itemContainerId = buffer.get('short', 's', 'le');
     const objectX = buffer.get('short', 'u', 'le');
 
+    // Dropped while a script holds the player, as in Lost City 377 (OpLocUHandler.ts)
+    if (player.delayManager.holdsHands()) {
+        return;
+    }
+
     let usedItem;
     if (itemWidgetId === widgets.inventory.widgetId && itemContainerId === widgets.inventory.containerId) {
         if (itemSlot < 0 || itemSlot > 27) {
