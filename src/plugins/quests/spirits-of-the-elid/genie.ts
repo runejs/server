@@ -7,10 +7,10 @@ import { Mood } from '@plugins/quests/mesanim';
 import { SOLE, STATUETTE, Stage, carries, isDone, reaches, stageOf } from './stages';
 
 /**
- * The crevice genie of Nardah, who collects soles: OSRS 1788, t5439 to t5489, with its faces; what was not asked there is the OSRS wiki's transcript of the quest (16
+ * The crevice genie of Nardah, who collects soles: OSRS 1788, t5439 to t5489, with its faces, and 3199, t9941 to t10260; what was asked in neither is the OSRS wiki's transcript of the quest (16
  * December 2026).
  *
- * UNVERIFIED (SE-A): the faces of what is not in the recording, which are ours. A recording or a film of those talks would settle them.
+ * UNVERIFIED (SE-A): the faces of what is not in the recordings, which are ours. A recording or a film of those talks would settle them.
  */
 export const GENIE = 'rs:genie:3022';
 
@@ -141,7 +141,7 @@ const likesTheDark = (player: Player, withSnakes: boolean): DialogueTree => [
                   [
                       player => [Mood.happy, 'Very pleasant, the snakes are a nice touch.'],
                       genie => [
-                          Mood.angry,
+                          Mood.shifty,
                           "Why do I get the sense that I'm not being taken seriously here? Please try to remember I am very dangerous and not to be trifled with.",
                       ],
                       leadTo(player => likesTheDark(player, false)),
@@ -169,16 +169,16 @@ const threatens = (player: Player): DialogueTree => [
         [leadTo(sitsInTheDark)],
         "I'm just looking around.",
         [
-            player => [Mood.neutral, "I'm just looking around."],
+            player => [Mood.happy, "I'm just looking around."],
             genie => [
-                Mood.shifty,
+                Mood.neutral,
                 "I don't know about that. I can't have just anybody traipsing in here. I have a reputation to keep you see.",
             ],
             genie => [
-                Mood.neutral,
+                Mood.shifty,
                 "Actually I'll tell you what, you can hang around here for a bit, but be sure to spread the word about what a terrifying experience you had when you ran into... The crevice genie of Nardah!",
             ],
-            player => [Mood.neutral, '...Ok I think I can manage that.'],
+            player => [Mood.confused, '...Ok I think I can manage that.'],
         ],
     ],
 ];
