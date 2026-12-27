@@ -161,8 +161,11 @@ describe('foods once uneatable', () => {
                     expect(said[2]).toBe('Eating the kebab has done damage to some of your stats.');
                     melee.forEach(now => expect(now).toBeLessThanOrEqual(OWN - 3));
                     break;
+                case 'That tasted a bit dodgy. You feel a bit ill.':
+                    expect(healed).toBe(said[2] === 'Eating the kebab has damaged your Hitpoints stat.' ? -3 : 0);
+                    break;
                 default:
-                    expect(["That kebab didn't seem to do a lot.", 'That tasted a bit dodgy. You feel a bit ill.']).toContain(said[1]);
+                    expect(said[1]).toBe("That kebab didn't seem to do a lot.");
                     expect(healed).toBe(0);
             }
         }

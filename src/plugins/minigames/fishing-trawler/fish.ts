@@ -6,7 +6,7 @@ import { statRandom } from '@engine/world/skill-util/stat-random';
  * numbers than Lost City 377 (a manta ray 46 for its 115, a swordfish at level 50 for its 60).
  *
  * UNVERIFIED (MF-174): how often which, and that one of the junk is as likely as another: Lost City's (trawler_win.rs2), whose authors take them from two pictures, for
- * the catch was reworked early in 2007. Films of some catches of 2006 would settle them.
+ * how a catch is drawn was changed on 20 March 2007 too, "and greatly increased the yield of high level fish" (the RuneScape wiki, 16 July 2007). Films of some catches of 2006 would settle them.
  */
 export interface Catch {
     item: string;

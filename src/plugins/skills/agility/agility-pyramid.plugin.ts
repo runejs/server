@@ -98,7 +98,7 @@ const lowWall = async (player: Player, to: Position): Promise<void> => {
     pay(player, 'lowWall');
 };
 
-/** A ledge: sidestepped a tile a tick, and done two ticks after the last. */
+/** A ledge: sidestepped a tile a tick from the moment the foot is on it, and done two ticks after the last (OSRS 1757 and 2932, ten of ten). */
 const ledge = async (player: Player, to: Position, { off, isBack }: Way): Promise<void> => {
     const step = isBack ? LEDGE_BACK : LEDGE;
     await pDelay(0);
@@ -107,33 +107,40 @@ const ledge = async (player: Player, to: Position, { off, isBack }: Way): Promis
     player.playSound(Sound.BALANCING_LEDGE, 5);
     player.overrideStance(step.stance);
     await walkOverTo(player, to);
-    await pDelay(1);
+    await pDelay(0);
     player.sendMessage('You skillfully edge across the gap.');
     player.playAnimation((!isBack && off) || step.off);
     player.overrideStance(null);
     pay(player, 'ledge');
 };
 
-/** A plank: walked in the log-balance gait two ticks after arriving, done the tick after the last step. */
+/** A plank: walked in the log-balance gait two ticks after arriving, done the tick after the last step (the same laps, three of three). */
 const plank = async (player: Player, to: Position): Promise<void> => {
     await pDelay(1);
     player.sendMessage('You walk carefully across the slippery plank...');
     player.playSound(Sound.LOG_BALANCE, 3);
     player.overrideStance(LOG_BALANCE);
     await walkOverTo(player, to);
-    await tick();
     player.overrideStance(null);
     pay(player, 'plank');
 };
 
-/** A gap crossed hanging by the hands from the wall. */
+/**
+ * A gap crossed hanging by the hands from the wall: three tiles, a tile a tick from the tick after the grip, the last two in one tick, and
+ * down two ticks on (OSRS 1757 and 2932, six of six).
+ */
 const gapCross = async (player: Player, to: Position, { isBack }: Way): Promise<void> => {
     const hang = isBack ? GAP_BACK : GAP;
     await pDelay(0);
     player.playAnimation(hang.on);
     player.playSound(PyramidSound.HANDHOLDS);
     player.overrideStance(hang.stance);
-    await walkOverTo(player, to);
+    await tick();
+    const { x, y } = player.position;
+    const [dx, dy] = [Math.sign(to.x - x), Math.sign(to.y - y)];
+    await walkOver(player, to.x - x - 2 * dx, to.y - y - 2 * dy);
+    await walkOver(player, 2 * dx, 2 * dy, 'run');
+    await tick();
     player.playAnimation(hang.off);
     player.playSound(PyramidSound.FALL_LAND);
     player.overrideStance(null);

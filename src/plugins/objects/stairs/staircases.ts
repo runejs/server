@@ -28,7 +28,7 @@ export const STAIRCASE_IDS = [
     1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724,
     11725, 11729, 5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155, 4493, 4494, 4495, 4496,
     10525, 10526, 11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281, 5206, 5207, 10771, 10773, 10775, 10776,
-    15638,
+    15638, 6242, 6243, 6244, 6245,
 ];
 
 export const STAIRCASES: Staircase[] = [
@@ -57,6 +57,11 @@ export const STAIRCASES: Staircase[] = [
     { id: 5262, at: [3672, 9887, 1], to: [3671, 9886, 2], where: 'the pool of slime - level 1' },
     { id: 5263, at: [3684, 9887, 1], to: [3683, 9888, 0], where: 'the pool of slime - level 1' },
     { id: 5262, at: [3684, 9887, 0], to: [3687, 9887, 1], where: 'the pool of slime - level 0' },
+    // Pollnivneach's two, the eastern in the villa whose doors The Feud opens. UNVERIFIED (MF-192): the Shortest Path data's; nobody has recorded one
+    { id: 6242, at: [3353, 2958, 0], to: [3354, 2958, 1], where: 'Pollnivneach, west - level 0' },
+    { id: 6243, at: [3353, 2958, 1], to: [3353, 2961, 0], where: 'Pollnivneach, west - level 1' },
+    { id: 6244, at: [3373, 2978, 0], to: [3374, 2979, 1], where: 'Pollnivneach, the villa - level 0' },
+    { id: 6245, at: [3373, 2978, 1], to: [3373, 2977, 0], where: 'Pollnivneach, the villa - level 1' },
     { id: 1722, at: [2662, 3321, 0], to: [2665, 3321, 1], where: 'Ardougne House - level 0' },
     { id: 1722, at: [3259, 3446, 0], to: [3259, 3449, 1], where: 'Varrock Museum - level 0' },
     { id: 1722, at: [3099, 3266, 0], to: [3102, 3266, 1], where: 'Draynor Morgans house - level 0' },

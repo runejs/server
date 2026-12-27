@@ -97,7 +97,23 @@ describe("the TzHaar's city", () => {
     it('is entered from the dungeon under the volcano', async () => {
         await through(ROCKS, 'Climb-down');
         expect(await walk([2861, 9572])).toBe(true);
-        expect((await through(CAVE_IN, 'Enter')).to).toEqual([2480, 5174]);
+        const quiet = await through(CAVE_IN, 'Enter');
+        expect([quiet.to, quiet.lines]).toEqual([[2480, 5174], []]);
+    }, 300_000);
+
+    it('bursts the rum of whoever comes in with it, a point of damage a bottle, but none with a banana in it', async () => {
+        await through(CAVE_OUT, 'Enter');
+        const { hitpoints } = self().skills;
+        self().skills.setHitpoints(hitpoints.levelForExp);
+        for (const key of ['rs:karamjan_rum', 'rs:karamjan_rum', 'rs:karamjan_rum:3165']) {
+            self().giveItem(key);
+        }
+        const { lines } = await through(CAVE_IN, 'Enter');
+        expect(lines).toEqual(['Your Karamja Rum explodes in the heat!']);
+        await time.advance(1);
+        expect([hitpoints.levelForExp - hitpoints.level, self().inventory.has('rs:karamjan_rum')]).toEqual([2, false]);
+        expect(self().inventory.has('rs:karamjan_rum:3165')).toBe(true);
+        self().inventory.clear();
     }, 300_000);
 
     it('has its shopkeepers and its people within a walk of the way in', async () => {
