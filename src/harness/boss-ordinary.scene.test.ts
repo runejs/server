@@ -36,6 +36,9 @@ import { Scene } from './scene';
  * longer draws on the rolls): 48 in 50, median 15. As hard as it was.
  *
  * Measured on 2026-12-27, seeds 550 to 599, the same kit, pack 37: 46 in 50, median 15.5. As hard as it was, as far as fifty can tell.
+ *
+ * Measured on 2026-12-28, seeds 1000 to 1024 and 2000 to 2024, the same kit, pack 39 (people stroll at any distance they are seen from):
+ * 50 in 50, median 14.5, twice the last piece eaten. As hard as it was, as far as fifty can tell.
  * The tests hold the two lines the Grail is tuned for.
  */
 const START = { x: 2758, y: 3494 };
@@ -60,12 +63,11 @@ const POTIONS = [
     { doses: potions['rs:strength_potion'].doses, skill: 'strength' as const },
     { doses: potions['rs:defence_potion'].doses, skill: 'defence' as const },
 ];
-// Mordred is the harder fight. These four seeds each ate 14 to 16 of the 25 pieces of food on 2026-12-27, about the
-// median of the fifty measured above; the line is that all four win and that their median eats at least this much. Which seed lands
-// where moves whenever anything in the world draws a random number in a different order (an NPC walking from a
-// different tile, say), so a pinned seed that loses is a reason to measure the fifty-seed rate again against that
-// 98% baseline, not to retune the kit or Mordred on the strength of one fight.
-const MORDRED_SEEDS = [551, 554, 563, 588];
+// Mordred is the harder fight, and is lost some four times in a hundred. Which seed lands where moves whenever anything in the world draws a
+// random number in a different order (an NPC walking from a different tile, say), so no seed is pinned to win: of six, one may be lost or
+// won with the last bite, which more than one is in some two runs of a hundred. That it is as hard as measured above, their median says.
+const MORDRED_SEEDS = [2000, 2001, 2002, 2003, 2004, 2005];
+const MORDRED_LOST_AT_MOST = 1;
 const MORDRED_MEDIAN_EATEN = 10;
 
 interface Loadout {
@@ -184,8 +186,11 @@ describe('Sir Mordred against the kit with armour, food and potions from the ban
         }
     }, 1_800_000);
 
-    it('is won every time, with food left over', () => {
-        expect(results.filter(result => result.outcome !== 'won' || result.eaten >= result.food)).toEqual([]);
+    it('is won nearly every time, with food left over', () => {
+        const lost = results.filter(result => result.outcome !== 'won' || result.eaten >= result.food);
+        if (lost.length > MORDRED_LOST_AT_MOST) {
+            throw new Error(`Lost, or won with the last bite, ${lost.length} of ${results.length}: ${JSON.stringify(lost)}`);
+        }
     });
 
     it('takes a good part of the food in a typical fight', () => {
