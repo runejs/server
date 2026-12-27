@@ -235,7 +235,10 @@ describe("Brimhaven's Agility Arena", () => {
 
         it('jumps from pillar top to pillar top', async () => {
             // Seven jumps: onto the first pillar, and on to the platform beyond the last
+            const heard = jest.spyOn(self(), 'playSound');
             expect(await cross([2761, 9548, 3], 3578, [2761, 9549], 'Jump-on', [2761, 9555, 3])).toBeCloseTo(18);
+            expect(heard.mock.calls.map(([sound]) => sound)).toEqual(Array(7).fill(2462));
+            heard.mockRestore();
         });
 
         it('swings on a rope', async () => {
