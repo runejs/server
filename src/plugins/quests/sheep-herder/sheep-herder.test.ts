@@ -1,8 +1,10 @@
 // First of all: the engine's files need each other, and load in one order only
 import '@engine/world';
 import type { QuestKey } from '@engine/config/quest-config';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { HERDER_JOURNAL } from './journal';
+import { cries } from './sheep';
 import { FLOCKS, QUEST_ID, Sheep, Stage, allAreBurnt, goesFrom, herderVarps, setSheep, stageOf, stateOfSheep } from './stages';
 
 const playerAt = (progress: QuestKey, sheep?: number[], carried: string[] = []) => {
@@ -53,6 +55,27 @@ describe('Sheep Herder', () => {
             return stageOf(player);
         };
         expect([Stage.notStarted, Stage.needsSuit, 'complete' as const].map(after)).toEqual([0, 2, 3]);
+    });
+
+    it('has the sheep cry every 20 to 39 ticks, heard with the word, until it is gone', async () => {
+        const waits: number[] = [];
+        const npc = {
+            exists: true,
+            say: jest.fn(),
+            playSound: jest.fn(),
+            resumeWandering: jest.fn(),
+            tickQueue: {
+                requestTicks: async ({ ticks }: { ticks: number }) => {
+                    waits.push(ticks);
+                    npc.exists = waits.length < 2000;
+                },
+            },
+        };
+        await cries({ npc: npc as unknown as Npc });
+        expect([Math.min(...waits), Math.max(...waits)]).toEqual([20, 39]);
+        expect(npc.say.mock.calls.every(([word]) => word === 'Baa')).toBe(true);
+        expect(npc.playSound).toHaveBeenCalledTimes(npc.say.mock.calls.length);
+        expect(new Set(npc.playSound.mock.calls.flat())).toEqual(new Set(['rs:sound/sheepcall1']));
     });
 
     const page = (stage: QuestKey, sheep?: number[], carried?: string[]): string => {

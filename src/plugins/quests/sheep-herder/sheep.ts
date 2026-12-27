@@ -36,7 +36,13 @@ const FALLS = 253;
 /** Those a script has: in the air over the gate, or eating their last. */
 const taken = new WeakSet<Npc>();
 
-const CRIES_AFTER = [10, 29] as const;
+/**
+ * Evenly between them, and heard about its tile with the word: 345 waits and 377 cries of 379, of all four kinds, with the quest or without it (OSRS 358,
+ * 3131 and seven more). Lost City has 10 to 29, in silence.
+ */
+const CRIES_AFTER = [20, 39] as const;
+/** 765, not what a farm's sheep are heard with. */
+const CRY = 'rs:sound/sheepcall1';
 /** Cries now and then for as long as it is in the world, and goes its own way again after a prod: its timer in Lost City. */
 export const cries = async ({ npc }: { npc: Npc }): Promise<void> => {
     while (npc.exists) {
@@ -47,6 +53,7 @@ export const cries = async ({ npc }: { npc: Npc }): Promise<void> => {
         }
         if (!taken.has(npc)) {
             npc.say('Baa');
+            npc.playSound(CRY);
             npc.resumeWandering();
         }
     }
