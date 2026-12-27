@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -46,7 +47,7 @@ describe('ammunition that flies as itself', () => {
         async (_, wears, over, moves) => {
             me().inventory.clear();
             for (const key of wears) {
-                me().giveItem({ itemKey: key, amount: key.endsWith('bow') ? 1 : 20 });
+                me().giveItem({ itemId: gameId(key), amount: key.endsWith('bow') ? 1 : 20 });
             }
             await time.advance(1);
             for (const slot of wears.keys()) {
