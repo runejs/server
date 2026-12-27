@@ -10,7 +10,17 @@ import { furnitureMenuHook, openFurnitureMenu } from './furniture-menu';
 import { type Home, homeOf, ownHomeOf } from './home';
 import { canTakeBack, hasMaterials, hindrance, takeBack, takeMaterials, toolMissing } from './materials';
 import { hammerNail } from './nails';
-import { type OwnedRoom, STAIRS, exitPortals, flightThrough, keepsAnything, kindOf, leadsDown } from './owned-house';
+import {
+    type OwnedRoom,
+    STAIRS,
+    THRONE_ROOM,
+    exitPortals,
+    flightThrough,
+    keepsAnything,
+    kindOf,
+    leadsDown,
+    throughHatch,
+} from './owned-house';
 import { type Piece, type Spot, type Way, looksOf, rooms, spotOf } from './rooms';
 import { whileLoading } from './visits';
 
@@ -21,26 +31,37 @@ import { whileLoading } from './visits';
  */
 
 /**
- * human_poh_build, human_poh_build_floor and human_poh_build_wall; and human_pray for guards and what fills an oubliette, which come without a sound (OSRS, rsprox
- * 2857 to 2904, 60 pieces).
+ * human_poh_build, human_poh_build_floor and human_poh_build_wall; farming_watering for a plant (OSRS, rsprox 2855 and 3275, 126 of them, small plants and hedges); and
+ * human_pray for guards and what fills an oubliette, which come without a sound (rsprox 2857 to 2904, 60 pieces).
  */
-const BUILD: Record<Way, number> = { middle: 3676, floor: 3683, wall: 3684, plant: 3691, summon: 645 };
+const BUILD: Record<Way, number> = { middle: 3676, floor: 3683, wall: 3684, plant: 2293, summon: 645 };
 /**
  * The hammering: the same for all that is recorded, a marble attack stone, a cage of bones and a glove rack too.
  *
- * UNVERIFIED (MF-116): that cloth sounds so as well; that a plant makes no sound, and 3691 for it, 2009scape's. A recording of a rug and of a plant would
- * settle them.
+ * UNVERIFIED (MF-116): that cloth sounds so as well. A recording of a rug would settle it.
  */
 const HAMMERING = 'rs:sound/poh_build_wood';
-const SILENT: Way[] = ['plant', 'summon'];
+const HEARD: Record<Way, string | undefined> = {
+    middle: HAMMERING,
+    floor: HAMMERING,
+    wall: HAMMERING,
+    plant: 'rs:sound/farming_watering',
+    summon: undefined,
+};
+/** farming_wateringcan_water_spotanim */
+const WATER = { id: 410, height: 92, delay: 0 };
 const REMOVE = 3685;
 /** Between one nail and the next. */
 const NAIL_TICKS = 3;
 
 const showWork = (player: Player, { way }: Spot): void => {
     player.playAnimation(BUILD[way]);
-    if (!SILENT.includes(way)) {
-        player.playSound(HAMMERING);
+    const sound = HEARD[way];
+    if (sound) {
+        player.playSound(sound);
+    }
+    if (way === 'plant') {
+        player.playGraphics(WATER);
     }
 };
 
@@ -260,9 +281,19 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
     return takeOut(player, home, room, inside ?? spot);
 };
 
+/** As the game begins it, in red. */
+export const WARNING = '<col=800000>Warning:</col>';
+/** A throne room's trapdoor, and the ladder under it. */
+const HATCHES = ['trapdoor', 'ladder'];
+
 /** Takes out what is built on a spot, once the player is sure; they get back what it showed. */
 const takeOut = async (player: Player, home: Home, room: OwnedRoom, spot: Spot): Promise<void> => {
     const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key])!;
+    if (HATCHES.includes(spot.key) && throughHatch(home.house, room)) {
+        const where = room.kind === THRONE_ROOM ? 'below' : 'above';
+        // OSRS, rsprox 2864 ticks 1985, 2188 and 3630
+        await dialogue([player], [text => `${WARNING} If you remove this ladder you may be unable to access the room ${where}.`]);
+    }
     let sure = false;
     await dialogue([player], [options => titled('Really remove it?', ['Yes', [execute(() => (sure = true))], 'No', []])]);
     const stillThere = home.house.rooms.includes(room) && room.pieces[spot.key] === piece.key;

@@ -137,11 +137,9 @@ describe("Varrock's manhole", () => {
         expect(climbedDown.look.chat.map(line => line.text)).toContain('You climb down through the manhole.');
     });
 
-    it("leads back up by the sewer's ladder", () => {
-        expect(climbedUp.look.self.position.y).toBeLessThan(6400);
-        expect(
-            Math.abs(climbedUp.look.self.position.x - MANHOLE.x) + Math.abs(climbedUp.look.self.position.y - MANHOLE.y),
-        ).toBeLessThanOrEqual(2);
+    it("leads back up by the sewer's ladder, beside the manhole and not onto it", () => {
+        // OSRS 3275 t21610
+        expect(climbedUp.look.self.position).toEqual({ x: 3236, y: 3458 });
     });
 
     it('closes by itself 400 ticks after it was opened', () => {

@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { unlockEmote } from '@plugins/buttons/player-emotes.plugin';
 import { Mood } from '@plugins/quests/mesanim';
+import { walkOver } from '@plugins/skills/agility/obstacles';
 import type { LandscapeObject } from '@runejs/filestore';
 import { addRandomEvent } from './core/events';
 import { FOR_ONE_WHO_HAS_ALL, oneOf, owns, single } from './core/rewards';
@@ -151,7 +152,9 @@ addRandomEvent(
             await stay.until(
                 dialogue([player, { npc: OLD_MAN, key: 'man' }], [man => [Mood.neutral, `${wanted} be returned to where you were.`]]),
             );
-            player.pathfinding.walkTo(ON_STAGE, {});
+            // Both tiles in the one tick, whatever their pace: four recordings of four. The stage is a bridge nobody walks on by themselves
+            const { x, y } = player.position;
+            void walkOver(player, ON_STAGE.x - x, ON_STAGE.y - y, 'run');
             for (let right = 0; ; ) {
                 const { right: wasRight, took } = await round(stay);
                 right += wasRight ? 1 : 0;

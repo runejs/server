@@ -1,6 +1,6 @@
-import { mkdtempSync, readFileSync } from 'fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
-import { join } from 'path';
+import { dirname, join } from 'path';
 import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe';
 import type { World } from './schema';
 
@@ -141,5 +141,16 @@ describe('the observation log', () => {
         const reread = new ObservationLog(file);
         expect(reread.entries('dq:grail')[0]).toMatchObject({ target: 'rs:sir_pelleas', sessions: ['ann-1'] });
         expect(JSON.parse(readFileSync(file('dq:grail'), 'utf8')).entries).toHaveLength(1);
+        // Written whole beside it first, and nothing of that left
+        expect(readdirSync(dirname(file('dq:grail')))).toEqual(['observations.json']);
+    });
+
+    test('a file cut short is put aside, and the log goes on', () => {
+        const { log, file } = logIn();
+        mkdirSync(dirname(file('dq:grail')), { recursive: true });
+        writeFileSync(file('dq:grail'), '{ "entries": [');
+        log.record('dq:grail', world, 'ann', 'ann-1', 2, pelleas);
+        expect(new ObservationLog(file).entries('dq:grail')).toHaveLength(1);
+        expect(readdirSync(dirname(file('dq:grail'))).filter(name => name.includes('unreadable'))).toHaveLength(1);
     });
 });

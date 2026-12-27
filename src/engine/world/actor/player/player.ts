@@ -85,7 +85,7 @@ import type { PlayerMetadata } from './metadata';
 import type { SendMessageOptions } from './model';
 import { NpcSyncTask } from './sync/npc-sync-task';
 import { PlayerSyncTask } from './sync/player-sync-task';
-import { type Standing, isShortStep } from './sync/short-step';
+import { type Standing, isGlided, isShortStep } from './sync/short-step';
 
 /**
  * Run energy is kept in hundredths of a percent, as the game keeps it.
@@ -947,11 +947,11 @@ export class Player extends Actor {
 
     /**
      * Whether the clients are to have the player appear where a teleport of this tick has put them. A short one they walk
-     * ({@link isShortStep}), unless it is the end of a glide, whose way the clients draw by itself.
+     * ({@link isShortStep}), and to the end of a glide they take them by themselves ({@link isGlided}).
      */
     public get appearsAnew(): boolean {
-        const isToldToAppear = this.appearsAtOnce || !!this.updateFlags.exactMove;
-        return !!this.metadata.teleporting && (isToldToAppear || !isShortStep(this.lastSeen, this));
+        const isTakenThere = this.updateFlags.exactMove ? isGlided : isShortStep;
+        return !!this.metadata.teleporting && (this.appearsAtOnce || !isTakenThere(this.lastSeen, this));
     }
 
     /**

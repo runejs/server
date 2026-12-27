@@ -334,11 +334,15 @@ export class Npc extends Actor {
         return x !== this.position.x || y !== this.position.y ? this.initialPosition.copy().setX(x).setY(y) : null;
     }
 
+    /** Whether it has been told to go off, and has not taken its first step: until then it does not think better of it. */
+    private setsOff = false;
+
     /** Has it wander off in its next turn, any way that is open, and not when the chance comes: one that is let out, or flees. */
     public wanderOff(): void {
         for (let tries = 0; tries < WAYS_TRIED; tries++) {
             this.wanderTo = this.somewhereToWander();
             if (this.wanderTo && this.pathfinding.naiveStep(this.position, this.wanderTo)) {
+                this.setsOff = true;
                 return;
             }
         }
@@ -399,11 +403,13 @@ export class Npc extends Actor {
         }
 
         if (this.wandersNow) {
-            if (random() < WANDER_CHANCE) {
+            if (!this.setsOff && random() < WANDER_CHANCE) {
                 this.wanderTo = this.somewhereToWander();
                 this.sent = false;
             }
             const step = this.wanderTo ? this.pathfinding.naiveStep(this.position, this.wanderTo) : null;
+            // If its way is shut after all it chooses anew, when the chance comes
+            this.setsOff = false;
             if (step) {
                 this.walkingQueue.clear();
                 this.walkingQueue.valid = true;

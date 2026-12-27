@@ -146,13 +146,14 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
         fireProjectile(npc, me(), BRONZE_ARROW_TRAVEL, 5, ARROW);
         // The flight's first tick: launched, then the player moves a tile west before it lands
         const early = await follow(2);
-        me().teleport(new Position(PLAYER.x - 1, PLAYER.y, 0));
+        // There at once: a step that the client walks would still be under way as it lands
+        me().appearAt(new Position(PLAYER.x - 1, PLAYER.y, 0));
         const late = await follow(3);
         npc.despawn();
+        me().appearAt(new Position(PLAYER.x, PLAYER.y, 0));
+        await time.advance(2);
         const flight = [...(early[0] ?? []), ...(late[0] ?? [])];
         expect(missedBy(flight, { x: PLAYER.x - 1, y: PLAYER.y })).toBeLessThan(LANDED_WITHIN);
-        me().teleport(new Position(PLAYER.x, PLAYER.y, 0));
-        await time.advance(2);
     });
 
     it("lands the player's own arrow on the NPC it shoots", async () => {

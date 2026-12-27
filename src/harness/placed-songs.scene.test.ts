@@ -1,5 +1,6 @@
 import { findMusicTrack } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import { ENTRANCE, allRooms } from '@plugins/minigames/mage-training-arena/rooms';
 import { giveHouse } from '@plugins/skills/construction/owned-house';
 import { arriveHome } from '@plugins/skills/construction/visits';
 import type { PlayerChannel } from './player';
@@ -15,7 +16,6 @@ describe('songs placed by their unlock areas', () => {
     const PLACES = [
         { place: 'Lunar Isle, west', at: { x: 2090, y: 3915, level: 0 }, song: 'The Lunar Isle' },
         { place: 'Lunar Isle, east', at: { x: 2140, y: 3930, level: 0 }, song: 'Isle of Everywhere' },
-        { place: 'the Telekinetic Theatre', at: { x: 3360, y: 9690, level: 0 }, song: 'Mind Over Matter' },
         { place: 'the Lava Maze Dungeon', at: { x: 3040, y: 10270, level: 0 }, song: 'Attack 3' },
         { place: 'the Elemental Workshop II', at: { x: 1950, y: 5150, level: 0 }, song: 'Prime Time' },
         { place: "the Mos Le'Harmless Cave", at: { x: 3800, y: 9440, level: 0 }, song: 'Little Cave of Horrors' },
@@ -50,6 +50,14 @@ describe('songs placed by their unlock areas', () => {
         { place: 'the eastern shore', at: { x: 3843, y: 3000, level: 0 }, song: "Life's A Beach!" },
     ];
 
+    /** The rooms of the Mage Training Arena, whose doors send out whoever has not come by them: a floor each, and the theatre's mazes private copies. */
+    const ROOMS: Record<string, string> = {
+        'Telekinetic Theatre': 'Mind Over Matter',
+        "Alchemists' Playground": 'Golden Touch',
+        'Enchantment Chamber': 'The Enchanter',
+        'Creature Graveyard': 'Roll The Bones',
+    };
+
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -62,15 +70,28 @@ describe('songs placed by their unlock areas', () => {
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         ({ player, time } = await scene.begin());
         const actor = scene.world.findPlayer(scene.username)!;
-        for (const { place, at } of [...PLACES, FREE, ...ISLAND]) {
-            actor.teleport(new Position(at.x, at.y, at.level));
-            await time.advance(2);
+        const listenIn = (place: string): void => {
             const playing = actor.savedMetadata['currentSongIdPlaying'];
             heard.set(place, {
                 playing: typeof playing === 'number' ? findMusicTrack(playing)?.songName : undefined,
                 unlocked: actor.musicTracks.map(id => findMusicTrack(id)?.songName ?? `#${id}`),
             });
+        };
+        for (const { place, at } of [...PLACES, FREE, ...ISLAND]) {
+            actor.teleport(new Position(at.x, at.y, at.level));
+            await time.advance(2);
+            listenIn(place);
         }
+        actor.giveItem('rs:progress_hat');
+        for (const room of allRooms()) {
+            actor.teleport(room.out.copy());
+            await time.advance(2);
+            room.begin(actor);
+            await time.advance(4);
+            listenIn(room.name);
+        }
+        actor.teleport(ENTRANCE.copy());
+        await time.advance(2);
         giveHouse(actor);
         arriveHome(actor, false);
         await time.advance(4);
@@ -80,6 +101,11 @@ describe('songs placed by their unlock areas', () => {
 
     afterAll(async () => {
         await scene.destroy();
+    });
+
+    it.each(Object.entries(ROOMS))("has the Mage Training Arena's %s play %s to who comes in by its portal", (room, song) => {
+        expect(heard.get(room)?.playing).toBe(song);
+        expect(heard.get(room)?.unlocked).toContain(song);
     });
 
     it.each(PLACES)('plays $song in $place', ({ place, song }) => {
