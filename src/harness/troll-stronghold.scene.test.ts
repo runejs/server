@@ -203,7 +203,7 @@ describe('its guards', () => {
                 const snores: number[] = [];
                 const { playLocationSound } = scene.world;
                 scene.world.playLocationSound = (...sound) => {
-                    if (sound[2] === SNORE) snores.push(scene.world.currentTick);
+                    if (config.soundId(sound[2]) === SNORE) snores.push(scene.world.currentTick);
                     playLocationSound.call(scene.world, ...sound);
                 };
                 const { observations } = await time.advance(60);
@@ -216,6 +216,7 @@ describe('its guards', () => {
                 expect(heard.length).toBeGreaterThanOrEqual(atLeast);
                 // Every 8 to 16 ticks, seen a tick before it is heard (OSRS 739 to 741)
                 expect(heard.length).toBeLessThanOrEqual(atLeast ? 8 : 0);
+                expect(snores).toHaveLength(heard.length);
                 expect(snores.map(tick => tick - 1)).toEqual(zeds.slice(0, snores.length));
             } finally {
                 await scene.destroy();
