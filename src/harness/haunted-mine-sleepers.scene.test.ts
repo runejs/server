@@ -136,6 +136,9 @@ describe('what moves in the Haunted Mine by itself', () => {
                 await time.advance(1);
             }
             expect(npc.key).toBe(awake);
+            // Nothing has it stroll off while it gets up
+            const wokeAt = npc.position.key;
+            npc.wanderTowards(new Position(lies.x - (x - lies.x) * 5, lies.y - (y - lies.y) * 5, 0));
             // The client hears of it in the tick after
             await time.advance(1);
             const drawn = async () =>
@@ -147,6 +150,7 @@ describe('what moves in the Haunted Mine by itself', () => {
                 struck = isStruck((await time.advance(1)).observations);
             }
             expect(waited).toBe(3 + stepsAway);
+            expect(npc.position.key === wokeAt).toBe(stepsAway === 0);
             // What the client draws, not what it was told: it leaves a movement for none that counts for less
             expect(await drawn()).toBe(strikes);
             fightsAt(99);
