@@ -521,7 +521,6 @@
         "rs:hammerspike_stoutbeard talk-to",
         "rs:phantuwti_fanstuwi_farsight talk-to"
     ],
-    "Pest Control, which is not built": ["rs:squire:3796 talk-to", "rs:squire:3798 talk-to", "rs:squire:3799 talk-to"],
     "Plague City, which is not built": [
         "rs:alrena talk-to",
         "rs:billy_rehnison talk-to",
