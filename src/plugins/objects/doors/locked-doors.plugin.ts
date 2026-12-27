@@ -33,8 +33,11 @@ const lockedDoor: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage("The door is locked tight, I can't open it.");
 };
 
-// UNVERIFIED (CW-32): the line is 2009scape's (PortSarimPlugin), no 2006 source being known. A video of one tried would settle it
-const lockedCell: objectInteractionActionHandler = ({ player }) => player.sendMessage('The door is securely locked.');
+/** The line and its sound in one tick, three times of three at Port Sarim's (OSRS, capture 323, ticks 4203, 4897 and 4900). */
+const lockedCell: objectInteractionActionHandler = ({ player }) => {
+    player.sendMessage('The door is securely locked.');
+    player.playSound('rs:sound/locked');
+};
 
 const lockedGate: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You try to open the gate...');

@@ -44,16 +44,6 @@ export const achiettiesTalk = (player: Player): DialogueTree => [
     ],
 ];
 
-const talkTo = (npcs: string, handler: NpcInteractionActionHook['handler']): NpcInteractionActionHook => ({
-    type: 'npc_interaction',
-    npcs,
-    options: 'talk-to',
-    walkTo: true,
-    priority: -20,
-    mayPass: true,
-    handler,
-});
-
 export default {
     pluginId: 'rs:members_folk',
     hooks: [
@@ -109,7 +99,5 @@ export default {
             player => [Mood.neutral, `Erm, nothing actually.`],
             npc => [Mood.angry, `Then begone knave, before I have my Knights put you to the sword!`],
         ]),
-        plainTalk('rs:anita', [text => `Anita is busy cleaning.`]),
-        talkTo('rs:femi', ({ player }) => player.sendMessage('The little gnome is too busy to talk.')),
     ],
 };

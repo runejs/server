@@ -6,7 +6,7 @@ import { Glide, onObstacle, pDelay, tick, walkOver } from '../../skills/agility/
 /**
  * The way into the Tree Gnome Stronghold, as OSRS records its gate (cap1149 t8111-8120 going in, cap1441 t10591-10601 coming
  * out); the Tree Gnome Village's is loose-railings.plugin's. The gate's leaves and the walls that keep others out meanwhile are Lost City 377's too (gnome_gate.rs2). What
- * the Grand Tree and Femi make of the gate comes with that quest.
+ * The Grand Tree and Femi make of the gate that quest asks first (the-grand-tree/femi.ts).
  */
 
 const GATE = { shut: 190, left: 191, right: 192, wall: 83 };

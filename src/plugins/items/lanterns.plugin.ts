@@ -11,10 +11,9 @@ import { giveOrDrop } from './give-or-drop';
  * How a lantern is put together and filled (Jagex's Knowledge Base, article 1708, 2 November 2006): a candle into a candle lantern, for
  * good; an oil lamp into an iron frame; a lens, or a cut sapphire, into a bullseye lantern's frame; and oil, from swamp tar put
  * through the chemist's still in Rimmington, once. The still's lines and the lens changed for a sapphire are recorded (OSRS, captures
- * 3308 and 1698).
+ * 3308, 468 and 1698).
  *
- * UNVERIFIED (CW-82): the lines of the lanterns put together, "There is no oil in the still." and "There is already lamp oil in the
- * still.", which are 2009scape's, and the lens put back for the sapphire and the oil in the lamp, after the recorded ones. The levels for
+ * UNVERIFIED (CW-82): the lines of the lanterns put together, which are 2009scape's, and the lens put back for the sapphire and the oil in the lamp, after the recorded ones. The levels for
  * the lens and the gem are the OSRS wiki's. A recording, or a film before 2007, of each would settle it.
  */
 interface Fitting {
@@ -115,7 +114,7 @@ const useOnStill: itemOnObjectActionHandler = ({ player, item }) => {
         return;
     }
     if (!oil) {
-        player.sendMessage('There is no oil in the still.');
+        player.sendMessage('You will have to make some oil in the still first.');
         return;
     }
     setOil(player, false);
