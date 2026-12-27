@@ -3,7 +3,7 @@ import type { playerInitActionHandler } from '@engine/action/pipe/player-init.ac
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { areaContains } from '@engine/world/map/area';
-import { TOMB, isOver, leavesTomb } from './game';
+import { CHAMBERS_FLOOR, TOMB, isOver, leavesTomb, shutsBehind } from './game';
 import { URNS, charmsSnake, looksForSnakes, opensSarcophagus, searchesChest, searchesOpen, searchesUrn } from './holds';
 import { OUTER_DOORS, searchesDoor } from './pyramid';
 import {
@@ -73,6 +73,9 @@ export default {
             handler: ({ player }) => asksToLeave(player),
         },
         { type: 'object_interaction', objectIds: TOMBS_WAY_OUT, options: 'leave tomb', walkTo: true, handler: goesOut },
+        // However they go, by a spell or the sceptre too, whose first landing is before the mummy: the window shuts as they land (552, t5358)
+        { type: 'area_leave', areas: CHAMBERS_FLOOR, handler: ({ player }) => isOver(player) },
+        { type: 'area_leave', areas: TOMB, handler: ({ player }) => shutsBehind(player) },
         { type: 'player_death_rules', handler: ({ player }) => isOver(player) },
         { type: 'player_init', handler: comesBack },
     ],

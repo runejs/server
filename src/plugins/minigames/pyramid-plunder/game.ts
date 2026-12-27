@@ -40,6 +40,8 @@ export const LASTS_TICKS = 500;
 export const OUTSIDE = new Position(3288, 2801, 0);
 /** All of the tomb: the chambers below, and the mummy's and the empty ones above them. */
 export const TOMB: Area = { x: 1920, y: 4416, w: 64, h: 64 };
+/** The chambers alone, which have its lowest floor to themselves. */
+export const CHAMBERS_FLOOR: Area = { ...TOMB, level: 0 };
 
 interface Game {
     /** From none, the first. */
@@ -79,11 +81,16 @@ export const isOver = (player: Player): void => {
     }
 };
 
-/** Out of the tomb and in front of the pyramid, where the door they came in by is shut again. */
+/** The door they came in by is shut again, wherever they went from the tomb (recorded also of a teleport: 552, t5358). */
+export const shutsBehind = (player: Player): void => {
+    Varbit.OUTER_DOORS.forEach(varbit => setVarbit(player, varbit, 0));
+};
+
+/** Out of the tomb and in front of the pyramid. */
 export const leavesTomb = (player: Player): void => {
     isOver(player);
     player.teleport(OUTSIDE.copy());
-    Varbit.OUTER_DOORS.forEach(varbit => setVarbit(player, varbit, 0));
+    shutsBehind(player);
 };
 
 /** What it says to those whose time is up, once they stand outside. */

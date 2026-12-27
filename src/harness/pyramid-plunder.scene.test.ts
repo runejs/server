@@ -312,6 +312,45 @@ describe('Pyramid Plunder', () => {
     );
 
     it(
+        'is over for whoever teleports out of it, and to be begun again by the sceptre',
+        async () => {
+            self().teleport(new Position(1934, 4422, 3));
+            await time.advance(3);
+            await walker.useNpc('Guardian Mummy', 'Start-minigame');
+            expect(at()).toEqual([...CHAMBERS[0].arrive, 0]);
+            self().giveItem('rs:pharoah_s_sceptre:9048');
+            await walker.item('rs:pharoah_s_sceptre:9048', 'Teleport');
+            await walker.outcome(['Jalsavrah.'], 6);
+            expect(walker.at.level).toBe(3);
+            expect(chamberIn(self())).toBeUndefined();
+            expect((await player.look(0)).interfaces.walkable).not.toBe(WINDOW);
+            expect(self().inventory.has('rs:pharoah_s_sceptre:9050')).toBe(true);
+            await walker.useNpc('Guardian Mummy', 'Start-minigame');
+            expect(at()).toEqual([...CHAMBERS[0].arrive, 0]);
+            expect(await bits(VARPS.rest, 22, 10)).toBeLessThan(20);
+
+            // As a spell does, far away
+            self().teleport(new Position(3213, 3424, 0));
+            await time.advance(3);
+            expect((await player.look(0)).interfaces.walkable).not.toBe(WINDOW);
+            expect(chamberIn(self())).toBeUndefined();
+        },
+        PLAY,
+    );
+
+    it(
+        'lets out whoever stands in a chamber without a game',
+        async () => {
+            const [x, y] = CHAMBERS[0].arrive;
+            self().teleport(new Position(x, y, 0));
+            await time.advance(3);
+            await walker.use('Tomb Door', 'Leave Tomb', { choices: ["Yes, I'm out of here."] });
+            expect(at()).toEqual([OUTSIDE.x, OUTSIDE.y, 0]);
+        },
+        PLAY,
+    );
+
+    it(
         'has a sceptre that goes to three pyramids, out of the last of which one lets oneself',
         async () => {
             self().giveItem('rs:pharoah_s_sceptre');

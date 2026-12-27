@@ -4,11 +4,12 @@ import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { directionOf } from '@plugins/skills/agility/obstacles';
 import { EXPERIENCE, TRAP_EXPERIENCE, chanceOf } from './deeds';
-import { Varbit, chamberIn, doors, leavesTomb, putIn } from './game';
+import { TOMB, Varbit, chamberIn, doors, leavesTomb, putIn } from './game';
 import { CHAMBERS, levelFor } from './rooms';
 
 /** From chamber to chamber: the spears one comes in by, and the four doors onward (sections 3, 6 and 7 of the page: 365 traps and 867 tries at a door). */
@@ -56,8 +57,15 @@ export const passesSpears = async ({ player }: ObjectInteractionAction): Promise
         const { x, y, level } = player.position;
         player.jumpTo(new Position(x + 2 * dx, y + 2 * dy, level));
         await player.delayManager.scriptDelay(0);
+        // Their time may be up in any of these ticks
+        if (chamberIn(player) !== chamber) {
+            return;
+        }
         player.jumpTo(new Position(x + 3 * dx, y + 3 * dy, level));
         await player.delayManager.scriptDelay(0);
+        if (chamberIn(player) !== chamber) {
+            return;
+        }
         setVarbit(player, Varbit.TRAP, 0);
         player.skills.addExp('thieving', TRAP_EXPERIENCE);
         await player.delayManager.scriptDelay(0);
@@ -88,7 +96,8 @@ export const asksToLeave = async (player: Player): Promise<void> => {
                 ]),
         ],
     );
-    if (isSure && chamberIn(player) !== undefined) {
+    // Whoever stands in there, with a game on or without
+    if (isSure && areaContains(TOMB, player.position)) {
         leavesTomb(player);
     }
 };
