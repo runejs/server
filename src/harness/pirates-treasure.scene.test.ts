@@ -365,6 +365,18 @@ describe("Pirate's Treasure", () => {
 
     it("trades the rum to Frank for One-Eyed Hector's key", async () => {
         await goTo(BY_FRANK);
+        // With a banana in it he will not have it: a whole one, or slices
+        server().removeFirstItem('rs:karamjan_rum');
+        for (const [rum, complaint] of [
+            ['rs:karamjan_rum:3165', "Arr - this here rum's got a banana stuck in it!"],
+            ['rs:karamjan_rum:3164', "Arr - I don't likes banana in me rum!"],
+        ]) {
+            give(rum);
+            expect(await talkTo('Redbeard Frank')).toContain(complaint);
+            expect([held(rum), stage()]).toEqual([1, 1]);
+            server().removeFirstItem(rum);
+        }
+        give('rs:karamjan_rum');
         const said = await talkTo('Redbeard Frank', ["So why didn't you ever get it?"]);
         expect(said).toContain("Yes, I've got some.");
         expect(said).toContain('I used to serve under a pirate captain called One-Eyed Hector.');

@@ -81,6 +81,17 @@ const aereckSentMe = (player: Player): DialogueTree => [
     ],
 ];
 
+const stillHasAmulet = (player: Player): DialogueTree => [
+    player => [Mood.happy, `I've lost the Amulet of Ghostspeak.`],
+    text => `Father Urhney sighs.`,
+    // UNVERIFIED (CQ-121): his answers to one who has not lost it, and with them that it can be said while one has it: both games have both, so August
+    // 2007 had. The words on the bank are RuneScape's.
+    urhney =>
+        player.inventory.has(AMULET) || player.equipment.has(AMULET)
+            ? [Mood.angry, `What are you talking about? I can see you've got it with you!`]
+            : [Mood.angry, `Why do you insist on wasting my time? Has it even occurred to you to look in your bank? Now go away!`],
+];
+
 const lostAmulet = (player: Player): DialogueTree => [
     player => [Mood.happy, `I've lost the Amulet of Ghostspeak.`],
     text => `Father Urhney sighs.`,
@@ -107,8 +118,8 @@ export const talkToUrhney: npcInteractionActionHandler = ({ player, npc }) => {
     const choices: (string | DialogueTree)[] = [`Well, that's friendly.`, friendly];
     if (stageOf(player) === Stage.started) {
         choices.push(`Father Aereck sent me to talk to you.`, aereckSentMe(player));
-    } else if (pastStage(player, Stage.spokenUrhney) && !ownsAnywhere(player, AMULET)) {
-        choices.push(`I've lost the Amulet of Ghostspeak.`, lostAmulet(player));
+    } else if (pastStage(player, Stage.spokenUrhney)) {
+        choices.push(`I've lost the Amulet of Ghostspeak.`, ownsAnywhere(player, AMULET) ? stillHasAmulet(player) : lostAmulet(player));
     }
     choices.push(`I've come to repossess your house.`, repossess);
     dialogue([player, { npc, key: 'urhney' }], [urhney => [Mood.angry, `Go away! I'm meditating!`], options => choices]);

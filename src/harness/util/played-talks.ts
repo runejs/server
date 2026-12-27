@@ -40,11 +40,17 @@ interface QuestTalks {
     quest: string;
     /** Quests that have to be done before this one's people talk of it. */
     done?: string[];
-    people: { npc: string; talks: Talk[] }[];
+    /** `stand`, where somebody talks in one place alone: the player's tile, and theirs. */
+    people: { npc: string; stand?: { player: Tile; person: Tile }; talks: Talk[] }[];
 }
 
-const PLAYER = { x: 3222, y: 3217 };
-const PERSON = { x: 3222, y: 3219 };
+interface Tile {
+    x: number;
+    y: number;
+}
+
+const PLAYER: Tile = { x: 3222, y: 3217 };
+const PERSON: Tile = { x: 3222, y: 3219 };
 const CONTINUE = 'Click here to continue';
 const PLAYER_BOXES = [64, 65, 66, 67];
 const NPC_BOXES = [241, 242, 243, 244];
@@ -238,20 +244,22 @@ export const describePlayedTalks = (seed: number, quests: string[], ...errors: R
             }
         };
 
-        const talkTo = async (person: string, talk: Talk, says: string[][]) => {
+        const talkTo = async (person: string, stand: { player: Tile; person: Tile }, talk: Talk, says: string[][]) => {
             await settle();
-            server().teleport(new Position(PLAYER.x, PLAYER.y, 0));
+            server().teleport(new Position(stand.player.x, stand.player.y, 0));
             server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
             setKit(talk);
             // Someone new each time: some of them fight, walk off or vanish
-            const npc = await scene.world.spawnNpc(person, new Position(PERSON.x, PERSON.y, 0), 'SOUTH', 0, null, { respawn: false });
+            const npc = await scene.world.spawnNpc(person, new Position(stand.person.x, stand.person.y, 0), 'SOUTH', 0, null, {
+                respawn: false,
+            });
             try {
                 await time.advance(2);
                 const seen = (await player.look(6)).entities.find(
                     each => each.type === 'npc' && each.at.x === npc.position.x && each.at.y === npc.position.y,
                 );
                 if (!seen) {
-                    throw new Error(`${person} is not to be seen at ${PERSON.x}, ${PERSON.y}`);
+                    throw new Error(`${person} is not to be seen at ${stand.person.x}, ${stand.person.y}`);
                 }
                 await player.click(seen.ref, 'Talk-to');
                 return await hear(says);
@@ -265,11 +273,13 @@ export const describePlayedTalks = (seed: number, quests: string[], ...errors: R
 
         const cases = quests
             .map(read)
-            .flatMap(({ quest, done = [], people }) => people.map(({ npc, talks }) => ({ quest, done, person: npc, talks })));
+            .flatMap(({ quest, done = [], people }) =>
+                people.map(({ npc, stand = { player: PLAYER, person: PERSON }, talks }) => ({ quest, done, person: npc, stand, talks })),
+            );
 
         it.each(cases)(
             '$quest: $person',
-            async ({ quest, done, person, talks }) => {
+            async ({ quest, done, person, stand, talks }) => {
                 expect(findNpc(person)).toBeTruthy();
                 const wrong: { at: string; heard: string[]; wanted: string[][]; faces: string[] }[] = [];
                 for (const talk of talks) {
@@ -282,7 +292,7 @@ export const describePlayedTalks = (seed: number, quests: string[], ...errors: R
                             Object.assign(server().getQuest(quest).metadata, talk.state);
                             server().sendQuestVarps(quest);
                         }
-                        const { boxes, beside, heads } = await talkTo(person, talk, says);
+                        const { boxes, beside, heads } = await talkTo(person, stand, talk, says);
                         const right = says.some(
                             wanted => sameBoxes(boxes, wanted) && wanted.filter(besideTheBoxes).every(line => beside.includes(line)),
                         );

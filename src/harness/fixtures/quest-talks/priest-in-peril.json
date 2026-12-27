@@ -27,9 +27,7 @@
                             "player: Greetings, your majesty.",
                             "npc: Well hello there. What do you want?",
                             "npc: You have news of Drezel for me?",
-                            "player: Where am I supposed to go again?",
-                            "npc: The temple east of here where Drezel lives. It lies south of the cliffs, at the source of the River Salve.",
-                            "npc: Don't worry, you can't miss it."
+                            "MENU Who's Drezel? | Where am I supposed to go again? | Why do you care about Drezel anyway? | Do I get a reward for this?"
                         ]
                     ]
                 },

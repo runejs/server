@@ -146,3 +146,13 @@ export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) 
     await pDelay(player, 2);
     player.sendMessage('Now they seem hungrier than ever!');
 };
+
+/** Nothing is filled here, piranhas or none. */
+export const vesselOnFountain: itemOnObjectActionHandler = async ({ player }) => {
+    if (!fountainPoisoned(player)) {
+        player.sendMessage('Nothing interesting happens.');
+        return;
+    }
+    // UNVERIFIED (CQ-121): both games, so of August 2007, for a vessel by Old School's page; Lost City 377 has nothing for it
+    await say(player, Mood.neutral, `I don't think I want to use that water any more.`);
+};

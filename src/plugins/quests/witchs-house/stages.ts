@@ -30,6 +30,9 @@ export const stageOf = (player: Player): number => {
 };
 export const isDone = (player: Player): boolean => stageOf(player) === COMPLETE;
 export const isUnderWay = (player: Player): boolean => stageOf(player) > Stage.notStarted && !isDone(player);
+/** At any time since the quest began: whoever reads it before the back door is open knows of the fountain too. */
+export const knowsDiary = (player: Player): boolean =>
+    stageOf(player) >= Stage.readDiary || !!player.getQuest(QUEST_ID).metadata.hasReadDiary;
 /** From one stage to another, for whoever stands at the one; nothing for anybody else. */
 export const goesFrom = (player: Player, from: number, to: number): void => {
     if (stageOf(player) === from) {

@@ -232,10 +232,63 @@ const clausSays = (player: Player): DialogueTree => {
     }
 };
 
-/** 2009scape's words, for Lost City has none of hers. UNVERIFIED (CQ-118). */
+/**
+ * Lost City has none of hers. While the quest is on, Old School's words from before it rewrote the quest, of which RuneScape has those for Hazeel's
+ * side too; before and after it, 2009scape's. UNVERIFIED (CQ-118): the faces, and that 2006 had them.
+ */
 const henryetaSays = (player: Player): DialogueTree => {
     const HELLO_LADY: DialogueTree[number] = player => [Mood.neutral, `Hello.`];
+    const forHazeel = isForHazeel(player);
+    const tooDepressed: DialogueTree = [
+        HELLO_LADY,
+        henryeta => [Mood.sad, `I'm sorry. I am far too depressed to talk to anybody right now. Oh... poor Scruffy...`],
+        player => [Mood.sad, `Yeah. Poor Scruffy.`],
+    ];
     switch (stageOf(player)) {
+        case Stage.tookSide:
+            return [
+                player => [Mood.neutral, `Hello madam.`],
+                henryeta => [
+                    Mood.sad,
+                    `I hope you found those awful hooligan cultists! I simply cannot sleep at night knowing they're loose!`,
+                ],
+                ...((forHazeel
+                    ? [
+                          player => [Mood.neutral, `I'm afraid not.`],
+                          henryeta => [Mood.angry, `Humph. You really are useless aren't you?`],
+                          player => [Mood.neutral, `Yup. Guess I am.`],
+                      ]
+                    : [
+                          player => [Mood.neutral, `I know, I know, I'm working on it ok?`],
+                          henryeta => [Mood.sad, `I don't know, honestly I don't. There are some very odd folk around these parts.`],
+                      ]) as DialogueTree),
+            ];
+        case Stage.didTask:
+            return forHazeel
+                ? tooDepressed
+                : [
+                      HELLO_LADY,
+                      henryeta => [
+                          Mood.neutral,
+                          `Oh, hello again adventurer. I trust you did not have too much trouble dealing with those hooligans?`,
+                      ],
+                      player => [Mood.happy, `Nah, it was a piece of cake.`],
+                  ];
+        case Stage.gaveOrFound:
+            return forHazeel
+                ? tooDepressed
+                : [
+                      player => [Mood.neutral, `Hello Henryeta.`],
+                      henryeta => [
+                          Mood.angry,
+                          `You! Don't think you can go accusing our trusted staff and then waltz up to me as though nothing has happened!`,
+                      ],
+                      player => [Mood.neutral, `Everything I said was the truth.`],
+                      henryeta => [
+                          Mood.angry,
+                          `HA! Don't be so ridiculous! Next you'll be trying to tell me Jones murdered our old butler!`,
+                      ],
+                  ];
         case Stage.pouredPoison:
             return [
                 player => [Mood.neutral, `Hello. Are you okay?`],
@@ -246,7 +299,7 @@ const henryetaSays = (player: Player): DialogueTree => {
                 player => [Mood.neutral, `It WAS only a dog you know...`],
             ];
         case COMPLETE:
-            return isForHazeel(player)
+            return forHazeel
                 ? [
                       HELLO_LADY,
                       henryeta => [

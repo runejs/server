@@ -18,7 +18,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { showStage } from '@plugins/objects/staged-object';
 import { Mood } from '@plugins/quests/mesanim';
-import { CHEESE, DOOR_KEY, GLOVES, MAGNET, MOUSE, Stage, goesFrom, isUnderWay, owns, stageOf } from './stages';
+import { CHEESE, DOOR_KEY, GLOVES, MAGNET, MOUSE, QUEST_ID, Stage, goesFrom, isUnderWay, owns, stageOf } from './stages';
 
 /** Into the house, down to the magnet, and out by the mouse's door: quest_ball.rs2. UNVERIFIED (CQ-114). */
 export const PLANT = 2867;
@@ -91,6 +91,9 @@ export const searchesCupboard = async ({ player }: ObjectInteractionAction): Pro
 /** Read once the back door is open, if only its first page, it keeps the player from being sent back to the beginning. */
 export const readsDiary: itemInteractionActionHandler = ({ player }) => {
     goesFrom(player, Stage.unlockedBackDoor, Stage.readDiary);
+    if (stageOf(player) > Stage.notStarted) {
+        player.getQuest(QUEST_ID).metadata.hasReadDiary = true;
+    }
     return PASS;
 };
 
