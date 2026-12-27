@@ -134,7 +134,7 @@ describe('Skippy and the Mogres', () => {
         'tells his tale to whoever asks, and walks on under it',
         async () => {
             const from = at(skippy);
-            await click('Talk-to');
+            await click('Talk-To');
             await chooses('Who are (Dramatic pause) THEY?');
             await until(`Mudskippers!`);
             expect(at(skippy)).not.toBe(from);
@@ -213,7 +213,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'waits for his tea, drinks it, and has a hangover four ticks later',
         async () => {
-            await click('Talk-to');
+            await click('Talk-To');
             await until(`Well, I'm still wet, still cold and still waiting on that nettle tea.`);
             await shut();
 
@@ -240,12 +240,12 @@ describe('Skippy and the Mogres', () => {
     it(
         'tells the cure again, and why they call him so',
         async () => {
-            await click('Talk-to');
+            await click('Talk-To');
             await chooses('How do I make that hangover cure again?');
             await until('Grind the chocolate with a pestle and mortar.');
             await until('Hey! I remember it now, ok! See you in a bit.');
             await shut();
-            await click('Talk-to');
+            await click('Talk-To');
             await chooses(`Why do they call you 'Skippy'?`);
             await until('raving about mudskippers.');
             await shut();
@@ -258,7 +258,7 @@ describe('Skippy and the Mogres', () => {
         async () => {
             carries('rs:hangover_cure');
             const jingles = sent.jingles.length;
-            await click('Talk-to');
+            await click('Talk-To');
             await until('Gimme!');
             expect([await state(), count('rs:hangover_cure'), stageOf(walker.me)]).toEqual([3, 0, 'complete']);
             await until('A Mogre!');
@@ -273,7 +273,7 @@ describe('Skippy and the Mogres', () => {
     it(
         'goes on as before afterwards, and takes his boot',
         async () => {
-            await click('Talk-to');
+            await click('Talk-To');
             await until('Weirdo...');
             await shut();
             carries('rs:bucket_of_water', 'rs:forlorn_boot');

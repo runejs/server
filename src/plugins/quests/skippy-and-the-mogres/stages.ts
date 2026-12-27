@@ -13,6 +13,8 @@ import type { Player } from '@engine/world/actor/player/player';
 export const QUEST_ID = 'rs:skippy_and_the_mogres';
 /** The NPC of the world, which shows each player one of four. */
 export const SKIPPY = 'rs:unnamed_2795';
+/** Those four, as whom he is clicked: drunk, damp, hungover and sober. */
+export const AS_SEEN = ['rs:skippy', 'rs:skippy:2797', 'rs:skippy:2798', 'rs:skippy:2799'];
 const STATE_VARBIT = 1344;
 const SOBER = 3;
 

@@ -1,7 +1,7 @@
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { staggersAbout } from './round';
-import { QUEST_ID, SKIPPY, skippyVarps } from './stages';
+import { AS_SEEN, QUEST_ID, SKIPPY, skippyVarps } from './stages';
 import { sobersUp, talkToSkippy, useOnSkippy } from './talk';
 
 export default {
@@ -12,8 +12,8 @@ export default {
     ],
     hooks: [
         { type: 'npc_init', npcs: SKIPPY, handler: staggersAbout },
-        ...classicTalkHooks(SKIPPY, QUEST_ID, talkToSkippy),
-        { type: 'npc_interaction', npcs: SKIPPY, options: 'sober-up', walkTo: true, handler: sobersUp },
-        { type: 'item_on_npc', npcs: SKIPPY, walkTo: true, handler: useOnSkippy },
+        ...classicTalkHooks(AS_SEEN, QUEST_ID, talkToSkippy),
+        { type: 'npc_interaction', npcs: AS_SEEN, options: 'sober-up', walkTo: true, handler: sobersUp },
+        { type: 'item_on_npc', npcs: AS_SEEN, walkTo: true, handler: useOnSkippy },
     ],
 };
