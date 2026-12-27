@@ -18,12 +18,13 @@ import { oneOf } from './one-of';
  * The people of Miscellania and Etceteria to a Fremennik who has not begun Throne of Miscellania: the longship takes one there as soon as
  * The Fremennik Trials are done. Lost City 289's area_miscellania and quest_misc; Old School's transcripts have the same words.
  *
- * Miscellania's own look at a player by how well the kingdom thinks of them, and of a stranger it thinks nothing: `man_misc_mesanim`.
+ * Miscellania's own look at a player by how well the kingdom thinks of them (`man_misc_mesanim`), and it begins to think a quarter well of
+ * whoever sets foot there: shifty. Etceteria's care for no such thing.
  *
- * UNVERIFIED (FT-36): that they look angry at a stranger, which is Lost City's scale alone; and the kinder faces, which are its author's. A
- * recording or a film of a player there before the quest would settle them.
+ * UNVERIFIED (FT-36): the scale is Lost City's; Old School's wiki knows that they look annoyed with who is little liked. A recording or a film
+ * of a player there before the quest would settle it.
  */
-const OF_A_STRANGER = Mood.angry;
+const OF_A_STRANGER = Mood.shifty;
 const sirOrMadam = (player: Player): string => (player.appearance.gender === 0 ? 'Sir' : 'Madam');
 const has = (player: Player, coins: number): boolean => player.inventory.amount(gameId('rs:coins')) >= coins;
 const PRICE = 15;
