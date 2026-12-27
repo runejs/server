@@ -41,18 +41,19 @@ describe("Elvarg's slayer among the skeletons", () => {
 
     it('sees the scroll until the first blow', async () => {
         const elvarg = scene.world.findNpcsByKey('rs:elvarg').find(npc => npc.exists)!;
-        // One of them waits right by the gate
         const [skeleton] = scene.world
             .findNpcsByKey('rs:skeleton:93')
             .sort((one, other) => one.position.distanceBetween(elvarg.position) - other.position.distanceBetween(elvarg.position));
-        skeleton.teleport(new Position(2845, 9636, 0));
         // As by a swing that lands for all she has left
         const { level: damage } = elvarg.skills.hitpoints;
         rememberAttack(elvarg, server(), damage);
         dealDamage(elvarg, { damage, source: server() });
 
         const seen: { screen: number | null; box: string; at: string; struck: boolean }[] = [];
-        for (let tick = 0; tick < 14; tick++) {
+        const isOpen = () => seen.at(-1)?.screen === SCROLL;
+        const isShut = () => !isOpen() && seen.some(({ screen }) => screen === SCROLL);
+        for (let tick = 0; tick < 60 && !isShut(); tick++) {
+            const wasOpen = isOpen();
             const { observations } = await time.advance(1);
             const { interfaces, widgets } = await player.interfaces();
             seen.push({
@@ -61,6 +62,10 @@ describe("Elvarg's slayer among the skeletons", () => {
                 at: `${server().position.x},${server().position.y}`,
                 struck: observations.some(({ type }) => type === 'self.hit'),
             });
+            if (isOpen() && !wasOpen) {
+                // They stroll, and look no further than a few tiles: one of them is right by the gate as he comes out
+                skeleton.teleport(new Position(2845, 9636, 0));
+            }
         }
         const opened = seen.findIndex(({ screen }) => screen === SCROLL);
         expect(opened).toBeGreaterThan(-1);

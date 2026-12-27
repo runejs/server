@@ -766,6 +766,8 @@ const AT_THEIR_POSTS = [
  * And the supports that hold up the doors on the way under Waterbirth Island (door-supports.plugin.ts).
  */
 export const STANDS_STILL: ReadonlySet<number> = new Set([
+    // The target of Spirits of the Elid, hung on its wall (OSRS 1788)
+    3049,
     1266,
     1268,
     1537,

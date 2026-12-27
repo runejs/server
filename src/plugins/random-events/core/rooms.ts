@@ -1,9 +1,10 @@
 import type { SkillWork } from '@engine/action/pipe/skill-turn.action';
 import { gameId } from '@engine/config/item-keys';
+import { tabIndex } from '@engine/interface/interface-state';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold } from '@engine/world/actor/player/lock';
-import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import type { Direction } from '@engine/world/direction';
 import { WorldInstance } from '@engine/world/instances';
@@ -22,8 +23,8 @@ import { appears, tileBeside, vanish, visitorTicks, whileThere } from './visitor
 /**
  * The rooms some random events take a player to. They stay until they have done what is wanted of them, over a logout too, and come
  * back to the tile they were taken from (Jagex's article, 2 November 2006): that tile is in their save for as long as they are away.
- * Their combat, skills, quest, pack, armour, prayer and magic tabs are shut meanwhile, as recorded in OSRS and as Lost City 377 shuts
- * them (`~macro_events_hide_tabs`), so nothing can be dropped there, nor a teleport cast.
+ * In most rooms the tabs above the pack are shut meanwhile, as on films, as recorded in OSRS and as Lost City 377 shuts them
+ * (`~macro_events_hide_tabs`), so nothing can be dropped there, nor a teleport cast.
  *
  * UNVERIFIED (MR-50): how a player is taken: that whoever takes them comes in a puff of smoke, says so, and casts, as the genie does
  * to one he throws away. OSRS asks first, since 2014. A film of any of them would settle it.
@@ -46,7 +47,7 @@ export interface Room {
     /** Who is there, the host first: his ticks are the room's. */
     cast?: CastMember[] | ((player: Player) => CastMember[]);
     /** The tabs that shut there, those of {@link SHUT} unless it says otherwise. */
-    shuts?: SidebarTab[];
+    shuts?: number[];
     /** What a player looks like there, an NPC. */
     looks?: string;
     /** Things that lie about there and stay behind. Whatever else the player leaves on the ground goes with them. */
@@ -156,18 +157,23 @@ const awayOf = (player: Player): Away | undefined => player.savedMetadata[SAVED]
 const rooms = new Map<string, Room>();
 const stays = new WeakMap<Player, OpenStay>();
 
-/** The tabs that shut, by Lost City's list: friends, ignores, logout and options stay. */
-export const SHUT = [
-    SidebarTab.COMBAT,
-    SidebarTab.SKILL,
-    SidebarTab.QUEST,
-    SidebarTab.INVENTORY,
-    SidebarTab.EQUIMENT,
-    SidebarTab.PRAYER,
-    SidebarTab.MAGIC,
-    SidebarTab.EMOTES,
-    SidebarTab.MUSIC,
+/** The tabs above the pack. */
+export const UPPER_TABS = [
+    tabIndex.combat,
+    tabIndex.skills,
+    tabIndex.quests,
+    tabIndex.inventory,
+    tabIndex.equipment,
+    tabIndex.prayers,
+    tabIndex.spells,
 ];
+/**
+ * The tabs that shut where a room does not say otherwise: friends, ignores, logout and music stay. So in the mime's room, in Frogland and in
+ * the maze (films of 25 July and 14 June 2006 and 30 June 2007: sfgh3eU579A, qWXGTYFe12s, A0V4NJn11ow), and by Lost City's list.
+ *
+ * UNVERIFIED (CW-131): that the quiz, the bees and the pinball table shut the same: no film shows their tabs. One of each would settle it.
+ */
+const SHUT = [...UPPER_TABS, tabIndex.settings, tabIndex.emotes];
 
 /** How long what they left on the ground there lies at their feet. */
 const COMES_ALONG_TICKS = 300;
@@ -245,7 +251,7 @@ const placeFor = (room: Room, player: Player): Place => {
 class OpenStay implements Stay {
     private readonly place: Place;
     private readonly hold: Hold;
-    private readonly tabs = new Map<SidebarTab, number | null>();
+    private readonly tabs = new Map<number, number | null>();
     private readonly notAtLogout: () => void;
     private end: (reason: unknown) => void = () => undefined;
     private readonly ended: Promise<never>;
