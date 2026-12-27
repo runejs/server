@@ -2,6 +2,7 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { Sound, onObstacle, tick } from '@plugins/skills/agility/obstacles';
 import { QUEST_ID } from './stages';
 
 /** The cave, the raft and the five valves above it, which send it farther the more of them are right: quest_hazeelcult.rs2. UNVERIFIED (CQ-118). */
@@ -77,10 +78,22 @@ export const boardsRaft = async ({ player, position }: ObjectInteractionAction):
 
 const IN_CAVE = new Position(2570, 9682, 0);
 const OUT_OF_CAVE = new Position(2587, 3237, 0);
-export const entersCave = ({ player }: ObjectInteractionAction): void => {
-    player.sendMessage('You enter the cave.');
-    player.teleport(IN_CAVE.copy());
-};
+/** human_longcrawl. */
+const CRAWL = 2796;
+/**
+ * On all fours, two ticks after getting there, and in a tick later: OSRS recording 1694, twice (t6561 to t6564, t6868 to t6871), where Lost
+ * City has no movement. The line is Lost City's and on the film NqgES3kGOHI (4 March 2007); the recording is without it. UNVERIFIED (CQ-118):
+ * that it comes with the crawl.
+ */
+export const entersCave = ({ player }: ObjectInteractionAction): Promise<void> =>
+    onObstacle(player, async () => {
+        player.sendMessage('You enter the cave.');
+        player.playAnimation(CRAWL);
+        player.playSound(Sound.CLIMBING_LOOP, 2, 4);
+        await tick();
+        player.stopAnimation();
+        player.teleport(IN_CAVE.copy());
+    });
 export const leavesCave = ({ player }: ObjectInteractionAction): void => {
     player.sendMessage('You climb up the stairs.');
     player.teleport(OUT_OF_CAVE.copy());

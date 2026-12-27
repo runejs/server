@@ -70,7 +70,13 @@ describe('Hazeel Cult, for Ceril', () => {
         'turns the valves, and refuses Clivet, who is gone by the raft',
         async () => {
             await turnsValvesRight(walker);
+            journal.splice(0);
             await goesToCave(walker);
+            // As recorded (OSRS 1694 t6868 to t6871): the crawl two ticks after the last step, and in a tick later
+            const [crawls] = ticksOf(journal, 'gesture', 2796);
+            const steps = journal.filter(({ what, tick }) => what === 'step' && tick < crawls);
+            expect([crawls - steps.at(-1)!.tick, ticksOf(journal, 'sound', 2454)]).toEqual([2, [crawls]]);
+            expect(ticksOf(journal, 'gesture', -1)).toContain(crawls + 1);
             const refused = said(await walker.talk('Clivet', ['What do you mean?', "You're crazy, I'd never help you."]));
             expect(refused).toContain('Well then friend, perhaps I can offer you a different job then?');
             expect(refused).toContain('The man jumps onto the raft and pushes off down into the sewer system.');

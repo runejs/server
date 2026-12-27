@@ -73,7 +73,7 @@ export default {
         { ...clicked, objectIds: valves, options: 'turn-left', handler: turnsValve('left') },
         { ...clicked, objectIds: valves, options: 'turn-right', handler: turnsValve('right') },
         { ...clicked, objectIds: object(RAFT), options: 'board', handler: boardsRaft },
-        { ...clicked, objectIds: object(CAVE), options: 'enter', handler: entersCave },
+        { ...clicked, objectIds: object(CAVE), options: 'enter', scriptArriveDelay: true, handler: entersCave },
         { ...clicked, objectIds: object(CAVE_STAIRS), options: 'climb-up', handler: leavesCave },
         { ...clicked, objectIds: object(CUPBOARD.shut), options: 'open', scriptArriveDelay: true, handler: opensCupboard },
         { ...clicked, objectIds: object(CUPBOARD.open), options: 'search', handler: searchesCupboard },
