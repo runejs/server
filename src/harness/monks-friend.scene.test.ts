@@ -282,6 +282,10 @@ describe("Monk's Friend", () => {
             expect(await page()).toContain('and we danced the night away!');
             await walker.go(...WITH_CEDRIC, 1);
             expect(said(await walker.talk('Brother Cedric'))).toContain('Brother Omad sends you his thanks!');
+            // They lie for 200 ticks
+            for (let tick = 0; tick < 200 && balloons().length; tick++) {
+                await walker.step();
+            }
             expect(balloons()).toEqual([]);
             // The ring opens for them ever after
             await walker.go(...IN_THE_RING);
