@@ -56,16 +56,6 @@
         "52_149 the target one shoots at in the caves of the Elid": ["rs:unnamed_3049"],
         "58_54": ["rs:rat"]
     },
-<<<<<<< HEAD
-    "Death Plateau's equipment room and the ladder in it: its door opens to who has set the stone balls": {
-        "45_55 Burthorpe Castle": ["rs:archer:1075"]
-=======
-    "fault JM-14: nobody sails to Waterbirth Island": {
-        "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
-        "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
-        "45_69 Waterbirth Island and its dungeon": ["rs:dagannoth_prime","rs:dagannoth_rex","rs:dagannoth_supreme","rs:spinolyp","rs:spinolyp:2894","rs:spinolyp:2896"]
->>>>>>> fe5ce7901
-    },
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
     },
@@ -298,19 +288,17 @@
         "48_148 under Tutorial Island": ["object 3042","object 3043","object 3044","rs:combat_instructor","rs:giant_rat:950","rs:mining_instructor"],
         "49_48 Tutorial Island": ["object 3037","rs:chicken:951","rs:magic_instructor"]
     },
-<<<<<<< HEAD
     "quest: Royal Trouble": {
         "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"]
     },
     "quest: Throne of Miscellania": {
         "39_60 the throne room of Miscellania": ["rs:advisor_ghrim"]
-=======
+    },
     "Death Plateau's equipment room and the ladder in it: its door opens to who has set the stone balls": {
         "45_55 Burthorpe Castle": ["rs:archer:1075"]
     },
     "the Khazard stronghold: over the wall that the ballista breaks in Tree Gnome Village": {
         "39_50 the Khazard stronghold": ["rs:khazard_commander"]
->>>>>>> fe5ce7901
     },
     "the Troll Stronghold's prison, which wants a general's key, and Eadgar at home, once somebody has freed him": {
         "44_157 before the cells, behind the prison door": ["rs:berry:1129","rs:twig:1128"],
