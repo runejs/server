@@ -27,7 +27,10 @@ export const GROWTHS: Record<number, Growth> = {
     2583: { herb: 'roguesPurse', searched: 'wall', tooEarly: 'Unfortunately, you find nothing of interest.' },
 };
 
-/** Recorded of the vine, 99 ticks, eight of eight (1148 t1867 to 1966); the others' by the same length in Lost City. */
+/**
+ * Recorded of the vine, 99 ticks, eight of eight (1148 t1867 to 1966), and of the scorched earth (3030 t1750 to 1849), where the line, the herb, its
+ * box and the bare earth come in one tick; the palm's and the rock's by the same length in Lost City.
+ */
 const GROWS_BACK = standsFor(100);
 
 /** Searching a vine: eight times recorded, all alike (1148 from t1857, 1875 from t12434). */

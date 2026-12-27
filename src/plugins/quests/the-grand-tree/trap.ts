@@ -12,7 +12,7 @@ import { isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
-import { goesTo } from './people';
+import { besideThem, goesTo } from './people';
 import { DEMON, GLOUGH, Stage, goesFrom } from './stages';
 
 /**
@@ -75,7 +75,12 @@ const comesDown = async (player: Player): Promise<Npc> => {
     goes(gloughs.get(player));
     const glough = await activeWorld.spawnNpc(GLOUGH, GLOUGH_COMES_FROM.copy(), 'EAST', 0, player.instance, { respawn: false });
     gloughs.set(player, glough);
-    void schedule(GLOUGH_STAYS).then(() => goes(glough));
+    // Nor longer than they do: whoever comes back finds one of him, not two
+    const stopListening = player.onLogout(() => goes(glough));
+    void schedule(GLOUGH_STAYS).then(() => {
+        stopListening();
+        goes(glough);
+    });
     return glough;
 };
 
@@ -112,15 +117,20 @@ const setsDemonOn = async (player: Player, glough: Npc): Promise<void> => {
 export const springsTrap = async (player: Player): Promise<void> => {
     player.sendMessage('You can hear footsteps approaching.');
     const glough = await comesDown(player);
-    const { x, y } = player.position;
+    const foot = player.position.copy();
+    const { x, y } = foot;
     const comes = goesTo(glough, new Position(x - 1, y, 0), RATS_HOLD_UP);
     if (!(await waitsThere(player, x - GLOUGH_COMES_FROM.x))) {
         return;
     }
     // At once, but for a rat in his way
     await comes;
-    if (!glough.exists || !player.position.withinInteractionDistance(glough.position, 2)) {
+    if (!glough.exists || !player.position.withinInteractionDistance(foot, 2)) {
         return;
+    }
+    // Lost City has him speak then from wherever he has come to; ours is there, however long the rats held him up
+    if (!player.position.withinInteractionDistance(glough.position, 2)) {
+        glough.teleport(besideThem(player));
     }
     const people = [player, { npc: glough, key: 'glough' }];
     const isHeard =

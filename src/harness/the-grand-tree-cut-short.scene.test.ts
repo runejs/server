@@ -9,6 +9,7 @@ import {
     CHARLIE,
     DEMON,
     type FemiWas,
+    GLOUGH,
     GLOUGHS_JOURNAL,
     GLOUGHS_KEY,
     HAZELMERES_SCROLL,
@@ -390,6 +391,27 @@ describe('The Grand Tree, cut short', () => {
         PLAY,
     );
 
+    it(
+        'counts the twigs that lay there before they logged in again',
+        async () => {
+            const laysTwigs = async (from: number, to: number) => {
+                for (let place = from; place < to; place++) {
+                    await usesOn(TWIGS[place], 2440 + place);
+                    await until(() => held(TWIGS[place]) === 0);
+                }
+            };
+            set(Stage.gotTwigs);
+            carries(...TWIGS);
+            await put(ON_TOWER);
+            await laysTwigs(0, 2);
+            await leavesAndComesBack();
+            await laysTwigs(2, 4);
+            await time.advance(2);
+            expect(stage()).toBe(Stage.openedTrapdoor);
+        },
+        PLAY,
+    );
+
     /** Down into the trap, and read to the last of Glough's words. */
     const intoTrap = async () => {
         set(Stage.openedTrapdoor);
@@ -414,6 +436,28 @@ describe('The Grand Tree, cut short', () => {
                 false,
                 Stage.openedTrapdoor,
             ]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has Glough there though he is held up on his way, as by the rats, and one of him alone',
+        async () => {
+            const [from, to] = [9860, 9869];
+            const row = await Promise.all(
+                Array.from({ length: to - from }, (_, nth) =>
+                    scene.world.spawnNpc('rs:man', new Position(2482, from + nth, 0), 'WEST', 0, null, { respawn: false }),
+                ),
+            );
+            row.forEach(each => each.haltRandomMovement());
+            const demon = await intoTrap();
+            const below = scene.world.findNpcsByKey(GLOUGH).filter(({ position }) => position.y > 6400);
+            expect(below).toHaveLength(1);
+            row.forEach(each => each.despawn());
+            await put(WITH_KING);
+            await until(() => !demon.exists);
+            await leavesAndComesBack();
+            expect(below[0].exists).toBe(false);
         },
         PLAY,
     );
