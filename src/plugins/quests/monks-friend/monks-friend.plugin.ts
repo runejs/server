@@ -43,7 +43,7 @@ export default {
                     title: "You have completed the Monk's Friend Quest!",
                     rewardText: ['8 Law Runes', '2000 Woodcutting XP'],
                     itemId: gameId(LAW_RUNE),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
