@@ -906,7 +906,6 @@
         "Bonzo: talk-to": ["rs:bonzo"],
         "Borrokar: talk-to": ["rs:borrokar"],
         "Boulder: push": ["rs:boulder","rs:boulder:986"],
-        "Boy: talk-to": ["rs:boy"],
         "Bravek: talk-to": ["rs:bravek"],
         "Brewer: talk-to": ["rs:brewer","rs:brewer:2852","rs:brewer:2853","rs:brewer:2854","rs:brewer:2855","rs:brewer:2856","rs:brewer:2857","rs:brewer:2858"],
         "Broddi: talk-to": ["rs:broddi"],

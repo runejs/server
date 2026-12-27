@@ -66,8 +66,6 @@ const terror = ({ player }: ObjectInteractionAction): void => {
 };
 
 const QUEST_DOORS: QuestDoor[] = [
-    // The Witch's House. The key lies under the potted plant beside the door, and comes with the quest
-    { objects: [2861], refuses: 'The door is locked.', opens: { from: 'beyond', leaf: 1532 } },
     // Dwarf Cannon: Nulodion's
     { objects: [3], refuses: 'The door is locked.' },
     // Death Plateau: the castle's equipment room, Harold's bedroom in the inn, and Tenzing's hut

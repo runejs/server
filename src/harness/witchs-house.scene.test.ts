@@ -1,0 +1,252 @@
+import { gameId } from '@engine/config/item-keys';
+import { Position } from '@engine/world/position';
+import { SHED, Stage, isDone, stageOf } from '@plugins/quests/witchs-house/stages';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { type Entry, keepJournal, ticksOf } from './util/journal';
+import { Walker } from './util/walker/walker';
+
+/**
+ * Witch's House from the boy's sobs to his thanks, on foot and by the client: the key under the plant, the cellar's gates bare-handed and gloved,
+ * the magnet, the mouse and the back door, Nora's eye and her curse, the fountain, the shed with its four monsters, and the ball.
+ */
+describe("Witch's House", () => {
+    const PLAY = 900_000;
+    const BOY = 'Boy';
+    const OUTSIDE = { x: 2929, y: 3456, level: 0 };
+    const PORCH = [2902, 3466] as const;
+    const Sound = { curse: 125, gate: 71 } as const;
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let walker: Walker;
+    let journal: Entry[];
+
+    const stage = (): number => stageOf(walker.me);
+    const said = (lines: string[]): string => lines.join(' / ');
+    const heard = (line: string): number[] => ticksOf(journal, 'line', line);
+    const varp = async (): Promise<number> => (await player.varp(226)).value >>> 0;
+    const nora = () => scene.world.findNpcsByKey('rs:nora_t_hagg')[0];
+    /** Until she is well past and going away from somewhere along her row. */
+    const untilNoraIs = async (isSo: (x: number) => boolean): Promise<void> => {
+        for (let tick = 0; tick < 200; tick++) {
+            const { x } = nora().position;
+            await walker.step();
+            if (isSo(x)) {
+                return;
+            }
+        }
+        throw new Error(`Nora never came where she was wanted: she is at ${nora().position.x},${nora().position.y}`);
+    };
+    /** Straight there, out of her sight: what a player does by hedges and patience the scene of her sight looks at by itself. */
+    const slipsPastTo = async (x: number, y: number): Promise<void> => {
+        walker.me.teleport(new Position(x, y, 0));
+        await walker.step(2);
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 226, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
+        scene.placePlayer({
+            at: { x: 2928, y: 3454 },
+            skills: { attack: 90, strength: 90, defence: 90, hitpoints: 99 },
+            settings: { runEnabled: true, autoRetaliateEnabled: true },
+            equipment: { main_hand: { itemId: gameId('rs:rune_scimitar'), amount: 1 } },
+            inventory: ['rs:leather_gloves', 'rs:cheese', 'rs:cheese', 'rs:cheese'].map(gameId),
+        });
+        ({ player, time } = await scene.begin());
+        walker = new Walker(scene, player, time);
+        journal = keepJournal(walker.me);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+    });
+
+    it(
+        'finds the door shut without its key, and would be rude before the boy has asked',
+        async () => {
+            await walker.go(2899, 3473);
+            await walker.use('Door', 'Open', { near: { x: 2900, y: 3473 } });
+            expect(heard('The door is locked.')).toHaveLength(1);
+            expect(said(await walker.use('Potted plant', 'Look-under'))).toContain('You find a key hidden under the flower pot.');
+            await walker.use('Potted plant', 'Look-under');
+            expect(heard("You don't find anything interesting.")).toHaveLength(1);
+            await walker.go(2899, 3473);
+            const rude = said(await walker.use('Door', 'Open', { near: { x: 2900, y: 3473 } }));
+            expect(rude).toContain('It would be rude to break into this house.');
+            expect(walker.at.x).toBeLessThanOrEqual(2900);
+        },
+        PLAY,
+    );
+
+    it(
+        'is asked by the boy for his ball',
+        async () => {
+            await walker.go(2928, 3455, 1);
+            const asked = said(await walker.talk(BOY, ["What's the matter?", "Ok, I'll see what I can do."]));
+            expect(asked).toContain('The boy sobs.');
+            expect(asked).toContain('Thanks mister!');
+            expect([stage(), await varp()]).toEqual([1, 1]);
+            expect(said(await walker.talk(BOY))).toContain("Well, it's in the shed in that garden.");
+        },
+        PLAY,
+    );
+
+    it(
+        'goes into the house and the cellar, and gets the magnet with gloves on',
+        async () => {
+            await walker.go(2899, 3473);
+            await walker.use('Door', 'Open', { near: { x: 2900, y: 3473 } });
+            expect(walker.at).toEqual({ x: 2901, y: 3473, level: 0 });
+            await walker.climb('Climb-down', { x: 2907, y: 3476 });
+            const before = walker.me.skills.hitpoints.level;
+            await walker.go(2903, 9874);
+            const shock = said(await walker.use('Gate', 'Open', { near: { x: 2902, y: 9874 } }));
+            expect(shock).toContain('As your bare hands touch the gate you feel a shock.');
+            expect(before - walker.me.skills.hitpoints.level).toBe(Math.floor(before / 10) + 1);
+            expect(walker.at.x).toBe(2903);
+            await walker.item('rs:leather_gloves', 'Wear');
+            await walker.step(2);
+            journal.splice(0);
+            await walker.use('Gate', 'Open', { near: { x: 2902, y: 9874 } });
+            expect([walker.at.x, ticksOf(journal, 'sound', Sound.gate).length]).toEqual([2902, 1]);
+            await walker.use('Cupboard', 'Open', { near: { x: 2898, y: 9873 } });
+            expect(said(await walker.use('Cupboard', 'Search', { near: { x: 2898, y: 9873 } }))).toContain(
+                'You find a magnet in the cupboard.',
+            );
+            expect([stage(), walker.count('rs:magnet')]).toEqual([Stage.foundMagnet, 1]);
+            await walker.use('Gate', 'Open', { near: { x: 2902, y: 9874 } });
+            expect(walker.at.x).toBe(2903);
+            await walker.climb('Climb-up', { x: 2907, y: 9876 });
+        },
+        PLAY,
+    );
+
+    it(
+        'opens the back door by the mouse',
+        async () => {
+            await walker.go(...PORCH);
+            const shut = said(await walker.use('Door', 'Open', { near: { x: 2901, y: 3465 } }));
+            expect(shut).toContain("I can't see any kind of lock or handle to open this door...");
+            await walker.item('rs:cheese', 'Drop');
+            expect(said(await walker.outcome([], 3))).toContain('A mouse runs out of a hole.');
+            expect(walker.count('rs:cheese')).toBe(2);
+            const opened = said(await walker.useOn('rs:magnet', 'Mouse', 'npc'));
+            expect(opened).toContain('There is a strange whirring noise from above the door frame.');
+            expect([stage(), walker.count('rs:magnet')]).toEqual([Stage.unlockedBackDoor, 0]);
+            expect(await walker.seen('Mouse', 'npc')).toBeUndefined();
+        },
+        PLAY,
+    );
+
+    it(
+        'is caught by Nora and has the door to open again, until the diary is read',
+        async () => {
+            await untilNoraIs(x => x > 2908 && x < 2915);
+            await walker.use('Door', 'Open', { near: { x: 2901, y: 3465 } });
+            expect(walker.at.y).toBeLessThanOrEqual(3465);
+            journal.splice(0);
+            for (let tick = 0; tick < 120 && !ticksOf(journal, 'graphic', 110).length; tick++) {
+                await walker.step();
+            }
+            const [cursed] = ticksOf(journal, 'graphic', 110);
+            expect(ticksOf(journal, 'sound', Sound.curse)).toEqual([cursed]);
+            await walker.step(6);
+            expect([walker.at, stage()]).toEqual([OUTSIDE, Stage.started]);
+
+            // The magnet once more, and this time the diary read upstairs
+            walker.me.giveItem({ itemId: gameId('rs:magnet'), amount: 1 });
+            walker.me.setQuestProgress('rs:witchs_house', Stage.foundMagnet);
+            await walker.go(2899, 3473);
+            await walker.use('Door', 'Open', { near: { x: 2900, y: 3473 } });
+            await walker.go(...PORCH);
+            await walker.useOn('rs:cheese', 2870, 'object', { near: { x: 2903, y: 3466 } });
+            await walker.useOn('rs:magnet', 'Mouse', 'npc');
+            await walker.go(2905, 3472);
+            await walker.climb('Climb-up', { x: 2906, y: 3469 });
+            await walker.take('rs:diary');
+            await walker.item('rs:diary', 'Read');
+            await walker.step(2);
+            expect(said(await walker.screen())).toContain('Experiment is growing larger daily.');
+            await walker.closeScreen();
+            expect([stage(), await varp()]).toEqual([Stage.readDiary, 5]);
+        },
+        PLAY,
+    );
+
+    it(
+        'finds the key in the fountain and kills the four that guard the ball',
+        async () => {
+            await walker.climb('Climb-down', { x: 2906, y: 3469 });
+            await walker.go(...PORCH);
+            await untilNoraIs(x => x > 2925);
+            await walker.use('Door', 'Open', { near: { x: 2901, y: 3465 } });
+            await slipsPastTo(2908, 3471);
+            expect(said(await walker.use('Fountain', 'Check'))).toContain('Inside it you find a small key.');
+            await untilNoraIs(x => x < 2915);
+            await slipsPastTo(2933, 3463);
+            await walker.use('Door', 'Open', { near: { x: 2934, y: 3463 } });
+            expect(heard('The shed door is locked.').length).toBeGreaterThan(0);
+            await walker.useOn('rs:key:2411', 'Door', 'object', { near: { x: 2934, y: 3463 } });
+            expect(walker.at.x).toBeGreaterThanOrEqual(SHED.x);
+
+            const takesBall = async (): Promise<void> => {
+                const lies = (await player.look(10)).groundItems.find(({ id }) => id === gameId('rs:ball'))!;
+                await player.click(lies.ref, 'Take');
+                await walker.outcome([], 3);
+            };
+            journal.splice(0);
+            await takesBall();
+            expect(heard('A shapeshifter appears, and knocks you back from the ball!')).toHaveLength(1);
+            await walker.step(5);
+            expect(walker.me.skills.attack.level).toBe(90);
+            await takesBall();
+            expect(heard('The shapeshifter glares at you. You feel slightly weakened.')).toHaveLength(1);
+            expect(walker.me.skills.attack.level).toBeLessThan(90);
+            const TURNS = ['into a spider!', 'into a bear!', 'into a wolf!'];
+            for (let tick = 0; tick < 900 && stage() < Stage.beatExperiment; tick++) {
+                walker.me.skills.hitpoints.level = 99;
+                if (tick % 6 === 0) {
+                    const foe = await walker.seen(/^witche?s'? experiment/i, 'npc', { option: 'Attack' });
+                    if (foe) {
+                        await player.click(foe.ref, 'Attack').catch(() => undefined);
+                    }
+                }
+                await walker.step();
+            }
+            expect(TURNS.map(turn => heard(`The shapeshifter turns ${turn}`).length)).toEqual([1, 1, 1]);
+            expect(heard('You finally kill the shapeshifter once and for all.')).toHaveLength(1);
+            expect([stage(), await varp()]).toEqual([Stage.beatExperiment, 6]);
+            await takesBall();
+            await walker.step(3);
+            expect(walker.count('rs:ball')).toBe(1);
+        },
+        PLAY,
+    );
+
+    it(
+        'brings the ball back to the boy, and has no more business in the house',
+        async () => {
+            await untilNoraIs(x => x < 2912);
+            await walker.go(2934, 3463);
+            await walker.use('Door', 'Open', { near: { x: 2934, y: 3463 } });
+            expect(walker.at.x).toBe(2933);
+            // Seen on the way out it would all be to do again: that is Nora's scene
+            await slipsPastTo(2928, 3455);
+            const before = walker.me.skills.hitpoints.exp;
+            const thanked = said(await walker.talk(BOY));
+            expect(thanked).toContain('It was MUCH harder than I thought it would be.');
+            expect([isDone(walker.me), walker.count('rs:ball'), walker.me.skills.hitpoints.exp - before]).toEqual([true, 0, 6325]);
+            expect(said(await walker.screen())).toContain("You have completed the Witches' House Quest!");
+            await walker.closeScreen();
+            expect(await varp()).toBe(7);
+            expect(said(await walker.talk(BOY))).toContain('Thank you for getting my ball back!');
+            await walker.go(2899, 3473);
+            const rude = said(await walker.use('Door', 'Open', { near: { x: 2900, y: 3473 } }));
+            expect(rude).toContain('It would be rude to break into this house.');
+        },
+        PLAY,
+    );
+});

@@ -44,7 +44,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
     'objects/doors/quest-doors.plugin.ts': [
-        [2861, 1532],
         [3747, 1535],
         [3745, 1532],
         [3746, 1532],
@@ -156,6 +155,13 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'travel/al-kharid-toll-gate.plugin.ts': [
         [2882, 1562],
         [2883, 1563],
+    ],
+    'quests/witchs-house/garden.ts': [[2863, 1532]],
+    'quests/witchs-house/house.ts': [
+        [2861, 1532],
+        [2862, 1532],
+        [2865, 1562],
+        [2866, 1563],
     ],
     'tutorial-island/tutorial-island.plugin.ts': [3014, 3017, 3018, 3019, 3024, 3025, 3026].map((door): Leaf => [door, 1532]),
     'world/gu-tanoth/gu-tanoth.plugin.ts': [
