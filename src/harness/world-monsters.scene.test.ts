@@ -75,7 +75,7 @@ const FAMILIES: [name: string, key: string, hitpoints: number, attack: number, d
     ['Elf warrior 90', 'rs:elf_warrior', 105, 426, 836, ['rs:bones']],
     ['Elf warrior 108', 'rs:elf_warrior:1184', 105, 428, 836, ['rs:bones']],
     ['Mourner 108', 'rs:mourner:2373', 105, 428, 836, ['rs:bones', 'rs:gas_mask', 'rs:mourner_top', 'rs:mourner_cloak']],
-    ['Tyras guard 110', 'rs:tyras_guard:1204', 110, 428, 836, ['rs:bones']],
+    ['Tyras guard 110', 'rs:tyras_guard:1204', 110, 440, 836, ['rs:bones']],
     ['Lanzig 48', 'rs:lanzig', 50, 422, 836, ['rs:bones']],
     ['Freygerd 48', 'rs:freygerd', 50, 422, 836, ['rs:bones']],
     ['Bardur 94', 'rs:bardur', 99, 390, 836, ['rs:bones']],

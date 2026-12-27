@@ -156,8 +156,8 @@ export const LOOKS: readonly Looks[] = [
         death: 'human_death',
         sounds: { attack: 'unarmed_punch', defend: 'human_hit', death: 'human_death' },
     },
-    // By their weapons as the client draws them: the elves' and the hideout's Mourners' polearm, the Tyras guards' halberd,
-    // from two tiles (the OSRS wiki; tip.it, October 2006), and the staves of Nardah's guards
+    // By their weapons as the client draws them: the elves' and the hideout's Mourners' polearm, and the Tyras guards' halberd,
+    // swept as the recorded 13 were (cap2972), from two tiles (the OSRS wiki; tip.it, October 2006), and the staves of Nardah's guards
     {
         of: /^(regicide_darkelf2|mourner_hideout_guard)$/,
         attack: 'human_spear_spike',
@@ -168,10 +168,10 @@ export const LOOKS: readonly Looks[] = [
     },
     {
         of: /^regicide_tyras_(camp_)?guard$/,
-        attack: 'human_spear_spike',
+        attack: 'human_scythe_sweep',
         defend: 'human_spear_block',
         death: 'human_death',
-        sounds: { attack: 'halberd_swipe', defend: 'human_hit', death: 'human_death' },
+        sounds: { attack: 'scythe_slash', defend: 'human_hit', death: 'human_death' },
         reach: 2,
     },
     {

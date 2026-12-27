@@ -26666,8 +26666,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Iorwerth Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head",
-        "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
+        "drop_source": "OSRS wiki \"Iorwerth Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head"
     },
     "rs:elf_warrior:1184": {
         "cache": {
@@ -27960,7 +27959,7 @@
             "ranged": 79
         },
         "animations": {
-            "attack": 428,
+            "attack": 440,
             "defend": 430,
             "death": 836
         },
@@ -27970,7 +27969,7 @@
             "attack_type": "stab",
             "attack_range": 2,
             "sounds": {
-                "attack": 2533,
+                "attack": 2524,
                 "defend": 17,
                 "death": 512
             }
@@ -28202,7 +28201,7 @@
             "ranged": 79
         },
         "animations": {
-            "attack": 428,
+            "attack": 440,
             "defend": 430,
             "death": 836
         },
@@ -28212,7 +28211,7 @@
             "attack_type": "stab",
             "attack_range": 2,
             "sounds": {
-                "attack": 2533,
+                "attack": 2524,
                 "defend": 17,
                 "death": 512
             }
