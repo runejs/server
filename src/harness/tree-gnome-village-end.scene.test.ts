@@ -85,7 +85,7 @@ describe('Tree Gnome Village, from the first orb to the end', () => {
             await intoVillage();
             const told = said(await walker.talk(KING, ['I will find the warlord and bring back the orbs.']));
             expect(told).toContain('They came in the night.');
-            expect(told).toContain('Elkoy guides you out of the maze. / Elkoy Good luck friend.');
+            expect(told).toContain('My assistant will guide you out. / Elkoy Good luck friend.');
             expect(walker.at).toEqual({ x: 2504, y: 3192, level: 0 });
             expect([walker.count(ORB), ...(await at())]).toEqual([0, Stage.returnedOrb, 7, 1]);
             expect(await page()).toContain('warlord');

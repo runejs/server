@@ -69,7 +69,6 @@ describe('Tree Gnome Village, to the first orb', () => {
             journal.splice(0);
             const asked = said(await walker.talk(BOLREN, ['Can I help at all?', 'I would be glad to help.']));
             expect(asked).toContain('The truth is my people are in grave danger.');
-            expect(asked).toContain('Elkoy guides you out of the maze.');
             expect(asked).toContain("We're out of the maze now.");
             expect(walker.at).toEqual({ ...MOUTH, level: 0 });
             expect(await at()).toEqual([Stage.started, 1, 0]);
@@ -85,7 +84,7 @@ describe('Tree Gnome Village, to the first orb', () => {
             expect([outside, inside].every(Boolean)).toBe(true);
             const led = said(await walker.talk('Elkoy', ['Yes please.']));
             expect(led).toContain('Do you need me to show you back to the village?');
-            expect(led).toContain('Elkoy guides you through the maze. / Elkoy Please help us get our orb back.');
+            expect(led).toContain('Ok then, follow me. / Elkoy Please help us get our orb back.');
             expect(walker.at).toEqual({ x: 2515, y: 3159, level: 0 });
             await walker.talk('Elkoy', ['Yes please.']);
             expect(walker.at).toEqual({ ...MOUTH, level: 0 });

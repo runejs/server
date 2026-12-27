@@ -1,15 +1,17 @@
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
+import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { goesInTheDark } from '@plugins/quests/in-the-dark';
 import { makesRoomAt } from '@plugins/quests/makes-room';
 import { Mood } from '@plugins/quests/mesanim';
 import { COMPLETE, ORB, Stage, stageOf } from './stages';
 
 /**
- * Elkoy, by the maze's mouth and by the railing in its middle, who leads from the one to the other whoever has spoken to the King: elkoy.rs2.
- * How he goes is recorded (OSRS 312, t2723 to t2727): the line, the dark, there three ticks on, and in the light his next words. UNVERIFIED (CQ-120).
+ * Elkoy, by the maze's mouth and by the railing in its middle, who leads from the one to the other whoever has spoken to the King: elkoy.rs2. At
+ * once, and with his next words: so the script has it, and "teleported" say the guides of the time (salmoneus.net, 24 November 2005 and 7 November
+ * 2006; tip.it 50, 10 May 2006). Old School has a line and three ticks of dark before it (312, t2723 to t2727), and RuneScape of 2009 one in other
+ * words. UNVERIFIED (CQ-120): his words and faces.
  */
 export const Elkoy = { outside: 'rs:elkoy', inside: 'rs:elkoy:474' } as const;
 /** As recorded, a tile from where he himself stands. */
@@ -19,16 +21,17 @@ const BY_THE_RAILING = new Position(2515, 3159, 0);
 type Leads = 'in' | 'out';
 
 /** Leads the player through the maze, and says so much as they are there. */
-export const leads = async (player: Player, way: Leads, then: DialogueTree, says = 'Elkoy guides you through the maze.'): Promise<void> => {
+const leads = async (player: Player, way: Leads, then: DialogueTree): Promise<void> => {
     const to = way === 'in' ? BY_THE_RAILING : BY_THE_MOUTH;
     await makesRoomAt(to, player);
-    if (await goesInTheDark(player, to, says)) {
-        await dialogue([player, { npc: way === 'in' ? Elkoy.inside : Elkoy.outside, key: 'elkoy' }], then);
+    if (!activeWorld.playerOnline(player)) {
+        return;
     }
+    player.teleport(to.copy());
+    await dialogue([player, { npc: way === 'in' ? Elkoy.inside : Elkoy.outside, key: 'elkoy' }], then);
 };
 /** As the King's assistant, who sees them off. */
-export const leadsOutFor = (player: Player, then: DialogueTree): Promise<void> =>
-    leads(player, 'out', then, 'Elkoy guides you out of the maze.');
+export const leadsOutFor = (player: Player, then: DialogueTree): Promise<void> => leads(player, 'out', then);
 
 const intro = (way: Leads): DialogueTree => [
     player => [Mood.neutral, `Hello there.`],
