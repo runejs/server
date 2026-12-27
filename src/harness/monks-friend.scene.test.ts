@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { LADDER, LADDER_AT } from '@plugins/quests/monks-friend/ladder';
 import { CEDRIC, MONK, OMAD, Stage, isDone, stageOf } from '@plugins/quests/monks-friend/stages';
@@ -52,14 +53,16 @@ describe("Monk's Friend", () => {
     };
     /** Writes down what somebody says over their head, and whether they dance to it. */
     const hearsOverhead = (who: string, actor: Player | Npc) => {
+        // By the journal's clock
+        const now = () => walker.me.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
         let danced = -1;
         const plays = actor.playAnimation.bind(actor);
         actor.playAnimation = animation => {
-            danced = animation === DANCE ? time.tick : danced;
+            danced = animation === DANCE ? now() : danced;
             plays(animation);
         };
         const hears = (speaks: (says: string) => void) => (says: string) => {
-            words.push({ tick: time.tick, who, says, dances: danced === time.tick });
+            words.push({ tick: now(), who, says, dances: danced === now() });
             speaks(says);
         };
         // An NPC's overhead is its say
