@@ -87,7 +87,7 @@ const tinsayOwes = (player: Player): DialogueTree => [
 const tinsayGreets: DialogueTree = [
     player => [Mood.neutral, `Hello, Tinsay.`],
     tinsay => [Mood.neutral, `Why hello there! What are you doing back here?`],
-    player => [Mood.neutral, `Just passing through.`],
+    player => [Mood.bored, `Just passing through.`],
 ];
 
 export const talkToTinsayAtHome: npcInteractionActionHandler = async ({ player, npc }) => {
