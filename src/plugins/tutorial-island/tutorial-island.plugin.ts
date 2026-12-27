@@ -206,6 +206,7 @@ export default {
         {
             type: 'item_on_world_item',
             items: [{ item: TINDERBOX, worldItem: LOGS }],
+            walkTo: true,
             handler: ({ player, usedWithItem }) => lightDroppedLogs(player, usedWithItem),
         },
         {

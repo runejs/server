@@ -76,7 +76,7 @@ describe('people whose quests are still to come', () => {
     it.each([
         ['rs:irena', [`What's the matter?`], `Irena *Sob* And she's not...`],
         ['rs:irena', ['Cheer up, it might never happen.'], `Irena *Sob* And she's not...`],
-        ['rs:councillor_halgrive', [`What's wrong?`], 'I am unable to find someone willing to undertake this mission for me.'],
+        ['rs:councillor_halgrive', [`What's wrong?`, `That's not a job for me.`], 'time is of the essence.'],
         ['rs:councillor_halgrive', [`That's life for you.`], 'There might not be much life around here soon.'],
         ['rs:ceril_carnillean', [`What's wrong?`, `No thanks. I've got other plans.`], `you're the one on the streets.`],
         ['rs:ceril_carnillean', ['You probably deserve it.'], `I'm wasting my time talking to you.`],
@@ -119,10 +119,9 @@ describe('people whose quests are still to come', () => {
                 'I was wondering what was down those stairs?',
                 'Why not?',
                 `If you were my friend I wouldn't mind it.`,
-                `Well, let's be friends!`,
-                'And how am I meant to do that?',
+                `You're a grumpy little man aren't you?`,
             ],
-            `Austri Unfortunately Dwarves don't make good fishermen.`,
+            `Austri Don't you know it.`,
         ],
         [
             'rs:vestri',
