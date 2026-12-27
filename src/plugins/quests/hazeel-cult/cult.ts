@@ -124,7 +124,13 @@ export const talkToCultist = async (action: NpcInteractionAction): Promise<void>
 };
 
 const HAZEEL_RISES = 801;
-const COFFIN = new Position(2607, 9669, 0);
+/**
+ * In his coffin, which lies on 2606 to 2608,9668, and out in front of it. The movement carries him nearly a tile the way he looks and sets him
+ * down there, by the 435's own frames: facing north he comes out over the edge. Lost City has him on the second at once, "to be confirmed",
+ * whence he would climb in. UNVERIFIED (CQ-118): the tick in which he is out.
+ */
+const IN_COFFIN = new Position(2607, 9668, 0);
+const BEFORE_COFFIN = new Position(2607, 9669, 0);
 const STAYS_AT_MOST = 100;
 const SMOKE = { id: 86, height: 124 };
 
@@ -151,7 +157,7 @@ const ritual = (player: Player): DialogueTree => [
         `Dintenta! Sententa! Retenta! Q'exjta! Ia! Sottottott! Ia! Dysmenta junque fammatio svelken! Sottey! Sentey! SOLOMENT!`,
     ],
     // Nobody may be in front of the coffin when he comes out of it
-    execute(() => void makesRoomAt(COFFIN, player)),
+    execute(() => void makesRoomAt(BEFORE_COFFIN, player)),
     text => `As Alomone finishes reading the scroll you hear a shrill scream emanate from Hazeel's coffin.`,
 ];
 const rebirth: DialogueTree = [
@@ -208,15 +214,34 @@ const goesInTime = async (hazeel: Npc): Promise<void> => {
     }
 };
 
+/** Three ticks over the edge, on the floor before it with the next, and three more until he speaks. */
+const climbsOut = async (player: Player, hazeel: Npc): Promise<boolean> => {
+    hazeel.playAnimation(HAZEEL_RISES);
+    if (!(await waitsThere(player, 1))) {
+        return false;
+    }
+    void makesRoomAt(BEFORE_COFFIN, player);
+    if (!(await waitsThere(player, 0))) {
+        return false;
+    }
+    await makesRoomAt(BEFORE_COFFIN, player);
+    if (!hazeel.exists) {
+        return false;
+    }
+    hazeel.stopAnimation();
+    hazeel.teleport(BEFORE_COFFIN.copy());
+    return waitsThere(player, 2);
+};
+
 /** Lord Hazeel out of his coffin. Once he has risen the quest is done, however the talk with him ends; whoever leaves is paid all the same. */
 const hazeelRises = async (player: Player): Promise<void> => {
     // Whoever has come there since
-    await makesRoomAt(COFFIN, player);
+    await makesRoomAt(BEFORE_COFFIN, player);
     if (!player.inWorld) {
         // Gone before he came: the scroll is still theirs
         return;
     }
-    const hazeel = await activeWorld.spawnNpc(HAZEEL, COFFIN.copy(), 'SOUTH', 0, player.instance, { respawn: false });
+    const hazeel = await activeWorld.spawnNpc(HAZEEL, IN_COFFIN.copy(), 'NORTH', 0, player.instance, { respawn: false });
     const isOver = evenIfTheyLeave(player, () => {
         if (hazeel.exists) {
             hazeel.despawn();
@@ -226,9 +251,8 @@ const hazeelRises = async (player: Player): Promise<void> => {
         }
     });
     void goesInTime(hazeel);
-    hazeel.playAnimation(HAZEEL_RISES);
     try {
-        if (await waitsThere(player, 5)) {
+        if (await climbsOut(player, hazeel)) {
             await dialogue([player, { npc: hazeel, key: 'hazeel' }], rebirth);
         }
         if (await waitsThere(player, 2)) {

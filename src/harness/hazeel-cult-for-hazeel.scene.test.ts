@@ -142,11 +142,33 @@ describe('Hazeel Cult, for Hazeel', () => {
             alomone.teleport(new Position(2607, 9669, 0));
             alomone.haltRandomMovement();
             await walker.step();
+            // In the coffin first, and before it three ticks later: from where he is set, and from where the movement leaves him
+            const ways: { tick: number; at: number[] }[] = [];
+            const spawns = scene.world.spawnNpc.bind(scene.world);
+            scene.world.spawnNpc = async (...args) => {
+                const npc = await spawns(...args);
+                if (npc.key === HAZEEL) {
+                    const note = ({ x, y }: { x: number; y: number }) => ways.push({ tick: scene.world.currentTick, at: [x, y] });
+                    note(npc.position);
+                    const teleports = npc.teleport.bind(npc);
+                    npc.teleport = to => {
+                        teleports(to);
+                        note(to);
+                    };
+                }
+                return npc;
+            };
             const ritual = await walker.talk('Alomone');
             expect(said(ritual)).toContain('Yep. Got it right here.');
+            for (let tick = 0; tick < 6 && ways.length < 2; tick++) {
+                await walker.step();
+            }
+            expect(ways.map(({ at }) => at)).toEqual([
+                [2607, 9668],
+                [2607, 9669],
+            ]);
+            expect(ways[1].tick - ways[0].tick).toBe(3);
             const [hazeel] = scene.world.findNpcsByKey(HAZEEL);
-            const { x, y } = hazeel.position;
-            expect([x, y]).toEqual([2607, 9669]);
             const onHisTile = () => [
                 ...scene.world
                     .findNearbyNpcs(hazeel.position, 1)
