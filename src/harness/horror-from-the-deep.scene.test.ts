@@ -94,6 +94,10 @@ describe('Horror from the Deep', () => {
             expect(walker.at.level).toBe(0);
             expect(self().skills.agility.exp - before).toBeCloseTo(0.5);
             await walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2596, y: 3608 } });
+            expect(walker.count('rs:plank')).toBe(1);
+            // Neither half is within reach of the other's bank: back over it for the second
+            await walker.use('Broken bridge', 'Cross', { near: { x: 2596, y: 3608 } });
+            expect(walker.at.x).toBeGreaterThanOrEqual(2598);
             expect(await hears(walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2598, y: 3608 } }))).toContain(
                 'You need 30 steel nails',
             );
@@ -141,7 +145,8 @@ describe('Horror from the Deep', () => {
 
             give('rs:swamp_tar');
             give('rs:molten_glass');
-            await put(2444, 4601, 2);
+            // At the head of the stairs, beside the mechanism
+            await put(2441, 4601, 2);
             const light = { near: { x: 2443, y: 4599 } };
             expect(await hears(walker.useOn('rs:tinderbox', 'Lighting mechanism', 'object', light))).toContain('not seem to be flammable');
             await walker.useOn('rs:swamp_tar', 'Lighting mechanism', 'object', light);
