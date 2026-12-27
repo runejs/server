@@ -178,10 +178,15 @@ describe('Observatory Quest', () => {
             for (let wait = 0; wait < 300 && !(await walker.seen('Goblin guard', 'npc')); wait++) {
                 await walker.step();
             }
+            // He goes for them as the box is shut, and may have fallen by the time all is quiet
+            let isAfterThem = false;
+            const watch = scene.world.tickComplete.subscribe(() => {
+                isAfterThem ||= scene.world.findNpcsByKey('rs:goblin_guard').some(npc => combatStateOf(npc).target === walker.me);
+            });
             expect(said(await walker.talk('Goblin guard'))).toContain('Begone foul human!');
             await walker.step(3);
-            expect(scene.world.findNpcsByKey('rs:goblin_guard').some(npc => combatStateOf(npc).target === walker.me)).toBe(true);
-            await walker.fight('Goblin guard');
+            watch.unsubscribe();
+            expect(isAfterThem).toBe(true);
         },
         PLAY,
     );
