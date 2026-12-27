@@ -18,6 +18,8 @@ describe('Sheep Herder', () => {
     const WITH_HALGRIVE = [2617, 3298] as const;
     const WITH_ORBON = [2614, 3305] as const;
     const OUTSIDE = [2593, 3361] as const;
+    /** The gate's own tiles, before its leaves: here stands whoever tries it from outside. */
+    const AT_GATE = 2594;
     const INSIDE = [2597, 3361] as const;
     const Moves = { prods: 799, feedsFurnace: 899, falls: 253 };
     const Sound = { cattleprod: 756, furnace: 2725 };
@@ -73,7 +75,7 @@ describe('Sheep Herder', () => {
             await walker.go(...OUTSIDE);
             const kept = said(await walker.use('Gate', 'Open'));
             expect(kept).toContain('You cannot enter without protective clothing.');
-            expect([walker.at.x, stage()]).toEqual([OUTSIDE[0], 0]);
+            expect([walker.at.x, stage()]).toEqual([AT_GATE, 0]);
 
             await walker.go(...WITH_HALGRIVE, 2);
             const asked = said(await walker.talk('Councillor Halgrive', ["What's wrong?", 'I can do that for you.']));
@@ -100,7 +102,7 @@ describe('Sheep Herder', () => {
 
             await walker.go(...OUTSIDE);
             expect(said(await walker.use('Gate', 'Open'))).toContain("I'm not going in without decent protective clothing.");
-            expect(walker.at.x).toBe(OUTSIDE[0]);
+            expect(walker.at.x).toBe(AT_GATE);
             await walker.item('rs:plague_jacket', 'Wear');
             await walker.item('rs:plague_trousers', 'Wear');
             await walker.step(2);
