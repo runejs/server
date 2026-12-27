@@ -137,8 +137,8 @@ describe('Sheep Herder', () => {
         'drives %s to the gate, a tile a prod, feeds it in the pen and burns its bones (3, 4, 10 to 13)',
         async (name, flock, kind) => {
             journal.splice(0);
-            const { sheep, from, prods } = await drivesOneOf(walker, player, time, those(flock), isBeforeGate);
-            expect(prods).toBeGreaterThanOrEqual(Math.abs(from.x - 2593) + Math.abs(from.y - 3361) - 12);
+            const { sheep, from, driven } = await drivesOneOf(walker, player, time, those(flock), isBeforeGate);
+            expect(driven).toBeGreaterThanOrEqual(Math.abs(from.x - 2593) + Math.abs(from.y - 3361) - 12);
             expect(ticksOf(journal, 'gesture', Moves.prods).length).toBeGreaterThan(0);
             expect(ticksOf(journal, 'sound', Sound.cattleprod)).toEqual(ticksOf(journal, 'gesture', Moves.prods));
 
