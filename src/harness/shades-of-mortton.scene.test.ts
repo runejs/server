@@ -305,11 +305,12 @@ describe("Shades of Mort'ton", () => {
     it(
         'hears of the lair from Razmire, cured for good, and ends with Ulsquire',
         async () => {
-            await walker.go(3488, 3292, 1);
+            // In to him: he keeps to his house, and its door may have been shut
+            await walker.go(3488, 3295);
             const razmire = said(await walker.useOn('rs:serum_208_3', RAZMIRE, 'npc', { choices: ['Ok, thanks.'] }));
             expect(razmire).toMatch(/Razmire gives you \d+ gold coins\./);
             expect(razmire).toContain('The entrance to the Shade Lair is due North of my shop.');
-            await walker.go(3496, 3289, 1);
+            await walker.go(3496, 3290);
             const [crafting, herblore] = [experience('crafting'), experience('herblore')];
             journal.splice(0);
             const ulsquire = said(await walker.useOn('rs:serum_208_2', ULSQUIRE, 'npc'));
