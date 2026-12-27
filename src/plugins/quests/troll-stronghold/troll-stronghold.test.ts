@@ -49,6 +49,7 @@ describe('Troll Stronghold', () => {
             { varbit: 0, value: 0 },
             { varbit: 1, value: 1 },
             { varbit: 2, value: 1 },
+            { varbit: 3, value: 0 },
             { varbit: 4, value: 0 },
         ]);
     });
