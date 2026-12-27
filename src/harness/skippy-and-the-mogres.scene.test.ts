@@ -97,7 +97,7 @@ describe('Skippy and the Mogres', () => {
     /** Through the lines until he drinks, stopping in the very tick his box comes: it is up for four. */
     const untilHeDrinks = async () => {
         const isUp = async () => (await box()).some(({ text }) => text.includes('Skippy drinks the tea'));
-        for (let n = 0; n < 20 && !(await isUp()); n++) {
+        for (let n = 0; n < MOST_TICKS && !(await isUp()); n++) {
             await readOn(await standing());
         }
         expect(await isUp()).toBe(true);
@@ -236,6 +236,7 @@ describe('Skippy and the Mogres', () => {
             await press(ref);
             await until('What?');
             await press((await until(CONTINUE)).ref);
+            await waitsFor(() => stageOf(walker.me) === Stage.damp);
             await walker.step();
             expect(await state()).toBe(1);
             const [{ tick: drenched, graphic }] = splashes.filter(each => (each.graphic as { id: number }).id === 456);
