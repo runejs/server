@@ -119,6 +119,12 @@ const greeting = (choices: Record<string, DialogueTree>): DialogueTree => [
 export const VOID_KNIGHT_TALK = greeting({ [`Who are you?`]: WHO_IS_THE_KNIGHT, [`What is this place?`]: place(false) });
 export const OUTPOST_SQUIRE_TALK = greeting({ [`Who are you?`]: WHO_IS_THE_SQUIRE, [`What is this place?`]: place(true) });
 
+/** The wiki's Transcript:Squire (Void Knights general store), the archery store's and the magic store's, which are alike. */
+export const SHOP_SQUIRE_TALK = (shop: DialogueTree): DialogueTree => [
+    keeper => [face, `Hi, how can I help you?`],
+    options => [`What do you have for sale?`, shop, `I'm fine thanks.`, ends(`I'm fine thanks.`)],
+];
+
 /** A squire with something of their own to be asked about. */
 export const voidKnightsSquireTalk = (choices: Record<string, DialogueTree>): DialogueTree =>
     greeting({ [`Who are you?`]: WHO_IS_THE_SQUIRE, ...choices });
