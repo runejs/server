@@ -48,10 +48,16 @@ describe('obstacles, to the tick', () => {
         await scene.destroy();
     });
 
-    it("runs up to Varrock's fence three ticks after stepping back, and jumps the tick after", async () => {
-        // OSRS 349 t1617 to t1621
-        const seen = await course([3240, 3336], [9300, [3240, 3335], 'Jump-over'], 1995);
-        saw(seen, '-4 step 3240,3337', '-3 step 3240,3338', '0 sound 2464', '1 gesture 1603');
+    it.each<[string, [number, number], number, [number, number], string, string]>([
+        // OSRS 349 t1617 to t1621, 349 t1934 to t1938, 3063 t56 to t62, 1846 t5895 to t5900
+        ["Varrock's fence southwards", [3240, 3337], 9300, [3240, 3335], '3240,3338', '3240,3334'],
+        ["Varrock's fence northwards", [3240, 3332], 9300, [3240, 3335], '3240,3331', '3240,3335'],
+        ["Burgh de Rott's fence westwards", [3475, 3221], 12776, [3474, 3221], '3477,3221', '3473,3221'],
+        ["Burgh de Rott's fence eastwards", [3472, 3221], 12776, [3474, 3221], '3471,3221', '3475,3221'],
+    ])('runs up to %s three ticks after stepping back, and jumps the tick after', async (_, from, id, at, runsFrom, lands) => {
+        const seen = await course(from, [id, at, 'Jump-over'], 1995);
+        saw(seen, `-3 step ${runsFrom}`, '0 sound 2464', '1 gesture 1603');
+        expect(user.where()).toBe(`${lands},0`);
     });
 
     it("leaps Taverley's strange floor with its line and its XP as it lands, or springs its trap and is hurt the tick after", async () => {

@@ -23,6 +23,7 @@ import {
     walkOverTo,
 } from './obstacles';
 import {
+    type Leap,
     Seq,
     ShortcutSound,
     type Slip,
@@ -49,28 +50,40 @@ import {
  * other mirrors it. The unrecorded ones are in shortcuts-2005-wiki.plugin.ts.
  */
 
-/** A straight wall's object type. */
-const WALL = 0;
+/** A fence run up to and jumped, from either side: from the one the player is nearer to taking off at, from the first where he stands between. */
+interface Fence {
+    level: number;
+    leaps: [Leap, Leap];
+}
 
-/** Edges a wall closes, by its orientation (west, north, east, south). */
-const EDGES: [number, number][] = [
-    [-1, 0],
-    [0, 1],
-    [1, 0],
-    [0, -1],
-];
+const ground = (x: number, y: number): Position => new Position(x, y, 0);
 
-/**
- * Which way a jump goes: over a fence (a wall on one edge of its tile), out across that edge from the fence's tile or in
- * across it from the other side; over anything else, on from where the player stands.
- */
-const jumpWay = (player: Player, object: { type: number; orientation: number }, position: Position): [number, number] => {
-    if (object.type !== WALL) {
-        return towards(player.position, position);
-    }
-    const [ex, ey] = EDGES[object.orientation & 3];
-    return player.position.equals(position) ? [ex, ey] : [-ex, -ey];
+/** Varrock's south fence (3240,3335), as OSRS records it southwards (349 t1616, 1757 t8270) and northwards (349 t1937). */
+const VARROCK_FENCE: Fence = {
+    level: 13,
+    leaps: [
+        { runsFrom: ground(3240, 3338), takesOffAt: ground(3240, 3336), lands: ground(3240, 3334) },
+        { runsFrom: ground(3240, 3331), takesOffAt: ground(3240, 3333), lands: ground(3240, 3335) },
+    ],
 };
+/** Burgh de Rott's (3474,3221), westwards (seven times in 3062 and 3063) and eastwards (1846 t5899). */
+const BURGH_FENCE: Fence = {
+    level: 25,
+    leaps: [
+        { runsFrom: ground(3477, 3221), takesOffAt: ground(3475, 3221), lands: ground(3473, 3221) },
+        { runsFrom: ground(3471, 3221), takesOffAt: ground(3473, 3221), lands: ground(3475, 3221) },
+    ],
+};
+
+const jumpFence =
+    ({ level, leaps: [one, other] }: Fence) =>
+    ({ player }: ObjectInteractionAction) => {
+        if (!hasAgility(player, level)) {
+            return;
+        }
+        const from = ({ takesOffAt }: Leap): number => player.position.distanceBetween(takesOffAt);
+        return onObstacle(player, () => runAndLeap(player, from(one) <= from(other) ? one : other));
+    };
 
 /**
  * A strange floor's trap: how often it catches a jumper, and what it costs. Caught is seen once (OSRS 1862 t14754, the Fremennik one): the
@@ -82,6 +95,8 @@ interface Trap {
     hurts: [number, number];
 }
 
+/** 81 in 2006 (Jagex's Knowledge Base, Oct 2006; OSRS lowered it in 2024). */
+const FREMENNIK_FLOOR = { level: 81, xp: 5 };
 /** The Fremennik floor's, by the OSRS wiki's chart (research NS-52). */
 // UNVERIFIED (CW-56): that it hurts from 0 to 6 is 2009scape's; the one recorded hurts 6, and the OSRS wiki says no more than "a few points
 // of damage". More recordings of one caught would settle it.
@@ -99,22 +114,20 @@ const springs = (player: Player, floor: LandscapeObject): void => {
     player.playSound(SPIKES_UP.sound);
 };
 
-/** A fence, or the Fremennik dungeon's strange floor with its trap: run up to and jumped over. */
-const jumpTwo =
-    (needed: number, xp: number, trap?: Trap) =>
-    ({ player, object, position }: ObjectInteractionAction) => {
-        if (!hasAgility(player, needed)) {
-            return;
+/** The Fremennik dungeon's strange floor (81), leapt from beside it, and its trap. */
+const fremennikFloor = ({ player, object, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, FREMENNIK_FLOOR.level)) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        const caught = !keepsFooting(player, FREMENNIK_TRAP.low, FREMENNIK_TRAP.high);
+        await jumpOver(player, towards(player.position, position), () => caught && springs(player, object));
+        if (caught) {
+            hurt(player, FREMENNIK_TRAP.hurts);
         }
-        return onObstacle(player, async () => {
-            const caughtIn = trap && !keepsFooting(player, trap.low, trap.high) ? trap : undefined;
-            await jumpOver(player, jumpWay(player, object, position), () => caughtIn && springs(player, object));
-            if (caughtIn) {
-                hurt(player, caughtIn.hurts);
-            }
-            player.skills.addExp('agility', xp);
-        });
-    };
+        player.skills.addExp('agility', FREMENNIK_FLOOR.xp);
+    });
+};
 
 /**
  * Taverley Dungeon's strange floor (80, Jagex's Knowledge Base of Oct 2006), as OSRS records it westwards (358 t1388, 1702 t910, 3250 t2707):
@@ -687,10 +700,9 @@ const hook = (objectIds: string[], options: string, handler: (action: ObjectInte
 export default {
     pluginId: 'rs:agility_shortcuts_2005',
     hooks: [
-        hook(['rs:object/9300'], 'jump-over', jumpTwo(13, 0)),
-        hook(['rs:object/12776'], 'jump-over', jumpTwo(25, 0)),
-        // 81 in 2006 (Jagex's Knowledge Base, Oct 2006; OSRS lowered it in 2024)
-        hook(['rs:object/9326'], 'jump-over', jumpTwo(81, 5, FREMENNIK_TRAP)),
+        hook(['rs:object/9300'], 'jump-over', jumpFence(VARROCK_FENCE)),
+        hook(['rs:object/12776'], 'jump-over', jumpFence(BURGH_FENCE)),
+        hook(['rs:object/9326'], 'jump-over', fremennikFloor),
         hook(['rs:object/9294'], 'jump-over', taverleyFloor, false),
         hook(['rs:object/9295'], 'squeeze-through', pipe(51)),
         hook(['rs:object/9293'], 'squeeze-through', pipe(70)),
