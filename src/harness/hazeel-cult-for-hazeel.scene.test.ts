@@ -1,4 +1,5 @@
-import { CHEST_KEY, COINS, HAZEEL, MARK, POISON, SCROLL, Stage, isDone, stageOf } from '@plugins/quests/hazeel-cult/stages';
+import { Position } from '@engine/world/position';
+import { ALOMONE, CHEST_KEY, COINS, HAZEEL, MARK, POISON, SCROLL, Stage, isDone, stageOf } from '@plugins/quests/hazeel-cult/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
@@ -136,14 +137,27 @@ describe('Hazeel Cult, for Hazeel', () => {
             await walker.go(2607, 9672, 1);
             const { thieving } = walker.me.skills;
             const before = thieving.exp;
+            // Where nobody could see Hazeel for him: of two on one tile the client draws one
+            const alomone = scene.world.findNpcsByKey(ALOMONE)[0];
+            alomone.teleport(new Position(2607, 9669, 0));
+            await walker.step();
             const ritual = await walker.talk('Alomone');
             expect(said(ritual)).toContain('Yep. Got it right here.');
             const [hazeel] = scene.world.findNpcsByKey(HAZEEL);
             const { x, y } = hazeel.position;
             expect([x, y]).toEqual([2607, 9669]);
+            const onHisTile = () => [
+                ...scene.world
+                    .findNearbyNpcs(hazeel.position, 1)
+                    .filter(npc => npc !== hazeel)
+                    .map(({ key }) => key),
+                ...(walker.me.position.equals(hazeel.position) ? ['the player'] : []),
+            ];
+            expect(onHisTile()).toEqual([]);
             const words = [...ritual];
             for (let tick = 0; tick < 200 && !isDone(walker.me); tick++) {
                 words.push(...(await walker.outcome([], 1)));
+                expect(onHisTile()).toEqual([]);
             }
             // Once, in the film's words
             expect(words.filter(line => line.includes('As Alomone finishes'))).toEqual([

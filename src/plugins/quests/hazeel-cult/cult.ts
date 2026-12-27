@@ -10,6 +10,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
+import { makesRoomAt } from '@plugins/quests/makes-room';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { ARMOUR, COMPLETE, HAZEEL, SCROLL, Stage, goesFrom, isForHazeel, owns, stageOf } from './stages';
@@ -127,7 +128,7 @@ const COFFIN = new Position(2607, 9669, 0);
 const STAYS_AT_MOST = 100;
 const SMOKE = { id: 86, height: 124 };
 
-const ritual: DialogueTree = [
+const ritual = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Yep. Got it right here.`],
     alomone => [Mood.happy, `FINALLY! Quickly, give it to me and I will begin the ritual!`],
     text => `You hand Alomone the scroll of Hazeel.`,
@@ -149,6 +150,8 @@ const ritual: DialogueTree = [
         Mood.neutral,
         `Dintenta! Sententa! Retenta! Q'exjta! Ia! Sottottott! Ia! Dysmenta junque fammatio svelken! Sottey! Sentey! SOLOMENT!`,
     ],
+    // Nobody may be in front of the coffin when he comes out of it
+    execute(() => void makesRoomAt(COFFIN, player)),
     text => `As Alomone finishes reading the scroll you hear a shrill scream emanate from Hazeel's coffin.`,
 ];
 const rebirth: DialogueTree = [
@@ -207,6 +210,8 @@ const goesInTime = async (hazeel: Npc): Promise<void> => {
 
 /** Lord Hazeel out of his coffin. Once he has risen the quest is done, however the talk with him ends; whoever leaves is paid all the same. */
 const hazeelRises = async (player: Player): Promise<void> => {
+    // Whoever has come there since
+    await makesRoomAt(COFFIN, player);
     const hazeel = await activeWorld.spawnNpc(HAZEEL, COFFIN.copy(), 'SOUTH', 0, player.instance, { respawn: false });
     const isOver = evenIfTheyLeave(player, () => {
         if (hazeel.exists) {
@@ -307,7 +312,7 @@ const alomoneSays =
                         : [
                               alomone => [Mood.quiz, `Have you brought me the scroll of restoration to complete the ritual?`],
                               ...(player.inventory.has(SCROLL)
-                                  ? ritual
+                                  ? ritual(player)
                                   : [
                                         player => [Mood.sad, `Nope, sorry.`],
                                         alomone => [
