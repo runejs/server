@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
+import { fremennikName } from '@plugins/quests/the-fremennik-trials/stages';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { JARVALD_ON_THE_ISLAND, Traveller, placeJarvald } from './util/waterbirth';
@@ -143,5 +144,30 @@ describe("Jarvald's boat", () => {
         const [x, y] = player.at;
         await player.walk([x - 1, y]);
         expect((await player.client.look(0)).interfaces.tabs.filter(widget => widget > 0).length).toBeGreaterThan(10);
+    });
+
+    it('greets one of the tribe by name, tells of the island and of what they found, and takes them for nothing', async () => {
+        player.me.teleport(new Position(2621, 3680, 0));
+        await time.advance(3);
+        player.me.setQuestProgress('rs:the_fremennik_trials', 'complete');
+        player.me.giveItem('rs:circular_hide');
+        const name = fremennikName(player.me);
+        await player.speakTo('Jarvald', 'Talk-to');
+        expect(await player.choose('The animal parts you have collected')).toContain(`Greetings, ${name}!`);
+        const shown = await player.hearOut();
+        expect(shown).toContain('You show Jarvald the hide...');
+        expect(shown).toContain('Sigli might be able to make you some sturdy headgear with that!');
+        await player.speakTo('Jarvald', 'Talk-to');
+        const said = await player.choose('What Jarvald is doing.', 'Waterbirth Island?', 'Nice hat!', 'Can I come?', 'YES');
+        expect(said).toContain('dagger-mouth queen has nested');
+        expect(said).toContain(`Of course, ${name}!`);
+        await cross(2543, 3760);
+        expect(coins()).toBe(0);
+        expect(await player.hearOut()).not.toContain(WARNED);
+        player.me.teleport(new Position(JARVALD_ON_THE_ISLAND.x - 1, JARVALD_ON_THE_ISLAND.y, 0));
+        await time.advance(3);
+        await player.speakTo('Jarvald', 'Talk-to');
+        expect(await player.choose('I want to stay here.')).toContain(`Ah, ${name}! Such glorious battle`);
+        await player.hearOut();
     });
 });

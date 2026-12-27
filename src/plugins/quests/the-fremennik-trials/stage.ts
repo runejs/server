@@ -201,6 +201,7 @@ const HECKLES = [
     'The screams of my dying comrades sound better!',
     'My grandmother could do better, and she is dead!',
     'I do such feats before breakfast!',
+    'would torture us so, outerlander?',
     'Is your singing some kind of outerlander weapon?',
 ];
 const HECKLES_ONE_IN = 20;

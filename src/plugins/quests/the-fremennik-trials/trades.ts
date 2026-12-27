@@ -944,6 +944,17 @@ const withTrader = (player: Player, who: string): DialogueTree => {
 };
 
 const withSailor = (player: Player): DialogueTree => {
+    if (player.inventory.has(FLOWER)) {
+        // Both games' of today; in no script of the time
+        return [
+            player => [Mood.quiz, `So tell me... who is this woman that you are trying to impress anyway?`],
+            keeper => [
+                Mood.neutral,
+                `It's Thora, the longhall barkeep. Please don't tell her though. She's not like the rest of the Fremennik girls, she has a secret desire to see the world.`,
+            ],
+            keeper => [Mood.happy, `Being a sailor, I can really relate to that.`],
+        ];
+    }
     if (player.inventory.has(BALLAD)) {
         return [
             player => [

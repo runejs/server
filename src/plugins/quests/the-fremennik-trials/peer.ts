@@ -35,7 +35,17 @@ const offersSpell = (): DialogueTree => [
     ],
 ];
 
-export const ofTheHouse = (): DialogueTree => [
+const carriesNothing = ({ inventory, equipment }: Player): boolean => ![...inventory.items, ...equipment.items].some(item => item);
+
+/** Of the house once more, to who has taken the test on: the way in to one with nothing about them, or the bank's spell. */
+const ofTheHouse = (player: Player): DialogueTree =>
+    carriesNothing(player)
+        ? [
+              player => [Mood.quiz, `So I just have to enter by one door of your house, and leave by the other?`],
+              peer => [Mood.neutral, `That is correct outerlander. Be warned it is not as easy as it may at first sound...`],
+          ]
+        : ofThePack();
+export const ofThePack = (): DialogueTree => [
     player => [Mood.quiz, `So I can bring nothing with me when I enter your house?`],
     peer => [
         Mood.neutral,

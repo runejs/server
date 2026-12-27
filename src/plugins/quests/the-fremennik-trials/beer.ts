@@ -263,6 +263,6 @@ export const putsInPipe: objectInteractionActionHandler = async ({ player }) => 
     }
     player.playAnimation(REACHES_DOWN);
     if (await waitsThere(player, 0)) {
-        await inThePipe(player, 'You put the lit strange object in the pipe.');
+        await inThePipe(player, 'You put the lit strange object into the pipe.');
     }
 };

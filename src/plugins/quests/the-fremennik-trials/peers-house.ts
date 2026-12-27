@@ -18,7 +18,7 @@ import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { climb } from '@plugins/skills/agility/obstacles';
-import { PEER, ofTheHouse } from './peer';
+import { PEER, ofThePack } from './peer';
 import { isFremennik, isUnderWay, stateOf, trialOf, update, wins } from './stages';
 import { bothAs } from './trades';
 
@@ -120,7 +120,7 @@ export const RIDDLES: [answer: string, letters: string, whole: string][] = [
     ],
     [
         'LIFE',
-        "My first is in the well, but not at sea.\nMy second in 'I', but not in 'me'.\nMy third in flies, but insects not found.\nMy last is in earth, but not in the ground.",
+        "My first is in the well, but not at sea.\nMy second in 'I', but not in 'me'.\nMy third is in flies, but insects not found.\nMy last is in earth, but not in the ground.",
         'My whole when stolen from you causes you death.\nWhat am I?',
     ],
     [
@@ -130,7 +130,7 @@ export const RIDDLES: [answer: string, letters: string, whole: string][] = [
     ],
     [
         'TIME',
-        'My first is in water, and also in tea.\nMy second is in fish, but not in the sea.\nMy third is in mountains, but not underground.\nMy last is in strike, but not like in pound.',
+        'My first is in water, and also in tea.\nMy second in fish, but not in the sea.\nMy third in mountains, but not underground.\nMy last is in strike, but not in pound.',
         'My whole crushes mountains, drains rivers, and destroys civilisations.\nAll that live fear my passing.\nWhat am I?',
     ],
     [
@@ -230,7 +230,7 @@ const throughFirstDoor: objectInteractionActionHandler = async ({ player, object
     } else if (!stateOf(player).house?.isSolved) {
         await meetsLock(player);
     } else if ([...player.inventory.items, ...player.equipment.items].some(item => item)) {
-        await peerSays(player, ofTheHouse());
+        await peerSays(player, ofThePack());
     } else {
         await walkThroughDoor(player, object, LEAF, true);
     }

@@ -1,4 +1,3 @@
-import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { tabIndex } from '@engine/interface/interface-state';
@@ -9,6 +8,8 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
+import { ASKS_HUNTER, NOT_OF_THE_COUNCIL, greetsHunter, greetsTribe } from '@plugins/quests/the-fremennik-trials/jarvald';
+import { fremennikName, isFremennik, isUnderWay } from '@plugins/quests/the-fremennik-trials/stages';
 import { coinsHeld, payCoins } from './fare';
 import { type Voyage, setSail } from './ship';
 
@@ -18,10 +19,9 @@ import { type Voyage, setSail } from './ship';
  * His talk is the OSRS wiki's Transcript:Jarvald; the fare, the box on arriving and what he says then are on a film of 30 December
  * 2006 too (YouTube, zitGNbm3N84). The crossing is OSRS's, recorded (capture 86): its own screen, the short jingle, seven ticks.
  *
- * What he says to a Fremennik, by the name they were given, comes with that quest.
+ * What he says to a Fremennik, by the name they were given, is with that quest (jarvald.ts).
  */
 const FARE = 1000;
-const FREMENNIK_TRIALS = 'rs:the_fremennik_trials';
 
 const JARVALD_AT_RELLEKKA = ['rs:jarvald', 'rs:jarvald:2437'];
 const JARVALD_ON_THE_ISLAND = 'rs:jarvald:2438';
@@ -54,15 +54,13 @@ const TO_RELLEKKA: Voyage = {
     destination: new Position(2620, 3685, 0),
 };
 
-const isFremennik = (player: Player): boolean => questStageReached(questProgressOf(player, FREMENNIK_TRIALS), 'complete');
-
 const say = (player: Player, npc: Npc | string, tree: DialogueTree): Promise<boolean> => dialogue([player, { npc, key: 'jarvald' }], tree);
 
 /** He asks whether they are ready to leave, and sails them if they are: all there is to his Travel option. */
 const offerPassage: npcInteractionActionHandler = async ({ player, npc }) => {
     const free = isFremennik(player);
     const question = free
-        ? 'Your presence is more than welcome on this cull! You wish to leave now?'
+        ? `Of course, ${fremennikName(player)}! Your presence is more than welcome on this cull! You wish to leave now?`
         : 'So do you have the 1,000 coins for my service, and are you ready to leave now?';
     let going = false;
     await say(player, npc, [
@@ -110,6 +108,12 @@ const TOPICS: [option: string, topic: Topic][] = [
 
 const talkAtRellekka: npcInteractionActionHandler = async action => {
     const { player, npc } = action;
+    if (isFremennik(player)) {
+        if (await greetsTribe(player, npc)) {
+            await offerPassage(action);
+        }
+        return;
+    }
     /** Shows a menu after some lines, and gives what was chosen: nothing if they left it. */
     const ask = async (before: DialogueTree, topics: typeof TOPICS): Promise<Topic | undefined> => {
         let chosen: Topic | undefined;
@@ -119,7 +123,14 @@ const talkAtRellekka: npcInteractionActionHandler = async action => {
 
     let doing = false;
     await say(player, npc, [
-        jarvald => [Mood.neutral, 'What do you want from me outerlander? It is our policy not to associate with those not of our tribe.'],
+        ...(isUnderWay(player)
+            ? NOT_OF_THE_COUNCIL
+            : [
+                  jarvald => [
+                      Mood.neutral,
+                      'What do you want from me outerlander? It is our policy not to associate with those not of our tribe.',
+                  ],
+              ]),
         options =>
             titled('What would you like to ask about?', [
                 'Where is your chieftain?',
@@ -216,8 +227,13 @@ const backToRellekka =
     async ({ player, npc }) => {
         let going = false;
         await say(player, npc, [
-            ...greeting.map(line => jarvald => [Mood.neutral, line]),
-            jarvald => [Mood.quiz, 'Have you had your fill of the hunt and wish to return, or are you still feeling the joy of the cull?'],
+            ...(isFremennik(player) && greeting.length ? greetsHunter(player) : greeting).map(line => jarvald => [Mood.neutral, line]),
+            jarvald => [
+                Mood.quiz,
+                isFremennik(player)
+                    ? ASKS_HUNTER
+                    : 'Have you had your fill of the hunt and wish to return, or are you still feeling the joy of the cull?',
+            ],
             options => [
                 'I wish to return to Rellekka.',
                 [

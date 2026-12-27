@@ -73,6 +73,14 @@ const takesPart = (player: Player): DialogueTree => [
                 Mood.neutral,
                 `It stalks the coastlines, invisible to all. It brings us bad fortunes, and curses our journeys across the seas. It is also unkillable by normal means.`,
             ],
+            player => [
+                Mood.confused,
+                `...Let me get this straight; You want me to hunt an unkillable, invincible, and invisible enemy? How am I supposed to do that?`,
+            ],
+            sigli => [
+                Mood.neutral,
+                `Well outerlander, should you accept my challenge I will show you a special hunter's trick that will help you. Do you accept the challenge?`,
+            ],
             options => [
                 `Yes`,
                 [
