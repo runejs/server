@@ -272,6 +272,9 @@
         "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
         "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"]
     },
+    "the Khazard stronghold: over the wall that the ballista breaks in Tree Gnome Village": {
+        "39_50 the Khazard stronghold": ["rs:khazard_commander"]
+    },
     "the shipyard on Karamja: by a charter ship, or by the password at its gate in the middle of The Grand Tree": {
         "46_47 the shipyard": ["rs:foreman","rs:g_l_o_caranock","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
     },
@@ -287,9 +290,6 @@
     "quest: The Tourist Trap": {
         "51_47 Desert Mining Camp": ["object 2670","object 18991","object 18992","object 18993","object 18994","object 18995","object 18996","object 18997","object 18998","object 18999","object 19000","object 19001","object 19002","rs:rowdy_guard"],
         "51_147 the mining camp's mine": ["object 18952","object 18953","object 18954","object 19012","object 19013","object 19014","object 19018","object 19019","object 19020","object 19024","object 19025","object 19026","rs:rowdy_guard","rs:rowdy_slave"]
-    },
-    "quest: Tree Gnome Village": {
-        "39_50 the Khazard stronghold": ["rs:khazard_commander"]
     },
     "quest: Troll Romance": {
         "43_60 Trollweiss": ["rs:brambickle","rs:ice_wolf","rs:ice_wolf:1559"],

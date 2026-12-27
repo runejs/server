@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
-import { makesRoomAt } from '@plugins/quests/makes-room';
+import { makesRoomFor } from '@plugins/quests/makes-room';
 import { Mood } from '@plugins/quests/mesanim';
 import { onObstacle, pDelay } from '@plugins/skills/agility/obstacles';
 import { nearestTo } from './people';
@@ -40,7 +40,9 @@ const HAS_CRASHED: DialogueTree = [
 
 const fliesOff = async (player: Player): Promise<void> => {
     // He strolls about his wreck, and would speak from under whoever lands on him
-    await makesRoomAt(CRASHES_AT, player);
+    if (!(await makesRoomFor(player, CRASHES_AT))) {
+        return;
+    }
     const lands = evenIfTheyLeave(player, () => player.teleport(CRASHES_AT.copy()));
     lands();
     await onObstacle(player, () => pDelay(4));

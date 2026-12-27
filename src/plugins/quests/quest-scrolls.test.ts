@@ -38,6 +38,13 @@ const SCROLLS: { [questId: string]: string[] } = {
         '2,175 Thieving XP',
     ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
+    // Kept 30 March 2007
+    'rs:tree_gnome_village': [
+        'You have completed the Tree Gnome Village Quest!',
+        '2 Quest Points',
+        '11,450 Attack XP',
+        'Gnome Amulet of Protection',
+    ],
     // Kept 4 February 2007
     'rs:the_grand_tree': [
         'You have completed the Grand Tree Quest!',
@@ -149,6 +156,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:monks_friend': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
+    'rs:tree_gnome_village': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
@@ -218,6 +226,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
         'rs:the_restless_ghost',
+        // UNVERIFIED (CQ-120): nobody has heard it
+        'rs:tree_gnome_village',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',
         // UNVERIFIED (CQ-114): nobody has heard it
