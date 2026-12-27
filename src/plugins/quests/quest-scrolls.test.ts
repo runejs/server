@@ -51,6 +51,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:goblin_diplomacy': ['You have completed the Goblin Diplomacy Quest!', '5 Quest Points', '200 Crafting XP', 'A gold bar'],
     // Without the picture's last line, "Access to Tarn's lair", which is younger than our cache (14 March 2007)
     'rs:haunted_mine': ['You have completed the Haunted Mine Quest!', '2 Quest Points', '22,000 Strength XP'],
+    // Kept 10 February 2007
+    'rs:hazeel_cult': ['You have completed the Hazeel Cult Quest!', '1 Quest Point', '2000 Coins', '1500 Thieving XP'],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     // Kept 5 February 2007
     'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
@@ -58,6 +60,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
     // Not among those screenshots: ycZSArj7FPE (26 June 2013, 8:26)
     'rs:lost_city': ['You have completed the Lost City Of Zanaris Quest!', '3 Quest Points', 'Access to Zanaris'],
+    // Kept 28 February 2007
+    'rs:monks_friend': ["You have completed the Monk's Friend Quest!", '1 Quest Point', '8 Law Runes', '2000 Woodcutting XP'],
     // Kept 5 February 2007
     'rs:nature_spirit': [
         'You have completed the Nature Spirit Quest!',
@@ -93,6 +97,10 @@ const SCROLLS: { [questId: string]: string[] } = {
         '5000 Fishing XP',
         '5000 Cooking XP',
     ],
+    // Kept 11 November 2007, of whoever did it for Armadyl
+    'rs:temple_of_ikov': ['Temple of Ikov Quest completed for Armadyl!', '1 Quest Point', '10,500 Ranged XP', '8,000 Fletching XP'],
+    // Kept 10 February 2007
+    'rs:tribal_totem': ['You have completed the Tribal Totem Quest!', '1 Quest Point', '1775 Thieving XP', 'Swordfish'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
     'rs:waterfall_quest': [
         'You have completed the Waterfall Quest!',
@@ -118,8 +126,10 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:fight_arena': 260,
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
+    'rs:hazeel_cult': 260,
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
+    'rs:monks_friend': 260,
     'rs:the_golem': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
@@ -137,6 +147,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:tai_bwo_wannai_trio': 260,
+    'rs:temple_of_ikov': 260,
+    'rs:tribal_totem': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
     'rs:witchs_house': 180,
@@ -165,17 +177,25 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (GC-11): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',
+        // UNVERIFIED (CQ-118): nobody has heard it
+        'rs:hazeel_cult',
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',
+        // UNVERIFIED (CQ-115): nobody has heard it
+        'rs:monks_friend',
         // UNVERIFIED (CQ-113): nobody has heard it
         'rs:nature_spirit',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
+        // UNVERIFIED (CQ-117): nobody has heard it
+        'rs:temple_of_ikov',
         'rs:the_golem',
         'rs:the_restless_ghost',
+        // UNVERIFIED (CQ-116): nobody has heard it
+        'rs:tribal_totem',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],
@@ -229,7 +249,7 @@ describe('the quest scrolls', () => {
         // Where the player had a choice: as for one who has made none
         const nobody = { getQuest: () => ({ metadata: {} }) } as unknown as Player;
         const rewards = typeof rewardText === 'function' ? rewardText(nobody) : rewardText;
-        expect([questScrollTitle(quest), questScrollPoints(quest), ...rewards]).toEqual(lines);
+        expect([questScrollTitle(quest, nobody), questScrollPoints(quest), ...rewards]).toEqual(lines);
     });
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
