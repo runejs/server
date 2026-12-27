@@ -24,6 +24,10 @@ Players must be able to get there. `npm run ways:check` walks the map from where
 that answers, and fails on an NPC that does something, or a rock or altar that gives something, where nobody can come. Open the
 way in with it, or give the reason with `--add "quest: <its name>"` (`src/tools/ways/known-unreached.json`).
 
+A monster must do something, too. `npm run idle:check` sets every one that fights on a player, in the open and with railings between, and fails on
+one that stands there and neither attacks nor moves nor lets go; one that rightly does has its reason in
+`src/tools/idle-monsters/known-idle.json`.
+
 ```json
 {
     "presets": {
