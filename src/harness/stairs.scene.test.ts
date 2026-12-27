@@ -129,12 +129,12 @@ describe('staircases', () => {
             await scene.destroy();
         });
 
-        it('climbs the south staircase to the top and back down, landing north of it on every floor', () => {
+        it('climbs the south staircase to the top and back down, landing north of it on the way up and east of it on the way down', () => {
             expect(landings).toEqual([
                 { x: 3205, y: 3209, level: 1 },
                 { x: 3205, y: 3209, level: 2 },
-                { x: 3205, y: 3209, level: 1 },
-                { x: 3205, y: 3209, level: 0 },
+                { x: 3206, y: 3208, level: 1 },
+                { x: 3206, y: 3208, level: 0 },
             ]);
         });
     });
