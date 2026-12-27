@@ -266,5 +266,36 @@ describe('the combat loop', () => {
 
             expect(combatStateOf(attacker.actor).target).toBeNull();
         });
+
+        it('should leave a fight it is in as it is', async () => {
+            const other = createCombatActor('npc');
+            startCombat(attacker.actor, other.actor, strategy);
+            void attacker.actor.delayManager.applyDelay(5).catch(() => undefined);
+
+            startCombat(attacker.actor, target.actor, strategy);
+
+            expect(attacker.actor.interact).toHaveBeenCalledTimes(1);
+            expect(combatStateOf(attacker.actor).target).toBe(other.actor);
+        });
+    });
+
+    describe('a creature that wanders', () => {
+        it('should be halted as its fight begins', () => {
+            startCombat(target.actor, attacker.actor, strategy);
+
+            expect(target.actor.haltRandomMovement).toHaveBeenCalledTimes(1);
+        });
+
+        it('should go on wandering where its fight is refused: it would stand still for good', () => {
+            void target.actor.delayManager.applyDelay(5).catch(() => undefined);
+            startCombat(target.actor, attacker.actor, strategy);
+
+            combatStateOf(attacker.actor).dying = true;
+            const free = createCombatActor('npc');
+            startCombat(free.actor, attacker.actor, strategy);
+
+            expect(target.actor.haltRandomMovement).not.toHaveBeenCalled();
+            expect(free.actor.haltRandomMovement).not.toHaveBeenCalled();
+        });
     });
 });

@@ -249,3 +249,35 @@ it('strikes by hand from beside, or two tiles off with a halberd', () => {
         .map(({ key }) => key);
     expect(far).toEqual([]);
 });
+
+/** cap558: beside a player his fire is on himself, and burns, or is blocked as a blow, in the tick he breathes it; from afar it flies. */
+describe('a TzHaar-Mej', () => {
+    const FIRE = { breathed: 439, thrown: 440 };
+
+    it('breathes his fire at a player beside him, who blocks it and shows a nought where it misses', async () => {
+        for (const [lands, damage] of [
+            [true, 13],
+            [false, 0],
+        ] as const) {
+            jest.clearAllMocks();
+            const { turn, cast, on, shown, player } = fight('rs:tzhaar_mej');
+            mockDice.lands = lands;
+            await turn(0.49);
+            expect([cast(), on(), mockFlown.mock.calls]).toEqual([[2613], [], []]);
+            expect(shown.npc.mock.calls).toEqual([[{ id: FIRE.breathed, delay: 0, height: 160 }]]);
+            const [[hit]] = mockHits.mock.calls;
+            expect(hit).toMatchObject({ damage, delay: 0, combatType: 'magic' });
+            expect(hit.splat).toBeUndefined();
+            expect((player as unknown as { playAnimation: jest.Mock }).playAnimation).toHaveBeenCalledTimes(1);
+        }
+    });
+
+    it('strikes with his staff as often, and throws the fire from farther off alone', async () => {
+        const beside = fight('rs:tzhaar_mej');
+        await beside.turn(0.51);
+        expect([beside.cast(), mockFlown.mock.calls]).toEqual([[2612], []]);
+        const afar = fight('rs:tzhaar_mej', { away: 4 });
+        await afar.turn();
+        expect([afar.cast(), mockFlown.mock.calls, afar.shown.npc.mock.calls]).toEqual([[2613], [[FIRE.thrown]], []]);
+    });
+});

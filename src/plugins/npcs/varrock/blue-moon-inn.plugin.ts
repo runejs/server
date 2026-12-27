@@ -1,7 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { Emote, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
@@ -78,10 +78,20 @@ const talkToBartender: npcInteractionActionHandler = async ({ player, npc }) => 
     player.sendMessage(`You buy a pint of beer.`);
 };
 
-const talkToCook: npcInteractionActionHandler = details => {
-    const { npc, player } = details;
+const CABBAGE_PRICE = 2;
 
-    dialogue(
+/** Asked of the pack as it is by then: coins can be moved about in it, and dropped, while his menu is up. */
+const sellCabbage = (player: Player): void => {
+    if (!player.inventory.hasSpace()) {
+        player.sendMessage(`You don't have enough space in your inventory.`);
+        return;
+    }
+    payCoins(player, CABBAGE_PRICE);
+    giveOrDrop(player, { itemId: gameId('rs:cabbage'), amount: 1 });
+};
+
+const talkToCook: npcInteractionActionHandler = async ({ player, npc }) => {
+    await dialogue(
         [player, { npc, key: 'cook' }],
         [
             cook => [Emote.ANGRY, `What do you want? I'm busy!`],
@@ -93,66 +103,28 @@ const talkToCook: npcInteractionActionHandler = details => {
                         Emote.GENERIC,
                         `I suppose I could sell you some cabbage, if you're willing to pay for it. Cabbage is good for you.`,
                     ],
-                    execute(() => {
-                        const hasCoins = player.inventory.has(gameId('rs:coins'));
-                        const index = player.inventory.findIndex(gameId('rs:coins'));
-
-                        // The player doesn't have any coins.
-                        if (!hasCoins) {
-                            dialogue(
-                                [player, { npc, key: 'cook' }],
-                                [
-                                    player => [Emote.VERY_SAD, `Oh, I haven't got any money.`],
-                                    cook => [Emote.ANGRY, `Why are you asking me to sell you food if you haven't got any money? Go away!`],
-                                ],
-                            );
-                        }
-
-                        // The player has enough coins
-                        if (hasCoins && player.inventory.amountInStack(index) >= 2) {
-                            const amount = player.inventory.amountInStack(index);
-                            dialogue(
-                                [player, { npc, key: 'cook' }],
-                                [
-                                    options => [
-                                        `Alright I'll buy a cabbage.`,
-                                        [
-                                            player => [Emote.HAPPY, `Alright I'll buy a cabbage.`],
-                                            execute(() => {
-                                                // Check inventory.
-                                                if (!player.inventory.hasSpace()) {
-                                                    player.sendMessage(`You don't have enough space in your inventory.`);
-                                                    return;
-                                                }
-
-                                                // Take the coins
-                                                player.inventory.remove(index);
-                                                if (amount - 2 !== 0) {
-                                                    player.inventory.add({
-                                                        itemId: gameId('rs:coins'),
-                                                        amount: amount - 2,
-                                                    });
-                                                }
-
-                                                // Give the cabbage.
-                                                player.inventory.add(gameId('rs:cabbage'));
-                                                player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
-                                            }),
-                                            cook => [
-                                                Emote.HAPPY,
-                                                `It's a deal. Now, make sure you eat it all up. Cabbage is good for you.`,
-                                            ],
-                                        ],
-                                        `No thanks, I don't like cabbage.`,
-                                        [
-                                            player => [Emote.GENERIC, `No thanks, I don't like cabbage.`],
-                                            cook => [Emote.SAD, `Bah! People these days only appreciate junk food.`],
-                                        ],
-                                    ],
-                                ],
-                            );
-                        }
-                    }),
+                    leadTo(player =>
+                        coinsHeld(player) < CABBAGE_PRICE
+                            ? [
+                                  player => [Emote.VERY_SAD, `Oh, I haven't got any money.`],
+                                  cook => [Emote.ANGRY, `Why are you asking me to sell you food if you haven't got any money? Go away!`],
+                              ]
+                            : [
+                                  options => [
+                                      `Alright I'll buy a cabbage.`,
+                                      [
+                                          player => [Emote.HAPPY, `Alright I'll buy a cabbage.`],
+                                          execute(() => sellCabbage(player)),
+                                          cook => [Emote.HAPPY, `It's a deal. Now, make sure you eat it all up. Cabbage is good for you.`],
+                                      ],
+                                      `No thanks, I don't like cabbage.`,
+                                      [
+                                          player => [Emote.GENERIC, `No thanks, I don't like cabbage.`],
+                                          cook => [Emote.SAD, `Bah! People these days only appreciate junk food.`],
+                                      ],
+                                  ],
+                              ],
+                    ),
                 ],
                 `Can you give any free food?`,
                 [
