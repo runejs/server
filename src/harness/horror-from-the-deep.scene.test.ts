@@ -91,6 +91,7 @@ describe('Horror from the Deep', () => {
             const before = self().skills.agility.exp;
             await walker.use('Broken bridge', 'Cross', { near: { x: 2598, y: 3608 } });
             expect(walker.at.x).toBeLessThanOrEqual(2596);
+            expect(walker.at.level).toBe(0);
             expect(self().skills.agility.exp - before).toBeCloseTo(0.5);
             await walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2596, y: 3608 } });
             expect(await hears(walker.useOn('rs:plank', 'Broken bridge', 'object', { near: { x: 2598, y: 3608 } }))).toContain(
@@ -145,8 +146,9 @@ describe('Horror from the Deep', () => {
             expect(await hears(walker.useOn('rs:tinderbox', 'Lighting mechanism', 'object', light))).toContain('not seem to be flammable');
             await walker.useOn('rs:swamp_tar', 'Lighting mechanism', 'object', light);
             await walker.useOn('rs:tinderbox', 'Lighting mechanism', 'object', light);
-            const told = await walker.useOn('rs:molten_glass', 'Lighting mechanism', 'object', light);
-            expect(told.join(' ')).toContain('You have managed to repair the lighthouse torch!');
+            expect(await hears(walker.useOn('rs:molten_glass', 'Lighting mechanism', 'object', light))).toContain(
+                'You have managed to repair the lighthouse torch!',
+            );
             expect(stageOf(self())).toBe(Stage.repaired);
             expect([walker.at.level, walker.at.y > 3630 && walker.at.y < 3650]).toEqual([2, true]);
             // Down from the lit one's lamp is the dark one's floor, and up again
@@ -171,12 +173,12 @@ describe('Horror from the Deep', () => {
             const PANE = { near: { x: 2515, y: 4627 } };
             const IN = { near: { x: 2516, y: 4627 } };
             expect(await hears(walker.use('Strange wall', 'Open', IN))).toContain('You cannot see any way to move this part');
-            let told: string[] = [];
+            let told = '';
             for (const key of GIVEN) {
-                told = await walker.useOn(key, 'Strange wall', 'object', { ...PANE, choices: ['Yes'] });
+                told = await hears(walker.useOn(key, 'Strange wall', 'object', { ...PANE, choices: ['Yes'] }));
                 expect([key, walker.count(key)]).toEqual([key, 0]);
             }
-            expect(told.join(' ')).toContain('You hear the sound of something moving within the wall.');
+            expect(told).toContain('You hear the sound of something moving within the wall.');
             await walker.use('Strange wall', 'Study', PANE);
             await walker.window();
             await walker.closeScreen();
@@ -317,7 +319,7 @@ describe('Horror from the Deep', () => {
                 expect(await hears(walker.outcome())).toContain('Bring it to my library');
                 expect([walker.count('rs:rusty_casket'), isInCave(self().position), walker.at.level]).toEqual([1, false, 1]);
 
-                await walker.use('Iron ladder', 'Climb');
+                await walker.use('Iron ladder', 'Climb', { near: { x: 2519, y: 9994 } });
                 expect(walker.at).toMatchObject({ x: 2510, y: 3644, level: 0 });
                 await put(2510, 3640, 1);
                 const told = await walker.talk('Jossik', ['Saradomin', 'Saradomin']);

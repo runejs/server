@@ -104,7 +104,8 @@ const leapsBridge = async (player: Player, object: LandscapeObject, way: 1 | -1)
         await pDelay(0);
         await walkOver(player, object.x - player.position.x, object.y - player.position.y);
     }
-    const over = new Position(object.x + 2 * way, object.y, object.level);
+    // On the player's own level: the map has the bridge's halves one up
+    const over = new Position(object.x + 2 * way, object.y, player.position.level);
     if (keepsFooting(player, 5, 255)) {
         await glide(player, Seq.STONE_LEAP, 30, over, 58, 70, directionOf(way, 0), 1);
         await walkOver(player, way, 0);
