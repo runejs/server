@@ -27,7 +27,6 @@ interface QuestDoor {
     opens?: { from: 'door' | 'beyond'; leaf: number | DoubleDoorLeaves; sound?: CacheRef };
 }
 
-const LOCKED = 'rs:sound/locked';
 const GRATE = 'rs:sound/grate_open';
 /** A piece of wall that turns. */
 const WALL_TURNS = 'rs:sound/coffin_open';
