@@ -17,7 +17,8 @@ const heard =
  * whose talk is the quest from the first; the banker, whom the bank has; the farmer, of whom there is no page; and the captain, whose boat to Dragontooth
  * Island goes nowhere yet.
  *
- * UNVERIFIED (MF-188): that OSRS's words are those of 2006, and the faces. A film of 2006 in Port Phasmatys would settle them.
+ * UNVERIFIED (MF-188): that OSRS's words are those of 2006, and the faces but the sailor's and the wail's, which are recorded (OSRS 1846 t6271 to t6277).
+ * A film of 2006 in Port Phasmatys would settle them.
  */
 const innkeeper: DialogueTree = [
     player => [Mood.happy, `Hello there!`],

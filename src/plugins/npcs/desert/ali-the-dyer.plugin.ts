@@ -114,7 +114,7 @@ const asksFor = (player: Player, wanted: Dye): DialogueTree => [
         [leadTo(() => make(player, wanted))],
         `I don't think I have all the ingredients yet.`,
         [
-            player => [Mood.neutral, `I don't think I have all the ingredients yet.`],
+            player => [Mood.confused, `I don't think I have all the ingredients yet.`],
             npc => [Mood.neutral, `You know what you need to get, now come back when you have them. Goodbye for now.`],
         ],
         `I can do without dye at that price.`,
