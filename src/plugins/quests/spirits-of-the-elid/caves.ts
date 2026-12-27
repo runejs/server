@@ -5,7 +5,7 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
-import { Glide, onObstacle } from '@plugins/skills/agility/obstacles';
+import { Glide, onObstacle, walkOverTo } from '@plugins/skills/agility/obstacles';
 import { passes } from './doors';
 import { ANCESTRAL_KEY, BALLAD, ROBE_BOTTOMS, ROBE_TOP, Stage, carries, isDone, reaches, stageOf, stateOf } from './stages';
 
@@ -60,13 +60,19 @@ const climbsIn = async (player: Player): Promise<void> => {
     }
 };
 
+/** How far off the root one stands who throws the rope: over rock nobody walks on. */
+export const THROWS_AS_FAR = 3;
+
 /** The rope is not used up. */
 export const ropeOnRoot = async ({ player }: ItemOnObjectAction): Promise<void> => {
     if (stageOf(player) < Stage.hasBallad) {
         player.sendMessage('Nothing interesting happens.');
         return;
     }
-    await onObstacle(player, () => climbsIn(player));
+    await onObstacle(player, async () => {
+        await walkOverTo(player, BY_THE_ROOT.x, BY_THE_ROOT.y);
+        await climbsIn(player);
+    });
 };
 
 export const leavesCave: objectInteractionActionHandler = ({ player }) => {

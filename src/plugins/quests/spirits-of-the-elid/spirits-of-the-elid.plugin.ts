@@ -6,7 +6,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
-import { leavesCave, opensLakeDoor, opensRobedDoor, ropeOnRoot } from './caves';
+import { THROWS_AS_FAR, leavesCave, opensLakeDoor, opensRobedDoor, ropeOnRoot } from './caves';
 import { TARGET, clearsRocks, clearsSpikes, targetIsHit } from './channels';
 import { climbsDown, climbsUp, opensGeniesDoor, ropeOnCrevice } from './crevice';
 import { GENIE, talkToGenie } from './genie';
@@ -103,7 +103,7 @@ export default {
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: BALLAD, options: 'read', handler: readsBallad },
         useOn('rs:object/10389', STATUETTE, statuetteOnPlinth),
         // The source of the river
-        useOn('rs:object/6382', ROPE, ropeOnRoot),
+        { ...useOn('rs:object/6382', ROPE, ropeOnRoot), approachRange: THROWS_AS_FAR },
         click('rs:object/10417', 'leave', leavesCave),
         click(ROBED_DOOR, 'open', opensRobedDoor),
         useOn(ROBED_DOOR, ANCESTRAL_KEY, opensRobedDoor),

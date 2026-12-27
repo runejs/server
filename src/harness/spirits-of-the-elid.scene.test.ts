@@ -1,7 +1,17 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { QUEST_ID, STATUETTE, Stage, isDone, stageOf, stateOf } from '@plugins/quests/spirits-of-the-elid/stages';
+import {
+    type ElidState,
+    QUEST_ID,
+    STATUETTE,
+    Stage,
+    isDone,
+    reaches,
+    stageOf,
+    stateOf,
+    update,
+} from '@plugins/quests/spirits-of-the-elid/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -26,6 +36,24 @@ describe('Spirits of the Elid', () => {
     const put = async (x: number, y: number): Promise<void> => {
         self().teleport(new Position(x, y, 0));
         await time.advance(3);
+    };
+    /** Has them where a test begins, with what came before it done, should an earlier test have stopped on the way. */
+    const ready = async (
+        stage: number,
+        [x, y]: readonly [number, number],
+        state: Partial<ElidState> = {},
+        items: string[] = [],
+    ): Promise<void> => {
+        reaches(self(), stage);
+        const behind = Object.entries(state).filter(([key]) => !stateOf(self())[key as keyof ElidState]);
+        if (behind.length) {
+            update(self(), Object.fromEntries(behind));
+        }
+        give(...items.filter(key => !walker.count(key) && !self().isItemEquipped(key)));
+        if (Math.max(Math.abs(walker.at.x - x), Math.abs(walker.at.y - y)) > 12) {
+            await put(x, y);
+        }
+        await walker.go(x, y, 1);
     };
     const first = (what: Entry['what'], detail?: number | string): number => ticksOf(journal, what, detail)[0];
     const from = (tick: number, what: Entry['what'], detail?: number | string): number[] =>
@@ -63,6 +91,7 @@ describe('Spirits of the Elid', () => {
             expect(told).toContain('Good luck to you.');
             expect([stageOf(self()), await shown()]).toEqual([Stage.started, 10]);
 
+            await walker.go(3440, 2932, 2);
             const ballad = (
                 await walker.talk('Ghaslor the Elder', [
                     "I am trying to find out the cause of this town's curse.",
@@ -83,6 +112,7 @@ describe('Spirits of the Elid', () => {
     it(
         'has torn robes in the cupboard of the shrine, which a needle mends, and a key beside Shiratti',
         async () => {
+            await ready(Stage.hasBallad, [3422, 2928], {}, ['rs:ballad']);
             await walker.use('Cupboard', 'Open', { near: { x: 3420, y: 2930 } });
             await walker.use('Cupboard', 'Search', { near: { x: 3420, y: 2930 } });
             await walker.use('Cupboard', 'Search', { near: { x: 3420, y: 2930 } });
@@ -105,7 +135,7 @@ describe('Spirits of the Elid', () => {
     it(
         'climbs in by a rope over the root, in the dark at the seventh tick and below at the eleventh',
         async () => {
-            await put(3372, 3127);
+            await ready(Stage.hasBallad, [3373, 3129], {}, ['rs:ballad']);
             journal.splice(0);
             await walker.useOn('rs:rope', 'Root', 'object', { quiet: 14 });
             const thrown = first('gesture', Seq.ROPE);
@@ -119,6 +149,12 @@ describe('Spirits of the Elid', () => {
     it(
         'has a door that opens to none but who is clad for She',
         async () => {
+            await ready(Stage.inTheCaves, [3353, 9542], {}, [
+                'rs:ballad',
+                'rs:ancestral_key',
+                'rs:robe_of_elidinis',
+                'rs:robe_of_elidinis:6787',
+            ]);
             const said = (await walker.useOn('rs:ancestral_key', 'Door', 'object', { near: { x: 3353, y: 9544 } })).join(' ');
             expect(said).toContain("for some reason the doors still won't open.");
             expect(said).toContain("That's odd. I wonder what I can have forgotten.");
@@ -140,7 +176,7 @@ describe('Spirits of the Elid', () => {
     ] as const)(
         'has a $golem before a door, which opens once it is beaten',
         async ({ golem, door, before, weapon, beaten }) => {
-            await walker.go(before[0], before[1], 1);
+            await ready(Stage.robedDoorOpen, before);
             give(weapon);
             await walker.item(weapon, 'Wield');
             await time.advance(2);
@@ -163,7 +199,8 @@ describe('Spirits of the Elid', () => {
     it(
         "shoots the target down from behind the black golem's door, and it stands for the next who comes",
         async () => {
-            give('rs:magic_shortbow', 'rs:rune_arrow');
+            await ready(Stage.robedDoorOpen, [3374, 9556], { blackGolem: true });
+            give('rs:magic_shortbow');
             self().inventory.add({ itemId: gameId('rs:rune_arrow'), amount: 200 });
             await walker.item('rs:rune_arrow', 'Wield');
             await walker.item('rs:magic_shortbow', 'Wield');
@@ -186,11 +223,11 @@ describe('Spirits of the Elid', () => {
     it(
         'clears the other two channels, one of rocks and one of spikes',
         async () => {
-            await walker.go(3377, 9547);
+            await ready(Stage.robedDoorOpen, [3377, 9547], { greyGolem: true }, ['rs:rune_pickaxe']);
             for (let tries = 0; tries < 40 && !stateOf(self()).miningChannel; tries++) {
                 await walker.use('Water Channel', 'Clear', { near: { x: 3378, y: 9547 }, quiet: 5 });
             }
-            await walker.go(3365, 9539);
+            await ready(Stage.robedDoorOpen, [3365, 9539], { whiteGolem: true });
             for (let tries = 0; tries < 40 && !stateOf(self()).thievingChannel; tries++) {
                 journal.splice(0);
                 await walker.use('Water Channel', 'Clear', { near: { x: 3365, y: 9538 }, quiet: 5 });
@@ -206,7 +243,10 @@ describe('Spirits of the Elid', () => {
     it(
         'comes to the lake, where the spirits say why, and to the mayor, who says where it went',
         async () => {
+            await ready(Stage.robedDoorOpen, [3354, 9556], { miningChannel: true, thievingChannel: true, rangingChannel: true });
             await walker.use('Door', 'Open', { near: { x: 3354, y: 9558 } });
+            expect(walker.at.y).toBeGreaterThan(9558);
+            await walker.go(3366, 9584, 3);
             expect(stageOf(self())).toBe(Stage.atTheLake);
             const said = (
                 await walker.talk('Nirrie', [
@@ -229,7 +269,7 @@ describe('Spirits of the Elid', () => {
     it(
         'trades the sole of the mayor with the genie in the crevice',
         async () => {
-            await put(3378, 2907);
+            await ready(Stage.knowsOfTheCrevice, [3377, 2906], {}, ['rs:rope', 'rs:knife']);
             expect((await walker.useOn('rs:rope', 'Crevice', 'object')).join(' ')).toContain('You climb down the rope.');
             expect(at()).toEqual([3374, 9305]);
             await walker.use('Door', 'Open', { near: { x: 3371, y: 9312 } });
@@ -257,7 +297,7 @@ describe('Spirits of the Elid', () => {
     it(
         'is over as the statuette stands on its plinth',
         async () => {
-            await put(3426, 2925);
+            await ready(Stage.hasStatuette, [3426, 2925], {}, [STATUETTE, 'rs:ballad', 'rs:sole']);
             const before = self().skills.prayer.exp;
             await walker.useOn(STATUETTE, 'Statuette Plinth', 'object');
             expect([isDone(self()), await shown()]).toEqual([true, 60]);
