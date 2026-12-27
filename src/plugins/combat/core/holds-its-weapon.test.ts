@@ -87,6 +87,19 @@ describe('a fighter strikes with what it holds', () => {
         }
     });
 
+    // An empty world's times, double those recorded in OSRS: 42 metal dragons gone for 30 ticks (Lost City 289 has 60), the villagers for 50
+    it.each([
+        ['rs:iron_dragon', 60],
+        ['rs:steel_dragon', 60],
+        ['rs:bronze_dragon', 60],
+        ['rs:blue_dragon', 60],
+        ['rs:barbarian:3250', 100],
+        ['rs:barbarian:3253', 100],
+        ['rs:barbarian:3263', 100],
+    ])('%s comes back after %i ticks', (key, ticks) => {
+        expect(npcs[key].respawnTime).toBe(ticks);
+    });
+
     it('has the Broodoo victims’ spell heard where it lands, and their poisoned one block bare-handed', () => {
         for (const id of [2499, 2501, 2503]) {
             expect(npcs[`rs:broodoo_victim:${id}`].combat?.attacks).toEqual([
