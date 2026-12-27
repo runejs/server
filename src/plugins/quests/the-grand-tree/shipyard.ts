@@ -230,7 +230,8 @@ const TALKS: DialogueTree[] = [
         player => [Mood.shock, `Touchy!`],
     ],
     [
-        worker => [Mood.angry, `I've had enough of this!`],
+        // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has "I've had enough of this!"
+        worker => [Mood.angry, `I'm getting tired of this!`],
         player => [Mood.shock, `What?`],
         worker => [Mood.angry, `Breaking my back for pennies! It's just not on!`],
     ],

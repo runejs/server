@@ -135,6 +135,7 @@ export const opensTrapdoor = async ({ player, object }: ObjectInteractionAction)
         await dialogue([player], [text => `The trapdoor won't open.`]);
         return;
     }
+    const platform = player.position.copy();
     await onObstacle(player, async () => {
         player.playAnimation(STOOPS);
         player.playSound('rs:sound/door_open');
@@ -143,6 +144,6 @@ export const opensTrapdoor = async ({ player, object }: ObjectInteractionAction)
         player.teleport(FOOT_OF_LADDER.copy());
     });
     if (player.inWorld && stage === Stage.openedTrapdoor) {
-        await springsTrap(player);
+        await springsTrap(player, platform);
     }
 };

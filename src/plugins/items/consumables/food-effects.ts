@@ -37,17 +37,23 @@ export const changeSkill = (player: Player, skill: SkillName, change: number | [
 
 const MELEE: SkillName[] = ['attack', 'strength', 'defence'];
 
-/** Every skill but hitpoints. */
-const DRAINABLE = skillDetails.flatMap(detail => (detail && detail.name !== 'Hitpoints' ? [detail] : []));
+const HITPOINTS = 'Hitpoints';
+const SKILLS = skillDetails.flatMap(detail => (detail ? [detail.name] : []));
+const ALL_BUT_HITPOINTS = SKILLS.filter(name => name !== HITPOINTS);
 
 /** Lowers a skill picked by chance; nothing under level 2 is lowered. Its name, or null when it was too low. */
-const drainSome = (player: Player, by: number): string | null => {
-    const { name } = DRAINABLE[randomBetween(0, DRAINABLE.length - 1)];
+const drainSome = (player: Player, by: number, among: string[]): string | null => {
+    const name = among[randomBetween(0, among.length - 1)];
     const skill = name.toLowerCase() as SkillName;
     if (player.skills[skill].level <= 2) {
         return null;
     }
-    changeSkill(player, skill, -by);
+    if (name === HITPOINTS) {
+        // A wound, and a deadly one to whoever has no more than that
+        dealDamage(player, { damage: by, atOnce: true });
+    } else {
+        changeSkill(player, skill, -by);
+    }
     return name;
 };
 
@@ -57,9 +63,9 @@ const healSome = (player: Player, base: number, percent: number): void => {
     }
 };
 
-const dodgy = (player: Player): void => {
+const dodgy = (player: Player, among: string[]): void => {
     player.sendMessage('That tasted a bit dodgy. You feel a bit ill.');
-    const drained = drainSome(player, 3);
+    const drained = drainSome(player, 3, among);
     if (drained) {
         player.sendMessage(`Eating the kebab has damaged your ${drained} stat.`);
     }
@@ -87,6 +93,13 @@ const hurtBy = (player: Player, damage: number): void => {
  * What the foods and drinks with an effect of their own do, by the name eating.json or drinks.json gives it; the food is gone and the bite shown
  * before. The kebabs' chances, amounts and lines are the OSRS wiki's, which has them of Mod Ash and of counted kebabs; the
  * worst kebab is recorded (OSRS cap1104).
+ *
+ * A bad kebab may hurt: "Kebabs can no longer reduce your Hitpoints and will affect a different skill instead" (the OSRS wiki, of 17 July 2007), "dealing three or
+ * four hitpoints of damage" (the RuneScape wiki, 8 July 2007), "losing hitpoints" (the same, 13 November 2006). Three and four are what the two bad ones
+ * take from a skill, so until then it was one of those it may fall on.
+ *
+ * UNVERIFIED (MF-199): that it falls on hitpoints as often as on another, that the line names them as it names the rest, and that the extra-hot kebab, of which
+ * nobody says it, does not. A film of a bad one would settle the line.
  */
 export const foodEffects: Record<string, (player: Player) => void> = {
     kebab: player => {
@@ -104,11 +117,11 @@ export const foodEffects: Record<string, (player: Player) => void> = {
         } else if (roll === 30) {
             player.sendMessage("That kebab didn't seem to do a lot.");
         } else if (roll === 31) {
-            dodgy(player);
+            dodgy(player, SKILLS);
         } else {
             player.sendMessage('That tasted very dodgy. You feel very ill.');
             MELEE.filter(skill => player.skills[skill].level > 2).forEach(skill => changeSkill(player, skill, -3));
-            drainSome(player, 4);
+            drainSome(player, 4, SKILLS);
             player.sendMessage('Eating the kebab has done damage to some of your stats.');
         }
     },
@@ -118,7 +131,7 @@ export const foodEffects: Record<string, (player: Player) => void> = {
         if (roll <= 20) {
             healSome(player, 3, 7);
         } else if (roll === 32) {
-            dodgy(player);
+            dodgy(player, ALL_BUT_HITPOINTS);
         }
     },
     // UNVERIFIED (FO-1): 2 in 32 heal. The OSRS wiki says it "will usually heal nothing when eaten, but sometimes heals for

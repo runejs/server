@@ -6,8 +6,7 @@ import { statRandom } from '@engine/world/skill-util/stat-random';
 import { blockAnimationFor } from '@plugins/combat/core/attack-styles';
 import { combatStateOf, inCombat } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { npcAttacksOf } from '@plugins/combat/core/npc-attacks';
-import { npcDetailsOf } from '@plugins/combat/core/npc-details';
+import { swingAnimationOf } from '@plugins/combat/core/npc-attacks';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import * as data from '../../../../data/config/thieving.json';
 
@@ -133,10 +132,7 @@ export const holdStunned = (player: Player, ticks: number): void => {
 const PUNCH = 422;
 
 /** The animation an NPC strikes with in a fight, as they strike a thief. */
-const swingOf = (npc: Npc): number => {
-    const inFight = npcDetailsOf(npc)?.combatAnimations?.attack;
-    return npcAttacksOf(npc)[0]?.animation ?? (Array.isArray(inFight) ? inFight[0] : inFight) ?? PUNCH;
-};
+const swingOf = (npc: Npc): number => swingAnimationOf(npc) ?? PUNCH;
 
 /**
  * The script's `p_delay`: it goes on this many ticks later, and until then the thief can neither walk off nor start again.

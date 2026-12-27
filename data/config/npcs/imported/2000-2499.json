@@ -1510,7 +1510,7 @@
             "undead": true,
             "sounds": {
                 "attack": 776,
-                "defend": 779,
+                "defend": 774,
                 "death": 777
             }
         },
@@ -8414,7 +8414,7 @@
             "attack_type": "crush",
             "max_range": 10,
             "sounds": {
-                "attack": 2497,
+                "attack": 2567,
                 "defend": 29,
                 "death": 512
             }
@@ -13678,7 +13678,7 @@
             "ranged": 70
         },
         "animations": {
-            "defend": 424,
+            "defend": 430,
             "death": 836
         },
         "combat": {
@@ -13711,7 +13711,7 @@
             ],
             "sounds": {
                 "attack": 1352,
-                "defend": 427,
+                "defend": 1345,
                 "death": 426
             }
         },
@@ -13966,7 +13966,8 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head"
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head",
+        "___unverified": "UNVERIFIED (MT-61): its block and the sound of it are those of the elves who fight as it does, recorded in Isafdar (OSRS 2969). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:elf_warrior:2362": {
         "cache": {
@@ -14008,7 +14009,7 @@
             "ranged": 70
         },
         "animations": {
-            "defend": 424,
+            "defend": 430,
             "death": 836
         },
         "combat": {
@@ -14041,7 +14042,7 @@
             ],
             "sounds": {
                 "attack": 1352,
-                "defend": 427,
+                "defend": 1345,
                 "death": 426
             }
         },
@@ -14296,7 +14297,8 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head"
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head",
+        "___unverified": "UNVERIFIED (MT-61): its block and the sound of it are those of the elves who fight as it does, recorded in Isafdar (OSRS 2969). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:goreu": {
         "cache": {
@@ -14543,7 +14545,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 1353,
-                "defend": 427,
+                "defend": 1349,
                 "death": 426
             }
         },
@@ -14830,7 +14832,7 @@
         ],
         "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
         "respawn_time": 100,
-        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it"
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it. UNVERIFIED (MT-61): its block's sound is that of the elves who fight as it does, recorded in Isafdar (OSRS 2969). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:mourner:2374": {
         "cache": {

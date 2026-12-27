@@ -39,8 +39,9 @@ export const npcSizeOf = (details: NpcDetails | null, id: number): number =>
     details?.rendering?.boundary || npcDefinition(id)?.rendering?.boundary || 1;
 
 /**
- * How near a player must be for a wandering NPC to bother: one nobody can see stands still, which saves the world
- * the walk. Its ticks without a step still count towards going home.
+ * How near a player must be, in tiles each way, for a wandering NPC to bother: one nobody can see stands still, which saves the world
+ * the walk. A client shows sixteen; the rest is for one who comes near to find them spread already. Its ticks without a step still count
+ * towards going home.
  */
 const WANDER_WITNESS_DISTANCE = 24;
 
@@ -370,7 +371,7 @@ export class Npc extends Actor {
         return (
             this.sent ||
             instanceId !== activeWorld.globalInstance.instanceId ||
-            activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, instanceId).length !== 0
+            activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE * 2 + 1, instanceId).length !== 0
         );
     }
 

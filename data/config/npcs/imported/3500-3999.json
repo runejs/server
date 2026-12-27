@@ -379,9 +379,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -391,7 +391,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 50; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 50; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (MT-61): its sounds are those of 3525, one of its own kind, recorded in OSRS (91). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:vampyre_juvinate:3521": {
         "cache": {
@@ -445,9 +446,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -461,7 +462,8 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)",
+        "___unverified": "UNVERIFIED (MT-61): its sounds are those of 3525, one of its own kind, recorded in OSRS (91). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:vampyre_juvinate:3522": {
         "cache": {
@@ -515,9 +517,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -531,7 +533,8 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)",
+        "___unverified": "UNVERIFIED (MT-61): its sounds are those of 3525, one of its own kind, recorded in OSRS (91). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:vampyre_juvinate:3523": {
         "cache": {
@@ -585,9 +588,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -601,7 +604,8 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)",
+        "___unverified": "UNVERIFIED (MT-61): its sounds are those of 3525, one of its own kind, recorded in OSRS (91). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:vampyre_juvinate:3524": {
         "cache": {
@@ -655,9 +659,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -671,7 +675,8 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)",
+        "___unverified": "UNVERIFIED (MT-61): its sounds are those of 3525, one of its own kind, recorded in OSRS (91). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:vampyre_juvinate:3525": {
         "cache": {
@@ -725,9 +730,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -871,17 +876,17 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 1264,
+            "defend": 424,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -937,17 +942,17 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 1264,
+            "defend": 424,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -1003,17 +1008,17 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 1264,
+            "defend": 424,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -1131,9 +1136,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -1143,7 +1148,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 75; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 75; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (MT-61): its sounds are those of 3525, one of its own kind, recorded in OSRS (91). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:vampyre_juvinate:3538": {
         "cache": {
@@ -1196,9 +1202,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 879,
+                "defend": 884,
+                "death": 882
             }
         },
         "drop_table": [
@@ -1208,7 +1214,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 50; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 50; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (MT-61): its sounds are those of 3525, one of its own kind, recorded in OSRS (91). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:veliaf_hurtz:3539": {
         "cache": {
@@ -1970,7 +1977,7 @@
             "undead": true,
             "sounds": {
                 "attack": 775,
-                "defend": 779,
+                "defend": 774,
                 "death": 777
             },
             "hunts_any_level": true,
@@ -3550,8 +3557,8 @@
             "undead": true,
             "sounds": {
                 "attack": 2498,
-                "defend": 513,
-                "death": 512
+                "defend": 923,
+                "death": 922
             }
         }
     },
@@ -9583,7 +9590,8 @@
             "ranged": 0
         },
         "animations": {
-            "defend": 3961
+            "defend": 3961,
+            "death": 3962
         },
         "combat": {
             "type": "ranged",
@@ -9594,6 +9602,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 3954,
+                    "sound": 2693,
                     "attack_range": 7,
                     "projectile": {
                         "travel": 10,
@@ -9614,6 +9623,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 3956,
+                    "sound": 171,
                     "attack_range": 7,
                     "projectile": {
                         "travel": 500,
@@ -9639,7 +9649,7 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
             },
@@ -9769,8 +9779,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "Items: tip.it's bestiary, 12 October 2006, Tortoise, level 92; rates: OSRS wiki \"Tortoise\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Bones: OSRS and the RuneScape wiki of 29 May 2007 (three of them, the three gnomes'); tip.it has big bones. The pink clothes are the boots, robe top and robe bottoms 626, 636 and 646. Left out: the perfect shell (2 in 128), which came on 20 March 2007, and the bone for Rag and Bone Man",
-        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MT-61): its sounds are by their names alone (gnome_tortoise_mounted_attack, _hit and _death): it is the one with riders. A recording, or a film with the game's sound, of somebody fighting one would settle it"
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, Tortoise, level 92; rates: OSRS wiki \"Tortoise\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Big bones: tip.it, which has the three gnomes' own bones on their own pages; the RuneScape wiki of 29 May 2007 names only the three gnomes', OSRS plain ones. The pink clothes are the boots, robe top and robe bottoms 626, 636 and 646. Left out: the perfect shell (2 in 128), which came on 20 March 2007, and the bone for Rag and Bone Man",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (CB-105): the sounds of its archer's and its mage's shot, its block and its fall are recorded once, OSRS 4155 (revision 238), and that tip.it is right about its bones. A film of 2006 of one killed would settle it. Not built: its bite (tip.it), of which nobody has the movement"
     },
     "rs:captain_dalbur": {
         "cache": {
@@ -9869,7 +9879,7 @@
             "magic": 1
         },
         "offensive_stats": {
-            "speed": 6,
+            "speed": 4,
             "attack": 0,
             "strength": 0
         },
@@ -9913,7 +9923,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 7,
+            "hunts_any_level": true,
             "sounds": {
                 "attack": 2693,
                 "defend": 455,
@@ -9927,7 +9938,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-105): its speed and that it looks for somebody seven tiles off are recorded once, OSRS 4155 (revision 238), one tortoise killed; that it does so whatever their level is tip.it's, October 2006. A film of 2006 of a tortoise with riders killed would settle it"
     },
     "rs:gnome_driver": {
         "cache": {
@@ -9941,7 +9953,54 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[22422, 6942]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 3,
+            "strength": 5,
+            "defence": 3,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": -30
+        },
+        "defensive_stats": {
+            "stab": -30,
+            "slash": -30,
+            "crush": -30,
+            "magic": -30,
+            "ranged": -30
+        },
+        "animations": {
+            "attack": 3969,
+            "defend": 193,
+            "death": 196
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 7,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 453,
+                "defend": 455,
+                "death": 454
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "___source": "Level, hitpoints, aggression whatever one's level and bones: tip.it's bestiary, 12 October 2006. Attack, strength, defence and bonuses: Old School's cache, whose level is ours. Its swing and sounds: OSRS 4155",
+        "___unverified": "UNVERIFIED (CB-105): its speed, swing and sounds are recorded once, OSRS 4155 (revision 238), one tortoise killed; its fall's sound is the other gnomes'; how far off it looks is the archer's. A film of 2006 of a tortoise with riders killed would settle it"
     },
     "rs:gnome_mage": {
         "cache": {
@@ -9966,7 +10025,7 @@
             "magic": 1
         },
         "offensive_stats": {
-            "speed": 6,
+            "speed": 4,
             "attack": 0,
             "strength": 0
         },
@@ -9977,7 +10036,10 @@
             "magic": -30,
             "ranged": -30
         },
-        "animations": {},
+        "animations": {
+            "defend": 193,
+            "death": 196
+        },
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -10006,7 +10068,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 7,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 171,
+                "defend": 455,
+                "death": 454
+            }
         },
         "drop_table": [
             {
@@ -10015,7 +10083,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome Mage\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome Mage\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-105): its speed and sounds are recorded once, OSRS 4155 (revision 238), one tortoise killed; its block and fall are all gnomes', of which OSRS shows its own newer ones; how far off it looks is the archer's; that it does so whatever their level is tip.it's, October 2006. A film of 2006 of a tortoise with riders killed would settle it"
     },
     "rs:lieutenant_schepbur": {
         "cache": {
@@ -10100,7 +10169,7 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
             },
@@ -10357,7 +10426,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Tortoise#No riders\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Tortoise bone; left out, no item id on the wiki to match by: Swamp toad (item)"
+        "drop_source": "Big bones: tip.it's bestiary, 12 October 2006 (OSRS has plain ones). The rest: OSRS wiki \"Tortoise#No riders\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Tortoise bone; left out, no item id on the wiki to match by: Swamp toad (item)"
     },
     "rs:unnamed_3820": {
         "cache": {

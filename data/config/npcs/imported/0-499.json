@@ -2902,7 +2902,7 @@
             "attack_type": "crush",
             "max_range": 7,
             "sounds": {
-                "attack": 2498,
+                "attack": 2567,
                 "defend": 513,
                 "death": 512
             }
@@ -3274,7 +3274,7 @@
             {
                 "itemKey": "rs:black_dragonhide",
                 "frequency": "always",
-                "amount": 2
+                "amount": 1
             },
             {
                 "itemKey": "rs:rune_longsword",
@@ -3289,27 +3289,16 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:adamant_kiteshield",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:dragon_med_helm",
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
             },
             {
-                "itemKey": "rs:fire_rune",
-                "frequency": "5/128",
-                "amount": 300,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:air_rune",
+                "itemKey": "rs:runite_bolt",
                 "frequency": "10/128",
-                "amount": 300,
+                "amount": 2,
+                "amountMax": 12,
                 "group": "main"
             },
             {
@@ -3319,34 +3308,51 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:runite_bolt",
+                "itemKey": "rs:air_rune",
                 "frequency": "10/128",
-                "amount": 10,
-                "amountMax": 20,
+                "amount": 105,
                 "group": "main"
             },
             {
-                "itemKey": "rs:law_rune",
-                "frequency": "5/128",
-                "amount": 30,
+                "itemKey": "rs:fire_rune",
+                "frequency": "10/128",
+                "amount": 105,
                 "group": "main"
             },
             {
                 "itemKey": "rs:blood_rune",
                 "frequency": "5/128",
-                "amount": 30,
+                "amount": 15,
                 "group": "main"
             },
             {
-                "itemKey": "rs:yew_logs:noted",
-                "frequency": "10/128",
-                "amount": 150,
+                "itemKey": "rs:law_rune",
+                "frequency": "5/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "5/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_axe",
+                "frequency": "2/128",
+                "amount": 1,
                 "group": "main"
             },
             {
                 "itemKey": "rs:adamantite_bar",
                 "frequency": "5/128",
-                "amount": 3,
+                "amount": 1,
                 "group": "main"
             },
             {
@@ -3356,20 +3362,26 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:gold_ore:noted",
+                "itemKey": "rs:coal:noted",
                 "frequency": "2/128",
                 "amount": 100,
                 "group": "main"
             },
             {
-                "itemKey": "rs:amulet_of_power",
-                "frequency": "7/128",
-                "amount": 1,
+                "itemKey": "rs:iron_ore:noted",
+                "frequency": "5/128",
+                "amount": 100,
                 "group": "main"
             },
             {
-                "itemKey": "rs:runite_limbs",
-                "frequency": "4/128",
+                "itemKey": "rs:yew_logs:noted",
+                "frequency": "5/128",
+                "amount": 100,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:amulet_of_strength",
+                "frequency": "7/128",
                 "amount": 1,
                 "group": "main"
             },
@@ -3380,169 +3392,40 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:coins",
-                "frequency": "1/97.52",
-                "amount": 3000,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_sapphire",
-                "frequency": "1/157.54",
+                "itemKey": "rs:runite_limbs",
+                "frequency": "2/128",
                 "amount": 1,
                 "group": "main"
             },
             {
-                "itemKey": "rs:half_of_a_key:987",
-                "frequency": "1/100.36",
+                "itemKey": "rs:oyster_pearls",
+                "frequency": "2/128",
                 "amount": 1,
                 "group": "main"
             },
             {
-                "itemKey": "rs:half_of_a_key",
-                "frequency": "1/100.36",
+                "itemKey": "rs:mithril_battleaxe",
+                "frequency": "3/128",
                 "amount": 1,
                 "group": "main"
             },
             {
-                "itemKey": "rs:uncut_emerald",
-                "frequency": "1/315.08",
-                "amount": 1,
+                "table": "rs:rare_drop_table",
+                "frequency": "8/128",
                 "group": "main"
             },
             {
-                "itemKey": "rs:uncut_ruby",
-                "frequency": "1/630.15",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:runite_bar",
-                "frequency": "1/409.6",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_rune",
-                "frequency": "1/682.67",
-                "amount": 67,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_2h_sword",
-                "frequency": "1/682.67",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_battleaxe",
-                "frequency": "1/682.67",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:law_rune",
-                "frequency": "1/1024",
-                "amount": 45,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:death_rune",
-                "frequency": "1/1024",
-                "amount": 45,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_arrow",
-                "frequency": "1/1024",
-                "amount": 150,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_arrow",
-                "frequency": "1/1024",
-                "amount": 42,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:adamant_javelin",
-                "frequency": "1/1024",
-                "amount": 20,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_sq_shield",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragonstone",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:silver_ore:noted",
-                "frequency": "1/1024",
-                "amount": 100,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_talisman",
-                "frequency": "1/1680.41",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_diamond",
-                "frequency": "1/2520.62",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_kiteshield",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_med_helm",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_spear",
-                "frequency": "1/2126.93",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "1/5041.23",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:shield_left_half",
-                "frequency": "1/4253.86",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_spear",
-                "frequency": "1/5671.81",
-                "amount": 1,
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             },
             {
                 "itemKey": "rs:kbd_heads",
                 "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
+                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"King Black Dragon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 276; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Dragon pickaxe, Dragon arrowtips, Dragon dart tip, Dragon javelin tips, Key (elite), Brimstone key, Prince Black Dragon, Draconic visage"
+        "drop_source": "Lost City 377 king_black_dragon.rs2, with every number of tip.it's page of 12 October 2006; from that page too: runite bolts (2 to 12), which came with the crossbows of 31 July 2006, where the script has bronze arrows, one adamantite bar, and no clue scroll. UNVERIFIED (CB-111): that runite limbs and oyster pearls, both on the page, share the script's 4 in 128 for the pearls, and that the head's 1 in 128, Old School's of today, was so. A table of 2006-07 with rates would settle it"
     },
     "rs:baby_dragon": {
         "extends": "rs:baby_dragon_base",
@@ -6342,7 +6225,7 @@
             "retreat_hitpoints": 6,
             "sounds": {
                 "attack": 369,
-                "defend": 657,
+                "defend": 371,
                 "death": 370
             }
         },
@@ -6358,7 +6241,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/unicorn.rs2\" [ai_queue3,_unicorn]; members"
+        "drop_source": "2004scape \"drop tables/scripts/unicorn.rs2\" [ai_queue3,_unicorn]; members",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is recorded in Leagues alone (OSRS 1875 and 70, 22 of 22), and goes with its other two, cow_attack and cow_death; Lost City 377 and 289 have horse_hit. A film with the game's sound, of somebody fighting one, would settle it"
     },
     "rs:skeleton": {
         "cache": {
@@ -6782,7 +6666,7 @@
             "undead": true,
             "sounds": {
                 "attack": 776,
-                "defend": 779,
+                "defend": 774,
                 "death": 777
             }
         },
@@ -11097,7 +10981,7 @@
             "aggression_radius": 2,
             "sounds": {
                 "attack": 369,
-                "defend": 657,
+                "defend": 371,
                 "death": 370
             }
         },
@@ -11113,7 +10997,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/unicorn.rs2\" [ai_queue3,_unicorn]; members"
+        "drop_source": "2004scape \"drop tables/scripts/unicorn.rs2\" [ai_queue3,_unicorn]; members",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is the unicorn's (OSRS 1875, 70, Leagues; once its own, 3349, Grid Master); Lost City 377 and 289 have horse_hit. A film with the game's sound, of somebody fighting one, would settle it"
     },
     "rs:poison_spider": {
         "cache": {
@@ -15051,7 +14936,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2508,
+                "attack": 2567,
                 "defend": 14,
                 "death": 512
             }
@@ -27269,7 +27154,7 @@
             "attack_type": "crush",
             "max_range": 10,
             "sounds": {
-                "attack": 2497,
+                "attack": 2567,
                 "defend": 29,
                 "death": 512
             }
@@ -27384,7 +27269,7 @@
             "attack_type": "crush",
             "max_range": 10,
             "sounds": {
-                "attack": 2497,
+                "attack": 2567,
                 "defend": 29,
                 "death": 512
             }

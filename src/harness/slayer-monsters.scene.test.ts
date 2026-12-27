@@ -49,6 +49,8 @@ describe('Slayer monsters', () => {
         await player.click(on, row.option);
     };
     /** Puts a monster beside the player, set on them, and gives its hits until it has struck. */
+    /** The movements of whoever struck last. */
+    let itsMoves: number[] = [];
     const struckBy = async (key: string): Promise<number> => {
         const npc = await scene.world.spawnNpc(key, new Position(self().position.x + 1, self().position.y, 0), 'WEST', 0, self().instance, {
             respawn: false,
@@ -56,8 +58,12 @@ describe('Slayer monsters', () => {
         const before = self().skills.hitpoints.level;
         const { turnOn } = await import('@plugins/combat/core/turn-on');
         turnOn(npc, self());
+        itsMoves = [];
         for (let tick = 0; tick < 12 && self().skills.hitpoints.level === before; tick++) {
-            await time.advance(1);
+            const { observations } = await time.advance(1);
+            itsMoves.push(
+                ...observations.filter(o => o.type === 'npc.animation' && o.index === npc.worldIndex).map(o => Number(o.animation)),
+            );
         }
         const lost = before - self().skills.hitpoints.level;
         npc.despawn();
@@ -204,6 +210,8 @@ describe('Slayer monsters', () => {
         self().skills.setLevel('hitpoints', 80);
         expect(await struckBy('rs:cave_horror')).toBe(8);
         expect(await struckBy('rs:fever_spider')).toBe(10);
+        // It bit without a movement until 27 December 2026
+        expect(itsMoves).toEqual([143]);
     });
 
     it.each([
