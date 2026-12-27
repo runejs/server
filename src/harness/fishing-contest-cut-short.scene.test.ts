@@ -21,6 +21,7 @@ describe('Fishing Contest, cut short', () => {
     const WITH_VESTRI = new Position(2821, 3487, 0);
     const BY_PIPES = new Position(2638, 3444, 0);
     const INSIDE_GATE = new Position(2642, 3441, 0);
+    const OUTSIDE_GATE = new Position(2643, 3441, 0);
     const PIPES_SPOT = { x: 2637, y: 3444 };
     const INVENTORY = 3;
     const FRESH: ContestState = { garlicInPipe: false, paid: false, caught: [], strangerGone: false };
@@ -258,6 +259,38 @@ describe('Fishing Contest, cut short', () => {
             await put(WITH_VESTRI);
             await talksTo('Vestri', 'Try not to lose that one.', ['I need another competition pass.']);
             expect(held('rs:fishing_pass')).toBe(1);
+        },
+        PLAY,
+    );
+
+    it(
+        'lets a winner who has lost trophy and pass both have them again, and be done',
+        async () => {
+            set(Stage.hasWon, { strangerGone: true });
+            carries({});
+            await put(WITH_VESTRI);
+            await talksTo('Vestri', 'Try not to lose that one.', ['I need another competition pass.']);
+            expect([held('rs:fishing_pass'), stageOf(hero.player)]).toEqual([1, Stage.hasWon]);
+
+            // With the pass in the bank he has none to give
+            hero.player.inventory.clear();
+            hero.player.bank.add({ itemId: gameId('rs:fishing_pass'), amount: 1 });
+            await put(WITH_VESTRI);
+            await talksTo('Vestri', "You'd better go get it then hadn't you?");
+            hero.player.bank.clear();
+            carries({ 'rs:fishing_pass': 1 });
+
+            await put(OUTSIDE_GATE);
+            await hero.clicks('Open', ({ name, at }) => name === 'Gate' && at.x === 2642 && at.y === 3441);
+            await (await readsTo('Talk to Bonzo')).click(CONTINUE);
+            await until(() => hero.player.position.x <= INSIDE_GATE.x, 8);
+            await put(WITH_BONZO);
+            await (await talksTo('Bonzo', "Don't worry, I have a spare!")).click(CONTINUE);
+            await until(() => held('rs:fishing_trophy') === 1, 5);
+
+            await put(WITH_VESTRI);
+            await (await talksTo('Vestri', "It's even more shiny and gold than I thought possible...")).click(CONTINUE);
+            await until(() => isDone(hero.player), 5);
         },
         PLAY,
     );
