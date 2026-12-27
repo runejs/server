@@ -45,7 +45,6 @@ export const turnOn = (npc: Npc, player: Player, options: TurnOnOptions = {}): b
     if (!npcDetailsOf(npc)?.combat || isDying(npc) || isDying(player)) {
         return false;
     }
-    npc.haltRandomMovement();
     combatStateOf(npc).leash = { x: npc.position.x, y: npc.position.y, range: options.leash ?? TURN_LEASH };
     combatStateOf(npc).besideOthers = options.besideOthers;
     startCombat(npc, player, npcStrategy(npc));
