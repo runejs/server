@@ -110,6 +110,10 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [3391, 3393],
         [3390, 3392],
     ],
+    'quests/observatory-quest/cavern.ts': [
+        [2200, 1562],
+        [2199, 1563],
+    ],
     'quests/ernest-the-chicken/manor.ts': [
         [134, 11446],
         [135, 11447],

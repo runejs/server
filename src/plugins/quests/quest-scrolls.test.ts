@@ -111,6 +111,15 @@ const SCROLLS: { [questId: string]: string[] } = {
         '2000 Hitpoints XP',
         '2000 Defence XP',
     ],
+    // Old School's of 15 March 2013. UNVERIFIED (MF-198): nobody has seen ours
+    'rs:observatory_quest': [
+        'You have completed the Observatory Quest!',
+        '2 Quest Points',
+        '2,250 Crafting XP',
+        'A payment depending on',
+        'which constellation you',
+        'observed',
+    ],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
     // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
     'rs:priest_in_peril': [
@@ -258,6 +267,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:monks_friend',
         // UNVERIFIED (CQ-113): nobody has heard it
         'rs:nature_spirit',
+        // UNVERIFIED (MF-198): nobody has heard it
+        'rs:observatory_quest',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434

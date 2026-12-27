@@ -58,6 +58,9 @@
         "Khazard's stronghold on his battlefield: from within for anybody (Tree Gnome Village)": [2184],
         "The odd looking wall in Seers' Village's smithy: the key in the spine of a book, and from within for anybody (Elemental Workshop I)": [
             3390, 3391
+        ],
+        "The goblins' keep under the Observatory: the key in one of the chests around it, and from within for anybody (Observatory Quest)": [
+            2199, 2200
         ]
     },
     "stays shut": {
