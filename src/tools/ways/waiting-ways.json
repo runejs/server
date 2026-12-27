@@ -41,8 +41,7 @@
         "5044 go-through",
         "6279 climb-down",
         "6481 enter",
-        "6545 open",
-        "6547 open",
+        "6497 climb-down",
         "6560 climb-down"
     ],
     "Dwarf Cannon, which is not built": ["11 climb-up", "15604 open", "15605 open"],

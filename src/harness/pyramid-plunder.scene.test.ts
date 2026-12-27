@@ -297,6 +297,23 @@ describe('Pyramid Plunder', () => {
     );
 
     it(
+        'has a sceptre that goes to three pyramids, out of the last of which one lets oneself',
+        async () => {
+            self().giveItem('rs:pharoah_s_sceptre');
+            page();
+            await walker.item('rs:pharoah_s_sceptre', 'Teleport');
+            await walker.outcome(['Jaldraocht.'], 6);
+            const went = first('gesture', 2881);
+            expect(from(went, 'graphic', 715)).toEqual([0]);
+            expect(Math.max(Math.abs(walker.at.x - 3232), Math.abs(walker.at.y - 2896))).toBeLessThanOrEqual(1);
+            expect(self().inventory.has('rs:pharoah_s_sceptre:9046')).toBe(true);
+            await walker.use('Pyramid entrance', 'Open', { quiet: 6 });
+            expect(walker.at.y).toBe(2900);
+        },
+        PLAY,
+    );
+
+    it(
         'has nobody left in it who logs in again',
         async () => {
             self().teleport(new Position(1934, 4422, 3));
