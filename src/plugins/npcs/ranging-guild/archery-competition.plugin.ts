@@ -160,7 +160,9 @@ const fireAt: objectInteractionActionHandler = async ({ player, position }) => {
     const { launch, travel } = projectileOf(arrow);
     player.playAnimation(BOW_ANIMATION);
     player.playSound(BOW_SOUND);
-    player.playGraphics({ id: launch, delay: 0, height: LAUNCH_HEIGHT });
+    if (launch !== undefined) {
+        player.playGraphics({ id: launch, delay: 0, height: LAUNCH_HEIGHT });
+    }
     // The roll reads the worn bonuses, so it comes before the last arrow leaves the quiver
     const ring = ringStruck(playerRangedRoll(player).attackRoll);
     spendAmmunition(player, arrow);

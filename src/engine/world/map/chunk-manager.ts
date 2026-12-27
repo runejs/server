@@ -58,9 +58,9 @@ export class ChunkManager {
         const mapRegionY = Math.floor(chunkY / 8);
         const mapWorldPositionX = (mapRegionX & 0xff) * 64;
         const mapWorldPositionY = mapRegionY * 64;
-        const regionSettings = this.regionMap.get(`${mapRegionX},${mapRegionY}`)?.mapFile?.tileSettings;
-
+        // Before it is asked: the first tile of a square not loaded yet would answer as open ground
         this.registerMapRegion(mapRegionX, mapRegionY);
+        const regionSettings = this.regionMap.get(`${mapRegionX},${mapRegionY}`)?.mapFile?.tileSettings;
 
         if (!regionSettings) {
             return new Tile(position.x, position.y, position.level);

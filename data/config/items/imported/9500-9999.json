@@ -4978,7 +4978,11 @@
             }
         },
         "metadata": {
-            "wikiId": "Training_arrows"
+            "wikiId": "Training_arrows",
+            "projectile": {
+                "launch": 806,
+                "travel": 805
+            }
         }
     },
     "rs:training_arrows:stack_4": {

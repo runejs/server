@@ -195,6 +195,7 @@ describe('getting to the Mage Arena', () => {
         await player.click(lever.ref, 'Pull');
         const said = await talkThrough(["Yes I'm brave."], 20);
         expect(said.join(' ')).toContain('Warning! Pulling the lever will teleport you deep into the wilderness.');
+        expect(said.join(' ')).toContain('Are you sure you wish to pull it?');
         await time.advance(8);
         expect(at()).toEqual({ x: 3154, y: 3924, level: 0 });
 

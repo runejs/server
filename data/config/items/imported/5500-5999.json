@@ -2549,43 +2549,10 @@
                 }
             ]
         },
+        "extends": "rs:adamant_arrow_base",
         "examine": "Venomous-looking arrows.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "adamant_metal"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 30
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 31,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Adamant_arrow",
             "poison": {
@@ -2835,6 +2802,15 @@
     },
     "rs:mithril_arrow_p_plus_plus": {
         "extends": "rs:mithril_arrow_base",
+        "examine": "Venomous-looking arrows.",
+        "tradable": true,
+        "weight": 0,
+        "metadata": {
+            "wikiId": "Mithril_arrow",
+            "poison": {
+                "damage": 6
+            }
+        },
         "cache": {
             "name": "Mithril arrow(p++)",
             "value": 32,
@@ -2883,22 +2859,6 @@
                     "amount": 5
                 }
             ]
-        },
-        "examine": "Venomous-looking arrows.",
-        "tradable": true,
-        "weight": 0,
-        "equipment_data": {
-            "requirements": {
-                "skills": {
-                    "ranged": 30
-                }
-            }
-        },
-        "metadata": {
-            "wikiId": "Mithril_arrow",
-            "poison": {
-                "damage": 6
-            }
         }
     },
     "rs:adam_arrow_p_plus_plus": {
@@ -2951,43 +2911,10 @@
                 }
             ]
         },
+        "extends": "rs:adamant_arrow_base",
         "examine": "Venomous-looking arrows.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "adamant_metal"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 30
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 31,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Adamant_arrow",
             "poison": {
@@ -3918,43 +3845,10 @@
                 ]
             ]
         },
+        "extends": "rs:bronze_javelin_base",
         "examine": "A bronze tipped javelin.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bronze_metal"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 1
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 5
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 6,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Bronze_javelin",
             "poison": {
@@ -4263,43 +4157,10 @@
                 ]
             ]
         },
+        "extends": "rs:bronze_javelin_base",
         "examine": "A bronze tipped javelin.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "quiver",
-            "bronze_metal"
-        ],
-        "equipment_data": {
-            "equipment_slot": "quiver",
-            "requirements": {
-                "skills": {
-                    "ranged": 1
-                }
-            },
-            "offensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 5
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 6,
-                "magic_damage": 0
-            }
-        },
         "metadata": {
             "wikiId": "Bronze_javelin",
             "poison": {
@@ -5313,55 +5174,10 @@
                 ]
             ]
         },
+        "extends": "rs:adamant_knife_base",
         "examine": "A finely balanced throwing knife.",
         "tradable": true,
         "weight": 0,
-        "equippable": true,
-        "groups": [
-            "equipment",
-            "weapon",
-            "main_hand",
-            "adamant_metal"
-        ],
-        "equipment_data": {
-            "equipment_slot": "main_hand",
-            "equipment_type": "one_handed",
-            "requirements": {
-                "skills": {
-                    "ranged": 30
-                }
-            },
-            "offensive_bonuses": {
-                "speed": 3,
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 15
-            },
-            "defensive_bonuses": {
-                "stab": 0,
-                "slash": 0,
-                "crush": 0,
-                "magic": 0,
-                "ranged": 0
-            },
-            "skill_bonuses": {
-                "strength": 0,
-                "prayer": 0,
-                "ranged_strength": 14,
-                "magic_damage": 0
-            },
-            "weapon_info": {
-                "style": "darts",
-                "animations": {
-                    "attack": {
-                        "shoot": 929
-                    },
-                    "block": 424
-                }
-            }
-        },
         "metadata": {
             "wikiId": "Adamant_knife",
             "poison": {
