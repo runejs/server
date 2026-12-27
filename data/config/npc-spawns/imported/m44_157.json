@@ -67,7 +67,7 @@
         "spawn_x": 2857,
         "spawn_y": 10075,
         "movement_radius": 0,
-        "face": "SOUTH"
+        "face": "NORTH"
     },
     {
         "npc": "rs:guard:1148",

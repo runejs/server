@@ -8352,9 +8352,9 @@
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 355,
-                "defend": 357,
-                "death": 356
+                "attack": 309,
+                "defend": 311,
+                "death": 310
             }
         },
         "drop_table": [
@@ -8411,9 +8411,9 @@
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 355,
-                "defend": 357,
-                "death": 356
+                "attack": 309,
+                "defend": 311,
+                "death": 310
             }
         },
         "drop_table": [
@@ -9950,7 +9950,8 @@
             "ranged": 0
         },
         "animations": {
-            "defend": 415
+            "defend": 415,
+            "death": 2553
         },
         "combat": {
             "type": "magic",
@@ -9976,8 +9977,8 @@
                 }
             ],
             "sounds": {
-                "defend": 513,
-                "death": 512
+                "defend": 664,
+                "death": 906
             }
         },
         "drop_table": [
@@ -10043,7 +10044,8 @@
             "ranged": 0
         },
         "animations": {
-            "defend": 415
+            "defend": 415,
+            "death": 2553
         },
         "combat": {
             "type": "magic",
@@ -10069,8 +10071,8 @@
                 }
             ],
             "sounds": {
-                "defend": 513,
-                "death": 512
+                "defend": 664,
+                "death": 906
             }
         },
         "drop_table": [
@@ -10136,7 +10138,8 @@
             "ranged": 0
         },
         "animations": {
-            "defend": 415
+            "defend": 415,
+            "death": 2553
         },
         "combat": {
             "type": "magic",
@@ -10162,8 +10165,8 @@
                 }
             ],
             "sounds": {
-                "defend": 513,
-                "death": 512
+                "defend": 664,
+                "death": 906
             }
         },
         "drop_table": [
@@ -10229,7 +10232,8 @@
             "ranged": 0
         },
         "animations": {
-            "defend": 415
+            "defend": 415,
+            "death": 2553
         },
         "combat": {
             "type": "magic",
@@ -10255,8 +10259,8 @@
                 }
             ],
             "sounds": {
-                "defend": 513,
-                "death": 512
+                "defend": 664,
+                "death": 906
             }
         },
         "drop_table": [
@@ -16942,9 +16946,9 @@
             "attack_type": "crush",
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [
@@ -17260,9 +17264,9 @@
             "attack_type": "crush",
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [
@@ -17578,9 +17582,9 @@
             "attack_type": "crush",
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [
@@ -17896,9 +17900,9 @@
             "attack_type": "crush",
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [
@@ -18214,9 +18218,9 @@
             "attack_type": "crush",
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [
@@ -18532,9 +18536,9 @@
             "attack_type": "crush",
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [

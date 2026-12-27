@@ -200,8 +200,9 @@ describe('its guards', () => {
                 const { observations } = await time.advance(60);
                 // One who sleeps strikes nobody, however near
                 expect(observations.filter(({ type, animation }) => type === 'npc.animation' && Number(animation) === 284)).toEqual([]);
+                // Mushroom's snore is placed on his tile; those near Twig and Berry hear theirs as their own
                 const heard = observations.filter(
-                    ({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === SNORE,
+                    ({ type, soundId }) => /^message\.PlaySound(AtPosition)?$/.test(String(type)) && Number(soundId) === SNORE,
                 );
                 expect(config.findNpc(guard.key).animations?.stand).toBe(stance);
                 expect(heard.length).toBeGreaterThanOrEqual(atLeast);
