@@ -16,6 +16,7 @@ const crowd = (seed: number, spawns: Record<string, string>, at = { x: 3222, y: 
         [3, -2],
         [-2, 4],
         [2, 4],
+        [0, -4],
     ];
     const npcs: Record<string, Npc> = {};
     let scene: Scene;
@@ -67,6 +68,7 @@ describe('people of the Ardougnes', () => {
         quiet: 'rs:mourner:371',
         civilian: 'rs:civilian:787',
         clerk: 'rs:clerk',
+        monk: 'rs:monk:281',
     });
 
     it('has a mourner outside the walls warn of the plague, and the head of them ask how one got in', async () => {
@@ -75,6 +77,12 @@ describe('people of the Ardougnes', () => {
         expect(warned).toContain('typical flu symptoms.');
         expect(await talkTo(npcs.head, ["So what's a mourner?"])).toContain("We're working for King Lathas of East Ardougne.");
         expect(await talkTo(npcs.byEdmonds)).toContain('Is it fancy dress?');
+    });
+
+    it("has Brother Omad's monk wish peace over his head", async () => {
+        const wished = jest.spyOn(npcs.monk, 'say');
+        await talkTo(npcs.monk, [], 10);
+        expect(wished.mock.calls).toEqual([['Peace brother']]);
     });
 
     it('has a sick mourner say nothing', async () => {
@@ -137,5 +145,52 @@ describe('a mourner in West Ardougne', () => {
         const said = await talkTo(npcs.mourner, ["I'm looking for a woman named Elena."]);
         expect(said).toContain('how did you get over here?');
         expect(said).toContain('She must be mad coming over here voluntarily.');
+    });
+});
+
+/** The men and women who are townsfolk by name alone: West Ardougne's, shut in by the plague, and the werewolves of Canifis. */
+describe('men and women with words of their own', () => {
+    const { npcs, talkTo } = crowd(131, {
+        outsider: 'rs:man:728',
+        shutIn: 'rs:woman:354',
+        kingTyras: 'rs:man:351',
+        mourners: 'rs:woman:353',
+        toughLife: 'rs:woman:360',
+        werewolf: 'rs:woman:1027',
+    });
+
+    it('has West Ardougne ask to be let out, or to be let alone', async () => {
+        expect(await talkTo(npcs.outsider)).toContain('An outsider! Can you get me out of this hell hole?');
+        expect(await talkTo(npcs.shutIn)).toContain('People from the outside shut us in like animals.');
+        expect(await talkTo(npcs.mourners)).toContain("They won't even let me send a letter out to my family.");
+    });
+
+    it('has them answer what they are asked of the plague', async () => {
+        const cursed = await talkTo(npcs.kingTyras, ['Why, what has he done?']);
+        expect(cursed).toContain('Curse King Tyras.');
+        expect(cursed).toContain('leaving us to clear up the pieces.');
+        const tough = await talkTo(npcs.toughLife, ['Yes, living in a plague city must be hard.']);
+        expect(tough).toContain('Life is tough.');
+        expect(tough).toContain("I'm perfectly healthy, not gonna infect anyone.");
+    });
+
+    it('has a werewolf of Canifis snub whoever speaks to her, before a word is said', async () => {
+        const snubs = [
+            'If I were as ugly as you I would not dare to show my face in public!',
+            'Out of my way, punk.',
+            'Hmm... you smell strange...',
+            'Leave me alone.',
+            "Don't talk to me again if you value your life!",
+            'Get lost!',
+            "I don't have anything to give you so leave me alone, mendicant.",
+            'Have you no manners?',
+            "I don't have time for this right now.",
+            'I have no interest in talking to a pathetic meat bag like yourself.',
+        ];
+        for (let time = 0; time < 3; time++) {
+            const heard = await talkTo(npcs.werewolf);
+            expect(snubs.filter(snub => heard.includes(snub))).toHaveLength(1);
+            expect(heard).not.toContain("how's it going?");
+        }
     });
 });

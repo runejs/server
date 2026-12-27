@@ -1358,6 +1358,7 @@ export class Player extends Actor {
         const originalPosition = this.position.copy();
         this.metadata.lastPosition = originalPosition;
         this.position = newPosition;
+        this.isPutDown();
         this.metadata.teleporting = true;
         this.stepped(originalPosition, newPosition, true);
 

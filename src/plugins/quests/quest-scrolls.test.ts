@@ -38,6 +38,16 @@ const SCROLLS: { [questId: string]: string[] } = {
         '2,175 Thieving XP',
     ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
+    // Not among those looked at: Old School's of May and June 2013, by the OSRS wiki's pictures
+    'rs:gertrudes_cat': [
+        "You have completed the Gertrude's Cat Quest!",
+        '1 Quest Point',
+        'A kitten!',
+        '1525 Cooking XP',
+        'A chocolate cake',
+        'A bowl of stew.',
+        'Raise cats.',
+    ],
     'rs:goblin_diplomacy': ['You have completed the Goblin Diplomacy Quest!', '5 Quest Points', '200 Crafting XP', 'A gold bar'],
     // Without the picture's last line, "Access to Tarn's lair", which is younger than our cache (14 March 2007)
     'rs:haunted_mine': ['You have completed the Haunted Mine Quest!', '2 Quest Points', '22,000 Strength XP'],
@@ -161,6 +171,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-105): nobody has heard it
         'rs:family_crest',
         'rs:fight_arena',
+        // UNVERIFIED (GC-11): nobody has heard it
+        'rs:gertrudes_cat',
         'rs:haunted_mine',
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it

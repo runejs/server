@@ -142,6 +142,7 @@ export const gnomeWomanTalk = (player: Player): DialogueTree[] => [
 ];
 
 export const MONKS = ['rs:monk', 'rs:monk:651', 'rs:monk:803'];
+
 /**
  * Those of the Long Hall, and the men and women Barbarian Village got when it was rebuilt (3246 to 3263, `fai_barbarian_*`):
  * the OSRS wiki's Transcript:Barbarian (rev 15430777) is one page for them all. 3254 is Hunding.

@@ -3,7 +3,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
-import { CITIZENS, citizenTalk } from './citizens';
+import { CITIZENS, EAST_ARDOUGNE_CITIZENS, citizenTalk, eastArdougneTalk } from './citizens';
 import { BARBARIANS, GNOMES, GNOME_WOMEN, MONKS, barbarianTalk, gnomeTalk, gnomeWomanTalk, monkTalk } from './common-kinds';
 
 /**
@@ -38,6 +38,10 @@ export default {
         lastWord(
             CITIZENS,
             talk(hello(`Hello, how's it going?`), ({ player, npc }) => pick(citizenTalk(player, npc))),
+        ),
+        lastWord(
+            EAST_ARDOUGNE_CITIZENS,
+            talk(hello(`Hello, how's it going?`), ({ player, npc }) => pick(eastArdougneTalk(player, npc))),
         ),
         lastWord(
             MONKS,
