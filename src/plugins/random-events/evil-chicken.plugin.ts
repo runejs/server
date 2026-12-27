@@ -1,5 +1,6 @@
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { addRandomEvent, eventOver } from './core/events';
 import { guardianFor } from './core/guardians';
@@ -54,7 +55,10 @@ const fights = async (visit: Visit): Promise<void> => {
     await visitorTicks(npc, WAITS_TICKS);
     turnOn(npc, player, { leash: 0 });
     for (let stayed = 0; stayed < STAYS_TICKS && !isLostBy(visit); stayed += CASTS_EVERY) {
-        npc.say(oneOf(LINES)(player));
+        // Nothing to one who has died beside it, and may be back within its sight
+        if (combatStateOf(npc).target === player && !isDying(player)) {
+            npc.say(oneOf(LINES)(player));
+        }
         await visitorTicks(npc, CASTS_EVERY);
     }
     npc.despawn();

@@ -13059,17 +13059,19 @@
             "ranged": 50
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 428,
+            "defend": 430,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its own cry when struck is that of the elf of Isafdar with the same weapon (OSRS 2969). A recording of one struck by another's hand would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "attack_range": 2,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 1353,
+                "defend": 1349,
+                "death": 426
             }
         },
         "drop_table": [
@@ -13366,17 +13368,19 @@
             "ranged": 50
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 428,
+            "defend": 430,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its own cry when struck is that of the elf of Isafdar with the same weapon (OSRS 2969). A recording of one struck by another's hand would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "attack_range": 2,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 1353,
+                "defend": 1349,
+                "death": 426
             }
         },
         "drop_table": [
@@ -13962,8 +13966,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head",
-        "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head"
     },
     "rs:elf_warrior:2362": {
         "cache": {
@@ -14293,8 +14296,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head",
-        "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head"
     },
     "rs:goreu": {
         "cache": {

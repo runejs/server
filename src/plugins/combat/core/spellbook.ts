@@ -1,5 +1,5 @@
+import { tabIndex } from '@engine/interface/interface-state';
 import type { Player } from '@engine/world/actor/player/player';
-import { SidebarTab } from '@engine/world/actor/player/player';
 import { ANCIENT_SPELLBOOK_WIDGET, SPELLBOOK_WIDGET } from './spells';
 
 export type Spellbook = 'standard' | 'ancient';
@@ -15,7 +15,7 @@ export const spellbookWidget = (book: Spellbook): number => (book === 'ancient' 
  * Shows the player's book on the magic tab.
  */
 export const showSpellbook = (player: Player): void => {
-    player.setSidebarWidget(SidebarTab.MAGIC, spellbookWidget(spellbookOf(player)));
+    player.setSidebarWidget(tabIndex.spells, spellbookWidget(spellbookOf(player)));
 };
 
 /**

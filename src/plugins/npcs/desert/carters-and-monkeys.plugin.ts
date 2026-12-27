@@ -5,13 +5,14 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { askCarter, isCurseLifted } from '@plugins/quests/spirits-of-the-elid/neighbours';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { plainTalk } from '../talk/plain-talk';
 
 /**
  * The monkeys that keep the rug merchants company, and Ali the Carter, who sells water in Nardah for as long as its fountain is dry: the
- * OSRS wiki's Transcript:Monkey (magic carpet) (rev 15033159) and Ali the Carter (rev 14973995), he as before Spirits of the Elid, which is
- * not built. A monkey is understood with an m'speak amulet on.
+ * OSRS wiki's Transcript:Monkey (magic carpet) (rev 15033159) and Ali the Carter (rev 14973995), who has
+ * less to laugh about after Spirits of the Elid. A monkey is understood with an m'speak amulet on.
  *
  * UNVERIFIED (CW-122): that they said this in 2006, and their faces. A film of 2005 to 2007 would settle it.
  */
@@ -51,19 +52,37 @@ const wantsABanana = (player: Player): DialogueTree => [
           ]),
 ];
 
+const criesHisWater: DialogueTree[number] = npc => [
+    Mood.happy,
+    `Water, water get your fresh water here, 1000 coins a waterskin, a bargain in these difficult times.`,
+];
+const businessDriedUp: DialogueTree = [
+    player => [Mood.quiz, `You look glum.`],
+    npc => [Mood.sad, `Business here really seems to have dried up. I had a good thing going here and you spoiled it.`],
+    player => [Mood.neutral, `Well it serves you right really. Taking advantage of people like that.`],
+    npc => [Mood.quiz, `So want to buy some water?`],
+    player => [Mood.quiz, `How much?`],
+    npc => [Mood.neutral, `To you 1000 coins for a waterskin!`],
+];
+
 const carter = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
     let buys = false;
     await dialogue(
         [player, { npc, key: 'npc' }],
         [
-            npc => [Mood.happy, `Water, water get your fresh water here, 1000 coins a waterskin, a bargain in these difficult times.`],
+            ...(isCurseLifted(player) ? businessDriedUp : [criesHisWater]),
             options => [
-                `That's extortionate! Why so much?`,
-                [
-                    player => [Mood.angry, `That's extortionate! Why so much?`],
-                    npc => [Mood.neutral, `Well it's the cheapest water you'll find in this town.`],
-                ],
-                `Ok, I'll buy some!`,
+                ...(isCurseLifted(player)
+                    ? []
+                    : [
+                          `That's extortionate! Why so much?`,
+                          [
+                              player => [Mood.angry, `That's extortionate! Why so much?`],
+                              npc => [Mood.neutral, `Well it's the cheapest water you'll find in this town.`],
+                              ...askCarter(player),
+                          ] as DialogueTree,
+                      ]),
+                isCurseLifted(player) ? `Ok, I feel sorry for you.` : `Ok, I'll buy some!`,
                 [execute(() => (buys = true))],
                 `I think I'll give it a miss.`,
                 [player => [Mood.neutral, `I think I'll give it a miss.`]],

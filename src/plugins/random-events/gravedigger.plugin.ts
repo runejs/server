@@ -4,6 +4,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
@@ -16,7 +17,7 @@ import { Mood } from '@plugins/quests/mesanim';
 import type { LandscapeObject } from '@runejs/filestore';
 import { addRandomEvent } from './core/events';
 import { FOR_ONE_WHO_HAS_ALL, owns, single } from './core/rewards';
-import { type Gift, type Stay, awaited, roomEvent, stayIn, things } from './core/rooms';
+import { type Gift, type Stay, UPPER_TABS, awaited, roomEvent, stayIn, things } from './core/rooms';
 import { tumbles } from './core/turning';
 
 /**
@@ -163,8 +164,9 @@ addRandomEvent(
         landsInSilence: true,
         bounds: { x: 1921, y: 4993, w: 14, h: 14, level: 0 },
         cast: [{ npc: LEO, at: new Position(1928, 5003, 0), face: 'SOUTH' }],
-        // The coffins are carried, and what the pack has no room for is put into the mausoleum
-        shuts: [],
+        // The coffins are carried, and what the pack has no room for is put into the mausoleum: above, only the pack is there, and below, all but the
+        // emotes (films of 27 July and 20 October 2006: r49lAWIWDHY, iE7c1l4I3e8)
+        shuts: [...UPPER_TABS.filter(tab => tab !== tabIndex.inventory), tabIndex.emotes],
         takenBack: COFFINS,
         plays: async stay => {
             const { player } = stay;
