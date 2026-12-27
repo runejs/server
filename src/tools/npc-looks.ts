@@ -160,7 +160,7 @@ export const LOOKS: readonly Looks[] = [
     // By their weapons as the client draws them: the elves' and the hideout's Mourners' polearm, and the Tyras guards' halberd,
     // swept as the recorded 13 were (cap2972), from two tiles (the OSRS wiki; tip.it, October 2006), and the staves of Nardah's guards
     {
-        of: /^(regicide_darkelf2|mourner_hideout_guard)$/,
+        of: /^(regicide_darkelf2|mourning_guard_melee2?|mourner_hideout_guard)$/,
         attack: 'human_spear_spike',
         defend: 'human_spear_block',
         death: 'human_death',
