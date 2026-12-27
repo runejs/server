@@ -10,8 +10,8 @@ import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/a
  * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
  */
 const SCROLLS: { [questId: string]: string[] } = {
-    // UNVERIFIED (MF-193): Lost City's; salmoneus.net's picture of it, kept on 5 February 2007, has not been looked at
-    'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 Coins'],
+    // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
+    'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 coins'],
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
     'rs:demon_slayer': ['You have completed the Demon Slayer Quest!', '3 Quest Points', 'Silverlight'],
     'rs:dorics_quest': ["You have completed Doric's Quest!", '1 Quest Point', '1300 Mining XP', '180 coins', "Use of Doric's Anvils"],

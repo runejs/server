@@ -298,7 +298,7 @@ describe('Clock Tower', () => {
             await walker.step(2);
             const scroll = said(await walker.screen());
             expect(scroll).toContain('You have completed the Clock Tower Quest!');
-            expect(scroll).toContain('500 Coins');
+            expect(scroll).toContain('500 coins');
             await walker.closeScreen();
             expect([isDone(walker.me), walker.count('rs:coins'), await varp()]).toEqual([true, 500, 8 + 16]);
             expect(said(await walker.talk('Brother Kojo'))).toContain("It's just like new.");
