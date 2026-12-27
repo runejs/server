@@ -95,8 +95,8 @@ describe('Hazeel Cult, for Ceril', () => {
             journal.splice(0);
             expect(said(await boardsRaft(walker, 2567, 9679))).toContain('past the islands until it reaches the end');
             expect(walker.at).toEqual({ x: 2606, y: 9692, level: 0 });
-            // Heard in the tick that takes them there
-            expect(ticksOf(journal, 'sound', 2372)).toEqual([lastOf(journal, 'step')]);
+            // Heard once, in the tick after the last step up to it
+            expect(ticksOf(journal, 'sound', 2372)).toEqual([lastOf(journal, 'step')! + 1]);
             await walker.go(2607, 9672, 1);
             const threatened = said(await walker.talk('Alomone'));
             expect(threatened).toContain("Well you won't live long enough to tell anyone! DIE!!!");
