@@ -1,10 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
-import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
-import { waitsThere } from '@plugins/quests/waits-there';
-import { FIREMAKING_LOGS } from '@plugins/skills/firemaking/data';
 import { Stage, hasMark, stageOf } from './stages';
 
 /** Godric and Eadgar through the bars, from four tiles off (OSRS 740 t1789 and t1851, 741 t68); and Eadgar at home. troll_godric.rs2, troll_eadgar.rs2. */
@@ -42,82 +40,33 @@ const WELCOMES = [
     `Welcome to Mad Eadgar's! Serving all day, every day!`,
 ];
 const NO_THANKS = `No thanks, Eadgar.`;
-const noThanks: DialogueTree = [player => [Mood.neutral, NO_THANKS], eadgar => [Mood.happy, `Your loss!`]];
-const EATS = 829;
-const EAT_SOUND = 'rs:sound/eat';
-const HEALS = 20;
 
-/** The stew for the first logs in the pack, of whatever wood: eaten where one stands. */
-const servesStew = async (player: Player, talk: (tree: DialogueTree) => Promise<boolean>): Promise<void> => {
-    const slot = player.inventory.items.findIndex(
-        item => item !== null && FIREMAKING_LOGS.some(({ logItem }) => logItem.gameId === item.itemId),
-    );
-    if (slot === -1) {
-        await talk([eadgar => [Mood.angry, `You don't have any logs! I may be mad, but I'm not stupid!`]]);
-        return;
-    }
-    player.removeItem(slot);
-    await talk([eadgar => [Mood.happy, `Here you go! Enjoy!`]]);
-    player.sendMessage('You get a bowl of mountain goat stew.');
-    player.playAnimation(EATS);
-    player.playSound(EAT_SOUND);
-    if (!(await waitsThere(player, 1))) {
-        return;
-    }
-    player.sendMessage('You eat the mountain goat stew.');
-    const { hitpoints } = player.skills;
-    if (hitpoints.level < hitpoints.levelForExp) {
-        player.sendMessage('It heals some health.');
-        player.skills.setHitpoints(Math.min(hitpoints.levelForExp, hitpoints.level + HEALS));
-    }
-};
-
-const STEW = `I'd like some mountain goat stew, please.`;
 /**
- * At home, level 2 of his cave, where he is once somebody has freed him.
- *
- * UNVERIFIED (CB-107): that his stew is to be had now; Jagex's list of rewards (article 1760) has it under Eadgar's Ruse, Lost City asks for nothing.
+ * At home, level 2 of his cave, where he is once somebody has freed him. What he has to offer, his mountain goat stew, comes with Eadgar's Ruse:
+ * Jagex's own list of rewards (article 1760) has it there (CB-107, settled by the coordinator, 27 December 2026).
  */
-const atHome = async (player: Player, talk: (tree: DialogueTree) => Promise<boolean>): Promise<void> => {
-    let orders = false;
-    await talk([
-        player => [Mood.happy, `Hi!`],
-        eadgar => [Mood.happy, WELCOMES[randomBetween(0, WELCOMES.length - 1)]],
-        eadgar => [Mood.happy, `Would you care to sample our delicious home cooking?`],
-        options => [
-            `Why do you live so close to the trolls?`,
-            [
-                player => [Mood.confused, `Why do you live so close to the trolls? Isn't it dangerous?`],
-                eadgar => [
-                    Mood.happy,
-                    `Well, I suppose I do keep getting captured by the trolls and thrown in prison...But they always release me in the end, I'm far too old and skinny for their tastes.`,
-                ],
-                eadgar => [Mood.happy, `In any case, this is my home, and I'm not leaving it. And this area has the tastiest goats!`],
+const AT_HOME: DialogueTree = [
+    player => [Mood.happy, `Hi!`],
+    eadgar => [Mood.happy, WELCOMES[randomBetween(0, WELCOMES.length - 1)]],
+    eadgar => [Mood.happy, `Would you care to sample our delicious home cooking?`],
+    options => [
+        `Why do you live so close to the trolls?`,
+        [
+            player => [Mood.confused, `Why do you live so close to the trolls? Isn't it dangerous?`],
+            eadgar => [
+                Mood.happy,
+                `Well, I suppose I do keep getting captured by the trolls and thrown in prison...But they always release me in the end, I'm far too old and skinny for their tastes.`,
             ],
-            `What do you have to offer?`,
-            [
-                player => [Mood.confused, `What do you have to offer?`],
-                eadgar => [
-                    Mood.happy,
-                    `The chef's recommendation for today is mountain goat stew. I'll give some stew in exchange for logs for my fire. They're hard to come by around here.`,
-                ],
-                options => [STEW, [player => [Mood.neutral, STEW], execute(() => (orders = true))], NO_THANKS, [leadTo(() => noThanks)]],
-            ],
-            NO_THANKS,
-            [leadTo(() => noThanks)],
+            eadgar => [Mood.happy, `In any case, this is my home, and I'm not leaving it. And this area has the tastiest goats!`],
         ],
-    ]);
-    if (orders) {
-        await servesStew(player, talk);
-    }
-};
+        NO_THANKS,
+        [player => [Mood.neutral, NO_THANKS], eadgar => [Mood.happy, `Your loss!`]],
+    ],
+];
 
 /** His cell lies in the map square to the west of his cave. */
 const CAVE_FROM_X = 2880;
 export const talkToEadgar: npcInteractionActionHandler = async ({ player, npc }) => {
-    if (npc.position.x < CAVE_FROM_X) {
-        await dialogue([player, { npc, key: 'eadgar', minds: 'any' }], inHisCell(player));
-        return;
-    }
-    await atHome(player, tree => dialogue([player, { npc, key: 'eadgar' }], tree));
+    const home = npc.position.x >= CAVE_FROM_X;
+    await dialogue([player, { npc, key: 'eadgar', ...(home ? {} : { minds: 'any' }) }], home ? AT_HOME : inHisCell(player));
 };

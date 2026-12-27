@@ -247,7 +247,7 @@ describe('Troll Stronghold, cut short', () => {
     );
 
     it(
-        'has Eadgar at home for whoever has freed him, who cooks for logs; and an empty cave for the others',
+        'has Eadgar at home for whoever has freed him, with no stew before his Ruse; and an empty cave for the others',
         async () => {
             const BY_CAVE = new Position(2893, 3671, 0);
             questAt(hero.player, QUEST_ID, Stage.enteredPrison);
@@ -262,16 +262,17 @@ describe('Troll Stronghold, cut short', () => {
             await until(() => hero.player.position.y > 10000);
             expect(hero.player.position.level).toBe(2);
             await put(new Position(2891, 10085, 2));
-            const ORDER = ['What do you have to offer?', "I'd like some mountain goat stew, please."];
-            carries();
-            expect(await speaksTo('Eadgar', ORDER)).toContain("I may be mad, but I'm not stupid!");
             carries('rs:oak_logs');
-            const lines = told(hero.player);
-            hero.player.skills.setLevel('hitpoints', 50);
-            expect(await speaksTo('Eadgar', ORDER)).toContain('Here you go! Enjoy!');
-            await until(() => lines.includes('It heals some health.'));
-            expect([held('rs:oak_logs'), hero.player.skills.hitpoints.level]).toEqual([0, 70]);
-            hero.player.skills.setLevel('hitpoints', 2000);
+            await hero.clicks('Talk-to', isNpc('Eadgar'));
+            const talk = new Conversation(hero.channel, time);
+            for (let step = 0; step < 6 && !(await box()).includes('No thanks, Eadgar.'); step++) {
+                await talk.click('Click here to continue').catch(() => time.advance(1));
+            }
+            expect(await box()).not.toContain('What do you have to offer?');
+            hero.player.interfaceState.closeAllSlots();
+            expect(await speaksTo('Eadgar', ['Why do you live so close to the trolls?'])).toContain('this area has the tastiest goats!');
+            expect(await speaksTo('Eadgar', ['No thanks, Eadgar.'])).toContain('Your loss!');
+            expect(held('rs:oak_logs')).toBe(1);
         },
         PLAY,
     );
