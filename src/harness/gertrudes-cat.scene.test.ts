@@ -30,6 +30,9 @@ describe("Gertrude's Cat", () => {
     let time: Lockstep;
     let walker: Walker;
     let journal: Entry[];
+    /** Each mew of a crate, as it is said and as it is heard. */
+    const mews: { tick: number; tile: string }[] = [];
+    const heardAt: typeof mews = [];
 
     const heard = (line: string): number => ticksOf(journal, 'line', line).length;
     const stage = async () => (await player.varp(VARP)).value;
@@ -58,6 +61,21 @@ describe("Gertrude's Cat", () => {
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
+        const { world } = scene;
+        const { playLocationSound } = world;
+        world.playLocationSound = (position, instanceId, sound, ...rest) => {
+            if (sound === 'rs:sound/kittens_mew') {
+                heardAt.push({ tick: world.currentTick, tile: `${position.x},${position.y}` });
+            }
+            playLocationSound.call(world, position, instanceId, sound, ...rest);
+        };
+        for (const crate of world.findNpcsByKey('rs:crate')) {
+            const { say } = crate;
+            crate.say = words => {
+                mews.push({ tick: world.currentTick, tile: `${crate.position.x},${crate.position.y}` });
+                say.call(crate, words);
+            };
+        }
     }, 240_000);
 
     afterAll(async () => {
@@ -189,4 +207,15 @@ describe("Gertrude's Cat", () => {
         },
         PLAY,
     );
+
+    it('has each of the six crates mew by itself, seen and heard, once every 25 to 49 ticks', async () => {
+        await time.advance(100);
+        expect(heardAt).toEqual(mews);
+        for (const [x, y] of CRATES) {
+            const ticks = mews.filter(({ tile }) => tile === `${x},${y}`).map(({ tick }) => tick);
+            expect(ticks.length).toBeGreaterThan(1);
+            const gaps = ticks.slice(1).map((tick, nth) => tick - ticks[nth]);
+            expect(gaps.filter(gap => gap < 25 || gap > 49)).toEqual([]);
+        }
+    }, 120_000);
 });

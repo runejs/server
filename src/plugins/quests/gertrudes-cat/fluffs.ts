@@ -28,6 +28,11 @@ const LOST_KITTEN = 'rs:kitten';
 
 const Seq = { REACHES_DOWN: 827, SCRATCHES: 315 };
 const SCRATCH = 3;
+/**
+ * UNVERIFIED (GC-37): that her scratch is heard, and as this, a grown cat's attack by Jagex's name for it. Nobody recorded hers; a kitten's blow with the
+ * same movement has the kittens' own, 48 times of 48 (OSRS 3213). A film with sound would settle it.
+ */
+const SCRATCHES = 'rs:sound/cat_attack';
 
 const MILK = 'rs:bucket_of_milk';
 const BUCKET = 'rs:bucket';
@@ -60,6 +65,7 @@ const scratched = async ({ player, npc }: NpcInteractionAction): Promise<boolean
         await player.delayManager.scriptDelay(1);
         npc.say('Hisss!');
         npc.playAnimation(Seq.SCRATCHES);
+        npc.playSound(SCRATCHES);
         await player.delayManager.scriptDelay(0);
         dealDamage(player, { damage: SCRATCH, atOnce: true });
         player.forceChat('Ouch!');
@@ -215,19 +221,17 @@ export const searchEmpty =
         player.sendMessage('You can hear kittens mewing close by...');
     };
 
-const MEW = { every: [5, 24], oneIn: 5 } as const;
+const MEW = { every: [25, 49], sound: 'rs:sound/kittens_mew', radius: 10 } as const;
 /**
- * The crates mew.
- *
- * UNVERIFIED (MF-87): one time in five, every 5 to 24 ticks, is Lost City's. The mews in 25 recordings would settle it, once counted.
+ * The crates mew, each by itself, once every 25 to 49 ticks and the first time no sooner, whether anybody has anything to look for there or not:
+ * 738 of them in 38 recordings (OSRS 3225 has 468 gaps, none shorter), each seen and heard in the same tick.
  */
 export const mews = async (crate: Npc): Promise<void> => {
     try {
         while (crate.exists) {
             await crate.tickQueue.requestTicks({ ticks: randomBetween(...MEW.every), pausable: true });
-            if (randomBetween(1, MEW.oneIn) === 1) {
-                crate.say('Mew!');
-            }
+            crate.say('Mew!');
+            activeWorld.playLocationSound(crate.position, crate.instance.instanceId, MEW.sound, 1, MEW.radius, MEW.radius);
         }
     } catch {
         // The crate left the world
