@@ -43,7 +43,7 @@ export default {
                     title: 'You have completed the Tribal Totem Quest!',
                     rewardText: ['1775 Thieving XP', 'Swordfish'],
                     itemId: gameId(TOTEM),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
