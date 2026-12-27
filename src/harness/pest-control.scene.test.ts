@@ -202,7 +202,9 @@ describe('Pest Control', () => {
         }
         const damage = game().damageOf(self());
         expect(damage).toBeGreaterThan(0);
-        await time.advance(1);
+        // The strip is written once a tick, before that tick's blows: the last of them stands on it a tick later, when none follows
+        clearTheIsland();
+        await time.advance(2);
         expect(await overlay()).toContain(String(game().damageOf(self())));
     }, 400_000);
 
