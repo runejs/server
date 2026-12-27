@@ -49,6 +49,12 @@
                     },
                     "attack_sound": 2707
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 219,
+                    "travel": 212
+                }
             }
         },
         "rs:iron_knife_base": {
@@ -99,6 +105,12 @@
                         "block": 424
                     },
                     "attack_sound": 2707
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 220,
+                    "travel": 213
                 }
             }
         },
@@ -151,6 +163,12 @@
                     },
                     "attack_sound": 2707
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 221,
+                    "travel": 214
+                }
             }
         },
         "rs:mithril_knife_base": {
@@ -201,6 +219,12 @@
                         "block": 424
                     },
                     "attack_sound": 2707
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 223,
+                    "travel": 216
                 }
             }
         },
@@ -253,6 +277,12 @@
                     },
                     "attack_sound": 2707
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 222,
+                    "travel": 215
+                }
             }
         },
         "rs:adamant_knife_base": {
@@ -304,6 +334,12 @@
                     },
                     "attack_sound": 2707
                 }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 224,
+                    "travel": 217
+                }
             }
         },
         "rs:rune_knife_base": {
@@ -354,6 +390,12 @@
                         "block": 424
                     },
                     "attack_sound": 2707
+                }
+            },
+            "metadata": {
+                "projectile": {
+                    "launch": 225,
+                    "travel": 218
                 }
             }
         }

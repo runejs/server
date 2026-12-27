@@ -9,7 +9,52 @@
                 "walk": 1945
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 255,
+            "strength": 5,
+            "defence": 30,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 1,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 90,
+            "slash": 90,
+            "crush": 5,
+            "magic": 90,
+            "ranged": 90
+        },
+        "animations": {
+            "attack": 1948,
+            "defend": 1946,
+            "death": 1946
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "poison_severity": 15,
+            "sounds": {
+                "attack": 1481,
+                "defend": 1483,
+                "death": 1482
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Scarab Swarm\" (Pyramid Plunder), read 2026-12-27; its movements, sounds and poison from OSRS recordings 1857, 552, 549 and 1843"
     },
     "rs:ethereal_man": {
         "cache": {

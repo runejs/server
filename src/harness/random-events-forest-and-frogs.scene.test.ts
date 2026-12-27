@@ -13,6 +13,7 @@ import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet } from './util/full-pack';
 import { leaveRoom } from './util/leave-room';
+import { walkOnFoot } from './util/walk-on-foot';
 
 /**
  * The Freaky Forester's pheasants and the frogs (plans/server/review/random-events.md, part 7): the right bird and the wrong one, the kiss,
@@ -46,6 +47,10 @@ describe('the forester and the frogs', () => {
         return seen;
     };
     const clickNpc = async (npc: Npc, option: string): Promise<void> => {
+        // One that has strolled off is out of the client's sight beyond fifteen tiles: they go nearer first
+        if (npc.position.distanceBetween(me().position) > 8) {
+            await walkOnFoot(player, time, npc.position, 6);
+        }
         const seen = (await player.look(20)).entities.find(entity => entity.type === 'npc' && entity.index === npc.worldIndex)!;
         await clickInView(player, time, seen.ref, option);
     };
@@ -84,7 +89,8 @@ describe('the forester and the frogs', () => {
     };
     /** One blow, which is all it takes, and its meat picked up. */
     const kill = async (tails: number): Promise<void> => {
-        const [bird] = about(PHEASANTS[tails]);
+        const away = ({ position }: Npc): number => position.distanceBetween(me().position);
+        const [bird] = about(PHEASANTS[tails]).sort((one, other) => away(one) - away(other));
         const experience = me().skills.values.reduce((sum, { exp }) => sum + exp, 0);
         await clickNpc(bird, 'Attack');
         const seen = await until(() => !bird.exists, 40);

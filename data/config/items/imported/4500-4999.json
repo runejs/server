@@ -7242,7 +7242,8 @@
             "equipment",
             "quiver",
             "bronze_metal",
-            "brutal"
+            "brutal",
+            "ogre_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -7273,8 +7274,13 @@
             }
         },
         "metadata": {
-            "wikiId": "Bronze_brutal"
-        }
+            "wikiId": "Bronze_brutal",
+            "projectile": {
+                "launch": 243,
+                "travel": 242
+            }
+        },
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
     },
     "rs:bronze_brutal:stack_2": {
         "cache": {
@@ -7445,7 +7451,8 @@
             "equipment",
             "quiver",
             "iron_metal",
-            "brutal"
+            "brutal",
+            "ogre_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -7476,8 +7483,13 @@
             }
         },
         "metadata": {
-            "wikiId": "Iron_brutal"
-        }
+            "wikiId": "Iron_brutal",
+            "projectile": {
+                "launch": 243,
+                "travel": 242
+            }
+        },
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
     },
     "rs:iron_brutal:stack_2": {
         "cache": {
@@ -7644,7 +7656,8 @@
             "equipment",
             "quiver",
             "steel_metal",
-            "brutal"
+            "brutal",
+            "ogre_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -7675,8 +7688,13 @@
             }
         },
         "metadata": {
-            "wikiId": "Steel_brutal"
-        }
+            "wikiId": "Steel_brutal",
+            "projectile": {
+                "launch": 243,
+                "travel": 242
+            }
+        },
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
     },
     "rs:steel_brutal:stack_2": {
         "cache": {
@@ -7831,7 +7849,8 @@
             "equipment",
             "quiver",
             "black_metal",
-            "brutal"
+            "brutal",
+            "ogre_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -7862,8 +7881,13 @@
             }
         },
         "metadata": {
-            "wikiId": "Black_brutal"
-        }
+            "wikiId": "Black_brutal",
+            "projectile": {
+                "launch": 243,
+                "travel": 242
+            }
+        },
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
     },
     "rs:black_brutal:stack_2": {
         "cache": {
@@ -8034,7 +8058,8 @@
             "equipment",
             "quiver",
             "mithril_metal",
-            "brutal"
+            "brutal",
+            "ogre_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -8065,8 +8090,13 @@
             }
         },
         "metadata": {
-            "wikiId": "Mithril_brutal"
-        }
+            "wikiId": "Mithril_brutal",
+            "projectile": {
+                "launch": 243,
+                "travel": 242
+            }
+        },
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
     },
     "rs:mithril_brutal:stack_2": {
         "cache": {
@@ -8237,7 +8267,8 @@
             "equipment",
             "quiver",
             "adamant_metal",
-            "brutal"
+            "brutal",
+            "ogre_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -8268,8 +8299,13 @@
             }
         },
         "metadata": {
-            "wikiId": "Adamant_brutal"
-        }
+            "wikiId": "Adamant_brutal",
+            "projectile": {
+                "launch": 243,
+                "travel": 242
+            }
+        },
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
     },
     "rs:adamant_brutal:stack_2": {
         "cache": {
@@ -8440,7 +8476,8 @@
             "equipment",
             "quiver",
             "rune_metal",
-            "brutal"
+            "brutal",
+            "ogre_arrows"
         ],
         "equipment_data": {
             "equipment_slot": "quiver",
@@ -8471,8 +8508,13 @@
             }
         },
         "metadata": {
-            "wikiId": "Rune_brutal"
-        }
+            "wikiId": "Rune_brutal",
+            "projectile": {
+                "launch": 243,
+                "travel": 242
+            }
+        },
+        "___unverified": "UNVERIFIED (CB-102): that they fly as ogre arrows do; the cache has no graphic named for them. That the ogre bow fires them as the composite one does: Jagex's table of bows (1970) and tip.it, against his article 1955. A film of a shot at a zogre would settle both"
     },
     "rs:rune_brutal:stack_2": {
         "cache": {

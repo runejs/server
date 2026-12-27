@@ -92,4 +92,11 @@ describe('the floor of a tile', () => {
         expect(tileUnder(0, BRIDGE | WATER).blocked).toBe(true);
         expect(tileUnder(0, BRIDGE | WATER).bridge).toBe(false);
     });
+
+    it('is known to the first who asks, of a square that nobody has loaded', () => {
+        const settings = [0, 1, 2, 3].map(() => Array.from({ length: 64 }, () => new Array(64).fill(WATER)));
+        getMapFile.mockReset().mockReturnValue({ tileSettings: settings });
+        getLandscapeFile.mockReset().mockReturnValue({ landscapeObjects: [] });
+        expect(new ChunkManager().getTile(new Position(3200, 3200, 0)).blocked).toBe(true);
+    });
 });

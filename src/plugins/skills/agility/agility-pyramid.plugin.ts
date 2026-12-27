@@ -11,6 +11,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { holdsPlunder, offersPlunder } from '@plugins/minigames/pyramid-plunder/talk';
 import * as data from '../../../../data/config/agility/agility-pyramid.json';
 import { CLIMBING, Glide, LOG_BALANCE, Sound, glide, onObstacle, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 
@@ -377,12 +378,16 @@ const sellTops = async (player: Player, npc: Npc): Promise<void> => {
 
 /**
  * Simon's talk, by stage, as the OSRS transcript has it (research/wiki-transcripts/Simon_Templeton.md), with 2006's
- * 1,000 coins for 10,000 and without Pyramid Plunder (after our cache): the first meeting, as OSRS recorded it with its
+ * 1,000 coins for 10,000 and Pyramid Plunder's things where the player brings any: the first meeting, as OSRS recorded it with its
  * heads (cap1757 t22296-22308); then, until a top is sold, "Hello, Simon."; after one is, his own greeting. With tops
  * held the player sells them or keeps them. The later stages' heads are not recorded: the recorded ones' moods are
  * used for them.
  */
 const talkToSimon = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
+    if (holdsPlunder(player) && topsHeld(player) === 0) {
+        await offersPlunder(player, npc as Npc);
+        return;
+    }
     const simon = { npc, key: 'simon' };
     if (!player.savedMetadata[SIMON_NAMED]) {
         await dialogue(

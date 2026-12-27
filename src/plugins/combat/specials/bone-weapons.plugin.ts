@@ -42,7 +42,7 @@ const lowerDefence = (target: Actor, damage: number): void => {
 const backstab = async (attacker: Player, target: Actor): Promise<void> => {
     showSpecial(attacker, target, BACKSTAB);
     const hit = await resolveMelee(attacker, target, playerMeleeRoll(attacker), { guaranteed: isUnsuspecting(target, attacker) });
-    hit.landed = () => lowerDefence(target, hit.damage);
+    hit.landed = inflicted => lowerDefence(target, inflicted);
     queueHit(target, hit);
     showBlock(target);
 };

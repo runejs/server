@@ -27,7 +27,7 @@ import {
     placedBy2006,
     wanderOf,
 } from './classify';
-import { type Placement, floorFlagsOf, readPlacements } from './placements';
+import { type Placement, floorShutSince, readPlacements } from './placements';
 import { type Provenance, placementKey, provenances } from './provenance';
 
 /**
@@ -58,8 +58,6 @@ import { type Provenance, placementKey, provenances } from './provenance';
  */
 
 const GENERATED_DIR = 'imported';
-/** A map tile's blocked floor flag, in the source's maps as in the 435's. */
-const FLOOR_BLOCKED = 1;
 
 const arg = (name: string): string | undefined => {
     const index = process.argv.indexOf(name);
@@ -241,9 +239,7 @@ const main = async (): Promise<void> => {
     // the source's own map (Jagex's) blocks it too: then the NPC was put there on purpose, behind a counter, at a bar,
     // in a swamp, as OSRS still shows many of them. Scenery standing on the tile says nothing either way: the game
     // places an NPC wherever its spawn says, and bankers stand on their booths' tiles.
-    const sourceFloor = floorFlagsOf(source);
-    const walkable = ({ x, y, level }: Placement): boolean =>
-        !world.chunkManager.getTile(new Position(x, y, level)).blocked || (sourceFloor(x, y, level) & FLOOR_BLOCKED) !== 0;
+    const isShutSince = floorShutSince(source, world.chunkManager);
 
     // Where each of the source's placements came from, for the report: its maps' history
     const provenance = arg('--report') ? provenances(source, compare, raw) : null;
@@ -257,7 +253,7 @@ const main = async (): Promise<void> => {
         const exclusion = exclusionOf({
             idClass,
             name435: name435?.toLowerCase() ?? null,
-            walkable: walkable(placement),
+            walkable: !isShutSince(placement),
             handSpawnNear: hand.some(
                 spawn =>
                     spawn.id === placement.id &&

@@ -456,6 +456,44 @@
             "message": "You mix the magic roots into your potion."
         },
         {
+            "___source": "Jagex's manual, article 1941 (2 November 2006): levels, ingredients and experience, in coconut milk instead of water. One vial, not doses: the 435's own items.",
+            "___unverified": "UNVERIFIED (MF-182): the lines, after the recorded ones of other potions. A film or a recording of one made would settle them.",
+            "name": "unf_weapon_poison_plus",
+            "ingredient": "rs:cactus_spine",
+            "solvent": "rs:coconut_milk",
+            "product": "rs:unfinished_potion:5936",
+            "level": 73,
+            "xp": 0.0,
+            "message": "You put the cactus spine into the coconut milk."
+        },
+        {
+            "name": "weapon_poison_plus",
+            "ingredient": "rs:red_spiders_eggs",
+            "solvent": "rs:unfinished_potion:5936",
+            "product": "rs:weapon_poison_plus",
+            "level": 73,
+            "xp": 165.0,
+            "message": "You mix the red spiders' eggs into your potion."
+        },
+        {
+            "name": "unf_weapon_poison_plus_plus",
+            "ingredient": "rs:nightshade",
+            "solvent": "rs:coconut_milk",
+            "product": "rs:unfinished_potion:5939",
+            "level": 82,
+            "xp": 0.0,
+            "message": "You put the nightshade into the coconut milk."
+        },
+        {
+            "name": "weapon_poison_plus_plus",
+            "ingredient": "rs:poisonivy_berries",
+            "solvent": "rs:unfinished_potion:5939",
+            "product": "rs:weapon_poison_plus_plus",
+            "level": 82,
+            "xp": 190.0,
+            "message": "You mix the poison ivy berries into your potion."
+        },
+        {
             "name": "unf_snapdragon_potion",
             "ingredient": "rs:snapdragon",
             "solvent": "rs:vial:water",

@@ -120,8 +120,9 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
         hit.poison = spell.poison;
         if (spell.healOfDamage) {
             const share = spell.healOfDamage;
-            hit.landed = () => {
-                const healed = Math.min(maxHitpointsOf(caster), hitpointsOf(caster) + Math.floor(hit.damage * share));
+            // "you will heal up to a quarter of the damage inflicted" (Jagex's manual, article 2056, 2 November 2006): not of what was rolled
+            hit.landed = inflicted => {
+                const healed = Math.min(maxHitpointsOf(caster), hitpointsOf(caster) + Math.floor(inflicted * share));
                 setHitpoints(caster, healed);
             };
         }

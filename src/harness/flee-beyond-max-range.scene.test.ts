@@ -2,6 +2,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { isRetreating } from '@plugins/combat/core/retreat';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -24,6 +25,10 @@ const MIND_RUNE = 558;
 const SPELLBOOK = 192;
 const WIND_STRIKE = 0;
 const RAILING = 14;
+const GOBLIN_ATTACKS = [309, 310];
+/** The client tells of no graphic on an NPC, so a splash is known by its sound, placed on whom it was cast at. */
+const SPLASH_SOUND = 227;
+const splashes = ({ type, soundId }: Observation): boolean => type === 'message.PlaySoundAtPosition' && Number(soundId) === SPLASH_SOUND;
 
 const SPAWN = { x: 3255, y: 3280 };
 
@@ -64,19 +69,18 @@ describe.each([
     /** Nine tiles south of its spawn: beyond its max range and one (3). */
     const FROM = { x: SPAWN.x, y: SPAWN.y - 9 };
     const trail: Array<{ x: number; y: number; retreating: boolean }> = [];
+    let struck = false;
     let hitsOnPlayer = 0;
 
     beforeAll(async () => {
         const { scene, player, time, goblin } = await setUp(railed ? 97 : 99, FROM, railed);
         try {
             await castAt(player, time, goblin);
-            let hit = false;
             for (let tick = 0; tick < 30; tick++) {
                 const seen = (await time.advance(1)).observations;
-                // A spell that splashes shows no hit, and sends it off all the same
-                hit ||=
-                    isRetreating(goblin) || seen.some(o => o.type === 'npc.hit' && (o as { index?: number }).index === goblin.worldIndex);
-                if (hit) {
+                // Hit or missed: a splash it answers as a hit
+                struck ||= seen.some(o => (o.type === 'npc.hit' && o.index === goblin.worldIndex) || splashes(o));
+                if (struck) {
                     trail.push({ x: goblin.position.x, y: goblin.position.y, retreating: isRetreating(goblin) });
                 }
                 hitsOnPlayer += seen.filter(o => o.type === 'self.hit').length;
@@ -87,6 +91,7 @@ describe.each([
     }, 240_000);
 
     it('flees north-west, a diagonal a step, away from the player to the south', () => {
+        expect(struck).toBe(true);
         let previous = SPAWN;
         for (const step of trail) {
             if (step.x !== previous.x || step.y !== previous.y) {
@@ -198,5 +203,47 @@ describe('a goblin fleeing, hit again from within its range', () => {
 
     it('lets them go once they step back beyond its leash', () => {
         expect(targetAfterLeaving).toBeNull();
+    });
+});
+
+/** A spell that splashes is an attack all the same: whoever it was meant for answers it as they do a hit. */
+describe.each([
+    ['from within its max range turns it on the caster', 3, true],
+    ['from beyond its max range has it flee', 4, false],
+])('a spell that splashes on a goblin, %s', (_name, away, fights) => {
+    let splashed = false;
+    let struck = false;
+    let fled = false;
+    let turned = false;
+    let swung = false;
+
+    beforeAll(async () => {
+        const { scene, player, time, goblin, me } = await setUp(102, { x: SPAWN.x, y: SPAWN.y - away }, false);
+        try {
+            // No spell gets through to it
+            goblin.skills.setLevel('magic', 10_000);
+            await castAt(player, time, goblin);
+            for (let tick = 0; tick < 12; tick++) {
+                for (const seen of (await time.advance(1)).observations as Observation[]) {
+                    const its = seen.index === goblin.worldIndex;
+                    splashed ||= splashes(seen);
+                    struck ||= seen.type === 'npc.hit' && its;
+                    swung ||= seen.type === 'npc.animation' && its && GOBLIN_ATTACKS.includes(Number(seen.animation));
+                }
+                fled ||= isRetreating(goblin);
+                turned ||= combatStateOf(goblin).target === me;
+            }
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
+
+    it('splashes, and hurts it not at all', () => {
+        expect(splashed).toBe(true);
+        expect(struck).toBe(false);
+    });
+
+    it(fights ? 'has it come and strike back' : 'has it run, and not fight', () => {
+        expect({ fled, turned, swung }).toEqual({ fled: !fights, turned: fights, swung: fights });
     });
 });

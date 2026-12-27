@@ -22,9 +22,16 @@ const BREAK_CHANCE = 1 / 5;
 const PLAIN_ARROW_PROJECTILE = { launch: 19, travel: 10 };
 
 export interface Projectile {
-    launch: number;
+    /** Over whoever shoots or throws; none for some, as the obsidian ring. */
+    launch?: number;
     travel: number;
 }
+
+/**
+ * The ogre bows' arrows: they fire the brutal ones "Bronze to Rune" at level 30 (Jagex's manual, article 1970, November 2006), where Lost City 377 has
+ * every arrow held against its bow.
+ */
+const ANY_METAL_FROM_ITS_BOW = 'ogre_arrows';
 
 /** Whether the ammunition is of a kind the weapon fires, whatever levels either takes. */
 export const firesFrom = (weapon: ItemDetails, ammunition: ItemDetails): boolean =>
@@ -50,20 +57,15 @@ export const ammunitionFor = (player: Player, weapon: ItemDetails): ItemDetails 
     }
     const arrowLevel = ammunition.equipmentData?.requirements?.skills?.ranged ?? 1;
     const bowLevel = weapon.equipmentData?.requirements?.skills?.ranged ?? 1;
-    if (arrowLevel > bowLevel) {
+    if (arrowLevel > bowLevel && !ammunition.groups.includes(ANY_METAL_FROM_ITS_BOW)) {
         player.sendMessage("Your bow isn't powerful enough for those arrows.");
         return null;
     }
     return ammunition;
 };
 
-export const projectileOf = (ammunition: ItemDetails): Projectile => {
-    const configured = ammunition.metadata?.projectile as Partial<Projectile> | undefined;
-    return {
-        launch: configured?.launch ?? PLAIN_ARROW_PROJECTILE.launch,
-        travel: configured?.travel ?? PLAIN_ARROW_PROJECTILE.travel,
-    };
-};
+export const projectileOf = (ammunition: ItemDetails): Projectile =>
+    (ammunition.metadata?.projectile as Projectile | undefined) ?? PLAIN_ARROW_PROJECTILE;
 
 /**
  * Takes one of the ammunition as it is fired, from the quiver or from the hand that threw it, and says how
