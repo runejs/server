@@ -16,6 +16,7 @@ import {
 } from '@plugins/quests/spirits-of-the-elid/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { readJournal } from './talk';
 import type { Lockstep } from './time';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
@@ -58,6 +59,13 @@ describe('Spirits of the Elid', () => {
             await put(x, y);
         }
         await walker.go(x, y, 1);
+    };
+    /** What the journal says, opened from the quest tab. */
+    const reads = async (): Promise<string> => {
+        const { text, clipped } = await readJournal(player, time, 'Spirits of the Elid');
+        expect(clipped).toEqual([]);
+        await walker.closeScreen();
+        return text.replace(/<[^<>]*>/g, '');
     };
     const first = (what: Entry['what'], detail?: number | string): number => ticksOf(journal, what, detail)[0];
     const from = (tick: number, what: Entry['what'], detail?: number | string): number[] =>
@@ -354,6 +362,10 @@ describe('Spirits of the Elid', () => {
         'is over as the statuette stands on its plinth',
         async () => {
             await ready(Stage.hasStatuette, [3426, 2925], {}, [STATUETTE, 'rs:ballad', 'rs:sole']);
+            const page = await reads();
+            expect(page).toContain('I spoke to Awusah the mayor of Nardah.');
+            expect(page).toContain('We have completed the trade.');
+            expect(page).toContain('I should put the statuette back in the shrine in Nardah.');
             const before = self().skills.prayer.exp;
             await walker.useOn(STATUETTE, 'Statuette Plinth', 'object');
             expect([isDone(self()), await shown()]).toEqual([true, 60]);
@@ -361,6 +373,9 @@ describe('Spirits of the Elid', () => {
             expect([walker.count(STATUETTE), walker.count('rs:ballad'), walker.count('rs:sole')]).toEqual([0, 0, 0]);
             expect(self().getQuest(QUEST_ID).complete).toBe(true);
             await walker.closeScreen();
+            const finished = await reads();
+            expect(finished).toContain('The curse is lifted and the town has its water supply back.');
+            expect(finished).toContain('QUEST COMPLETE!');
             await walker.use('Elidinis Statuette', 'Pray-at');
             expect(self().skills.hitpoints.level).toBe(106);
             await put(3440, 2915);
