@@ -169,7 +169,7 @@ const plainDoor =
             player.playSound(sound);
         }
     };
-export const opensLeverDoor = plainDoor(1532, player => stageOf(player) >= Stage.pulledLever, `The door won't open.`);
+export const opensLeverDoor = plainDoor(1535, player => stageOf(player) >= Stage.pulledLever, `The door won't open.`);
 export const opensShinyKeyDoor = plainDoor(1532, player => player.inventory.has(SHINY_KEY), 'The door is locked.', LOCKED);
 export const opensLuciensDoor = plainDoor(1538, player => stageOf(player) >= Stage.started, `The door won't open. No one seems to be in.`);
 
