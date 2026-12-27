@@ -283,6 +283,8 @@ export class Player extends Actor {
     private appearsAtOnce = false;
     /** The client was sent a map in this tick. */
     private mapMoved = false;
+    /** Whether that map was put together from pieces. */
+    private mapHasPieces = false;
     private _arena: PrivateArena | null = null;
     /** Where the player belongs while something has them stand elsewhere in the shared world for a while: a cutscene, a view from afar. */
     public awayFrom: Position | null = null;
@@ -876,11 +878,13 @@ export class Player extends Actor {
         }
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
         this.mapMoved = regionSent;
+        this.mapHasPieces = false;
         if (regionSent) {
             const { map, cutOut } = this.instance;
             this.floorsToTell = map?.covers(this.position) ? map : null;
             const pieces = this.floorsToTell ?? (cutOut?.pieceAt(this.position) ? cutOut : null);
             if (pieces) {
+                this.mapHasPieces = true;
                 this.outgoingPackets.sendComposedMap(pieces);
             } else {
                 this.outgoingPackets.updateCurrentMapChunk();
@@ -918,6 +922,12 @@ export class Player extends Actor {
                 this.chunkChanged(activeWorld.chunkManager.getChunkForWorldPosition(this.position));
             }
             this.mapMoved = false;
+            // What has changed on the map goes out in the tick of the map, or a door left open is seen shut for a tick. It goes after the sync,
+            // which tells the client the floor it is on. A map of pieces is a tick ahead of it, as in OSRS (57 recordings: of what came in those
+            // two ticks, 6,669 changes of 7,165 in that of an ordinary map, 83,257 of 85,466 in the one after a map of pieces).
+            if (!this.mapHasPieces) {
+                this.outgoingPackets.flushQueue();
+            }
 
             if (this.metadata.teleporting) {
                 this.metadata.teleporting = undefined;

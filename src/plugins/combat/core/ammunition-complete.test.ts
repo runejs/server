@@ -69,6 +69,27 @@ describe('ammunition', () => {
         }
     });
 
+    /**
+     * The same article (25 August 2006), and tip.it's guide of that autumn alike. Those of today (18, 30, 42, 54, 66, 78, 90) are of 18 June 2007,
+     * when "your crossbow will fire faster and hit harder" (Jagex).
+     */
+    it.each([
+        ['crossbow', 6],
+        ['phoenix_crossbow', 6],
+        ['bronze_crossbow', 11],
+        ['blurite_c_bow', 17],
+        ['iron_crossbow', 23],
+        ['steel_crossbow', 28],
+        ['mithril_crossbow', 32],
+        ['adamant_crossbow', 41],
+        ['rune_crossbow', 50],
+        ['dorgeshuun_c_bow', 42],
+        ['karils_crossbow', 84],
+    ])('is fired from a %s with the bonus of 2006, +%i', (name, bonus) => {
+        const crossbow = items.find(({ key }) => key === `rs:${name}`);
+        expect(crossbow?.equipmentData?.offensiveBonuses?.ranged).toBe(bonus);
+    });
+
     /** Jagex's manual, article 2001 (autumn 2006): level and attack bonus. */
     it.each([
         ['javelin', [5, 8, 12, 17, 24, 38]],

@@ -147,6 +147,7 @@ const theWeather: DialogueTree = [
     player => [Mood.quiz, `Lovely day isn't it?`],
     npc => [Mood.shifty, `It's a beautiful day today, but word has it that it will rain tomorrow.`],
     player => [Mood.shifty, `Really?`],
+    // UNVERIFIED (RW-1): "Gielinor" is Old School's transcript alone. A film of 2006 or 2007 would settle it
     npc => [Mood.laugh, `No! When have you ever known it to rain here in Gielinor?`],
     player => [Mood.neutral, `Oh. Anyway...`],
     ...anythingElse,

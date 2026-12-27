@@ -49,7 +49,14 @@ const ISLANDS = [
 ];
 const HIDEOUT = new Position(2606, 9692, 0);
 
+const DRAIN = 'rs:sound/drain';
+/**
+ * At once, as Lost City 377 has it. UNVERIFIED (CQ-118): that the drain is heard, which is OSRS's (recording 1694, t6569 and t6876) on the raft of
+ * Secrets of the North, where the view goes dark for three ticks as well; Lost City has no sound, and the film of 4 March 2007 (NqgES3kGOHI)
+ * begins and ends in the hideout. A film of 2006 or 2007 of a ride would settle it.
+ */
 const washesUp = async (player: Player, at: Position, says: string): Promise<void> => {
+    player.playSound(DRAIN, 1, 30);
     player.teleport(at.copy());
     await dialogue([player], [text => says]);
 };

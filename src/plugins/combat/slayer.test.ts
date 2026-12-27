@@ -19,7 +19,7 @@ jest.mock('./core/death', () => ({ die: (npc: unknown) => died.push(npc) }));
 jest.mock('./core/attack-rules', () => ({ setAttackRule: () => undefined }));
 jest.mock('./core/effects', () => ({ baseLevelOf: () => 1, drainCurrentStat: () => undefined, setStat: () => undefined }));
 jest.mock('./core/hits', () => ({ dealDamage: () => undefined, queueHit: () => undefined }));
-jest.mock('./core/npc-attacks', () => ({ npcAttacksOf: () => [], setNpcAttackRule: () => undefined }));
+jest.mock('./core/npc-attacks', () => ({ npcAttacksOf: () => [], swingAnimationOf: () => undefined, setNpcAttackRule: () => undefined }));
 jest.mock('./core/projectiles', () => ({ fireProjectile: () => 0, flightDistance: () => 1 }));
 jest.mock('./prayer/prayers', () => ({ protectsFrom: () => false }));
 
