@@ -277,6 +277,12 @@ describe('Spirits of the Elid', () => {
             await ready(Stage.knowsOfTheCrevice, [3377, 2906], {}, ['rs:rope', 'rs:knife']);
             expect((await walker.useOn('rs:rope', 'Crevice', 'object')).join(' ')).toContain('You climb down the rope.');
             expect(at()).toEqual([3374, 9305]);
+            // It is dark down there, and without a light the insects come fifteen ticks after one has landed (3199, t10386)
+            journal.splice(0);
+            await time.advance(16);
+            expect(ticksOf(journal, 'line', 'You hear tiny insects skittering over the ground...')).toHaveLength(1);
+            give('rs:bullseye_lantern:4550');
+            await time.advance(2);
             await walker.use('Door', 'Open', { near: { x: 3371, y: 9312 } });
             const deal = (
                 await walker.talk('Genie', [
