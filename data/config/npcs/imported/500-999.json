@@ -3339,7 +3339,7 @@
         }
     },
     "rs:black_demon:677": {
-        "___unverified": "UNVERIFIED (CQ-119): its sounds, the black_demon_ ones of Agrith Naar and of the house's demon (OSRS recordings 572 and 3333), where Lost City has 400, 404 and 403: nobody has this one by ear (settled, coordinator, 25 December 2026). A film with the game's own sound would settle it.",
+        "___unverified": "UNVERIFIED (CQ-119): its sounds, those of the ordinary black demons (OSRS recordings 90, 91, 788, 1102, 3285 and 4053) and Lost City 377's: nobody has this one by ear (settled again, coordinator, 27 December 2026). 397, 399 and 398, though Jagex named them black_demon_, are the greater demons'. A film with the game's own sound would settle it.",
         "cache": {
             "name": "Black Demon",
             "models": [17377, 17395, 17384, 17399],
@@ -3379,9 +3379,9 @@
             "max_range": 21,
             "demon": true,
             "sounds": {
-                "attack": 397,
-                "defend": 399,
-                "death": 398
+                "attack": 400,
+                "defend": 404,
+                "death": 403
             }
         },
         "drop_table": [

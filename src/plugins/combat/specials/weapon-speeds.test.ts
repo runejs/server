@@ -12,6 +12,8 @@ import { ItemRegistry } from '@engine/config/item-registry';
 const TICKS: [string, number, RegExp][] = [
     ['daggers', 4, /dagger/],
     ['short swords', 4, /^rs:(?:bronze|iron|steel|black|white|mithril|adamant|rune)_(?:short)?sword$/],
+    // Recorded (OSRS 3275), and not the manual's
+    ['the training sword', 4, /^rs:training_sword$/],
     ['scimitars', 4, /scimitar/],
     ['claws', 4, /claws/],
     ['the whip', 4, /abyssal_whip/],
@@ -63,4 +65,15 @@ describe('the attack speed of 2006', () => {
         expect(speeds.length).toBeGreaterThan(0);
         expect(speeds.filter(({ speed }) => speed !== ticks)).toEqual([]);
     });
+});
+
+/** Jagex's manual, 8 November 2006 (article 2822). Harlan hands one to every newcomer who asks. */
+it("the training sword is worth a bronze longsword, but for the longsword's speed", async () => {
+    const registry = ItemRegistry.load(resolve('data/config/item-registry.json'), { readonly: true });
+    const { items } = await loadItemConfigurations(resolve('data/config/items'), registry);
+    const worth = (key: string) => {
+        const { offensiveBonuses, defensiveBonuses, skillBonuses } = items[key].equipmentData!;
+        return { offensive: { ...offensiveBonuses, speed: undefined }, defensive: defensiveBonuses, skill: skillBonuses };
+    };
+    expect(worth('rs:training_sword')).toEqual(worth('rs:bronze_longsword'));
 });
