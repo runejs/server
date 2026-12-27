@@ -658,7 +658,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 776,
+                "attack": 2498,
                 "defend": 779,
                 "death": 777
             }
@@ -23218,9 +23218,9 @@
             "attack_type": "crush",
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
-                "death": 512
+                "attack": 437,
+                "defend": 439,
+                "death": 438
             }
         },
         "drop_table": [
@@ -30828,7 +30828,7 @@
             "type": "melee",
             "attack_type": "slash",
             "sounds": {
-                "attack": 2566,
+                "attack": 1842,
                 "defend": 513,
                 "death": 512
             }
@@ -30911,7 +30911,7 @@
             "type": "melee",
             "attack_type": "slash",
             "sounds": {
-                "attack": 2566,
+                "attack": 1842,
                 "defend": 513,
                 "death": 512
             }
@@ -30923,7 +30923,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "tip.it's bestiary, October 2006: bones only"
+        "drop_source": "tip.it's bestiary, October 2006: bones only",
+        "___unverified": "UNVERIFIED (MT-61): its blow's sound is that of 1879, who guards the same town, recorded in OSRS (1788). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:bandit:1883": {
         "cache": {
@@ -31386,7 +31387,7 @@
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 1842,
                 "defend": 513,
                 "death": 512
             }
@@ -31398,7 +31399,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "as rs:menaphite_thug:1905"
+        "drop_source": "as rs:menaphite_thug:1905",
+        "___unverified": "UNVERIFIED (MT-61): its blow's sound is that of 1879, who guards the same town, recorded in OSRS (1788). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:menaphite_thug": {
         "cache": {
@@ -36378,7 +36380,7 @@
             "aggressive": true,
             "aggression_radius": 4,
             "sounds": {
-                "attack": 641,
+                "attack": 640,
                 "defend": 643,
                 "death": 642
             }
@@ -36718,7 +36720,7 @@
             "aggressive": true,
             "aggression_radius": 4,
             "sounds": {
-                "attack": 641,
+                "attack": 640,
                 "defend": 643,
                 "death": 642
             }
@@ -37058,7 +37060,7 @@
             "aggressive": true,
             "aggression_radius": 4,
             "sounds": {
-                "attack": 641,
+                "attack": 640,
                 "defend": 643,
                 "death": 642
             }
@@ -37350,7 +37352,8 @@
                 "frequency": "1/513"
             }
         ],
-        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 513 is OSRS's of today)"
+        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 513 is OSRS's of today)",
+        "___unverified": "UNVERIFIED (MT-61): that it is heard as the two others on fire, recorded in OSRS (1858, 3020). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:mummy:1968": {
         "cache": {
@@ -37399,7 +37402,7 @@
             "aggressive": true,
             "aggression_radius": 4,
             "sounds": {
-                "attack": 641,
+                "attack": 640,
                 "defend": 643,
                 "death": 642
             }
@@ -37691,7 +37694,8 @@
                 "frequency": "1/513"
             }
         ],
-        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 513 is OSRS's of today)"
+        "drop_source": "OSRS wiki \"Mummy (Ancient Pyramid)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 103; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 513 is OSRS's of today)",
+        "___unverified": "UNVERIFIED (MT-61): that it is heard as the two others on fire, recorded in OSRS (1858, 3020). A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:scarabs": {
         "cache": {

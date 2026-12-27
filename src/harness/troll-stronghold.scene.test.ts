@@ -181,13 +181,13 @@ describe('its guards', () => {
     const ZEDS = 277;
 
     it.each([
-        ['Mushroom, before the front, sleeps and snores', 'rs:mushroom', SLEEPS, 3],
-        ['Twig, by the cells, sleeps and snores', 'rs:twig:1128', SLEEPS, 3],
-        ['Berry, by the cells, sleeps and snores', 'rs:berry:1129', SLEEPS, 3],
-        ["the storeroom's guard is awake", 'rs:guard:1142', 286, 0],
+        ['Mushroom, before the front, sleeps and snores', 'rs:mushroom', SLEEPS, 3, 0],
+        ['Twig, by the cells, sleeps and snores', 'rs:twig:1128', SLEEPS, 3, 1],
+        ['Berry, by the cells, sleeps and snores', 'rs:berry:1129', SLEEPS, 3, 1],
+        ["the storeroom's guard is awake", 'rs:guard:1142', 286, 0, 0],
     ])(
         '%s',
-        async (_who, key, stance, atLeast) => {
+        async (_who, key, stance, atLeast, seenBefore) => {
             const scene = await Scene.create({ seed: 3772 });
             try {
                 const guard = await scene.spawnNpc(key, { x: 2857, y: 10075 });
@@ -206,18 +206,23 @@ describe('its guards', () => {
                     if (config.soundId(sound[2]) === SNORE) snores.push(scene.world.currentTick);
                     playLocationSound.call(scene.world, ...sound);
                 };
+                // Twig's and Berry's are for those near them alone, and from nowhere in particular
+                const me = scene.world.findPlayer(scene.username)!;
+                const { playSound } = me;
+                me.playSound = (...sound) => {
+                    if (config.soundId(sound[0]) === SNORE) snores.push(scene.world.currentTick);
+                    playSound.call(me, ...sound);
+                };
                 const { observations } = await time.advance(60);
                 // One who sleeps strikes nobody, however near
                 expect(observations.filter(({ type, animation }) => type === 'npc.animation' && Number(animation) === 284)).toEqual([]);
-                const heard = observations.filter(
-                    ({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === SNORE,
-                );
+                const heard = observations.filter(({ type, soundId }) => type.startsWith('message.PlaySound') && Number(soundId) === SNORE);
                 expect(config.findNpc(guard.key).animations?.stand).toBe(stance);
                 expect(heard.length).toBeGreaterThanOrEqual(atLeast);
-                // Every 8 to 16 ticks, seen a tick before it is heard (OSRS 739 to 741)
+                // Every 8 to 16 ticks; seen a tick before it is heard with Twig and Berry (OSRS 740 and 741), with Mushroom as it is heard
                 expect(heard.length).toBeLessThanOrEqual(atLeast ? 8 : 0);
                 expect(snores).toHaveLength(heard.length);
-                expect(snores.map(tick => tick - 1)).toEqual(zeds.slice(0, snores.length));
+                expect(snores.map(tick => tick - seenBefore)).toEqual(zeds.slice(0, snores.length));
             } finally {
                 await scene.destroy();
             }
