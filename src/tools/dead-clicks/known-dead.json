@@ -636,8 +636,6 @@
         "Staircase: climb": [4415,4417,4418,4419,4420],
         "Staircase: climb-down": [3415,6243,6245,10016,10018,15791,18049],
         "Staircase: climb-up": [3416,6242,6244,10015,10017,15790,18050],
-        "Staircase: walk-down": [1731],
-        "Staircase: walk-up": [1730],
         "Stairs down: climb-down": [17978],
         "Stairs up: climb-up": [17976],
         "Stairs: climb": [16945,16946,16947,16948],
