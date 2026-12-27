@@ -65,8 +65,7 @@ const enterDen = ({ player }: ObjectInteractionAction): void => {
 };
 
 const leaveDen = async ({ player }: ObjectInteractionAction): Promise<void> => {
-    // UNVERIFIED (MF-41): Lost City 377's line; its trapdoor's is not in the recording of it. A recording would settle it.
-    player.sendMessage('You walk through the passage...');
+    // Without a word, as recorded (OSRS 3142, t9078 to t9080); Lost City 377 has a line here
     await player.delayManager.scriptDelay(0);
     player.teleport(INN);
 };

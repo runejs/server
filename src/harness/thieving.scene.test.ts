@@ -355,40 +355,74 @@ describe('thieving', () => {
         expect(await chat()).toContain('You go through the door.');
     });
 
-    it("lets a player of level 1 out of Port Sarim's jail with one click on its lock, for 4 XP, the door open two ticks", async () => {
-        trainedTo(self(), 'thieving', 1);
+    it("keeps Port Sarim's cells shut to whoever stands in the corridor, by the lock too", async () => {
         await put(3017, 3182);
-        await clickObject(9565, 3018, 3182, 'Open');
+        for (const [option, line] of [
+            ['Open', 'The door seems to be fairly well locked.'],
+            ['Pick-lock', 'You simply cannot find a way to pick the lock from this side.'],
+        ]) {
+            await clickObject(9565, 3018, 3182, option);
+            await time.advance(3);
+            expect(await chat()).toContain(line);
+            expect(self().position.y).toBe(3182);
+        }
+    });
+
+    it("lets a player of level 1 out of Port Sarim's jail with one click on its lock, for 4 XP, in the ticks recorded", async () => {
+        trainedTo(self(), 'thieving', 1);
+        await put(3014, 3180);
+        await clickObject(9565, 3014, 3182, 'Open');
         await time.advance(3);
-        expect(self().position.y).toBe(3182);
-        expect(await chat()).toContain('This door is locked.');
+        expect(self().position.y).toBe(3181);
+        expect(await chat()).toContain('The door seems to be fairly well locked.');
 
         const before = xp();
+        const now = () => scene.world.currentTick;
+        const said: [line: string, tick: number][] = [];
+        const heard: [sound: number, tick: number][] = [];
+        const { instance, outgoingPackets } = self();
+        const tell = self().sendMessage.bind(self());
+        const lines = jest.spyOn(self(), 'sendMessage').mockImplementation((line, ...rest) => {
+            said.push([String(line), now()]);
+            return tell(line, ...rest);
+        });
+        const play = outgoingPackets.playSound.bind(outgoingPackets);
+        const sounds = jest.spyOn(outgoingPackets, 'playSound').mockImplementation((sound, ...rest) => {
+            heard.push([sound, now()]);
+            play(sound, ...rest);
+        });
         // The open leaf 9566: the world tick it is set and the tick it is taken away
-        const { instance } = self();
         const set = jest.spyOn(instance, 'spawnGameObject');
         const taken = jest.spyOn(instance, 'despawnGameObject');
         const leaf: { open?: number; shut?: number } = {};
         const ofLeaf = (spy: jest.SpyInstance) => spy.mock.calls.some(([object]) => object.objectId === 9566);
         const watch = scene.world.tickComplete.subscribe(() => {
-            leaf.open ??= ofLeaf(set) ? scene.world.currentTick : undefined;
-            leaf.shut ??= ofLeaf(taken) ? scene.world.currentTick : undefined;
+            leaf.open ??= ofLeaf(set) ? now() : undefined;
+            leaf.shut ??= ofLeaf(taken) ? now() : undefined;
         });
-        await clickObject(9565, 3018, 3182, 'Pick-lock');
-        for (let tick = 0; tick < 200 && self().position.y === 3182; tick++) {
+        await clickObject(9565, 3014, 3182, 'Pick-lock');
+        for (let tick = 0; tick < 300 && self().position.y === 3181; tick++) {
             await time.advance(1);
         }
-        expect([self().position.x, self().position.y]).toEqual([3018, 3181]);
-        expect(await chat()).toContain('You pick the lock on the prison door.');
-        // Half a point for each try that failed before it, of which there is at most a handful
-        const failures = (xp() - before - 4) * 2;
-        expect(failures).toBeGreaterThanOrEqual(0);
-        expect(failures % 1).toBe(0);
+        expect([self().position.x, self().position.y]).toEqual([3014, 3182]);
         await time.advance(4);
         watch.unsubscribe();
-        set.mockRestore();
-        taken.mockRestore();
-        expect(leaf.shut! - leaf.open!).toBe(2);
+        [lines, sounds, set, taken].forEach(spy => spy.mockRestore());
+
+        // OSRS 323: the line at t3644, the hand a tick later, the line again at t3655 with what comes of it, the door at t3656 (52 and 71)
+        const attempts = said.filter(([line]) => line === 'You attempt to pick the lock on the door.').map(([, tick]) => tick);
+        expect(attempts.length).toBeGreaterThan(1);
+        expect(new Set(attempts.slice(1).map((tick, n) => tick - attempts[n]))).toEqual(new Set([11]));
+        const gave = said.find(([line]) => line === 'You pick the lock on the prison door.')![1];
+        expect(gave).toBe(attempts.at(-1));
+        expect(heard[0]).toEqual([2402, attempts[0] + 1]);
+        expect(heard.filter(([sound]) => sound === 52 || sound === 71)).toEqual([
+            [52, gave + 1],
+            [71, gave + 1],
+        ]);
+        expect([leaf.open! - gave, leaf.shut! - leaf.open!]).toEqual([1, 2]);
+        // Half a point for each try that failed before it, of which there is at most a handful
+        expect((xp() - before - 4) * 2).toBe(attempts.length - 2);
     });
 
     it("wants a lockpick for the Magic axe hut's door", async () => {
