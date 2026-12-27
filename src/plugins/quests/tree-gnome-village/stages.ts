@@ -47,6 +47,7 @@ export type Coordinate = (typeof COORDINATES)[number];
 export const heard = (player: Player): Coordinate[] => (player.getQuest(QUEST_ID).metadata.coordinates as Coordinate[] | undefined) ?? [];
 export const hears = (player: Player, coordinate: Coordinate): void => {
     player.getQuest(QUEST_ID).metadata.coordinates = [...new Set([...heard(player), coordinate])];
+    player.sendQuestVarps(QUEST_ID);
 };
 export const heardAllTrackers = (player: Player): boolean => COORDINATES.every(each => heard(player).includes(each));
 

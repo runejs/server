@@ -11,6 +11,7 @@ const playerAt = (progress: QuestKey, metadata: Record<string, unknown> = {}) =>
     const player = {
         quests: [quest],
         getQuest: () => quest,
+        sendQuestVarps: () => undefined,
         setQuestProgress: (_: string, stage: QuestKey) => {
             quest.progress = stage;
         },
