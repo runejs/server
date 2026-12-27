@@ -5220,6 +5220,7 @@
             ]
         },
         "examine": "A blurite crossbow.",
+        "___unverified": "UNVERIFIED (CB-109): its speed of 6. Jagex's manual of 2 November 2006 (2010) shows 6 beside the plain and the Phoenix crossbow alone, and Jagex wrote on 18 June 2007 that a crossbow 'will fire faster and hit harder' from that day, so this one may have been slower. A film of 2006 of one fired would settle it.",
         "tradable": false,
         "weight": 4,
         "equippable": true,
@@ -5243,7 +5244,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 30
+                "ranged": 17
             },
             "defensive_bonuses": {
                 "stab": 0,
