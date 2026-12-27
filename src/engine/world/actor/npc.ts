@@ -686,12 +686,16 @@ export class Npc extends Actor {
         return this.instance?.instanceId ?? null;
     }
 
+    /** Content's own say over who sees the NPC, for one who stands here to some and elsewhere to others: everybody, unless it is set. */
+    public seenBy: ((player: Player) => boolean) | null = null;
+
     /**
      * Whether the player can see the NPC: it shares the player's instance, or it was spawned into the player's
-     * personal instance, for that player alone.
+     * personal instance, for that player alone; and content does not keep it from them.
      */
     public visibleTo(player: Player): boolean {
         const instanceId = this.instanceId;
-        return instanceId === player.instance.instanceId || instanceId === player.personalInstance.instanceId;
+        const isHere = instanceId === player.instance.instanceId || instanceId === player.personalInstance.instanceId;
+        return isHere && (this.seenBy?.(player) ?? true);
     }
 }

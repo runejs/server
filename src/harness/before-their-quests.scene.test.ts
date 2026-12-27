@@ -119,10 +119,9 @@ describe('people whose quests are still to come', () => {
                 'I was wondering what was down those stairs?',
                 'Why not?',
                 `If you were my friend I wouldn't mind it.`,
-                `Well, let's be friends!`,
-                'And how am I meant to do that?',
+                `You're a grumpy little man aren't you?`,
             ],
-            `Austri Unfortunately Dwarves don't make good fishermen.`,
+            `Austri Don't you know it.`,
         ],
         [
             'rs:vestri',

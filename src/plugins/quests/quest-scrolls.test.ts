@@ -37,6 +37,13 @@ const SCROLLS: { [questId: string]: string[] } = {
         '12,175 Attack XP',
         '2,175 Thieving XP',
     ],
+    // Not among those looked at: OSRS's of 1 March 2013
+    'rs:fishing_contest': [
+        'You have completed the Fishing Competition Quest!',
+        '1 Quest Point',
+        '2437 Fishing XP',
+        'Access to Tunnel shortcut',
+    ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
     // Not among those looked at: Old School's of May and June 2013, by the OSRS wiki's pictures
     'rs:gertrudes_cat': [
@@ -124,6 +131,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
     'rs:fight_arena': 260,
+    'rs:fishing_contest': 260,
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
     'rs:hazeel_cult': 260,
@@ -174,6 +182,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-105): nobody has heard it
         'rs:family_crest',
         'rs:fight_arena',
+        // UNVERIFIED (MF-195): nobody has heard it
+        'rs:fishing_contest',
         // UNVERIFIED (GC-11): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',

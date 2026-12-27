@@ -137,9 +137,6 @@
     "quest: Fairytale I - Growing Pains": {
         "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320","rs:fungi:3345"]
     },
-    "quest: Fishing Contest": {
-        "44_154 under White Wolf Mountain": ["rs:captain_ninto","rs:dwarf:120","rs:holoy"]
-    },
     "quest: Ghosts Ahoy": {
         "57_54 the ghost ship's deck": ["rs:ghost_sailor"]
     },

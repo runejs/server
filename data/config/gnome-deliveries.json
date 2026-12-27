@@ -182,7 +182,7 @@
             "hint": "Captain Ninto is an off duty gnome pilot usually stationed on White Wolf Mountain, he should be found somewhere nearby - probably the closest place that sells beer.",
             "thanks": "Aaa shomefing ter go wiv my beer. Thish dwarf beerz quite shtrong you know...",
             "tips": "pilot",
-            "noWayYet": "under White Wolf Mountain, past Fishing Contest"
+            "quest": "rs:fishing_contest"
         },
         {
             "npc": "rs:g_l_o_caranock",
