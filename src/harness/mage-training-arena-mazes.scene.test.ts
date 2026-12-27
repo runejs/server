@@ -1,4 +1,3 @@
-import { once } from 'node:events';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,7 +7,7 @@ import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { MAZES, type Maze } from '@plugins/minigames/mage-training-arena/mazes';
-import { keptOf } from '@plugins/minigames/mage-training-arena/points';
+import { earn, keptOf } from '@plugins/minigames/mage-training-arena/points';
 import { ENTRANCE } from '@plugins/minigames/mage-training-arena/rooms';
 import { bringToMaze, observe } from '@plugins/minigames/mage-training-arena/theatre';
 import { PNG } from 'pngjs';
@@ -27,7 +26,6 @@ describe("the Telekinetic Theatre's private mazes", () => {
     const BY_PORTAL = { x: 3363, y: 3312 };
     /** The world as the client draws it, in the middle of which the camera has the maze. */
     const MIDDLE = { x: 180, y: 90, w: 160, h: 160 };
-    const RECONNECT_STEP_MS = 20;
     const pictures = mkdtempSync(join(tmpdir(), 'mazes-'));
     let scene: Scene;
     let player: PlayerChannel;
@@ -43,6 +41,8 @@ describe("the Telekinetic Theatre's private mazes", () => {
             .getTileModifications(new Position(statue[0], statue[1], level))
             .mods.worldItems.find(({ itemId }) => itemId === gameId(STATUE))!;
     };
+    /** Whether an item is on the ground still, in whichever copy of the world: with a private one goes all that lay in it. */
+    const lies = (item: WorldItem): boolean => item.instance.getTileModifications(item.position).mods.worldItems.includes(item);
     /** Has a player taken from maze to maze until they are in this one. */
     const bringTo = (who: Player, index: number): void => {
         do {
@@ -122,32 +122,7 @@ describe("the Telekinetic Theatre's private mazes", () => {
         other().teleport(ENTRANCE.copy());
         await time.advance(3);
         expect(other().instance).toBe(scene.world.globalInstance);
-        expect([statue.removed ?? false, statueOf(q.me()) === statue]).toEqual([false, true]);
-    }, 300_000);
-
-    it('keeps one in their maze whose line breaks, and has them there when it is back', async () => {
-        const me = q.me();
-        const [stood, statue] = [standsAt(me), statueOf(me)];
-        const { socket } = me;
-        socket.destroy();
-        await once(socket, 'close');
-        expect(me.linkDead).toBe(true);
-        // The client is stepped by the clock on the wall until it has its new line: there are no bytes to wait for
-        const { client } = scene as unknown as { client: { call<T>(op: string, args: object): Promise<T> } };
-        let inGame = false;
-        for (let step = 0; step < 600 && (me.linkDead || !inGame); step++) {
-            await new Promise(resolve => setTimeout(resolve, RECONNECT_STEP_MS));
-            ({ inGame } = await client.call<{ inGame: boolean }>('tick', { loops: 30, awaitBytes: 0, serverTick: 0 }));
-        }
-        await time.advance(3);
-        expect([q.me() === me, me.linkDead, standsAt(me)]).toEqual([true, false, stood]);
-        expect(statue.removed ?? false).toBe(false);
-        expect((await player.look(25)).groundItems.map(({ id }) => id)).toContain(gameId(STATUE));
-        void observe(me, statue);
-        await time.advance(20);
-        expect(await black('after-the-line')).toBeLessThanOrEqual(40);
-        void observe(me, statue);
-        await time.advance(2);
+        expect([lies(statue), statueOf(q.me()) === statue]).toEqual([true, true]);
     }, 300_000);
 
     it('has one who logs out as they die there at the entrance, with all they had', async () => {
@@ -158,7 +133,7 @@ describe("the Telekinetic Theatre's private mazes", () => {
         expect(standsAt(q.me())).toEqual([ENTRANCE.x, ENTRANCE.y, ENTRANCE.level]);
         expect(q.me().skills.get('hitpoints').level).toBe(50);
         expect(['rs:progress_hat', 'rs:dragonstone', 'rs:coins'].map(q.held)).toEqual([1, 1, 1_000]);
-        expect([statue.removed, keptOf(q.me()).inMaze]).toEqual([true, undefined]);
+        expect([lies(statue), keptOf(q.me()).inMaze]).toEqual([false, undefined]);
     }, 300_000);
 
     it('has one who dies there at the entrance, with all they had', async () => {
@@ -170,6 +145,26 @@ describe("the Telekinetic Theatre's private mazes", () => {
         expect(standsAt(q.me())).toEqual([ENTRANCE.x, ENTRANCE.y, ENTRANCE.level]);
         expect(q.me().instance).toBe(scene.world.globalInstance);
         expect(['rs:progress_hat', 'rs:dragonstone', 'rs:coins'].map(q.held)).toEqual([1, 1, 1_000]);
-        expect([statue.removed, keptOf(q.me()).inMaze]).toEqual([true, undefined]);
+        expect([lies(statue), keptOf(q.me()).inMaze]).toEqual([false, undefined]);
     }, 300_000);
+
+    it('lets one go whose line breaks, who is at the entrance when they come back, with their points and all they had', async () => {
+        const lost = other();
+        bringTo(lost, 4);
+        earn(lost, 'telekinetic', 8);
+        keptOf(lost).mazes = 3;
+        await time.advance(3);
+        const statue = statueOf(lost);
+        scene.loseSecondClient(time, 'killed');
+        for (let wait = 0; wait < 500 && other(); wait++) {
+            await new Promise(resolve => setTimeout(resolve, 10));
+        }
+        await time.advance(1);
+        expect([other(), lies(statue)]).toEqual([null, false]);
+        const { saveDir } = (scene as unknown as { harness: { saveDir: string } }).harness;
+        const saved = JSON.parse(readFileSync(join(saveDir, `${scene.secondUsername}.json`), 'utf8'));
+        expect(saved.position).toMatchObject({ x: ENTRANCE.x, y: ENTRANCE.y, level: ENTRANCE.level });
+        expect(saved.savedMetadata.mageTrainingArena).toMatchObject({ points: { telekinetic: 8 }, mazes: 3 });
+        expect(saved.inventory.filter(Boolean).map(({ itemId }: { itemId: number }) => itemId)).toEqual([gameId('rs:progress_hat')]);
+    }, 200_000);
 });

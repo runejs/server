@@ -57,6 +57,8 @@ describe('the Mage Training Arena', () => {
         }
         return found;
     };
+    /** Whether an item is on the ground still, in whichever copy of the world: with a private one goes all that lay in it. */
+    const lies = (item: WorldItem): boolean => item.instance.getTileModifications(item.position).mods.worldItems.includes(item);
     const passes = (from: Position, to: Position): boolean => q.me().pathfinding.canMoveTo(from, to);
     const WAYS: Way[] = [
         [0, 1],
@@ -286,12 +288,12 @@ describe('the Mage Training Arena', () => {
         await q.until(() => at()[1] < 3400);
         expect(at()).toEqual([3363, 3316, 0]);
         await time.advance(2);
-        expect(statue.removed).toBe(true);
+        expect(lies(statue)).toBe(false);
         expect(await overlay()).toBe(AXE_OVERLAY);
         await enters();
         const [another] = statues();
         await q.goTo(OUTSIDE);
-        expect(another.removed).toBe(true);
+        expect(lies(another)).toBe(false);
         expect(await overlay()).toBe(AXE_OVERLAY);
     }, 240_000);
 
