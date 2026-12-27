@@ -1,4 +1,5 @@
 import { Position } from '@engine/world/position';
+import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -31,6 +32,8 @@ describe('a metal dragon with a player in its range', () => {
     /** The longest time it does nothing, from its first attack to the end. */
     const longestRest = async (key: string, distance: number) => {
         const dragon = await scene.world.spawnNpc(key, new Position(PLAYER.x + distance, PLAYER.y, 0), 'WEST', 0, null, { respawn: false });
+        // It notices nobody by itself from further than three tiles; whoever has struck it, it fights from as far as it breathes
+        expect(turnOn(dragon, me())).toBe(true);
         const acts: number[] = [];
         let last = 0;
         for (let tick = 0; tick < WATCHED; tick++) {
