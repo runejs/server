@@ -5,8 +5,8 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
-import { expectServerError } from './util/server-errors';
 import { SentToPlayer } from './util/sent';
+import { expectServerError } from './util/server-errors';
 import { Walker } from './util/walker/walker';
 
 /**
