@@ -248,6 +248,26 @@ export const MOVED_BY_2006: readonly {
             source: `the Imperial Guard's soldiers look at ${what} (Lost City 377, death_soldier.rs2)`,
         })),
     ),
+    // The H.A.M. camp under Lumbridge: its members sit about two fires, and its deacon goes to and fro before those he preaches to
+    ...[
+        { face: 'EAST' as const, x: 3151, y: 9625 },
+        { face: 'WEST' as const, x: 3153, y: 9625 },
+        { face: 'NORTHEAST' as const, x: 3180, y: 9630 },
+        { face: 'WEST' as const, x: 3182, y: 9631 },
+    ].map(({ face, x, y }) => ({
+        id: 1716,
+        from: { x, y, level: 0 },
+        to: { x, y, level: 0 },
+        face,
+        source: 'the H.A.M. members look at the fire they sit by (OSRS recordings 1723, 3199, 3202 and 3275)',
+    })),
+    {
+        id: 1713,
+        from: { x: 3165, y: 9628, level: 0 },
+        to: { x: 3165, y: 9628, level: 0 },
+        wander: 2,
+        source: 'the H.A.M. deacon never goes farther than two tiles: 277 times in OSRS recordings 1723, 3199, 3202 and 3275, on x 3163 to 3167 and y 9626 to 9629',
+    },
     {
         id: 1062,
         from: { x: 2900, y: 3532, level: 0 },
