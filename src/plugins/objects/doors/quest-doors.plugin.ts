@@ -138,18 +138,6 @@ const QUEST_DOORS: QuestDoor[] = [
         refuses: ({ player }) => answers(player, ['rs:garv'], 7, [npc => [Mood.angry, `Oi! Where do you think you're going pal?`]]),
     },
     { objects: [2628], refuses: 'This door seems to be locked...' },
-    // Tree Gnome Village: General Khazard's stronghold, whose wall the ballista has not struck
-    { objects: [2184], refuses: 'The door is locked from the inside.', opens: { from: 'beyond', leaf: 1532 } },
-    {
-        objects: [2185],
-        option: 'climb-over',
-        refuses: ({ player, object }) =>
-            player.sendMessage(
-                player.position.y > object.y
-                    ? `You can't get over the wall from this side.`
-                    : 'The wall is damaged, but not enough to climb.',
-            ),
-    },
     // Tribal Totem: Lord Handelmort's mansion
     { objects: [2706], refuses: 'This door is securely locked.', opens: { from: 'beyond', leaf: 1532 } },
     // Fishing Contest: Hemenster's gate, and Morris who keeps it (OSRS recordings 1441 t33538 and 1694 t1453: his first words, five ticks
