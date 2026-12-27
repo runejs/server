@@ -26,13 +26,14 @@ const LANDINGS = {
 } as const;
 type Landing = keyof typeof LANDINGS;
 
-/** What is clicked on the map; the sixth, Lemantolly Undri, comes with One Small Favour. */
+/** What is clicked on the map; the sixth, Lemantolly Undri, comes with One Small Favour, and has a sign of its own (19) while the mouse is on it. */
 const PLACES: Record<number, Landing | null> = {
     26: 'gandius',
     27: 'taQuirPriw',
     28: 'sindarpos',
     29: 'lemantoAndra',
     30: 'karHewo',
+    19: null,
     31: null,
 };
 export const PLACE_BUTTONS = Object.keys(PLACES).map(Number);

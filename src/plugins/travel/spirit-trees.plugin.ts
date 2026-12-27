@@ -16,7 +16,7 @@ import { CLIMB, onObstacle, pDelay } from '@plugins/skills/agility/obstacles';
  * The box before the journey, clicked on, is on a film of 16 August 2006 (Yb53SKVt7z8, 427 s). That one is there two ticks after reaching for the
  * tree is OSRS's, 27 journeys of 27, as is where one stands then (recordings 1694, 1698, 3998); Lost City has one tick.
  */
-const STRONGHOLD = 1293;
+const STRONGHOLD = 'rs:object/1293';
 const OTHERS = ['rs:object/1294', 'rs:object/1317'] as const;
 
 const TREES = {
@@ -74,7 +74,7 @@ export default {
     hooks: [
         {
             ...clicked,
-            objectIds: `rs:object/${STRONGHOLD}`,
+            objectIds: STRONGHOLD,
             handler: action => (isDone(action.player) ? talksToFriend(action.player) : isSilent(action)),
         },
         { ...clicked, objectIds: [...OTHERS], handler: isSilent },
