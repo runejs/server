@@ -81,7 +81,11 @@ describe("Jarvald's boat", () => {
         player.me.giveItem({ itemId: COINS, amount: 501 });
         await player.speakTo('Jarvald', 'Talk-to');
         await player.choose('What Jarvald is doing.', 'Can I come?', 'YES');
+        const moves = jest.spyOn(player.me.outgoingPackets, 'playWidgetAnimation');
         const crossing = await cross(2543, 3760);
+        // The ship goes over the map
+        expect(moves.mock.calls).toContainEqual([CROSSING_SCREEN, 6, 2344]);
+        moves.mockRestore();
         expect(crossing).toMatchObject({ ticks: 7, jingle: CROSSING_JINGLE, screen: CROSSING_SCREEN });
         // The friends, ignore and music tabs alone
         expect(crossing.tabs).toEqual([8, 9, 13]);

@@ -29,15 +29,30 @@ const JARVALD_ON_THE_ISLAND = 'rs:jarvald:2438';
 const QUICK_TRAVEL = 814;
 const HAS_SAILED = 'sailedToWaterbirth';
 
-const CROSSING = {
-    journey: 224,
+/** The northern sea, on which each way has its own movement of the ship. */
+const NORTHERN_SEA = 224;
+export const SHIP = 6;
+export const CROSSING = {
+    journey: NORTHERN_SEA,
     jingle: 'rs:sailing_journey_short',
     leftOpen: new Set([tabIndex.friends, tabIndex.ignores, tabIndex.music]),
     delay: 6,
 } as const;
-const TO_THE_ISLAND: Voyage = { ...CROSSING, place: 'Waterbirth Island', destination: new Position(2543, 3760, 0) };
+/** 2344 in all eight recorded (cap1768 t1814, cap91 t6807). */
+const TO_THE_ISLAND: Voyage = {
+    ...CROSSING,
+    ship: { child: SHIP, animation: 2344 },
+    place: 'Waterbirth Island',
+    destination: new Position(2543, 3760, 0),
+};
 // UNVERIFIED (CW-74): the tile at Rellekka, which is 2009scape's. A recording or a film of the way back would settle it.
-const TO_RELLEKKA: Voyage = { ...CROSSING, place: 'Rellekka', destination: new Position(2620, 3685, 0) };
+// Its movement is by name alone, Jagex's dagganoth_shipjourney_to_rellekka.
+const TO_RELLEKKA: Voyage = {
+    ...CROSSING,
+    ship: { child: SHIP, animation: 2345 },
+    place: 'Rellekka',
+    destination: new Position(2620, 3685, 0),
+};
 
 const isFremennik = (player: Player): boolean => questStageReached(questProgressOf(player, FREMENNIK_TRIALS), 'complete');
 
