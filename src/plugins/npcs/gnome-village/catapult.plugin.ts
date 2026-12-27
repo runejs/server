@@ -9,7 +9,7 @@ import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { type Shot, throwsStone } from './siege';
+import { SEEN_FROM, type Shot, showsWhereItLands, throwsStone } from './siege';
 
 /**
  * The gnomes' catapult beside Commander Montai, which throws a stone at Khazard's troops every ten ticks, all day: OSRS recordings 4005 (t428 to
@@ -32,7 +32,6 @@ const CYCLES_A_TILE = 10;
 const IMPACT = 71;
 const HURTS_AT_MOST = 3;
 const REACH = 1;
-const SEEN_FROM = 64;
 const TRIES = 20;
 
 const tilesBetween = (one: Position, other: Position): number =>
@@ -54,7 +53,7 @@ const target = (instance: WorldInstance): Position | undefined => {
 };
 
 const comesDown = (instance: WorldInstance, at: Position): void => {
-    instance.playGraphic(at, IMPACT);
+    showsWhereItLands(instance, IMPACT, at);
     const about = [
         ...activeWorld.findNearbyNpcs(at, REACH * 2 + 1, instance.instanceId),
         ...activeWorld.findNearbyPlayers(at, REACH * 2 + 1, instance.instanceId),

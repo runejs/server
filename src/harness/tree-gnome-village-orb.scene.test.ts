@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
+import type { Npc } from '@engine/world/actor/npc';
 import { Elkoy } from '@plugins/quests/tree-gnome-village/elkoy';
-import { NUMBERS, ORB, Stage, stageOf, xOf } from '@plugins/quests/tree-gnome-village/stages';
+import { COMMANDER, NUMBERS, ORB, Stage, stageOf, xOf } from '@plugins/quests/tree-gnome-village/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
@@ -125,6 +126,7 @@ describe('Tree Gnome Village, to the first orb', () => {
     it(
         'hears the three trackers, the second through his bars',
         async () => {
+            await walker.go(2497, 3236, 3);
             const third = said(await walker.talk('Tracker gnome 3'));
             const riddles = ['Less than my hands.', 'More than my head.', 'Less than our feet.', 'My legs and your legs'];
             expect(third).toContain(riddles[xOf(walker.me)]);
@@ -160,12 +162,33 @@ describe('Tree Gnome Village, to the first orb', () => {
         async () => {
             await walker.go(2509, 3250, 1);
             journal.splice(0);
-            expect(said(await walker.use('Crumbled wall', 'Climb-over', { quiet: 10 }))).toContain('The wall has been reduced to rubble.');
+            const [below, above] = [0, 1].map(
+                floor => scene.world.findNpcsByKey(COMMANDER).find(({ position }) => position.level === floor)!,
+            );
+            const cries: string[] = [];
+            for (const commander of [below, above]) {
+                const says = commander.say.bind(commander);
+                commander.say = words => {
+                    cries.push(words);
+                    return says(words);
+                };
+            }
+            const isGone = async (commander: Npc) => {
+                for (let wait = 0; wait < 150 && commander.exists; wait++) {
+                    await walker.step();
+                }
+                expect(commander.exists).toBe(false);
+            };
+            expect(said(await walker.use('Crumbled wall', 'Climb-over', { quiet: 1 }))).toContain('The wall has been reduced to rubble.');
             expect(walker.at.y).toBeGreaterThan(3253);
             expect(ticksOf(journal, 'gesture', 839)).toHaveLength(1);
-            await walker.fight('Khazard commander');
+            // Struck back at by their own hand
+            await isGone(below);
+            expect(cries).toEqual(['What? How did you manage to get in here.', "I'll never let you take it."]);
             await walker.climb('Climb-up', { x: 2503, y: 3252 });
             await walker.use('Closed chest', 'Open', { near: { x: 2506, y: 3259 } });
+            await isGone(above);
+            expect(cries.at(-1)).toBe('Oi! You! Get out of there.');
             expect(said(await walker.use('Open chest', 'Search', { near: { x: 2506, y: 3259 } }))).toContain(
                 "the gnomes' stolen orb of protection.",
             );

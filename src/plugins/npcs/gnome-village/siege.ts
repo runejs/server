@@ -15,7 +15,15 @@ export interface Shot {
     offset: number;
 }
 
-const SEEN_FROM = 64;
+/** The side of the square it is seen from: 27 tiles off somebody saw the catapult throw, and a stone come down (OSRS 4005, t428). */
+export const SEEN_FROM = 97;
+
+/** Shows what comes down on a tile to everybody who sees so far; the engine shows a graphic on a tile sixteen tiles around. */
+export const showsWhereItLands = (instance: WorldInstance, graphic: number, at: Position): void => {
+    for (const { outgoingPackets } of activeWorld.findNearbyPlayers(at, SEEN_FROM, instance.instanceId)) {
+        outgoingPackets.sendStationaryGraphic(at, graphic);
+    }
+};
 
 /** Shows a shot to everybody about where it is thrown from. */
 export const throwsStone = (instance: WorldInstance, shot: Shot, to: Position): void => {
