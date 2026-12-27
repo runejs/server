@@ -5,7 +5,7 @@ import { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
-import { LASTS_TICKS, OUTSIDE, TOMB, chamberIn } from '@plugins/minigames/pyramid-plunder/game';
+import { LASTS_TICKS, OUTSIDE, TOMB, chamberIn, putIn } from '@plugins/minigames/pyramid-plunder/game';
 import { MUMMIES, SCARABS } from '@plugins/minigames/pyramid-plunder/guards';
 import { CHAMBERS } from '@plugins/minigames/pyramid-plunder/rooms';
 import type { PlayerChannel } from './player';
@@ -344,8 +344,10 @@ describe('Pyramid Plunder', () => {
     it(
         'has a mummy in some of its sarcophagi, which strikes beside the scarabs and lets the player strike either',
         async () => {
-            // The tiles of 13 lids and 33 chests in the recordings
-            self().teleport(new Position(1973, 4456, 0));
+            // The seventh chamber, where a player was struck by both at once a tile from lid and chest (1857, t21167): nothing stands between them there
+            putIn(self(), 6);
+            await time.advance(2);
+            self().teleport(new Position(1949, 4430, 0));
             await time.advance(3);
             luck = 0;
             page();
@@ -360,8 +362,6 @@ describe('Pyramid Plunder', () => {
             // Three ticks after it stands there, or some more where it has to step aside first
             expect(strikes[0] - first('gesture', Seq.LID)).toBeGreaterThanOrEqual(8);
 
-            self().teleport(new Position(1975, 4461, 0));
-            await time.advance(3);
             await wakesScarabs();
             expect(guards()).toHaveLength(2);
             await endures(10);
@@ -382,6 +382,9 @@ describe('Pyramid Plunder', () => {
     it(
         'asks whoever wants to leave whether they are sure',
         async () => {
+            // A chamber of its own, without whoever was woken in the last
+            putIn(self(), 2);
+            await time.advance(3);
             await walker.use('Tomb Door', 'Leave Tomb', { choices: ["Ah, I think I'll stay a little longer."] });
             expect(at().slice(0, 2)).not.toEqual([OUTSIDE.x, OUTSIDE.y]);
             await walker.use('Tomb Door', 'Leave Tomb', { choices: ["Yes, I'm out of here."], quiet: 5 });
