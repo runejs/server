@@ -34,7 +34,8 @@ describe('the specials of the rune claws, the dragon mace, Darklight and the bon
     const perform = async (key: string, blow: Partial<PendingHit>): Promise<void> => {
         jest.mocked(resolveMelee).mockResolvedValueOnce({ accurate: true, damage: 0, ...blow } as PendingHit);
         await specialAttackHandler(key)!(player, monster);
-        jest.mocked(queueHit).mock.lastCall![1].landed?.();
+        const hit = jest.mocked(queueHit).mock.lastCall![1];
+        hit.landed?.(hit.damage);
     };
     const options = () => jest.mocked(resolveMelee).mock.lastCall![3];
 

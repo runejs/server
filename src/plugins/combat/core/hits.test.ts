@@ -54,6 +54,23 @@ describe('a blow of an NPC whose misses put nobody in combat', () => {
     });
 });
 
+describe('what a blow does as it lands', () => {
+    it('goes by what it inflicts, no more than was left, and not by what was rolled', async () => {
+        const target = createCombatActor('npc', 'rs:goblin');
+        target.actor.skills.setLevel('hitpoints', 3);
+        const landed = jest.fn();
+        await land(target.actor, {
+            source: createCombatActor('player').actor,
+            damage: 16,
+            kind: 'hit',
+            combatType: 'magic',
+            delay: 0,
+            landed,
+        });
+        expect(landed.mock.calls).toEqual([[3]]);
+    });
+});
+
 describe("damage that is nobody's", () => {
     const toldOf = async (options: DamageOptions) => {
         const player = createCombatActor('player');
