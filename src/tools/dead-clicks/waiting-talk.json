@@ -411,7 +411,6 @@
         "rs:thorhild talk-to",
         "rs:valgerd talk-to"
     ],
-    "Monk's Friend, which is not built": ["rs:brother_cedric talk-to", "rs:brother_omad talk-to"],
     "Monkey Madness, which is not built": [
         "rs:aberab talk-to",
         "rs:awowogei talk-to",

@@ -48,6 +48,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
     // Not among those screenshots: ycZSArj7FPE (26 June 2013, 8:26)
     'rs:lost_city': ['You have completed the Lost City Of Zanaris Quest!', '3 Quest Points', 'Access to Zanaris'],
+    // Kept 28 February 2007
+    'rs:monks_friend': ["You have completed the Monk's Friend Quest!", '1 Quest Point', '8 Law Runes', '2000 Woodcutting XP'],
     // Kept 5 February 2007
     'rs:nature_spirit': [
         'You have completed the Nature Spirit Quest!',
@@ -110,6 +112,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:haunted_mine': 260,
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
+    'rs:monks_friend': 250,
     'rs:the_golem': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
@@ -156,6 +159,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',
+        // UNVERIFIED (CQ-115): nobody has heard it
+        'rs:monks_friend',
         // UNVERIFIED (CQ-113): nobody has heard it
         'rs:nature_spirit',
         // UNVERIFIED (CQ-108): nobody has heard it

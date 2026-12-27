@@ -178,9 +178,6 @@
         "33_60 Lunar Isle": ["object 2646","object 17010"],
         "33_61 Lunar Isle": ["object 2646"]
     },
-    "quest: Monk's Friend": {
-        "40_150 the thieves' cave, and the Clock Tower's cellars": ["rs:head_thief","rs:thief:282"]
-    },
     "quest: Monkey Madness": {
         "41_71 a cutscene's copy": ["object 2073"],
         "42_42 Ape Atoll": ["object 4818","object 4820","object 9034","rs:bird","rs:jungle_spider:1478","rs:snake:1479"],
