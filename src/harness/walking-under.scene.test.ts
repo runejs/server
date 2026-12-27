@@ -17,6 +17,7 @@ describe('a player standing under a hill giant', () => {
     const covers = (npc: Npc, x: number, y: number): boolean =>
         x >= npc.position.x && x < npc.position.x + npc.size && y >= npc.position.y && y < npc.position.y + npc.size;
 
+    let start = '';
     const trail: Array<{ tick: number; giant: string; over: boolean; beside: boolean; swing: boolean }> = [];
 
     beforeAll(async () => {
@@ -24,9 +25,9 @@ describe('a player standing under a hill giant', () => {
         try {
             scene.placePlayer({ at: UNDER, skills: { hitpoints: 60, defence: 1 }, settings: { autoRetaliateEnabled: false } });
             const giant = await scene.spawnNpc('rs:hill_giant', GIANT);
-            // It strolls diagonally too, before it has seen anybody
-            giant.haltRandomMovement();
             const { time } = await scene.begin();
+            // It may have taken its first step as the player came in
+            start = giant.position.key;
             for (let tick = 0; tick < 30 && !trail.some(entry => entry.swing); tick++) {
                 const seen = (await time.advance(1)).observations;
                 const { x, y } = giant.position;
@@ -65,7 +66,7 @@ describe('a player standing under a hill giant', () => {
     });
 
     it('steps off one tile at a time, straight, never diagonally', () => {
-        let previous = `${GIANT.x},${GIANT.y}`;
+        let previous = start;
         for (const entry of trail) {
             const [px, py] = previous.split(',').map(Number);
             const [x, y] = entry.giant.split(',').map(Number);
