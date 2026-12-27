@@ -191,7 +191,8 @@ describe('The Grand Tree, to the wreck of the glider', () => {
             await walker.window();
             expect(said(await walker.screen())).toContain('The migration failed!');
             await walker.closeScreen();
-            const accused = said(await walker.talk('Glough'));
+            // They stand there for three ticks before Charlie speaks, and again before the King does
+            const accused = said([...(await walker.talk('Glough')), ...(await walker.outcome([], 8))]);
             expect(accused).toContain('Guards! Guards!');
             expect(accused).toContain('Come with me!');
             expect(accused).toContain('So they got you as well?');
@@ -222,7 +223,7 @@ describe('The Grand Tree, to the wreck of the glider', () => {
             await toKing();
             await upToCharlie();
             await walker.go(2465, 3500, 1);
-            const flown = said(await walker.talk('Captain Errdo', ['Take me to Karamja please!']));
+            const flown = said([...(await walker.talk('Captain Errdo', ['Take me to Karamja please!'])), ...(await walker.outcome([], 8))]);
             expect(flown).toContain("Hold on tight, it'll be a rough ride!");
             expect(flown).toContain('Sorry about that.');
             expect(flown).toContain('Take care little man.');

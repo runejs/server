@@ -216,7 +216,14 @@ describe('The Grand Tree, from the wreck of the glider', () => {
         "walks into Glough's trap, and kills his demon",
         async () => {
             journal.splice(0);
-            const trap = said(await walker.use('Trapdoor', 'Open', { quiet: 3 }));
+            await walker.use('Trapdoor', 'Open', { quiet: 1 });
+            for (let wait = 0; wait < 40 && !(await walker.isTalking()); wait++) {
+                await walker.step();
+            }
+            const trap = said(await walker.outcome([], 1));
+            for (let wait = 0; wait < 10 && !scene.world.findNpcsByKey(DEMON).length; wait++) {
+                await walker.step();
+            }
             expect(trap).toContain('You really are becoming a headache!');
             expect(trap).toContain('Fool...meet my little friend!');
             const [footsteps] = ticksOf(journal, 'line', 'You can hear footsteps approaching.');
@@ -238,7 +245,8 @@ describe('The Grand Tree, from the wreck of the glider', () => {
         'has the King hear of it, and finds the last rock under a root',
         async () => {
             await walker.go(2465, 9896, 1);
-            const told = said(await walker.talk(NARNODE));
+            // Seven ticks from his call to the guard's answer
+            const told = said([...(await walker.talk(NARNODE)), ...(await walker.outcome([], 12))]);
             expect(told).toContain("It's Glough! He set a demon on me!");
             expect(told).toContain('Guard!');
             expect(told).toContain('We found Glough hiding under a horde of Daconia rocks!');
