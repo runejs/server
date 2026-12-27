@@ -65,9 +65,10 @@ describe('music areas', () => {
             }
         }
 
-        // The Mage Training Arena's lower building: a floor each, then a step on the same floor
-        for (const level of [0, 1, 2, 2, 0]) {
-            actor.teleport(new Position(3360 + floors.length, 9630, level));
+        // The Ruins of Uzer and the throne room over them: a floor each, then a step on the same floor. Not the Mage Training Arena, which has
+        // three: whoever is in one of its rooms without having come by its portal is sent out again
+        for (const level of [0, 2, 2, 0]) {
+            actor.teleport(new Position(2718 + floors.length, 4896, level));
             await time.advance(2);
             floors.push({ level, sent: sent.map(id => name(id) ?? `#${id}`) });
             sent = [];
@@ -99,8 +100,8 @@ describe('music areas', () => {
         expect(name(findSongIdAt(changes[0].at) ?? undefined)).toBe('Riverside');
     });
 
-    it("plays each of the Mage Training Arena's floors their own song, once", () => {
-        expect(floors.map(floor => floor.sent)).toEqual([['The Enchanter'], ['Roll The Bones'], ['Golden Touch'], [], ['The Enchanter']]);
+    it('plays each floor of a place its own song, once', () => {
+        expect(floors.map(floor => floor.sent)).toEqual([['Forgotten'], ['Throne of The Demon'], [], ['Forgotten']]);
     });
 
     it.each(TOUR)('plays $song in $place', ({ place, song }) => {
