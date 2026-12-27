@@ -8,6 +8,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Brimhaven Dungeon: Saniboch's 875 coins, the door they open once, the vines and the stairs, and the whole way in over the
@@ -111,7 +112,7 @@ describe('Brimhaven Dungeon', () => {
     });
 
     it('chops through as recorded: a try two ticks after the line, then every four, and two tiles in one', async () => {
-        self().skills.setLevel('woodcutting', 10);
+        trainedTo(self(), 'woodcutting', 10);
         await stand([2691, 9564, 0]);
         chops.mockReturnValueOnce(false).mockReturnValueOnce(true);
         await click(5103, 2690, 9564, 'Chop-down');
@@ -140,7 +141,7 @@ describe('Brimhaven Dungeon', () => {
 
     it('lets a player with no axe and no level back out', async () => {
         self().inventory.clear();
-        self().skills.setLevel('woodcutting', 1);
+        trainedTo(self(), 'woodcutting', 1);
         for (const [id, vine, inner, outer] of [
             [5103, [2690, 9564], [2689, 9564], [2691, 9564]],
             [5104, [2683, 9569], [2683, 9570], [2683, 9568]],
@@ -199,7 +200,7 @@ describe('Brimhaven Dungeon', () => {
         self().inventory.clear();
         self().giveItem({ itemId: gameId('rs:coins'), amount: 875 });
         self().giveItem('rs:bronze_axe');
-        self().skills.setLevel('woodcutting', 10);
+        trainedTo(self(), 'woodcutting', 10);
         chops.mockReturnValue(true);
         await stand(OUTSIDE);
         await ask('Pay');
@@ -214,8 +215,8 @@ describe('Brimhaven Dungeon', () => {
 
         // Back with nothing left but the way they came: no axe, and neither level
         self().inventory.clear();
-        self().skills.setLevel('woodcutting', 1);
-        self().skills.setLevel('agility', 1);
+        trainedTo(self(), 'woodcutting', 1);
+        trainedTo(self(), 'agility', 1);
         await use(5098, 2635, 9511, 'Walk-down', [2636, 9517, 0]);
         await walk([2647, 9540], [2647, 9557]);
         await use(5111, 2647, 9558, 'Jump-from', [2649, 9562, 0]);

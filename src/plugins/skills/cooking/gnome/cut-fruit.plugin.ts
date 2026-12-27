@@ -29,7 +29,11 @@ const BOX = { widget: 140, title: 6, pictures: [7, 8], words: [4, 5] };
 /** How large a picture is drawn, in percent of an item in the pack (Lost City's). */
 const PICTURE_SIZE = 175;
 
-const ask = async (player: Player, title: string, choices: { item: string; words: string }[]): Promise<number | null> => {
+export const askWithPictures = async (
+    player: Player,
+    title: string,
+    choices: { item: string; words: string }[],
+): Promise<number | null> => {
     player.outgoingPackets.updateWidgetString(BOX.widget, BOX.title, title);
     choices.forEach(({ item, words }, index) => {
         player.outgoingPackets.setItemOnWidget(BOX.widget, BOX.pictures[index], gameId(item), PICTURE_SIZE);
@@ -49,7 +53,7 @@ const cut: itemOnItemActionHandler = async ({ player, usedItem, usedWithItem }) 
     }
     const { sliced, diced, slices } = FRUIT[fruit];
     const name = findItem(fruit)!.name.toLowerCase();
-    const choice = await ask(player, 'Would you like to...', [
+    const choice = await askWithPictures(player, 'Would you like to...', [
         { item: sliced, words: `Slice the ${name}.` },
         { item: diced, words: `Dice the ${name}.` },
     ]);

@@ -2,6 +2,9 @@ import type { NpcInteractionAction, NpcInteractionActionHook } from '@engine/act
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 
+/** A Talk-to, as a plugin lists it among its hooks. */
+export type TalkHook = NpcInteractionActionHook & { type: 'npc_interaction' };
+
 /**
  * An NPC's everyday Talk-to: the NPC speaks as `npc`, and the talk may depend on the player. A quest that speaks through the NPC
  * answers alone. `afterwards` runs once the talk has been heard out.
@@ -10,7 +13,7 @@ export const plainTalk = (
     npcs: string | string[],
     talk: DialogueTree | ((player: Player) => DialogueTree),
     afterwards?: (action: NpcInteractionAction) => unknown,
-): NpcInteractionActionHook => ({
+): TalkHook => ({
     type: 'npc_interaction',
     npcs,
     options: 'talk-to',

@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { AXE_OVERLAY } from '@plugins/minigames/duel-arena/screens';
 import { LEVELS, SHAPES } from '@plugins/minigames/mage-training-arena/chamber';
-import { pointsOf } from '@plugins/minigames/mage-training-arena/points';
+import { earn, pointsOf } from '@plugins/minigames/mage-training-arena/points';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -160,6 +160,19 @@ describe('the Enchanting Chamber', () => {
         await time.advance(1);
         expect(called).toHaveBeenCalledTimes(2);
         called.mockRestore();
+    }, 120_000);
+
+    it('shows no points any more to whoever destroys their hat in it', async () => {
+        const onStrip = async (): Promise<string | undefined> =>
+            (await player.interfaces()).widgets.walkable?.find(({ ref }) => ref === `widget:${(PANEL << 16) | 3}`)?.text;
+        expect(await onStrip()).toBe(`${points()}`);
+        expect(points()).toBeGreaterThan(0);
+        await q.clicksItem('rs:progress_hat', 'Destroy');
+        await time.advance(2);
+        await player.click(`widget:${(94 << 16) | 4}`);
+        await time.advance(2);
+        expect([q.held('rs:progress_hat'), points(), await onStrip()]).toEqual([0, 0, '0']);
+        earn(q.me(), 'enchantment', 5);
     }, 120_000);
 
     it('keeps its things when one leaves', async () => {

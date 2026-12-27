@@ -4,8 +4,8 @@ import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-int
 
 /**
  * One option on one object is answered by one plugin. Hooks run alongside each other, so two that name the same option both
- * answer the click: the tomato crates by the pillories opened one shop, and a tick later another. A quest's hook, one that may pass
- * and one for certain tiles are meant to stand beside another.
+ * answer the click: the tomato crates by the pillories opened one shop, and a tick later another. A quest's hook, one that may pass,
+ * one that is asked first and one for certain tiles are meant to stand beside another.
  */
 const PLUGINS = join(__dirname, '..');
 /** Beside another on purpose: the Slayer Tower's statues open their wings as the double doors' plugin swings the leaves. */
@@ -28,6 +28,7 @@ describe('an object’s option', () => {
                 hook.type !== 'object_interaction' ||
                 hook.questRequirement ||
                 hook.mayPass ||
+                hook.first ||
                 hook.at ||
                 !hook.objectIds ||
                 !hook.options

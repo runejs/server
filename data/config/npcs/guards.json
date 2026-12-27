@@ -30,8 +30,8 @@
             "attack_type": "stab"
         },
         "animations": {
-            "attack": 412,
-            "defend": 404,
+            "attack": 386,
+            "defend": 388,
             "death": 836
         },
         "drop_table": [
@@ -233,18 +233,16 @@
                     "ranged": 15
                 },
                 "combat": {
+                    "___sounds": "its model holds the crossbow (508), as Falador's 3229 does, with the shot of that one; a guard with a longbow is OSRS's own later one (11947)",
+                    "sounds": { "attack": 2695 },
                     "type": "ranged",
                     "attack_type": "ranged",
                     "attack_range": 7,
-                    "projectile": {
-                        "launch": 19,
-                        "travel": 10
-                    },
-                    "ammunition": "rs:bronze_arrow"
+                    "projectile": { "travel": 27, "profile": "bolt" }
                 },
                 "animations": {
-                    "attack": 426,
-                    "defend": 424,
+                    "attack": 427,
+                    "defend": 425,
                     "death": 836
                 },
                 "metadata": {
@@ -415,6 +413,10 @@
                 "suffix": 2,
                 "___source": "Lost City 377 (ardougne_guard), which gives the cache's level 20; without it he had the numbers of level 21",
                 "skills": { "attack": 17, "defence": 13 },
+                "offensive_stats": { "speed": 5, "attack": 9, "strength": 7 },
+                "defensive_stats": { "stab": 24, "slash": 14, "crush": 19, "magic": 4, "ranged": 16 },
+                "combat": { "attack_type": "crush", "sounds": { "attack": 2567, "defend": 28 } },
+                "animations": { "attack": 401, "defend": 403 },
                 "cache": {
                     "name": "Guard",
                     "models": [225, 301, 162, 179, 274, 185, 502],
@@ -599,7 +601,8 @@
                 "skills": { "hitpoints": 16, "attack": 8, "strength": 6, "defence": 9 },
                 "offensive_stats": { "speed": 4, "attack": 5, "strength": 7 },
                 "defensive_stats": { "stab": 3, "slash": 4, "crush": 4, "magic": 2, "ranged": 3 },
-                "combat": { "sounds": { "attack": 2497, "defend": 513, "death": 512 } },
+                "___sounds": "a Black Guard of the same models (OSRS recordings: 29 blows, 16 times struck, three deaths)",
+                "combat": { "sounds": { "attack": 417, "defend": 15, "death": 418 } },
                 "___unverified": "UNVERIFIED (MF-59): the drops are tip.it's word alone, with the dwarves' odds; OSRS has bones and nothing else. A second page of 2006 would settle it.",
                 "drop_table": [
                     { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },

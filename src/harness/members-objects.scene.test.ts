@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
+import { trainedTo } from './util/trained-to';
 
 const id = (key: string) => findItem(key)!.gameId;
 const chat = (observations: Observation[]): string[] =>
@@ -115,7 +116,7 @@ describe('members’ objects', () => {
         self().teleport(new Position(2832, 3443, 0));
         await time.advance(3);
         expect(chat(await fishIn())).toContain('You need a Fishing level of 10 to fish here.');
-        self().skills.setLevel('fishing', 10);
+        trainedTo(self(), 'fishing', 10);
         expect(chat(await fishIn())).toContain('You see some tiny fish swimming around... but how to catch them?');
         self().giveItem(id('rs:tiny_net'));
         self().giveItem(id('rs:fishbowl:6668'));

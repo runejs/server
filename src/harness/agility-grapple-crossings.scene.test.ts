@@ -6,6 +6,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 import { shortcutUser } from './util/use-shortcut';
 
 /**
@@ -357,11 +358,10 @@ describe('the crossbow grapple crossings', () => {
 
     it('needs the levels of each', async () => {
         await user.put([2874, 3142]);
-        // Well short of 42: a lowered level creeps back up while the camera turns
-        self().skills.setLevel('ranged', 30);
+        trainedTo(self(), 'ranged', 41);
         await user.use(17074, [2873, 3134], 'Grapple');
         await time.advance(6);
         expect(user.where()).toBe('2874,3142,0');
-        self().skills.setLevel('ranged', 60);
+        trainedTo(self(), 'ranged', 60);
     });
 });

@@ -14,7 +14,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:ice_giant",
+        "npc": "rs:ice_giant:4686",
         "spawn_x": 2804,
         "spawn_y": 3507,
         "movement_radius": 5,

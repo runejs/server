@@ -5,6 +5,7 @@ import type { SkillName } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { trainedTo } from './util/trained-to';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -25,10 +26,7 @@ describe("the Rogues' Den, as it was", () => {
     let player: PlayerChannel;
     let walker: Walker;
     const levels = () => [walker.me.skills.getLevel('agility'), walker.me.skills.getLevel('thieving')];
-    const train = (skill: SkillName, level: number) => {
-        walker.me.skills[skill].exp = walker.me.skills.getExpForLevel(level);
-        walker.me.skills.setLevel(skill, level);
-    };
+    const train = (skill: SkillName, level: number) => trainedTo(walker.me, skill, level);
     const walks = async (x: number, y: number) => {
         await player.walkTo(x, y);
         await walker.outcome([], 2);

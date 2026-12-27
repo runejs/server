@@ -1324,9 +1324,9 @@
     },
     "rs:combat_stone:4097": {
         "___unverified": "UNVERIFIED (MF-159): its Defence, and that no kind of blow meets more of it than another, which nobody has written; blows of nought are recorded on it (OSRS, rsprox 2761). Its hitpoints are ours and never run out: the damage by style breaks it (attack-stone.ts). A recording of a player of known Attack hitting one many times would settle it.",
-        "skills": {"hitpoints": 1000, "attack": 1, "strength": 1, "defence": 1},
-        "defensive_stats": {"stab": 0, "slash": 0, "crush": 0, "magic": 0, "ranged": 0},
-        "combat": {"retaliates": false, "experience_share": 0},
+        "skills": { "hitpoints": 1000, "attack": 1, "strength": 1, "defence": 1 },
+        "defensive_stats": { "stab": 0, "slash": 0, "crush": 0, "magic": 0, "ranged": 0 },
+        "combat": { "retaliates": false, "experience_share": 0 },
         "cache": {
             "name": "Combat stone",
             "models": [13203, 13213, 13210, 13211, 13212, 13207, 13208, 13209],
@@ -1912,9 +1912,9 @@
     },
     "rs:combat_stone:4162": {
         "___unverified": "UNVERIFIED (MF-159): its Defence, and that no kind of blow meets more of it than another, which nobody has written; blows of nought are recorded on it (OSRS, rsprox 2761). Its hitpoints are ours and never run out: the damage by style breaks it (attack-stone.ts). A recording of a player of known Attack hitting one many times would settle it.",
-        "skills": {"hitpoints": 1000, "attack": 1, "strength": 1, "defence": 1},
-        "defensive_stats": {"stab": 0, "slash": 0, "crush": 0, "magic": 0, "ranged": 0},
-        "combat": {"retaliates": false, "experience_share": 0},
+        "skills": { "hitpoints": 1000, "attack": 1, "strength": 1, "defence": 1 },
+        "defensive_stats": { "stab": 0, "slash": 0, "crush": 0, "magic": 0, "ranged": 0 },
+        "combat": { "retaliates": false, "experience_share": 0 },
         "cache": {
             "name": "Combat stone",
             "models": [13203, 13213, 13210, 13211, 13212, 13207, 13208, 13209],
@@ -9181,9 +9181,10 @@
             "magic": 0,
             "ranged": 0
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a longsword, so it strikes and blocks as all do that are recorded with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -9192,7 +9193,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -9236,9 +9237,10 @@
             "magic": 0,
             "ranged": 0
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a longsword, so it strikes and blocks as all do that are recorded with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -9247,7 +9249,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -9291,9 +9293,10 @@
             "magic": 0,
             "ranged": 0
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a longsword, so it strikes and blocks as all do that are recorded with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -9302,7 +9305,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -9346,9 +9349,10 @@
             "magic": 0,
             "ranged": 0
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a longsword, so it strikes and blocks as all do that are recorded with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
@@ -9357,7 +9361,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -12296,6 +12300,8 @@
             "death": 836
         },
         "combat": {
+            "___unverified": "UNVERIFIED (MT-82): his sounds, those of every other man of ours who fights with his fists. He is gone from OSRS and younger than Lost City 377; a film of his fight with its sound would settle it",
+            "sounds": { "attack": 2566, "defend": 513, "death": 512 },
             "type": "melee",
             "attacks": [
                 {
@@ -16916,7 +16922,9 @@
             "aggressive": true,
             "aggression_radius": 12,
             "sounds": {
-                "attack": 2867
+                "attack": 2867,
+                "defend": 2869,
+                "death": 2868
             },
             "ignores_protection_prayers": true
         }

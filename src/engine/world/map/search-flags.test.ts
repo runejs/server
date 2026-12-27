@@ -79,17 +79,18 @@ describe('the flags a route search reads', () => {
         expect(flags().cornerOpen(3202, 3202, WALL_WEST)).toBe(false);
     });
 
-    it("refuses blocked floor (water) on the walker's level as the walk does, though the collision map holds none", () => {
+    it('refuses blocked floor (water) as the walk does, under the step and on its corners, though the collision map holds none', () => {
         settings[0][3][4] = BLOCKED;
         expect(flags().open(3203, 3204, 0x1280120)).toBe(false);
         expect(flags().open(3203, 3205, 0x1280120)).toBe(true);
-        // A corner is not refused for it, as Pathfinding.canMoveTo tests only where the step lands
-        expect(flags().cornerOpen(3203, 3204, 0x1280108)).toBe(true);
+        expect(flags().cornerOpen(3203, 3204, 0x1280108)).toBe(false);
+        expect(flags().cornerOpen(3203, 3205, 0x1280108)).toBe(true);
     });
 
     it('reads blocked floor under a bridge as walkable ground, as getTile reads it', () => {
         settings[0][3][4] = BLOCKED;
         settings[1][3][4] = BRIDGE;
         expect(flags().open(3203, 3204, 0x1280120)).toBe(true);
+        expect(flags().cornerOpen(3203, 3204, 0x1280120)).toBe(true);
     });
 });

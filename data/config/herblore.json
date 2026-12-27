@@ -524,6 +524,36 @@
             "message": "You grind the goat's horn into dust."
         },
         {
+            "___source": "Lost City 289's grindable_ingredient_message.",
+            "item": "rs:raw_karambwan",
+            "product": "rs:karambwan_paste",
+            "message": "You grind the raw Karambwan to form a sticky paste."
+        },
+        {
+            "___source": "Lost City 289's grindable_ingredient_message.",
+            "item": "rs:cooked_karambwan",
+            "product": "rs:karambwan_paste:3154",
+            "message": "You grind the cooked Karambwan to form a sticky paste."
+        },
+        {
+            "___source": "Recorded, OSRS cap75 t4317.",
+            "item": "rs:cooked_karambwan:3146",
+            "product": "rs:karambwan_paste:3153",
+            "message": "You grind the cooked Karambwan to form a sticky paste."
+        },
+        {
+            "___source": "Recorded, OSRS cap75 t3847, and at t3849 what is said without room for the paste of one of many.",
+            "item": "rs:raw_karambwanji",
+            "product": "rs:karambwanji_paste",
+            "message": "You grind the raw Karambwanji to form a sticky paste."
+        },
+        {
+            "___source": "Lost City 289's grindable_ingredient_message.",
+            "item": "rs:karambwanji",
+            "product": "rs:karambwanji_paste:3156",
+            "message": "You grind the cooked Karambwanji to form a sticky paste."
+        },
+        {
             "___source": "Jagex's manual, article 2626: ashes, a pestle and mortar. UNVERIFIED (WG-36): the message, made after the others here. A film or a recording of it would settle it.",
             "item": "rs:ashes",
             "product": "rs:ground_ashes",

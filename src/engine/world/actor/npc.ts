@@ -7,6 +7,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
+import { type MoveRestrict, passesOthers } from '@engine/world/map/move-restrict';
 import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import type { Position } from '@engine/world/position';
 import { v4 } from 'uuid';
@@ -24,6 +25,14 @@ const WAYS_TRIED = 20;
 
 /** An NPC that has gone this many wandering ticks without a step, off its spawn, is put back on it (2004Scape). */
 export const WANDER_HOME_TICKS = 500;
+
+/** What an NPC's config says of how it moves. */
+interface MovementFacts {
+    id: number;
+    size: number;
+    blockWalk: BlockWalk;
+    moveRestrict: MoveRestrict;
+}
 
 /** How many tiles across an NPC stands, as its config (or else its cache definition) has it: one for most. */
 export const npcSizeOf = (details: NpcDetails | null, id: number): number =>
@@ -583,12 +592,12 @@ export class Npc extends Actor {
     }
 
     /**
-     * The NPC's size and blockwalk, read from its config once per id rather than on every step: what it is changes
+     * The NPC's size, blockwalk and moverestrict, read from its config once per id rather than on every step: what it is changes
      * them (a transform), so they are read again when its id does.
      */
-    private movementFacts: { id: number; size: number; blockWalk: BlockWalk } | null = null;
+    private movementFacts: MovementFacts | null = null;
 
-    private get facts(): { id: number; size: number; blockWalk: BlockWalk } {
+    private get facts(): MovementFacts {
         if (this.movementFacts !== null && this.movementFacts.id === this.id) {
             return this.movementFacts;
         }
@@ -602,6 +611,7 @@ export class Npc extends Actor {
             id: this.id,
             size: npcSizeOf(details, this.id),
             blockWalk: details?.blockWalk ?? 'npc',
+            moveRestrict: details?.moveRestrict ?? 'normal',
         };
         return this.movementFacts;
     }
@@ -616,9 +626,14 @@ export class Npc extends Actor {
         return this.facts.blockWalk;
     }
 
-    /** An NPC does not step onto a tile another NPC or a player stands on, unless it takes no part. */
+    /** Where the NPC walks ({@link MoveRestrict}): as its config says, `normal` by default. */
+    public get moveRestrict(): MoveRestrict {
+        return this.facts.moveRestrict;
+    }
+
+    /** An NPC does not step onto a tile another NPC or a player stands on, unless it takes no part, or swims or flies past. */
     public get stoppedByFlags(): number {
-        return this.blockWalk === 'none' ? 0 : OCCUPIED_BY_ACTOR;
+        return this.blockWalk === 'none' || passesOthers(this.moveRestrict) ? 0 : OCCUPIED_BY_ACTOR;
     }
 
     protected get occupancyFlags(): number {

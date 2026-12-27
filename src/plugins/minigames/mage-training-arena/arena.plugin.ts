@@ -111,12 +111,13 @@ const deathRules: playerDeathRulesActionHandler = ({ player, rules }) => {
 /** Nobody comes into the world in a room, whichever way they left it there. */
 const onLogin: playerInitActionHandler = ({ player }) => {
     player.onLogout(() => roomAt(player.position)?.end(player));
-    if (!roomAt(player.position)) {
+    const room = roomAt(player.position) ?? allRooms().find(({ wasIn }) => wasIn?.(player));
+    if (!room) {
         return;
     }
     if (hitpointsOf(player) === 0) {
         // They left the world as they died
-        roomAt(player.position)?.dies?.(player);
+        room.dies?.(player);
         revive(player);
     }
     void schedule(1).then(() => toEntrance(player));
@@ -129,6 +130,7 @@ setTelegrabRule('mage-training-arena', grabStatue);
 onDestroyed('mage-training-arena', (player, itemId) => {
     if (isHat(itemId)) {
         loseAll(player);
+        roomAt(player.position)?.showPoints(player);
     }
 });
 

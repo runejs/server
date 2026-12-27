@@ -8,6 +8,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Stealing from a Digsite workman through the client, tick for tick as OSRS is recorded to (cap90): three ticks with the hand
@@ -97,11 +98,11 @@ describe('stealing from a Digsite workman', () => {
     });
 
     it('refuses a thief under 25 once the hand is in, and leaves loot at the feet of one with no room', async () => {
-        self().skills.setLevel('thieving', 24);
+        trainedTo(self(), 'thieving', 24);
         await steal(true);
         expect(at("You need to be at level 25 Thieving to pick the workman's pocket.")).toBe(3);
         expect(at("You pick the workman's pocket...")).toBeUndefined();
-        self().skills.setLevel('thieving', 40);
+        trainedTo(self(), 'thieving', 40);
         self().inventory.clear();
         for (let slot = 0; slot < 28; slot++) {
             self().giveItem(gameId('rs:logs'));

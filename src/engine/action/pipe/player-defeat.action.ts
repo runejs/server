@@ -1,6 +1,6 @@
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, tellInTurn } from '@engine/action/hook/action-hook';
 import { questHookFilter } from '@engine/action/hook/hook-filters';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
@@ -24,9 +24,7 @@ export interface PlayerDefeatAction {
 
 const playerDefeatActionPipe = async (action: PlayerDefeatAction): Promise<void> => {
     const hooks = getActionHooks<PlayerDefeatActionHook>('player_defeat').filter(hook => questHookFilter(action.player, hook));
-    for (const hook of hooks) {
-        await hook.handler?.(action);
-    }
+    await tellInTurn(hooks, action);
 };
 
 /**

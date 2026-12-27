@@ -3,6 +3,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Lanterns put together, filled at the chemist's still in Rimmington, lit and put out (items/lanterns.plugin.ts, items/lights.plugin.ts),
@@ -77,7 +78,7 @@ describe('lanterns at the still in Rimmington', () => {
     it('want the level', async () => {
         await give('rs:mining_helmet:5014', 'rs:tinderbox');
         expect(lines(await on(1, 'item:0'))).toEqual(['You need a Firemaking level of at least 65 to light this.']);
-        self().skills.setLevel('firemaking', 65);
+        trainedTo(self(), 'firemaking', 65);
         expect(lines(await on(1, 'item:0'))).toEqual(["You light the helmet's lamp."]);
     });
 });

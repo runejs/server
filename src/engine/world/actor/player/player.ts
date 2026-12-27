@@ -85,6 +85,7 @@ import type { PlayerMetadata } from './metadata';
 import type { SendMessageOptions } from './model';
 import { NpcSyncTask } from './sync/npc-sync-task';
 import { PlayerSyncTask } from './sync/player-sync-task';
+import { type Standing, isShortStep } from './sync/short-step';
 
 /**
  * Run energy is kept in hundredths of a percent, as the game keeps it.
@@ -292,6 +293,10 @@ export class Player extends Actor {
     private _nearbyChunks: Chunk[];
     /** The map put together from pieces that the client has just been sent, and is yet to hear of the changes on its other floors. */
     private floorsToTell: ComposedMap | null = null;
+    /** Where the clients have the player since the last tick was sent. */
+    private lastSeen: Standing | null = null;
+    /** Whether this tick's teleport is a jump to the clients however short it is ({@link appearAt}). */
+    private appearsAtOnce = false;
     /** The client was sent a map in this tick. */
     private mapMoved = false;
     private _arena: PrivateArena | null = null;
@@ -933,9 +938,20 @@ export class Player extends Actor {
             if (this.metadata.teleporting) {
                 this.metadata.teleporting = undefined;
             }
+            this.lastSeen = { position: this.position.copy(), instance: this.instance };
+            this.appearsAtOnce = false;
 
             resolve();
         });
+    }
+
+    /**
+     * Whether the clients are to have the player appear where a teleport of this tick has put them. A short one they walk
+     * ({@link isShortStep}), unless it is the end of a glide, whose way the clients draw by itself.
+     */
+    public get appearsAnew(): boolean {
+        const isToldToAppear = this.appearsAtOnce || !!this.updateFlags.exactMove;
+        return !!this.metadata.teleporting && (isToldToAppear || !isShortStep(this.lastSeen, this));
     }
 
     /**
@@ -1132,7 +1148,8 @@ export class Player extends Actor {
 
         this.modifyWidget(widgets.questReward, { childId: 2, text: questScrollTitle(questData) });
         this.modifyWidget(widgets.questReward, { childId: 8, text: questScrollPoints(questData) });
-        const rewardText = scroll.rewardText ?? [];
+        const { rewardText: ofScroll = [] } = scroll;
+        const rewardText = typeof ofScroll === 'function' ? ofScroll(this) : ofScroll;
         for (let i = 0; i < 5; i++) {
             this.modifyWidget(widgets.questReward, { childId: 9 + i, text: rewardText[i] ?? '' });
         }
@@ -1376,6 +1393,15 @@ export class Player extends Actor {
         const localY = position.y - base.chunkY * 8;
         const inRegion = position.level === this.position.level && localX >= 16 && localX <= 87 && localY >= 16 && localY <= 87;
         this.teleport(position, !inRegion, withinArena);
+    }
+
+    /**
+     * Puts the player on a tile as {@link jumpTo} does, and has the clients show them there at once however near it is (Lost City's
+     * `p_telejump`): any other teleport of a tile or two they walk.
+     */
+    public appearAt(position: Position): void {
+        this.jumpTo(position);
+        this.appearsAtOnce = true;
     }
 
     /**

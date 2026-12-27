@@ -5,6 +5,7 @@ import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 const id = (key: string) => findItem(key)!.gameId;
 const ESSENCE_ROCK = 2491;
@@ -74,7 +75,7 @@ describe('the essence mine', () => {
     });
 
     it('yields pure essence from level 30', async () => {
-        self().skills.setLevel(Skill.MINING, 30);
+        trainedTo(self(), Skill.MINING, 30);
         for (let tick = 0; tick < 20 && held('rs:pure_essence') === 0; tick++) {
             await time.advance(1);
         }
@@ -129,7 +130,7 @@ describe('a blurite rock', () => {
     });
 
     it('yields blurite ore from level 10, and empties', async () => {
-        self().skills.setLevel(Skill.MINING, 10);
+        trainedTo(self(), Skill.MINING, 10);
         await player.click(rock, 'Mine');
         for (let tick = 0; tick < 120 && ore() === 0; tick++) {
             await time.advance(1);

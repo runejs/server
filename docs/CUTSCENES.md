@@ -228,7 +228,7 @@ shout and turn at once. A step must do at least one thing, and may only use one 
 | `forced`    | `true`                                      | only with `walk` or `run` | Take every step as given, through walls, doors and tiles the map refuses, and never put the actor on the last tile: Lost City's `~forcemove`, which "doesnt respect clipping" (content-377 skill_agility/scripts/agility.rs2:123-128). |
 | `cutShort`  | `true`                                      | only with `walk` or `run` | The walk may still be going when the cutscene ends: an actor who runs off while the last words are read, which a quick reader cuts short. |
 | `face`      | Tile or actor reference                     |        | Turn to a tile, or to an actor or the player. |
-| `anim`      | integer or `null`                           | 0 to 65534 | Play an animation (sequence) id; `null` stops the one playing. |
+| `anim`      | integer, `{ id, delay }` or `null`          | `id` 0 to 65534, `delay` 0 to 255 | Play an animation (sequence) id, with `delay` so many client cycles (20 ms) into the tick; `null` stops the one playing. |
 | `gfx`       | `{ id, height?, delay? }`                   | `id` 0 to 65534; `height` and `delay` 0 to 65535, default 0 | A spot animation on the actor. |
 | `hit`       | `{ damage, left, of }`                      | `damage` 0 to 255; `left` 0 or more, not above `of` | A hit splat and the bar over the actor's head, `left` of `of` full, for show: nobody loses hitpoints. |
 | `say`       | string                                      | 1 to 80 characters | Words over the actor's head. The player's own line also shows in their chatbox. |
@@ -293,7 +293,7 @@ Each world step is `{ "at": tick, "<kind>": ... }` with exactly one kind:
 
 A camera step has `moveTo`, `lookAt` or both. A target's `x` and `y` are a world tile (0 or more), and `height`
 (0 to 4000) is world units above the ground at that tile, 128 to a tile; the ground is taken on the player's own
-floor. Each target must be within 32 tiles (in x and in y) of the stage's middle.
+floor. Each target must be within 40 tiles (in x and in y) of the stage's middle.
 
 `speed`: every 20 ms (30 times a tick) the client moves the camera `base` units (0 to 255) plus `scale`
 thousandths (0 to 255) of the distance left. A `scale` of 100 or more puts it there at once, but the client keeps
@@ -519,7 +519,7 @@ Each problem is reported as `"<where>: <what>"`, `where` a path such as `steps.3
 | A tile is off a private stage: `player.at`, an actor's `at`, a step's `teleport`, `exactMove.to`, any `walk` or `run` tile, an `object`'s tile, a `groundItem`'s tile, a `spotAnim`'s tile, a `sound`'s `from`, a `projectile`'s tile end. A tile on another floor than the stage's is off it. | the field |
 | A step's `at` is below the step before it: steps are listed in the order they play. | `steps.<n>` |
 | A step's `at` is not below the cutscene's length. | `steps.<n>` |
-| A camera target is more than 32 tiles from the stage's middle. | `steps.<n>.camera` |
+| A camera target is more than 40 tiles from the stage's middle. | `steps.<n>.camera` |
 | A dialogue line's `actor` is not on stage at the step's tick (see below), or is `player`. | `steps.<n>.dialogue.<line>` |
 | A cutscene with a `caption` has a `dialogue` step. | `steps.<n>.dialogue` |
 | A projectile end names an actor that is not on stage at the step's tick. | `steps.<n>.projectile` |

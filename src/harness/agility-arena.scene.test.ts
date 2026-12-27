@@ -9,7 +9,9 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
+import { hearsOfTeleports } from './util/put-there';
 import { SentToPlayer } from './util/sent';
+import { trainedTo } from './util/trained-to';
 
 const id = (key: string) => findItem(key)!.gameId;
 
@@ -207,7 +209,7 @@ describe("Brimhaven's Agility Arena", () => {
         beforeAll(async () => {
             // Jackie's exchange is still open from before: close it, as a player would
             self().interfaceState.closeAllSlots();
-            self().skills.setLevel('agility', 99);
+            trainedTo(self(), 'agility', 99);
             await time.advance(2);
         });
 
@@ -241,7 +243,7 @@ describe("Brimhaven's Agility Arena", () => {
         });
 
         it('lets nobody under level 20 at the hand holds, and others across', async () => {
-            self().skills.setLevel('agility', 19);
+            trainedTo(self(), 'agility', 19);
             await put(2759, 9566, 3);
             const told = jest.spyOn(self(), 'sendMessage');
             await clickInView(player, time, await object(3583, 2759, 9566), 'Climb-across');
@@ -249,7 +251,7 @@ describe("Brimhaven's Agility Arena", () => {
             expect(where()).toBe('2759,9566,3');
             expect(told.mock.calls.flat().join()).toContain('You need an agility of at least 20');
             told.mockRestore();
-            self().skills.setLevel('agility', 99);
+            trainedTo(self(), 'agility', 99);
             // From end to end as OSRS records it
             expect(await cross([2759, 9566, 3], 3583, [2759, 9566], 'Climb-across', [2759, 9559, 3])).toBeCloseTo(22);
         });
@@ -321,12 +323,12 @@ describe("Brimhaven's Agility Arena", () => {
                 expect(self().skills.getLevel('hitpoints')).toBeLessThan(hitpoints);
             }
             self().skills.setLevel('hitpoints', 99);
-            self().skills.setLevel('agility', 99);
+            trainedTo(self(), 'agility', 99);
         };
 
         beforeAll(async () => {
             self().interfaceState.closeAllSlots();
-            self().skills.setLevel('agility', 99);
+            trainedTo(self(), 'agility', 99);
             self().skills.setLevel('hitpoints', 99);
             await time.advance(2);
         });
@@ -418,16 +420,19 @@ describe("Brimhaven's Agility Arena", () => {
             self().skills.setLevel('hitpoints', 99);
             const plank = (await player.look(5)).entities.find(e => e.type === 'object' && e.at.x === 2769 && e.at.y === y)!;
             await clickInView(player, time, plank.ref, 'Walk-on');
+            const { told, stop } = hearsOfTeleports(self());
             const seen: Observation[] = [];
             for (let tick = 0; tick < 20 && !seen.some(({ type }) => type === 'self.hit'); tick++) {
                 seen.push(...(await time.advance(1)).observations);
             }
+            stop();
             const ticksOf = (wanted: (o: Observation) => boolean) => seen.filter(wanted).map(({ tick }) => tick);
             const [breaks] = ticksOf(o => o.type === 'self.animation' && o.id === 768);
             const [line] = ticksOf(o => o.message === 'You stepped on a broken piece of plank!');
             const [hit] = ticksOf(o => o.type === 'self.hit');
             // Recorded twice: cap1863 t1977 to t1980 and t1993 to t1996
             expect({ line: line - breaks, hit: hit - breaks }).toEqual({ line: 2, hit: 3 });
+            expect(told).toEqual([`appears on 2768,${y},0`, `walks to 2769,${y},0`]);
             expect(ticksOf(o => o.type === 'message.PlaySound' && [514, 515, 516, 506, 508].includes(Number(o.soundId)))).toContain(hit);
         });
     });

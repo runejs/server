@@ -9,6 +9,7 @@ import { giveHouse } from '@plugins/skills/construction/owned-house';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * The standard spellbook's teleports as Lost City 377's teleport.rs2 and magic.rs2 check them: the Magic level, each
@@ -76,7 +77,7 @@ describe('teleport spells', () => {
     });
 
     it('names the first rune missing', async () => {
-        self().skills.setLevel('magic', 99);
+        trainedTo(self(), 'magic', 99);
         give({ 'rs:law_rune': 1, 'rs:air_rune': 3 });
         await cast(VARROCK);
         expect(await chat()).toContain('You do not have enough Fire Runes to cast this spell.');
@@ -160,10 +161,10 @@ describe('teleport spells', () => {
         });
 
         it('still wants the level', async () => {
-            self().skills.setLevel('magic', 50);
+            trainedTo(self(), 'magic', 50);
             give(RUNES);
             await cast(button);
-            self().skills.setLevel('magic', 99);
+            trainedTo(self(), 'magic', 99);
             expect(stillHere()).toBe(true);
             expect(held('rs:law_rune')).toBe(2);
         });

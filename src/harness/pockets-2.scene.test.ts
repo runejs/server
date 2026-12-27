@@ -7,6 +7,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /** The Bandit Camp's pockets, and Rellekka's, which are closed to outerlanders. */
 describe('the pockets of the desert and of Rellekka', () => {
@@ -33,7 +34,7 @@ describe('the pockets of the desert and of Rellekka', () => {
         npc.teleport(new Position(3222, 3221, 0));
         self().interfaceState.closeAllSlots();
         self().inventory.clear();
-        self().skills.setLevel('thieving', level);
+        trainedTo(self(), 'thieving', level);
         await time.advance(2);
         said.mockClear();
         const before = self().skills.thieving.exp;

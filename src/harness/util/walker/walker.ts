@@ -254,8 +254,14 @@ export class Walker {
         for (let turn = 0; turn < 40; turn++) {
             const menu = await this.client.menuFor(ref).catch(() => null);
             const row = menu?.options.find(each => sameOption(each, option) || (option === 'Use' && each.startsWith('Use')));
-            if (row) {
-                await this.client.click(ref, row);
+            // Whoever has moved out of the picture since the look is looked for again
+            if (
+                row &&
+                (await this.client.click(ref, row).then(
+                    () => true,
+                    () => false,
+                ))
+            ) {
                 return;
             }
             if (turn === 0) {
@@ -433,8 +439,12 @@ export class Walker {
         const left = [...choices];
         for (let tries = 0; tries < 5; tries++) {
             const npc = await this.find(who, 'npc', option);
-            await this.click(npc.ref, option);
-            for (let n = 0; n < 40; n++) {
+            // Whoever stands behind something from here is walked up to, and asked from there
+            const clicked = await this.click(npc.ref, option).then(
+                () => true,
+                () => false,
+            );
+            for (let n = 0; clicked && n < 40; n++) {
                 await this.step();
                 if (await this.isTalking()) {
                     const said = [...(await this.converse(left)), ...(await this.outcome(left, 2))];

@@ -12,6 +12,7 @@ import { bestAxe } from '../axes';
 import { WOODCUTTING_SOUNDS } from '../woodcutting.constants';
 import {
     BOARD_FROM,
+    BUILD_SOUND_DELAY,
     CANOE_LEVEL,
     CANOE_STATIONS,
     CANOE_TYPES,
@@ -169,6 +170,7 @@ const chooseCanoe: buttonActionHandler = async ({ player, buttonId }) => {
         return;
     }
     for (;;) {
+        player.playSound(CanoeSound.BUILD, 1, BUILD_SOUND_DELAY);
         if (!(await carve(Ticks.CARVE))) {
             return;
         }

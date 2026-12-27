@@ -8,7 +8,7 @@ import type { Lockstep } from './time';
  * The ladders between the surface and the dungeons 6400 tiles north of it, as 2004Scape's loc_1754, loc_1755,
  * loc_1757 and loc_1759 have them: the player is held the arrive delay beside the ladder, bends down (827) or reaches
  * up (828) the tick after, and lands straight below or above the tile they climbed from a tick later. 1754 and 1757
- * used to do nothing at all, and every ladder down played the reach up.
+ * used to do nothing at all, and every ladder down played the reach up, as only 1759 does on record.
  */
 describe('the dungeon ladders', () => {
     type Tile = { x: number; y: number };
@@ -70,6 +70,7 @@ describe('the dungeon ladders', () => {
     };
 
     let down1754: Climb;
+    let down1759: Climb;
     let up1755: Climb;
     let up1757: Climb;
 
@@ -80,6 +81,7 @@ describe('the dungeon ladders', () => {
         await time.advance(2);
 
         down1754 = await climb({ x: 3230, y: 3501 }, 1754, { x: 3230, y: 3504 }, 'Climb-down');
+        down1759 = await climb({ x: 2884, y: 3394 }, 1759, { x: 2884, y: 3397 }, 'Climb-Down');
         up1755 = await climb({ x: 3113, y: 9849 }, 1755, { x: 3116, y: 9852 }, 'Climb-up');
         up1757 = await climb({ x: 3016, y: 9847 }, 1757, { x: 3019, y: 9850 }, 'Climb-up');
     }, 120_000);
@@ -91,6 +93,11 @@ describe('the dungeon ladders', () => {
     it('takes a player down a 1754, bending down, below where they stood', () => {
         expect(down1754.animation).toBe(BEND_DOWN);
         expect(down1754.to).toEqual({ x: down1754.from.x, y: down1754.from.y + 6400 });
+    });
+
+    it('takes a player down a 1759, reaching, as OSRS 358 t1364 has it', () => {
+        expect(down1759.animation).toBe(REACH_UP);
+        expect(down1759.to).toEqual({ x: down1759.from.x, y: down1759.from.y + 6400 });
     });
 
     it('takes a player up a 1755 and a 1757, reaching up, above where they stood', () => {

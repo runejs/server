@@ -10,6 +10,7 @@ import { directionFromIndex } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
+import type { MoveRestrict } from '@engine/world/map/move-restrict';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import type { QuadtreeKey } from '@engine/world/world';
@@ -560,6 +561,11 @@ export abstract class Actor {
     /** The flags that stop the actor stepping onto a tile ({@link Occupancy}): none by default. */
     public get stoppedByFlags(): number {
         return 0;
+    }
+
+    /** Where the actor walks ({@link MoveRestrict}): as everybody, by default. */
+    public get moveRestrict(): MoveRestrict {
+        return 'normal';
     }
 
     /** What the actor has marked, to clear exactly that when it leaves, whatever has changed about it since. */

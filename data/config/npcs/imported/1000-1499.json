@@ -5932,6 +5932,7 @@
         }
     },
     "rs:fidelio": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Fidelio",
             "models": [215, 254, 246, 305, 151, 176, 181],
@@ -5985,6 +5986,7 @@
         }
     },
     "rs:will_o_the_wisp": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Will o' the wisp",
             "models": [3558],
@@ -6394,6 +6396,7 @@
         }
     },
     "rs:ghast": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Ghast",
             "models": [3559],
@@ -6407,6 +6410,7 @@
         }
     },
     "rs:ghast:1053": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Ghast",
             "models": [3559],
@@ -6438,6 +6442,7 @@
         }
     },
     "rs:pirate_jackie_the_fruit": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Pirate Jackie the Fruit",
             "models": [388, 456, 332, 356, 433, 361],
@@ -6507,6 +6512,7 @@
         }
     },
     "rs:denulth": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Denulth",
             "models": [225, 295, 150, 254, 185, 323, 3780],
@@ -6547,6 +6553,7 @@
         }
     },
     "rs:sergeant:1062": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Sergeant",
             "models": [225, 295, 150, 254, 185, 323, 3780],
@@ -6985,7 +6992,7 @@
             "ranged": 45
         },
         "animations": {
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -7199,7 +7206,7 @@
             "ranged": 45
         },
         "animations": {
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -7413,7 +7420,7 @@
             "ranged": 45
         },
         "animations": {
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -8034,6 +8041,7 @@
         }
     },
     "rs:servant": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Servant",
             "models": [215, 246, 292, 170, 176, 267, 181],
@@ -8098,6 +8106,7 @@
         "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"100%=Bones\", and nothing else"
     },
     "rs:dunstan": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Dunstan",
             "models": [214, 252, 302, 167, 179, 263, 185, 491],
@@ -8118,6 +8127,7 @@
         }
     },
     "rs:wistan": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Wistan",
             "models": [230, 249, 305, 151, 176, 254, 185],
@@ -8138,6 +8148,7 @@
         }
     },
     "rs:breoca": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Breoca",
             "models": [208, 246, 292, 163, 179, 254, 185],
@@ -8361,6 +8372,7 @@
         "drop_source": "OSRS wiki \"Breoca\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (OSRS's alone; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:ocga": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Ocga",
             "models": [208, 249, 292, 163, 179, 254, 185],
@@ -8603,6 +8615,7 @@
         "extends": "rs:citizen"
     },
     "rs:penda": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Penda",
             "models": [214, 246, 292, 151, 176, 254, 181],
@@ -8826,6 +8839,7 @@
         "drop_source": "OSRS wiki \"Penda\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its energy potions left out: in October 2006 none did (tip.it); its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:hygd": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Hygd",
             "models": [398, 470, 348, 356, 421, 361],
@@ -9049,6 +9063,7 @@
         "drop_source": "OSRS wiki \"Hygd\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 4; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (OSRS's alone; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:ceolburg": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Ceolburg",
             "models": [398, 470, 348, 356, 421, 361, 444],
@@ -9272,6 +9287,7 @@
         "drop_source": "OSRS wiki \"Ceolburg\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 4; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (OSRS's alone; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:hild": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Hild",
             "models": [378, 456, 332, 353, 431, 358, 447],
@@ -25941,7 +25957,20 @@
             {
                 "itemKey": "rs:bones",
                 "frequency": "always",
-                "amount": 1
+                "amount": 1,
+                "questRequirement": {
+                    "questId": "rs:tai_bwo_wannai_trio",
+                    "stages": [0, 1, 2]
+                }
+            },
+            {
+                "itemKey": "rs:shaikahan_bones",
+                "frequency": "always",
+                "amount": 1,
+                "questRequirement": {
+                    "questId": "rs:tai_bwo_wannai_trio",
+                    "stages": [3, 4, 5, "complete"]
+                }
             }
         ],
         "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): bones. The OSRS wiki has Shaikahan bones instead, once Tai Bwo Wannai Trio is begun"
@@ -26069,6 +26098,7 @@
         }
     },
     "rs:lord_iorwerth": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Lord Iorwerth",
             "models": [4014, 4020, 4022, 4024, 4033, 4026],
@@ -27445,6 +27475,7 @@
         "drop_source": "OSRS wiki \"Dire Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:elf_tracker": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Elf Tracker",
             "models": [4014, 4020, 4022, 4025],
@@ -27502,8 +27533,8 @@
             "ranged": 79
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 414,
+            "defend": 430,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its attack and block's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
@@ -28276,6 +28307,7 @@
         }
     },
     "rs:quartermaster": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Quartermaster",
             "models": [164, 185, 176, 215, 246, 3329, 313],
@@ -28328,6 +28360,7 @@
         }
     },
     "rs:will_o_the_wisp:1211": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Will o' the wisp",
             "models": [3558],
@@ -28345,6 +28378,7 @@
         }
     },
     "rs:will_o_the_wisp:1212": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Will o' the wisp",
             "models": [3558],
@@ -28378,6 +28412,7 @@
         }
     },
     "rs:thistle": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Thistle",
             "models": [4067],
@@ -28453,15 +28488,15 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 433,
+            "defend": 434,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2566,
+                "attack": 2517,
                 "defend": 513,
                 "death": 512
             }
@@ -30314,15 +30349,15 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -30337,6 +30372,7 @@
         "drop_source": "OSRS wiki \"Bedabin Nomad Fighter\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 56; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:loar_shadow": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Loar Shadow",
             "models": [4143],
@@ -30393,6 +30429,7 @@
         "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:loar_shade": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Loar Shade",
             "models": [4140],
@@ -30944,6 +30981,7 @@
         "drop_source": "OSRS wiki \"Fiyr Shade\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 120; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:afflicted_ulsquire": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Afflicted(Ulsquire)",
             "models": [223, 247, 299, 163, 176, 265, 181],
@@ -30960,6 +30998,7 @@
         }
     },
     "rs:ulsquire_shauncy": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Ulsquire Shauncy",
             "models": [223, 247, 299, 163, 176, 265, 181],
@@ -30976,6 +31015,7 @@
         }
     },
     "rs:afflicted_razmire": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Afflicted(Razmire)",
             "models": [235, 248, 305, 170, 176, 274, 181],
@@ -30992,6 +31032,7 @@
         }
     },
     "rs:razmire_keelgan": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Razmire Keelgan",
             "models": [235, 248, 305, 170, 176, 274, 181],
@@ -32266,9 +32307,9 @@
             "aggression_radius": 1,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 717,
-                "defend": 723,
-                "death": 722
+                "attack": 718,
+                "defend": 720,
+                "death": 719
             }
         },
         "drop_table": [
@@ -32518,9 +32559,9 @@
             "aggression_radius": 1,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 717,
-                "defend": 723,
-                "death": 722
+                "attack": 718,
+                "defend": 720,
+                "death": 719
             }
         },
         "___nothing": {
@@ -33233,6 +33274,7 @@
         }
     },
     "rs:thorvald_the_warrior": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Thorvald the Warrior",
             "models": [4220, 252, 292, 162, 179, 4226, 4218, 4236, 326, 4235, 4221, 4219],
@@ -33442,6 +33484,7 @@
         }
     },
     "rs:yrsa": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Yrsa",
             "models": [378, 343, 470, 421, 483, 479, 353, 361],
@@ -33532,6 +33575,7 @@
         }
     },
     "rs:freidir": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Freidir",
             "models": [206, 252, 292, 162, 176, 4226, 4218, 4391],
@@ -33572,7 +33616,7 @@
         },
         "animations": {
             "attack": 422,
-            "defend": 425,
+            "defend": 424,
             "death": 836
         },
         "combat": {
@@ -33880,6 +33924,7 @@
         "drop_source": "OSRS wiki \"Freidir\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:borrokar": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Borrokar",
             "models": [4220, 252, 299, 162, 179, 4226, 4218, 550, 4221, 4219],
@@ -33919,8 +33964,8 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 401,
+            "defend": 404,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
@@ -34229,6 +34274,7 @@
         "drop_source": "OSRS wiki \"Borrokar\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:lanzig": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Lanzig",
             "models": [208, 252, 292, 170, 176, 265, 185, 317, 4391, 3711],
@@ -34577,6 +34623,7 @@
         "drop_source": "OSRS wiki \"Lanzig\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:pontak": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Pontak",
             "models": [4220, 252, 292, 162, 176, 4221, 4219, 4226, 4218, 4236, 317, 4391],
@@ -34635,7 +34682,7 @@
         },
         "animations": {
             "attack": 422,
-            "defend": 425,
+            "defend": 424,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
@@ -34984,7 +35031,7 @@
         },
         "animations": {
             "attack": 422,
-            "defend": 425,
+            "defend": 424,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
@@ -35333,7 +35380,7 @@
         },
         "animations": {
             "attack": 422,
-            "defend": 425,
+            "defend": 424,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
@@ -35714,6 +35761,7 @@
         }
     },
     "rs:market_guard": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Market Guard",
             "models": [4220, 252, 292, 162, 179, 4226, 4218, 4236, 326, 4235, 317, 4219],
@@ -36039,6 +36087,7 @@
         "drop_source": "OSRS wiki \"Market Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:warrior:1318": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Warrior",
             "models": [4220, 252, 292, 162, 179, 4226, 4218, 542, 326, 4235, 317, 4219],
@@ -36078,8 +36127,8 @@
             "ranged": 50
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 401,
+            "defend": 404,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its attack and block's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
@@ -36508,6 +36557,7 @@
         "drop_source": "OSRS wiki \"Bunny\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Rabbit bone left out: it drops only for Rag and Bone Man"
     },
     "rs:gull:1322": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Gull",
             "models": [2850],
@@ -36522,6 +36572,7 @@
         }
     },
     "rs:gull:1323": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Gull",
             "models": [2850],
@@ -36536,6 +36587,7 @@
         }
     },
     "rs:gull:1324": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Gull",
             "models": [2850],
@@ -36550,6 +36602,7 @@
         }
     },
     "rs:gull:1325": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Gull",
             "models": [2850],
@@ -39604,16 +39657,17 @@
             "magic": -12,
             "ranged": -12
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a sword and a shield, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 1156,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -39666,16 +39720,17 @@
             "magic": -12,
             "ranged": -12
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a battleaxe and a shield, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 395,
+            "defend": 397,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2497,
                 "defend": 513,
                 "death": 512
             }
@@ -39815,6 +39870,7 @@
         }
     },
     "rs:derrik": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Derrik",
             "models": [214, 252, 302, 167, 179, 4226, 4218, 491],
@@ -40443,16 +40499,17 @@
             "magic": -12,
             "ranged": -12
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a battleaxe and a shield, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 395,
+            "defend": 397,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2497,
                 "defend": 513,
                 "death": 512
             }
@@ -40567,16 +40624,17 @@
             "magic": -12,
             "ranged": -12
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a battleaxe and a shield, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 395,
+            "defend": 397,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2497,
                 "defend": 513,
                 "death": 512
             }
@@ -41135,6 +41193,7 @@
         }
     },
     "rs:waydar:1409": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Waydar",
             "models": [2909, 2908, 2922],
@@ -41326,6 +41385,7 @@
         }
     },
     "rs:bunkwicket": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Bunkwicket",
             "models": [2909, 2915, 4701],
@@ -41340,6 +41400,7 @@
         }
     },
     "rs:waymottin": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Waymottin",
             "models": [2909, 2915, 4701],
@@ -41396,6 +41457,7 @@
         }
     },
     "rs:g_l_o_caranock:1428": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "G.L.O. Caranock",
             "models": [2909, 2890, 2915],
@@ -41437,6 +41499,7 @@
         }
     },
     "rs:trefaji": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Trefaji",
             "models": [4809, 4812],
@@ -41451,6 +41514,7 @@
         }
     },
     "rs:aberab": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Aberab",
             "models": [4809, 4812],
@@ -41738,6 +41802,7 @@
         "drop_source": "OSRS wiki \"Padulah\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 149; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:awowogei": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Awowogei",
             "models": [4816, 4823],
@@ -42023,6 +42088,7 @@
         "___unverified": "UNVERIFIED (CB-22): which arrow, and its flight: an archer's iron one. A recording of one shooting would settle it"
     },
     "rs:monkey_archer:1458": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Monkey Archer",
             "models": [4821, 4828, 4831],
@@ -42527,6 +42593,7 @@
         }
     },
     "rs:foreman:1470": {
+        "move_restrict": "nomove",
         "cache": {
             "name": "Foreman",
             "models": [214, 247, 302, 173, 179, 254, 185],
@@ -42684,6 +42751,7 @@
         }
     },
     "rs:bird": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Bird",
             "models": [4836],
@@ -42744,6 +42812,7 @@
         "drop_source": "OSRS wiki \"Bird\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:bird:1476": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Bird",
             "models": [4836],

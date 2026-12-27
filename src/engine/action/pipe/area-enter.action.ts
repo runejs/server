@@ -1,6 +1,6 @@
 import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks } from '@engine/action/hook/action-hook';
+import { getActionHooks, tellInTurn } from '@engine/action/hook/action-hook';
 import { questHookFilter } from '@engine/action/hook/hook-filters';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains, areasOf } from '@engine/world/map/area';
@@ -31,7 +31,7 @@ const areaEnterActionPipe = async (player: Player, from: Position, to: Position,
     for (const hook of getActionHooks<AreaEnterActionHook>('area_enter', hook => questHookFilter(player, hook))) {
         for (const area of areasOf(hook.areas)) {
             if (!areaContains(area, from) && areaContains(area, to)) {
-                await hook.handler?.({ player, area, from, to, teleporting });
+                await tellInTurn([hook], { player, area, from, to, teleporting });
             }
         }
     }

@@ -8,6 +8,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { fishAtNearest } from './util/fish-at';
 import { listen } from './util/listen';
+import { trainedTo } from './util/trained-to';
 
 const NET = 303;
 const FISHING_ROD = 307;
@@ -156,7 +157,7 @@ describe('fishing', () => {
     });
 
     it('cages lobsters at Catherby at 40', async () => {
-        self().skills.setLevel('fishing', 99);
+        trainedTo(self(), 'fishing', 99);
         give(LOBSTER_POT);
         await put(2852, 3430);
         await fishAt(321, 'Cage');
@@ -207,7 +208,7 @@ describe('fishing', () => {
     });
 
     it('nets a monkfish at 62 once Swan Song is done', async () => {
-        self().skills.setLevel('fishing', 99);
+        trainedTo(self(), 'fishing', 99);
         give(NET);
         await put(2998, 3157);
         await fishAt(3848, 'Net');
@@ -235,7 +236,7 @@ describe('fishing', () => {
     });
 
     it('tells a fisher under 68 the guild is for the top fishers', async () => {
-        self().skills.setLevel('fishing', 20);
+        trainedTo(self(), 'fishing', 20);
         await put(2988, 3176);
         const fisher = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.id === 308)!;
         await clickInView(player, time, fisher.ref, 'Talk-to');
@@ -245,7 +246,7 @@ describe('fishing', () => {
     });
 
     it('spends the loaded vessel on one try at a karambwan spot, and reloads it with karambwanji', async () => {
-        self().skills.setLevel('fishing', 99);
+        trainedTo(self(), 'fishing', 99);
         give(3159, 3150);
         await put(2998, 3155);
         await fishAt(1176, 'Fish');
@@ -287,15 +288,9 @@ describe('fishing', () => {
     });
 
     /** A level of the player's own: one only lifted sinks back a point a minute, and out of reach of the fish. */
-    const ownLevel = (level: number): void => {
-        const { skills } = self();
-        skills.setExp('fishing', skills.getExpForLevel(level));
-        skills.setLevel('fishing', level);
-    };
-
     it('nets frog spawn and baits both eels at a Lumbridge Swamp Caves spot', async () => {
         const { fishing } = self().skills;
-        ownLevel(33);
+        trainedTo(self(), 'fishing', 33);
         give(303);
         await put(2998, 3158);
         const before = fishing.exp;
@@ -305,7 +300,7 @@ describe('fishing', () => {
         expect(fishing.exp - before).toBeCloseTo(75);
 
         // Under 38 only the slimy eel bites
-        ownLevel(37);
+        trainedTo(self(), 'fishing', 37);
         give(FISHING_ROD, BAIT);
         self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
         await fishAt(2067, 'Bait');
@@ -314,14 +309,14 @@ describe('fishing', () => {
         expect(count(CAVE_EEL)).toBe(0);
 
         // At 38 both do
-        ownLevel(38);
+        trainedTo(self(), 'fishing', 38);
         await until(() => count(CAVE_EEL) >= 1, 200);
         expect(count(CAVE_EEL)).toBe(1);
         expect(await chat()).toContain('You catch a cave eel.');
     });
 
     it("baits lava eels at the lava loc, as at Taverley's spot", async () => {
-        self().skills.setLevel('fishing', 99);
+        trainedTo(self(), 'fishing', 99);
         give(1585, BAIT);
         self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
         await put(3221, 3219);
@@ -347,7 +342,7 @@ describe('fishing', () => {
 
     it('baits pike at the water by Baxtorian Falls, casting again after some of the tries', async () => {
         // Few enough catches at 40 that the pack never fills
-        self().skills.setLevel('fishing', 40);
+        trainedTo(self(), 'fishing', 40);
         give(FISHING_ROD, BAIT);
         self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
         await put(3221, 3215);
@@ -378,7 +373,7 @@ describe('fishing', () => {
     });
 
     it('baits the lava eels from the corner of their spot', async () => {
-        self().skills.setLevel('fishing', 99);
+        trainedTo(self(), 'fishing', 99);
         give(1585, BAIT);
         self().inventory.set(self().inventory.findIndex(BAIT), { itemId: BAIT, amount: 50 });
         await put(3222, 3218);

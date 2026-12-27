@@ -103,8 +103,11 @@ export const ActorStep = z
         cutShort: z.literal(true).optional(),
         /** Turn to a tile or to another actor (or the player). */
         face: z.union([Tile, ActorRef]).optional(),
-        /** An animation (sequence) id; null stops the one playing. */
-        anim: z.int().min(0).max(65534).nullable().optional(),
+        /** An animation (sequence) id, or one that begins so many client cycles (20 ms) into the tick; null stops the one playing. */
+        anim: z
+            .union([z.int().min(0).max(65534), z.strictObject({ id: z.int().min(0).max(65534), delay: z.int().min(0).max(255) })])
+            .nullable()
+            .optional(),
         /** A spot animation on the actor. */
         gfx: z
             .strictObject({

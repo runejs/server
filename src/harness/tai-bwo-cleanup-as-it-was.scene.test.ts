@@ -8,6 +8,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { type Hands, handsOf } from './util/hands';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Tai Bwo Wannai's cleanup held to research/SHOULD-BE-SO-2006.md, list 8, which was made without looking at our code: the rows that no other
@@ -41,7 +42,7 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
     let i: Hands;
 
     const xp = (skill: Skill): number => i.self().skills.get(skill).exp;
-    const level = (skill: Skill, to: number): void => i.self().skills.setLevel(skill, to);
+    const level = (skill: Skill, to: number): void => trainedTo(i.self(), skill, to);
     const standsAt = async ({ x, y }: { x: number; y: number }): Promise<number[]> =>
         (await player.look(8)).entities.flatMap(({ type, id, at }) => (type === 'object' && id && at.x === x && at.y === y ? [id] : []));
     /** The favour as the client draws it: "%1 %" on the screen, with the value it holds for it (varbit 907). */

@@ -8,6 +8,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { standBeside } from './util/stand-beside';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Gnome cocktails made as Blurberry teaches them: the guide, his four lessons with what he gives for each, the fruit cut with
@@ -178,12 +179,12 @@ describe('gnome cocktails', () => {
 
     it('are left alone when black: too low a level, or too little of something', async () => {
         await carry('rs:cocktail_shaker', 'rs:vodka', 'rs:gin', 'rs:dwellberries');
-        self().skills.setLevel('cooking', 31);
+        trainedTo(self(), 'cooking', 31);
         await choose('rs:cocktail_shaker', 'Mix-cocktail');
         await player.click(widget(SCREEN, 129));
         await time.advance(2);
         expect(held('rs:mixed_dragon')).toBe(0);
-        self().skills.setLevel('cooking', 40);
+        trainedTo(self(), 'cooking', 40);
         self().interfaceState.closeAllSlots();
         await time.advance(1);
     }, 200_000);

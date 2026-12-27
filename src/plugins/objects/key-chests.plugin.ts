@@ -91,6 +91,8 @@ interface KeyChest {
     open: number;
     key: string;
     locked: string;
+    /** What the key is heard to do. */
+    sound: string;
     /** The script's own p_arrivedelay for who walked up. */
     arriveDelay: boolean;
     loot: (player: Player) => Loot;
@@ -102,10 +104,20 @@ const CHESTS: KeyChest[] = [
         open: 173,
         key: CRYSTAL_KEY,
         locked: 'This chest is securely locked shut.',
+        // The key in the lock and no lid: a film of 17 May 2006 (Um6gmCg91Do, 169.28 s and 184.48 s), and OSRS's kind of it 123 times of 123
+        sound: 'rs:sound/locked',
         arriveDelay: true,
         loot: crystalLoot,
     },
-    { shut: 'rs:object/170', open: 171, key: 'rs:muddy_key', locked: 'The chest is locked.', arriveDelay: false, loot: () => MUDDY_LOOT },
+    {
+        shut: 'rs:object/170',
+        open: 171,
+        key: 'rs:muddy_key',
+        locked: 'The chest is locked.',
+        sound: 'rs:sound/chest_open',
+        arriveDelay: false,
+        loot: () => MUDDY_LOOT,
+    },
 ];
 
 const give = (player: Player, key: string, amount: number): void => {
@@ -131,7 +143,7 @@ const locked = ({ shut, locked }: KeyChest): PluginHook => ({
     },
 });
 
-const unlocked = ({ shut, open, key, arriveDelay, loot }: KeyChest): PluginHook => ({
+const unlocked = ({ shut, open, key, sound, arriveDelay, loot }: KeyChest): PluginHook => ({
     type: 'item_on_object',
     objectIds: [shut],
     itemIds: key,
@@ -140,7 +152,7 @@ const unlocked = ({ shut, open, key, arriveDelay, loot }: KeyChest): PluginHook 
     handler: async ({ player, object }) => {
         player.sendMessage('You unlock the chest with your key.');
         player.playAnimation(OPENS);
-        player.playSound('rs:sound/chest_open');
+        player.playSound(sound);
         try {
             await player.delayManager.scriptDelay(0);
         } catch {

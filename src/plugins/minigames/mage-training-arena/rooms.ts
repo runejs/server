@@ -29,8 +29,12 @@ export interface Room {
     begin: (player: Player) => void;
     /** Whether they came in by its portal, and it goes on for them. */
     has: (player: Player) => boolean;
+    /** Whether they were in it as their game ended, where that is not to be seen by the tile they were saved on. Asked once, as they come back. */
+    wasIn?: (player: Player) => boolean;
     /** They are gone, or about to be. */
     end: (player: Player) => void;
+    /** Writes their points on its strip along the top of the screen. */
+    showPoints: (player: Player) => void;
     /** What dying in it costs, where it costs anything. */
     dies?: (player: Player) => void;
 }

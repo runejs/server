@@ -500,6 +500,7 @@
         "rs:pierre talk-to",
         "rs:stanford talk-to"
     ],
+    "Murphy in the water by his wreck, for whom Lost City 377 has no talk either": ["rs:murphy:466 talk-to"],
     "Nature Spirit, which is not built": ["rs:ulizius talk-to"],
     "No source has a word of theirs: Lost City, the OSRS wiki and the recordings are searched": [
         "rs:cheerleader talk-to",
@@ -518,16 +519,7 @@
         "rs:dwarf_gang_member talk-to",
         "rs:dwarf_gang_member:1796 talk-to",
         "rs:dwarf_gang_member:1797 talk-to",
-        "rs:h_a_m_guard talk-to",
-        "rs:h_a_m_guard:1711 talk-to",
-        "rs:h_a_m_guard:1712 talk-to",
-        "rs:h_a_m_member talk-to",
-        "rs:h_a_m_member:1715 talk-to",
-        "rs:h_a_m_member:1716 talk-to",
-        "rs:h_a_m_member:1717 talk-to",
         "rs:hammerspike_stoutbeard talk-to",
-        "rs:jimmy_the_chisel talk-to",
-        "rs:johanhus_ulsbrecht talk-to",
         "rs:phantuwti_fanstuwi_farsight talk-to"
     ],
     "Pest Control, which is not built": [
@@ -677,13 +669,6 @@
         "rs:kent talk-to",
         "rs:unnamed_697 talk-to"
     ],
-    "Shadow of the Storm, which is not built": [
-        "rs:unnamed_2897 talk-to",
-        "rs:unnamed_2898 talk-to",
-        "rs:unnamed_2901 talk-to",
-        "rs:unnamed_2908 talk-to",
-        "rs:unnamed_2922 talk-to"
-    ],
     "Sheep Herder, which is not built": ["rs:councillor_halgrive talk-to", "rs:farmer_brumty talk-to"],
     "Shilo Village, which is not built": ["rs:mosol_rei talk-to"],
     "Skippy and the Mogres, which is not built": ["rs:unnamed_2795 talk-to"],
@@ -711,17 +696,6 @@
         "rs:unnamed_3828 talk-to",
         "rs:unnamed_3829 talk-to",
         "rs:unnamed_3832 talk-to"
-    ],
-    "Tai Bwo Wannai Trio, which is not built": [
-        "rs:lubufu talk-to",
-        "rs:tiadeche talk-to",
-        "rs:timfraku talk-to",
-        "rs:unnamed_2483 talk-to",
-        "rs:unnamed_2484 talk-to",
-        "rs:unnamed_2485 talk-to",
-        "rs:unnamed_2486 talk-to",
-        "rs:unnamed_2487 talk-to",
-        "rs:unnamed_2488 talk-to"
     ],
     "Temple of Ikov, which is not built": [
         "rs:guardian_of_armadyl talk-to",
@@ -777,12 +751,6 @@
         "rs:unnamed_1895 talk-to",
         "rs:unnamed_1899 talk-to",
         "rs:unnamed_1903 talk-to"
-    ],
-    "The Fishing Trawler, which is not built": [
-        "rs:murphy talk-to",
-        "rs:murphy:464 talk-to",
-        "rs:murphy:465 talk-to",
-        "rs:murphy:466 talk-to"
     ],
     "The Fremennik Trials, which is not built": [
         "rs:agnar talk-to",

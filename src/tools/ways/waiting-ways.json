@@ -82,13 +82,11 @@
     "Regicide, which is not built": ["3944 enter", "3945 enter", "4026 operate"],
     "Shades of Mort'ton, which is not built": ["4132 open", "4133 open"],
     "Spirits of the Elid, which is not built": ["10416 climb-down"],
-    "Tai Bwo Wannai Trio, which is not built": ["779 open"],
     "Tears of Guthix, which is not built": ["6659 enter"],
     "Temple of Ikov, which is not built": ["6278 open"],
     "The Champions' Challenge, which waits for the end of the freeze": ["10558 open"],
     "The Eyes of Glouphrie, which is not built": ["17269 walk-across", "17282 operate"],
     "The Feud, which is not built": ["6238 open", "6240 open", "6242 climb-up", "6244 climb-up", "6261 climb-up"],
-    "The Fishing Trawler, which waits for the end of the freeze": ["2178 cross"],
     "The Fremennik Trials, which is not built": [
         "4147 enter",
         "4148 open",

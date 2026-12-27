@@ -8,6 +8,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /** Pockets nothing answered: people who are plain men, farmers, guards and paladins by another id, the Master Farmers, the curator. */
 describe('more pockets', () => {
@@ -47,7 +48,7 @@ describe('more pockets', () => {
         npc.teleport(new Position(3222, 3221, 0));
         self().interfaceState.closeAllSlots();
         self().inventory.clear();
-        self().skills.setLevel('thieving', level);
+        trainedTo(self(), 'thieving', level);
         await time.advance(2);
         said.mockClear();
         const before = self().skills.thieving.exp;

@@ -46,6 +46,15 @@ export const cutOut = (within: { x: number; y: number; w: number; h: number }, f
             : null,
 });
 
+/**
+ * One floor of the world's own map where it stands, and nothing above or below it: where a map square has a place of its own on each of its floors, whoever
+ * looks down on one would have the others in between.
+ */
+export const oneFloor = (within: { x: number; y: number; w: number; h: number }, floor: number): MapOfPieces => {
+    const { pieceAt } = cutOut(within, floor + 1);
+    return { pieceAt: tile => (tile.level === floor ? pieceAt(tile) : null) };
+};
+
 const turnsOf = (turn: number): number => turn & 3;
 
 /** Where a tile of a piece, 0 to 7 each way, comes to lie once the piece is turned. */
