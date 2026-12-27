@@ -2235,7 +2235,7 @@
             "sounds": {
                 "attack": 488,
                 "defend": 487,
-                "death": 512
+                "death": 485
             },
             "hunts_any_level": true,
             "ignores_tolerance": true,
@@ -3538,9 +3538,10 @@
             "magic": 0,
             "ranged": 0
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds an axe, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 395,
+            "defend": 397,
             "death": 836
         },
         "combat": {
@@ -3548,7 +3549,7 @@
             "attack_type": "slash",
             "undead": true,
             "sounds": {
-                "attack": 2566,
+                "attack": 2498,
                 "defend": 513,
                 "death": 512
             }

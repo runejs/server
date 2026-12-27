@@ -27,7 +27,7 @@
             },
             "animations": {
                 "attack": 422,
-                "defend": 424,
+                "defend": 425,
                 "death": 836
             },
             "drop_table": [

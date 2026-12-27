@@ -2637,9 +2637,10 @@
             "magic": -6,
             "ranged": 20
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a longsword, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 388,
             "death": 836
         },
         "combat": {

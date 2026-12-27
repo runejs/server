@@ -6992,7 +6992,7 @@
             "ranged": 45
         },
         "animations": {
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -7206,7 +7206,7 @@
             "ranged": 45
         },
         "animations": {
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -7420,7 +7420,7 @@
             "ranged": 45
         },
         "animations": {
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -39657,16 +39657,17 @@
             "magic": -12,
             "ranged": -12
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a sword and a shield, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 390,
+            "defend": 1156,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2500,
                 "defend": 513,
                 "death": 512
             }
@@ -39719,16 +39720,17 @@
             "magic": -12,
             "ranged": -12
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a battleaxe and a shield, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 395,
+            "defend": 397,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2497,
                 "defend": 513,
                 "death": 512
             }
@@ -40497,16 +40499,17 @@
             "magic": -12,
             "ranged": -12
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a battleaxe and a shield, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 395,
+            "defend": 397,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2497,
                 "defend": 513,
                 "death": 512
             }
@@ -40621,16 +40624,17 @@
             "magic": -12,
             "ranged": -12
         },
+        "___unverified": "UNVERIFIED (CB-101): no source names its movements; it struck with its fists though its model holds a battleaxe and a shield, so it strikes and blocks as a player with one. A recording or a film of one fighting would settle it",
         "animations": {
-            "attack": 422,
-            "defend": 425,
+            "attack": 395,
+            "defend": 397,
             "death": 836
         },
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
+                "attack": 2497,
                 "defend": 513,
                 "death": 512
             }
