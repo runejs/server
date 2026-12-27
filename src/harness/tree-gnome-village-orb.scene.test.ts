@@ -179,7 +179,7 @@ describe('Tree Gnome Village, to the first orb', () => {
                 }
                 expect(commander.exists).toBe(false);
             };
-            expect(said(await walker.use('Crumbled wall', 'Climb-over', { quiet: 1 }))).toContain('The wall has been reduced to rubble.');
+            expect(said(await walker.use('Crumbled wall', 'Climb-over', { quiet: 4 }))).toContain('The wall has been reduced to rubble.');
             expect(walker.at.y).toBeGreaterThan(3253);
             expect(ticksOf(journal, 'gesture', 839)).toHaveLength(1);
             // Struck back at by their own hand
