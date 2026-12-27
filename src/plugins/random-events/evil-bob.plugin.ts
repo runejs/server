@@ -2,6 +2,7 @@ import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.act
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
@@ -133,8 +134,8 @@ addRandomEvent(
             ].map(([x, y]) => new Position(x, y, 0)),
             respawns: 100,
         },
-        // There has to be room for a net and a fish: a player may put something down, and has it again
-        shuts: [],
+        // The spells alone (the film of 6 July 2006). There has to be room for a net and a fish: a player may put something down, and has it again
+        shuts: [tabIndex.spells],
         takenBack: [NET, ...CAUGHT, ...RAW],
         plays: async stay => {
             const { player } = stay;

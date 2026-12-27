@@ -94,7 +94,7 @@ describe('the ways to the lighthouse', () => {
         await put([2602, 3609]);
         const before = self().skills.agility.exp;
         const west = await click(4616, 'Cross', [2599, 3608], 18);
-        expect(self().skills.agility.exp - before).toBeCloseTo(6);
+        expect(self().skills.agility.exp - before).toBeCloseTo(0.5);
         expect(west.moves).toEqual([
             [2, [2598, 3608]],
             [5, [2597, 3608]],

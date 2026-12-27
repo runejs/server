@@ -93,7 +93,7 @@ export const talkToHarlow: npcInteractionActionHandler = async ({ player, npc })
     } else if (stage === Stage.spokenToHarlow || stage === Stage.toldHowToKill) {
         rest = buyMeABeer(player);
     } else {
-        rest = [player => [Mood.quiz, `I think you've had enough.`]];
+        rest = [player => [Mood.neutral, `I think you've had enough.`]];
     }
     await dialogue([player, { npc, key: 'harlow' }], [harlow => [Mood.confused, `Buy me a drrink pleassh...`], ...rest]);
 };
