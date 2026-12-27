@@ -256,11 +256,11 @@ describe('Elemental Workshop I', () => {
             expect(await page()).toContain('All I need to do now is make the shield.');
 
             await walker.go(2717, 9889, 2);
-            await walker.item('rs:elemental_metal', 'Use');
             expect(box(await walker.use('Door', 'Open', { near: HATCH }))).toContain("You're unable to open the locked hatch.");
             expect(box(await walker.useOn('rs:hammer', 'Door', 'object', { near: HATCH }))).toContain(
                 'You try to stuff the object into the keyhole.',
             );
+            await walker.item('rs:elemental_metal', 'Use');
             const bench = (await walker.seen('Workbench', 'object', { near: BENCH }))!;
             await player.click(bench.ref, 'Use');
             await walker.window();
