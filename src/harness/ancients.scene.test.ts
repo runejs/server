@@ -1,11 +1,12 @@
-import type { Npc } from '@engine/world/actor/npc';
 import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
 import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { setSpellbook } from '@plugins/combat/core/spellbook';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The Ancient Magicks through the client: the ancient altar turns the magic tab to the second book, a rush is cast
@@ -76,20 +77,25 @@ describe('the ancient altar', () => {
 });
 
 /**
- * One rush cast from the ancient book by clicking it, until a hit lands; returns what was seen.
+ * One rush cast from the ancient book by clicking it, until a hit lands that harms; returns what was seen. Ice holds with a hit of nothing too,
+ * and whoever has thawed is not held again at once, so for it the first hit is the last cast (`harming`).
  */
-const castUntilHit = async (player: PlayerChannel, time: Lockstep, button: number, target: Npc): Promise<Observation[]> => {
+const castUntilHit = async (player: PlayerChannel, time: Lockstep, button: number, target: Npc, harming = true): Promise<Observation[]> => {
     const seen: Observation[] = [];
     for (let cast = 0; cast < 4; cast++) {
         await player.openTab(MAGIC_TAB);
         await time.advance(1);
         await player.click(`widget:${(ANCIENT_BOOK << 16) | button}`);
         const knight = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.index === target.worldIndex)!;
-        await player.click(knight.ref, 'Cast');
+        // Struck from farther off than it goes, it has backed away from the first
+        await clickInView(player, time, knight.ref, 'Cast');
         seen.push(...(await time.advance(7)).observations);
         if (
             seen.some(
-                observation => observation.type === 'npc.hit' && observation.index === target.worldIndex && Number(observation.damage) > 0,
+                observation =>
+                    observation.type === 'npc.hit' &&
+                    observation.index === target.worldIndex &&
+                    (!harming || Number(observation.damage) > 0),
             )
         ) {
             break;
@@ -123,7 +129,7 @@ describe.each([
         setHitpoints(harness(), 50);
         hitpointsBefore = 50;
         await time.advance(1);
-        seen = await castUntilHit(player, time, button, knight);
+        seen = await castUntilHit(player, time, button, knight, button !== BUTTONS.iceRush);
     }, 180_000);
 
     afterAll(async () => {
@@ -131,10 +137,7 @@ describe.each([
     });
 
     it(`is cast from the ancient book and ${effect}`, () => {
-        const hit = seen.find(
-            observation => observation.type === 'npc.hit' && observation.index === knight.worldIndex && Number(observation.damage) > 0,
-        );
-        expect(hit).toBeDefined();
+        expect(seen.some(observation => observation.type === 'npc.hit' && observation.index === knight.worldIndex)).toBe(true);
         const state = scene.truth().npcs.find(npc => npc.index === knight.worldIndex)!;
         if (name === 'Smoke Rush') {
             expect(combatStateOf(knight).poison).toBeGreaterThan(0);
@@ -175,7 +178,7 @@ describe('Ice Barrage among black knights in a multi-way area', () => {
         const { player, time } = await scene.begin();
         setSpellbook(harness(), 'ancient');
         await time.advance(1);
-        seen = await castUntilHit(player, time, BUTTONS.iceBarrage, first);
+        seen = await castUntilHit(player, time, BUTTONS.iceBarrage, first, false);
     }, 180_000);
 
     afterAll(async () => {
