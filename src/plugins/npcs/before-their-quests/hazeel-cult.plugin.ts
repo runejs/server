@@ -82,5 +82,9 @@ export default {
             player => [Mood.neutral, `I'm afraid I don't have any toys.`],
             npc => [Mood.angry, `TOYS! I WANT TOYS!`],
         ]),
+        plainTalk('rs:claus_the_chef', [
+            player => [Mood.neutral, `Hello there.`],
+            npc => [Mood.neutral, `Sorry! Can't stop to chat! You would be AMAZED at how many meals this family gets through daily!`],
+        ]),
     ],
 } satisfies ContentPlugin;

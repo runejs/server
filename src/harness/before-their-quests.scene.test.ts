@@ -1,9 +1,8 @@
-import { findNpc } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { standBeside } from './util/stand-beside';
+import { talkInPlace } from './util/talk-in-place';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -16,23 +15,14 @@ describe('people whose quests are still to come', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let walker: Walker;
-
-    const goTo = async (key: string) => {
-        const npc = scene.world.npcList.find(each => each?.exists && each.key === key);
-        if (!npc) {
-            throw new Error(`Nobody has put ${key} in the world`);
-        }
-        await standBeside(scene, time, npc);
-        walker.chat.splice(0);
-        return findNpc(key).gameId;
-    };
-    const talk = async (key: string, choices: string[] = []) => walker.talk(await goTo(key), choices);
+    let people: ReturnType<typeof talkInPlace>;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 215, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { x: 2612, y: 3300 }, skills: { hitpoints: 99, defence: 99 } });
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
+        people = talkInPlace(scene, time, walker);
         await walker.step(2);
     }, PLAY);
 
@@ -54,8 +44,7 @@ describe('people whose quests are still to come', () => {
     ])(
         '%s will not talk',
         async (key, line) => {
-            await walker.useNpc(await goTo(key), 'Talk-to');
-            expect(walker.chat.splice(0)).toEqual([line]);
+            expect(await people.refusal(key)).toEqual([line]);
         },
         PLAY,
     );
@@ -77,7 +66,7 @@ describe('people whose quests are still to come', () => {
     ])(
         '%s has %d boxes to say',
         async (key, boxes, last) => {
-            const said = await talk(key);
+            const said = await people.talk(key);
             expect(said).toHaveLength(boxes);
             expect(said.at(-1)).toContain(last);
         },
@@ -143,7 +132,7 @@ describe('people whose quests are still to come', () => {
     ] as [string, string[], string][])(
         '%s, asked %j',
         async (key, choices, last) => {
-            expect((await talk(key, choices)).at(-1)).toContain(last);
+            expect((await people.talk(key, choices)).at(-1)).toContain(last);
         },
         PLAY,
     );
@@ -152,7 +141,7 @@ describe('people whose quests are still to come', () => {
         'Galahad gives tea to whoever asks "%s"',
         async question => {
             walker.me.inventory.clear();
-            const said = await talk('rs:galahad', [question]);
+            const said = await people.talk('rs:galahad', [question]);
             expect(said.at(-1)).toContain('Sir Galahad gives you a cup of tea.');
             expect(walker.me.inventory.items.filter(Boolean)).toEqual([
                 expect.objectContaining({ itemId: gameId('rs:cup_of_tea:1978'), amount: 1 }),

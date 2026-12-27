@@ -29,7 +29,6 @@
         "rs:fycie talk",
         "rs:gargh talk-to",
         "rs:gruh talk-to",
-        "rs:rantz talk-to",
         "rs:scarg talk-to"
     ],
     "Biohazard, which is not built": ["rs:guidor talk-to"],
@@ -70,7 +69,6 @@
         "rs:pirate:3196 talk-to"
     ],
     "Castle Wars, which is not built": ["rs:lanthus talk-to"],
-    "Clock Tower, which is not built": ["rs:brother_kojo talk-to"],
     "Creature of Fenkenstrain, which is not built": [
         "rs:agility_boss talk-to",
         "rs:skullball_boss talk-to",
@@ -81,18 +79,7 @@
         "rs:unnamed_1671 talk-to",
         "rs:unnamed_1672 talk-to"
     ],
-    "Death Plateau, which is not built": [
-        "rs:archer:1073 talk-to",
-        "rs:archer:1074 talk-to",
-        "rs:archer:1075 talk-to",
-        "rs:bob:1091 talk-to",
-        "rs:denulth talk-to",
-        "rs:dunstan talk-to",
-        "rs:eohric talk-to",
-        "rs:harold talk-to",
-        "rs:saba talk-to",
-        "rs:tenzing talk-to"
-    ],
+    "Death Plateau, which is not built": ["rs:bob:1091 talk-to", "rs:harold talk-to", "rs:tenzing talk-to"],
     "Desert Treasure, which is not built": [
         "rs:archaeologist talk-to",
         "rs:bandit:1926 talk-to",
@@ -110,7 +97,6 @@
         "rs:unnamed_1970 talk-to"
     ],
     "Devious Minds, which is not built": ["rs:unnamed_3074 talk-to"],
-    "Dwarf Cannon, which is not built": ["rs:captain_lawgof talk-to"],
     "Eadgar's Ruse, which is not built": ["rs:eadgar talk-to"],
     "Enakhra's Lament, which is not built": [
         "rs:aristarchus talk-to",
@@ -141,7 +127,6 @@
     ],
     "Hazeel Cult, which is not built": [
         "rs:alomone talk-to",
-        "rs:claus_the_chef talk-to",
         "rs:clivet talk-to",
         "rs:hazeel_cultist talk-to",
         "rs:henryeta_carnillean talk-to"
@@ -344,7 +329,6 @@
         "rs:unnamed_2933 talk-to",
         "rs:unnamed_2936 talk-to"
     ],
-    "Merlin's Crystal, which is not built": ["rs:lady_of_the_lake talk-to"],
     "Miscellania and Etceteria, where nobody gets before Throne of Miscellania": [
         "rs:advisor_ghrim talk-to",
         "rs:alrik talk-to",
@@ -613,7 +597,6 @@
     ],
     "Sea Slug, which is not built": [
         "rs:bailey talk-to",
-        "rs:caroline talk-to",
         "rs:fisherman:702 talk-to",
         "rs:fisherman:703 talk-to",
         "rs:fisherman:704 talk-to",
@@ -622,7 +605,6 @@
         "rs:kent talk-to",
         "rs:unnamed_697 talk-to"
     ],
-    "Sheep Herder, which is not built": ["rs:farmer_brumty talk-to"],
     "Shilo Village, which is not built": ["rs:mosol_rei talk-to"],
     "Skippy and the Mogres, which is not built": ["rs:unnamed_2795 talk-to"],
     "Spirits of the Elid, which is not built": [
@@ -676,15 +658,7 @@
         "rs:unnamed_2395 talk-to",
         "rs:unnamed_2396 talk-to"
     ],
-    "The Dig Site, which is not built": [
-        "rs:archaeological_expert talk-to",
-        "rs:doug_deeping talk-to",
-        "rs:examiner talk-to",
-        "rs:panning_guide talk-to",
-        "rs:student talk-to",
-        "rs:student:616 talk-to",
-        "rs:student:617 talk-to"
-    ],
+    "The Dig Site, which is not built": ["rs:doug_deeping talk-to", "rs:panning_guide talk-to"],
     "The Feud, which is not built": [
         "rs:ali_the_dyer talk-to",
         "rs:ali_the_hag talk-to",
@@ -744,12 +718,6 @@
         "rs:torbrund talk-to",
         "rs:yrsa talk-to"
     ],
-    "The Grand Tree, which is not built": [
-        "rs:foreman talk-to",
-        "rs:shipyard_worker talk-to",
-        "rs:shipyard_worker:39 talk-to",
-        "rs:shipyard_worker:675 talk-to"
-    ],
     "The Hand in the Sand, which is not built": [
         "rs:bert talk-to",
         "rs:blaec talk-to",
@@ -776,7 +744,6 @@
         "rs:unnamed_2085 talk-to"
     ],
     "The Tourist Trap, which is not built": [
-        "rs:al_shabim talk-to",
         "rs:ana talk-to",
         "rs:female_slave talk-to",
         "rs:male_slave talk-to",
@@ -787,26 +754,19 @@
     ],
     "The Wise Old Man, which is not built": ["rs:miss_schism talk-to", "rs:unnamed_3820 talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
-    "Tree Gnome Village, which is not built": ["rs:khazard_warlord talk-to"],
     "Tribal Totem, which is not built": ["rs:kangai_mau talk-to"],
     "Troll Romance, which is not built": [
-        "rs:aga talk-to",
-        "rs:arrg talk-to",
         "rs:godric talk-to",
-        "rs:ug talk-to",
         "rs:unnamed_1943 talk-to",
         "rs:unnamed_1945 talk-to",
         "rs:unnamed_1947 talk-to",
         "rs:unnamed_1949 talk-to"
     ],
-    "Troll Stronghold, which is not built": ["rs:burntmeat talk-to"],
     "Underground Pass, which is not built": [
-        "rs:dark_mage talk-to",
         "rs:iban_disciple talk-to",
         "rs:kamen talk-to",
         "rs:kardia talk-to",
         "rs:klank talk-to",
-        "rs:koftik talk-to",
         "rs:koftik:1209 talk-to",
         "rs:koftik:973 talk-to",
         "rs:koftik:974 talk-to",
@@ -825,9 +785,6 @@
         "rs:witch_s_cat talk-to"
     ],
     "Watchtower, which is not built": [
-        "rs:city_guard talk-to",
-        "rs:enclave_guard talk-to",
-        "rs:gorad talk-to",
         "rs:mad_skavid talk-to",
         "rs:ogre_guard:858 talk-to",
         "rs:ogre_guard:859 talk-to",
@@ -837,8 +794,7 @@
         "rs:skavid:865 talk-to",
         "rs:skavid:866 talk-to",
         "rs:skavid:867 talk-to",
-        "rs:skavid:868 talk-to",
-        "rs:toban talk-to"
+        "rs:skavid:868 talk-to"
     ],
     "Zogre Flesh Eaters, which is not built": [
         "rs:grish talk-to",

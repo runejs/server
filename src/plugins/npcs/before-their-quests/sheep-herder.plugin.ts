@@ -3,10 +3,10 @@ import { Mood } from '@plugins/quests/mesanim';
 import { plainTalk } from '../talk/plain-talk';
 
 /**
- * Councillor Halgrive before East Ardougne's church, to somebody who has not begun Sheep Herder: Lost City 377's
- * councillor_halgrive.rs2. Whether to take the work on is the quest's to ask.
+ * Councillor Halgrive before East Ardougne's church, and Farmer Brumty in the north, to somebody who has not begun Sheep Herder: Lost City 377's
+ * councillor_halgrive.rs2 and farmer_brumty.rs2. Whether to take the work on is the quest's to ask.
  *
- * UNVERIFIED (MF-186): OSRS has a question more of him, whether it is the plague at all. A film of 2006 of him would settle it.
+ * UNVERIFIED (MF-186): OSRS has a question more of the councillor, whether it is the plague at all. A film of 2006 of him would settle it.
  */
 export default {
     pluginId: 'rs:before_sheep_herder',
@@ -42,6 +42,11 @@ export default {
                     npc => [Mood.sad, `That's what concerns me... There might not be much life around here soon.`],
                 ],
             ],
+        ]),
+        plainTalk('rs:farmer_brumty', [
+            player => [Mood.neutral, `Hello there.`],
+            npc => [Mood.sad, `I have all the bad luck. My sheep all run off somewhere, and then those mourners tell me they're infected!`],
+            player => [Mood.neutral, `Well, I hope things start to look up for you.`],
         ]),
     ],
 } satisfies ContentPlugin;
