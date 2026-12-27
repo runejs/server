@@ -279,14 +279,9 @@ const boltTips =
         player.removeFirstItem(gameId(tip.gem));
         player.giveItem({ itemId: gameId(tip.tips), amount: tip.count });
         player.skills.addExp('fletching', tip.xp);
-        // The gem's own cutting animation and the chisel (Lost City's opal row, OSRS); a pearl has neither
-        const look = tip as { animation?: number; sound?: string };
-        if (look.animation !== undefined) {
-            player.playAnimation(look.animation);
-        }
-        if (look.sound) {
-            player.playSound(look.sound);
-        }
+        // The gem's own cutting animation and the chisel (Lost City's opal row, OSRS); a pearl's too (OSRS 70 t2816 to t3655, four of four)
+        player.playAnimation(tip.animation);
+        player.playSound(tip.sound);
         player.sendMessage('You use your chisel to fletch small bolt tips.');
     };
 
