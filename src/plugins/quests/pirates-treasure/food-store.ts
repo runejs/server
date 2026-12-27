@@ -31,7 +31,8 @@ import {
 /**
  * Wydin's food store in Port Sarim: 2004scape's wydin.rs2 and food_store.rs2. Wydin takes on a player who has a
  * white apron while they hunt for the rum, lets only an employee wearing it into his back room (the door, 2069),
- * and the crate in there (2071) holds the bananas from Karamja, the smuggled rum among them.
+ * and the crate in there (2071) holds the bananas from Karamja, the smuggled rum among them. Three more hold potatoes, cabbages and
+ * raw chickens.
  */
 
 const WYDIN_SHOP = 'rs:shop/wydinstore';
@@ -191,6 +192,38 @@ export const openBackRoomDoor: objectInteractionActionHandler = async ({ player,
     await walkThroughDoor(player, object, OPEN_DOOR_LEAF, entering);
 };
 
+/** One out of a crate of the store's, if the player wants one and has room: as recorded of all four (OSRS 465 t7190 to t7505). */
+const offersOne = async (player: Player, { item, name }: { item: string; name: string }): Promise<void> => {
+    let takes = false;
+    await dialogue([player], [options => titled(`Do you want to take a ${name}?`, [`Yes.`, [execute(() => (takes = true))], `No.`, []])]);
+    if (!takes) {
+        return;
+    }
+    if (!player.inventory.hasSpace()) {
+        player.sendMessage(`You do not have enough free space to take a ${name}.`);
+        return;
+    }
+    player.sendMessage(`You take a ${name}.`);
+    player.playAnimation(PICKUP_TABLE);
+    player.playSound(PICK);
+    player.inventory.add(gameId(item));
+};
+
+/** The other crates of the back room, by what is in them. */
+export const FOOD_CRATES: Record<number, { item: string; name: string; many: string }> = {
+    15030: { item: 'rs:potato', name: 'potato', many: 'potatoes' },
+    15031: { item: 'rs:cabbage', name: 'cabbage', many: 'cabbages' },
+    15032: { item: 'rs:raw_chicken', name: 'raw chicken', many: 'raw chickens' },
+};
+
+export const searchFoodCrate: objectInteractionActionHandler = async ({ player, object }) => {
+    const food = FOOD_CRATES[object.objectId];
+    player.sendMessage(`There are a lot of ${food.many} in the crate.`);
+    if (await waitsThere(player, SEARCHING)) {
+        await offersOne(player, food);
+    }
+};
+
 /** The crate in the back room (2071): the rum shipped from Karamja, then a banana if the player wants one. */
 export const searchBackRoomCrate: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('There are a lot of bananas in the crate.');
@@ -207,12 +240,5 @@ export const searchBackRoomCrate: objectInteractionActionHandler = async ({ play
             return;
         }
     }
-    let takes = false;
-    await dialogue([player], [options => titled(`Do you want to take a banana?`, [`Yes.`, [execute(() => (takes = true))], `No.`, []])]);
-    if (takes) {
-        player.sendMessage('You take a banana.');
-        player.playAnimation(PICKUP_TABLE);
-        player.playSound(PICK);
-        giveOrDrop(player, { itemId: gameId(BANANA), amount: 1 });
-    }
+    await offersOne(player, { item: BANANA, name: 'banana' });
 };
