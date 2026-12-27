@@ -4735,7 +4735,9 @@
                     },
                     "block": 424
                 },
-                "attack_range": 4
+                "attack_range": 4,
+                "___attack_sound": "UNVERIFIED (MT-84): Jagex's `thrown`, by Lost City 377 alone. A recording or film with sound of holy water thrown would settle it.",
+                "attack_sound": 2708
             }
         },
         "metadata": {

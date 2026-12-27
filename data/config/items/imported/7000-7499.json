@@ -2923,7 +2923,9 @@
                     },
                     "block": 424
                 },
-                "attack_range": 6
+                "attack_range": 6,
+                "___attack_sound": "UNVERIFIED (MT-84): Jagex's `mud_pie_throw`, by its name alone; that it lands unheard likewise, though the cache has `mud_pie_impact` and `mud_pie_miss`. A recording or film with sound of one thrown would settle both.",
+                "attack_sound": 1649
             }
         },
         "metadata": {
