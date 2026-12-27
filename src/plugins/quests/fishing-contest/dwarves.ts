@@ -143,16 +143,21 @@ const notYet: DialogueTree = [
     player => [Mood.sad, `No, not yet.`],
     dwarf => [Mood.happy, `Well don't give up! Maybe old Jack can give you a few tips.`],
 ];
+/** Neither in the pack nor in the bank. */
+const hasNoPass = (player: Player): boolean => !player.inventory.has(PASS) && !player.bank.has(PASS);
+const ASKS_FOR_PASS = 'I need another competition pass.';
+const givesAnother = (player: Player): DialogueTree => [
+    player => [Mood.sad, ASKS_FOR_PASS],
+    dwarf => [Mood.confused, `Hmmm. It's a good job they sent us spares.`],
+    execute(() => givesPass(player)),
+    dwarf => [Mood.confused, `There you go. Try not to lose that one.`],
+];
+
 const lostPass = (player: Player): DialogueTree => [
     ...HAVE_YOU_WON,
     options => [
-        `I need another competition pass.`,
-        [
-            player => [Mood.sad, `I need another competition pass.`],
-            dwarf => [Mood.confused, `Hmmm. It's a good job they sent us spares.`],
-            execute(() => givesPass(player)),
-            dwarf => [Mood.confused, `There you go. Try not to lose that one.`],
-        ],
+        ASKS_FOR_PASS,
+        givesAnother(player),
         `No, it takes preparation to win fishing competitions.`,
         [
             player => [Mood.neutral, `No, it takes preparation to win fishing competitions.`],
@@ -171,10 +176,16 @@ const HAS_WON: DialogueTree = [
     player => [Mood.happy, `Yes I have!`],
     dwarf => [Mood.happy, `Well done! That's brilliant! Do you have the trophy with you?`],
 ];
-const leftTrophy: DialogueTree = [
-    ...HAS_WON,
+const WITHOUT_IT: DialogueTree = [
     player => [Mood.confused, `Uh... I don't have it with me.`],
     dwarf => [Mood.confused, `You'd better go get it then hadn't you?`],
+];
+/** Whoever has lost the pass too is given another: Bonzo has a trophy to spare, but Morris lets nobody in to him without one (mountain_dwarf.rs2). */
+const leftTrophy = (player: Player): DialogueTree => [
+    ...HAS_WON,
+    ...(hasNoPass(player)
+        ? ([options => [ASKS_FOR_PASS, givesAnother(player), `I don't have it with me.`, WITHOUT_IT]] as DialogueTree)
+        : WITHOUT_IT),
 ];
 const bringsTrophy: DialogueTree = [
     ...HAS_WON,
@@ -218,11 +229,11 @@ export const talkToDwarf = async ({ player, npc }: Pick<NpcInteractionAction, 'p
         case Stage.hasPass:
         case Stage.fishesByWillow:
         case Stage.fishesByPipes:
-            await talks(player.inventory.has(PASS) || player.bank.has(PASS) ? notYet : lostPass(player));
+            await talks(hasNoPass(player) ? lostPass(player) : notYet);
             break;
         case Stage.hasWon:
             if (!player.inventory.has(TROPHY)) {
-                await talks(leftTrophy);
+                await talks(leftTrophy(player));
             } else if ((await talks(bringsTrophy)) && stageOf(player) === Stage.hasWon && player.removeFirstItem(TROPHY) !== -1) {
                 player.setQuestProgress(QUEST_ID, 'complete');
                 goesOnAfterScroll(player, npc);
