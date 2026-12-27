@@ -54,6 +54,14 @@ describe('Nature Spirit', () => {
         await jumps(true);
     };
     const entersGrotto = (choices: string[] = []): Promise<string[]> => walker.use('Grotto', 'Enter', { choices });
+    /** Held out to Filliman, who is called again if his time was up meanwhile. */
+    const showsHim = async (item: string, choices: string[] = []): Promise<string> => {
+        if (!(await walker.seen(FILLIMAN, 'npc'))) {
+            await walker.go(3440, 3337);
+            await entersGrotto(['Ok, thanks.']);
+        }
+        return said(await walker.useOn(item, FILLIMAN, 'npc', { choices }));
+    };
     const searchesWater = (choices: string[] = []): Promise<string[]> => walker.use('Grotto', 'Search', { choices });
 
     beforeAll(async () => {
@@ -92,7 +100,7 @@ describe('Nature Spirit', () => {
             expect(asked).toContain('Filliman Tarlock is his full name');
             expect(asked).toContain('The cleric hands you some food.');
             expect([stage(), await varp(307)]).toEqual([5, 5]);
-            expect([walker.count('rs:meat_pie'), walker.count('rs:apple_pie')]).toEqual([3, 3]);
+            expect([walker.count('rs:meat_pie:0'), walker.count('rs:apple_pie:0')]).toEqual([3, 3]);
         },
         PLAY,
     );
@@ -143,15 +151,10 @@ describe('Nature Spirit', () => {
             expect(said(await walker.use('Grotto tree', 'Search'))).toContain("you make out the words 'Tarlock' and 'journal'");
             await walker.use('Grotto tree', 'Search');
             expect(heard('You find nothing interesting.')).toHaveLength(1);
-            // He may have gone meanwhile
-            await walker.go(3440, 3337);
-            await entersGrotto(['Ok, thanks.']);
-            expect(said(await walker.useOn('rs:journal', FILLIMAN, 'npc'))).toContain('Oh, keep hold of that, I may need it later.');
-            expect(said(await walker.useOn('rs:mirror', FILLIMAN, 'npc'))).toContain('Now, where did I put my journal?');
+            expect(await showsHim('rs:journal')).toContain('Oh, keep hold of that, I may need it later.');
+            expect(await showsHim('rs:mirror')).toContain('Now, where did I put my journal?');
             expect([stage(), walker.count('rs:mirror')]).toEqual([Stage.shownMirror, 1]);
-            const plans = said(
-                await walker.useOn('rs:journal', FILLIMAN, 'npc', { choices: ["So, what's your plan?", 'How can I help?'] }),
-            );
+            const plans = await showsHim('rs:journal', ["So, what's your plan?", 'How can I help?']);
             expect(plans).toContain('The druid produces a small sheet of papyrus');
             expect([stage(), walker.count('rs:druidic_spell'), walker.count('rs:journal')]).toEqual([Stage.hasSpell, 1, 0]);
             await walker.item('rs:druidic_spell', 'Cast');

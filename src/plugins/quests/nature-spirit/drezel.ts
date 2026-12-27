@@ -9,7 +9,7 @@ import { SICKLE, Stage, reach, stageOf, stepsOn } from './stages';
 import { type Star, flies } from './stars';
 
 /** Drezel by the monuments, once the Salve is safe: Lost City 377's drezel.rs2. UNVERIFIED (CQ-113), all of it. */
-const FOOD = ['rs:meat_pie', 'rs:apple_pie'] as const;
+const FOOD = ['rs:meat_pie:0', 'rs:apple_pie:0'] as const;
 const PIES = 3;
 /** human_pray and human_casting. */
 const PRAYS = { id: 645, delay: 30 };
