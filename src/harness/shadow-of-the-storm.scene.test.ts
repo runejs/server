@@ -433,6 +433,8 @@ describe('Shadow of the Storm', () => {
             await walker.fight('Agrith Naar');
             heals.unsubscribe();
             expect(stage()).toBe(124);
+            // Incantation and Grip of The Talon, which no place has: in the music tab from here
+            expect(walker.me.musicTracks).toEqual(expect.arrayContaining([519, 520]));
             const talk = await walker.outcome(['--- More ---', '--- Previous ---', '* Strength *'], 3);
             expect(said(talk)).toContain('Silverlight is drenched');
             expect(said(talk)).toContain('* Hitpoints * | * Ranged * | --- Previous ---');
