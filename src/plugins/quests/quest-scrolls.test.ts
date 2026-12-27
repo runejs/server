@@ -11,6 +11,14 @@ import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/a
  */
 const SCROLLS: { [questId: string]: string[] } = {
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
+    // UNVERIFIED (CB-106): Lost City's; a picture kept 5 February 2007 is known, and not at hand
+    'rs:death_plateau': [
+        'You have completed the Death Plateau Quest!',
+        '1 Quest Point',
+        '3000 Attack XP',
+        'Steel claws',
+        'Ability to make claws',
+    ],
     'rs:demon_slayer': ['You have completed the Demon Slayer Quest!', '3 Quest Points', 'Silverlight'],
     'rs:dorics_quest': ["You have completed Doric's Quest!", '1 Quest Point', '1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
     'rs:dragon_slayer': [
@@ -117,6 +125,7 @@ const SCROLLS: { [questId: string]: string[] } = {
 
 const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:cooks_assistant': 260,
+    'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
@@ -166,6 +175,8 @@ const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
         'rs:black_knights_fortress',
         'rs:cooks_assistant',
+        // UNVERIFIED (CB-106): nobody has heard it
+        'rs:death_plateau',
         'rs:demon_slayer',
         'rs:dorics_quest',
         'rs:dragon_slayer',

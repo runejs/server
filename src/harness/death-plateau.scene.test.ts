@@ -46,7 +46,7 @@ describe('Death Plateau', () => {
     const shows = async (child: number): Promise<string | undefined> =>
         ((await player.interfaces()).widgets.screen ?? []).find(({ ref }) => ref === `widget:${(TABLE << 16) | child}`)?.text ?? undefined;
     const upToHarold = async (): Promise<void> => {
-        await walker.go(2913, 3543, 3);
+        await walker.go(2914, 3537);
         await walker.climb('Climb-up');
         await walker.go(2907, 3544, 1);
         const knocked = said(await walker.use('Door', 'Open', { near: HAROLDS_DOOR, quiet: 5 }));
@@ -58,7 +58,7 @@ describe('Death Plateau', () => {
         await walker.go(2906, 3542);
         await walker.use('Door', 'Open', { near: HAROLDS_DOOR, quiet: 4 });
         expect(walker.at.y).toBe(HAROLDS_DOOR.y);
-        await walker.climb('Climb-down', { x: 2914, y: 3541 });
+        await walker.climb('Climb-down', { x: 2914, y: 3540 });
     };
     const upToEohric = async (): Promise<void> => {
         await walker.go(...BY_CASTLE_STAIRS, 1);
@@ -112,13 +112,13 @@ describe('Death Plateau', () => {
             journal.splice(0);
             await walker.use('Large door', 'Open', { near: { x: 2894, y: 3566 } });
             expect(heard('line', 'The door is locked.')).toHaveLength(1);
-            await walker.go(2913, 3543, 3);
+            await walker.go(2914, 3537);
             await walker.climb('Climb-up');
             await walker.go(2907, 3544, 1);
             expect(said(await walker.use('Door', 'Open', { near: HAROLDS_DOOR }))).toContain(
                 "I'd better not go into someone's bedroom without a reason!",
             );
-            await walker.climb('Climb-down', { x: 2914, y: 3541 });
+            await walker.climb('Climb-down', { x: 2914, y: 3540 });
         },
         PLAY,
     );

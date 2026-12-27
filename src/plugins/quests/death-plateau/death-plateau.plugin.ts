@@ -53,6 +53,15 @@ setEquipRule('death-plateau boots', (player, { key }) =>
           : undefined,
 );
 
+const Loc = {
+    stoneAtCorner: 3676,
+    stoneAtSide: 3677,
+    equipmentRoomDoor: 3743,
+    haroldsDoor: 3747,
+    tenzingsDoor: 3745,
+    tenzingsBackDoor: 3746,
+    dangerSign: 3742,
+} as const;
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
 const clicked = { type: 'object_interaction', walkTo: true } as const;
 
@@ -72,7 +81,7 @@ export default {
                     title: 'You have completed the Death Plateau Quest!',
                     rewardText: ['3000 Attack XP', 'Steel claws', 'Ability to make claws'],
                     itemId: gameId(STEEL_CLAWS),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
@@ -101,12 +110,18 @@ export default {
         { type: 'button', widgetId: TABLE, buttonIds: [ROLL, CONTINUE], handler: clicksAtTable },
         { type: 'item_interaction', itemIds: IOU, options: 'read', handler: readsIou },
         { type: 'item_interaction', itemIds: COMBINATION, options: 'read', handler: readsCombination },
-        { type: 'item_on_object', objectIds: [object(3676), object(3677)], itemIds: Object.keys(ORDER), walkTo: true, handler: placesBall },
-        { ...clicked, objectIds: object(3743), options: 'open', handler: opensEquipmentRoom },
-        { ...clicked, objectIds: object(3747), options: 'open', handler: opensHaroldsDoor },
-        { ...clicked, objectIds: object(3745), options: 'open', handler: opensTenzingsDoor },
-        { ...clicked, objectIds: object(3746), options: 'open', handler: opensTenzingsBackDoor },
-        { ...clicked, objectIds: object(3742), options: 'read', handler: readsDangerSign },
+        {
+            type: 'item_on_object',
+            objectIds: [object(Loc.stoneAtCorner), object(Loc.stoneAtSide)],
+            itemIds: Object.keys(ORDER),
+            walkTo: true,
+            handler: placesBall,
+        },
+        { ...clicked, objectIds: object(Loc.equipmentRoomDoor), options: 'open', handler: opensEquipmentRoom },
+        { ...clicked, objectIds: object(Loc.haroldsDoor), options: 'open', handler: opensHaroldsDoor },
+        { ...clicked, objectIds: object(Loc.tenzingsDoor), options: 'open', handler: opensTenzingsDoor },
+        { ...clicked, objectIds: object(Loc.tenzingsBackDoor), options: 'open', handler: opensTenzingsBackDoor },
+        { ...clicked, objectIds: object(Loc.dangerSign), options: 'read', handler: readsDangerSign },
         { type: 'area_enter', areas: END_OF_THE_WAY, handler: seesThePlateau },
     ],
 };
