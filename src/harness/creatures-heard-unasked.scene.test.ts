@@ -5,7 +5,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 
-/** Those who are heard whether or not anybody is about: two asleep, one at his washing, and a toad, called to a field and listened to. */
+/** Those who are heard whether or not anybody is about: two asleep, one at his washing, a toad, and a fisherman who is only seen, called to a field and listened to. */
 describe('creatures heard by themselves', () => {
     const TICKS = 420;
     const FIELD = { x: 3254, y: 3266 };
@@ -18,6 +18,7 @@ describe('creatures heard by themselves', () => {
     const zeds: Record<string, number[]> = { guard: [], troll: [] };
     const heard: Record<number, number[]> = { [SNORE]: [], [WASHING]: [], [CROAK]: [] };
     const words: string[] = [];
+    const casts: number[] = [];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 91 });
@@ -33,6 +34,13 @@ describe('creatures heard by themselves', () => {
                 shows(graphic);
             });
         }
+        const fisherman = await scene.spawnNpc('rs:fisherman:1302', { x: FIELD.x - 2, y: FIELD.y - 3 });
+        const moves = fisherman.playAnimation.bind(fisherman);
+        jest.spyOn(fisherman, 'playAnimation').mockImplementation(movement => {
+            expect(movement).toBe(622);
+            casts.push(scene.world.currentTick);
+            moves(movement);
+        });
         const says = toad.say.bind(toad);
         jest.spyOn(toad, 'say').mockImplementation(line => {
             words.push(line);
@@ -74,6 +82,10 @@ describe('creatures heard by themselves', () => {
         words.forEach(word => {
             expect(['Croak', 'Ribbit']).toContain(word);
         });
+    });
+
+    it('has the fisherman cast every 30 ticks', () => {
+        expect(range(casts)).toEqual([30, 30]);
     });
 
     it('lets the guard sleep who is spoken to', async () => {

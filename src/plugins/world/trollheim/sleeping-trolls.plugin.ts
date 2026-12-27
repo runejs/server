@@ -1,6 +1,7 @@
 import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { setPhase } from '@plugins/combat/core/boss';
 import { inCombat, isDying } from '@plugins/combat/core/combat-state';
@@ -21,11 +22,17 @@ const GOUTWEED_GUARD = 'rs:guard:1150';
 
 const HEARD_WITHIN = 4;
 const SNORES_EVERY = [8, 16] as const;
-/** The prison's snore one tick in twelve. */
-const SNORES_ONE_IN = 12;
+/** Twig's and Berry's: 195 in OSRS 740 and 741, each of theirs 8 to 16 ticks after the last, and to those near them alone, five tiles away too. */
+const PRISON_HEARD_WITHIN = 5;
 const DOZES_OFF_AFTER = 11;
 
+const snoresInPrison = ({ position, instance }: Npc): void =>
+    activeWorld
+        .findNearbyPlayers(position, PRISON_HEARD_WITHIN * 2 + 1, instance.instanceId)
+        .forEach(player => player.playSound('rs:sound/troll_snore'));
+
 const keepsWatch = async (npc: Npc, asleep: string, awake: string): Promise<void> => {
+    let snoresIn = randomBetween(...SNORES_EVERY);
     while (npc.exists) {
         await npc.tickQueue.requestTicks({ ticks: 1, pausable: true });
         if (isDying(npc)) {
@@ -35,8 +42,9 @@ const keepsWatch = async (npc: Npc, asleep: string, awake: string): Promise<void
         if (npc.key !== wanted) {
             setPhase(npc, wanted);
         }
-        if (wanted === asleep && randomBetween(1, SNORES_ONE_IN) === 1) {
-            snore(npc, HEARD_WITHIN);
+        if (wanted === asleep && --snoresIn <= 0) {
+            snoresIn = randomBetween(...SNORES_EVERY);
+            snoresInPrison(npc);
         }
     }
 };
