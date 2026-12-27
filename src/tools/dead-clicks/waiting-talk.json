@@ -317,7 +317,6 @@
     ],
     "Legends' Quest, which is not built": [
         "rs:irvig_senay talk-to",
-        "rs:radimus_erkle talk-to",
         "rs:ranalph_devere talk-to",
         "rs:san_tojalon talk-to",
         "rs:ungadulu talk-to"
@@ -441,36 +440,13 @@
         "rs:unnamed_2788 talk-to",
         "rs:ysgawyn talk-to"
     ],
-    "Murder Mystery, which is not built": [
-        "rs:anna talk-to",
-        "rs:bob talk-to",
-        "rs:carol talk-to",
-        "rs:david talk-to",
-        "rs:donovan_the_family_handyman talk-to",
-        "rs:elizabeth talk-to",
-        "rs:frank talk-to",
-        "rs:gossip talk-to",
-        "rs:guard:812 talk-to",
-        "rs:hobbes talk-to",
-        "rs:louisa talk-to",
-        "rs:mary talk-to",
-        "rs:pierre talk-to",
-        "rs:stanford talk-to"
-    ],
     "Murphy in the water by his wreck, for whom Lost City 377 has no talk either": ["rs:murphy:466 talk-to"],
     "No source has a word of theirs: Lost City, the OSRS wiki and the recordings are searched": [
         "rs:cheerleader talk-to",
         "rs:guard:3241 talk-to",
         "rs:jailer talk-to"
     ],
-    "Observatory Quest, which is not built": [
-        "rs:ghost:491 talk-to",
-        "rs:goblin_guard talk-to",
-        "rs:observatory_assistant talk-to",
-        "rs:observatory_professor talk-to",
-        "rs:observatory_professor:490 talk-to",
-        "rs:spirit_of_scorpius talk-to"
-    ],
+    "Observatory Quest, which is not built": ["rs:goblin_guard talk-to"],
     "One Small Favour, which is not built": [
         "rs:dwarf_gang_member talk-to",
         "rs:dwarf_gang_member:1796 talk-to",
@@ -605,7 +581,6 @@
         "rs:kent talk-to",
         "rs:unnamed_697 talk-to"
     ],
-    "Shilo Village, which is not built": ["rs:mosol_rei talk-to"],
     "Skippy and the Mogres, which is not built": ["rs:unnamed_2795 talk-to"],
     "Spirits of the Elid, which is not built": [
         "rs:awusah_the_mayor talk-to",
@@ -747,7 +722,6 @@
         "rs:ana talk-to",
         "rs:female_slave talk-to",
         "rs:male_slave talk-to",
-        "rs:mercenary_captain talk-to",
         "rs:mine_cart_driver talk-to",
         "rs:rowdy_guard talk-to",
         "rs:rowdy_slave talk-to"

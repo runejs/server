@@ -1,8 +1,10 @@
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
-import { type TalkHook, plainTalk } from '../talk/plain-talk';
+import { plainTalk } from '../talk/plain-talk';
 import { tells } from './tells';
 
 /**
@@ -19,55 +21,41 @@ import { tells } from './tells';
 const KILLER = `I am an ogre killer come to destroy you!`;
 const PASSAGE = `I seek passage into the skavid caves.`;
 /** The guards in Gu'Tanoth's streets, who fight whoever dares them, and give their riddle to everybody. */
-const cityGuardsTalk: TalkHook = {
-    ...plainTalk('rs:city_guard', []),
-    handler: async ({ player, npc }) => {
-        let isDared = false;
-        const heard = await dialogue(
-            [player, { npc, key: 'npc' }],
-            [
-                npc => [Mood.angry, `Grrrr, what business you got here?`],
-                player => [Mood.neutral, `I am on an errand.`],
-                npc => [Mood.confused, `So what you want with me?`],
-                options => [
-                    KILLER,
-                    [
-                        player => [Mood.happy, KILLER],
-                        npc => [Mood.angry, `I would like to see you try!`],
-                        execute(() => {
-                            isDared = true;
-                        }),
-                    ],
-                    PASSAGE,
-                    [
-                        player => [Mood.neutral, PASSAGE],
-                        npc => [Mood.quiz, `Is that so... You humour me small thing. Answer this riddle and I will help you...`],
-                        npc => [
-                            Mood.neutral,
-                            `I want you to bring me an item: I will give you all the letters of this item, you work out what it is...`,
-                        ],
-                        npc => [
-                            Mood.neutral,
-                            `My first is in days, but not in years,\nMy second is in evil, and also in tears,\nMy third is in all, but not in none,\nMy fourth is in hot, but not in sun.`,
-                        ],
-                        npc => [
-                            Mood.neutral,
-                            `My fifth is in heaven, and also in hate,\nMy sixth is in fearing, but not in fate,\nMy seventh is in plush, but not in place.`,
-                        ],
-                        npc => [Mood.neutral, `My eighth is in nine, but not in eight,\nMy last is in earth, and also in great.`],
-                        npc => [
-                            Mood.neutral,
-                            `My whole is an object, that magic will make,\nIt brings wrack and ruin to all in its wake...\nNow how long I wonder, will this riddle take?`,
-                        ],
-                    ],
-                ],
+const cityGuard = (player: Player, npc: Npc): DialogueTree => [
+    npc => [Mood.angry, `Grrrr, what business you got here?`],
+    player => [Mood.neutral, `I am on an errand.`],
+    npc => [Mood.confused, `So what you want with me?`],
+    options => [
+        KILLER,
+        [
+            player => [Mood.happy, KILLER],
+            npc => [Mood.angry, `I would like to see you try!`],
+            execute(() => npc.exists && turnOn(npc, player)),
+        ],
+        PASSAGE,
+        [
+            player => [Mood.neutral, PASSAGE],
+            npc => [Mood.quiz, `Is that so... You humour me small thing. Answer this riddle and I will help you...`],
+            npc => [
+                Mood.neutral,
+                `I want you to bring me an item: I will give you all the letters of this item, you work out what it is...`,
             ],
-        );
-        if (heard && isDared && npc.exists) {
-            turnOn(npc, player);
-        }
-    },
-};
+            npc => [
+                Mood.neutral,
+                `My first is in days, but not in years,\nMy second is in evil, and also in tears,\nMy third is in all, but not in none,\nMy fourth is in hot, but not in sun.`,
+            ],
+            npc => [
+                Mood.neutral,
+                `My fifth is in heaven, and also in hate,\nMy sixth is in fearing, but not in fate,\nMy seventh is in plush, but not in place.`,
+            ],
+            npc => [Mood.neutral, `My eighth is in nine, but not in eight,\nMy last is in earth, and also in great.`],
+            npc => [
+                Mood.neutral,
+                `My whole is an object, that magic will make,\nIt brings wrack and ruin to all in its wake...\nNow how long I wonder, will this riddle take?`,
+            ],
+        ],
+    ],
+];
 
 export default {
     pluginId: 'rs:before_watchtower',
@@ -134,7 +122,7 @@ export default {
         plainTalk('rs:ogre_chieftain', [npc => [Mood.angry, `Grrr! Go away from me, vermin!`]]),
         plainTalk('rs:ogre_guard:861', [npc => [Mood.angry, `What do you want, small thing? Leave us alone!`]]),
         plainTalk('rs:enclave_guard', [npc => [Mood.bored, `Stop bothering me, minion!`]]),
-        cityGuardsTalk,
+        plainTalk('rs:city_guard', cityGuard),
         tells('rs:gorad', 'Gorad is busy; try again later.'),
         tells('rs:toban', 'He is busy at the moment.'),
         tells('rs:og', `He's busy; try him another time.`),

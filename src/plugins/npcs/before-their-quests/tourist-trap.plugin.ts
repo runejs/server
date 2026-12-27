@@ -6,7 +6,7 @@ import { plainTalk } from '../talk/plain-talk';
 /**
  * Irena by the Shantay Pass, who has lost her daughter, and Al Shabim of the Bedabin, to somebody who has not begun The Tourist Trap: OSRS's transcripts,
  * as the quest was reworked on 30 October 2006 (its Irena page); Lost City 377 has the same of Al Shabim. Whether to look for Ana is the quest's to ask.
- * The slaves' camp is not here yet.
+ * The camp's people are not here, whom nobody gets to before it, but for the captain outside the gate (377's mercenary_captain.rs2).
  *
  * UNVERIFIED (MF-186): that these words came with the rework, and the faces, which are Lost City 377's for the lines it has too. A film
  * after that day would settle both.
@@ -68,6 +68,7 @@ export default {
                 ],
             ],
         ]),
+        plainTalk('rs:mercenary_captain', [npc => [Mood.angry, `Move along now... we've had enough of your sort!`]]),
         plainTalk('rs:al_shabim', [
             npc => [Mood.neutral, `Hello Effendi!`],
             npc => [Mood.neutral, `I am Al Shabim, greetings on behalf of the Bedabin nomads.`],
