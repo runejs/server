@@ -24,6 +24,8 @@ describe('a player standing under a hill giant', () => {
         try {
             scene.placePlayer({ at: UNDER, skills: { hitpoints: 60, defence: 1 }, settings: { autoRetaliateEnabled: false } });
             const giant = await scene.spawnNpc('rs:hill_giant', GIANT);
+            // It strolls diagonally too, before it has seen anybody
+            giant.haltRandomMovement();
             const { time } = await scene.begin();
             for (let tick = 0; tick < 30 && !trail.some(entry => entry.swing); tick++) {
                 const seen = (await time.advance(1)).observations;
