@@ -15,7 +15,10 @@ import { showStage } from '@plugins/objects/staged-object';
 import { fallDamage, onObstacle, pDelay, tick } from '@plugins/skills/agility/obstacles';
 import { THIEVING_NEEDED, TOTEM, finds, hasFound, hasTotem } from './stages';
 
-/** Lord Handelmort's mansion: the lock, the stairs and the chest, quest_totem.rs2. UNVERIFIED (CQ-116). */
+/**
+ * Lord Handelmort's mansion: the lock, the stairs and the chest, quest_totem.rs2. The words are in a later game's transcript too, but for one. UNVERIFIED
+ * (CQ-116): the ticks, movements and sounds, Lost City's alone.
+ */
 export const LOCKED_DOOR = 2705;
 export const STAIRS = 2711;
 export const CHEST = { shut: 2709, open: 2710 } as const;
@@ -100,7 +103,7 @@ export const climbsStairs = ({ player }: ObjectInteractionAction): Promise<void>
         }
         player.sendMessage('As you climb the stairs you hear a click...');
         player.playSound(CLICK);
-        // UNVERIFIED (CQ-116): Lost City has a note that it goes dark here, and not how; so by the game's own fade
+        // "Screen fades in and out." (RuneScape's transcript); Lost City has a note that it goes dark, and not how: by the game's own fade
         void darken(player);
         await pDelay(2);
         if (!activeWorld.playerOnline(player)) {

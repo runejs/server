@@ -252,7 +252,7 @@
                     "stages": [0, 10, 100, "complete"],
                     "says": [
                         [
-                            "npc: Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
+                            "npc: Why, hello there, lad. Me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
                             "MENU Yes, I would like some rope. | No thanks, Ned. I don't need any."
                         ]
                     ]
@@ -261,7 +261,7 @@
                     "stages": [20, 30, 40, 50],
                     "says": [
                         [
-                            "npc: Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
+                            "npc: Why, hello there, lad. Me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
                             "MENU Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks, Ned. I don't need any."
                         ]
                     ]

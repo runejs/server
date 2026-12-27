@@ -7,6 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
+import { BANANA_RUM, SLICED_BANANA_RUM } from '@plugins/quests/tai-bwo-wannai-trio/stages';
 import { CHEST_KEY, KARAMJAN_RUM, Stage, carries, setStage, stageOf } from './stages';
 
 /**
@@ -18,6 +19,12 @@ import { CHEST_KEY, KARAMJAN_RUM, Stage, carries, setStage, stageOf } from './st
 // surprising, tis no easy task..."; the faces have no source. A video of 2006 would settle the words.
 
 type Label = 'options' | 'treasure' | 'arr' | 'trade';
+
+/** With a whole banana in its neck, and with slices of one: Tai Bwo Wannai Trio's. What Frank has against each. */
+const SPOILT: [string, string][] = [
+    [BANANA_RUM, `Arr - this here rum's got a banana stuck in it!`],
+    [SLICED_BANANA_RUM, `Arr - I don't likes banana in me rum!`],
+];
 
 const participants = (player: Player, npc: Npc) => [player, { npc, key: 'frank' }];
 
@@ -51,6 +58,15 @@ const handRum = (player: Player): DialogueTree => [
             frank => [Mood.sad, `I'm not allowed in the Blue Moon Inn. Apparently I'm a drunken trouble maker.`],
         ],
     ],
+];
+
+/** UNVERIFIED (CQ-121): both games' words, so of August 2007; that he is seen to take it and give it back, and those two lines, RuneScape's. */
+const givesBack = (player: Player, complaint: string): DialogueTree => [
+    execute(() => {
+        player.sendMessage('Frank happily takes the rum.');
+        player.sendMessage('Frank hands you back the rum.');
+    }),
+    frank => [Mood.angry, complaint],
 ];
 
 /** Why rum is hard to get off Karamja, and what the player says to it. */
@@ -109,10 +125,11 @@ export const talkToFrank: npcInteractionActionHandler = async ({ player, npc }) 
     const stage = stageOf(player);
     if (stage === Stage.fetchRum) {
         const hasRum = carries(player, KARAMJAN_RUM);
+        const spoilt = SPOILT.find(([rum]) => carries(player, rum));
         await dialogue(participants(player, npc), [
             frank => [Mood.quiz, `Have ye brought some rum for yer ol' mate Frank?`],
-            ...(hasRum
-                ? [player => [Mood.happy, `Yes, I've got some.`], ...handRum(player)]
+            ...(hasRum || spoilt
+                ? [player => [Mood.happy, `Yes, I've got some.`], ...(hasRum ? handRum(player) : givesBack(player, spoilt![1]))]
                 : [
                       player => [Mood.sad, `No, not yet.`],
                       frank => [Mood.neutral, `Not surprising, tis no easy task to get it off Karamja.`],

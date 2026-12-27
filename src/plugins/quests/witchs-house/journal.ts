@@ -7,7 +7,7 @@ import { Stage } from './stages';
  * avoided, whom its author left out as "too hand-holding" and both games have (Transcript:Witch's House/Journal): in Old School's words here,
  * RuneScape has "as I make my way to the shed, where the boy's ball is".
  *
- * UNVERIFIED (CQ-114): every page but the second, for 2006: what both games have was in the game of August 2007. A picture of each would settle it.
+ * The two later games' journals have all but one of its texts, one of them nearly.
  */
 const agreed = done('A small boy has kicked his ball over the fence into the\nnearby garden, and I have agreed to retrieve it for him.');
 const intoTheGarden = journal(

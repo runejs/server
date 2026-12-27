@@ -356,6 +356,11 @@ describe('Ernest the Chicken', () => {
         await useOn('rs:fish_food', fountain);
         expect(await messagesOver(4)).toContain('Nothing interesting happens.');
         expect(server().removeFirstItem('rs:fish_food')).not.toBe(-1);
+        server().giveItem('rs:bucket');
+        await time.advance(1);
+        await useOn('rs:bucket', fountain);
+        expect(await talkThrough(player, time, [], 40)).toContain("I don't think I want to use that water any more.");
+        expect(server().removeFirstItem('rs:bucket')).not.toBe(-1);
         await time.advance(1);
         await player.click(fountain, 'Search');
         said = await talkThrough(player, time, [], 40);

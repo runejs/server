@@ -78,4 +78,17 @@ describe('Vampire Slayer as it was', () => {
         }
         expect([q.held('rs:beer'), q.held('rs:stake')]).toEqual([0, 1]);
     }, 180_000);
+
+    it('6: he gives no other to one whose stake is in the bank', async () => {
+        const bank = q.me().bank;
+        q.me().inventory.clear();
+        bank.add('rs:stake');
+        q.give({ 'rs:beer': 1 });
+        await toHarlow();
+        const said = await q.talksTo(HARLOW);
+        expect(said).toContain("I'd give you a stake but you've already got one stored somewhere.");
+        expect(said).not.toContain('Dr Harlow hands you a stake.');
+        expect([q.held('rs:beer'), q.held('rs:stake'), bank.amount('rs:stake')]).toEqual([0, 0, 1]);
+        bank.clear();
+    }, 180_000);
 });

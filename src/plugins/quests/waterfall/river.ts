@@ -163,7 +163,7 @@ const fallsDown = async (player: Player): Promise<void> => {
     player.teleport(WASHED_UP.copy());
 };
 
-// UNVERIFIED (CQ-106): the fall from the tree has no source but Lost City. A film of one who climbs it would settle it
+// Lost City's fall from the tree; RuneScape's transcript has its lines ("You slip and tumble over the water fall."). UNVERIFIED (CQ-106): the ticks.
 export const climbTree: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You slip and tumble over the water fall.');
     await fallsDown(player);
@@ -194,7 +194,8 @@ export const getInBarrel: objectInteractionActionHandler = async ({ player }) =>
 };
 
 /** Nobody comes in without Glarial's amulet, on or about them. */
-// UNVERIFIED (CQ-106): the door, and the flood behind it, have no source but Lost City. A film of either would settle it
+// Lost City's door, and the flood behind it; RuneScape's transcript has all their lines, and "The corridor flooded" its wiki's talk page of 1 November 2007.
+// UNVERIFIED (CQ-106): the ticks, Lost City's alone.
 export const openLedgeDoor: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('The door begins to open.');
     if (!(await waitsThere(player, 2))) {

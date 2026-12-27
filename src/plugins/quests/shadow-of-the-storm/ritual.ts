@@ -62,7 +62,16 @@ export const callsThemTogether = async (room: Room): Promise<void> => {
     }
     room.takePlaces(FIRST_PLACES);
     await activeWorld.ticks(NAMES_THE_LEADER - 1);
-    if (isStill(room, Stage.firstRitual) && !isChanting.has(room)) {
+    const isWaited = (): boolean => isStill(room, Stage.firstRitual) && !isChanting.has(room);
+    if (isWaited() && !isOn(player, FIRST_OWN_PLACE)) {
+        // UNVERIFIED (CQ-121): both games' words, so of August 2007. In the recordings the player stands there by now: that he says it once, and names
+        // the leader as they come, is ours
+        room.get('denath')?.say(`${player.displayName}, please take your place in the circle!`);
+        while (isWaited() && !isOn(player, FIRST_OWN_PLACE)) {
+            await activeWorld.ticks(1);
+        }
+    }
+    if (isWaited()) {
         room.get('denath')?.say(`${player.displayName} will lead us in the incantation.`);
     }
 };
@@ -287,9 +296,14 @@ export const chant: itemInteractionActionHandler = async ({ player }) => {
     const stage = stageOf(player);
     const isFirst = stage === Stage.firstRitual;
     const ritual = isFirst ? FIRST : SECOND;
-    if (!room || isChanting.has(room) || !(isFirst || stage === Stage.eightAgain) || !isOn(player, ritual.ownPlace)) {
-        // UNVERIFIED (CQ-110 d): no source has what is said to one who chants anywhere else
+    if (!room || isChanting.has(room) || !(isFirst || stage === Stage.eightAgain)) {
+        // UNVERIFIED (CQ-110 d): no source has what is said to one who chants where there is no ritual
         player.sendMessage('Nothing interesting happens.');
+        return;
+    }
+    if (!isOn(player, ritual.ownPlace)) {
+        // UNVERIFIED (CQ-110 d): RuneScape's transcript alone, on a page without a date
+        await dialogue([player], [text => `You should take your place in the circle first.`]);
         return;
     }
     isChanting.add(room);

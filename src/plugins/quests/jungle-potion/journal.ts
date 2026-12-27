@@ -8,7 +8,7 @@ import { HERBS, type HerbName, Stage, carries, foundAt } from './stages';
  * the first, the moss and the purse still to be picked, all given, and the end; the first, the purse and the end from films of the older game, and
  * Old School's of 2024 has the same words.
  *
- * UNVERIFIED (CQ-107): the pages of the other stages, by Lost City alone. Its films (7kvq61b6Vvc and those it names) would settle them.
+ * The pages of the other stages are Lost City's, and their texts in the two later games' journals, so of August 2007 at the latest.
  */
 const ASKED = done("I spoke to Trufitus, he needs to commune with the\ngods, he's asked me to help him by collecting herbs.");
 

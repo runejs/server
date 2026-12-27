@@ -123,8 +123,11 @@ export const sanctifiesOil = async ({ player, item }: ItemOnObjectAction): Promi
     reach(player, Stage.hasSacredOil);
 };
 
-/** UNVERIFIED (CQ-111 d): "20%", where Lost City's film of 2004 has "%20", mended since; no source of 2006 has the box. Told so the first time alone (Lost City), and ever
- * after in a line, whose "serum" is ours: Lost City says the oil there too. */
+/**
+ * "20%" in RuneScape's transcript, word for word, and "at least 20%" in its wiki on 8 September 2007; Lost City's film of 2004 has "%20". Told so the
+ * first time alone (Lost City), and ever after in a line, whose "serum" is ours: Lost City says the oil there too, RuneScape
+ * "the serum" once it is done.
+ */
 export const sanctifiesSerum = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
     const isFit = await mayUseFlame(
         player,

@@ -214,7 +214,8 @@ describe('Nature Spirit', () => {
             await walker.go(3440, 3337);
             expect(said(await entersGrotto(['Ok, thanks.']))).toContain("the mushroom represents 'something from nature'");
             expect([stage(), walker.count('rs:mort_myre_fungi')]).toEqual([Stage.shownFungus, 1]);
-            await walker.useOn('rs:mort_myre_fungi', 3527, 'object', { near: STONE.nature });
+            const glad = await walker.useOn('rs:mort_myre_fungi', 3527, 'object', { near: STONE.nature });
+            expect(said(glad)).toContain('Aha, yes, that seems right well done!');
             expect(heard('The stone seems to absorb the fungus.')).toHaveLength(1);
             await walker.useOn('rs:a_used_spell', 3529, 'object', { near: STONE.spirit });
             expect(heard('The stone seems to absorb the used spell scroll.')).toHaveLength(1);

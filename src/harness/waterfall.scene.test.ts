@@ -98,6 +98,10 @@ describe('Waterfall Quest', () => {
             await walker.go(2522, 3498, 3);
             await walker.talk('Almera', ['How can I help?']);
             expect(await stage()).toBe(1);
+            // From the bank, near the raft
+            await walker.go(RAFT.x, RAFT.y, 2);
+            expect((await walker.talk('Hudon')).join(' ')).toContain('Perhaps the acoustics would be better from that island?');
+            expect(await stage()).toBe(1);
         },
         PLAY,
     );
