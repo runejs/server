@@ -90,7 +90,7 @@ export const poisonsTrough = ({ player, object }: ItemOnObjectAction): void => {
     player.sendQuestVarps(QUEST_ID);
     player.sendMessage('The rats swarm towards the poisoned food...');
     player.sendMessage('...and devour it hungrily.');
-    player.sendMessage('You see them smashing against the gates in panic.');
+    player.sendMessage('You see them smashing against the gates in a panic.');
     player.sendMessage('They seem to be dying.');
 
     const isNear = ({ position: { x, y, level } }: Npc): boolean =>

@@ -138,7 +138,7 @@ describe('Clock Tower', () => {
         async () => {
             await walker.climb('Climb-down', CELLAR_LADDER);
             await walker.go(2611, 9639, 2);
-            expect(said(await walker.reachFor('rs:black_cog'))).toContain('The cog is red hot from flames.');
+            expect(said(await walker.reachFor('rs:black_cog'))).toContain('The cog is red hot from the flames.');
             expect([walker.count('rs:black_cog'), walker.count('rs:bucket_of_water')]).toEqual([0, 1]);
             // Used from some way off, it is walked to first
             await walker.go(2606, 9639, 2);
@@ -244,7 +244,7 @@ describe('Clock Tower', () => {
             const fed = [
                 'The rats swarm towards the poisoned food...',
                 '...and devour it hungrily.',
-                'You see them smashing against the gates in panic.',
+                'You see them smashing against the gates in a panic.',
                 'They seem to be dying.',
             ];
             const [served] = ticksOf(journal, 'line', fed[0]);

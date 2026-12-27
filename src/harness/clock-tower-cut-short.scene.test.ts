@@ -29,7 +29,7 @@ describe('Clock Tower, cut short', () => {
     const GATE = new Position(2595, 9657, 0);
     const GATE_OPEN = new Position(2596, 9657, 0);
     const CAGE_LEVER = new Position(2591, 9661, 0);
-    const HOT = 'The cog is red hot from flames.';
+    const HOT = 'The cog is red hot from the flames.';
     const COOL = 'The ice gloves cool down the cog.';
     const INVENTORY = 3;
     /** How long a cog is gone for, and how long the gate stands open. */

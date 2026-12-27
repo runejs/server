@@ -33,7 +33,7 @@ const refusalFor = (player: Player): string | undefined => {
 /** The black cog lies in the fire: taken with the ice gloves on, or not. */
 const takesFromFire = async (player: Player, worldItem: WorldItem): Promise<void> => {
     if (!player.isItemEquipped(ICE_GLOVES)) {
-        await dialogue([player], [text => `The cog is red hot from flames.\nYou cannot pick it up.`]);
+        await dialogue([player], [text => `The cog is red hot from the flames.\nYou cannot pick it up.`]);
         return;
     }
     update(player, { isCooled: true });

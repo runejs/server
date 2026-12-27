@@ -57,7 +57,7 @@ const looksForCogs: DialogueTree = [
     player => [Mood.neutral, `Hello again.`],
     kojo => [
         Mood.neutral,
-        `Oh hello, are you having trouble? The cogs are in the four rooms below us. Place one cog on a pole on each of the four tower levels.`,
+        `Oh hello, are you having trouble? The cogs are in four rooms below us. Place one cog on a pole on each of the four tower levels.`,
     ],
     player => [Mood.neutral, `Right, gotcha. I'll do that then.`],
 ];
