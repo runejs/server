@@ -1,5 +1,7 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { dialogue } from '@engine/world/actor/dialogue';
+import { darken, lighten } from '@engine/interface/fade';
+import { activeWorld } from '@engine/world';
+import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { Sound, onObstacle, tick } from '@plugins/skills/agility/obstacles';
@@ -49,9 +51,29 @@ const ISLANDS = [
 ];
 const HIDEOUT = new Position(2606, 9692, 0);
 
+const DRAIN = 'rs:sound/drain';
+const RIDES_IN_TICKS = 3;
+/**
+ * The line with nothing to click, the drain and the dark in one tick, the player put there three on, and a tick later the light and the line
+ * again to click away: OSRS recording 1694, twice (t6569 to t6573, t6876 to t6880), where Lost City 377 rides at once and unheard.
+ * UNVERIFIED (CQ-118): that it was so in 2006, for that raft goes for Secrets of the North, and that the islands and the way back go as the way
+ * to the hideout, the only one recorded. A film of 2006 or 2007 of a ride would settle both.
+ */
 const washesUp = async (player: Player, at: Position, says: string): Promise<void> => {
-    player.teleport(at.copy());
-    await dialogue([player], [text => says]);
+    const line: DialogueTree = [text => says];
+    await onObstacle(player, async () => {
+        await dialogue([player], line, { held: true });
+        player.playSound(DRAIN, 1, 30);
+        void darken(player);
+        await activeWorld.ticks(RIDES_IN_TICKS);
+        player.teleport(at.copy());
+        await tick();
+    });
+    if (!activeWorld.playerOnline(player)) {
+        return;
+    }
+    void lighten(player);
+    await dialogue([player], line);
 };
 
 export const boardsRaft = async ({ player, position }: ObjectInteractionAction): Promise<void> => {
