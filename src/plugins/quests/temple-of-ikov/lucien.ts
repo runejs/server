@@ -6,7 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { schedule } from '@engine/world/task';
-import { endFightsWith } from '@plugins/combat/core/call-off';
+import { callOffFight, endFightsWith } from '@plugins/combat/core/call-off';
 import { combatStateOf, topDamageDealer } from '@plugins/combat/core/combat-state';
 import { die } from '@plugins/combat/core/death';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
@@ -210,13 +210,15 @@ export const isBeaten = async ({ npc, killer, spare }: NpcDefeatAction): Promise
         return;
     }
     speaksHisLast.add(npc);
+    // His own fight as well: his next blow would shut the box he speaks in
     endFightsWith(npc);
+    callOffFight(npc, hero);
     const ends = evenIfTheyLeave(hero, () => {
         completes(hero, 'forArmadyl');
         speaksHisLast.delete(npc);
         void die(npc, hero, { atOnce: true });
     });
-    // A blow of his that is still on its way would shut the box
+    // One struck in this very tick lands in the next
     await schedule(1);
     if (hero.inWorld) {
         await dialogue(
