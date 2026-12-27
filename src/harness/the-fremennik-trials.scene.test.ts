@@ -6,7 +6,7 @@ import { Position } from '@engine/world/position';
 import { combatStateOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { comesFor } from '@plugins/quests/own-foe';
-import { DRAUGEN } from '@plugins/quests/the-fremennik-trials/hunt';
+import { DRAUGEN, locates } from '@plugins/quests/the-fremennik-trials/hunt';
 import {
     QUEST_ID,
     TradeStep,
@@ -348,6 +348,9 @@ describe('The Fremennik Trials', () => {
                     .map(({ detail }) => detail)
                     .at(-1) as string;
             };
+            // Two clicks read in one go send one butterfly out
+            await Promise.all([1, 2].map(() => locates({ player: self() } as Parameters<typeof locates>[0])));
+            expect(activeWorld.findNpcsByKey('rs:butterfly:1280')).toHaveLength(1);
             expect(await says()).toMatch(/^The talisman guides you (north|south|east|west|(north|south)-(east|west))\.$/);
             const butterfly = activeWorld.findNpcsByKey('rs:butterfly:1280')[0];
             // It flutters on meanwhile
@@ -706,6 +709,19 @@ describe('The Fremennik Trials', () => {
             expect([walker.count('rs:coins'), walker.count('rs:golden_fleece')]).toEqual([1, 0]);
             self().inventory.clear();
             await walker.take('rs:golden_fleece', 5);
+
+            // So does Manni's beer; and the drunk hears their name as everybody sees it
+            while (self().inventory.hasSpace()) {
+                give('rs:wool');
+            }
+            await put(2659, 3674);
+            expect(await hears(walker.talk('Manni the Reveller'))).toContain('There ya go!');
+            expect(walker.count('rs:beer')).toBe(0);
+            self().inventory.clear();
+            await walker.take('rs:beer', 5);
+            expect(await hears(walker.talk('Eldgrim'))).toContain(`${self().displayName}?`);
+            expect(self().displayName).not.toBe(self().username);
+            self().inventory.clear();
 
             self().giveItem({ itemId: gameId('rs:coins'), amount: 500 });
             await put(2625, 3674);
