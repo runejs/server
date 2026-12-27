@@ -1,8 +1,11 @@
 // First of all: the engine's files need each other, and load in one order only
 import '@engine/world';
 import { gameId } from '@engine/config/item-keys';
+import type { DropTable } from '@engine/config/npc-config';
 import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
+import { rollDrops } from '@plugins/combat/npc-death.plugin';
+import monsters from '../../../../data/config/npcs/imported/0-499.json';
 import { SIGNS, givesRewards } from './dome';
 import { OBSERVATORY_JOURNAL } from './journal';
 import { type ObservatoryState, QUEST_ID, Stage, goesFrom, observatoryVarps, stageOf } from './stages';
@@ -74,6 +77,26 @@ describe('Observatory Quest', () => {
     it('has twelve signs, each a picture of its own, and the frame (3056) none of them', () => {
         expect(SIGNS.map(({ name }) => name).sort()).toEqual(Object.keys(GIFTS).sort());
         expect(SIGNS.map(({ model }) => model).sort()).toEqual([3049, 3050, 3051, 3052, 3053, 3054, 3055, 3057, 3058, 3059, 3060, 3061]);
+    });
+
+    it('has the chaos druids drop the unholy mould for who has done it, and for anybody else a gem in its place', () => {
+        const table = monsters['rs:chaos_druid'].drop_table as DropTable[];
+        const gems = () => ({ 'rs:gem_drop_table': { drops: [{ itemKey: 'a gem', frequency: 'always' }] } }) as never;
+        const at = table.findIndex(({ itemKey }) => itemKey === 'rs:unholy_mould');
+        const share = ({ frequency }: DropTable): number => Number(frequency.split('/')[0]);
+        const before = table.slice(0, at).reduce((all, drop) => all + (drop.group ? share(drop) : 0), 0);
+        const lands = (progress: QuestKey, share: number) =>
+            rollDrops(table, playerWith(progress).player, () => (before + share + 0.5) / 128, gems).map(({ itemKey }) => itemKey);
+        expect([0, 1, 2].map(share => lands('complete', share))).toEqual([
+            ['rs:bones', 'rs:unholy_mould'],
+            ['rs:bones', 'a gem'],
+            ['rs:bones'],
+        ]);
+        expect([0, 1, 2].map(share => lands(Stage.notStarted, share))).toEqual([
+            ['rs:bones', 'a gem'],
+            ['rs:bones', 'a gem'],
+            ['rs:bones'],
+        ]);
     });
 
     it('strikes through in the journal what he has, and what is in the pack for him', () => {

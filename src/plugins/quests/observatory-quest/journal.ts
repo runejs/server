@@ -29,9 +29,11 @@ const asksFor =
     (nth: number) =>
     (player: Player): string => {
         const { item, amount, line } = PARTS[nth];
+        // Of the mould both games write it without the two commas: Lost City's own note
+        const comma = nth === PARTS.length - 1 ? '' : ',';
         return journal(
             done(BEGINS),
-            `Seems the observatory telescope needs repairing, due to\nthe nearby goblins. The ${red('professor')} wants me to help by\ngetting the following, with the help of his ${red('assistant:')}`,
+            `Seems the observatory telescope needs repairing${comma} due to\nthe nearby goblins. The ${red('professor')} wants me to help by\ngetting the following${comma} with the help of his ${red('assistant:')}`,
             '',
             ...PARTS.slice(0, nth).map(part => done(part.line)),
             player.inventory.amount(gameId(item)) < amount ? red(line) : done(line),

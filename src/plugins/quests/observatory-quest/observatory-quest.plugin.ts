@@ -29,13 +29,21 @@ import { PROFESSOR, talkToProfessor } from './professor';
 import { GLASS, KEEP_KEY, MOULD, QUEST_ID, observatoryVarps } from './stages';
 
 const refs = (ids: number | number[]) => [ids].flat().map(id => `rs:object/${id}` as const);
-const click = (ids: number | number[], options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
+const click = (
+    ids: number | number[],
+    options: string,
+    handler: objectInteractionActionHandler,
+    more: Pick<ObjectInteractionActionHook, 'scriptArriveDelay'> = {},
+): ObjectInteractionActionHook => ({
     type: 'object_interaction',
     objectIds: refs(ids),
     options,
     walkTo: true,
     handler,
+    ...more,
 });
+/** Lost City's p_arrivedelay, at the ladders and at the lids of the chests alone. */
+const ARRIVES = { scriptArriveDelay: true } as const;
 const KINDS = Object.values(Chest);
 /** What stands in the dome. */
 const TELESCOPE_MODEL = 1174;
@@ -73,18 +81,20 @@ export default {
         ...classicTalkHooks(SPIRIT, QUEST_ID, talkToSpirit),
         ...classicTalkHooks(GHOST, QUEST_ID, talkToGhost),
         ...classicTalkHooks(GUARD, QUEST_ID, talkToGuard),
-        click(Ladder.toCavern, 'climb-down', climbsToCavern),
-        click([Ladder.toReception, Ladder.toDome], 'climb-up', climbs),
-        click(Ladder.fromDome, 'climb-down', climbs),
+        click(Ladder.toCavern, 'climb-down', climbsToCavern, ARRIVES),
+        click([Ladder.toReception, Ladder.toDome], 'climb-up', climbs, ARRIVES),
+        click(Ladder.fromDome, 'climb-down', climbs, ARRIVES),
         click(
             KINDS.map(({ shut }) => shut),
             'open',
             opensChest,
+            ARRIVES,
         ),
         click(
             KINDS.map(({ open }) => open),
             'close',
             shutsChest,
+            ARRIVES,
         ),
         click(Chest.spider.open, 'search', findsSpider),
         click(Chest.antipoison.open, 'search', findsAntipoison),
