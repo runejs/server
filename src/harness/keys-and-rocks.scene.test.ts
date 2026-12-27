@@ -98,8 +98,11 @@ describe('keys and rocks', () => {
         expect(sent.sounds.map(({ id }) => id)).toContain(soundId('rs:sound/locked'));
 
         chat.length = 0;
+        sent.sounds.length = 0;
         await useOn('rs:crystal_key', chest.ref);
         await ticks(6);
+        // The key in the lock, and no lid
+        expect(sent.sounds.map(({ id }) => id)).toEqual([soundId('rs:sound/locked')]);
         expect(said()).toEqual(['You unlock the chest with your key.', 'You find some treasure in the chest!']);
         expect(chat[1].tick - chat[0].tick).toBe(1);
         expect(sent.locs.filter(({ kind, x, y }) => kind === 'set' && x === chest.at.x && y === chest.at.y).map(({ id }) => id)).toEqual([

@@ -31,6 +31,8 @@ const LOCKED = 'rs:sound/locked';
 const GRATE = 'rs:sound/grate_open';
 /** A piece of wall that turns. */
 const WALL_TURNS = 'rs:sound/coffin_open';
+/** The odd looking wall's under Edgeville, as recorded (OSRS 321 t172); Lost City 377 has the other. */
+const WALL_SCRAPES = 'rs:sound/scrape';
 const KNOCK = 'rs:sound/knock_knock';
 const NICE_DOOR = 'rs:sound/nicedoor_open';
 
@@ -265,7 +267,7 @@ export default {
             options: 'push',
             walkTo: true,
             handler: ({ player, object }: ObjectInteractionAction) =>
-                walkThroughDoubleDoor(player, object, ODD_WALL, onDoorAxis(player, object), WALL_TURNS),
+                walkThroughDoubleDoor(player, object, ODD_WALL, onDoorAxis(player, object), WALL_SCRAPES),
         },
     ],
 } satisfies ContentPlugin;
