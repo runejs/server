@@ -1,3 +1,4 @@
+import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import * as rng from '@engine/util/rng';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
@@ -307,6 +308,30 @@ describe("the Warriors' Guild's first floor", () => {
         expect([hurt >= 1 && hurt <= 4, q.me().getEquippedItem('head')]).toEqual([true, null]);
         expect(KEGS.map(([, varbit]) => getVarbitMorphIndex(varbit, q.me().metadata.configs))).toEqual([0, 0, 0, 0, 0]);
     }, 600_000);
+
+    it('puts no keg in the place of a helm that is put on while it is lifted', async () => {
+        const HELM = 'rs:iron_med_helm';
+        await q.goTo(STORE_ROOM);
+        if (q.held(HELM) === 0) {
+            q.give({ [HELM]: 1 });
+        }
+        q.me().setRunEnergy(FULL_RUN_ENERGY);
+        const picks = jest.spyOn(q.me(), 'sendMessage');
+        const lifts = () => picks.mock.calls.some(([line]) => String(line).startsWith('You pick up the keg'));
+        await player.openTab(3);
+        const helm = `item:${q.me().inventory.findIndex(gameId(HELM))}`;
+        await q.clicks(KEGS[0][0], KEGS[0][2], 'Pick-up');
+        await q.until(lifts, 20);
+        expect([lifts(), kegsOf(q.me())]).toEqual([true, 0]);
+        // At once: the keg is on their head two ticks later
+        await player.click(helm, 'Wear');
+        await time.advance(5);
+        expect([kegsOf(q.me()), q.me().isItemEquipped(gameId(HELM))]).toEqual([0, true]);
+        expect(getVarbitMorphIndex(KEGS[0][1], q.me().metadata.configs)).toBe(0);
+        picks.mockRestore();
+        q.me().equipment.set(equipmentIndex('head'), null);
+        q.me().equipmentChanged();
+    }, 180_000);
 
     it('takes the kegs off whoever leaves the room', async () => {
         await q.goTo(STORE_ROOM);

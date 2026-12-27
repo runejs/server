@@ -1,6 +1,8 @@
+import { widgets } from '@engine/config/config-handler';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { getItemOption } from '@engine/world/items/item';
+import type { ItemContainer } from '@engine/world/items/item-container';
 
 const option1 = buffer => {
     const itemId = buffer.get('short', 'u');
@@ -82,6 +84,34 @@ const inventoryOption3 = buffer => {
     return { widgetId, containerId, itemId, slot };
 };
 
+/** An item clicked on: the client's word for where, and for which. */
+interface ItemClick {
+    widgetId: number;
+    containerId: number;
+    itemId: number;
+    slot: number;
+}
+
+/** What is in the player's own two windows, slot for slot. */
+const ownIn = ({ inventory, equipment }: Player, { widgetId, containerId }: ItemClick): ItemContainer | undefined => {
+    const is = (window: { widgetId: number; containerId: number }): boolean =>
+        window.widgetId === widgetId && window.containerId === containerId;
+    if (is(widgets.inventory)) {
+        return inventory;
+    }
+    return is(widgets.equipment) || is(widgets.equipmentStats) ? equipment : undefined;
+};
+
+/**
+ * Whether a click on something carried or worn names what is in that slot. The client shows a thing until it is told that it has gone, a tick later, so a
+ * second click of the same tick names what the first has used up; and whoever makes a client of their own may name anything. Dropped without a word, as in
+ * Lost City 377's engine (OpHeldHandler.ts, `hasAt`). What lies in another window is asked for by whoever answers there.
+ */
+export const isInItsSlot = (player: Player, click: ItemClick): boolean => {
+    const own = ownIn(player, click);
+    return !own || own.items[click.slot]?.itemId === click.itemId;
+};
+
 const itemInteractionPacket = (player: Player, packet: PacketData) => {
     const { packetId } = packet;
     const packets = {
@@ -97,7 +127,11 @@ const itemInteractionPacket = (player: Player, packet: PacketData) => {
     };
 
     const packetDetails = packets[packetId];
-    const { widgetId, containerId, itemId, slot } = packetDetails.packetDef(packet.buffer);
+    const click: ItemClick = packetDetails.packetDef(packet.buffer);
+    if (!isInItsSlot(player, click)) {
+        return;
+    }
+    const { widgetId, containerId, itemId, slot } = click;
 
     const option = getItemOption(itemId, packetDetails.optionNumber, { widgetId, containerId });
 

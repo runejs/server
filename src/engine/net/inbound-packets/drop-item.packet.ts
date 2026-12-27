@@ -1,6 +1,7 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { getItemOption } from '@engine/world/items/item';
+import { isInItsSlot } from './item-interaction.packet';
 
 /** An inventory item's last option, and what it is called when the item names none of its own. */
 const LAST_OPTION = 5;
@@ -13,6 +14,9 @@ const dropItemPacket = (player: Player, packet: PacketData) => {
     const containerId = buffer.get('short', 'u', 'le');
     const slot = buffer.get('short', 'u');
     const itemId = buffer.get('short', 'u', 'le');
+    if (!isInItsSlot(player, { widgetId, containerId, itemId, slot })) {
+        return;
+    }
 
     const own = getItemOption(itemId, LAST_OPTION, { widgetId, containerId });
     const option = own === UNNAMED ? 'drop' : own;
