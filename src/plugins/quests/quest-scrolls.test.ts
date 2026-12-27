@@ -10,6 +10,8 @@ import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/a
  * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
  */
 const SCROLLS: { [questId: string]: string[] } = {
+    // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
+    'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 coins'],
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
     'rs:demon_slayer': ['You have completed the Demon Slayer Quest!', '3 Quest Points', 'Silverlight'],
     'rs:dorics_quest': ["You have completed Doric's Quest!", '1 Quest Point', '1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
@@ -140,6 +142,7 @@ const SCROLLS: { [questId: string]: string[] } = {
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
     'rs:demon_slayer': 260,
     'rs:dorics_quest': 260,
@@ -193,6 +196,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
         'rs:black_knights_fortress',
+        // UNVERIFIED (MF-193): nobody has heard it
+        'rs:clock_tower',
         'rs:cooks_assistant',
         'rs:demon_slayer',
         'rs:dorics_quest',

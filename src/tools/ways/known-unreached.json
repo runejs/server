@@ -104,9 +104,6 @@
         "59_47 Mos Le'Harmless's east": ["object 9034","object 9036"],
         "59_147 Mos Le'Harmless's caves": ["rs:cave_horror:4354","rs:cave_horror:4355","rs:cave_horror:4356"]
     },
-    "quest: Clock Tower": {
-        "40_150 the thieves' cave, and the Clock Tower's cellars": ["rs:dungeon_rat:224"]
-    },
     "quest: Creature of Fenkenstrain": {
         "54_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"],
         "55_155 the experiments' cave": ["rs:experiment","rs:experiment:1677","rs:experiment:1678"]
@@ -152,7 +149,6 @@
     },
     "quest: Icthlarin's Little Helper": {
         "50_145 under Sophanem": ["object 6552","rs:mummy:1961","rs:mummy:1962","rs:mummy:1963","rs:mummy:1964"],
-        "51_43 Sophanem": ["object 2644","rs:linen_worker","rs:locust","rs:plague_frog"],
         "51_143 under Sophanem": ["rs:mummy:2015","rs:mummy:2016","rs:mummy:2017","rs:mummy:2018","rs:mummy:2019","rs:unnamed_2003","rs:unnamed_2004"]
     },
     "quest: In Search of the Myreque": {
