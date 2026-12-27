@@ -36958,7 +36958,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 369,
-                "defend": 657,
+                "defend": 371,
                 "death": 370
             }
         },
@@ -36969,7 +36969,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 12; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is the unicorn's (OSRS 1875, 70, Leagues alone); Lost City 377 and 289 have horse_hit. A film with the game's sound, of somebody fighting one, would settle it"
     },
     "rs:black_unicorn_foal": {
         "cache": {
@@ -37018,7 +37019,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 369,
-                "defend": 657,
+                "defend": 371,
                 "death": 370
             }
         },
@@ -37029,7 +37030,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Black unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Black unicorn Foal\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is the unicorn's (OSRS 1875, 70, Leagues alone); Lost City 377 and 289 have horse_hit. A film with the game's sound, of somebody fighting one, would settle it"
     },
     "rs:wolf:1330": {
         "cache": {
