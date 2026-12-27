@@ -16,7 +16,7 @@ const heard = journal(
 const fortified = journal(heard, '', done('I brought Montai logs to help fortify their defences.'));
 const ready = journal(
     fortified,
-    done('Now their defences were secure, they were ready to use the\nGnome Ballista to break through the enemy defences.'),
+    done('Now their defences were secure, they were ready to use\nthe Gnome Ballista to break through the enemy defences.'),
 );
 const fired = journal(
     ready,

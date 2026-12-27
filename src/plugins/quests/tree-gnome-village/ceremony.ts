@@ -3,7 +3,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { CameraSpeed } from '@engine/world/actor/player/camera';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { nearestTo } from '@plugins/quests/the-grand-tree/people';
+import { goesTo, nearestTo } from '@plugins/quests/the-grand-tree/people';
 import { onObstacle, tick } from '@plugins/skills/agility/obstacles';
 import { walkUpTo } from '@plugins/skills/agility/shortcut-moves';
 import { LOCAL_GNOME } from './stages';
@@ -19,6 +19,8 @@ import { LOCAL_GNOME } from './stages';
 const PLAYER_STANDS = new Position(2542, 3170, 0);
 const KING_STANDS = new Position(2542, 3169, 0);
 const EASTWARD = 8;
+/** South-east, as he stands in the picture, his three orbs turned with him (rune-js-cutscenes); the script has him look east. */
+const KING_LOOKS_AT = new Position(KING_STANDS.x + EASTWARD, KING_STANDS.y - EASTWARD, 0);
 const CHANTS = [
     { says: 'Su tana.', by: [new Position(2541, 3171, 0), new Position(2542, 3172, 0)] },
     { says: 'En tania.', by: [new Position(2541, 3168, 0), new Position(2542, 3167, 0)] },
@@ -39,7 +41,7 @@ const CAMERA = { x: 2534, y: 3170, height: 1140 };
 const LOOKS_AT = { x: 2545, y: 3170, height: 0 };
 const SWINGS: CameraSpeed = { base: 5, scale: 10 };
 
-const faces = (actor: Npc | Player, { x, y, level }: Position): void => actor.face(new Position(x + EASTWARD, y, level));
+const looksEast = (actor: Npc | Player, { x, y, level }: Position): void => actor.face(new Position(x + EASTWARD, y, level));
 
 const treeMoves = (player: Player, movement: number): void => {
     const { object } = activeWorld.findObjectAtLocation(player, TREE.id, TREE.at);
@@ -52,9 +54,11 @@ const chants = async (player: Player): Promise<void> => {
     for (let time = 0; time < TIMES; time++) {
         for (const { says, by } of CHANTS) {
             for (const gnome of by.map(at => nearestTo(at, player, LOCAL_GNOME, 0))) {
-                gnome?.face(new Position(gnome.position.x + EASTWARD, gnome.position.y, gnome.position.level));
-                gnome?.say(says);
-                gnome?.playAnimation(CHANTING);
+                if (gnome) {
+                    looksEast(gnome, gnome.position);
+                    gnome.say(says);
+                    gnome.playAnimation(CHANTING);
+                }
             }
             await activeWorld.ticks(CHANTS_FOR);
         }
@@ -77,12 +81,10 @@ export const holdsCeremony = async (player: Player, king: Npc): Promise<boolean>
         try {
             camera.moveTo(CAMERA, SWINGS);
             camera.lookAt(LOOKS_AT, SWINGS);
-            king.haltRandomMovement();
-            king.face(null);
-            king.pathfinding.walkTo(KING_STANDS, {});
-            const theyStand = walkUpTo(player, PLAYER_STANDS).then(() => faces(player, PLAYER_STANDS));
+            void goesTo(king, KING_STANDS).then(() => king.face(KING_LOOKS_AT.copy()));
+            const theyStand = walkUpTo(player, PLAYER_STANDS).then(() => looksEast(player, PLAYER_STANDS));
             await Promise.all([chants(player), theyStand]);
-            faces(king, KING_STANDS);
+            king.face(KING_LOOKS_AT.copy());
             king.playAnimation({ id: RAISES_ORBS, delay: ORBS_AFTER });
             king.playGraphics({ id: ORBS_RISE, height: ORBS_HIGH, delay: ORBS_AFTER });
             await activeWorld.ticks(TICKS_TO_TREE);

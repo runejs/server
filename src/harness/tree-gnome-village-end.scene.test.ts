@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { Position } from '@engine/world/position';
 import {
     AMULET,
     BOLREN,
@@ -126,9 +127,15 @@ describe('Tree Gnome Village, from the first orb to the end', () => {
                     return say(words);
                 };
             }
+            let kingLooksAt = '';
+            const looks = king.face.bind(king);
+            king.face = (at, ...how) => {
+                kingLooksAt = at instanceof Position ? `${at.x - king.position.x},${at.y - king.position.y}` : '';
+                looks(at, ...how);
+            };
             const raises = king.playGraphics.bind(king);
             king.playGraphics = graphics => {
-                note(`orbs ${typeof graphics === 'number' ? graphics : graphics.id}`);
+                note(`orbs ${typeof graphics === 'number' ? graphics : graphics.id} to ${kingLooksAt}`);
                 raises(graphics);
             };
             const moves = outgoingPackets.animateLocationObject.bind(outgoingPackets);
@@ -152,7 +159,7 @@ describe('Tree Gnome Village, from the first orb to the end', () => {
                 ...both(2, 'En tania.', SOUTHERN),
                 ...both(4, 'Su tana.', NORTHERN),
                 ...both(6, 'En tania.', SOUTHERN),
-                [8, 'orbs 79'],
+                [8, 'orbs 79 to 8,-8'],
                 [11, 'tree 333'],
                 [15, 'tree 332'],
             ]);
