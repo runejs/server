@@ -209,6 +209,10 @@ describe('The Grand Tree, cut short', () => {
             await hero.clicks('Search', isObject(2435));
             await readsUntil("You don't have enough space to hold the journal.");
             expect([stage(), held(GLOUGHS_JOURNAL)]).toEqual([Stage.heardPrisoner, 0]);
+            // A tick after the hands, and there to be opened again
+            await hero.clicks('Close', isObject(2435));
+            await time.advance(4);
+            await hero.clicks('Open', isObject(2434));
 
             set(Stage.heardOfKey);
             await talksTo('Anita', WITH_ANITA, "You can't carry anymore.");
