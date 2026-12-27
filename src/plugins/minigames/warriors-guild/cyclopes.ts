@@ -94,7 +94,7 @@ const atTheDoor = (player: Player, best: number): DialogueTree => {
         ];
     }
     return [
-        kamfreena => [Mood.neutral, `Well, since you haven't shown me a defender to prove your prowess as a warrior,`],
+        kamfreena => [Mood.happy, `Well, since you haven't shown me a defender to prove your prowess as a warrior,`],
         kamfreena => [
             Mood.happy,
             `I'll release some cyclopes which might drop bronze defenders for you to start off with, unless you show me another. Have fun in there.`,

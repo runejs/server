@@ -182,7 +182,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
         [player, { npc, key: 'thessalia' }],
         [
-            thessalia => [Mood.quiz, `Do you want to buy any fine clothes?`],
+            thessalia => [Mood.happy, `Do you want to buy any fine clothes?`],
             options => [
                 `What have you got?`,
                 [

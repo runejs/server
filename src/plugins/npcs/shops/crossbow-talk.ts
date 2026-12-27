@@ -21,7 +21,7 @@ export const crossbowQuestions = (afterAmmo: DialogueTree): DialogueTree => [
             ],
             player => [Mood.happy, `Wood fletched into stock... check.`],
             keeper => [
-                Mood.neutral,
+                Mood.happy,
                 `Then get yourself some metal and a hammer and smith yourself some limbs for the bow, mind that you use the right metals and woods though as some wood is too light to use with some metal and vice versa.`,
             ],
             player => [Mood.quiz, `Which goes with which?`],

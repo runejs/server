@@ -27,7 +27,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         options => [
             `I'm not paying that!`,
             [
-                player => [Mood.angry, `I'm not paying that.`],
+                player => [Mood.neutral, `I'm not paying that.`],
                 master => [Mood.neutral, `No skin off my teeth, but if you change your mind, the price will still be the same.`],
             ],
             `Sure, not many people own one.`,
