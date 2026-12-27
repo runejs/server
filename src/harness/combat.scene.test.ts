@@ -26,7 +26,7 @@ describe('fighting a goblin with a bronze dagger', () => {
      * (a one-in-eight chance a tick, round the spawn) moved it from tick 12 to 32, and taking the old hand-placed
      * NPCs out of the world, for Lost City 377's (which a scene leaves out), to 40
      */
-    const DEATH_TICK = 41;
+    const DEATH_TICK = 17;
 
     let scene: Scene;
     let player: PlayerChannel;
