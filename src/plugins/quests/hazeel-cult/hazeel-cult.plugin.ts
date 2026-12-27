@@ -49,7 +49,7 @@ export default {
                     title: 'You have completed the Hazeel Cult Quest!',
                     rewardText: ['2000 Coins', '1500 Thieving XP'],
                     itemId: gameId(COINS),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {

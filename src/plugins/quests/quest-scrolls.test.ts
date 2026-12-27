@@ -126,7 +126,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:fight_arena': 260,
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
-    'rs:hazeel_cult': 250,
+    'rs:hazeel_cult': 260,
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
