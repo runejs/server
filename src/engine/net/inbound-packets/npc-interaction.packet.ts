@@ -1,8 +1,10 @@
+import { findNpc } from '@engine/config/config-handler';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { World } from '@engine/world/world';
 import { logger } from '@runejs/common';
+import { dropClick, isForAnotherForm, offers } from './other-forms';
 import { isOutOfSight } from './out-of-sight';
 
 const npcInteractionPacket = (player: Player, packet: PacketData) => {
@@ -43,9 +45,14 @@ const npcInteractionPacket = (player: Player, packet: PacketData) => {
     };
 
     const morphedNpc = player.getMorphedNpcDetails(npc);
+    const isShownNobody = !!npc.childrenIds && !morphedNpc;
     const options = morphedNpc?.options || npc.options;
 
     const actionIdx = actions[packetId];
+    if ((isShownNobody || !offers(options, actionIdx)) && isForAnotherForm(npc.childrenIds, actionIdx, id => findNpc(id)?.options)) {
+        dropClick(`npc ${npc.id}`, actionIdx);
+        return;
+    }
     let optionName = `action-${actionIdx + 1}`;
     if (options && options.length >= actionIdx) {
         if (!options[actionIdx] || options[actionIdx].toLowerCase() === 'hidden') {
