@@ -109,7 +109,6 @@ export const startHunting = (npc: Npc, radius: number): void => {
                 continue;
             }
             const target = targets[Math.floor(random() * targets.length)];
-            npc.haltRandomMovement();
             startCombat(npc, target, strategy);
         }
     };

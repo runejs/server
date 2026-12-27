@@ -4275,7 +4275,6 @@
             }
         },
         "respawn_time": 50,
-        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         }
@@ -4340,8 +4339,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Angry giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Angry giant rat bone",
-        "respawn_time": 50,
-        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
+        "respawn_time": 50
     },
     "rs:angry_goblin:3663": {
         "cache": {
@@ -4394,7 +4392,6 @@
             }
         },
         "respawn_time": 50,
-        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         }
@@ -4452,8 +4449,7 @@
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         },
-        "respawn_time": 50,
-        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
+        "respawn_time": 50
     },
     "rs:fear_reaper:3665": {
         "cache": {
@@ -4508,8 +4504,7 @@
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         },
-        "respawn_time": 50,
-        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
+        "respawn_time": 50
     },
     "rs:confusion_beast:3666": {
         "cache": {
@@ -4548,7 +4543,7 @@
             "ranged": 0
         },
         "animations": {
-            "attack": 3816,
+            "attack": 3818,
             "defend": 3820,
             "death": 3821
         },
@@ -5816,7 +5811,7 @@
                 "death": 810
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:splatter:3728": {
         "cache": {
@@ -5866,7 +5861,7 @@
                 "death": 810
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:splatter:3729": {
         "cache": {
@@ -5916,7 +5911,7 @@
                 "death": 810
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:splatter:3730": {
         "cache": {
@@ -5966,7 +5961,7 @@
                 "death": 810
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:splatter:3731": {
         "cache": {
@@ -6016,7 +6011,7 @@
                 "death": 810
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:shifter": {
         "cache": {
@@ -6066,7 +6061,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:shifter:3733": {
         "cache": {
@@ -6115,7 +6110,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:shifter:3734": {
         "cache": {
@@ -6166,7 +6161,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:shifter:3735": {
         "cache": {
@@ -6216,7 +6211,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:shifter:3736": {
         "cache": {
@@ -6267,7 +6262,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:shifter:3737": {
         "cache": {
@@ -6317,7 +6312,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:shifter:3738": {
         "cache": {
@@ -6368,7 +6363,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its attack and strength. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its attack and strength. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:shifter:3739": {
         "cache": {
@@ -6418,7 +6413,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its attack and strength. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its attack and strength. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:shifter:3740": {
         "cache": {
@@ -6469,7 +6464,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its attack and strength. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its attack and strength. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:shifter:3741": {
         "cache": {
@@ -6519,7 +6514,7 @@
                 "death": 767
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its attack and strength. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its attack and strength. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:ravager": {
         "cache": {
@@ -6568,7 +6563,7 @@
                 "death": 715
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:ravager:3743": {
         "cache": {
@@ -6618,7 +6613,7 @@
                 "death": 715
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:ravager:3744": {
         "cache": {
@@ -6668,7 +6663,7 @@
                 "death": 715
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:ravager:3745": {
         "cache": {
@@ -6718,7 +6713,7 @@
                 "death": 715
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:ravager:3746": {
         "cache": {
@@ -6768,7 +6763,7 @@
                 "death": 715
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:spinner": {
         "cache": {
@@ -6817,7 +6812,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:spinner:3748": {
         "cache": {
@@ -6867,7 +6862,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:spinner:3749": {
         "cache": {
@@ -6917,7 +6912,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:spinner:3750": {
         "cache": {
@@ -6967,7 +6962,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are those of Old School's own cache, where the five have 33, 53, 73, 93 and 113 hitpoints, and 93 gives it its level of 2006, 92. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are those of Old School's own cache, where the five have 33, 53, 73, 93 and 113 hitpoints, and 93 gives it its level of 2006, 92. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:spinner:3751": {
         "cache": {
@@ -7017,7 +7012,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are those of Old School's own cache, where the five have 33, 53, 73, 93 and 113 hitpoints, though its magic breaks off at 37. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are those of Old School's own cache, where the five have 33, 53, 73, 93 and 113 hitpoints, though its magic breaks off at 37. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:torcher": {
         "cache": {
@@ -7098,7 +7093,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:torcher:3753": {
         "cache": {
@@ -7175,7 +7170,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:torcher:3754": {
         "cache": {
@@ -7256,7 +7251,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:torcher:3755": {
         "cache": {
@@ -7333,7 +7328,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:torcher:3756": {
         "cache": {
@@ -7414,7 +7409,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:torcher:3757": {
         "cache": {
@@ -7491,7 +7486,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:torcher:3758": {
         "cache": {
@@ -7572,7 +7567,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:torcher:3759": {
         "cache": {
@@ -7649,7 +7644,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:torcher:3760": {
         "cache": {
@@ -7729,7 +7724,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:torcher:3761": {
         "cache": {
@@ -7805,7 +7800,7 @@
                 "death": 846
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its magic. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:defiler": {
         "cache": {
@@ -7883,7 +7878,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:defiler:3763": {
         "cache": {
@@ -7957,7 +7952,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:defiler:3764": {
         "cache": {
@@ -8036,7 +8031,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:defiler:3765": {
         "cache": {
@@ -8111,7 +8106,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:defiler:3766": {
         "cache": {
@@ -8190,7 +8185,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:defiler:3767": {
         "cache": {
@@ -8265,7 +8260,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:defiler:3768": {
         "cache": {
@@ -8344,7 +8339,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its ranged. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its ranged. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:defiler:3769": {
         "cache": {
@@ -8419,7 +8414,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its ranged. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its ranged. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:defiler:3770": {
         "cache": {
@@ -8498,7 +8493,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its ranged. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its ranged. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:defiler:3771": {
         "cache": {
@@ -8573,7 +8568,7 @@
                 "death": 393
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its ranged. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them. UNVERIFIED (PC-27): its ranged. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
     },
     "rs:brawler": {
         "cache": {
@@ -8626,7 +8621,7 @@
                 "death": 325
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:brawler:3773": {
         "cache": {
@@ -8680,7 +8675,7 @@
                 "death": 325
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:brawler:3774": {
         "cache": {
@@ -8734,7 +8729,7 @@
                 "death": 325
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:brawler:3775": {
         "cache": {
@@ -8788,7 +8783,7 @@
                 "death": 325
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:brawler:3776": {
         "cache": {
@@ -8842,7 +8837,7 @@
                 "death": 325
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. Tip.it's page of October 2006 has more hitpoints, which do not give the 435's levels. A film of 2006 of one killed blow by blow would settle them."
     },
     "rs:portal": {
         "cache": {
@@ -9595,7 +9590,8 @@
             "ranged": 0
         },
         "animations": {
-            "defend": 3961
+            "defend": 3961,
+            "death": 3962
         },
         "combat": {
             "type": "ranged",
@@ -9606,6 +9602,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 3954,
+                    "sound": 2693,
                     "attack_range": 7,
                     "projectile": {
                         "travel": 10,
@@ -9626,6 +9623,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 3956,
+                    "sound": 171,
                     "attack_range": 7,
                     "projectile": {
                         "travel": 500,
@@ -9651,7 +9649,7 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
             },
@@ -9781,8 +9779,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "Items: tip.it's bestiary, 12 October 2006, Tortoise, level 92; rates: OSRS wiki \"Tortoise\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Bones: OSRS and the RuneScape wiki of 29 May 2007 (three of them, the three gnomes'); tip.it has big bones. The pink clothes are the boots, robe top and robe bottoms 626, 636 and 646. Left out: the perfect shell (2 in 128), which came on 20 March 2007, and the bone for Rag and Bone Man",
-        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MT-61): its sounds are by their names alone (gnome_tortoise_mounted_attack, _hit and _death): it is the one with riders. A recording, or a film with the game's sound, of somebody fighting one would settle it"
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, Tortoise, level 92; rates: OSRS wiki \"Tortoise\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Big bones: tip.it, which has the three gnomes' own bones on their own pages; the RuneScape wiki of 29 May 2007 names only the three gnomes', OSRS plain ones. The pink clothes are the boots, robe top and robe bottoms 626, 636 and 646. Left out: the perfect shell (2 in 128), which came on 20 March 2007, and the bone for Rag and Bone Man",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (CB-105): the sounds of its archer's and its mage's shot, its block and its fall are recorded once, OSRS 4155 (revision 238), and that tip.it is right about its bones. A film of 2006 of one killed would settle it. Not built: its bite (tip.it), of which nobody has the movement"
     },
     "rs:captain_dalbur": {
         "cache": {
@@ -9881,7 +9879,7 @@
             "magic": 1
         },
         "offensive_stats": {
-            "speed": 6,
+            "speed": 4,
             "attack": 0,
             "strength": 0
         },
@@ -9925,7 +9923,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 7,
+            "hunts_any_level": true,
             "sounds": {
                 "attack": 2693,
                 "defend": 455,
@@ -9939,7 +9938,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-105): its speed and that it looks for somebody seven tiles off are recorded once, OSRS 4155 (revision 238), one tortoise killed; that it does so whatever their level is tip.it's, October 2006. A film of 2006 of a tortoise with riders killed would settle it"
     },
     "rs:gnome_driver": {
         "cache": {
@@ -9953,7 +9953,54 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[22422, 6942]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 3,
+            "strength": 5,
+            "defence": 3,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": -30
+        },
+        "defensive_stats": {
+            "stab": -30,
+            "slash": -30,
+            "crush": -30,
+            "magic": -30,
+            "ranged": -30
+        },
+        "animations": {
+            "attack": 3969,
+            "defend": 193,
+            "death": 196
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 7,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 453,
+                "defend": 455,
+                "death": 454
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "___source": "Level, hitpoints, aggression whatever one's level and bones: tip.it's bestiary, 12 October 2006. Attack, strength, defence and bonuses: Old School's cache, whose level is ours. Its swing and sounds: OSRS 4155",
+        "___unverified": "UNVERIFIED (CB-105): its speed, swing and sounds are recorded once, OSRS 4155 (revision 238), one tortoise killed; its fall's sound is the other gnomes'; how far off it looks is the archer's. A film of 2006 of a tortoise with riders killed would settle it"
     },
     "rs:gnome_mage": {
         "cache": {
@@ -9978,7 +10025,7 @@
             "magic": 1
         },
         "offensive_stats": {
-            "speed": 6,
+            "speed": 4,
             "attack": 0,
             "strength": 0
         },
@@ -9989,7 +10036,10 @@
             "magic": -30,
             "ranged": -30
         },
-        "animations": {},
+        "animations": {
+            "defend": 193,
+            "death": 196
+        },
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -10018,8 +10068,10 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 7,
+            "hunts_any_level": true,
             "sounds": {
+                "attack": 171,
                 "defend": 455,
                 "death": 454
             }
@@ -10031,7 +10083,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome Mage\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome Mage\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-105): its speed and sounds are recorded once, OSRS 4155 (revision 238), one tortoise killed; its block and fall are all gnomes', of which OSRS shows its own newer ones; how far off it looks is the archer's; that it does so whatever their level is tip.it's, October 2006. A film of 2006 of a tortoise with riders killed would settle it"
     },
     "rs:lieutenant_schepbur": {
         "cache": {
@@ -10116,7 +10169,7 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
             },
@@ -10373,7 +10426,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Tortoise#No riders\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Tortoise bone; left out, no item id on the wiki to match by: Swamp toad (item)"
+        "drop_source": "Big bones: tip.it's bestiary, 12 October 2006 (OSRS has plain ones). The rest: OSRS wiki \"Tortoise#No riders\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Tortoise bone; left out, no item id on the wiki to match by: Swamp toad (item)"
     },
     "rs:unnamed_3820": {
         "cache": {

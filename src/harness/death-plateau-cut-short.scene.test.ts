@@ -147,8 +147,9 @@ describe('Death Plateau, cut short', () => {
             await atHisTable();
             await sitsDown();
             await until(async () => (await line()) === 'Your roll...');
-            // A step away shuts the window
-            await hero.channel.walkTo(BY_HAROLD.x - 1, BY_HAROLD.y);
+            // A step away shuts the window: to a tile they do not stand on, for the talk has taken them where it would
+            const { x, y } = hero.player.position;
+            await hero.channel.walkTo(x === BY_HAROLD.x ? x - 1 : BY_HAROLD.x, y);
             await until(() => held(COINS) === 200 - STAKE);
             expect(haroldsMoney(hero.player)).toBe(HAROLDS_PURSE + STAKE);
 

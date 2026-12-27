@@ -185,6 +185,8 @@ export interface NpcAttackServerConfig {
      * Monks of Zamorak).
      */
     at_once?: boolean;
+    /** A magic attack made as a blow is: it strikes in the tick, and the target blocks and shows a nought where it misses (a TzHaar-Mej's fire beside him). */
+    as_a_blow?: boolean;
     /** What a player struck at hand to hand does as it comes, hit or miss, in place of their block (a cave horror's howl: hands over their ears). */
     target_animation?: number;
     /** How many ticks a magic attack of its own (no spell) holds the target's feet when it lands. */
@@ -236,6 +238,7 @@ export interface NpcAttackConfig {
     minRange?: number;
     whenLowered?: NpcCurseHabit;
     atOnce?: boolean;
+    asABlow?: boolean;
     targetAnimation?: number;
     freeze?: number;
     along?: NpcAttackConfig & { chance: number };
@@ -569,6 +572,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         minRange: attack.min_range,
         whenLowered: attack.when_lowered,
         atOnce: attack.at_once,
+        asABlow: attack.as_a_blow,
         targetAnimation:
             attack.target_animation === undefined ? undefined : ref('sequences', attack.target_animation, `${where}'s target's animation`),
         freeze: attack.freeze,
