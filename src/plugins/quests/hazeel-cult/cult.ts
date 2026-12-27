@@ -149,7 +149,6 @@ const ritual: DialogueTree = [
         Mood.neutral,
         `Dintenta! Sententa! Retenta! Q'exjta! Ia! Sottottott! Ia! Dysmenta junque fammatio svelken! Sottey! Sentey! SOLOMENT!`,
     ],
-    text => `As Alomone finishes reading from the scroll you hear a shrill scream emanate from Hazeel's coffin.`,
     text => `As Alomone finishes reading the scroll you hear a shrill scream emanate from Hazeel's coffin.`,
 ];
 const rebirth: DialogueTree = [

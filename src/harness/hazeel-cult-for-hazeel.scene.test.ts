@@ -145,7 +145,10 @@ describe('Hazeel Cult, for Hazeel', () => {
             for (let tick = 0; tick < 200 && !isDone(walker.me); tick++) {
                 words.push(...(await walker.outcome([], 1)));
             }
-            expect(said(words)).toContain('As Alomone finishes reading the scroll you hear a shrill scream');
+            // Once, in the film's words
+            expect(words.filter(line => line.includes('As Alomone finishes'))).toEqual([
+                expect.stringContaining('finishes reading the scroll you hear a shrill scream'),
+            ]);
             expect(said(words)).toContain('Hazeel turns to look at you directly.');
             expect(said(words)).toContain('The cultists let out a mighty cheer');
             await walker.step(2);
