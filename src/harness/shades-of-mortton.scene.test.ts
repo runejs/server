@@ -310,7 +310,7 @@ describe("Shades of Mort'ton", () => {
             const razmire = said(await walker.useOn('rs:serum_208_3', RAZMIRE, 'npc', { choices: ['Ok, thanks.'] }));
             expect(razmire).toMatch(/Razmire gives you \d+ gold coins\./);
             expect(razmire).toContain('The entrance to the Shade Lair is due North of my shop.');
-            await walker.go(3496, 3290);
+            await walker.go(3496, 3289);
             const [crafting, herblore] = [experience('crafting'), experience('herblore')];
             journal.splice(0);
             const ulsquire = said(await walker.useOn('rs:serum_208_2', ULSQUIRE, 'npc'));
