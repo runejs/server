@@ -48,6 +48,14 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
     // Not among those screenshots: ycZSArj7FPE (26 June 2013, 8:26)
     'rs:lost_city': ['You have completed the Lost City Of Zanaris Quest!', '3 Quest Points', 'Access to Zanaris'],
+    // Kept 5 February 2007
+    'rs:nature_spirit': [
+        'You have completed the Nature Spirit Quest!',
+        '2 Quest Points',
+        '3000 Crafting XP',
+        '2000 Hitpoints XP',
+        '2000 Defence XP',
+    ],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
     // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
     'rs:priest_in_peril': [
@@ -104,6 +112,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
+    'rs:nature_spirit': 260,
     'rs:pirates_treasure': 260,
     'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,

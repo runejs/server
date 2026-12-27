@@ -67,9 +67,15 @@
         "12780 climb-up",
         "12907 climb-up"
     ],
-    "In Search of the Myreque, which is not built": ["5055 open", "5060 open", "5061 open"],
+    "In Search of the Myreque, which is not built": [
+        "5002 walk-here",
+        "5005 climb down",
+        "5005 climb up",
+        "5055 open",
+        "5060 open",
+        "5061 open"
+    ],
     "Left over from the winter of 2005, with nothing under it (win05_trapdoor_closed)": ["10804 climb-down"],
-    "In Search of the Myreque, which is not built": ["5002 walk-here", "5005 climb down", "5005 climb up"],
     "Merlin's Crystal, which is not built": ["69 cross"],
     "Mountain Daughter, which is not built": ["5842 push", "5847 climb-over"],
     "Mourning's End, which is not built": ["8783 open", "8810 open", "8811 open"],

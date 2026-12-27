@@ -347,7 +347,7 @@ describe('Nature Spirit', () => {
             expect(walker.at.level).toBe(1);
             expect(paid().map((exp, nth) => exp - before[nth])).toEqual([3000, 2000, 2000]);
             const scroll = said(await walker.screen());
-            expect(scroll).toContain("You have completed the 'Nature Spirit' Quest!");
+            expect(scroll).toContain('You have completed the Nature Spirit Quest!');
             await walker.closeScreen();
             expect(said(await walker.outcome([], 4))).toContain('Welcome to my Altar to Nature!');
             walker.me.skills.prayer.level = 60;

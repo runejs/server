@@ -52,12 +52,12 @@ export default {
             journalHandler: SPIRIT_JOURNAL,
             varps: spiritVarps,
             onComplete: {
-                /** The title and the order by a picture of 2006 that Lost City names (runeweb.net's, kept 29 December 2006); the sizes with CQ-113. */
+                /** Word for word salmoneus.net's picture, kept 5 February 2007. */
                 questCompleteWidget: {
-                    title: "You have completed the 'Nature Spirit' Quest!",
-                    rewardText: ['3,000 Crafting XP', '2,000 Hitpoints XP', '2,000 Defence XP'],
+                    title: 'You have completed the Nature Spirit Quest!',
+                    rewardText: ['3000 Crafting XP', '2000 Hitpoints XP', '2000 Defence XP'],
                     itemId: gameId(BLESSED_SICKLE),
-                    modelZoom: 250,
+                    modelZoom: 260,
                 },
                 giveRewards: (player: Player): void => {
                     player.skills.addExp('crafting', 3000);
