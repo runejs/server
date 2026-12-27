@@ -917,14 +917,43 @@
         "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
         "killable": true,
         "respawn_time": 100,
-        "skills": { "hitpoints": 20, "attack": 9, "strength": 9, "defence": 9 },
-        "offensive_stats": { "speed": 4 },
-        "defensive_stats": { "ranged": 0 },
-        "animations": { "attack": 422, "defend": 424, "death": 836 },
-        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "skills": {
+            "hitpoints": 20,
+            "attack": 9,
+            "strength": 9,
+            "defence": 9
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 5,
+            "sounds": {},
+            "experience_share": 0.0625
+        },
         "drop_table": [
-            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
-            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+            {
+                "itemKey": "rs:restore_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            }
         ],
         "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
@@ -947,14 +976,43 @@
         "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
         "killable": true,
         "respawn_time": 100,
-        "skills": { "hitpoints": 40, "attack": 22, "strength": 22, "defence": 22 },
-        "offensive_stats": { "speed": 4 },
-        "defensive_stats": { "ranged": 0 },
-        "animations": { "attack": 422, "defend": 424, "death": 836 },
-        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "skills": {
+            "hitpoints": 40,
+            "attack": 22,
+            "strength": 22,
+            "defence": 22
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 5,
+            "sounds": {},
+            "experience_share": 0.0625
+        },
         "drop_table": [
-            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
-            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+            {
+                "itemKey": "rs:restore_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            }
         ],
         "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
@@ -977,14 +1035,43 @@
         "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
         "killable": true,
         "respawn_time": 100,
-        "skills": { "hitpoints": 60, "attack": 38, "strength": 38, "defence": 38 },
-        "offensive_stats": { "speed": 4 },
-        "defensive_stats": { "ranged": 0 },
-        "animations": { "attack": 422, "defend": 424, "death": 836 },
-        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "skills": {
+            "hitpoints": 60,
+            "attack": 38,
+            "strength": 38,
+            "defence": 38
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 5,
+            "sounds": {},
+            "experience_share": 0.0625
+        },
         "drop_table": [
-            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
-            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+            {
+                "itemKey": "rs:restore_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            }
         ],
         "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
@@ -1007,14 +1094,43 @@
         "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
         "killable": true,
         "respawn_time": 100,
-        "skills": { "hitpoints": 85, "attack": 65, "strength": 65, "defence": 65 },
-        "offensive_stats": { "speed": 4 },
-        "defensive_stats": { "ranged": 0 },
-        "animations": { "attack": 422, "defend": 424, "death": 836 },
-        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "skills": {
+            "hitpoints": 85,
+            "attack": 65,
+            "strength": 65,
+            "defence": 65
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 5,
+            "sounds": {},
+            "experience_share": 0.0625
+        },
         "drop_table": [
-            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
-            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+            {
+                "itemKey": "rs:restore_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            }
         ],
         "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
@@ -1037,14 +1153,43 @@
         "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
         "killable": true,
         "respawn_time": 100,
-        "skills": { "hitpoints": 120, "attack": 100, "strength": 100, "defence": 100 },
-        "offensive_stats": { "speed": 4 },
-        "defensive_stats": { "ranged": 0 },
-        "animations": { "attack": 422, "defend": 424, "death": 836 },
-        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "skills": {
+            "hitpoints": 120,
+            "attack": 100,
+            "strength": 100,
+            "defence": 100
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 5,
+            "sounds": {},
+            "experience_share": 0.0625
+        },
         "drop_table": [
-            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
-            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+            {
+                "itemKey": "rs:restore_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            }
         ],
         "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
@@ -1067,14 +1212,43 @@
         "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
         "killable": true,
         "respawn_time": 100,
-        "skills": { "hitpoints": 170, "attack": 130, "strength": 130, "defence": 130 },
-        "offensive_stats": { "speed": 4 },
-        "defensive_stats": { "ranged": 0 },
-        "animations": { "attack": 422, "defend": 424, "death": 836 },
-        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "skills": {
+            "hitpoints": 170,
+            "attack": 130,
+            "strength": 130,
+            "defence": 130
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 5,
+            "sounds": {},
+            "experience_share": 0.0625
+        },
         "drop_table": [
-            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
-            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+            {
+                "itemKey": "rs:restore_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strength_potion_4",
+                "frequency": "1/2",
+                "amount": 1,
+                "group": "main"
+            }
         ],
         "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
@@ -12546,25 +12720,13 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:adamant_sq_shield",
-                "frequency": "1/128",
+                "itemKey": "rs:black_2h_sword",
+                "frequency": "2/128",
                 "amount": 1,
                 "group": "main"
             },
             {
-                "itemKey": "rs:rune_chainbody",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_med_helm",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_full_helm",
+                "itemKey": "rs:black_axe",
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
@@ -12582,225 +12744,56 @@
                 "group": "main"
             },
             {
+                "itemKey": "rs:adamant_sq_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_chainbody",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_full_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
                 "itemKey": "rs:death_rune",
                 "frequency": "8/128",
-                "amount": 20,
+                "amount": 3,
+                "amountMax": 5,
                 "group": "main"
             },
             {
                 "itemKey": "rs:chaos_rune",
                 "frequency": "7/128",
-                "amount": 30,
+                "amount": 10,
                 "group": "main"
             },
             {
                 "itemKey": "rs:blood_rune",
                 "frequency": "4/128",
-                "amount": 15,
+                "amount": 7,
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/26.9",
-                "amount": 1,
+                "itemKey": "rs:air_rune",
+                "frequency": "3/128",
+                "amount": 47,
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/35.9",
-                "amount": 1,
+                "table": "rs:herb_drop_table",
+                "frequency": "19/128",
                 "group": "main"
             },
             {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/47.9",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/61.6",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/78.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/107.8",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/143.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/172.5",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/215.6",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/287.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/287.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/102.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/136.5",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/182",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/234.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/297.9",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/409.6",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/546.1",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/655.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/819.2",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/1092.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/1092.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:toadflax_seed",
-                "frequency": "1/215.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:irit_seed",
-                "frequency": "1/314.2",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:belladonna_seed",
-                "frequency": "1/325.2",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:poison_ivy_seed",
-                "frequency": "1/451.5",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:avantoe_seed",
-                "frequency": "1/460.5",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:cactus_seed",
-                "frequency": "1/484.4",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:kwuarm_seed",
-                "frequency": "1/674",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:snapdragon_seed",
-                "frequency": "1/113.6",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:cadantine_seed",
-                "frequency": "1/1453.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:lantadyme_seed",
-                "frequency": "1/2022",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dwarf_weed_seed",
-                "frequency": "1/3321.9",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:torstol_seed",
-                "frequency": "1/5167.4",
-                "amount": 1,
+                "table": "rs:two_herb_drops",
+                "frequency": "5/128",
                 "group": "main"
             },
             {
@@ -12834,15 +12827,15 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:adamantite_bar:noted",
-                "frequency": "2/128",
-                "amount": 3,
+                "itemKey": "rs:shark",
+                "frequency": "1/128",
+                "amount": 2,
                 "group": "main"
             },
             {
-                "itemKey": "rs:adamantite_ore:noted",
-                "frequency": "1/128",
-                "amount": 5,
+                "itemKey": "rs:adamantite_bar",
+                "frequency": "2/128",
+                "amount": 1,
                 "group": "main"
             },
             {
@@ -12852,655 +12845,23 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:runite_ore:noted",
+                "itemKey": "rs:attack_potion_3",
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
             },
             {
-                "itemKey": "rs:shark",
-                "frequency": "1/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "1/260.06",
-                "amount": 3000,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_sapphire",
-                "frequency": "1/147.6",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key:987",
-                "frequency": "1/258.14",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key",
-                "frequency": "1/258.14",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_emerald",
-                "frequency": "1/295.21",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_ruby",
-                "frequency": "1/590.41",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:runite_bar",
-                "frequency": "1/1092.27",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_rune",
-                "frequency": "1/1820.44",
-                "amount": 67,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_2h_sword",
-                "frequency": "1/1820.44",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_battleaxe",
-                "frequency": "1/1820.44",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:law_rune",
-                "frequency": "1/2730.67",
-                "amount": 45,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:death_rune",
-                "frequency": "1/2730.67",
-                "amount": 45,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_arrow",
-                "frequency": "1/2730.67",
-                "amount": 150,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_arrow",
-                "frequency": "1/2730.67",
-                "amount": 42,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:adamant_javelin",
-                "frequency": "1/2730.67",
-                "amount": 20,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_sq_shield",
-                "frequency": "1/2730.67",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragonstone",
-                "frequency": "1/2730.67",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:silver_ore:noted",
-                "frequency": "1/2730.67",
-                "amount": 100,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_talisman",
-                "frequency": "1/1574.44",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_diamond",
-                "frequency": "1/2361.66",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_kiteshield",
-                "frequency": "1/5461.33",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_med_helm",
-                "frequency": "1/5461.33",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_spear",
-                "frequency": "1/5408.52",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "1/4723.32",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:shield_left_half",
-                "frequency": "1/10817.03",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_spear",
-                "frequency": "1/14422.71",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:black_battleaxe",
+                "table": "rs:rare_drop_table",
                 "frequency": "3/128",
-                "amount": 1,
-                "group": "main2"
+                "group": "main"
             },
             {
-                "itemKey": "rs:adamant_sq_shield",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_chainbody",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_med_helm",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_full_helm",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_2h_sword",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_battleaxe",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:death_rune",
-                "frequency": "8/128",
-                "amount": 20,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:chaos_rune",
-                "frequency": "7/128",
-                "amount": 30,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:blood_rune",
-                "frequency": "4/128",
-                "amount": 15,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/26.9",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/35.9",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/47.9",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/61.6",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/78.4",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/107.8",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/143.7",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/172.5",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/215.6",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/287.4",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/287.4",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/102.4",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/136.5",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/182",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/234.1",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/297.9",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/409.6",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/546.1",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/655.4",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/819.2",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/1092.3",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/1092.3",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:toadflax_seed",
-                "frequency": "1/215.3",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:irit_seed",
-                "frequency": "1/314.2",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:belladonna_seed",
-                "frequency": "1/325.2",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:poison_ivy_seed",
-                "frequency": "1/451.5",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:avantoe_seed",
-                "frequency": "1/460.5",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:cactus_seed",
-                "frequency": "1/484.4",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:kwuarm_seed",
-                "frequency": "1/674",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:snapdragon_seed",
-                "frequency": "1/113.6",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:cadantine_seed",
-                "frequency": "1/1453.3",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:lantadyme_seed",
-                "frequency": "1/2022",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:dwarf_weed_seed",
-                "frequency": "1/3321.9",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:torstol_seed",
-                "frequency": "1/5167.4",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "40/128",
-                "amount": 152,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "6/128",
-                "amount": 64,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "6/128",
-                "amount": 95,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "5/128",
-                "amount": 220,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:shark",
+                "table": "rs:gem_drop_table",
                 "frequency": "3/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:adamantite_bar:noted",
-                "frequency": "2/128",
-                "amount": 3,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:adamantite_ore:noted",
-                "frequency": "1/128",
-                "amount": 5,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:death_talisman",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:runite_ore:noted",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:shark",
-                "frequency": "1/128",
-                "amount": 2,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "1/260.06",
-                "amount": 3000,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:uncut_sapphire",
-                "frequency": "1/147.6",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:half_of_a_key:987",
-                "frequency": "1/258.14",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:half_of_a_key",
-                "frequency": "1/258.14",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:uncut_emerald",
-                "frequency": "1/295.21",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:uncut_ruby",
-                "frequency": "1/590.41",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:runite_bar",
-                "frequency": "1/1092.27",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:nature_rune",
-                "frequency": "1/1820.44",
-                "amount": 67,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_2h_sword",
-                "frequency": "1/1820.44",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_battleaxe",
-                "frequency": "1/1820.44",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:law_rune",
-                "frequency": "1/2730.67",
-                "amount": 45,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:death_rune",
-                "frequency": "1/2730.67",
-                "amount": 45,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:steel_arrow",
-                "frequency": "1/2730.67",
-                "amount": 150,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_arrow",
-                "frequency": "1/2730.67",
-                "amount": 42,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:adamant_javelin",
-                "frequency": "1/2730.67",
-                "amount": 20,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_sq_shield",
-                "frequency": "1/2730.67",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:dragonstone",
-                "frequency": "1/2730.67",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:silver_ore:noted",
-                "frequency": "1/2730.67",
-                "amount": 100,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:nature_talisman",
-                "frequency": "1/1574.44",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:uncut_diamond",
-                "frequency": "1/2361.66",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_kiteshield",
-                "frequency": "1/5461.33",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:dragon_med_helm",
-                "frequency": "1/5461.33",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_spear",
-                "frequency": "1/5408.52",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "1/4723.32",
-                "amount": 5,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:shield_left_half",
-                "frequency": "1/10817.03",
-                "amount": 1,
-                "group": "main2"
-            },
-            {
-                "itemKey": "rs:dragon_spear",
-                "frequency": "1/14422.71",
-                "amount": 1,
-                "group": "main2"
+                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark beast\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 182; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 2 times; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Dark bow, Potato cactus seed, Snape grass seed, Crystal shard, Brimstone key, Long bone, Curved bone",
+        "drop_source": "tip.it's page of 12 October 2006 and Old School's wiki before its reworks (revision 314518 of 9 August 2015), which agree; big bones, as the wiki, where tip.it says bones. UNVERIFIED (CB-111): the weights, which are today's for what is there today in whatever amount (the coins are the same to the piece); the black two-hander, the black axe, the air runes and the potion share what today's seeds, ores and medium helm have. A table of 2006-07 with rates would settle it",
         "___unverified": "UNVERIFIED (CB-24): its magic shows nothing in the air. A video of the old model casting would settle it"
     },
     "rs:mourner:2784": {
@@ -19509,130 +18870,13 @@
                 "amount": 1
             },
             {
-                "itemKey": "rs:adamant_axe",
-                "frequency": "2/36",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:red_d_hide_chaps",
-                "frequency": "3/36",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:adamant_battleaxe",
-                "frequency": "1/36",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:adamant_med_helm",
-                "frequency": "2/36",
-                "amount": 1,
-                "group": "main"
-            },
-            {
                 "itemKey": "rs:grimy_kwuarm",
-                "frequency": "6/36",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:bass",
-                "frequency": "7/36",
-                "amount": 1,
-                "amountMax": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "8/36",
-                "amount": 200,
-                "amountMax": 600,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:pure_essence:noted",
-                "frequency": "2/36",
-                "amount": 100,
-                "amountMax": 200,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:limpwurt_root",
-                "frequency": "4/36",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_sapphire",
-                "frequency": "1/144",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_emerald",
-                "frequency": "1/288",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_ruby",
-                "frequency": "1/576",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_talisman",
-                "frequency": "1/1536",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_diamond",
-                "frequency": "1/2304",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "1/4608",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key:987",
-                "frequency": "1/4608",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key",
-                "frequency": "1/4608",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_spear",
-                "frequency": "1/73728",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:shield_left_half",
-                "frequency": "1/147456",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_spear",
-                "frequency": "1/196608",
+                "frequency": "1/16",
                 "amount": 1,
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Fever spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 49; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "tip.it, 12 October 2006: a herb, always kwuarm, and nothing else but its body; its 1 in 16 is Old School's wiki's of 12 January 2024 (revision 14523749), before the rework of May 2024"
     },
     "rs:brewer": {
         "cache": {
@@ -20199,7 +19443,14 @@
             "type": "melee",
             "attack_type": "stab",
             "attacks": [
-                { "type": "melee", "attack_type": "stab", "animation": 2776, "sound": 605, "sound_radius": 10, "weight": 1 }
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2776,
+                    "sound": 605,
+                    "sound_radius": 10,
+                    "weight": 1
+                }
             ],
             "death_heard": 10,
             "sounds": {
