@@ -147,7 +147,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:tai_bwo_wannai_trio': 260,
-    'rs:temple_of_ikov': 250,
+    'rs:temple_of_ikov': 260,
     'rs:tribal_totem': 250,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,

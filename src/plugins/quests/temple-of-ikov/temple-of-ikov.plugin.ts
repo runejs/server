@@ -73,7 +73,7 @@ export default {
                     title: player => `Temple of Ikov Quest completed for ${hasServedLucien(player) ? 'Lucien' : 'Armadyl'}!`,
                     rewardText: ['10,500 Ranged XP', '8,000 Fletching XP'],
                     itemId: gameId('rs:yew_longbow'),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
