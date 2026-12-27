@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { openArena } from '@engine/world/arena';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { mayAttackNpc } from '@plugins/combat/core/npc-rules';
@@ -130,6 +131,17 @@ describe('a cat at heel, about the world', () => {
         await letFollow(q.me(), CAT);
         await time.advance(3);
     }, 200_000);
+
+    it('stays with one whose death costs nothing, as in a duel', async () => {
+        await q.goTo(HOME);
+        // A private arena, whose own rule makes a death there free
+        openArena(q.me(), { around: q.me().position.copy() });
+        await time.advance(3);
+        dealDamage(q.me(), { damage: 50, atOnce: true });
+        await time.advance(15);
+        expect([q.me().arena, q.me().skills.getLevel('hitpoints')]).toEqual([null, 50]);
+        expect([!!followerOf(q.me()), isAtHeel(), cats()]).toEqual([true, true, 1]);
+    }, 120_000);
 
     it('is lost with its player’s death', async () => {
         await q.goTo(HOME);

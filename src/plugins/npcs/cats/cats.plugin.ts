@@ -218,10 +218,13 @@ const comesBack: playerInitActionHandler = ({ player }) => {
 };
 
 /**
- * Whoever dies loses the cat at their heels (Lost City 377, death.rs2; the OSRS wiki of 2 May 2013).
+ * Whoever dies loses the cat at their heels (Lost City 377, death.rs2; the OSRS wiki of 2 May 2013), but not by a death that costs nothing: there one
+ * beaten in a duel, or dead in Castle Wars, is sent on before it comes to the cat.
+ *
+ * UNVERIFIED (GC-43): that it is so of every other death that costs nothing, a random event's or a minigame's. A film of one would settle it.
  */
-const diesWithCat: playerDeathRulesActionHandler = ({ player }) => {
-    if (kindOfNpc(savedFollower(player))) {
+const diesWithCat: playerDeathRulesActionHandler = ({ player, rules }) => {
+    if (rules.dropItems && kindOfNpc(savedFollower(player))) {
         isLost(player);
     }
 };
@@ -234,6 +237,7 @@ export default {
         { type: 'npc_interaction', npcs: CAT_NPCS, options: 'interact-with', walkTo: true, handler: interactWith },
         { type: 'item_on_npc', npcs: CAT_NPCS, walkTo: true, priority: -20, mayPass: true, handler: usedOnCat },
         { type: 'player_init', handler: comesBack },
-        { type: 'player_death_rules', handler: diesWithCat },
+        // After every other: they say whether the death costs anything
+        { type: 'player_death_rules', priority: -100, handler: diesWithCat },
     ],
 } as ContentPlugin;
