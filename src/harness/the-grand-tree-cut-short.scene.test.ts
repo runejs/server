@@ -9,6 +9,7 @@ import {
     CHARLIE,
     DEMON,
     type FemiWas,
+    GLOUGH,
     GLOUGHS_JOURNAL,
     GLOUGHS_KEY,
     HAZELMERES_SCROLL,
@@ -435,6 +436,28 @@ describe('The Grand Tree, cut short', () => {
                 false,
                 Stage.openedTrapdoor,
             ]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has Glough there though he is held up on his way, as by the rats, and one of him alone',
+        async () => {
+            const [from, to] = [9860, 9869];
+            const row = await Promise.all(
+                Array.from({ length: to - from }, (_, nth) =>
+                    scene.world.spawnNpc('rs:man', new Position(2482, from + nth, 0), 'WEST', 0, null, { respawn: false }),
+                ),
+            );
+            row.forEach(each => each.haltRandomMovement());
+            const demon = await intoTrap();
+            const below = scene.world.findNpcsByKey(GLOUGH).filter(({ position }) => position.y > 6400);
+            expect(below).toHaveLength(1);
+            row.forEach(each => each.despawn());
+            await put(WITH_KING);
+            await until(() => !demon.exists);
+            await leavesAndComesBack();
+            expect(below[0].exists).toBe(false);
         },
         PLAY,
     );
