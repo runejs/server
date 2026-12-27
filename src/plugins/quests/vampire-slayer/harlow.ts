@@ -10,10 +10,10 @@ import { BEER, QUEST_ID, STAKE, Stage, carries, stageOf } from './stages';
 /**
  * Dr Harlow in the Blue Moon Inn: 2004scape's harlow.rs2, which recording 3275 matches line for line after the rework
  * (only the inn changed), with 2009scape's "Morgan needs your help!" as the recording has it. Each talk past Morgan's
- * asks for a beer again; a player who brings one hears about the stake, and gets one unless they carry one already.
+ * asks for a beer again; a player who brings one hears about the stake, and gets one unless they have one already.
  *
- * UNVERIFIED (ST-3): that one with a stake in the bank gets another is Lost City 377's too. The OSRS transcript has him say that they have "already got
- * one stored somewhere", and give none. A film of either would settle it.
+ * UNVERIFIED (ST-3): that he refuses one whose stake is in the bank, too: both games, so of August 2007, the words Old School's from before it rewrote
+ * the quest. Lost City 377 looks in the pack alone.
  */
 /** The player hands the beer over (Jagex's vampireslayer_give_beer), as the box shows it. */
 const GIVE_BEER_ANIMATION = 3116;
@@ -38,7 +38,7 @@ const morganNeedsHelp = (player: Player): DialogueTree => [
 ];
 
 const howToKill = (player: Player): DialogueTree => {
-    const hasStake = carries(player, STAKE);
+    const isCarried = carries(player, STAKE);
     return [
         player => [Mood.happy, `Here you go.`],
         execute(() => {
@@ -50,11 +50,11 @@ const howToKill = (player: Player): DialogueTree => {
         player => [Mood.quiz, `So tell me how to kill vampires then.`],
         harlow => [Mood.confused, `Yesh Yesh vampires, I was very good at killing em once...`],
         text => `Dr Harlow appears to sober up slightly.`,
-        ...(hasStake
+        ...(isCarried || player.bank.has(STAKE)
             ? [
                   harlow => [
                       Mood.quiz,
-                      `Don't forget to take your stake with you, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I'd give you a stake but you've got one in your inventory.`,
+                      `Don't forget to take your stake with you, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I'd give you a stake but you've ${isCarried ? 'got one in your inventory' : 'already got one stored somewhere'}.`,
                   ],
               ]
             : [

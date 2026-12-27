@@ -42,13 +42,12 @@ export const talkToArmedGoblin: npcInteractionActionHandler = async ({ player, n
         [player, { npc, key: 'goblin' }],
         [
             goblin => [Mood.goblinchat, colour === 'red' ? `Red armour best!` : `Green armour best.`],
-            // UNVERIFIED (ST-12): the words and order of OSRS's transcript; Lost City 377 has "Err ok." first, then the question, and nothing dated speaks
-            // for either. A film of the choices would settle it.
+            // UNVERIFIED (ST-12): Lost City 377's words and order, and RuneScape's; Old School has "Err, okay.", and has it last. Nothing dated shows it.
             options => [
+                `Err ok.`,
+                [player => [Mood.confused, `Err ok.`]],
                 `Why is ${colour} best?`,
                 [player => [Mood.confused, `Why is ${colour} best?`], goblin => [Mood.goblinchat, REASONS[colour]]],
-                `Err, okay.`,
-                [player => [Mood.confused, `Err, okay.`]],
             ],
         ],
     );
