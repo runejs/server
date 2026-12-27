@@ -6,6 +6,7 @@ import type { Quest } from '@engine/world/actor/player/quest';
 import { type ShopVisit, visitShops } from './util/shop-visits';
 
 const CABIN_FEVER = 'rs:cabin_fever';
+const MORTTON = 'rs:shades_of_mortton';
 
 const visits: ShopVisit[] = [
     // As a player sees him once Ghosts Ahoy has brought him to the docks
@@ -18,6 +19,7 @@ const visits: ShopVisit[] = [
         item: 'rs:olive_oil_3',
         price: 26,
         option: 'Trade-General-Store',
+        after: MORTTON,
     },
     {
         keeper: 'rs:razmire_keelgan',
@@ -26,6 +28,7 @@ const visits: ShopVisit[] = [
         item: 'rs:swamp_paste',
         price: 31,
         option: 'Trade-Builders-Store',
+        after: MORTTON,
     },
     { keeper: 'rs:mike', shop: 'rs:shop/mikeshop', title: "Dodgy Mike's Second Hand Clothing.", item: 'rs:pirate_boots', price: 350 },
     { keeper: 'rs:joe:3163', shop: 'rs:shop/joeshop', title: "Harpoon Joe's House of 'Rum'.", item: 'rs:stew', price: 20 },
@@ -42,6 +45,18 @@ visitShops('Morytania and the pirates', 144, visits, ({ self, trade }) => {
         expect(screen).not.toContain("Harpoon Joe's House of 'Rum'.");
         expect(self().metadata.lastOpenedShopKey).toBe('rs:shop/joeshop');
         expect(joes.container.amount(gameId('rs:beer'))).toBe(before);
+    });
+
+    it('has Razmire keep both his shops shut before he has been helped, and say so', async () => {
+        const quest = self().getQuest(MORTTON);
+        const helped = { progress: quest.progress, complete: quest.complete };
+        Object.assign(quest, { progress: 0, complete: false });
+        for (const option of ['Trade-General-Store', 'Trade-Builders-Store']) {
+            const { screen, talk } = await trade('rs:razmire_keelgan', option);
+            expect(screen).toEqual([]);
+            expect(talk).not.toBe('');
+        }
+        Object.assign(quest, helped);
     });
 
     it('has the ghost shopkeeper make sense to a wearer of the ghostspeak amulet alone', async () => {

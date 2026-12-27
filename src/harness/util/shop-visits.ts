@@ -23,6 +23,8 @@ export interface ShopVisit {
     option?: string;
     /** For a shop opened by talk alone: the options chosen. */
     asked?: string[];
+    /** The quest whose end their shop waits for. */
+    after?: string;
     /** Spoken to as well: the options chosen, a line heard, and whether the shop opens at the end. */
     talk?: { choices: string[]; hears: string; opens: boolean };
 }
@@ -91,7 +93,11 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
 
         it.each(visits.map(visit => [visit.title, visit] as const))(
             '%s opens, and sells at its price',
-            async (title, { keeper, shop: key, item, price, currency = 'rs:coins', option = 'Trade', asked, talk }) => {
+            async (title, { keeper, shop: key, item, price, currency = 'rs:coins', option = 'Trade', asked, after, talk }) => {
+                if (after) {
+                    self().setQuestProgress(after, 'complete');
+                    await time.advance(2);
+                }
                 self().interfaceState.closeAllSlots();
                 self().inventory.clear();
                 self().giveItem({ itemId: gameId(currency), amount: PURSE });
