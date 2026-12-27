@@ -165,6 +165,7 @@ export default {
                     ],
                     itemId: gameId(HELM),
                     modelZoom: 260,
+                    modelDown: 40,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
