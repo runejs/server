@@ -18,6 +18,7 @@ import type { Lockstep } from './time';
  */
 const AT = { x: 3222, y: 3218 };
 const KILLS = 10;
+const MOST_KILLS = 60;
 const SAMPLE = [
     'rs:goblin',
     'rs:hill_giant',
@@ -61,7 +62,9 @@ describe('NPCs with imported loot', () => {
         const me = scene.world.findPlayer(scene.username)!;
         for (const key of SAMPLE) {
             const kills: number[][] = [];
-            for (let kill = 0; kill < KILLS; kill++) {
+            const drops = (findNpc(key)!.dropTable ?? []).filter(drop => drop.frequency === 'always').length;
+            // A goblin gives nothing but its bones every other time, and may ten times running
+            for (let kill = 0; kill < KILLS || (kill < MOST_KILLS && kills.every(({ length }) => length <= drops)); kill++) {
                 const npc = await scene.world.spawnNpc(key, new Position(AT.x + 3, AT.y), 'WEST', 0, null, { respawn: false });
                 await time.advance(1);
                 // What lies on the tile it dies on as the server keeps it, each drop its own item where the client
