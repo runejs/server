@@ -7,7 +7,7 @@ import type { SocialPlayer } from '@engine/social/social';
 import { stringToLong } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
-import type { Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import type { WorldItem } from '@engine/world/items/world-item';
@@ -715,7 +715,7 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public sendTabWidget(tabIndex: SidebarTab, widgetId: number | null): void {
+    public sendTabWidget(tabIndex: number, widgetId: number | null): void {
         const packet = new Packet(140);
         packet.put(widgetId === null || widgetId === -1 ? 65535 : widgetId, 'SHORT');
         packet.put(tabIndex);
@@ -724,7 +724,7 @@ export class OutboundPacketHandler {
     }
 
     /** Makes a sidebar tab the open one (the 435's SET_CURRENT_TAB, opcode 6: the tab's index as a byte). */
-    public setCurrentTab(tabIndex: SidebarTab): void {
+    public setCurrentTab(tabIndex: number): void {
         const packet = new Packet(6);
         packet.put(tabIndex);
         this.queue(packet);

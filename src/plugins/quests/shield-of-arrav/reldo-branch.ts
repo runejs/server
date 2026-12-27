@@ -24,7 +24,7 @@ export const arravReldoBranches = (player: Player): [string, DialogueTree][] =>
                           `Ah yes. I know. If you look in a book called 'The Shield of Arrav', you'll find a quest in there.`,
                       ],
                       execute(() => setPhoenix(player, Phoenix.started)),
-                      reldo => [Mood.neutral, `I'm not sure where the book is mind you... but I'm sure it's around here somewhere.`],
+                      reldo => [Mood.confused, `I'm not sure where the book is mind you... but I'm sure it's around here somewhere.`],
                   ],
               ],
           ]

@@ -1,4 +1,5 @@
 import { gameId, widgets } from '@engine/config/config-handler';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -16,6 +17,7 @@ import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { fillPack } from './util/full-pack';
 import { leaveRoom } from './util/leave-room';
+import { tabsOpen } from './util/tabs-open';
 
 /**
  * What else the Mysterious Old Man has for a player, and what the Teleportation Matrix does (plans/server/review/random-events.md,
@@ -361,6 +363,8 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         await teleports(runes);
         expect(held('rs:law_rune')).toBe(0);
         await talk.until('operate the odd appendage out', 5);
+        // The film of 8 June 2007 (BX_WYBKR-MU)
+        expect(await tabsOpen(player)).toHaveLength(Object.keys(tabIndex).length);
         const wrong = (oddLever() + 1) % 4;
         await clickInView(player, time, `object:${LEVERS[wrong]}`, 'Operate');
         await until(() => me().skills.magic.level === 60, 5);

@@ -14,7 +14,7 @@ describe('Nature Spirit', () => {
     const PLAY = 900_000;
     const DREZEL = /drezel/i;
     const FILLIMAN = /filliman|nature spirit/i;
-    const Sound = { appears: 432, change: 1490, mushroom: 1491, pears: 1492, cast: 1493, stones: 1495, fire: 2340 } as const;
+    const Sound = { appears: 432, change: 1490, branch: 1489, mushroom: 1491, pears: 1492, cast: 1493, stones: 1495, fire: 2340 } as const;
     const CAMP = { x: 3440, y: 3333 };
     const STONE = { nature: { x: 3439, y: 3336 }, spirit: { x: 3441, y: 3336 } };
     const BY_A_LOG = [3428, 3331] as const;
@@ -288,6 +288,9 @@ describe('Nature Spirit', () => {
             expect(stage()).toBe(Stage.pickedWithSickle);
             const [pears, stems] = HARVEST.map(key => walker.count(key));
             expect(pears + stems).toBeGreaterThanOrEqual(3);
+            // Each blossoms with a sound of its own, and nothing is picked that has not
+            expect(ticksOf(journal, 'sound', Sound.branch).length).toBeGreaterThanOrEqual(stems);
+            expect(ticksOf(journal, 'sound', Sound.pears).length).toBeGreaterThanOrEqual(pears);
             const best = [...Array(pears).fill(3), ...Array(stems).fill(2)]
                 .slice(0, 3)
                 .reduce((sum: number, worth: number) => sum + worth, 0);
