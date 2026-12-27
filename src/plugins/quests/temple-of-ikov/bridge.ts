@@ -31,7 +31,7 @@ const cameFrom = new WeakMap<Player, 'west' | 'east'>();
 
 const givesWay = async (player: Player): Promise<void> => {
     player.sendMessage('The bridge gives way under your weight!');
-    player.playSound(HISS, 1, 32);
+    player.playSound(HISS, 32);
     player.instance.playGraphic(LAVA, LAVA_SPLASH, 0, SPLASH_DELAY);
     player.playAnimation(TOTTERS);
     player.exactMove(LAVA.copy(), 56, WEST, false, 44);
