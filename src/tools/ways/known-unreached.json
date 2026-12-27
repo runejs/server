@@ -206,10 +206,6 @@
         "31_72 the mourners' mine": ["object 2107","rs:dark_beast","rs:mourner:2373"],
         "34_75 the death altar": ["object 2475","object 2488","rs:ghost"]
     },
-    "quest: Observatory Quest": {
-        "37_147 the Observatory's dungeon": ["rs:goblin","rs:goblin_guard","rs:goblin_with_spear","rs:rat"],
-        "38_49 the Observatory's dome": ["rs:observatory_professor:490"]
-    },
     "quest: Ratcatchers": {
         "30_73 Keldagrim's rat pits": ["rs:rat"],
         "44_79 a mansion": ["object 1281","object 1309"],

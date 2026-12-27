@@ -16,7 +16,6 @@ import { scrollOf } from './scrolls';
 export const SEXTANT = 'rs:sextant';
 export const WATCH = 'rs:watch';
 export const CHART = 'rs:chart';
-const PROFESSOR = 'rs:observatory_professor';
 const MURPHY = 'rs:murphy';
 const KOJO = 'rs:brother_kojo';
 
@@ -32,8 +31,8 @@ enum Told {
 const told = (player: Player): Told => player.savedMetadata[PROGRESS] ?? Told.nothing;
 const tell = (player: Player, now: Told): void => void (player.savedMetadata[PROGRESS] = now);
 
-/** Whether a scroll in the pack has coordinates on it. */
-const carriesCoordinates = (player: Player): boolean =>
+/** Whether a scroll in the pack has coordinates on it: to such as these alone the three speak of it. */
+export const carriesCoordinates = (player: Player): boolean =>
     player.inventory.items.some(
         item => item && scrollOf(item.itemId)?.scroll.scroll === item.itemId && scrollOf(item.itemId)?.scroll.sextant,
     );
@@ -71,7 +70,8 @@ const HOW: DialogueTree = [
 const KNOW_THE_WAY = `Once you know the coordinates of your position, you know which way you have to walk to get to the treasure's coordinates!`;
 const MURPHYS = `I think Murphy, the owner of the Fishing Trawler moored at Port Khazard, might be able to spare you a sextant. After that, the nearest clock tower is south of Ardougne - you could probably get a watch there.`;
 
-const trailTalk = (player: Player): DialogueTree => {
+/** The professor's part of it, which is one of the choices of his talk (quests/observatory-quest/professor.ts). */
+export const trailTalk = (player: Player): DialogueTree => {
     const remind: DialogueTree = [
         player => [Mood.neutral, `Can you remind me how to navigate?`],
         professor => [Mood.happy, `Certainly, it's not difficult.`],
@@ -151,11 +151,6 @@ const trailTalk = (player: Player): DialogueTree => {
     }
 };
 
-const professor: npcInteractionActionHandler = ({ player, npc }) =>
-    // UNVERIFIED (MF-102): that he comes straight to it. Lost City has it as one of the choices of his talk about his telescope, which
-    // comes with the Observatory Quest
-    carriesCoordinates(player) ? dialogue([player, { npc, key: 'professor' }], trailTalk(player)) : PASS;
-
 const murphy: npcInteractionActionHandler = ({ player, npc }) => {
     if (!carriesCoordinates(player)) {
         return PASS;
@@ -233,7 +228,6 @@ const kojo: npcInteractionActionHandler = ({ player, npc }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:treasure_trail_tools',
     hooks: [
-        { type: 'npc_interaction', npcs: PROFESSOR, options: 'talk-to', walkTo: true, first: true, handler: professor },
         { type: 'npc_interaction', npcs: MURPHY, options: 'talk-to', walkTo: true, first: true, handler: murphy },
         { type: 'npc_interaction', npcs: KOJO, options: 'talk-to', walkTo: true, first: true, handler: kojo },
     ],
