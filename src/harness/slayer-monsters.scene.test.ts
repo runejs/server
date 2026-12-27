@@ -131,6 +131,28 @@ describe('Slayer monsters', () => {
         expect(await messages()).toContain('Splash! The Mogre dives back into the water to search for fish.');
     });
 
+    it('keeps the mogre ashore theirs for whoever leaves the world and comes back', async () => {
+        const ashore = () => scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:mogre');
+        const from = self().position.copy();
+        self().teleport(new Position(SHORE.x, SHORE.y, 0));
+        await time.advance(3);
+        await pack('rs:fishing_explosive:6664', 'rs:fishing_explosive:6664');
+        await use('rs:fishing_explosive:6664', SPOT);
+        for (let tick = 0; tick < 12 && !ashore().length; tick++) {
+            await time.advance(1);
+        }
+        await scene.relog(time);
+        expect(ashore()).toHaveLength(1);
+        await player.openTab(3);
+        await use('rs:fishing_explosive:6664', SPOT);
+        await time.advance(8);
+        expect(ashore()).toHaveLength(1);
+        expect(count('rs:fishing_explosive:6664')).toBe(1);
+        ashore()[0]!.despawn();
+        self().teleport(from);
+        await time.advance(3);
+    });
+
     it('turns picked fungi into a zygomite, which only fungicide finishes', async () => {
         await pack('rs:fungicide_spray_10');
         const at = new Position(self().position.x + 1, self().position.y, 0);

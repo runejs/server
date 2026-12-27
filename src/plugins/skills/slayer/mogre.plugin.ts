@@ -59,8 +59,8 @@ const SHOUTS = [
     'I get you!',
 ];
 
-/** The mogre each player has drawn out. */
-const mogres = new WeakMap<Player, Npc>();
+/** The mogre each player has drawn out, by their name: it stays ashore a while without them, and is still theirs when they log in again. */
+const mogres = new Map<string, Npc>();
 
 const chebyshev = (a: Position, b: Position): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
@@ -75,6 +75,10 @@ const diveBack = async (mogre: Npc, player: Player): Promise<void> => {
         player.sendMessage('Splash! The Mogre dives back into the water to search for fish.');
     } catch {
         // Killed, or the player gone
+    } finally {
+        if (mogres.get(player.username) === mogre) {
+            mogres.delete(player.username);
+        }
     }
 };
 
@@ -88,7 +92,7 @@ const lure: itemOnObjectActionHandler = async ({ player, object, position }) => 
         player.overhead('If this thing explodes, I think I should stand a liiiiittle further away...');
         return;
     }
-    if (mogres.get(player)?.exists) {
+    if (mogres.get(player.username)?.exists) {
         player.sendMessage('There is already one Mogre attacking you!');
         return;
     }
@@ -126,7 +130,7 @@ const lure: itemOnObjectActionHandler = async ({ player, object, position }) => 
         return;
     }
     const mogre = await activeWorld.spawnNpc('rs:mogre', SPOTS[object.objectId], 'NORTH', 0, instance, { respawn: false });
-    mogres.set(player, mogre);
+    mogres.set(player.username, mogre);
     player.sendMessage('...and a Mogre appears!');
     mogre.say(SHOUTS[Math.floor(random() * SHOUTS.length)]);
     turnOn(mogre, player);
