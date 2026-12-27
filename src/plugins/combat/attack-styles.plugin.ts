@@ -2,10 +2,10 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment-change.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { findItem, onItemChanged } from '@engine/config/config-handler';
+import { tabIndex } from '@engine/interface/interface-state';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import { SidebarTab } from '@engine/world/actor/player/player';
 import { widgetScripts } from '@engine/world/config/widget';
 import { hasCombatTab } from '@plugins/tutorial-island/progress';
 import { attackStyleTables, selectStyle, selectedStyle } from './core/attack-styles';
@@ -21,7 +21,7 @@ export const showAttackStyleTab = (player: Player): void => {
     const name = wielded ? (findItem(wielded.itemId)?.name ?? 'Unknown') : 'Unarmed';
 
     player.modifyWidget(table.widget, { childId: 0, text: name });
-    player.setSidebarWidget(SidebarTab.COMBAT, table.widget);
+    player.setSidebarWidget(tabIndex.combat, table.widget);
     player.settings.attackStyle = style.varp;
     player.outgoingPackets.updateClientConfig(widgetScripts.attackStyle, style.varp);
     showDefensiveCasting(player);
@@ -93,7 +93,7 @@ const onTabButton: buttonActionHandler = ({ player, widgetId, buttonId }) => {
     if (table.styles[index].stance === 'autocast') {
         // A Spell style is chosen on the spell list, which takes the tab's place until a spell is picked
         openedSpellList(player, table.styles[index].defensive ?? false);
-        player.setSidebarWidget(SidebarTab.COMBAT, autocastListFor(player).widget);
+        player.setSidebarWidget(tabIndex.combat, autocastListFor(player).widget);
         return;
     }
     selectStyle(player, weaponStyle, index);
