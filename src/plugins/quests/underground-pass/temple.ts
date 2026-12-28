@@ -112,7 +112,8 @@ const TEMPLE: Area = { x: 2132, y: 4636, w: 12, h: 20, level: 1 };
  * UNVERIFIED (CB-123): all of the rain's numbers, which are Lost City's and name no source. Recording 2968 shows five bolts at once in some thirty
  * ticks, but after Old School had rebuilt the quest. That Protect from Magic keeps the hurt off is tip.it's of 28 September 2006: "(Protect from magic
  * extremely useful here! Put it on, and you want have any trouble)", which may mean the throw as well: that one is thrown back all the same is ours.
- * A film of 2006 or 2007 with its picture would settle it.
+ * Each bolt is heard as firewave_hit, as recorded there; the bank also has "iban lightning" (1341), which no recording plays, and which 2006 may have had.
+ * A film of 2006 or 2007 with its picture, and its sound, would settle it.
  */
 const RAIN = { every: 10, rounds: 8, bolts: 25, hurts: [5, 10] as const, x: 2136, y: 4639, w: 6, h: 12, level: 1 };
 const RAISES_ARM = 347;

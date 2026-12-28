@@ -1,3 +1,4 @@
+import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { Item, ORBS, Stage, hasBurntAll, notesOf, stageOf } from '@plugins/quests/underground-pass/stages';
@@ -5,6 +6,7 @@ import { WHISPERS } from '@plugins/quests/underground-pass/voices';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { questAt } from './util/quest-at';
+import { SentToPlayer } from './util/sent';
 import { told } from './util/told';
 import { Walker } from './util/walker/walker';
 
@@ -15,10 +17,12 @@ import { Walker } from './util/walker/walker';
  */
 describe('Underground Pass, the first cave', () => {
     const PLAY = 900_000;
+    const BRIDGE_DOWN = 3240;
     let scene: Scene;
     let time: Lockstep;
     let walker: Walker;
     let lines: string[];
+    let sent: SentToPlayer;
 
     const put = async (x: number, y: number, level = 0): Promise<void> => {
         walker.me.interfaceState.closeAllSlots();
@@ -37,6 +41,11 @@ describe('Underground Pass, the first cave', () => {
     const at = (x: number, y: number): { near: { x: number; y: number }; quiet: number } => ({
         near: { x, y },
         quiet: 6,
+    });
+    /** The ticks in which the bridge came down, and those in which it was heard to. */
+    const bridgeFell = (): { seen: number[]; heard: number[] } => ({
+        seen: sent.locs.filter(({ kind, id }) => kind === 'set' && id === BRIDGE_DOWN).map(({ tick }) => tick),
+        heard: sent.sounds.filter(({ id }) => id === soundId('rs:sound/upass_bridgefall')).map(({ tick }) => tick),
     });
     const stands = (): [number, number, number] => [walker.at.x, walker.at.y, walker.at.level];
     const nimble = (): void => {
@@ -59,6 +68,7 @@ describe('Underground Pass, the first cave', () => {
         questAt(walker.me, 'rs:plague_city', 'complete', { readScroll: true });
         questAt(walker.me, 'rs:biohazard', 'complete');
         lines = told(walker.me);
+        sent = new SentToPlayer(walker.me, scene.world);
         nimble();
     }, 240_000);
 
@@ -137,6 +147,8 @@ describe('Underground Pass, the first cave', () => {
             ]);
             expect([...stands(), stage()]).toEqual([2442, 9716, 0, Stage.overBridge]);
             expect(walker.me.equipment.has('rs:bronze_fire_arrows_lit')).toBe(false);
+            expect(bridgeFell().seen).toHaveLength(1);
+            expect(bridgeFell().heard).toEqual(bridgeFell().seen);
         },
         PLAY,
     );
@@ -149,6 +161,8 @@ describe('Underground Pass, the first cave', () => {
                 'You cross the lowered bridge.',
             ]);
             expect(stands()).toEqual([2447, 9716, 0]);
+            expect(bridgeFell().seen).toHaveLength(2);
+            expect(bridgeFell().heard).toEqual(bridgeFell().seen);
             expect(heard(await walker.talk('Koftik'))).toContain('perhaps you need it?');
             expect(walker.count(Item.cloth)).toBe(1);
             give('rs:bronze_fire_arrows_lit');

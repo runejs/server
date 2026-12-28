@@ -151,9 +151,15 @@ export const wrapsArrow: itemOnItemActionHandler = ({ player, usedItem, usedWith
 
 const BRIDGE = { up: 3239, falls: 3240, x: 2443, y: 9716 };
 const LEVER_DOWN = 3242;
+/**
+ * UNVERIFIED (CB-132): that the bridge is heard as it falls, and by whoever lets it down alone. Lost City is silent there; the sound is known by its name,
+ * upass_bridgefall, and nothing else plays it. A film or a recording of the bridge with its sound would settle it.
+ */
+const BRIDGE_FALLS = 'rs:sound/upass_bridgefall';
 const dropsBridge = (player: Player, ticks: number): void => {
     const bridge = mapObject(player, BRIDGE.up, BRIDGE.x, BRIDGE.y);
     if (bridge) {
+        player.playSound(BRIDGE_FALLS);
         void showStage(player.instance, bridge, BRIDGE.falls, standsFor(ticks));
     }
 };
