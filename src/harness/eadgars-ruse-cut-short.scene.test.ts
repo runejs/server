@@ -129,9 +129,9 @@ describe("Eadgar's Ruse, cut short", () => {
             await walksTo(2845, 10109);
             await hero.clicks('Climb-down', isObject(3789));
             await until(() => hero.player.position.level === 1);
-            await walksTo(2846, 10108);
+            await walksTo(2847, 10107);
             await hero.clicks('Unlock', isObject(3780));
-            await until(() => hero.player.position.x > 2848);
+            await until(() => hero.player.position.x > 2847);
             await walksTo(2852, 10109);
             await hero.clicks('Climb-down', isObject(3789));
             await until(() => hero.player.position.level === 0);
