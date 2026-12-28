@@ -1,5 +1,4 @@
 import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
-import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
@@ -9,6 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { openBook } from '@plugins/items/books/book-reader';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { hasMetHim, sendsStrangerOff } from './wise-old-man/acquaintance';
 import { BOOK_OF_FOLKLORE, BOOK_ON_CHICKENS, STRANGE_BOOK_SECTIONS } from './wise-old-mans-books';
 
 /**
@@ -16,8 +16,7 @@ import { BOOK_OF_FOLKLORE, BOOK_ON_CHICKENS, STRANGE_BOOK_SECTIONS } from './wis
  * these same objects (OSRS cap3202, cap3209, cap1768); the shelves date from 23 August 2005 (OSRS wiki). A search may turn
  * up one of his three books, and the shelves of tinderboxes hand one to a player who has none.
  *
- * Not here, as he has no script yet: to a player who has never spoken to him he says "It'd be politer to come and talk to
- * me before you start messing around with my possessions!", and the shelves stay shut (OSRS wiki, Transcript:Wise Old Man).
+ * They stay shut to a player who has never spoken to him (OSRS wiki, Transcript:Wise Old Man).
  */
 const BOOKS = 'The bookshelf contains lots of antiquarian books';
 const PLAIN_SHELVES = [
@@ -73,6 +72,10 @@ const turnUp = (player: Player): void => {
 const search =
     (line: string, after: (player: Player) => DialogueTree = () => []): objectInteractionActionHandler =>
     async ({ player }) => {
+        if (!hasMetHim(player)) {
+            await sendsStrangerOff(player);
+            return;
+        }
         turnUp(player);
         await dialogue([player], [text => line, ...after(player)]);
     };
@@ -116,24 +119,6 @@ const read =
     ({ player }: ItemInteractionAction): void =>
         openBook(player, title, [text]);
 
-/** Any of them used on him: he takes back every copy of all three in the pack. */
-const giveBack: itemOnNpcActionHandler = async ({ player, npc }) => {
-    await dialogue(
-        [player, { npc, key: 'oldMan' }],
-        [
-            player => [Mood.quiz, `Do you think I need to keep this?`],
-            oldMan => [Mood.neutral, `That's mine. I'll take it back, thank you very much!`],
-            execute(() => {
-                for (const { key } of FINDS) {
-                    while (player.inventory.has(key)) {
-                        player.removeFirstItem(gameId(key));
-                    }
-                }
-            }),
-        ],
-    );
-};
-
 const reads = (itemIds: string, handler: (action: ItemInteractionAction) => void | Promise<void>) => ({
     type: 'item_interaction' as const,
     widgets: widgets.inventory,
@@ -153,7 +138,5 @@ export default {
         reads(STRANGE_BOOK, readStrangeBook),
         reads(FOLKLORE, read(BOOK_OF_FOLKLORE)),
         reads(CHICKENS, read(BOOK_ON_CHICKENS)),
-
-        { type: 'item_on_npc', npcs: 'rs:wise_old_man', itemIds: [STRANGE_BOOK, FOLKLORE, CHICKENS], walkTo: true, handler: giveBack },
     ],
 };
