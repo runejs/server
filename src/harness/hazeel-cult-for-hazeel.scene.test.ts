@@ -159,9 +159,10 @@ describe('Hazeel Cult, for Hazeel', () => {
                 }
                 return npc;
             };
-            const ritual = await walker.talk('Alomone');
+            // No longer than he speaks: the ritual goes on by itself, and is watched
+            const ritual = await walker.talk('Alomone', [], 'Talk-to', 0);
             expect(said(ritual)).toContain('Yep. Got it right here.');
-            for (let tick = 0; tick < 6 && ways.length < 2; tick++) {
+            for (let tick = 0; tick < 8 && ways.length < 2; tick++) {
                 await walker.step();
             }
             expect(ways.map(({ at }) => at)).toEqual([
@@ -180,7 +181,7 @@ describe('Hazeel Cult, for Hazeel', () => {
             expect(onHisTile()).toEqual([]);
             const words = [...ritual];
             for (let tick = 0; tick < 200 && !isDone(walker.me); tick++) {
-                words.push(...(await walker.outcome([], 1)));
+                words.push(...(await walker.hearOut()));
                 expect(onHisTile()).toEqual([]);
             }
             // Once, in the film's words
