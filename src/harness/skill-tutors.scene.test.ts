@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import * as rolls from '@engine/world/skill-util/stat-random';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -72,10 +73,14 @@ describe('the skill tutors', () => {
         const target = (await player.look(12)).entities.find(
             entity => entity.type === 'npc' && entity.id === spot.id && entity.at.x === 3244 && entity.at.y === 3150,
         )!;
+        // At Fishing 1 a try gives in 49 of 256, and ten that miss in a row are no rarity: here the second one gives
+        const tries = jest.spyOn(rolls, 'statRandom').mockReturnValue(true).mockReturnValueOnce(false);
         await clickInView(player, time, target.ref, 'Net');
         for (let tick = 0; tick < 60 && !self().inventory.has(gameId('rs:raw_shrimp')); tick++) {
             await time.advance(1);
         }
+        expect(tries).toHaveBeenCalledTimes(2);
+        tries.mockRestore();
         expect(self().inventory.has(gameId('rs:raw_shrimp'))).toBe(true);
     });
 });
