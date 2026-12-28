@@ -1,5 +1,23 @@
 {
     "___note": "Scenery that is searched, by what it answers (src/plugins/objects/furniture). furniture.test.ts asks the 435 cache for every object of these names, so one that is in no list here fails. Names in brackets are Jagex's, from Lost City 377's pack and OSRS's gamevals.",
+    "somethingInside": {
+        "___source": "What a search turns up at times in 2006. 'You've found an old boot!' is on film, 12 October 2006 (7Y4lFp9fcSk, 7:21). The RuneScape wiki: crates 'used to give random items, such as damaged armour, broken arrows, broken staffs, broken glass, leather boots, leather gloves, and small amounts of coins' (25 June 2007), while on 12 February and 25 March 2007 they still did, and on 16 February 'crates or boxes'. The rest, and that sacks, chests, drawers and wardrobes have the same, is Lost City 377's (findsomethingnice.rs2), which cites global-rs of 26 October 2006 for coins, gloves and boots out of chests.",
+        "___unverified": "UNVERIFIED (FL-8): one search in ten, and each thing as likely as the next: Lost City's own guess. Seven such searches on films of 2005 to March 2007 have one find. The pot, the rusty sword and the buttons, and the words of all but the boot, are Lost City's too. A film of somebody who searches many would settle it.",
+        "oneIn": 10,
+        "things": [
+            { "item": "rs:leather_gloves", "called": "some gloves" },
+            { "item": "rs:leather_boots", "called": "some boots" },
+            { "item": "rs:pot", "called": "a pot" },
+            { "item": "rs:coins", "called": "some spare coins", "upTo": 10 },
+            { "item": "rs:broken_arrow", "called": "a broken arrow" },
+            { "item": "rs:broken_staff", "called": "a broken staff" },
+            { "item": "rs:rusty_sword", "called": "a rusty sword" },
+            { "item": "rs:damaged_armour", "called": "some damaged armour" },
+            { "item": "rs:broken_glass", "called": "some broken glass" },
+            { "item": "rs:old_boot", "called": "an old boot" },
+            { "item": "rs:buttons", "called": "some buttons" }
+        ]
+    },
     "search": {
         "crate": {
             "___source": "'You search the crate but find nothing.' is recorded 11 times (OSRS cap3202), on 16564 and 16565 where our map has them in Draynor Village. Lost City 377 scripts 354 to 12963 so.",

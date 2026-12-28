@@ -9,6 +9,7 @@ import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { SentToPlayer } from './util/sent';
+import { searchesFind } from './util/something-inside';
 
 /** A trail of level 1 through the client: a scroll dropped, read, followed to a crate, a chest, a hole and a person, and the last casket. */
 describe('treasure trails, level 1', () => {
@@ -53,6 +54,7 @@ describe('treasure trails, level 1', () => {
     };
 
     beforeAll(async () => {
+        searchesFind('nothing');
         scene = await Scene.create({ seed: 1504 });
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         ({ player, time } = await scene.begin());

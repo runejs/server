@@ -1,15 +1,16 @@
 import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { random } from '@engine/util/rng';
+import { random, randomBetween } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { standsFor } from '@engine/world/script-length';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { inTutorial } from '@plugins/tutorial-island/progress';
 import type { LandscapeObject } from '@runejs/filestore';
-import { opens, search } from '../../../../data/config/furniture.json';
+import { opens, search, somethingInside } from '../../../../data/config/furniture.json';
 import { afterTheGesture } from './after-the-gesture';
 
 /**
@@ -17,7 +18,7 @@ import { afterTheGesture } from './after-the-gesture';
  * that are searched, and chests, drawers, wardrobes and coffins that open and shut again. Which object is which is in
  * data/config/furniture.json, with where each line comes from; furniture.test.ts holds that list to the cache, so no
  * crate is forgotten. From the OSRS recordings where they have it, else 2004scape's and Lost City 377's `general_use`
- * scripts. Their rare "find something nice" roll is left out: they say its odds and lines are guesses.
+ * scripts. Now and then a search turns up some small thing, as it did until the spring of 2007 (`somethingInside` there).
  *
  * Content gives one particular piece its own behaviour with an object hook pinned to its tile (`at`), which
  * replaces these hooks there: a quest's clue in a bookcase, a chest with something in it.
@@ -68,6 +69,22 @@ const say =
 
 /** p_delay: the player is held for n ticks and one. */
 const pDelay = (player: Player, n: number): Promise<void> => player.delayManager.scriptDelay(n);
+
+/** A search that says there is nothing, but for the few that find some small thing (Lost City 377's findsomethingnice.rs2). Not for a newcomer. */
+const searches =
+    (what: string, nothing: string): objectInteractionActionHandler =>
+    async ({ player }) => {
+        if (inTutorial(player) || randomBetween(1, somethingInside.oneIn) !== 1) {
+            player.sendMessage(nothing);
+            return;
+        }
+        player.sendMessage(`You search the ${what}...`);
+        await pDelay(player, 2);
+        const { things } = somethingInside;
+        const { item: found, called, upTo } = things[randomBetween(0, things.length - 1)];
+        giveOrDrop(player, { itemId: gameId(found), amount: randomBetween(1, upTo ?? 1) });
+        await dialogue([player], [item => [found, `You've found ${called}!`]]);
+    };
 
 const searchBooks: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You search the books...');
@@ -172,9 +189,9 @@ const hook = (
 export default {
     pluginId: 'rs:furniture',
     hooks: [
-        hook(refs(search.crate.objects), 'search', say('You search the crate but find nothing.')),
-        hook(refs(search.boxes.objects), 'search', say('There is nothing interesting in these boxes.')),
-        hook(refs(search.sacks.objects), 'search', say("There's nothing interesting in these sacks.")),
+        hook(refs(search.crate.objects), 'search', searches('crate', 'You search the crate but find nothing.')),
+        hook(refs(search.boxes.objects), 'search', searches('boxes', 'There is nothing interesting in these boxes.')),
+        hook(refs(search.sacks.objects), 'search', searches('sacks', "There's nothing interesting in these sacks.")),
         hook(refs(search.books.objects), 'search', searchBooks, 'arrive-delay'),
         hook(refs(search.examCentre.objects), 'search', searchExamShelf, 'arrive-delay'),
         ...(['haystack', 'hay bale', 'hay bales'] as const).map(kind => hook(refs(search[kind].objects), 'search', searchHay(kind))),
@@ -186,7 +203,7 @@ export default {
                 open(() => chest.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CHEST_SOUNDS.open),
                 'arrive-delay',
             ),
-            hook(refs([chest.open]), 'search', say('You find nothing.')),
+            hook(refs([chest.open]), 'search', searches('chest', 'You find nothing.')),
             ...['shut', 'close'].map(option => hook(refs([chest.open]), option, shut(chest.closed, CHEST_SOUNDS.close), 'arrive-delay')),
         ]),
 
@@ -198,7 +215,7 @@ export default {
                 'arrive-delay',
             ),
             hook(refs([drawers.open]), 'shut', shut(drawers.closed, DRAWER_SOUNDS.close), 'arrive-delay'),
-            hook(refs([drawers.open]), 'search', say('The drawers are empty.')),
+            hook(refs([drawers.open]), 'search', searches('drawers', 'The drawers are empty.')),
         ]),
 
         // UNVERIFIED (SO-6): what a cupboard says is Lost City 377's (cupboards.rs2); no recording has one of these. The two
@@ -229,7 +246,7 @@ export default {
                 ),
                 'arrive-delay',
             ),
-            hook(refs([wardrobe.open]), 'search', say('The wardrobe is empty.'), 'arrive-delay'),
+            hook(refs([wardrobe.open]), 'search', searches('wardrobe', 'The wardrobe is empty.'), 'arrive-delay'),
             hook(refs([wardrobe.skeleton]), 'search', say("Eek! There's a skeleton in there."), 'arrive-delay'),
             hook(refs([wardrobe.open, wardrobe.skeleton]), 'close', shut(wardrobe.closed, WARDROBE_SOUNDS.close), 'arrive-delay'),
         ]),

@@ -1,10 +1,18 @@
 import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { actionHookMap } from '@engine/plugins/loader';
 import { Position } from '@engine/world/position';
+import { somethingInside } from '../../data/config/furniture.json';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
+import { searchesFind } from './util/something-inside';
+
+// What a search turns up is left to the dice in one test alone, which asks for it
+beforeAll(() => searchesFind('nothing'));
+afterAll(() => searchesFind('as in the game'));
 
 /**
  * Camelot's furniture answers with the game's lines: bookcases, crates and sacks hold nothing, a chest and the
@@ -266,6 +274,23 @@ describe('furniture about F2P towns', () => {
 
     it("finds nothing in Draynor's crates", () => {
         expect(chat(crate)).toEqual(['You search the crate but find nothing.']);
+    });
+
+    it('finds some small thing in a crate, when it does, and puts it in the pack', async () => {
+        const self = scene.world.findPlayer(scene.username)!;
+        self.inventory.clear();
+        await standAt(3090, 3257);
+        searchesFind('something');
+        try {
+            expect(chat(await click([16564, 16565], 'Search', 4))).toEqual(['You search the crate...']);
+        } finally {
+            searchesFind('nothing');
+        }
+        const [box] = await new Conversation(player, time).until("You've found", 5);
+        const found = self.inventory.items.filter(Boolean);
+        expect(found).toHaveLength(1);
+        const { called } = somethingInside.things.find(({ item }) => gameId(item) === found[0]!.itemId)!;
+        expect(box).toBe(`You've found ${called}!`);
     });
 
     it("opens, searches and closes Draynor's wardrobe, with its sounds", () => {
