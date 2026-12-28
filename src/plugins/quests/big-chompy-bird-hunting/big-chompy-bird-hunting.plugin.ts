@@ -1,6 +1,5 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
@@ -98,4 +97,4 @@ export default {
         { type: 'item_on_object', objectIds: object(SPIT), walkTo: true, handler: birdOnSpit },
         { type: 'item_on_item', items: SEASONED_RAW, handler: seasonsRaw },
     ],
-} satisfies ContentPlugin;
+};

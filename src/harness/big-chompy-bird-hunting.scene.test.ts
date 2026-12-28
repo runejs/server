@@ -97,7 +97,18 @@ describe('Big Chompy Bird Hunting', () => {
         scene = await Scene.create({ seed: 246, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         scene.placePlayer({
             at: { x: 2634, y: 2984 },
-            skills: { hitpoints: 99, defence: 99, ranged: 80, cooking: 99, woodcutting: 60, fletching: 20, crafting: 20, strength: 20 },
+            // Strong enough for the ogres and wolves about to let them be
+            skills: {
+                hitpoints: 99,
+                attack: 99,
+                strength: 99,
+                defence: 99,
+                ranged: 80,
+                cooking: 99,
+                woodcutting: 60,
+                fletching: 20,
+                crafting: 20,
+            },
             settings: { runEnabled: true },
             inventory: [
                 { itemId: gameId('rs:rune_axe'), amount: 1 },

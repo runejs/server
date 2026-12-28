@@ -12,6 +12,9 @@ import { freeTileAround } from '@plugins/combat/core/squares';
 /** What anybody else who goes for it is told: the same to all, or by who asks. */
 type Refusal = string | ((other: Player) => string);
 
+/** What is seen of it as its time is up, before it is gone. */
+type Leaves = (npc: Npc) => Promise<void>;
+
 /** A monster that has come for one player alone, whom nobody else may strike: a quest's, in each of its forms. */
 interface Foe {
     npc: Npc;
@@ -19,6 +22,7 @@ interface Foe {
     /** The tick in which it is gone, if it still stands. */
     until: number;
     refusal: Refusal;
+    leaves?: Leaves;
 }
 const foes = new Map<Npc, Foe>();
 /** The first forms of those sent for that are not here yet. */
@@ -53,6 +57,9 @@ const goesInTime = async (foe: Foe): Promise<void> => {
     while (foe.npc.exists && activeWorld.currentTick < foe.until) {
         await schedule(foe.until - activeWorld.currentTick);
     }
+    if (foe.npc.exists && !isDying(foe.npc)) {
+        await foe.leaves?.(foe.npc);
+    }
     if (!isDying(foe.npc)) {
         vanishes(foe.npc);
     }
@@ -81,6 +88,7 @@ export interface Coming {
     isOneOfMany?: boolean;
     /** How far it strolls from where it came; it stays put otherwise. */
     wanders?: number;
+    leaves?: Leaves;
 }
 
 /** For so many ticks, or until the player has gone from the world. Nothing comes for whom it has come, or been sent for, already, but one of many. */
@@ -103,7 +111,7 @@ export const comesFor = async (player: Player, form: string, coming: Coming): Pr
 const comes = async (
     player: Player,
     form: string,
-    { refusal, stays, at, face = 'SOUTH', wait = 0, isWanted = () => true, hasArrow = false, wanders = 0 }: Coming,
+    { refusal, stays, at, face = 'SOUTH', wait = 0, isWanted = () => true, hasArrow = false, wanders = 0, leaves }: Coming,
 ): Promise<Npc | undefined> => {
     if (wait > 0) {
         await schedule(wait);
@@ -113,7 +121,7 @@ const comes = async (
     }
     const tile = at ?? freeTileAround(player, player.position, 1, 2) ?? player.position.copy();
     const npc = await activeWorld.spawnNpc(form, tile, face, wanders, player.instance, { respawn: false });
-    const foe: Foe = { npc, player, refusal, until: activeWorld.currentTick + stays };
+    const foe: Foe = { npc, player, refusal, until: activeWorld.currentTick + stays, leaves };
     foes.set(npc, foe);
     if (hasArrow) {
         arrows.set(player, npc);

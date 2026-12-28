@@ -27,7 +27,7 @@ export const DEAD_BIRD = 'rs:chompy_bird:1016';
 
 export const BOWS = ['rs:ogre_bow', 'rs:comp_ogre_bow'];
 
-const Seq = { LANDS: 1014, EATS: 1011 };
+const Seq = { LANDS: 1014, EATS: 1011, FLIES_OFF: 1015 };
 const BURST = 240;
 /** The burst is seen so many client cycles after it is heard. */
 const SEEN_AFTER = 30;
@@ -41,6 +41,7 @@ const COMES_ONE_IN = 5;
 const BIRD_STAYS = 100;
 const COMES_DOWN = 4;
 const STROLLS = 3;
+// UNVERIFIED (MT-90): how often, and so how seldom one eats. Lost City's, whose author asks the same
 const LOOKS_FOR_TOADS_EVERY = 10;
 const SEES_TOADS = 2;
 
@@ -139,7 +140,8 @@ export const comesDown = async (toad: Npc, hunter: Player): Promise<void> => {
     }
     const bird = await comesFor(hunter, BIRD, {
         at,
-        stays: BIRD_STAYS,
+        stays: BIRD_STAYS - FLIGHT_TICKS,
+        leaves: fliesOff,
         wanders: STROLLS,
         hasArrow: true,
         isOneOfMany: true,
@@ -150,6 +152,18 @@ export const comesDown = async (toad: Npc, hunter: Player): Promise<void> => {
         bird.say('Sqwirk!');
         void looksForToads(bird, hunter);
     }
+};
+
+/**
+ * Unshot, it flies away: so the RuneScape wiki's guide of 5 June 2007. UNVERIFIED (MT-90): that this is how it looks. chompy_death, Jagex's name notwithstanding,
+ * has it climb forward out of sight in 54 cycles, as it has come; the fall is another movement, which ends as the dead one lies. A film would settle it.
+ */
+const FLIGHT_TICKS = 2;
+const fliesOff = async (bird: Npc): Promise<void> => {
+    bird.haltRandomMovement();
+    bird.walkingQueue.clear();
+    bird.playAnimation(Seq.FLIES_OFF);
+    await schedule(FLIGHT_TICKS);
 };
 
 const isAtEase = (bird: Npc): boolean => bird.exists && !isDying(bird);

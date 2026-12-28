@@ -13,6 +13,7 @@ jest.mock('@engine/world', () => ({
 // A stay never ends here by itself; a wait before one comes is let go by the test
 const waits: (() => void)[] = [];
 jest.mock('@engine/world/task', () => ({ schedule: () => new Promise<void>(resolve => waits.push(resolve)) }));
+jest.mock('@engine/world/actor/util', () => ({ isNpc: () => true }));
 jest.mock('@plugins/combat/core/attack-rules', () => ({ setAttackRule: jest.fn() }));
 jest.mock('@plugins/combat/core/combat-state', () => ({ isDying: () => false }));
 jest.mock('@plugins/combat/core/squares', () => ({ freeTileAround: () => null }));
