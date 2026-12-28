@@ -199,8 +199,7 @@ describe('Big Chompy Bird Hunting, cut short', () => {
             await until(() => lines.includes('You add the bloated toad to your inventory.'));
             expect(lines).toContain('One of your bloated toads manages to escape.');
             expect([held(TOAD), held('rs:ogre_bellows_2')]).toEqual([3, 1]);
-            carries('rs:ogre_bellows_3');
-            fillPack(hero.player);
+            fillPack(hero.player, { 'rs:ogre_bellows_3': 1 });
             await uses('rs:ogre_bellows_3', isToad);
             await until(() => lines.includes(`You don't have space to carry that.`));
             expect(held('rs:ogre_bellows_3')).toBe(1);
@@ -330,9 +329,8 @@ describe('Big Chompy Bird Hunting, cut short', () => {
         async () => {
             set('complete', { kills: 52 });
             hero.player.equipment.clear();
-            carries(BOW);
             const ask = ['Can I have a hat please?'];
-            fillPack(hero.player);
+            fillPack(hero.player, { [BOW]: 1 });
             const slots = hero.player.inventory.items.flatMap((item, slot) => (item && item.itemId !== gameId(BOW) ? [slot] : []));
             hero.player.inventory.remove(slots[0]);
             expect(await hears(RANTZ, ask)).toContain('too much junk for da flappy hat');
