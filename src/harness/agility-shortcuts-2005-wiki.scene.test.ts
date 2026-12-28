@@ -3,7 +3,7 @@ import { Scene } from './scene';
 import { shortcutUser } from './util/use-shortcut';
 
 /**
- * The agility shortcuts of 2005 and 2006 nobody was recorded using, built from OSRS's ends and the OSRS wiki: each from
+ * The agility shortcuts of 2005 and 2006 nobody was recorded using, but three, built from OSRS's ends and the OSRS wiki: each from
  * one end to the other, and what it pays. Where the wiki gives a slip rate even a 99 can slip, so either pay will do.
  */
 describe('the unrecorded 2005 and 2006 agility shortcuts', () => {

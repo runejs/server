@@ -8,12 +8,17 @@ import { hasAgility, hurt, scramble, squeezeCrevice, squeezePastWall, squeezePip
  * UNRECORDED: the agility shortcuts of 2005 and 2006 nobody was recorded using. Where the 2006 map has them, on the 435
  * cache's ids, they run from end to end as OSRS's transports have them (the Shortest Path data, by Jagex's names), at
  * the OSRS wiki's levels, XP and slip rates (Mod Ash's, research NS-49..58), each with the move of the recorded
- * shortcut most like it; but Zanaris' jutting walls, which are recorded whole. A slip is shown by its hurt alone: no source gives its message or animation. None asks for a
- * quest: Jagex's Knowledge Base of 22 Oct 2006 (article 1919), which names Fishing Contest for the Catherby cliffs, says None
+ * shortcut most like it. Three have been recorded since: Zanaris' jutting walls, the Dwarven Mine's crevice (OSRS 359,
+ * t100 and t414) and Trollheim's medium rocks. A slip is shown by its hurt alone, but for the walls': no source gives
+ * its message or animation. None asks for a quest: Jagex's Knowledge Base of 22 Oct 2006 (article 1919), which names Fishing Contest for the Catherby cliffs, says None
  * for the way down from Trollheim and for the Arandar pass, though OSRS has a lock on both today.
  */
 
-type Move = { kind: 'scramble'; ticks: number } | { kind: 'crevice' } | { kind: 'pipe'; squeezes: number[] } | { kind: 'jutting-wall' };
+type Move =
+    | { kind: 'scramble'; ticks: number; isHeard?: number }
+    | { kind: 'crevice' }
+    | { kind: 'pipe'; squeezes: number[] }
+    | { kind: 'jutting-wall' };
 
 interface Crossing {
     /** Where on the map, for the messages and the reader. */
@@ -35,7 +40,7 @@ interface Crossing {
 const TROLLHEIM_SLIP = { low: 170, high: 253, xp: 0 };
 
 // UNVERIFIED (CW-1): how every shortcut below moves the player, with its sounds and timing, is a recorded shortcut's most
-// like it, but Zanaris' walls (squeezePastWall). The levels are Jagex's of October 2006. A recording of any of
+// like it, but the three recorded. The levels are Jagex's of October 2006. A recording of any of
 // them in use would settle it.
 const SHORTCUTS: Record<string, Crossing[]> = {
     // Trollheim's cliffside scrambles (troll_mountain_climbrock_2/3/4, trollheim_wildy_climb_rocks)
@@ -52,7 +57,8 @@ const SHORTCUTS: Record<string, Crossing[]> = {
             ],
             level: 43,
             xp: 8,
-            move: { kind: 'scramble', ticks: 4 },
+            // OSRS 739, t1603: its sound three times
+            move: { kind: 'scramble', ticks: 4, isHeard: 3 },
             slip: { ...TROLLHEIM_SLIP, hurt: [1, 4] },
         },
     ],
@@ -301,7 +307,7 @@ const travel = async (player: Player, crossing: Crossing, from: Position, to: Po
     const move = crossing.move;
     switch (move.kind) {
         case 'scramble':
-            return scramble(player, to, move.ticks);
+            return scramble(player, to, move.ticks, move.isHeard);
         case 'crevice':
             return squeezeCrevice(player, dx, dy, tiles);
         case 'pipe':

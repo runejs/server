@@ -194,13 +194,17 @@ export const squeezePastWall = async (player: Player, to: Position, isSure: bool
 /** Ten client cycles into a scramble it begins, and is heard: so 8 of 9 recorded (OSRS 1463 and 739 at Trollheim, 2950 at Waterbirth and Shilo Village). */
 const SCRAMBLES_AFTER = 10;
 
-/** A cliffside scramble: across the rocks to `to` in one climb (1148) lasting `ticks`, as Trollheim's easy one. */
-export const scramble = async (player: Player, to: Position, ticks: number): Promise<void> => {
+/**
+ * A cliffside scramble: across the rocks to `to` in one climb (1148) lasting `ticks`, as Trollheim's easy one, and stopped as they are over: so all 53
+ * recorded. How often its sound is played is each place's own, once a tick unless told.
+ */
+export const scramble = async (player: Player, to: Position, ticks: number, isHeard: number = ticks): Promise<void> => {
     const [dx, dy] = towards(player.position, to);
     player.playAnimation({ id: Seq.CLIMB_ROCKS, delay: SCRAMBLES_AFTER });
-    player.playSound(Sound.CLIMBING_LOOP, ticks, SCRAMBLES_AFTER);
+    player.playSound(Sound.CLIMBING_LOOP, isHeard, SCRAMBLES_AFTER);
     player.exactMove(to, ticks * CYCLES, directionOf(dx, dy));
     await pDelay(ticks - 1);
+    player.stopAnimation();
 };
 
 /** Stepping stones: a jump (741, jump) a tick onto each tile of the path, as Brimhaven dungeon's. */
