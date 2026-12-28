@@ -71,7 +71,7 @@ describe('Biohazard', () => {
             give('rs:spade');
             expect(heard(await walker.useOn('rs:spade', 'Mud patch', 'object'))).toContain("The ground's been filled in and packed hard.");
 
-            await put(2612, 3322);
+            await put(2613, 3324);
             await walker.use('Cupboard', 'Open');
             expect(heard(await walker.use('Cupboard', 'Search'))).toContain('I guess pigeons really love this stuff.');
             expect(walker.count(Item.feed)).toBe(0);
@@ -86,7 +86,7 @@ describe('Biohazard', () => {
     it(
         'throws feed on the watchtower, lets the pigeons go, and climbs over the wall',
         async () => {
-            await put(2612, 3322);
+            await put(2613, 3324);
             expect(heard(await walker.talk('Jerico', ['Maybe I could use your messenger pigeons to distract them?']))).toContain(
                 'The pigeons are around the back of my house',
             );
@@ -166,12 +166,8 @@ describe('Biohazard', () => {
     it(
         'fights the one upstairs for his key, and finds the distillator',
         async () => {
-            const upstairs = async (): Promise<void> => {
-                const [stair] = [await walker.seen(/Stair/, 'object', { option: 'Walk-up' })].filter(Boolean);
-                await walker.use(stair!.id!, stair!.options[0]);
-                expect(walker.at.level).toBe(1);
-            };
-            await upstairs();
+            await walker.climb('Climb-up', { x: 2542, y: 3324 });
+            expect(walker.at.level).toBe(1);
             await walker.use(2034, 'Open');
             expect(walker.at.x).toBeGreaterThanOrEqual(2547);
             expect(await since(() => walker.use(2058, 'Open', { quiet: 6 }))).toEqual(['The gate is locked.', 'You need a key.']);
