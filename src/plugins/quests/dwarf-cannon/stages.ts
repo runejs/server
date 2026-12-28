@@ -1,5 +1,5 @@
 import { questProgressOf } from '@engine/action/hook/hook-filters';
-import type { QuestVarps } from '@engine/config/quest-config';
+import type { PlayerQuest, QuestVarps } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
@@ -47,9 +47,11 @@ export const goesFrom = (player: Player, from: number, to: number): void => {
 
 /** The six broken railings, each an object of its own that is whole once the player has mended it. */
 export const RAILINGS = [15590, 15591, 15592, 15593, 15594, 15595] as const;
+type QuestSoFar = Pick<PlayerQuest, 'complete' | 'progress' | 'metadata'>;
 const mended = (player: Player): number[] => (player.getQuest(QUEST_ID).metadata.railings as number[] | undefined) ?? [];
-export const isMended = (player: Player, railing: number): boolean =>
-    stageOf(player) >= Stage.checksTower || mended(player).includes(railing);
+const isWhole = ({ complete, progress, metadata }: QuestSoFar, railing: number): boolean =>
+    complete || Number(progress) >= Stage.checksTower || ((metadata.railings as number[] | undefined) ?? []).includes(railing);
+export const isMended = (player: Player, railing: number): boolean => isWhole(player.getQuest(QUEST_ID), railing);
 export const mends = (player: Player, railing: number): void => {
     player.getQuest(QUEST_ID).metadata.railings = [...new Set([...mended(player), railing])];
     player.sendQuestVarps(QUEST_ID);
@@ -79,7 +81,7 @@ export const cannonVarps: QuestVarps = (quest, player) => {
         ...Varbit.tools.map((varbit, nth) => ({ varbit, value: tool === nth ? 1 : 0 })),
         { varbit: Varbit.safety, value: safetyIsOn ? 1 : 0 },
         { varbit: Varbit.spring, value: springIsSet ? 1 : 0 },
-        ...Varbit.railings.map((varbit, nth) => ({ varbit, value: isMended(player, RAILINGS[nth]) ? 1 : 0 })),
+        ...Varbit.railings.map((varbit, nth) => ({ varbit, value: isWhole(quest, RAILINGS[nth]) ? 1 : 0 })),
     ];
 };
 

@@ -276,6 +276,16 @@ describe('Dwarf Cannon, cut short', () => {
                 await readsOut();
                 expect(held(key)).toBe(1);
             }
+            // The one page of the notes, as a book
+            carries(NOTES);
+            await hero.channel.openTab(3);
+            await time.advance(1);
+            const [{ ref }] = (await hero.channel.look(0)).inventory.filter(({ id }) => id === gameId(NOTES));
+            await hero.channel.click(ref, 'Read');
+            await time.advance(2);
+            const open = Object.values((await hero.channel.interfaces()).widgets).flat();
+            expect(open.map(widget => widget?.text ?? '').join(' ')).toContain('Ammo for the Dwarf Multi');
+            await hero.channel.screenshot('.harness/dwarf-cannon-notes.png');
             // With one of the two the Captain is not served
             carries(MOULD);
             await put(BY_LAWGOF);
