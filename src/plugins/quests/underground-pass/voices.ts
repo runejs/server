@@ -9,7 +9,7 @@ import { Stage, stageOf } from './stages';
  * Iban's whispering, in the chatbox alone, a while after one steps into certain corners of the pass: Lost City 377's, whose corners come from Jagex's
  * Ash by way of Old School. It draws among the first eight of these; "I will release you..." is on the film of May 2007, so all eleven are drawn here.
  */
-const WHISPERS = [
+export const WHISPERS = [
     "I see you adventurer... you can't hide.",
     'Make them all pay!',
     "Iban will save you... He'll save us all.",

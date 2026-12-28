@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { ELEMENTS, Item, OFFERINGS, ORBS, QUEST_ID, Stage, isDone, isOnDoll, stageOf } from '@plugins/quests/underground-pass/stages';
+import { WHISPERS } from '@plugins/quests/underground-pass/voices';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { questAt } from './util/quest-at';
@@ -26,7 +27,8 @@ describe('Underground Pass, the great cavern', () => {
     const since = async (act: () => Promise<unknown>): Promise<string[]> => {
         const before = lines.length;
         await act();
-        return lines.slice(before);
+        // Whatever Iban whispers meanwhile is by the dice
+        return lines.slice(before).filter(line => !WHISPERS.includes(line));
     };
     const at = (x: number, y: number, quiet = 6): { near: { x: number; y: number }; quiet: number } => ({ near: { x, y }, quiet });
     const stands = (): [number, number, number] => [walker.at.x, walker.at.y, walker.at.level];
@@ -60,8 +62,8 @@ describe('Underground Pass, the great cavern', () => {
         async () => {
             await walker.go(2162, 4724, 1);
             await walker.go(2161, 4724);
-            await walker.use(3254, 'Cross', at(2158, 4724));
-            expect(lines.slice(-2)).toEqual(['You attempt to walk over the remaining bridge...', '... you manage to cross safely.']);
+            const crossed = await since(() => walker.use(3254, 'Cross', at(2158, 4724)));
+            expect(crossed).toEqual(['You attempt to walk over the remaining bridge...', '... you manage to cross safely.']);
             expect(stands()).toEqual([2157, 4724, 1]);
             await walker.use(3254, 'Cross', at(2158, 4724));
             expect(stands()).toEqual([2161, 4724, 1]);
@@ -167,6 +169,7 @@ describe('Underground Pass, the great cavern', () => {
             await put(2324, 9803);
             expect(heard(await walker.talk('Klank'))).toContain('give Iban a slap for me!');
             await wears(Item.gauntlets);
+            await walker.go(2310, 9801);
             await walker.take(Item.bucket);
             await put(2326, 9800);
             expect(await since(() => walker.useOn(Item.bucket, 'Barrel', 'object'))).toEqual(['You fill the bucket with dwarf brew.']);

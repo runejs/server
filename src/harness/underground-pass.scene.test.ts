@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { Item, ORBS, Stage, hasBurntAll, notesOf, stageOf } from '@plugins/quests/underground-pass/stages';
+import { WHISPERS } from '@plugins/quests/underground-pass/voices';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { questAt } from './util/quest-at';
@@ -30,7 +31,8 @@ describe('Underground Pass, the first cave', () => {
     const since = async (act: () => Promise<unknown>): Promise<string[]> => {
         const before = lines.length;
         await act();
-        return lines.slice(before);
+        // Whatever Iban whispers meanwhile is by the dice
+        return lines.slice(before).filter(line => !WHISPERS.includes(line));
     };
     const at = (x: number, y: number): { near: { x: number; y: number }; quiet: number } => ({
         near: { x, y },
@@ -102,7 +104,7 @@ describe('Underground Pass, the first cave', () => {
 
             const met = heard(await walker.talk('Koftik', ['What does it say?']));
             expect(met).toContain('Charred arrows?');
-            expect((await walker.screen()).join(' ')).toContain('It began as a whisper in my ears.');
+            expect((await walker.screen()).join(' ')).toContain('only Zamorak can unlock');
             await walker.closeScreen();
             expect(walker.count(Item.cloth)).toBe(1);
 
@@ -275,7 +277,7 @@ describe('Underground Pass, the first cave', () => {
             await walker.take(Item.journal);
             await walker.item(Item.journal, 'Read');
             await time.advance(8);
-            expect((await walker.screen()).join(' ')).toContain('I came to cleanse these mountain');
+            expect((await walker.screen()).join(' ')).toContain('treacherous');
             await walker.closeScreen();
             const thrown = await since(() => walker.use(3264, 'Climb-down', { quiet: 8 }));
             expect(thrown).toContain('... A mystical force seems to blast you out of the well!');

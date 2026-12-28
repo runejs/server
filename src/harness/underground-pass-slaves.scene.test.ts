@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { Item, OFFERINGS, ORBS, QUEST_ID, Stage, hasOfferedAll, stageOf } from '@plugins/quests/underground-pass/stages';
+import { WHISPERS } from '@plugins/quests/underground-pass/voices';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { questAt } from './util/quest-at';
@@ -26,7 +27,8 @@ describe('Underground Pass, the second cave', () => {
     const since = async (act: () => Promise<unknown>): Promise<string[]> => {
         const before = lines.length;
         await act();
-        return lines.slice(before);
+        // Whatever Iban whispers meanwhile is by the dice
+        return lines.slice(before).filter(line => !WHISPERS.includes(line));
     };
     const at = (x: number, y: number, quiet = 6): { near: { x: number; y: number }; quiet: number } => ({ near: { x, y }, quiet });
     const stands = (): [number, number, number] => [walker.at.x, walker.at.y, walker.at.level];
@@ -101,13 +103,13 @@ describe('Underground Pass, the second cave', () => {
         'edges along the ledge and back, and over five narrow bridges',
         async () => {
             await walker.go(2375, 9644);
-            expect(await since(() => walker.use(3238, 'Cross', at(2374, 9643)))).toEqual([
+            expect(await since(() => walker.use(3238, 'Cross', at(2374, 9644)))).toEqual([
                 'You put your foot on the ledge and try to edge across...',
             ]);
             expect(stands()).toEqual([2374, 9638, 0]);
             await walker.use(3238, 'Cross', at(2374, 9639));
             expect(stands()).toEqual([2375, 9644, 0]);
-            await walker.use(3238, 'Cross', at(2374, 9643));
+            await walker.use(3238, 'Cross', at(2374, 9644));
             for (const [x, y] of [
                 [2380, 9634],
                 [2387, 9631],
