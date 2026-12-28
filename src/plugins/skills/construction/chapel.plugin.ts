@@ -9,7 +9,6 @@ import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { prayAtAltar } from '@plugins/combat/prayer/prayers';
-import { playChurchMusic } from '@plugins/objects/church-music';
 import { takeItems } from '@plugins/travel/fare';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type Home, homeOf } from './home';
@@ -140,13 +139,16 @@ const light: objectInteractionActionHandler = async ({ player, object }) => {
  * human_use_windchimes for what hangs, human_use_chapel_organ, and the cache's sounds of their names.
  *
  * UNVERIFIED (MF-135): which movement and sound the bells have. A film of 2006-07 of them played, with its sound, would settle it.
- * UNVERIFIED (MT-78): that a house's organ plays the church pieces; nobody recorded one. The world's organs do, by Lost City 377. A film of 2006-07 of it played
- * would settle it.
+ * A house's organ plays "Happy Organ" (the OSRS wiki: "when using the Church organ in a player-owned house", 31 May 2006); the world's organs the church pieces, by
+ * Lost City 377. Three jingles of our cache are written for a church organ, 72 to 74, a happy, a moody and a spooky one: 72 is the one in major.
+ *
+ * UNVERIFIED (MT-91): that "Happy Organ" is 72. It rests on the notes alone, nobody recorded a house's organ.
  */
+const HAPPY_ORGAN = 'rs:jingle_72';
 const INSTRUMENTS: { animation: number; sound?: string; music?: (player: Player) => void }[] = [
     { animation: 3674, sound: 'rs:sound/windchimes_work' },
     { animation: 3674, sound: 'rs:sound/bell_peal' },
-    { animation: 3675, music: playChurchMusic },
+    { animation: 3675, music: player => player.music.jingle(HAPPY_ORGAN) },
 ];
 const instruments = new Map(piecesOf('chapel', 'musical').map(({ objects }, place) => [objects[0], INSTRUMENTS[place]]));
 const play: objectInteractionActionHandler = ({ player, object }) => {

@@ -25,12 +25,16 @@ export const canAffordSkillcape = (player: Player): boolean => coinsHeld(player)
 /** The cape and the hood need a slot each. */
 export const hasRoomForSkillcape = (player: Player): boolean => player.inventory.getOpenSlotCount() >= 2;
 
-/** Takes the price and gives the cape (trimmed with a second 99) and the hood; the caller has checked both. */
+/** "Cape of Accomplishment", of 18 October 2006 as the capes: in the tick of the master's last words (OSRS, 1040 t197, 1506 t1275, 3129 t1408). */
+const JINGLE = 'rs:jingle_231';
+
+/** Takes the price and gives the cape (trimmed with a second 99) and the hood, to its jingle; the caller has checked both. */
 export const sellSkillcape = (player: Player, skill: SkillName, hood: string): void => {
     const cape = SKILL_CAPES[skill];
     payCoins(player, SKILLCAPE_PRICE);
     player.giveItem(skillsMastered(player) > 1 && cape.trimmed ? cape.trimmed : cape.untrimmed);
     player.giveItem(gameId(hood));
+    player.music.jingle(JINGLE);
 };
 
 /** Whether the player has this skill's cape, trimmed or not, carried or worn. */

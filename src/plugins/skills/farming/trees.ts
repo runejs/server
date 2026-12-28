@@ -192,6 +192,9 @@ export const plantsSapling = async (player: Player, object: string, sapling: str
 
 const EXAMINED: Partial<Record<Crop['kind'], string>> = { bush: 'bush', cactus: 'cactus', 'spirit tree': 'Spirit Tree' };
 
+/** "A Healthy Cactus" (Jagex, 11 July 2005), in the tick of the line (OSRS, 1863 t1850); no other plant has one. */
+const HEALTHY_CACTUS = 'rs:jingle_9';
+
 export const checks = (player: Player, object: string): void => {
     const patch = patchOf(farmOf(player), object);
     const crop = cropOn(patch);
@@ -202,6 +205,9 @@ export const checks = (player: Player, object: string): void => {
     shows(player, object);
     player.sendMessage([`You examine the ${EXAMINED[crop.kind] ?? 'tree'} for signs of disease and find that it is in`, 'perfect health.']);
     player.skills.addExp('farming', crop.checking);
+    if (crop.kind === 'cactus') {
+        player.music.jingle(HEALTHY_CACTUS);
+    }
 };
 
 /** One after another, until there is no more of it, or no room. */
