@@ -4,6 +4,7 @@ import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { Item, Stage, isDone, stageOf } from '@plugins/quests/biohazard/stages';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { placeBystander } from './util/bystander';
 import { questAt } from './util/quest-at';
 import { told } from './util/told';
 import { Walker } from './util/walker/walker';
@@ -108,11 +109,17 @@ describe('Biohazard', () => {
                 'The mourners do not seem to notice',
             ]);
             expect(stage()).toBe(Stage.threwFeed);
+            const seen: string[] = [];
+            const farOff = new Position(2574, 3300, 0);
+            const { leave } = await placeBystander(scene.world, 'birdwatcher', farOff, packet => void seen.push(packet));
             const flown = await since(async () => {
                 await walker.item(Item.pigeons, 'Open');
                 await time.advance(8);
             });
             expect(flown).toEqual(['The pigeons fly towards the watch tower', 'The mourners frantically try to scare them away']);
+            // Twelve tiles off, and well in their view
+            expect(seen.filter(packet => packet === 'sendProjectile')).toHaveLength(3);
+            leave();
             expect([stage(), walker.count(Item.pigeons), walker.count(Item.emptyCage)]).toEqual([Stage.freedPigeons, 0, 1]);
 
             await put(2560, 3266);

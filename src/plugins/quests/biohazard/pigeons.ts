@@ -186,10 +186,12 @@ const OFFSET = 10;
 const PER_TILE = 20;
 /** _ZNalEQB70o, 4:33: five ticks. */
 const UNTIL_SEEN = 4;
+/** The side of the square whose players have them in view: fifteen tiles every way. */
+const VIEW_SIDE = 31;
 
 const flyUp = (player: Player): void => {
     const from = player.position.copy();
-    const watching = activeWorld.findNearbyPlayers(from, 15, player.instance.instanceId);
+    const watching = activeWorld.findNearbyPlayers(from, VIEW_SIDE, player.instance.instanceId);
     for (const {
         to: [x, y],
         height,
