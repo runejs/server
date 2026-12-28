@@ -5,7 +5,8 @@ import { plainTalk } from '../talk/plain-talk';
 /**
  * Launa by the rift near the digsite, to somebody who has not begun A Soul's Bane: OSRS's Transcript:A Soul's Bane. To look for her family is the quest's to offer.
  *
- * UNVERIFIED (MF-191): that the words are of 2006, and the faces. A film of 2006 of her would settle them.
+ * UNVERIFIED (MF-191): that the words are of 2006 (both games have 9 of its 11 sentences, so of August 2007 or before), and the faces. A film of 2006 of her
+ * would settle them.
  */
 export default {
     pluginId: 'rs:before_a_souls_bane',

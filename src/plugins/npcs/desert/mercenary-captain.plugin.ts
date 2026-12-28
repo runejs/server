@@ -27,8 +27,10 @@ const KEY = 'rs:metal_key';
  * The key to the camp's gate, for whoever has none: into the pack, not onto the ground, quest or none. Tip.it's page of 12 October 2006 has him
  * leave bones alone.
  *
- * UNVERIFIED (MF-148): Lost City's words, which it has from the game before the quest's rework. It tells one who has the key banked so; it doubts
- * that itself, and it is left out here. A film of him killed would settle both.
+ * The words are recorded (OSRS 3792 t14948), all in the tick he falls.
+ *
+ * UNVERIFIED (MF-148): that one who has the key banked is told nothing of it: Lost City tells them, and doubts that itself. A film of him killed
+ * by such a one would settle it.
  */
 const loseTheKey: npcDeathActionHandler = async ({ killer }) => {
     if (!killer || !isPlayer(killer)) {

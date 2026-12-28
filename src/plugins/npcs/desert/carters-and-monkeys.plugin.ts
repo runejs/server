@@ -14,7 +14,8 @@ import { plainTalk } from '../talk/plain-talk';
  * OSRS wiki's Transcript:Monkey (magic carpet) (rev 15033159) and Ali the Carter (rev 14973995), who has
  * less to laugh about after Spirits of the Elid. A monkey is understood with an m'speak amulet on.
  *
- * UNVERIFIED (CW-122): that they said this in 2006, and their faces. A film of 2005 to 2007 would settle it.
+ * UNVERIFIED (CW-122): that they said this in 2006 (both games have 26 of its 28 sentences, so of August 2007 or before), and their faces. A film of 2005 to
+ * 2007 would settle it.
  */
 const MONKEYS = ['rs:monkey:2301', 'rs:unnamed_2302', 'rs:unnamed_2303'];
 const SPEAK_AMULET = 'rs:m_speak_amulet';

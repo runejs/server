@@ -30,9 +30,7 @@ export const isTeleblocked = (player: Player): boolean => teleblockTicksLeft(pla
 /**
  * Blocks the target's teleports as a landed cast does, telling them so; false when they are already blocked. The line is
  * the RuneScape wiki's: OSRS's naming the caster and the time left is from 2015-2017 (plans/server/review/combat-hits.md
- * TB-6; the exact 2006 wording is still a needs-source row).
- *
- * UNVERIFIED (CB-12): the line is a later wiki page's. A 2005-07 video would settle it.
+ * TB-6), and it is on a film of 6 September 2006 (tOUAeowTkCM, 2:00).
  */
 export const teleblock = (target: Player, caster: Player): boolean => {
     if (isTeleblocked(target)) {

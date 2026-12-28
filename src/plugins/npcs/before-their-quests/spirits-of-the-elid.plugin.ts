@@ -7,7 +7,8 @@ import { plainTalk } from '../talk/plain-talk';
  * The people of Nardah, to somebody who has not begun Spirits of the Elid: OSRS's transcripts, each one's own. Awusah, Ghaslor and Shiratti are
  * the quest's own (quests/spirits-of-the-elid).
  *
- * UNVERIFIED (MF-188): that OSRS's words are those of 2006, and the faces. A film of 2006 in Nardah would settle them.
+ * UNVERIFIED (MF-188): that OSRS's words are those of 2006 (both games have them, so of August 2007 or before), and the faces. A film of 2006 in Nardah would
+ * settle them.
  */
 const notTheBestOfTimes: DialogueTree = [
     player => [Mood.neutral, `You don't look too happy.`],

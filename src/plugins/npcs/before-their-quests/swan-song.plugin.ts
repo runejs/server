@@ -5,7 +5,8 @@ import { plainTalk } from '../talk/plain-talk';
 /**
  * Devin Mendelberg by the river under Eagles' Peak, to somebody who has not begun Swan Song: OSRS's Transcript:Devin Mendelberg.
  *
- * UNVERIFIED (MF-188): that the words are of 2006, and the faces. A film of 2006 of Devin would settle them.
+ * UNVERIFIED (MF-188): that the words are of 2006 (both games have them, so of August 2007 or before), and the faces. A film of 2006 of Devin would settle
+ * them.
  */
 export default {
     pluginId: 'rs:before_swan_song',

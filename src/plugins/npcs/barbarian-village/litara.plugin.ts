@@ -7,7 +7,8 @@ import { Mood } from '@plugins/quests/mesanim';
  * Litara, by the hole down to the Stronghold of Security, whose brother went in. Jagex's guide of October 2006 has her ask "only that
  * someone bring her news of her lost brother"; the words are the OSRS wiki's Transcript:Litara, without what came with later quests.
  *
- * UNVERIFIED (SOS-2): the words, as no page or film of 2006 has them, and every face but her first, which is recorded (OSRS). A film of
+ * UNVERIFIED (SOS-2): the words, as no page or film of 2006 has them (both games have 9 of its 11 sentences, so of August 2007 or before), and every face but
+ * her first, which is recorded (OSRS). A film of
  * the talk would settle them.
  */
 const face = Mood.neutral;

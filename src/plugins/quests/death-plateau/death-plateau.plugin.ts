@@ -44,7 +44,7 @@ import {
 } from './stages';
 import { talkToTenzing } from './tenzing';
 
-// UNVERIFIED (CB-106): both lines, which are Lost City's alone
+// "Trying to walk in these would be difficult. I'll carry them for now." is recorded (OSRS 3252 t2822). UNVERIFIED (CB-106): the other line, Lost City's alone
 setEquipRule('death-plateau boots', (player, { key }) =>
     key === SPIKED_BOOTS
         ? ["Trying to walk in these would be difficult. I'll carry them for now."]
