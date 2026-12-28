@@ -7,7 +7,7 @@ interface Rank {
     called: string;
 }
 export interface Hat extends Rank {
-    item: string;
+    key: string;
     /** Its feathers: how many, and which. */
     feathers: string;
 }
@@ -24,7 +24,7 @@ const hat = (nth: number, kills: number, called: string, feathers: string): Hat 
     kills,
     called,
     feathers,
-    item: nth === 0 ? 'rs:chompy_bird_hat' : `rs:chompy_bird_hat:${FIRST_HAT + nth}`,
+    key: nth === 0 ? 'rs:chompy_bird_hat' : `rs:chompy_bird_hat:${FIRST_HAT + nth}`,
 });
 /** The feathers' words are written small and large as the game has them. */
 export const HATS: Hat[] = [

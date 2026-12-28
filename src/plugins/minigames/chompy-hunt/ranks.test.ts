@@ -18,7 +18,7 @@ describe('the ranks of a chompy hunter', () => {
     });
 
     it('have eighteen hats in their order, one after another in the cache', () => {
-        expect(HATS.map(({ item }) => gameId(item))).toEqual(Array.from({ length: 18 }, (_, nth) => 2978 + nth));
+        expect(HATS.map(({ key }) => gameId(key))).toEqual(Array.from({ length: 18 }, (_, nth) => 2978 + nth));
         expect(HATS.map(({ kills }) => kills)).toEqual([...HATS.map(({ kills }) => kills)].sort((a, b) => a - b));
         expect(HIGHEST.kills).toBe(4_000);
     });

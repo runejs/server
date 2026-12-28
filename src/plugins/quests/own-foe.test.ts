@@ -18,6 +18,8 @@ jest.mock('@plugins/combat/core/combat-state', () => ({ isDying: () => false }))
 jest.mock('@plugins/combat/core/squares', () => ({ freeTileAround: () => null }));
 
 describe("a player's own foe", () => {
+    // Set as the module is read, and forgotten by the mock before the first test
+    const [, rule] = jest.mocked(setAttackRule).mock.calls[0];
     const GHOST = 'rs:the_draugen';
     const KNIGHT = 'rs:koschei_the_deathless';
     const coming = { refusal: 'Not yours.', stays: 1000 };
@@ -82,7 +84,6 @@ describe("a player's own foe", () => {
     });
 
     it('refuses anybody else, in the same words or by who asks, and never its own player', async () => {
-        const [, rule] = jest.mocked(setAttackRule).mock.calls[0];
         const [player, other] = [someone(), someone()];
         const ghost = await comesFor(player, GHOST, coming);
         const knight = await comesFor(player, KNIGHT, { ...coming, refusal: who => (who === other ? 'Nor yours.' : '') });
