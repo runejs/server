@@ -302,7 +302,7 @@ const pops: npcInteractionActionHandler = async ({ player, npc }) => {
         }
         npc.despawn();
         player.instance.playGraphic(at, BURSTS.graphic);
-        activeWorld.playLocationSound(at, player.instance.instanceId, BURSTS.sound, 1, BURSTS.radius);
+        activeWorld.playLocationSound(at, player.instance.instanceId, BURSTS.sound, 1, BURSTS.radius, BURSTS.radius);
         await player.delayManager.applyDelay(1);
     } catch {
         return;
