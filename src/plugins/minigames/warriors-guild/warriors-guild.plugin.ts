@@ -1,6 +1,6 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { ACROSS_THE_BOOTH } from '@plugins/objects/bank/bank.plugin';
+import { ACROSS_THE_BOOTH, standsBehindBooth } from '@plugins/objects/bank/bank.plugin';
 import { ANIMATED, ANIMATOR, armourStruck, ownerDied, useAnimator } from './animator';
 import {
     DEFENCE_BUTTONS,
@@ -61,6 +61,9 @@ import { SHANOMIS, claimTokens } from './tokens';
  * The Warriors' Guild, west of Burthorpe, opened on 13 June 2006: its doors, its people and their book of tokens. Jagex's manual, article
  * 2626, has the rules.
  */
+const JADE = 'rs:jade';
+standsBehindBooth(JADE, talkToJade);
+
 const REFEREES = ['rs:ref', 'rs:ref:4300'];
 const TALKS: [string | string[], npcInteractionActionHandler][] = [
     ['rs:ghommal', talkToGhommal],
@@ -115,7 +118,7 @@ export default {
         })),
         {
             type: 'npc_interaction',
-            npcs: 'rs:jade',
+            npcs: JADE,
             options: 'talk-to',
             walkTo: true,
             approachRange: ACROSS_THE_BOOTH,

@@ -1,8 +1,10 @@
 import { PASS } from '@engine/action/hook/action-hook';
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ItemInteractionAction, itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
+import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
+import { activeWorld } from '@engine/world';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import { MAX_STACK, amountOptions, withItemAmount } from '@engine/world/actor/player/item-amount';
@@ -12,6 +14,7 @@ import { widgetScripts } from '@engine/world/config/widget';
 import type { Item } from '@engine/world/items/item';
 import { cleanData, fromNote, sameData, toNote } from '@engine/world/items/item';
 import type { ItemContainer } from '@engine/world/items/item-container';
+import { Position } from '@engine/world/position';
 import { staysWithPlayer } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
@@ -288,7 +291,7 @@ export const btnAction: buttonActionHandler = details => {
  * A banker's welcome, at a booth or face to face: Lost City 377's talk_to_banker, which names the Bank of RuneScape
  * as it was called then (OSRS has since renamed it the Bank of Gielinor and added collecting items and buying space).
  */
-const bankerTalk = async (player: Player, banker: { npc: Npc | string; key: 'banker' }): Promise<'bank' | 'pin' | null> => {
+const bankerTalk = async (player: Player, banker: { npc: Npc; key: 'banker' }): Promise<'bank' | 'pin' | null> => {
     let choice: 'bank' | 'pin' | null = null;
     await dialogue(
         // Over the counter: they look at the player from where they stand (Lost City 377's ~chatnpcrange)
@@ -338,15 +341,6 @@ const bankerTalk = async (player: Player, banker: { npc: Npc | string; key: 'ban
     return choice;
 };
 
-const useBankBoothAction: objectInteractionActionHandler = async details => {
-    const choice = await bankerTalk(details.player, { npc: 'rs:generic_banker', key: 'banker' });
-    if (choice === 'bank') {
-        openBankInterface(details as any);
-    } else if (choice === 'pin') {
-        openPinSettings(details.player);
-    }
-};
-
 /** Talk-to on a banker: the same welcome, from the banker. */
 export const talkToBanker = async ({ player, npc }: { player: Player; npc: Npc }): Promise<void> => {
     const choice = await bankerTalk(player, { npc, key: 'banker' });
@@ -387,6 +381,36 @@ const BANKERS = [
     'rs:banker:3199',
     'rs:nardah_banker',
 ];
+
+type BankerTalk = (action: NpcInteractionAction) => void | Promise<void>;
+/** Who may stand behind a booth, and how each speaks: a banker with a talk of their own brings it with {@link standsBehindBooth}. */
+const behindBooths = new Map<string, BankerTalk>(BANKERS.map(key => [key, talkToBanker]));
+export const standsBehindBooth = (key: string, talk: BankerTalk): void => {
+    behindBooths.set(key, talk);
+};
+
+/**
+ * A booth that is used has the banker behind it speak, the nearest within two tiles of it; with none there the bank opens at once (Lost City 377's
+ * bank_booth.rs2). Used quickly it always does.
+ *
+ * UNVERIFIED (BB-1): that a banker with a talk of their own (Port Phasmatys' ghost, the Warriors' Guild's Jade) has it here too, as Lost City has neither. A
+ * film or recording of one of their booths used would settle it.
+ */
+const useBankBoothAction: objectInteractionActionHandler = async details => {
+    const { player, object } = details;
+    // On the player's floor: some booths stand a level up in the map and are seen on the ground (Canifis)
+    const booth = new Position(object.x, object.y, player.position.level);
+    const away = ({ position }: Npc): number => Math.max(Math.abs(position.x - booth.x), Math.abs(position.y - booth.y));
+    const [npc] = activeWorld
+        .findNearbyNpcs(booth, ACROSS_THE_BOOTH * 2 + 1, player.instance.instanceId)
+        .filter(({ key }) => behindBooths.has(key))
+        .sort((one, other) => away(one) - away(other));
+    if (!npc) {
+        await openBankInterface(details);
+        return;
+    }
+    await behindBooths.get(npc.key)!({ player, npc, position: npc.position, option: 'talk-to' });
+};
 
 export default {
     pluginId: 'rs:banking',
