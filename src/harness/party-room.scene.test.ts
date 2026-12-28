@@ -215,7 +215,9 @@ describe('the Party Room', () => {
         }
         const found = q.held('rs:bronze_sword');
         expect(found).toBeGreaterThan(0);
-        expect(found + partyChest().count).toBe(8);
+        // One may have been left lying for the next balloon's sake, and is none the less there
+        const left = (await player.look(20)).groundItems.filter(({ id }) => id === gameId('rs:bronze_sword'));
+        expect(found + left.length + partyChest().count).toBe(8);
         await comesDown(480);
         // Four tries a tick until there are 200, as in Lost City 377: the last tick may bring up to three more
         expect(ever.size).toBeGreaterThanOrEqual(200);
