@@ -304,6 +304,8 @@ describe('The Tourist Trap', () => {
     it(
         'goes down as a slave, and hears of a guard who would do anything for a Tenti pineapple',
         async () => {
+            // Up to it first: from the slave's side somebody may stand between, and the client offers nothing
+            await walker.go(MINE_DOOR.x, MINE_DOOR.y - 1, 1);
             expect(said(await walker.use('Mine door entrance', 'Watch', { near: MINE_DOOR }))).toContain(
                 'only slaves seem to go down there',
             );
