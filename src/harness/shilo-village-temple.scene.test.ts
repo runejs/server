@@ -119,21 +119,21 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
             ]);
             expect(stage()).toBe(Stage.dugMound);
 
-            const GOES = { near: MOUND, choices: ["Yes, I'll give it a go!"] };
+            const goesIn = (): Promise<string[]> => walker.use('Fissure', 'Search', { near: MOUND, choices: ["Yes, I'll give it a go!"] });
             expect(await since(() => walker.useOn(Item.rope, 'Fissure', 'object', { near: MOUND }))).toEqual([
                 "It's too dark to clearly see where to fix that.",
             ]);
-            expect(heard(await walker.use('Fissure', 'Search', GOES))).toContain("you're not sure what lies beyond.");
+            expect(heard(await goesIn())).toContain("you're not sure what lies beyond.");
             const lit = heard(await walker.useOn('rs:lit_candle', 'Fissure', 'object', { near: MOUND }));
             expect(lit).toContain('You drop the lit candle into the fissure');
             expect(lit).toContain('Some rope might help here.');
             expect([stage(), walker.count('rs:lit_candle')]).toEqual([Stage.litMound, 0]);
-            expect(heard(await walker.use('Fissure', 'Search', GOES))).toContain('there is a steep drop just after the fissure.');
+            expect(heard(await goesIn())).toContain('there is a steep drop just after the fissure.');
             expect(heard(await walker.useOn(Item.rope, 'Fissure', 'object', { near: MOUND }))).toContain('You secure the rope well.');
             expect([stage(), walker.count(Item.rope)]).toEqual([Stage.ropedMound, 0]);
 
             const xp = walker.me.skills.agility.exp;
-            const told = await since(() => walker.use('Fissure', 'Search', GOES));
+            const told = await since(goesIn);
             expect(told.at(-1)).toBe('You cleverly use the rope to slowly lower yourself to the floor.');
             expect(stands()).toEqual([2898, 9401, 0]);
             expect([stage(), walker.me.skills.agility.exp - xp]).toEqual([Stage.inAhZaRhoon, 3]);

@@ -108,12 +108,13 @@ describe('Shilo Village, cut short', () => {
         'is thrown into the lake from either ledge, has the ceiling come down, sticks in the crawl, and falls off the handholds',
         async () => {
             inQuest(Stage.leftAhZaRhoon);
-            const FOLLOWS = { choices: ["Yes, I'll follow the path."], quiet: 14 };
+            const follows = (near: { x: number; y: number }) => (): Promise<string[]> =>
+                walker.use('Waterfall rocks', 'Search', { near, choices: ["Yes, I'll follow the path."], quiet: 14 });
             for (const [from, near, ashore] of [
                 [[2939, 9348], { x: 2940, y: 9349 }, [2932, 2953, 0]],
                 [[2939, 9354], { x: 2940, y: 9353 }, [2932, 2945, 0]],
             ] as const) {
-                const fallen = await slips([...from], () => walker.use('Waterfall rocks', 'Search', { ...FOLLOWS, near }), 'You fall!');
+                const fallen = await slips([...from], follows(near), 'You fall!');
                 expect(stands()).toEqual([...ashore]);
                 // 30 % and one of 99, and two
                 expect(fallen.hurt).toBeGreaterThanOrEqual(32);
@@ -121,22 +122,19 @@ describe('Shilo Village, cut short', () => {
 
             carries();
             const boxes: string[] = [];
-            const MOVES = { choices: ["Yes, I'll carefully move the rocks to see what's behind them."] };
+            const MOVES = "Yes, I'll carefully move the rocks to see what's behind them.";
             walker.me.skills.setLevel('agility', 1);
             for (let tries = 0; tries < 60 && !heard(boxes).includes('the ceiling starts to cave in.'); tries++) {
                 carries();
                 hale();
                 await put(2886, 9317);
-                boxes.push(...(await walker.use('Loose rocks', 'Search', MOVES)));
+                boxes.push(...(await walker.use('Loose rocks', 'Search', { choices: [MOVES] })));
             }
             expect(walker.count(Item.tattered)).toBe(0);
 
-            const CRAWLS = { choices: ['Yes please, I can think of nothing nicer!'], quiet: 10 };
-            const stuck = await slips(
-                [2762, 2989],
-                () => walker.use('Well stacked rocks', 'Search', CRAWLS),
-                'You manage to get yourself stuck.',
-            );
+            const crawls = (): Promise<string[]> =>
+                walker.use('Well stacked rocks', 'Search', { choices: ['Yes please, I can think of nothing nicer!'], quiet: 10 });
+            const stuck = await slips([2762, 2989], crawls, 'You manage to get yourself stuck.');
             expect([stuck.hurt, ...stands()]).toEqual([3, 2762, 2989, 0]);
             const fell = await slips([2764, 9376], () => walker.use('Climbing rocks', 'Climb', { quiet: 8 }), 'You fall!');
             expect(fell.hurt).toBeGreaterThanOrEqual(1);
