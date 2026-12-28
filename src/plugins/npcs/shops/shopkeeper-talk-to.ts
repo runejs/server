@@ -23,7 +23,8 @@ const shopOf = (keeper: Keeper): string => {
  */
 export const shopkeeperTalk = (
     npcs: Keeper,
-    talk: (shop: DialogueTree, player: Player, npc: Npc) => DialogueTree,
+    /** `opens` is for whatever else of theirs a talk may lead to: a window opened once it is over, as the shop is. */
+    talk: (shop: DialogueTree, player: Player, npc: Npc, opens: (window: () => void) => DialogueTree) => DialogueTree,
 ): NpcInteractionActionHook & { type: 'npc_interaction' } => ({
     type: 'npc_interaction',
     npcs,
@@ -37,10 +38,10 @@ export const shopkeeperTalk = (
         if (await stallOwnerCatchesThief(player, npc)) {
             return;
         }
-        let opens = false;
-        await dialogue([player, { npc, key: 'keeper' }], talk([execute(() => (opens = true))], player, npc));
-        if (opens) {
-            findShop(shopOf(npcs))?.open(player);
-        }
+        let next: (() => void) | undefined;
+        const opens = (window: () => void): DialogueTree => [execute(() => (next = window))];
+        const shop = opens(() => findShop(shopOf(npcs))?.open(player));
+        await dialogue([player, { npc, key: 'keeper' }], talk(shop, player, npc, opens));
+        next?.();
     },
 });

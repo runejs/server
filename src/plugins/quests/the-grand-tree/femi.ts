@@ -167,9 +167,10 @@ const wantsMoney = (player: Player, goes: () => void): DialogueTree =>
                   options => [
                       `No chance!`,
                       [player => [Mood.neutral, `No chance!`]],
-                      `OK then, I'll pay.`,
+                      // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has "I'll pay."
+                      `OK then, here you go.`,
                       [
-                          player => [Mood.neutral, `OK then, I'll pay.`],
+                          player => [Mood.neutral, `OK then, here you go.`],
                           femi => [Mood.neutral, `Alright, jump in the back of the cart. It's a food delivery, we should be fine.`],
                           item => ['rs:coins:stack_250', `You give Femi 1000 coins`, THICK],
                           execute(() => {

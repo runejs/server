@@ -43,7 +43,14 @@ export interface ShopScene {
  * one item is bought at the price it has at its base stock. The harness client cannot click a shop's stock, so the
  * purchase is made as its Buy 1 button makes it.
  */
-export const visitShops = (region: string, seed: number, visits: ShopVisit[], ownTests?: (scene: ShopScene) => void): void =>
+export const visitShops = (
+    region: string,
+    seed: number,
+    visits: ShopVisit[],
+    ownTests?: (scene: ShopScene) => void,
+    /** Quests the customer has done, for the shops of those who have. */
+    done: string[] = [],
+): void =>
     describe(`the shops of ${region}`, () => {
         const PURSE = 1_000_000;
         let scene: Scene;
@@ -84,6 +91,7 @@ export const visitShops = (region: string, seed: number, visits: ShopVisit[], ow
             scene = await Scene.create({ seed });
             scene.placePlayer({ at: { x: 3222, y: 3218 } });
             ({ player, time } = await scene.begin());
+            done.forEach(questId => Object.assign(self().getQuest(questId), { progress: 'complete', complete: true }));
             await time.advance(2);
         }, 180_000);
 

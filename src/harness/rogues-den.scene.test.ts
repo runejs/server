@@ -93,7 +93,7 @@ describe("the Rogues' Den", () => {
         await player.click('object:7258@3061,4986', 'Enter');
         await time.advance(4);
         expect(at()).toEqual([2906, 3537, 0]);
-        expect(lines()).toEqual(['You walk through the passage...']);
+        expect(lines()).toEqual([]);
     });
 
     it('works at a safe by itself until it opens, and stands it open a while', async () => {

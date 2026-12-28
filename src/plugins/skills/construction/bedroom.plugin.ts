@@ -3,9 +3,9 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import type { Appearance } from '@engine/world/actor/player/player-data';
 import { SERVICES, type Service } from '@plugins/npcs/makeover/hairdresser.plugin';
-import { type PickerScreen, openPicker, pickerHooks } from '@plugins/npcs/makeover/picker';
+import { dress, openPicker, pickerHooks } from '@plugins/npcs/makeover/picker';
+import { SHOES, openShoes } from '@plugins/npcs/makeover/shoes';
 import { CATALOGUES, type Catalogue } from '@plugins/npcs/varrock/thessalia.plugin';
 import { homeOf } from './home';
 import { piecesOf } from './rooms';
@@ -21,11 +21,6 @@ import { piecesOf } from './rooms';
 const BETTER = (piece: string): string => `You need a better ${piece} for that.`;
 
 const woman = ({ appearance }: Player): boolean => appearance.gender === 1;
-const dress = (player: Player, look: Partial<Appearance>): void => {
-    player.interfaceState.closeAllSlots();
-    player.appearance = { ...player.appearance, ...look };
-    player.updateFlags.appearanceUpdateRequired = true;
-};
 
 /** Asks which of several, or takes the only one; null for none. */
 const whichOf = async <T>(player: Player, offers: [string, T][]): Promise<T | null> => {
@@ -95,24 +90,8 @@ const preen: objectInteractionActionHandler = async ({ player, object }) => {
     );
 };
 
-/** Yrsa's screen: the six colours of a shoe, whose pictures are items the game keeps for it (Lost City 289's viking_clothing_shopkeeper.rs2). */
-const SHOE_COLOURS = 6;
-const SHOES: PickerScreen & { pictures: number } = {
-    widget: 200,
-    confirm: 89,
-    choices: [{ varp: 261, buttons: new Map(Array.from({ length: SHOE_COLOURS }, (_, colour) => [96 + colour, colour + 1])) }],
-    pictures: 90,
-};
-const SHOE_PICTURES = ['rs:shoe', 'rs:shoe:3681', 'rs:shoe:3682', 'rs:shoe:3683', 'rs:shoe:3684', 'rs:shoe:3685'];
-const PICTURE_ZOOM = 200;
-
-const changeShoes = (player: Player): void => {
-    SHOE_PICTURES.forEach((shoe, picture) =>
-        player.outgoingPackets.setItemOnWidget(SHOES.widget, SHOES.pictures + picture, gameId(shoe), PICTURE_ZOOM),
-    );
-    player.modifyWidget(SHOES.widget, { childId: SHOES.confirm, text: 'CONFIRM' });
-    openPicker(player, SHOES, [player.appearance.feetColor + 1], ([colour]) => dress(player, { feetColor: colour - 1 }));
-};
+const changeShoes = (player: Player): void =>
+    openShoes(player, player.appearance.feetColor + 1, colour => dress(player, { feetColor: colour - 1 }));
 
 /** Whether each wardrobe has other sleeves, tops, colours of a top, legwear and its colours; all have the shoes. */
 const WARDROBES = [

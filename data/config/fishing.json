@@ -584,7 +584,6 @@
             [3427, 3406, 0],
             [3429, 3405, 0],
             [3431, 3415, 0],
-            [3432, 3405, 0],
             [3434, 3417, 0],
             [3440, 3410, 0]
         ],
@@ -592,16 +591,13 @@
             [3437, 3272, 0],
             [3438, 3271, 0],
             [3439, 3276, 0],
-            [3439, 3284, 0],
             [3440, 3271, 0],
             [3440, 3278, 0],
             [3440, 3280, 0],
-            [3440, 3282, 0],
             [3441, 3284, 0],
             [3443, 3272, 0],
             [3443, 3282, 0],
             [3444, 3273, 0],
-            [3444, 3280, 0],
             [3445, 3274, 0],
             [3445, 3279, 0]
         ],
@@ -637,6 +633,24 @@
             [2633, 3692, 0],
             [2633, 3693, 0]
         ],
+        "miscellania": [
+            [2571, 3859, 0],
+            [2572, 3860, 0],
+            [2573, 3860, 0],
+            [2574, 3855, 0],
+            [2574, 3856, 0],
+            [2574, 3859, 0],
+            [2576, 3854, 0],
+            [2577, 3854, 0],
+            [2580, 3851, 0],
+            [2580, 3854, 0],
+            [2581, 3851, 0],
+            [2581, 3854, 0],
+            [2582, 3851, 0],
+            [2582, 3854, 0],
+            [2583, 3852, 0],
+            [2583, 3853, 0]
+        ],
         "rellekka_cage": [
             [2639, 3693, 0],
             [2639, 3694, 0],
@@ -651,17 +665,7 @@
             [2642, 3698, 0],
             [2642, 3699, 0]
         ],
-        "rellekka_harpoon": [
-            [2640, 3709, 0],
-            [2640, 3710, 0],
-            [2641, 3708, 0],
-            [2643, 3708, 0],
-            [2644, 3708, 0],
-            [2646, 3708, 0],
-            [2647, 3711, 0],
-            [2648, 3708, 0],
-            [2648, 3711, 0]
-        ],
+        "rellekka_harpoon": [[2645, 3708, 0], [2645, 3711, 0], [2646, 3708, 0], [2647, 3711, 0], [2648, 3708, 0], [2648, 3711, 0]],
         "wilderness_east": [[3346, 3830, 0], [3349, 3793, 0], [3350, 3817, 0], [3351, 3827, 0], [3359, 3802, 0]],
         "catherby": [
             [2836, 3431, 0],
@@ -728,15 +732,7 @@
             [2601, 3422, 0],
             [2607, 3410, 0]
         ],
-        "fisher_realm": [
-            [2667, 4710, 0],
-            [2668, 4710, 0],
-            [2673, 4708, 0],
-            [2677, 4706, 0],
-            [2679, 4702, 0],
-            [2679, 4701, 0],
-            [2679, 4700, 0]
-        ],
+        "fisher_realm": [[2667, 4710, 0], [2668, 4710, 0], [2673, 4708, 0], [2679, 4702, 0], [2679, 4701, 0], [2679, 4700, 0]],
         "seers_village": [
             [2728, 3524, 0],
             [2727, 3524, 0],
@@ -877,8 +873,22 @@
             "moves": "rellekka_cage"
         },
         {
+            "___source": "Miscellania's by Fisherman Frodi, to whom all that is caught there goes (Lost City 289, frodi_intercept_fish; OSRS recording 91, t19088 to t19873: 'You catch a lobster and give it to Fisherman Frodi.').",
+            "___unverified": "UNVERIFIED (FT-37): the tiles the four move among, OSRS's in four recordings (91, 312, 361, 1437), and the tenth of a point of experience, Lost City's. A film of the islands of 2005-07 would settle them.",
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:1399",
+            "options": { "cage": "cage", "harpoon": "harpoon" },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "goesTo": { "npc": "rs:fisherman_frodi", "words": "and give it to Fisherman Frodi.", "xp": 0.1 },
+            "moves": "miscellania"
+        },
+        {
             "___source": "Rellekka's sharks and big net fish: Tip.it's fishing guide of October 2006, and the RuneScape wiki from May 2006.",
-            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among: Lost City 377's four and OSRS's recordings', but for five of those, as OSRS's pier has since been made longer. A film of 2005-07 of these waters would settle them.",
             "kind": "net-harpoon",
             "npc": "rs:fishing_spot:1333",
             "options": { "net": "big_net", "harpoon": "shark" },

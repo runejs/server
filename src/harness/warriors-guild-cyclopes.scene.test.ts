@@ -10,6 +10,7 @@ import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { quester } from './util/quester';
+import { SentToPlayer } from './util/sent';
 
 /**
  * Kamfreena's floor of the Warriors' Guild (Jagex's manual, article 2626), as recorded from the first defender to the last (OSRS 3276):
@@ -150,13 +151,11 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
             const { widgets } = await player.interfaces();
             return [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].map(({ text }) => text ?? '').join(' ');
         };
-        // Her word may not stand there long, among cyclopes
-        let heard = '';
-        for (let tick = 0; tick < 110 && !heard.includes('Your time is up'); tick++) {
-            await upTo(() => false, 1);
-            heard = await words();
-        }
-        expect([isIn(), heard]).toEqual([true, expect.stringContaining('Your time is up')]);
+        // As it is sent: among cyclopes a blow of that very tick may shut her box before it is seen
+        const sent = new SentToPlayer(q.me(), scene.world);
+        const isTold = (): boolean => sent.strings.some(({ text }) => text.includes('Your time is up'));
+        await upTo(isTold, 110);
+        expect([isIn(), isTold()]).toEqual([true, true]);
         await upTo(() => !isIn(), 110);
         await time.advance(1);
         expect(isIn()).toBe(false);

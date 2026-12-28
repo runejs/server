@@ -213,17 +213,19 @@ describe('monsters that change', () => {
         const seen: Observation[] = [];
         const told = () => seen.filter(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'You feel weakened.').length;
         const strength = me().skills.strength.level;
-        for (let turn = 0; turn < 100 && told() === 0; turn++) {
+        const noughts = () => seen.filter(o => o.type === 'self.hit' && Number(o.damage) === 0).length;
+        // Until it has done both: it may well hurt with every blow until it weakens
+        let weakenedBy: number | undefined;
+        for (let turn = 0; turn < 200 && (told() === 0 || noughts() === 0); turn++) {
             seen.push(...(await time.advance(4)).observations);
+            weakenedBy ??= told() > 0 ? strength - me().skills.strength.level : undefined;
         }
         const hurt = seen.filter(o => o.type === 'self.hit' && Number(o.damage) > 0);
-        const noughts = seen.filter(o => o.type === 'self.hit' && Number(o.damage) === 0);
         const shown = seen.filter(o => o.type === 'self.graphic' && o.id === HURTS);
-        expect(noughts.length).toBeGreaterThan(0);
+        expect(noughts()).toBeGreaterThan(0);
         expect(shown.map(o => o.tick)).toEqual(hurt.map(o => o.tick));
         expect(shown.every(o => Number(o.height) === 0)).toBe(true);
-        expect(told()).toBe(1);
-        expect(me().skills.strength.level).toBe(strength - 1);
+        expect(weakenedBy).toBe(1);
     }, 240_000);
 
     it('has two shades strike at one player in turn for as long as they miss, and nobody fight back', async () => {

@@ -57,29 +57,6 @@ const MOURNERS_GATE_TICKS = 4;
 const QUEST_DOORS: QuestDoor[] = [
     // Dwarf Cannon: Nulodion's
     { objects: [3], refuses: 'The door is locked.' },
-    // Death Plateau: the castle's equipment room, Harold's bedroom in the inn, and Tenzing's hut
-    { objects: [3743], refuses: 'The door is locked.' },
-    {
-        objects: [3747],
-        refuses: says([player => [Mood.neutral, `I'd better not go into someone's bedroom without a reason!`]]),
-        opens: { from: 'beyond', leaf: 1535, sound: NICE_DOOR },
-    },
-    {
-        objects: [3745],
-        refuses: async ({ player }) => {
-            player.playSound(KNOCK);
-            if (await dialogue([player], [text => `You knock on the door.`])) {
-                await answers(player, ['rs:tenzing'], 5, [npc => [Mood.angry, `No milk today! Thank you!`]]);
-            }
-        },
-        opens: { from: 'door', leaf: 1532 },
-    },
-    {
-        objects: [3746],
-        refuses: ({ player }) =>
-            answers(player, ['rs:tenzing'], 5, [npc => [Mood.angry, `Where do you think you're going? This is private property!`]]),
-        opens: { from: 'beyond', leaf: 1532 },
-    },
     // Biohazard: Guidor's bedroom in Varrock, and the mourners' upstairs in West Ardougne
     {
         objects: [2032],
@@ -99,8 +76,6 @@ const QUEST_DOORS: QuestDoor[] = [
     { objects: [2054], refuses: 'The door is locked.' },
     // ...and her cell under West Ardougne. She is not in it before the quest is built, and calls to nobody
     { objects: [2526], refuses: says([text => `The door is locked.`]), opens: { from: 'beyond', leaf: 2527 } },
-    // Clock Tower: the rats' cage
-    { objects: [37], refuses: `The door doesn't seem to open from here...`, opens: { from: 'door', leaf: 1541, sound: GRATE } },
     // Elemental Workshop I
     {
         objects: [3390, 3391],
@@ -138,46 +113,8 @@ const QUEST_DOORS: QuestDoor[] = [
         refuses: ({ player }) => answers(player, ['rs:garv'], 7, [npc => [Mood.angry, `Oi! Where do you think you're going pal?`]]),
     },
     { objects: [2628], refuses: 'This door seems to be locked...' },
-    // Tree Gnome Village: General Khazard's stronghold, whose wall the ballista has not struck
-    { objects: [2184], refuses: 'The door is locked from the inside.', opens: { from: 'beyond', leaf: 1532 } },
-    {
-        objects: [2185],
-        option: 'climb-over',
-        refuses: ({ player, object }) =>
-            player.sendMessage(
-                player.position.y > object.y
-                    ? `You can't get over the wall from this side.`
-                    : 'The wall is damaged, but not enough to climb.',
-            ),
-    },
     // Tribal Totem: Lord Handelmort's mansion
     { objects: [2706], refuses: 'This door is securely locked.', opens: { from: 'beyond', leaf: 1532 } },
-    // Fishing Contest: Hemenster's gate, and Morris who keeps it (OSRS recordings 1441 t33538 and 1694 t1453: his first words, five ticks
-    // after a click from some way off). His last line to one without a pass is OSRS's (Transcript:Morris, rev 15030314)
-    {
-        objects: [47, 48],
-        refuses: ({ player }) =>
-            dialogue(
-                [player, { npc: 'rs:morris', key: 'npc' }],
-                [
-                    npc => [Mood.neutral, `Competition pass please.`],
-                    options => [
-                        `I don't have one of them.`,
-                        [player => [Mood.sad, `I don't have one of them.`], npc => [Mood.neutral, `Oh well. I can't let you past then.`]],
-                        `What do I need that for?`,
-                        [
-                            player => [Mood.confused, `What do I need that for?`],
-                            npc => [
-                                Mood.neutral,
-                                `This is the entrance to the Hemenster fishing competition. It's a high class competition. Invitation only.`,
-                            ],
-                        ],
-                    ],
-                ],
-            ),
-    },
-    // Sheep Herder: the enclosure by the plague city's wall
-    { objects: [166, 167], refuses: says([text => `This is a restricted area.\nYou cannot enter without protective clothing.`]) },
     // The Tourist Trap: the mining camp
     { objects: [2673, 2674], refuses: 'This gate needs a key in order to be opened.' },
     // Creature of Fenkenstrain: the gardener's shed and the way up to the lightning conductor (the OSRS wiki's Transcript:Creature of

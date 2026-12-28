@@ -58,6 +58,8 @@ export interface CombatModifierAction {
     // The spell cast, by key, when the attack is a spell: content may treat one spell otherwise (only Magic Dart hurts
     // a kurask)
     spell?: string;
+    /** Said at `maxHit`: a blow that gets through does all of it, and no less (the right element upon the dagannoth mother). */
+    isFullHit?: boolean;
     /**
      * The swing lands whatever the defender rolls and whatever protects them (Verac's set): set by a hook at the
      * accuracy stage, and seen by the later stages of the same swing, so a protection prayer leaves it alone.

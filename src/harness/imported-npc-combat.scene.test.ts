@@ -369,9 +369,13 @@ describe('a skeleton mage', () => {
         const { player, time } = await scene.begin();
         const mage = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Skeleton Mage')!;
         await player.click(mage.ref, 'Attack');
-        cast = (await time.until({ observation: 'npc.animation', where: { animation: ROT }, maxTicks: 120 })).observations;
-        // Its flight, then the rot has taken
-        cast.push(...(await time.advance(5)).observations);
+        cast = [];
+        // Until it takes: even one with no magic is missed now and then
+        for (let casts = 0; casts < 10 && !messages(cast).includes('You feel weakened.'); casts++) {
+            cast.push(...(await time.until({ observation: 'npc.animation', where: { animation: ROT }, maxTicks: 120 })).observations);
+            // Its flight, then the rot has taken
+            cast.push(...(await time.advance(5)).observations);
+        }
         const { skills } = scene.truth().player;
         lowered = { attack: skills.attack.level, strength: skills.strength.level, defence: skills.defence.level };
         after = (await time.advance(40)).observations;

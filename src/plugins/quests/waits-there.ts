@@ -2,7 +2,8 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 
-const isStillThere = (player: Player, { x, y, level }: Position): boolean => {
+/** Whether a player is alive, in the world and still on this tile. */
+export const isStillThere = (player: Player, { x, y, level }: Position): boolean => {
     const { position } = player;
     return player.inWorld && !isDying(player) && position.x === x && position.y === y && position.level === level;
 };

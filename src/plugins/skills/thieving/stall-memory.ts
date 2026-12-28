@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { fremennikName } from '@plugins/quests/the-fremennik-trials/stages';
 import * as data from '../../../../data/config/thieving.json';
 
 /**
@@ -92,7 +93,8 @@ export const stallOwnerCatchesThief = async (player: Player, owner: Npc, ownerKe
     }
     const { range, guards, ownLines } = data.stallOwnerAlert;
     const lines = (ownLines as Record<string, string[]>)[ownerKey] ?? data.stallOwnerAlert.lines;
-    owner.say(lines[0]);
+    // Miscellania's greengrocer has the name they know the thief by
+    owner.say(lines[0].replace('{name}', fremennikName(player)));
     // p_delay(1) from the owner's op: two ticks to the next line
     await player.delayManager.scriptDelay(1);
     owner.say(lines[1]);

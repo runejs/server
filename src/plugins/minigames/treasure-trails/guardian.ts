@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { isDying } from '@plugins/combat/core/combat-state';
+import { asItFalls } from '@plugins/combat/core/death';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
 
@@ -66,7 +67,8 @@ export const guarded = (player: Player, scroll: number, kind: Guardian): boolean
     if (player.savedMetadata[BEATEN] === scroll) {
         return false;
     }
-    if (!isAbout(guardians.get(player))) {
+    // Nor a second one while the first has still to fall
+    if (!guardians.get(player)?.exists) {
         void comes(player, kind);
     }
     return true;
@@ -74,15 +76,17 @@ export const guarded = (player: Player, scroll: number, kind: Guardian): boolean
 
 export const forgetGuardian = (player: Player): void => void delete player.savedMetadata[BEATEN];
 
-/** Marks the guardian beaten for the scroll its player has: `scrollOf` gives that. */
+/** Marks the guardian beaten, as he falls, for the scroll its player has, whom alone he can fall by: `scrollOf` gives that. */
 export const guardianHook = (scrollOf: (player: Player) => number | undefined): PluginHook => ({
-    type: 'npc_death',
+    type: 'npc_dying',
     npcs: Object.values(GUARDIANS).map(({ npc }) => npc),
-    handler: ({ npc, killer }) => {
-        if (killer && isPlayer(killer) && wards.get(npc as Npc) === killer) {
-            killer.savedMetadata[BEATEN] = scrollOf(killer);
-        }
-    },
+    handler: action =>
+        asItFalls(action, () => {
+            const ward = wards.get(action.npc);
+            if (ward && !ward.hasLeft) {
+                ward.savedMetadata[BEATEN] = scrollOf(ward);
+            }
+        }),
 });
 
 setAttackRule('trail-guardians', (player, target) => {

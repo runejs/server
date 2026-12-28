@@ -3,6 +3,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { walkOver } from '@plugins/skills/agility/obstacles';
+import { isStillThere } from './waits-there';
 
 const ASIDE = [
     [0, 1],
@@ -50,4 +51,11 @@ export const makesRoomAt = async (tile: Position, { instance }: Player): Promise
         }
         await activeWorld.ticks(1);
     }
+};
+
+/** The same for the player themselves; and whether they may be set there now: not if they have gone, or been taken, from where they stood meanwhile. */
+export const makesRoomFor = async (player: Player, tile: Position): Promise<boolean> => {
+    const stood = player.position.copy();
+    await makesRoomAt(tile, player);
+    return isStillThere(player, stood);
 };

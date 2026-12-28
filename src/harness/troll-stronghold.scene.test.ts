@@ -5,16 +5,18 @@ import { Position } from '@engine/world/position';
 import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { npcSoundsOf } from '@plugins/combat/core/sounds';
+import { Stage } from '@plugins/quests/troll-stronghold/stages';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { onFoot } from './util/on-foot';
+import { questAt } from './util/quest-at';
 import { walkOnFoot } from './util/walk-on-foot';
 
 /**
  * The trolls' stronghold (world/trollheim/troll-stronghold.plugin.ts), walked from where Trollheim Teleport lands: in at the front, down
- * the stairs to the kitchen and the storeroom, and out again; and what its locks say to one without a key, or without the quest once the server has it.
+ * the stairs to the kitchen and the storeroom, and out again; and what its locks say to one without a key, or without the quest.
  * That world is without its trolls; they have a scene of their own below.
  */
 const QUEST = 'rs:troll_stronghold';
@@ -55,6 +57,7 @@ describe("the trolls' stronghold", () => {
         scene.placePlayer({ at: { x: 2890, y: 3679 }, skills: { agility: 15, hitpoints: 99 } });
         ({ player, time } = await scene.begin());
         foot = onFoot(scene, player, time);
+        questAt(self(), QUEST, Stage.beatDad);
         await time.advance(2);
     }, 180_000);
 
@@ -108,8 +111,8 @@ describe("the trolls' stronghold", () => {
 
     it.each([
         ['the prison', 3780, [2848, 10107], [2846, 10108, 1], 'Unlock', 'You need a key.'],
-        ["Eadgar's cell", 3765, [2832, 10082], [2834, 10082, 0], 'Unlock', 'You need a key to unlock the door.'],
-        ["Godric's cell", 3767, [2832, 10078], [2834, 10078, 0], 'Unlock', 'You need a key to unlock the door.'],
+        ["Eadgar's cell", 3765, [2832, 10082], [2834, 10082, 0], 'Unlock', 'You need a key to unlock this door.'],
+        ["Godric's cell", 3767, [2832, 10078], [2834, 10078, 0], 'Unlock', 'You need a key to unlock this door.'],
         ['the secret door', 3762, [2827, 3647], [2827, 3645, 0], 'Open', "You don't know how to open the secret door."],
     ] as [string, number, [number, number], Tile, string, string][])(
         'keeps out of %s one who has no key',
@@ -128,17 +131,9 @@ describe("the trolls' stronghold", () => {
         expect(foot.where()).toEqual([2823, 10050, 0]);
     });
 
-    describe('once the server has its quest', () => {
-        let quests: jest.SpyInstance;
-
-        beforeEach(() => {
-            quests = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === QUEST ? ({ id: key } as never) : null));
-        });
-
-        afterEach(() => {
-            quests.mockRestore();
-            self().quests = self().quests.filter(({ questId }) => questId !== QUEST);
-        });
+    describe('for whoever has not begun its quest', () => {
+        beforeEach(() => questAt(self(), QUEST, Stage.notStarted));
+        afterAll(() => questAt(self(), QUEST, Stage.beatDad));
 
         it.each([
             ['the front', 3771, [2839, 3689], [2842, 3691, 0], 'Enter'],
@@ -154,7 +149,7 @@ describe("the trolls' stronghold", () => {
         );
 
         it('lets in whoever has begun it', async () => {
-            self().setQuestProgress(QUEST, 1);
+            questAt(self(), QUEST, Stage.started);
             await goTo([2842, 3691, 0]);
             expect(await told(3771, [2839, 3689], 'Enter')).toEqual([]);
             expect(foot.where()).toEqual([2837, 10090, 2]);
@@ -183,29 +178,54 @@ describe("the trolls' stronghold", () => {
 describe('its guards', () => {
     const SLEEPS = 1159;
     const SNORE = 869;
+    const ZEDS = 277;
 
     it.each([
-        ['Mushroom, before the front, sleeps and snores', 'rs:mushroom', SLEEPS, 3],
-        ['Twig, by the cells, sleeps and snores', 'rs:twig:1128', SLEEPS, 1],
-        ['Berry, by the cells, sleeps and snores', 'rs:berry:1129', SLEEPS, 1],
-        ["the storeroom's guard is awake", 'rs:guard:1142', 286, 0],
+        ['Mushroom, before the front, sleeps and snores', 'rs:mushroom', SLEEPS, 3, 0],
+        ['Twig, by the cells, sleeps and snores', 'rs:twig:1128', SLEEPS, 3, 1],
+        ['Berry, by the cells, sleeps and snores', 'rs:berry:1129', SLEEPS, 3, 1],
+        ["the storeroom's guard is awake", 'rs:guard:1142', 286, 0, 0],
     ])(
         '%s',
-        async (_who, key, stance, atLeast) => {
+        async (_who, key, stance, atLeast, seenBefore) => {
             const scene = await Scene.create({ seed: 3772 });
             try {
                 const guard = await scene.spawnNpc(key, { x: 2857, y: 10075 });
                 scene.placePlayer({ at: { x: 2857, y: 10074 } });
                 const { time } = await scene.begin();
+                const zeds: number[] = [];
+                const { playGraphics } = guard;
+                guard.playGraphics = graphics => {
+                    if (typeof graphics === 'object' && graphics.id === ZEDS) zeds.push(scene.world.currentTick);
+                    playGraphics.call(guard, graphics);
+                };
+                // Both by the world's own clock, which the observations do not count by
+                const snores: number[] = [];
+                const { playLocationSound } = scene.world;
+                scene.world.playLocationSound = (...sound) => {
+                    if (config.soundId(sound[2]) === SNORE) snores.push(scene.world.currentTick);
+                    playLocationSound.call(scene.world, ...sound);
+                };
+                // Twig's and Berry's are for those near them alone, and from nowhere in particular
+                const me = scene.world.findPlayer(scene.username)!;
+                const { playSound } = me;
+                me.playSound = (...sound) => {
+                    if (config.soundId(sound[0]) === SNORE) snores.push(scene.world.currentTick);
+                    playSound.call(me, ...sound);
+                };
                 const { observations } = await time.advance(60);
                 // One who sleeps strikes nobody, however near
                 expect(observations.filter(({ type, animation }) => type === 'npc.animation' && Number(animation) === 284)).toEqual([]);
+                // Mushroom's snore is placed on his tile; those near Twig and Berry hear theirs as their own
                 const heard = observations.filter(
-                    ({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === SNORE,
+                    ({ type, soundId }) => /^message\.PlaySound(AtPosition)?$/.test(String(type)) && Number(soundId) === SNORE,
                 );
                 expect(config.findNpc(guard.key).animations?.stand).toBe(stance);
                 expect(heard.length).toBeGreaterThanOrEqual(atLeast);
-                expect(heard.length).toBeLessThanOrEqual(atLeast ? 14 : 0);
+                // Every 8 to 16 ticks; seen a tick before it is heard with Twig and Berry (OSRS 740 and 741), with Mushroom as it is heard
+                expect(heard.length).toBeLessThanOrEqual(atLeast ? 8 : 0);
+                expect(snores).toHaveLength(heard.length);
+                expect(snores.map(tick => tick - seenBefore)).toEqual(zeds.slice(0, snores.length));
             } finally {
                 await scene.destroy();
             }

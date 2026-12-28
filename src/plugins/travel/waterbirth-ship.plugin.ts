@@ -1,4 +1,3 @@
-import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { tabIndex } from '@engine/interface/interface-state';
@@ -9,6 +8,8 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
+import { ASKS_HUNTER, NOT_OF_THE_COUNCIL, greetsHunter, greetsTribe } from '@plugins/quests/the-fremennik-trials/jarvald';
+import { fremennikName, isFremennik, isUnderWay } from '@plugins/quests/the-fremennik-trials/stages';
 import { coinsHeld, payCoins } from './fare';
 import { type Voyage, setSail } from './ship';
 
@@ -18,10 +19,9 @@ import { type Voyage, setSail } from './ship';
  * His talk is the OSRS wiki's Transcript:Jarvald; the fare, the box on arriving and what he says then are on a film of 30 December
  * 2006 too (YouTube, zitGNbm3N84). The crossing is OSRS's, recorded (capture 86): its own screen, the short jingle, seven ticks.
  *
- * What he says to a Fremennik, by the name they were given, comes with that quest.
+ * What he says to a Fremennik, by the name they were given, is with that quest (jarvald.ts).
  */
 const FARE = 1000;
-const FREMENNIK_TRIALS = 'rs:the_fremennik_trials';
 
 const JARVALD_AT_RELLEKKA = ['rs:jarvald', 'rs:jarvald:2437'];
 const JARVALD_ON_THE_ISLAND = 'rs:jarvald:2438';
@@ -29,17 +29,30 @@ const JARVALD_ON_THE_ISLAND = 'rs:jarvald:2438';
 const QUICK_TRAVEL = 814;
 const HAS_SAILED = 'sailedToWaterbirth';
 
-const CROSSING = {
-    journey: 224,
+/** The northern sea, on which each way has its own movement of the ship. */
+const NORTHERN_SEA = 224;
+export const SHIP = 6;
+export const CROSSING = {
+    journey: NORTHERN_SEA,
     jingle: 'rs:sailing_journey_short',
     leftOpen: new Set([tabIndex.friends, tabIndex.ignores, tabIndex.music]),
     delay: 6,
 } as const;
-const TO_THE_ISLAND: Voyage = { ...CROSSING, place: 'Waterbirth Island', destination: new Position(2543, 3760, 0) };
+/** 2344 in all eight recorded (cap1768 t1814, cap91 t6807). */
+const TO_THE_ISLAND: Voyage = {
+    ...CROSSING,
+    ship: { child: SHIP, animation: 2344 },
+    place: 'Waterbirth Island',
+    destination: new Position(2543, 3760, 0),
+};
 // UNVERIFIED (CW-74): the tile at Rellekka, which is 2009scape's. A recording or a film of the way back would settle it.
-const TO_RELLEKKA: Voyage = { ...CROSSING, place: 'Rellekka', destination: new Position(2620, 3685, 0) };
-
-const isFremennik = (player: Player): boolean => questStageReached(questProgressOf(player, FREMENNIK_TRIALS), 'complete');
+// Its movement is by name alone, Jagex's dagganoth_shipjourney_to_rellekka.
+const TO_RELLEKKA: Voyage = {
+    ...CROSSING,
+    ship: { child: SHIP, animation: 2345 },
+    place: 'Rellekka',
+    destination: new Position(2620, 3685, 0),
+};
 
 const say = (player: Player, npc: Npc | string, tree: DialogueTree): Promise<boolean> => dialogue([player, { npc, key: 'jarvald' }], tree);
 
@@ -47,7 +60,7 @@ const say = (player: Player, npc: Npc | string, tree: DialogueTree): Promise<boo
 const offerPassage: npcInteractionActionHandler = async ({ player, npc }) => {
     const free = isFremennik(player);
     const question = free
-        ? 'Your presence is more than welcome on this cull! You wish to leave now?'
+        ? `Of course, ${fremennikName(player)}! Your presence is more than welcome on this cull! You wish to leave now?`
         : 'So do you have the 1,000 coins for my service, and are you ready to leave now?';
     let going = false;
     await say(player, npc, [
@@ -95,6 +108,12 @@ const TOPICS: [option: string, topic: Topic][] = [
 
 const talkAtRellekka: npcInteractionActionHandler = async action => {
     const { player, npc } = action;
+    if (isFremennik(player)) {
+        if (await greetsTribe(player, npc)) {
+            await offerPassage(action);
+        }
+        return;
+    }
     /** Shows a menu after some lines, and gives what was chosen: nothing if they left it. */
     const ask = async (before: DialogueTree, topics: typeof TOPICS): Promise<Topic | undefined> => {
         let chosen: Topic | undefined;
@@ -104,7 +123,14 @@ const talkAtRellekka: npcInteractionActionHandler = async action => {
 
     let doing = false;
     await say(player, npc, [
-        jarvald => [Mood.neutral, 'What do you want from me outerlander? It is our policy not to associate with those not of our tribe.'],
+        ...(isUnderWay(player)
+            ? NOT_OF_THE_COUNCIL
+            : [
+                  jarvald => [
+                      Mood.neutral,
+                      'What do you want from me outerlander? It is our policy not to associate with those not of our tribe.',
+                  ],
+              ]),
         options =>
             titled('What would you like to ask about?', [
                 'Where is your chieftain?',
@@ -201,8 +227,13 @@ const backToRellekka =
     async ({ player, npc }) => {
         let going = false;
         await say(player, npc, [
-            ...greeting.map(line => jarvald => [Mood.neutral, line]),
-            jarvald => [Mood.quiz, 'Have you had your fill of the hunt and wish to return, or are you still feeling the joy of the cull?'],
+            ...(isFremennik(player) && greeting.length ? greetsHunter(player) : greeting).map(line => jarvald => [Mood.neutral, line]),
+            jarvald => [
+                Mood.quiz,
+                isFremennik(player)
+                    ? ASKS_HUNTER
+                    : 'Have you had your fill of the hunt and wish to return, or are you still feeling the joy of the cull?',
+            ],
             options => [
                 'I wish to return to Rellekka.',
                 [

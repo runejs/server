@@ -270,7 +270,7 @@ describe('The Grand Tree, cut short', () => {
             set(Stage.outOfPrison);
             await put(WITH_ERRDO);
             await hero.clicks('Talk-to', isNamed('Captain Errdo'));
-            const talk = await readsUntil("it'll be a rough ride!", ['Take me to Karamja please!']);
+            const talk = await readsUntil("it'll be a rough ride.", ['Take me to Karamja please!']);
             await talk.click(CONTINUE);
             await until(() => hero.player.lock.locked);
             await leavesAndComesBack();
@@ -358,7 +358,7 @@ describe('The Grand Tree, cut short', () => {
             set(Stage.hasOrder, 'refused');
             await talksTo('Femi', BEFORE_GATE, "That's a shame.");
             hero.player.giveItem({ itemId: gameId('rs:coins'), amount: 1200 });
-            await talksTo('Femi', BEFORE_GATE, 'You give Femi 1000 coins', ["OK then, I'll pay."]);
+            await talksTo('Femi', BEFORE_GATE, 'You give Femi 1000 coins', ['OK then, here you go.']);
             await until(() => hero.player.position.y > 3400);
             expect(held('rs:coins')).toBe(200);
         },
@@ -436,6 +436,32 @@ describe('The Grand Tree, cut short', () => {
                 false,
                 Stage.openedTrapdoor,
             ]);
+        },
+        PLAY,
+    );
+
+    it(
+        'is told off for walking away from Glough, is up on the platform again, and meets him anew',
+        async () => {
+            set(Stage.openedTrapdoor);
+            await put(ON_TOWER);
+            await hero.clicks('Open', isObject(2444));
+            await readsUntil("You're crazy Glough!");
+            const { x, y } = hero.player.position;
+            await hero.channel.clickTile(x - 2, y + 1);
+            await until(() => hero.player.interfaceState.chatboxWidget !== null);
+            await readsUntil("Pay attention when I'm talking to you!");
+            await new Conversation(hero.channel, time).click(CONTINUE);
+            await until(() => hero.player.position.level === 2);
+            const at = hero.player.position;
+            expect(Math.max(Math.abs(at.x - ON_TOWER.x), Math.abs(at.y - ON_TOWER.y))).toBeLessThanOrEqual(2);
+            expect([stage(), scene.world.findNpcsByKey(GLOUGH).filter(({ position }) => position.y > 6400).length]).toEqual([
+                Stage.openedTrapdoor,
+                0,
+            ]);
+            const demon = await intoTrap();
+            await put(WITH_KING);
+            await until(() => !demon.exists);
         },
         PLAY,
     );
