@@ -41,7 +41,11 @@ const landsIn = (player: Player, goal: Position): Position => {
     return new Position(goal.x + wide(), goal.y + wide(), goal.level);
 };
 
-/** "Gnomeball GOAL!", of 14 October 2004 as the game is; 3 by its notes, which are those of Lost City 377's "gnomeball goal". UNVERIFIED (MT-91): that `score` is heard with it. */
+/**
+ * "Gnomeball GOAL!", of 14 October 2004 as the game is; 3 by its notes, which are those of Lost City 377's "gnomeball goal".
+ *
+ * UNVERIFIED (MT-91): the number, by the notes alone, and that `score` is heard with it. Nobody recorded a goal.
+ */
 const GOAL_JINGLE = 'rs:jingle_3';
 
 const scores = (player: Player, goal: Position): void => {

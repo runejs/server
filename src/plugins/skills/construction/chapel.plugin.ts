@@ -141,6 +141,8 @@ const light: objectInteractionActionHandler = async ({ player, object }) => {
  * UNVERIFIED (MF-135): which movement and sound the bells have. A film of 2006-07 of them played, with its sound, would settle it.
  * A house's organ plays "Happy Organ" (the OSRS wiki: "when using the Church organ in a player-owned house", 31 May 2006); the world's organs the church pieces, by
  * Lost City 377. Three jingles of our cache are written for a church organ, 72 to 74, a happy, a moody and a spooky one: 72 is the one in major.
+ *
+ * UNVERIFIED (MT-91): that "Happy Organ" is 72. It rests on the notes alone, nobody recorded a house's organ.
  */
 const HAPPY_ORGAN = 'rs:jingle_72';
 const INSTRUMENTS: { animation: number; sound?: string; music?: (player: Player) => void }[] = [
