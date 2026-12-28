@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { Item, QUEST_ID, Stage, isDone, notesOf, stageOf } from '@plugins/quests/eadgars-ruse/stages';
+import { CELL_KEYS, QUEST_ID as TROLL_STRONGHOLD, hasMark } from '@plugins/quests/troll-stronghold/stages';
 import type { EntityView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -10,6 +11,7 @@ import { Fighter } from './util/cut-short';
 import { atFeet, fillPack } from './util/full-pack';
 import { questAt } from './util/quest-at';
 import { told } from './util/told';
+import { walkOnFoot } from './util/walk-on-foot';
 
 /**
  * Eadgar's Ruse otherwise than it is meant: without the thing, never having asked for it, in the wrong order, with a full pack, and gone from the world
@@ -44,6 +46,7 @@ describe("Eadgar's Ruse, cut short", () => {
         hero.player.teleport(where.copy());
         await time.advance(3);
     };
+    const walksTo = (x: number, y: number) => walkOnFoot(hero.channel, time, { x, y });
     const until = async (done: () => boolean | Promise<boolean>, most = 40): Promise<void> => {
         for (let wait = 0; wait < most && !(await done()); wait++) {
             await time.advance(1);
@@ -94,13 +97,64 @@ describe("Eadgar's Ruse, cut short", () => {
         ({ time } = begun);
         hero = new Fighter(scene, time, begun.second!);
         questAt(hero.player, 'rs:druidic_ritual', 'complete');
-        questAt(hero.player, 'rs:troll_stronghold', 'complete', { freedEadgar: true });
+        questAt(hero.player, TROLL_STRONGHOLD, 'complete', { freedEadgar: true });
         hero.player.skills.setLevel('hitpoints', 2000);
     }, 240_000);
 
     afterAll(async () => {
         await scene?.destroy();
     });
+
+    it(
+        'goes on for whoever brought Godric alone home: Sanfew sends them, the cave is empty, and Eadgar still waits in his cell',
+        async () => {
+            questAt(hero.player, TROLL_STRONGHOLD, 'complete');
+            at(Stage.notStarted);
+            carries();
+            await put(BY_SANFEW);
+            await speaksTo('Sanfew', ['Have you any more work for me, to help reclaim the circle?', "I'll do it."]);
+            expect(stage()).toBe(Stage.started);
+
+            await put(new Position(2893, 3671, 0));
+            await hero.clicks('Enter', isObject(3759));
+            await until(() => hero.player.position.y > 10000);
+            await time.advance(2);
+            // The cave where nobody lives, a floor below his
+            expect(hero.player.position.level).toBe(0);
+
+            // By the front, the northern stairs and the prison's door, which wants no key any more
+            await put(new Position(2842, 3691, 0));
+            await hero.clicks('Enter', isObject(3771));
+            await until(() => hero.player.position.y > 10000);
+            await walksTo(2845, 10109);
+            await hero.clicks('Climb-down', isObject(3789));
+            await until(() => hero.player.position.level === 1);
+            await walksTo(2846, 10108);
+            await hero.clicks('Unlock', isObject(3780));
+            await until(() => hero.player.position.x > 2848);
+            await walksTo(2852, 10109);
+            await hero.clicks('Climb-down', isObject(3789));
+            await until(() => hero.player.position.level === 0);
+            await walksTo(2834, 10081);
+            // Far above anybody's, so that no throw of the dice wakes the guard
+            hero.player.skills.setLevel('thieving', 500);
+            await hero.clicks('Pickpocket', isNpc('Berry'));
+            await until(() => held(CELL_KEYS.eadgar) === 1);
+            await hero.clicks('Unlock', isObject(3765));
+            await until(async () => (await box()).includes("Thanks! I'm off back home!"));
+            await chat().through([]);
+            expect([hasMark(hero.player, 'freedEadgar'), held(CELL_KEYS.eadgar)]).toEqual([true, 0]);
+
+            await put(new Position(2893, 3671, 0));
+            await hero.clicks('Enter', isObject(3759));
+            await until(() => hero.player.position.y > 10000);
+            await time.advance(2);
+            expect(hero.player.position.level).toBe(2);
+            await speaksTo('Eadgar', ['No thanks, Eadgar.']);
+            expect(stage()).toBe(Stage.metEadgar);
+        },
+        PLAY,
+    );
 
     it(
         'goes on for whoever meets the cook before Eadgar, and for whoever walks off from either',

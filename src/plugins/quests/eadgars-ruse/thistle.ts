@@ -61,6 +61,7 @@ export const mixesPotion: itemOnItemActionHandler = async ({ player }) => {
         return;
     }
     if (stage < Stage.needsPotion) {
+        // Lost City 289's alone (eadgar_troll_thistle.rs2): neither game's transcript has it
         await dialogue(
             [player],
             [player => [Mood.confused, `Hmmm...perhaps I shouldn't try and mix these together. It might have unpredictable results...`]],
