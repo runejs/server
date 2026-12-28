@@ -223,6 +223,22 @@ describe('Plague City and Biohazard, cut short', () => {
     );
 
     it(
+        "has Edmond's scroll at the feet with a full pack, and takes it up from there",
+        async () => {
+            inPlagueCity(Stage.freedElena);
+            await put(BY_EDMOND_BELOW);
+            fillPack(walker.me);
+            expect(heard(await walker.talk('Edmond'))).toContain('Here take this magic scroll');
+            expect([plague.isDone(walker.me), ...held(Item.scroll), lyingAbout(walker.me, Item.scroll)]).toEqual([true, 0, 1]);
+            await walker.closeScreen();
+            walker.me.inventory.clear();
+            await walker.take(Item.scroll);
+            expect([...held(Item.scroll), lyingAbout(walker.me, Item.scroll)]).toEqual([1, 0]);
+        },
+        PLAY,
+    );
+
+    it(
         'is refused at the pipe who never dug, or wears no mask, before the quest and after it',
         async () => {
             inPlagueCity(0);
