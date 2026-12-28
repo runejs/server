@@ -145,7 +145,8 @@ export const tellsOfExperience = async (player: Player, skill: 'hitpoints' | 'pr
     const widgetId = skillDetails.find(details => details?.name === name)!.advancementWidgetId!;
     player.modifyWidget(widgetId, { childId: 0, text: `<col=${BLUE}>${what}</col>` });
     player.modifyWidget(widgetId, { childId: 1, text: `You gain some ${name} xp.` });
-    player.interfaceState.openWidget(widgetId, { slot: 'chatbox', multi: false });
+    // As a level's own box is opened: so it goes from the client too when it has been read
+    player.interfaceState.openWidget(widgetId, { slot: 'chatbox', multi: true });
     return (await player.interfaceState.widgetClosed('chatbox')).data !== undefined;
 };
 
