@@ -126,12 +126,20 @@ describe('Plague City', () => {
             expect(await walker.seen('Rope', 'object')).toBeDefined();
 
             await walker.go(2517, 9753, 2);
-            const stood = walker.at;
+            // Edmond strolls: where the player has gone up to him is where the pull takes them from
+            let takenFrom = walker.at;
+            const watching = scene.world.tickComplete.subscribe(() => {
+                if (stage() === Stage.tiedRope && walker.me.instance === scene.world.globalInstance) {
+                    const { x, y, level } = walker.me.position;
+                    takenFrom = { x, y, level };
+                }
+            });
             const pulled = heard(await walker.talk('Edmond', [], 'Talk-to', 6));
+            watching.unsubscribe();
             expect(pulled).toContain("Alright, let's get to it...");
             expect(pulled).toContain('look for my old friend, Jethick.');
             expect(stage()).toBe(Stage.openedPipe);
-            expect(Math.abs(walker.at.x - stood.x) + Math.abs(walker.at.y - stood.y)).toBeLessThanOrEqual(4);
+            expect(walker.at).toEqual(takenFrom);
             await walker.go(2514, 9741, 1);
             expect(await walker.seen('Grill', 'object')).toBeUndefined();
             expect(await walker.seen('Rope', 'object')).toBeUndefined();
