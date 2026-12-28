@@ -3,6 +3,8 @@ import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { QUEST_ID as DEMON_SLAYER, Stage as DemonStage } from '@plugins/quests/demon-slayer/stages';
+import { QUEST_ID as DRAGON_SLAYER, Stage as DragonStage, Oracle } from '@plugins/quests/dragon-slayer/stages';
+import { QUEST_ID as NATURE_SPIRIT, Stage as SpiritStage } from '@plugins/quests/nature-spirit/stages';
 import { QUEST_ID as PRIEST_IN_PERIL, Stage as PriestStage } from '@plugins/quests/priest-in-peril/stages';
 import { Priest, QUEST_ID as STORM, Stage as StormStage } from '@plugins/quests/shadow-of-the-storm/stages';
 import { QUEST_ID as ELID, Stage as ElidStage } from '@plugins/quests/spirits-of-the-elid/stages';
@@ -171,6 +173,71 @@ describe('What is lost on a quest', () => {
                 expect(counts('rs:golden_key', 'rs:iron_key')).toEqual([0, 1]);
             }
             expect(stage(PRIEST_IN_PERIL)).toBe(PriestStage.findKey);
+        },
+        PLAY,
+    );
+
+    it(
+        'has the three pieces of the map to Crandor again, the whole map lost with the ship already mended',
+        async () => {
+            const state = { oracle: Oracle.throughTheDoor, knowsAboutShield: true, knowsAboutGoblin: true, nedHired: true, planks: 3 };
+            const searches = async (at: readonly [number, number], chest: { x: number; y: number }): Promise<string> => {
+                await stands(DRAGON_SLAYER, DragonStage.repairedShip, at, { state });
+                await walker.use('Chest', 'Open', { near: chest });
+                return await hears(walker.use('Chest', 'Search', { near: chest }));
+            };
+            expect(await searches([3051, 9840], { x: 3057, y: 9841 })).toContain('You find a map piece in the chest.');
+            expect(counts('rs:map_part:1537')).toEqual([1]);
+            expect(await searches([2936, 9656], { x: 2935, y: 9657 })).toContain('You find a map piece in the chest.');
+            expect(counts('rs:map_part')).toEqual([1]);
+
+            await stands(DRAGON_SLAYER, DragonStage.repairedShip, [3011, 3186], { state });
+            self().giveItem({ itemId: gameId('rs:coins'), amount: 10_000 });
+            await walker.talk('Wormbrain', [
+                "I believe you've got a piece of map that I need.",
+                'I suppose I could pay you for the map piece...',
+                'Alright then, 10,000 it is.',
+            ]);
+            expect(counts('rs:map_part:1536', 'rs:coins')).toEqual([1, 0]);
+            give('rs:map_part', 'rs:map_part:1537');
+            await walker.combine('rs:map_part', 'rs:map_part:1536');
+            expect(counts('rs:crandor_map')).toEqual([1]);
+        },
+        PLAY,
+    );
+
+    it(
+        "has Filliman's spell again with all but the stones done, and a second sickle blessed in the grotto's water",
+        async () => {
+            self().setQuestProgress('rs:the_restless_ghost', 'complete');
+            // The camp's own stay away: a blow shuts whatever is open
+            for (const npc of scene.world.npcList) {
+                if (npc?.key === 'rs:ghast' && npc.position.distanceBetween(new Position(3440, 3338, 0)) <= 25) {
+                    npc.kill(false);
+                }
+            }
+            await stands(NATURE_SPIRIT, SpiritStage.shownFungus, [3440, 3337], { items: ['rs:ghostspeak_amulet'] });
+            await walker.item('rs:ghostspeak_amulet', 'Wear');
+            const said = await hears(walker.use('Grotto', 'Enter', { choices: ['Could I have another bloom scroll please?'] }));
+            expect(said).toContain('Sure, but please look after this one.');
+            expect(counts('rs:druidic_spell')).toEqual([1]);
+
+            await stands(NATURE_SPIRIT, SpiritStage.sickleBlessed, [3442, 9737], { items: ['rs:silver_sickle'] });
+            await walker.useOn('rs:silver_sickle', 'Grotto', 'object');
+            await walker.outcome();
+            expect(counts('rs:silver_sickle', 'rs:silver_sickle_b')).toEqual([0, 1]);
+        },
+        PLAY,
+    );
+
+    it(
+        'sends out once more who has lost the talisman with the Draugen in it',
+        async () => {
+            const state = { trials: { sigli: 'started' }, hasBeatenDraugen: true };
+            await stands(TRIALS, 1, [2660, 3652], { state });
+            expect(await hears(walker.talk('Sigli the Huntsman'))).toContain('Take this and try once more.');
+            expect(counts('rs:hunters_talisman', 'rs:hunters_talisman:3697')).toEqual([0, 1]);
+            expect(trialsOf(self()).hasBeatenDraugen).toBe(false);
         },
         PLAY,
     );
