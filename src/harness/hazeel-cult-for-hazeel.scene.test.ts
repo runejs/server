@@ -159,8 +159,7 @@ describe('Hazeel Cult, for Hazeel', () => {
                 }
                 return npc;
             };
-            // Heard to the end of his words and no longer: the script holds the player through all that follows
-            const ritual = await walker.talk('Alomone', [], 'Talk-to', 0);
+            const ritual = await walker.talk('Alomone');
             expect(said(ritual)).toContain('Yep. Got it right here.');
             for (let tick = 0; tick < 6 && ways.length < 2; tick++) {
                 await walker.step();
