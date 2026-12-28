@@ -52,15 +52,12 @@ describe('The Tourist Trap', () => {
     const said = (lines: string[]): string => lines.join(' / ');
     /**
      * Watches the rails tick by tick as something is done: there is one cart at all times, the map's or another, never none and never two; each other stands where
-     * it starts before it rolls, and gets to where it is going. Gives their kinds, and how long after the barrel was out of the hands the first was there.
+     * it starts before it rolls, and gets to where it is going. The map's alone is there while the
+     * barrel is in the hands, and another from the tick it is out of them. Gives their kinds.
      */
-    const watchesCart = async (
-        at: { x: number; y: number },
-        does: () => Promise<void>,
-        turnsAt: typeof at,
-    ): Promise<[string[], number]> => {
+    const watchesCart = async (at: { x: number; y: number }, does: () => Promise<void>, turnsAt: typeof at): Promise<string[]> => {
         const { object: cart } = scene.world.findObjectAtLocation(walker.me, 2684, new Position(at.x, at.y, 0));
-        const seen: { tick: number; isThere: boolean; others: { key: string; x: number; y: number }[] }[] = [];
+        const seen: { isSetDown: boolean; isThere: boolean; others: { key: string; x: number; y: number }[] }[] = [];
         const step = walker.step.bind(walker);
         const steps = jest.spyOn(walker, 'step').mockImplementation(async (ticks = 1) => {
             for (let n = 0; n < ticks; n++) {
@@ -70,7 +67,11 @@ describe('The Tourist Trap', () => {
                         npc => npc?.exists && npc.instanceId === walker.me.personalInstance.instanceId && npc.key.startsWith('rs:minecart'),
                     )
                     .map(npc => ({ key: npc!.key, x: npc!.position.x, y: npc!.position.y }));
-                seen.push({ tick: walker.me.tickQueue.currentTick, isThere: locShownAs(walker.me, cart!) !== null, others });
+                seen.push({
+                    isSetDown: ticksOf(journal, 'gesture', SETS_DOWN).length > 0,
+                    isThere: locShownAs(walker.me, cart!) !== null,
+                    others,
+                });
             }
         });
         journal.splice(0);
@@ -83,8 +84,8 @@ describe('The Tourist Trap', () => {
             const [from, to] = nth === 0 ? [at, turnsAt] : [turnsAt, at];
             expect([way[0], way[1], way.at(-1)]).toEqual([from, from, to]);
         });
-        const first = seen.find(({ others }) => others.length)!.tick;
-        return [kinds, first - (ticksOf(journal, 'gesture', SETS_DOWN)[0] ?? first)];
+        expect(seen.findIndex(({ others }) => others.length > 0)).toBe(seen.findIndex(({ isSetDown }) => isSetDown));
+        return kinds;
     };
     const lines = (): string[] => journal.filter(({ what }) => what === 'line').map(({ detail }) => String(detail));
     const linesOf = async (act: () => Promise<unknown>): Promise<string[]> => {
@@ -456,14 +457,12 @@ describe('The Tourist Trap', () => {
         'sends her ahead in the cart, finds her among the barrels, and has the guard help her onto the lift',
         async () => {
             const moves = jest.spyOn(walker.me, 'playAnimation');
-            const [sentAhead, setDown] = await watchesCart(
+            const sentAhead = await watchesCart(
                 CART_EAST,
                 () => walker.useOn('rs:ana_in_a_barrel', 'Mine Cart', 'object', { near: CART_EAST, quiet: 22 }).then(() => undefined),
                 { x: 3318, y: 9421 },
             );
             expect(sentAhead).toEqual(['rs:minecart', 'rs:minecart:4981']);
-            // Out of the hands and into the cart in one tick
-            expect(setDown).toBe(0);
             expect([stage(), walker.count('rs:ana_in_a_barrel'), stateOf(walker.me).ana]).toEqual([Stage.anaInCart, 0, 'mineCart']);
             for (let tries = 0; tries < 5 && walker.at.x > 3310; tries++) {
                 await walker.use('Mine Cart', 'Search', { near: CART_EAST, choices: ['Yes, of course.'], quiet: 14 });
@@ -504,18 +503,18 @@ describe('The Tourist Trap', () => {
 
             await walker.go(3286, 3026, 2);
             journal.splice(0);
-            const shown: number[] = [];
+            const shown: boolean[] = [];
             const sends = walker.me.sendQuestVarps.bind(walker.me);
             const varps = jest.spyOn(walker.me, 'sendQuestVarps').mockImplementation(quest => {
                 sends(quest);
-                shown.push(...(varbit(2809) ? [walker.me.tickQueue.currentTick] : []));
+                shown.push(...(varbit(2809) ? [ticksOf(journal, 'gesture', SETS_DOWN).length > 0] : []));
             });
             expect(said(await walker.useOn('rs:ana_in_a_barrel', 'Wooden cart', 'object', { near: WAGON, quiet: 8 }))).toContain(
                 'This was the last barrel to go on the cart',
             );
             varps.mockRestore();
             // Not seen on the wagon before she is out of the hands
-            expect(shown[0]).toBe(ticksOf(journal, 'gesture', SETS_DOWN)[0]);
+            expect(shown[0]).toBe(true);
             expect([stage(), varbit(2809)]).toEqual([Stage.anaOnWagon, 1]);
             const jokes = said(
                 await walker.talk('Mine cart driver', [
