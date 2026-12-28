@@ -3,7 +3,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import { takeOne } from '@plugins/items/take-one';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
-import { waitsThere } from '@plugins/quests/waits-there';
+import { waitsBeside } from '@plugins/quests/waits-there';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { Item, carries, gives, isDone } from './stages';
 
@@ -56,7 +56,7 @@ export const talkToDarkMage: npcInteractionActionHandler = async ({ player, npc 
     payCoins(player, PRICE);
     const returns = evenIfTheyLeave(player, () => gives(player, Item.staff));
     player.sendMessage('You give the mage 200,000 coins and the staff.');
-    const stays = await waitsThere(player, 2);
+    const stays = await waitsBeside(player, 2);
     returns();
     if (stays) {
         await dialogue(speakers, [

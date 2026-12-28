@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { ownsAny } from '@plugins/combat/core/drop-for';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
-import { waitsThere } from '@plugins/quests/waits-there';
+import { waitsBeside } from '@plugins/quests/waits-there';
 import { hurt } from '@plugins/skills/agility/obstacles';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { Item, Stage, carries, gives, goesFrom, stageOf } from './stages';
@@ -120,7 +120,7 @@ export const talkToNiloof: npcInteractionActionHandler = async ({ player, npc })
     }
     player.sendMessage('Niloof gives you some food...');
     ['rs:meat_pie:0', 'rs:meat_pie:0', 'rs:meat_pizza:0'].forEach(food => gives(player, food));
-    if (await waitsThere(player, 2)) {
+    if (await waitsBeside(player, 2)) {
         await dialogue(speakers, [
             player => [Mood.happy, `Thanks Niloof, take care.`],
             // RuneScape's transcript has him answer
@@ -264,7 +264,7 @@ export const talkToKlank: npcInteractionActionHandler = async ({ player, npc }) 
     payCoins(player, PRICE);
     gives(player, Item.gauntlets);
     player.sendMessage(`You give Klank ${PRICE} coins...`);
-    if (await waitsThere(player, 3)) {
+    if (await waitsBeside(player, 3)) {
         await dialogue(speakers, [
             klank => [Mood.happy, `There you go... I hope they help.`],
             player => [Mood.happy, `I'll see you around Klank.`],
@@ -284,7 +284,7 @@ export const talkToKamen: npcInteractionActionHandler = async ({ player, npc }) 
     const speakers = [player, { npc, key: 'kamen' }];
     player.sendMessage('He looks a little drunk.');
     npc.say('Hic!');
-    if (!(await waitsThere(player, 1))) {
+    if (!(await waitsBeside(player, 1))) {
         return;
     }
     let drinks = false;
@@ -345,13 +345,13 @@ export const talkToKamen: npcInteractionActionHandler = async ({ player, npc }) 
     player.skills.setLevel('agility', Math.max(agility.level - BREW.agility, 0));
     player.skills.setLevel('strength', Math.max(strength.level, strength.levelForExp + BREW.strength));
     const feeds = evenIfTheyLeave(player, () => givesMeal(player));
-    const stays = await waitsThere(player, 1);
+    const stays = await waitsBeside(player, 1);
     feeds();
     if (!stays) {
         return;
     }
     player.sendMessage('The dwarf kindly gives you some food to help you recover from the ghastly drink.');
-    if (!(await waitsThere(player, 0))) {
+    if (!(await waitsBeside(player, 0))) {
         return;
     }
     hurt(player, randomBetween(3, 5));

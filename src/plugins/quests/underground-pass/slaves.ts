@@ -1,7 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
-import { waitsThere } from '@plugins/quests/waits-there';
+import { waitsBeside } from '@plugins/quests/waits-there';
 
 /** The slaves in their cages, each with a madness of his own: upass_slave.rs2. */
 const SLAVES: Record<string, DialogueTree> = {
@@ -77,7 +77,7 @@ const TOO_LONG_HERE = 'rs:slave:980';
 
 export const talkToSlave: npcInteractionActionHandler = async ({ player, npc }) => {
     player.sendMessage('The man seems to be in a weak state of mind.');
-    if (!(await waitsThere(player, 2))) {
+    if (!(await waitsBeside(player, 2))) {
         return;
     }
     const heard = await dialogue([player, { npc, key: 'slave', minds: 'any' }], SLAVES[npc.key]);

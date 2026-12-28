@@ -7,7 +7,7 @@ import { Position } from '@engine/world/position';
 import { openBook } from '@plugins/items/books/book-reader';
 import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
-import { waitsThere } from '@plugins/quests/waits-there';
+import { waitsBeside } from '@plugins/quests/waits-there';
 import { Item, Stage, carries, gives, goesFrom, isDone, notes, notesOf, stageOf } from './stages';
 
 /** Koftik, the King's scout, in his five places: koftik.rs2, whose faces these are. */
@@ -271,7 +271,7 @@ export const isLedOut = async ({ player, npc }: { player: Player; npc: Npc }): P
         return;
     }
     player.sendMessage('Koftik leads you back up through the winding caverns...');
-    if (await waitsThere(player, 2)) {
+    if (await waitsBeside(player, 2)) {
         player.teleport(AT_THE_WAY_IN.copy());
         player.sendMessage('...and back to the cave entrance.');
     }

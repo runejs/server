@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
+import { freeTileAround } from '@plugins/combat/core/squares';
 import {
     ELEMENTS,
     Item,
@@ -356,6 +357,37 @@ describe('Underground Pass, cut short', () => {
             expect(charges()).toBe(119);
             walker.me.savedMetadata.ibansStaffCharges = 0;
             expect(await casts()).toContain('You have no charges left on the staff.');
+        },
+        PLAY,
+    );
+
+    it(
+        'is answered by Kamen and by a slave though they have taken a step while the other took his time',
+        async () => {
+            const { me } = walker;
+            /** As whoever they talk to holds them for a moment, they come to stand a tile further on. */
+            const stepsAside = (): void => {
+                const holds = me.delayManager.scriptDelay.bind(me.delayManager);
+                const spy = jest.spyOn(me.delayManager, 'scriptDelay').mockImplementationOnce(ticks => {
+                    spy.mockRestore();
+                    const held = holds(ticks);
+                    const from = me.position.copy();
+                    me.teleport(freeTileAround(me, me.position, 1, 1)!);
+                    expect(me.position.equals(from)).toBe(false);
+                    return held;
+                });
+            };
+            inQuest(Stage.metNiloof);
+            hale();
+            await put(2324, 9801);
+            stepsAside();
+            const drunk = heard(await walker.talk('Kamen', ['No thanks.', 'No thanks.']));
+            expect(drunk).toContain("Ooooh, my head ...I'm fried.");
+            expect(drunk).toContain('Well come back any time.');
+
+            await put(2391, 9656);
+            stepsAside();
+            expect(await walker.talk('Slave')).not.toEqual([]);
         },
         PLAY,
     );
