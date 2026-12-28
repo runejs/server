@@ -12,7 +12,9 @@ import { QUEST_ID as NATURE_SPIRIT, Stage as SpiritStage } from '@plugins/quests
 import { QUEST_ID as PIRATES_TREASURE, Stage as TreasureStage } from '@plugins/quests/pirates-treasure/stages';
 import { BLESSED_WATER, MURKY_WATER, QUEST_ID as PRIEST_IN_PERIL, Stage as PriestStage } from '@plugins/quests/priest-in-peril/stages';
 import { QUEST_ID as PRINCE_ALI, Stage as RescueStage } from '@plugins/quests/prince-ali-rescue/stages';
+import { Stage as MorttonStage, QUEST_ID as SHADES } from '@plugins/quests/shades-of-mortton/stages';
 import { Priest, QUEST_ID as STORM, Stage as StormStage } from '@plugins/quests/shadow-of-the-storm/stages';
+import { Phoenix, QUEST_ID as SHIELD_OF_ARRAV } from '@plugins/quests/shield-of-arrav/stages';
 import { QUEST_ID as ELID, Stage as ElidStage } from '@plugins/quests/spirits-of-the-elid/stages';
 import { QUEST_ID as IKOV, Stage as IkovStage } from '@plugins/quests/temple-of-ikov/stages';
 import { LyreStep, QUEST_ID as TRIALS, TradeStep, stateOf as trialsOf } from '@plugins/quests/the-fremennik-trials/stages';
@@ -20,6 +22,7 @@ import { QUEST_ID as KNIGHTS_SWORD, Stage as SwordStage } from '@plugins/quests/
 import { QUEST_ID as TRIBAL_TOTEM, Stage as TotemStage } from '@plugins/quests/tribal-totem/stages';
 import { QUEST_ID as VAMPIRE_SLAYER, Stage as VampireStage } from '@plugins/quests/vampire-slayer/stages';
 import { Stage as HouseStage, QUEST_ID as WITCHS_HOUSE } from '@plugins/quests/witchs-house/stages';
+import { ArenaStage as MageStage, arenaStageOf, setArenaStage } from '@plugins/world/mage-arena/state';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Walker } from './util/walker/walker';
@@ -615,6 +618,64 @@ describe('What is lost on a quest', () => {
                 await walker.take('rs:strange_implement');
                 expect(counts('rs:strange_implement')).toEqual([1]);
             }
+        },
+        PLAY,
+    );
+
+    it(
+        'has the book of the shield out of the palace bookcase again for who lost it unread, and no more once it is read',
+        async () => {
+            const BOOKCASE = { near: { x: 3212, y: 3493 } };
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(SHIELD_OF_ARRAV, Phoenix.started, [3210, 3493]);
+                expect(await hears(walker.use(2402, 'Check', BOOKCASE))).toContain('You take the book from the bookcase.');
+                expect([stage(SHIELD_OF_ARRAV), ...counts('rs:book')]).toEqual([Phoenix.started, 1]);
+            }
+            await stands(SHIELD_OF_ARRAV, Phoenix.readBook, [3210, 3493]);
+            expect(await hears(walker.use(2402, 'Check', BOOKCASE))).toContain('A large collection of books.');
+            expect(counts('rs:book')).toEqual([0]);
+        },
+        PLAY,
+    );
+
+    it(
+        "has Herbi Flax's diary on its shelf again, and his serum made anew for who has lost it before Razmire",
+        async () => {
+            self().setQuestProgress(PRIEST_IN_PERIL, 'complete');
+            for (const at of [MorttonStage.notStarted, MorttonStage.madeSerum]) {
+                await stands(SHADES, at, [3482, 3278]);
+                expect(await hears(walker.use('Shelf', 'Search'))).toContain('You find an interesting looking book on the shelf.');
+                expect(counts('rs:diary:3395')).toEqual([1]);
+            }
+            await stands(SHADES, MorttonStage.madeSerum, [3482, 3278], { items: ['rs:vial:water', 'rs:ashes', 'rs:tarromin'] });
+            self().skills.setLevel('herblore', 15);
+            await walker.combine('rs:ashes', 'rs:vial:water');
+            await walker.combine('rs:tarromin', 'rs:unfinished_potion:3406');
+            expect([stage(SHADES), ...counts('rs:serum_207_3')]).toEqual([MorttonStage.madeSerum, 1]);
+        },
+        PLAY,
+    );
+
+    it(
+        "lays a god's cape before who lost theirs before the Guardian had seen it, and he gives the staff for it",
+        async () => {
+            const lays = async (): Promise<void> => {
+                self().inventory.clear();
+                self().equipment.clear();
+                self().bank.clear();
+                self().teleport(new Position(2500, 4718, 0));
+                await time.advance(3);
+                expect(await hears(walker.use('Statue of Saradomin', 'Pray at'))).toContain('Suddenly a cape appears before you.');
+                await walker.take('rs:saradomin_cape');
+            };
+            setArenaStage(self(), MageStage.Complete);
+            await lays();
+            await lays();
+            expect([arenaStageOf(self()), ...counts('rs:saradomin_cape')]).toEqual([MageStage.PrayedAtStatue, 1]);
+            self().teleport(new Position(2508, 4695, 0));
+            await time.advance(3);
+            await walker.talk('Chamber guardian');
+            expect([arenaStageOf(self()), ...counts('rs:saradomin_staff')]).toEqual([MageStage.StaffGiven, 1]);
         },
         PLAY,
     );
