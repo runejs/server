@@ -4,11 +4,18 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { QUEST_ID as DEMON_SLAYER, Stage as DemonStage } from '@plugins/quests/demon-slayer/stages';
 import { QUEST_ID as DRAGON_SLAYER, Stage as DragonStage, Oracle } from '@plugins/quests/dragon-slayer/stages';
+import { QUEST_ID as ERNEST, Stage as ErnestStage } from '@plugins/quests/ernest-the-chicken/stages';
+import { Stage as CultStage, QUEST_ID as HAZEEL_CULT } from '@plugins/quests/hazeel-cult/stages';
 import { QUEST_ID as NATURE_SPIRIT, Stage as SpiritStage } from '@plugins/quests/nature-spirit/stages';
+import { QUEST_ID as PIRATES_TREASURE, Stage as TreasureStage } from '@plugins/quests/pirates-treasure/stages';
 import { QUEST_ID as PRIEST_IN_PERIL, Stage as PriestStage } from '@plugins/quests/priest-in-peril/stages';
+import { QUEST_ID as PRINCE_ALI, Stage as RescueStage } from '@plugins/quests/prince-ali-rescue/stages';
 import { Priest, QUEST_ID as STORM, Stage as StormStage } from '@plugins/quests/shadow-of-the-storm/stages';
 import { QUEST_ID as ELID, Stage as ElidStage } from '@plugins/quests/spirits-of-the-elid/stages';
-import { QUEST_ID as TRIALS, TradeStep, stateOf as trialsOf } from '@plugins/quests/the-fremennik-trials/stages';
+import { QUEST_ID as IKOV, Stage as IkovStage } from '@plugins/quests/temple-of-ikov/stages';
+import { LyreStep, QUEST_ID as TRIALS, TradeStep, stateOf as trialsOf } from '@plugins/quests/the-fremennik-trials/stages';
+import { QUEST_ID as KNIGHTS_SWORD, Stage as SwordStage } from '@plugins/quests/the-knights-sword/stages';
+import { Stage as HouseStage, QUEST_ID as WITCHS_HOUSE } from '@plugins/quests/witchs-house/stages';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Walker } from './util/walker/walker';
@@ -31,7 +38,7 @@ describe('What is lost on a quest', () => {
     const stands = async (
         id: string,
         progress: number | 'complete',
-        [x, y]: readonly [number, number],
+        [x, y, level = 0]: readonly [number, number, number?],
         { state = {}, items = [] }: { state?: Record<string, unknown>; items?: string[] } = {},
     ): Promise<void> => {
         Object.assign(self().getQuest(id).metadata, state);
@@ -42,7 +49,7 @@ describe('What is lost on a quest', () => {
         self().equipment.clear();
         self().bank.clear();
         give(...items);
-        self().teleport(new Position(x, y, 0));
+        self().teleport(new Position(x, y, level));
         await time.advance(3);
     };
     /** All that was in boxes and in the chat meanwhile. */
@@ -77,6 +84,36 @@ describe('What is lost on a quest', () => {
             expect(counts('rs:silverlight', 'rs:silverlight:6745')).toEqual([1, 1]);
             expect(await hears(walker.talk('Sir Prysin'))).toContain('No, not yet.');
             expect(counts('rs:silverlight', 'rs:silverlight:6745')).toEqual([1, 1]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has the three keys of Silverlight again from Rovin, from Traiborn for as many bones, and out of the sewer',
+        async () => {
+            await stands(DEMON_SLAYER, DemonStage.gotTraibornKey, [3204, 3494, 2]);
+            await walker.talk('Captain Rovin', [
+                'Yes I know, but this is important.',
+                "There's a demon who wants to invade this city.",
+                'Yes, very.',
+                "It's not them who are going to fight the demon, it's me.",
+                'Otherwise the demon will destroy the city!',
+                'Sir Prysin said you would give me the key.',
+                'Why did he give you one of the keys then?',
+            ]);
+            expect(counts('rs:silverlight_key:2400')).toEqual([1]);
+
+            // Washed down the first time: it lies in the sewer again, and asks for no more water
+            await stands(DEMON_SLAYER, DemonStage.gotTraibornKey, [3226, 9897], { state: { keyWashed: true } });
+            await walker.use('Rusty key', 'Take');
+            expect(counts('rs:silverlight_key:2401')).toEqual([1]);
+
+            await stands(DEMON_SLAYER, DemonStage.gotTraibornKey, [3111, 3161, 1], { items: Array(25).fill('rs:bones') });
+            expect(await hears(walker.talk('Traiborn'))).toContain("I've lost the key you gave to me.");
+            expect(stage(DEMON_SLAYER)).toBe(DemonStage.findBones);
+            await walker.talk('Traiborn');
+            await walker.outcome([], 12);
+            expect([stage(DEMON_SLAYER), ...counts('rs:bones', 'rs:silverlight_key')]).toEqual([DemonStage.gotTraibornKey, 0, 1]);
         },
         PLAY,
     );
@@ -238,6 +275,173 @@ describe('What is lost on a quest', () => {
             expect(await hears(walker.talk('Sigli the Huntsman'))).toContain('Take this and try once more.');
             expect(counts('rs:hunters_talisman', 'rs:hunters_talisman:3697')).toEqual([0, 1]);
             expect(trialsOf(self()).hasBeatenDraugen).toBe(false);
+        },
+        PLAY,
+    );
+
+    it(
+        "gives again the Duke's shield, the print of Keli's key and the portrait of the sword",
+        async () => {
+            const SHIELD = "I seek a shield that will protect me from the dragon's breath.";
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(DRAGON_SLAYER, DragonStage.repairedShip, [3210, 3220, 1], { state: { knowsAboutShield: true } });
+                await walker.talk('Duke Horacio', [SHIELD]);
+                expect(counts('rs:anti_dragon_shield')).toEqual([1]);
+            }
+
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(PRINCE_ALI, RescueStage.spokenOsman, [3125, 3245], { items: ['rs:soft_clay'] });
+                await walker.talk('Lady Keli', [
+                    'Heard of you? You are famous in RuneScape!',
+                    'What is your latest plan then?',
+                    'Can you be sure they will not try to get him out?',
+                    'Could I see the key please?',
+                    'Could I touch the key for a moment please?',
+                ]);
+                expect(counts('rs:soft_clay', 'rs:key_print')).toEqual([0, 1]);
+            }
+
+            const CUPBOARD = { x: 2984, y: 3336 };
+            const [vyvin] = scene.world.findNpcsByKey('rs:sir_vyvin');
+            vyvin.haltRandomMovement();
+            vyvin.teleport(new Position(2979, 3338, 2));
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(KNIGHTS_SWORD, SwordStage.lookingPortrait, [2984, 3335, 2]);
+                if (await walker.seen('Cupboard', 'object', { near: CUPBOARD, option: 'Open' })) {
+                    await walker.use('Cupboard', 'Open', { near: CUPBOARD });
+                }
+                await walker.use('Cupboard', 'Search', { near: CUPBOARD });
+                expect(counts('rs:portrait')).toEqual([1]);
+            }
+            vyvin.resumeWandering();
+        },
+        PLAY,
+    );
+
+    it(
+        "finds a second key and a second scroll in the Carnilleans' house, for Hazeel",
+        async () => {
+            const state = { side: 'hazeel' };
+            const CHEST = { x: 2571, y: 3269 };
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(HAZEEL_CULT, CultStage.didTask, [2571, 9670], { state });
+                await walker.use(2858, 'Search');
+                expect(counts('rs:chest_key:2404')).toEqual([1]);
+            }
+            for (const at of [CultStage.didTask, CultStage.gaveOrFound]) {
+                await stands(HAZEEL_CULT, at, [2572, 3270, 2], { state, items: ['rs:chest_key:2404'] });
+                if (await walker.seen('Chest', 'object', { near: CHEST, option: 'Open' })) {
+                    await walker.useOn('rs:chest_key:2404', 'Chest', 'object', { near: CHEST });
+                }
+                await walker.use('Chest', 'Search', { near: CHEST });
+                expect([stage(HAZEEL_CULT), ...counts('rs:hazeel_scroll')]).toEqual([CultStage.gaveOrFound, 1]);
+            }
+            // And the wall still turns for who has lost it on the way out
+            await stands(HAZEEL_CULT, CultStage.gaveOrFound, [2572, 3270, 1], { state });
+            await walker.use('Wall', 'Knock-at', { near: { x: 2572, y: 3270 } });
+            expect(walker.at.y).toBe(3271);
+        },
+        PLAY,
+    );
+
+    it(
+        "has the witch's shed key and the boy's ball a second time",
+        async () => {
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(WITCHS_HOUSE, HouseStage.unlockedBackDoor, [2908, 3471]);
+                expect(await hears(walker.use('Fountain', 'Check'))).toContain('Inside it you find a small key.');
+                expect(counts('rs:key:2411')).toEqual([1]);
+            }
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(WITCHS_HOUSE, HouseStage.beatExperiment, [2935, 3462]);
+                await walker.take('rs:ball');
+                expect(counts('rs:ball')).toEqual([1]);
+            }
+            // Without the key: whoever has beaten what is in there is let in
+            await stands(WITCHS_HOUSE, HouseStage.beatExperiment, [2933, 3463]);
+            await walker.use('Door', 'Open', { near: { x: 2934, y: 3463 } });
+            expect(walker.at.x).toBe(2934);
+        },
+        PLAY,
+    );
+
+    it(
+        'has a second shiny key out of the lava caves, and a second pendant from the Guardians',
+        async () => {
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(IKOV, IkovStage.crossedLava, [2629, 9860]);
+                await walker.take('rs:shiny_key');
+                expect(counts('rs:shiny_key')).toEqual([1]);
+            }
+            await stands(IKOV, IkovStage.helpsArmadyl, [2643, 9897]);
+            expect(await hears(walker.talk(/^Guardian of Armadyl/))).toContain("I've lost the pendant you gave me!");
+            expect(counts('rs:armadyl_pendant')).toEqual([1]);
+            await walker.talk(/^Guardian of Armadyl/);
+            expect(counts('rs:armadyl_pendant')).toEqual([1]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has a second rock from Askeladden, and a second fleece from Lalli for the same soup',
+        async () => {
+            const trials = { olaf: 'started' };
+            await stands(TRIALS, 1, [2658, 3658], { state: { trials, lyre: LyreStep.hasRock } });
+            expect(await hears(walker.talk('Askeladden'))).toContain('Can I have another rock? I lost mine...');
+            expect(counts('rs:pet_rock')).toEqual([1]);
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(TRIALS, 1, [2771, 3620], { state: { trials, lyre: LyreStep.madeSoup } });
+                await walker.talk('Lalli');
+                expect(counts('rs:golden_fleece')).toEqual([1]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        "opens the way out of Peer's house to who has lost all that was in the pack with one disk in the mural",
+        async () => {
+            const MURAL = 'Abstract mural';
+            const state = { trials: { peer: 'started' }, house: { isSolved: true, disks: 1, hasOpenedChest: true } };
+            await stands(TRIALS, 1, [2634, 3663, 2], { state });
+            // The unicorn's eye is in the mural, and the bull's is of wood
+            expect(await hears(walker.use("Unicorn's head", 'Study'))).toContain('There is a hole in this unicorn head');
+            await walker.use("Bull's head", 'Study');
+            await walker.use('Bookcase', 'Search');
+            await walker.useOn('rs:red_herring', 'Cooking range', 'object');
+            await walker.combine('rs:sticky_red_goop', 'rs:wooden_disk');
+            expect(counts('rs:red_disk:3743')).toEqual([1]);
+            // The vase, whose chest was opened before
+            await walker.use('Chest', 'Open', { near: { x: 2632, y: 3665 } });
+            expect(counts('rs:vase:3734')).toEqual([1]);
+            self().teleport(new Position(2634, 3663, 0));
+            await walker.step(2);
+            await walker.useOn('rs:red_disk:3743', MURAL, 'object');
+            expect(counts('rs:vase_lid')).toEqual([1]);
+            // And the lid out of the mural a second time
+            await stands(TRIALS, 1, [2634, 3663]);
+            expect(await hears(walker.use(MURAL, 'Study'))).toContain('You take the vase lid back out of the mural.');
+            await walker.closeScreen();
+            expect(counts('rs:vase_lid')).toEqual([1]);
+        },
+        PLAY,
+    );
+
+    it(
+        "has the chest's key again from Frank, and the closet's key and the gauge out of the heap and the fountain",
+        async () => {
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(PIRATES_TREASURE, TreasureStage.receivedKey, [3053, 3252]);
+                expect(await hears(walker.talk('Redbeard Frank'))).toContain('I took the precaution to have another one made.');
+                expect(counts('rs:chest_key')).toEqual([1]);
+
+                await stands(ERNEST, ErnestStage.spokenToOddenstein, [3086, 3360], { items: ['rs:spade'] });
+                await walker.use('Compost heap', 'Search');
+                expect(counts('rs:key')).toEqual([1]);
+                await stands(ERNEST, ErnestStage.spokenToOddenstein, [3089, 3335], { state: { fountainPoisoned: true } });
+                await walker.use('Fountain', 'Search', { near: { x: 3087, y: 3334 } });
+                expect(counts('rs:pressure_gauge')).toEqual([1]);
+            }
         },
         PLAY,
     );
