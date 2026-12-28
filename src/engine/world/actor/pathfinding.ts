@@ -17,6 +17,14 @@ export interface PathingOptions {
     ignoreDestination?: boolean;
 }
 
+/** The tiles of a route on which it turns, and its last: between two of them it is straight, or on one slant. */
+const turnsOf = (route: Route, start: { x: number; y: number }): Route =>
+    route.filter(({ x, y }, i) => {
+        const before = route[i - 1] ?? start;
+        const after = route[i + 1];
+        return !after || after.x - x !== x - before.x || after.y - y !== y - before.y;
+    });
+
 export class Pathfinding {
     public constructor(private actor: Actor) {}
 
@@ -28,7 +36,10 @@ export class Pathfinding {
         return new RouteSearch(this.instance, this.actor.position, searchRadius);
     }
 
-    /** Sets out along a route, in place of any other; whether there is one, and a step to it. */
+    /**
+     * Sets out along a route, in place of any other; whether there is one, and a step to it. The walk is told the turns of the route and its
+     * end alone, as the game's waypoints are: whoever has to go round somebody makes for the next of these, not for each tile between.
+     */
     public follow(route: Route | null): boolean {
         if (!route) {
             return false;
@@ -36,7 +47,7 @@ export class Pathfinding {
         const { walkingQueue } = this.actor;
         walkingQueue.clear();
         walkingQueue.valid = true;
-        for (const { x, y } of route) {
+        for (const { x, y } of turnsOf(route, this.actor.position)) {
             walkingQueue.add(x, y);
         }
         return walkingQueue.moving();

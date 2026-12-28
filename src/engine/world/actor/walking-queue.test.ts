@@ -1,4 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
+import { Pathfinding } from '@engine/world/actor/pathfinding';
 import { turnClock } from '@engine/world/actor/tick-queue';
 import { WalkingQueue } from '@engine/world/actor/walking-queue';
 import { Position } from '@engine/world/position';
@@ -277,6 +278,15 @@ describe('a walking queue', () => {
             const [round, onward] = [goes(4), goes(3)];
             expect(round).toEqual(['3191,3200', '3192,3200', '3192,3201', '3192,3202']);
             expect(onward).toEqual(['3193,3202', '3194,3202', '3195,3202']);
+        });
+
+        it('goes round on a slant of a route that was planned for it, tile by tile', () => {
+            const { actor, goes, stoodOn, queue } = among('npc');
+            stoodOn.add('3191,3201');
+            const planned = [1, 2, 3, 4].map(n => ({ x: 3190 + n, y: 3200 + n }));
+            expect(new Pathfinding(actor).follow(planned)).toBe(true);
+            expect(goes(6)).toEqual(['3191,3200', '3192,3200', '3193,3201', '3194,3202', '3194,3203', '3194,3204']);
+            expect([queue.heldUp, queue.moving()]).toEqual([false, false]);
         });
 
         it('at a run keeps the second step it could not take', () => {

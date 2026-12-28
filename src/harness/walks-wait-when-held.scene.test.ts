@@ -57,4 +57,20 @@ describe('an NPC sent somewhere, held up on its way', () => {
         expect(along(walker)).toEqual([GOES_TO, 0]);
         expect([walker.walkingQueue.heldUp, walker.walkingQueue.moving()]).toEqual([false, false]);
     });
+
+    it('goes round somebody on a slant of its planned route, and on to the end', async () => {
+        const back = 3;
+        walker.teleport(new Position(SETS_OUT.x, SETS_OUT.y));
+        other.teleport(new Position(SETS_OUT.x + 1, SETS_OUT.y - 1));
+        await time.advance(1);
+        walker.pathfinding.walkTo(new Position(SETS_OUT.x + back, SETS_OUT.y - back), {});
+        const way: number[][] = [];
+        for (let tick = 0; tick < 5; tick++) {
+            await time.advance(1);
+            way.push(along(walker));
+        }
+        expect(way[0]).toEqual([1, 0]);
+        expect(way.at(-1)).toEqual([back, -back]);
+        expect(way).not.toContainEqual([1, -1]);
+    });
 });

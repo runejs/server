@@ -395,7 +395,7 @@ export class Npc extends Actor {
         if (this.movementRadius === 0 && this.position.equals(this.initialPosition)) {
             // Home, with nowhere to wander: nothing more to do until something moves it again
             this.wanderTo = null;
-            this.haltRandomMovement();
+            this.stopWandering();
             return;
         }
         if (!this.wanderLastAt || !this.position.equals(this.wanderLastAt)) {
