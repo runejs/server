@@ -1,12 +1,12 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { randomBetween } from '@engine/util/rng';
+import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { Position } from '@engine/world/position';
-import { randomBetween } from '@engine/util/rng';
-import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { onObstacle, walkOverTo } from '@plugins/skills/agility/obstacles';
 import { MINING_SOUNDS } from '@plugins/skills/mining/mining.constants';
 import { bestPickaxe } from '@plugins/skills/mining/pickaxes';
@@ -223,8 +223,9 @@ const breakThrough = async (player: Player, inner: Position, outer: Position): P
     player.skills.addExp(Skill.MINING, PASS_EXPERIENCE);
 };
 
-/** `viking_drop_to_knee` before the gap, and `human_crawling` out of it. */
+/** `viking_drop_to_knee` before the gap, `viking_drop_to_knee_and_backtoready` from there up again, and `human_crawling` out of it. */
 const KNEELS = 1331;
+const GETS_UP = 1332;
 const CRAWLS = 844;
 const SQUEEZES_THROUGH = 'rs:sound/abyssal_squeezethrough';
 
@@ -232,7 +233,8 @@ const SQUEEZES_THROUGH = 'rs:sound/abyssal_squeezethrough';
  * The gap, as OSRS recording 1636 has it: the line, the kneel four ticks on, and four more later the player is through,
  * crawling, with the second line and the sound four times over; the experience a tick after that, and they can walk
  * four ticks later. The recording's camera swing over the gap is left out: it never shows the camera let go. A failure
- * is not recorded, so nothing is said and the player gets up.
+ * is recorded of another player (t6892 to t6905, twice over): four ticks after the kneel they get up on the same side, and may try again at the next.
+ * What they are told only they could see: nothing is said here.
  */
 const squeezeThrough = async (player: Player, inner: Position): Promise<void> => {
     player.sendMessage('You attempt to squeeze through the narrow gap...');
@@ -240,7 +242,7 @@ const squeezeThrough = async (player: Player, inner: Position): Promise<void> =>
     player.playAnimation(KNEELS);
     await player.delayManager.applyDelay(4);
     if (!succeeds(player.skills.getLevel(Skill.AGILITY))) {
-        player.stopAnimation();
+        player.playAnimation(GETS_UP);
         return;
     }
     player.sendMessage('...and you manage to crawl through.');
