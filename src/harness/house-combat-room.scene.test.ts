@@ -8,7 +8,7 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { homeOf } from '@plugins/skills/construction/home';
 import { GROUND_PLANE } from '@plugins/skills/construction/owned-house';
 import { expelGuests, visit } from '@plugins/skills/construction/visits';
-import type { PlayerChannel } from './player';
+import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { AtHome, GARDEN } from './util/at-home';
@@ -23,6 +23,7 @@ describe("a house's combat room", () => {
     const HAND = equipmentIndex('main_hand');
     const HEAD = equipmentIndex('head');
     const Id = { rack: 13383, boxingRopes: [13129, 13130, 13131, 13132], barrier: 13145, beam: 13142, ends: [13143, 13144] };
+    const HEADINGS = 12;
     const Anim = { jab: 3678, bash: 3595 };
 
     let scene: Scene;
@@ -55,10 +56,26 @@ describe("a house's combat room", () => {
         put(guest.self, { x: 4, y: 1 });
         await time.advance(3);
     };
-    const attack = async (channel: PlayerChannel, name: string): Promise<void> => {
+    const seenBy = async (channel: PlayerChannel, name: string): Promise<EntityView> => {
         const { entities } = await channel.look(15);
-        const other = entities.find(({ type, name: called }) => type === 'player' && called?.toLowerCase().includes(name));
-        await channel.click(other!.ref, 'Attack');
+        return entities.find(({ type, name: called }) => type === 'player' && called?.toLowerCase().includes(name))!;
+    };
+    const attack = async (channel: PlayerChannel, name: string): Promise<void> => {
+        await channel.click((await seenBy(channel, name)).ref, 'Attack');
+    };
+    /** What somebody is offered on another, turning the camera until they have them in the picture. */
+    const offeredOn = async (channel: PlayerChannel, name: string): Promise<string[]> => {
+        const { ref } = await seenBy(channel, name);
+        await channel.camera('up', 80);
+        for (let heading = 0; heading < HEADINGS; heading++) {
+            const offered = await channel.menuFor(ref).catch(() => null);
+            if (offered?.options.length) {
+                return offered.options;
+            }
+            await channel.camera('left', 20);
+            await time.advance(1);
+        }
+        throw new Error(`${name} is in the picture from no side`);
     };
     /** Fights till the other has fallen and is back; what both were seen to do. */
     const beat = async (winner: PlayerChannel, loser: AtHome, name: string): Promise<{ winner: number[]; loser: number[] }> => {
@@ -147,10 +164,8 @@ describe("a house's combat room", () => {
         expect(hitpointsOf(guest.self)).toBe(maxHitpointsOf(guest.self));
         expect(isInRing(host.self)).toBe(true);
         expect(await guest.chat()).not.toContain('Oh dear, you are dead!');
-        // Out of the ring nobody is offered a fight
-        const { entities } = await friend.look(15);
-        const winner = entities.find(({ type, name }) => type === 'player' && name?.toLowerCase().includes(HOST))!;
-        expect((await friend.menuFor(winner.ref)).options).not.toContain('Attack');
+        // Out of the ring nobody is offered a fight, wherever in the room they were put: that is by a chance no seed reaches
+        expect(await offeredOn(friend, HOST)).not.toContain('Attack');
     });
 
     it('keeps each on their own pedestal, to shoot and not to strike', async () => {
