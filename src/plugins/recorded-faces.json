@@ -247,9 +247,6 @@
         ],
         "npc: 'Ello, sugar. I'm afraid I can't gossip right now, I've got a cake in the oven.": ["happy", "424 t17578"]
     },
-    "npcs/before-their-quests/dig-site.plugin.ts": {
-        "player: Hello.": ["neutral", "328 t1588"]
-    },
     "npcs/before-their-quests/ghosts-ahoy.plugin.ts": {
         "npc: Woooo wooo wooooo woooo": ["neutral", "1846 t6271"],
         "player: Hi there. Why do you still bother having ships here? I mean - you're dead, what use are they to you?": [
