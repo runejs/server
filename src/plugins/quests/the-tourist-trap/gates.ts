@@ -65,7 +65,8 @@ const jailBreak = async (player: Player): Promise<void> => {
 };
 
 const SHOUTS_AFTER = 2;
-export const opensGate = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
+type AtGate = Pick<ObjectInteractionAction, 'player' | 'object'>;
+export const opensGate = async ({ player, object }: AtGate): Promise<void> => {
     // The gate hangs on the west edge of the camp, its tiles outside
     const goesIn = player.position.x <= object.x;
     if (!goesIn && holdsAna(player) && !isDone(player)) {
@@ -101,7 +102,7 @@ export const triesCellDoor = ({ player }: Pick<ObjectInteractionAction, 'player'
     player.playSound('rs:sound/locked');
     player.sendMessage('The door seems to be pretty locked.');
 };
-export const unlocksCell = async ({ player, object }: Pick<ObjectInteractionAction, 'player' | 'object'>): Promise<void> => {
+export const unlocksCell = async ({ player, object }: AtGate): Promise<void> => {
     await walkThroughDoor(player, object, CELL_DOOR_OPEN, onDoorAxis(player, object));
 };
 export const CELL_KEYS = [CELL_KEY];
@@ -270,7 +271,7 @@ export const searchesPrison = async ({ player }: ObjectInteractionAction): Promi
 // --- Ana's key ---
 
 /** UNVERIFIED (MF-201 m): every line of this gate, which are Lost City's alone. A film of somebody with Ana's key would settle them. */
-export const opensGoodMine = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
+export const opensGoodMine = async ({ player, object }: AtGate): Promise<void> => {
     if (!carries(player, IRON_KEY) && player.position.y <= object.y) {
         player.sendMessage('This gate looks like it needs a key to open it.');
         return;

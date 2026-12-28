@@ -275,7 +275,7 @@ const meetsAgain: DialogueTree = [
         [
             player => [Mood.neutral, `Well, I'm working on it, have you got any suggestions?`],
             // Her answer to the first talk's question, without the question
-            leadTo((player: Player) => anySuggestions(player).slice(1)),
+            leadTo(() => anySuggestions().slice(1)),
         ],
         `Not yet, have you been in any more trouble with the guards?`,
         [

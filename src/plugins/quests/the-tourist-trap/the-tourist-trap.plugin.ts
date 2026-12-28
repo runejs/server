@@ -4,7 +4,6 @@ import type { ItemOnObjectActionHook } from '@engine/action/pipe/item-on-object.
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { ANA, looksAtBarrel, talkToAna, usesOnAna, watchesOverBarrel } from './ana';
@@ -223,4 +222,4 @@ export default {
         click(WAGON, 'search', searchesWagon),
         useOn(WAGON, ANA_IN_BARREL, putsAnaOnWagon),
     ],
-} satisfies ContentPlugin;
+};
