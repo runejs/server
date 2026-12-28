@@ -1,8 +1,16 @@
 import type { NpcInteractionAction, npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue, leadTo } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
+import {
+    ASKS_HEAD_MOURNER,
+    MOURNER_BY_EDMONDS,
+    NEEDS_CLEARANCE,
+    isLookingForElena,
+    wantsClearance,
+} from '@plugins/quests/plague-city/mourner';
 import { CATS_FOR_SALE, aboutCats, sellsCat } from '../cats/selling';
 
 /**
@@ -14,14 +22,11 @@ import { CATS_FOR_SALE, aboutCats, sellsCat } from '../cats/selling';
  * - Carla: Transcript:Carla (rev 15031553), before Song of the Elves, = carla.rs2.
  * - The mourners in brown (347, 348): no transcript, so mourner.rs2's "Stand back citizen, do not approach me."
  * - The mourners in black (717), at the plague house (719) and their head (716): mourner.rs2 again, as they talk before
- *   Plague City; a mourner outside the walls warns of the plague instead.
- * - The mourners in their headquarters (369, 371): mourner.rs2, as before Biohazard. One sets upon whoever is not
- *   dressed as a doctor; to a doctor's gown he talks of a stew that nobody has poisoned yet, as in Lost City.
- * - The mourner by Edmond's house in East Ardougne (718): Plague City's mourner.rs2, as before the quest.
+ *   Plague City, and after it, when nobody looks for Elena any more; a mourner outside the walls warns of the plague instead.
+ * - The mourners in their headquarters who set upon whoever is not dressed as a doctor (369): mourner.rs2. The other (371) is Biohazard's.
+ * - The mourner by Edmond's house in East Ardougne (718): Plague City's (quests/plague-city/mourner.ts).
  * - The civilians (785, 786, 787): Transcript:Civilian (rev 14965417) = civilian.rs2. Selling them a cat: selling.ts,
  *   with the cats.
- * - The clerk (713): Transcript:Clerk (rev 15094857), before Plague City, = clerk.rs2.
- * - Nurse Sarah (373): Transcript:Nurse Sarah (rev 15031673), standard dialogue, = nurse_sarah.rs2.
  * - The training camp guard (344): no transcript (Transcript:Guard is Falador's), so Lost City 377's
  *   combat_training_camp.rs2, which differs from 289's.
  */
@@ -105,6 +110,8 @@ const ABOUT_MOURNERS: unknown[] = [
             `Can't risk you being a carrier. That protective clothing you have isn't regulation issue. It won't meet safety standards.`,
         ],
     ],
+];
+const ABOUT_ELENA: unknown[] = [
     `I'm looking for a woman named Elena.`,
     [
         player => [Mood.neutral, `I'm looking for a woman named Elena.`],
@@ -112,13 +119,14 @@ const ABOUT_MOURNERS: unknown[] = [
         mourner => [Mood.neutral, `I hear rumours she has probably caught the plague now. Very tragic, a stupid waste of life.`],
     ],
 ];
+const asksMourner = (player: Player): unknown[] => [...ABOUT_MOURNERS, ...(isLookingForElena(player) ? ABOUT_ELENA : [])];
 
-const MOURNER_INSIDE: DialogueTree = [
+const mournerInside = (player: Player): DialogueTree => [
     mourner => [
         Mood.confused,
         `Hmmm, how did you get over here? You're not one of this rabble. Ah well, you'll have to stay. Can't risk you going back now.`,
     ],
-    options => ABOUT_MOURNERS,
+    options => asksMourner(player),
 ];
 
 const MOURNER_OUTSIDE: DialogueTree = [
@@ -166,23 +174,14 @@ const MOURNER_OUTSIDE: DialogueTree = [
 ];
 
 const talkToMourner: npcInteractionActionHandler = ({ player, npc }) =>
-    say(inWestArdougne(player.position) ? MOURNER_INSIDE : MOURNER_OUTSIDE, 'mourner')({ player, npc } as NpcInteractionAction);
+    say(inWestArdougne(player.position) ? mournerInside(player) : MOURNER_OUTSIDE, 'mourner')({ player, npc } as NpcInteractionAction);
 
-const MOURNER_BY_EDMONDS: DialogueTree = [
-    player => [Mood.happy, `Hello there.`],
-    mourner => [Mood.quiz, `Do you have a problem traveller?`],
-    player => [Mood.happy, `No, I just wondered why you're wearing that outfit... Is it fancy dress?`],
-    mourner => [Mood.shock, `No! It's for protection.`],
-    player => [Mood.quiz, `Protection from what?`],
-    mourner => [Mood.neutral, `The plague of course...`],
-];
-
-const HEAD_MOURNER: DialogueTree = [
+const headMourner = (player: Player): DialogueTree => [
     mourner => [
         Mood.neutral,
         `How did you get into West Ardougne? Ah well you'll have to stay, can't risk you spreading the plague outside.`,
     ],
-    options => ABOUT_MOURNERS,
+    options => [...(wantsClearance(player) ? [NEEDS_CLEARANCE, ASKS_HEAD_MOURNER] : []), ...asksMourner(player)],
 ];
 
 const DOCTORS_GOWN = 'rs:doctors_gown';
@@ -230,29 +229,6 @@ const CIVILIANS: Record<string, DialogueTree> = {
     ],
 };
 
-const CLERK: DialogueTree = [
-    clerk => [Mood.neutral, `Hello, welcome to the Civic Office of West Ardougne. How can I help you?`],
-    options => [
-        `Who is through that door?`,
-        [
-            player => [Mood.quiz, `Who is through that door?`],
-            clerk => [Mood.neutral, `The city warder Bravek is in there.`],
-            player => [Mood.quiz, `Can I go in?`],
-            clerk => [Mood.neutral, `He has asked not to be disturbed.`],
-        ],
-        `I'm just looking thanks.`,
-        [player => [Mood.neutral, `I'm just looking thanks.`]],
-    ],
-];
-
-const NURSE: DialogueTree = [
-    player => [Mood.happy, `Hello there.`],
-    nurse => [Mood.happy, `Hello my dear, how are you feeling?`],
-    player => [Mood.happy, `I'm okay thanks.`],
-    nurse => [Mood.happy, `Well in that case I'd better get back to work. Take care.`],
-    player => [Mood.happy, `You too.`],
-];
-
 const MOURNER: DialogueTree = [mourner => [Mood.neutral, `Stand back citizen, do not approach me.`]];
 
 const CAMP_GUARD: DialogueTree = [player => [Mood.happy, `Hello there.`], guard => [Mood.angry, `What do you want - leave us be!`]];
@@ -278,12 +254,9 @@ export default {
         hook('rs:guard:4', CAMP_GUARD, 'guard'),
         answers(['rs:mourner:717', 'rs:mourner:719'], talkToMourner),
         hook('rs:mourner:718', MOURNER_BY_EDMONDS, 'mourner'),
-        hook('rs:head_mourner', HEAD_MOURNER, 'mourner'),
+        answers('rs:head_mourner', ({ player, npc }) => say(headMourner(player), 'mourner')({ player, npc } as NpcInteractionAction)),
         answers('rs:mourner:369', talkToSickMourner),
-        answers('rs:mourner:371', ({ player }) => player.sendMessage(`The mourner doesn't feel like talking.`)),
         ...Object.entries(CIVILIANS).map(([civilian, tree]) => hook(civilian, tree, 'civilian')),
         { type: 'item_on_npc', npcs: Object.keys(CIVILIANS), itemIds: CATS_FOR_SALE, walkTo: true, handler: sellsCat },
-        hook('rs:clerk', CLERK, 'clerk'),
-        hook('rs:nurse_sarah', NURSE, 'nurse'),
     ],
 };

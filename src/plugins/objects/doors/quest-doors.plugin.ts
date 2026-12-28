@@ -28,7 +28,6 @@ interface QuestDoor {
 }
 
 const LOCKED = 'rs:sound/locked';
-const GRATE = 'rs:sound/grate_open';
 /** A piece of wall that turns. */
 const WALL_TURNS = 'rs:sound/coffin_open';
 /** The odd looking wall's under Edgeville, as recorded (OSRS 321 t172); Lost City 377 has the other. */
@@ -51,31 +50,9 @@ const answers = async (player: Player, keys: string[], within: number, tree: Dia
     }
 };
 
-/** p_delay(3), between the two lines of the mourners' gate. */
-const MOURNERS_GATE_TICKS = 4;
-
 const QUEST_DOORS: QuestDoor[] = [
     // Dwarf Cannon: Nulodion's
     { objects: [3], refuses: 'The door is locked.' },
-    // Biohazard: Guidor's bedroom in Varrock, and the mourners' upstairs in West Ardougne
-    {
-        objects: [2032],
-        refuses: says([player => [Mood.neutral, `That's someone's bedroom. I'm not going in there without a reason.`]]),
-        opens: { from: 'beyond', leaf: 2033 },
-    },
-    {
-        objects: [2058, 2060],
-        refuses: async ({ player }) => {
-            player.sendMessage('The gate is locked.');
-            await player.delayManager.applyDelay(MOURNERS_GATE_TICKS);
-            player.sendMessage('You need a key.');
-        },
-        opens: { from: 'beyond', leaf: { left: 2058, right: 2060, leftOpen: 2059, rightOpen: 2061 }, sound: GRATE },
-    },
-    // Plague City: the house in East Ardougne where Elena is afterwards
-    { objects: [2054], refuses: 'The door is locked.' },
-    // ...and her cell under West Ardougne. She is not in it before the quest is built, and calls to nobody
-    { objects: [2526], refuses: says([text => `The door is locked.`]), opens: { from: 'beyond', leaf: 2527 } },
     // Elemental Workshop I
     {
         objects: [3390, 3391],

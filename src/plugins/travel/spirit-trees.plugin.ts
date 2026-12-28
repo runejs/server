@@ -3,6 +3,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { breakFragile } from '@plugins/items/teleports/crossing';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { isDone } from '@plugins/quests/the-grand-tree/stages';
@@ -59,6 +60,8 @@ const touches = async (player: Player, to: Position): Promise<void> => {
     );
     if (isOff) {
         await travels(player, to);
+        // Lost City's spirit_tree.rs2 breaks the plague sample here too
+        breakFragile(player);
     }
 };
 
