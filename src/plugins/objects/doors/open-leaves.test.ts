@@ -40,8 +40,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'npcs/zanaris/market-doors.plugin.ts': [
         [12045, 12046],
         [12047, 12048],
-    [2673, 1573],
-    [2674, 1574],
     ],
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
@@ -292,6 +290,8 @@ const OTHERWISE = new Map<string, string>([
 const ONLY_ONE_OPEN_FORM: Leaf[] = [
     [12045, 12046],
     [12047, 12048],
+    [2673, 1573],
+    [2674, 1574],
     [14982, 14983],
 ];
 
