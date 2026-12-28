@@ -63,4 +63,35 @@ describe('searching for something', () => {
     it('finds nothing on Tutorial Island', async () => {
         expect(await search([1], true)).toEqual(NOTHING);
     });
+
+    describe('chests that never turn anything up', () => {
+        const hooksOf = (object: string, option: string) =>
+            (furniture.hooks as ObjectInteractionActionHook[]).filter(
+                ({ objectIds, options }) => options === option && [objectIds].flat().includes(object),
+            );
+        const lines = (each: ObjectInteractionActionHook) => {
+            const player = { sendMessage: jest.fn() };
+            jest.spyOn(island, 'inTutorial').mockReturnValue(false);
+            // A search that rolls finds something
+            jest.spyOn(rng, 'randomBetween').mockReturnValue(1);
+            void each.handler!({ player } as unknown as ObjectInteractionAction);
+            return player.sendMessage.mock.calls.map(([line]) => line);
+        };
+
+        it.each(['search', 'shut'])("has nothing to %s in four quests' own, which stand open as the ordinary one", option => {
+            const [own] = hooksOf('rs:object/378', option).filter(({ at }) => at);
+            expect(own.at).toEqual([
+                { x: 2136, y: 4578, level: 1 },
+                { x: 2575, y: 3031, level: 0 },
+                { x: 2526, y: 3032, level: 0 },
+                { x: 2511, y: 3024, level: 0 },
+            ]);
+            expect(lines(own)).toEqual(['Nothing interesting happens.']);
+        });
+
+        it("has nothing in the Rogues' Castle's", () => {
+            const [castle] = hooksOf('rs:object/14774', 'search');
+            expect(lines(castle)).toEqual(['You find nothing.']);
+        });
+    });
 });

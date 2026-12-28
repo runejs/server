@@ -1,4 +1,5 @@
 import type { ObjectRef } from '@engine/action/hook/hook-refs';
+import { NOTHING_INTERESTING } from '@engine/action/nothing-interesting';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { random, randomBetween } from '@engine/util/rng';
@@ -45,6 +46,16 @@ const CUPBOARDS_SEARCHED = [
     { x: 2698, y: 3404, level: 0 },
     { x: 2589, y: 3182, level: 0 },
     { x: 2660, y: 3426, level: 0 },
+];
+/**
+ * Quests' own chests that open into the ordinary one, 378: nothing is found in them, and they fall shut by themselves alone (Lost City
+ * 377's chests.rs2, is_quest_chest). The Underground Pass's, and Watch Tower's: Toban's and the two in the streets of Gu'Tanoth.
+ */
+const QUEST_CHESTS = [
+    { x: 2136, y: 4578, level: 1 },
+    { x: 2575, y: 3031, level: 0 },
+    { x: 2526, y: 3032, level: 0 },
+    { x: 2511, y: 3024, level: 0 },
 ];
 const COFFIN_SOUNDS = { open: 'rs:sound/coffin_open', close: 'rs:sound/coffin_close' };
 // How long a chest or drawer stays open before it shuts itself, and a wardrobe or coffin
@@ -203,9 +214,10 @@ export default {
                 open(() => chest.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CHEST_SOUNDS.open),
                 'arrive-delay',
             ),
-            hook(refs([chest.open]), 'search', searches('chest', 'You find nothing.')),
+            hook(refs([chest.open]), 'search', chest.alwaysEmpty ? say('You find nothing.') : searches('chest', 'You find nothing.')),
             ...['shut', 'close'].map(option => hook(refs([chest.open]), option, shut(chest.closed, CHEST_SOUNDS.close), 'arrive-delay')),
         ]),
+        ...['search', 'shut'].map(option => ({ ...hook(refs([378]), option, say(NOTHING_INTERESTING)), at: QUEST_CHESTS })),
 
         ...opens.drawers.flatMap(drawers => [
             hook(
