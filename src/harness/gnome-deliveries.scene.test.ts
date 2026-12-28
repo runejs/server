@@ -243,7 +243,8 @@ describe("the gnome restaurant's deliveries", () => {
         await waitFor('the pilot', () => self().position.level === 3, 80);
         expect(said()).toEqual(
             expect.arrayContaining([
-                'The seed pod is released high into the air and the pod bursts in a pyrotechnic like display.',
+                'The seed pod is released high into the air and the pod bursts in a pyrotechnic',
+                'like display.',
                 'A pilot will be with you shortly.',
                 'Your glider has arrived.',
             ]),

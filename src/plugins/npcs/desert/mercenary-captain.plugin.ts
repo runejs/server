@@ -37,7 +37,8 @@ const loseTheKey: npcDeathActionHandler = async ({ killer }) => {
         return;
     }
     if (killer.bank.has(KEY)) {
-        killer.sendMessage('After killing the captain, you remember that you stored a mining gate key in your bank.');
+        // Broken as Lost City 377 has it: the chatbox of 2006 does not wrap
+        killer.sendMessage(['After killing the captain, you remember that you stored a mining gate key in your', 'bank.']);
         return;
     }
     if (!killer.inventory.hasSpace()) {
