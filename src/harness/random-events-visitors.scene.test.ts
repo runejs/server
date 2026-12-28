@@ -214,9 +214,10 @@ describe('a random event that wants a word', () => {
         const seen = await until(hasLanded, 110);
         expect(lines(seen)).toHaveLength(8);
         expect(lines(seen).at(-1)).toBe("Let's see how you like this!");
-        expect(said((await time.advance(3)).observations).concat(said(seen))).toContain(
-            'You wake up some time later in a strange place ...',
-        );
+        const told = said(seen).concat(said((await time.advance(3)).observations));
+        const [hit, woken] = ['The sandwich lady hits you with a baguette.', 'You wake up some time later in a strange place ...'];
+        expect(told).toEqual(expect.arrayContaining([hit, woken]));
+        expect(told.indexOf(hit)).toBeLessThan(told.indexOf(woken));
         expect(held('rs:coins')).toBe(90);
         await time.advance(8);
         expect(visitors()).toEqual([]);

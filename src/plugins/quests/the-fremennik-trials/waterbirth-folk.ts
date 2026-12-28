@@ -12,9 +12,9 @@ import { fremennikName, isFremennik } from './stages';
 /**
  * Two of Rellekka on Waterbirth Island, who trade with whoever has killed there: Askeladden up on the island, for beer and for what the
  * dagannoths leave, and Bardur below it, for armour of theirs. In the OSRS wiki's words (Transcript:Askeladden, Transcript:Bardur), of which
- * 1768 t13280 has Bardur's first.
+ * Bardur's to one of the tribe, his trade and their faces are recorded (OSRS 91 t13281 to t13297; his first in 1768 t13280 too).
  *
- * UNVERIFIED (FT-39): the words of the rest, the faces, and what is paid. A film or a page of 2006 of either's trade would settle them.
+ * UNVERIFIED (FT-39): the words of the rest, their faces, and what is paid. A film or a page of 2006 of either's trade would settle them.
  */
 export const ASKELADDEN_ON_THE_ISLAND = 'rs:askeladden:2439';
 export const BARDUR = 'rs:bardur';

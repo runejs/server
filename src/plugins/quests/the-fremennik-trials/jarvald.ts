@@ -10,7 +10,8 @@ import { fremennikName } from './stages';
  * which are the same but for a hyphen in "dagger-mouths" and a space in "long hall"; the words are Old School's.
  *
  * UNVERIFIED (FT-42): that he says so in 2006, as he is in no script of the time; that he speaks of every part one carries, one after
- * the other; and his faces. A film of him after the quest would settle it.
+ * the other. A film of him after the quest would settle it. What he says to one of the
+ * tribe, up to "Can I come?", is recorded with its faces (OSRS 1710 t8390 to t8412); the other faces are ours.
  */
 export const NOT_OF_THE_COUNCIL: DialogueTree = [
     player => [Mood.quiz, `Hi, I don't suppose you are a member of the council of elders are you?`],

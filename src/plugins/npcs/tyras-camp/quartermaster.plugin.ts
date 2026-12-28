@@ -8,7 +8,7 @@ import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
  * The quartermaster of the Tyras camp, whose shop is opened by talk alone: the OSRS wiki's Transcript:Quartermaster (rev
  * 14346915), as before Regicide, which is not built.
  *
- * His greeting is recorded (OSRS 2972 t3020). UNVERIFIED (MF-61): the other moods, which are ours; the recorded player has done Regicide and hears
+ * His greeting and the player's yes are recorded (OSRS 2972 t3020 and t3147). UNVERIFIED (MF-61): the other moods, which are ours; the recorded player has done Regicide and hears
  * another line after it. A recording from before it would settle them.
  */
 const quartermaster = (shop: DialogueTree, player: Player): DialogueTree => [
