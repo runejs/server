@@ -321,7 +321,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         for (const actor of [me(), graardor, ...sergeants.map(key => scene.world.npcList.find(npc => npc?.key === key)!)]) {
             const play = actor.playGraphics.bind(actor);
             jest.spyOn(actor, 'playGraphics').mockImplementation(graphic => {
-                seen.add(`${actor === me() ? 'player' : (actor as Npc).key} ${typeof graphic === 'number' ? graphic : graphic.id}`);
+                seen.add(`${actor === me() ? 'player' : (actor as Npc).key} ${graphic.id}`);
                 play(graphic);
             });
         }

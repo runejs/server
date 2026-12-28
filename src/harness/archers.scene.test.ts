@@ -45,7 +45,7 @@ describe.each([
         const graphics = jest.spyOn(archer, 'playGraphics');
         turnOn(archer, player);
         seen = (await time.advance(5 * TURN)).observations;
-        launched = graphics.mock.calls.map(([graphic]) => Number(typeof graphic === 'number' ? graphic : graphic.id));
+        launched = graphics.mock.calls.map(([graphic]) => Number(graphic.id));
     }, 240_000);
 
     afterAll(async () => {

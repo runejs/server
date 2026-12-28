@@ -56,9 +56,7 @@ describe('stealing from a Digsite workman', () => {
             jest
                 .spyOn(self(), 'playAnimation')
                 .mockImplementation(animation => note(`seq ${typeof animation === 'number' ? animation : animation?.id}`)),
-            jest
-                .spyOn(self(), 'playGraphics')
-                .mockImplementation(graphic => note(`spot ${typeof graphic === 'number' ? graphic : graphic.id}`)),
+            jest.spyOn(self(), 'playGraphics').mockImplementation(graphic => note(`spot ${graphic.id}`)),
             jest.spyOn(workman, 'say').mockImplementation(line => note(`says ${line}`)),
             jest.spyOn(workman, 'playAnimation').mockImplementation(() => note('he swings')),
         );

@@ -64,7 +64,7 @@ class Acts {
         };
         const playGraphics = player.playGraphics.bind(player);
         player.playGraphics = (graphics: Parameters<Player['playGraphics']>[0]) => {
-            const { id, height } = typeof graphics === 'number' ? { id: graphics, height: 120 } : graphics;
+            const { id, height } = graphics;
             this.graphics.push({ tick: tick(), id, height: height ?? 0 });
             playGraphics(graphics);
         };

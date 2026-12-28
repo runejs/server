@@ -20,6 +20,12 @@ import { attackRangeOf, isThrownWeapon, weaponSpeedOf, wieldedWeapon } from '../
  * The height the launch graphic plays at over the archer.
  */
 const LAUNCH_HEIGHT = 96;
+/**
+ * The ogre bow's arrows play theirs lower.
+ *
+ * UNVERIFIED (CB-134): Lost City 377 alone (player_ranged.rs2); a film or a recording of 2006's ogre bow shot by a player would settle it.
+ */
+const LAUNCH_HEIGHTS: Record<number, number> = { 243: 50 };
 
 export interface ShotOptions {
     // The animation and launch graphic of a special, in place of the style's and the ammunition's
@@ -67,7 +73,11 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     // launch of the crossbows before them (Lost City 377, May 2006), is a dragon knife in OSRS
     const launch = options.launchGraphic ?? (crossbow ? undefined : projectile.launch);
     if (launch !== undefined) {
-        attacker.playGraphics({ id: launch, delay: options.launchDelay ?? 0, height: options.launchHeight ?? LAUNCH_HEIGHT });
+        attacker.playGraphics({
+            id: launch,
+            delay: options.launchDelay ?? 0,
+            height: options.launchHeight ?? LAUNCH_HEIGHTS[launch] ?? LAUNCH_HEIGHT,
+        });
     }
     fireProjectile(attacker, target, options.travelGraphic ?? projectile.travel, distance, profile);
     // The roll reads the worn bonuses, so it comes before the last dart leaves the hand

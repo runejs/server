@@ -307,11 +307,8 @@ export abstract class Actor {
         this.updateFlags.animation = { id: -1, delay: 0 };
     }
 
-    public playGraphics(graphics: number | Graphic): void {
-        if (typeof graphics === 'number') {
-            graphics = { id: graphics, delay: 0, height: 120 };
-        }
-
+    /** With its height said by whoever plays it: a height that nobody has thought of is nobody's. */
+    public playGraphics(graphics: Graphic): void {
         this.updateFlags.graphics = graphics;
     }
 

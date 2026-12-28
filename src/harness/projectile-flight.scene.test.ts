@@ -221,7 +221,7 @@ describeWithProjectiles('a projectile, as the client flies it', () => {
         const impacts: number[] = [];
         const play = target.playGraphics.bind(target);
         target.playGraphics = graphic => {
-            impacts.push(typeof graphic === 'number' ? 0 : (graphic.delay ?? 0));
+            impacts.push(graphic.delay ?? 0);
             play(graphic);
         };
         void magic(spellByKey('rs:wind_strike')!).perform(caster, target);

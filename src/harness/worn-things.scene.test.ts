@@ -104,7 +104,7 @@ describe('worn things that do something', () => {
         wear('main_hand', 'rs:rune_crossbow');
         wear('quiver', 'rs:ruby_bolts_e', 1000);
         const shown = jest.spyOn(goblin, 'playGraphics');
-        const showsTheRuby = () => shown.mock.calls.some(([graphic]) => (typeof graphic === 'number' ? graphic : graphic.id) === 754);
+        const showsTheRuby = () => shown.mock.calls.some(([graphic]) => graphic.id === 754);
         const seen: Observation[] = [];
         let [mine, theirs] = [99, 1000];
         for (let shot = 0; shot < 300; shot++) {
