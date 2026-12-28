@@ -521,14 +521,6 @@
         "rs:unnamed_2081 talk-to",
         "rs:unnamed_2085 talk-to"
     ],
-    "The Tourist Trap, which is not built": [
-        "rs:ana talk-to",
-        "rs:female_slave talk-to",
-        "rs:male_slave talk-to",
-        "rs:mine_cart_driver talk-to",
-        "rs:rowdy_guard talk-to",
-        "rs:rowdy_slave talk-to"
-    ],
     "The Wise Old Man, which is not built": ["rs:unnamed_3820 talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Troll Romance, which is not built": [

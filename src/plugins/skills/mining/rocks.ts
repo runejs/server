@@ -248,6 +248,17 @@ export const ROCKS: readonly Rock[] = [
         wholeAfter: new Map([[10947, 9]]),
     },
     {
+        // The rocks of the prison under the Desert Mining Camp, of which its guard wants fifteen (The Tourist Trap; Lost City's odds and wait)
+        oreName: 'rock',
+        kind: 'fast',
+        objects: new Map([[2704, ROCKS1]]),
+        ore: 'rs:rock:1855',
+        level: 1,
+        experience: 1,
+        odds: [128, 400],
+        respawn: 30,
+    },
+    {
         // Three pieces to a rock. Level 10 is Tip.It's guide's (October 2006) and OSRS's; other pages of 2006 say 1
         oreName: 'limestone',
         kind: 'normal',
