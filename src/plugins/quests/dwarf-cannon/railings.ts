@@ -1,5 +1,6 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
@@ -7,6 +8,7 @@ import { statRandom } from '@engine/world/skill-util/stat-random';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
+import { takeItems } from '@plugins/travel/fare';
 import { HAMMER, RAILING, Stage, allAreMended, isMended, mends, stageOf } from './stages';
 
 /** The stockade of the Black Guard's outpost, six of whose railings are broken. */
@@ -67,7 +69,8 @@ export const inspectsBroken = async ({ player, object }: ObjectInteractionAction
         goesWrong(player);
         return;
     }
-    if (player.removeFirstItem(RAILING) === -1) {
+    // They lie in the pack as one stack
+    if (takeItems(player, gameId(RAILING), 1) === 0) {
         return;
     }
     mends(player, railing);
