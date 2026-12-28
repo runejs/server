@@ -6,6 +6,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
+import { standable } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { makesRoomAt } from '@plugins/quests/makes-room';
@@ -81,8 +82,8 @@ const staysAWhile = async (lollk: Npc): Promise<void> => {
     }
 };
 
-const comesOut = async (player: Player): Promise<Npc> => {
-    const lollk = await activeWorld.spawnNpc(LOLLK, COMES_OUT_AT.copy(), 'SOUTH', 0, player.instance, { respawn: false });
+const comesOut = async (player: Player, at: Position): Promise<Npc> => {
+    const lollk = await activeWorld.spawnNpc(LOLLK, at.copy(), 'SOUTH', 0, player.instance, { respawn: false });
     freed.set(player, lollk);
     const stopListening = player.onLogout(() => goes(lollk));
     void staysAWhile(lollk).then(() => {
@@ -100,11 +101,31 @@ const inTurn = <T>(instance: WorldInstance, comes: () => Promise<T>): Promise<T>
     return turn;
 };
 
-/** One of the three tiles the crate is searched from is the one he comes out on, and another's Lollk may stand there still. */
+/** Where he stands when another's Lollk stands there already: one who is spoken to does not step aside. */
+const BESIDE = [
+    [2572, 9851],
+    [2570, 9851],
+    [2571, 9852],
+    [2572, 9852],
+    [2570, 9852],
+].map(([x, y]) => new Position(x, y, 0));
+const freeTile = ({ instance }: Player): Position => {
+    const taken = [
+        ...activeWorld.findNearbyNpcs(COMES_OUT_AT, 5, instance.instanceId),
+        ...activeWorld.findNearbyPlayers(COMES_OUT_AT, 5, instance.instanceId),
+    ];
+    const isFree = (tile: Position): boolean => standable(tile, instance) && !taken.some(({ position }) => position.equals(tile));
+    return [COMES_OUT_AT, ...BESIDE].find(isFree) ?? COMES_OUT_AT;
+};
+
+/** One of the three tiles the crate is searched from is the one he comes out on: whoever stands there steps aside. */
 const hasRoomToComeOut = async (player: Player, stood: Position): Promise<Npc | undefined> => {
-    await makesRoomAt(COMES_OUT_AT, player);
+    const isAnothers = activeWorld.findNpcsByKey(LOLLK).some(({ exists, position }) => exists && position.equals(COMES_OUT_AT));
+    if (!isAnothers) {
+        await makesRoomAt(COMES_OUT_AT, player);
+    }
     const hasSteppedAside = stood.equals(COMES_OUT_AT) && player.position.withinInteractionDistance(COMES_OUT_AT);
-    return isStillThere(player, hasSteppedAside ? player.position : stood) ? comesOut(player) : undefined;
+    return isStillThere(player, hasSteppedAside ? player.position : stood) ? comesOut(player, freeTile(player)) : undefined;
 };
 
 export const searchesLollksCrate = async ({ player }: ObjectInteractionAction): Promise<void> => {
