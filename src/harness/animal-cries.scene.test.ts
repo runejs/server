@@ -12,6 +12,9 @@ describe('animals by themselves', () => {
     let time: Lockstep;
     const said: Record<string, { tick: number; words: string }[]> = {};
     const sounds: { tick: number; id: unknown }[] = [];
+    /** What the client is shown of the cow bending down to the grass. */
+    const grazed: number[] = [];
+    const COW_GRAZES = 1735;
     let vulture: Npc;
 
     beforeAll(async () => {
@@ -37,6 +40,8 @@ describe('animals by themselves', () => {
             for (const seen of (await time.advance(1)).observations) {
                 if (seen.type === 'message.PlaySoundAtPosition') {
                     sounds.push({ tick: scene.world.currentTick, id: seen.soundId });
+                } else if (seen.type === 'npc.animation' && seen.animation === COW_GRAZES) {
+                    grazed.push(scene.world.currentTick);
                 }
             }
         }
@@ -52,7 +57,6 @@ describe('animals by themselves', () => {
     };
 
     it.each([
-        ['cow', 'Moo', 70, 89],
         ['drake', 'Quack!', 50, 99],
         ['mother', 'Quack!', 50, 99],
     ])('has the %s say "%s" every %i to %i ticks', (name, words, least, most) => {
@@ -62,6 +66,18 @@ describe('animals by themselves', () => {
             expect(wait).toBeGreaterThanOrEqual(least);
             expect(wait).toBeLessThanOrEqual(most);
         });
+    });
+
+    it('has the cow graze every 70 to 89 ticks, and moo some of those times and at no other', () => {
+        const waits = grazed.slice(1).map((tick, i) => tick - grazed[i]);
+        expect(waits.length).toBeGreaterThanOrEqual(4);
+        waits.forEach(wait => {
+            expect(wait).toBeGreaterThanOrEqual(70);
+            expect(wait).toBeLessThanOrEqual(89);
+        });
+        const moos = said.cow.map(({ tick, words }) => ({ tick, words, grazes: grazed.includes(tick) }));
+        expect(moos.length).toBeGreaterThanOrEqual(1);
+        expect(moos).toEqual(moos.map(({ tick }) => ({ tick, words: 'Moo', grazes: true })));
     });
 
     it('has the duckling answer two ticks after its mother asks', () => {
