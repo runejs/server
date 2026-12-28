@@ -145,7 +145,10 @@ describe.each([
         knight = await scene.spawnNpc('rs:black_knight', KNIGHT_TILE, 'WEST', { respawn: false });
         ({ player, time } = await scene.begin());
         // A player who has learned the god spells in the Mage Arena, so may cast them here
-        scene.world.findPlayer(scene.username)!.savedMetadata.mageArena = { stage: ArenaStage.StaffGiven, casts: LEARNED };
+        const { savedMetadata } = scene.world.findPlayer(scene.username)!;
+        savedMetadata.mageArena = { stage: ArenaStage.StaffGiven, casts: LEARNED };
+        // Iban's staff as he left it
+        savedMetadata.ibansStaffCharges = 120;
         cast = await castUntilHit(player, time, knight, spell.button);
         afterCast = scene.truth().npcs.find(npc => npc.index === knight.worldIndex)!.skills;
         // The same spell with the wrong staff in hand
