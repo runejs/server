@@ -11,7 +11,9 @@ import { cropOn, isGrown, patchOf, places } from './farm';
  * fully grown, or has died, and says how it fares when rubbed (Jagex's manual, 1885, 2 November 2006). That it has to be worn to hum was so
  * until 2023 (the OSRS wiki).
  *
- * UNVERIFIED (MR-84): its words, the OSRS wiki's, some of them of 2018 and 2019; what is said as it is attuned, which is ours; and that it hums
+ * The hum's line is on a film of 19 January 2007 (QsoE1191yYY, 0:00).
+ *
+ * UNVERIFIED (MR-84): its words when rubbed, the OSRS wiki's, some of them of 2018 and 2019; what is said as it is attuned, which is ours; and that it hums
  * at an illness too, which is the wiki's. A film of one rubbed before 2008 would settle them.
  */
 const AMULET = 'rs:amulet_of_nature';

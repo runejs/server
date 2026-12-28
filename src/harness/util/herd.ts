@@ -72,7 +72,7 @@ const standsBehind = ([x, y]: Tile, [dx, dy]: Tile, driver: { x: number; y: numb
 /**
  * Drives a sheep until it stands where it is wanted, as a player does: a prod from behind, and on it with the next click before it has taken its
  * step, which walks the driver on by the tile it goes; around it only for a corner, or when it has gone its own way. Gives back how many tiles it
- * was driven.
+ * was driven. `isOver`: whether what it was driven for has come about on the way.
  */
 const drives = async (
     walker: Walker,
@@ -80,6 +80,7 @@ const drives = async (
     time: Lockstep,
     sheep: Npc,
     isThere: (tile: Tile) => boolean,
+    isOver: () => boolean,
 ): Promise<number> => {
     const can = stepsOf(sheep);
     const ref = `npc:${sheep.worldIndex}`;
@@ -91,7 +92,7 @@ const drives = async (
     await player.camera('up', 100);
     while (time.tick - from < GIVES_UP_AFTER) {
         const { x, y } = sheep.position;
-        if (isThere([x, y])) {
+        if (isOver() || isThere([x, y])) {
             return driven;
         }
         // Prodded, and off in the coming tick: the next click is for where it goes
@@ -138,6 +139,7 @@ export const drivesOneOf = async (
     time: Lockstep,
     flock: Npc[],
     isThere: (tile: Tile) => boolean,
+    isOver: () => boolean = () => false,
 ): Promise<{ sheep: Npc; from: Position; driven: number }> => {
     const failures: string[] = [];
     const away = ({ position }: Npc): number => position.distanceBetween(walker.me.position);
@@ -145,7 +147,7 @@ export const drivesOneOf = async (
         await walker.go(sheep.position.x, sheep.position.y, 4);
         const from = sheep.position.copy();
         try {
-            return { sheep, from, driven: await drives(walker, player, time, sheep, isThere) };
+            return { sheep, from, driven: await drives(walker, player, time, sheep, isThere, isOver) };
         } catch (error) {
             failures.push(String(error));
         }

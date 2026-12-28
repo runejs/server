@@ -32,7 +32,7 @@ export const farewell = ({ displayName }: Player): DialogueTree => [
 ];
 
 const goOn: DialogueTree = [options => [YES, [player => [Mood.happy, YES], leadTo(() => topics)], SOME_OTHER_TIME, [leadTo(farewell)]]];
-const askMore: DialogueTree = [man => [Mood.quiz, "Is there anything else you'd like to ask?"], ...goOn];
+const askMore: DialogueTree = [man => [Mood.neutral, "Is there anything else you'd like to ask?"], ...goOn];
 
 const wilderness: DialogueTree = [
     player => [Mood.quiz, 'Could you tell me about the Wilderness, please?'],

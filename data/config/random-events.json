@@ -62,16 +62,16 @@
             { "item": "rs:nature_rune", "worth": 180 }
         ],
         "chest": [
-            { "item": "rs:air_rune", "amount": 15 },
-            { "item": "rs:water_rune", "amount": 10 },
-            { "item": "rs:earth_rune", "amount": 10 },
-            { "item": "rs:fire_rune", "amount": 10 },
-            { "item": "rs:bronze_arrow", "amount": 20 },
-            { "item": "rs:bronze_bolt", "amount": 10 },
-            { "item": "rs:iron_arrow", "amount": 15 },
-            { "item": "rs:attack_potion_2", "amount": 1 },
-            { "item": "rs:strength_potion_2", "amount": 1 },
-            { "item": "rs:defence_potion_2", "amount": 1 }
+            { "item": "rs:air_rune", "amount": 15, "called": "some air runes" },
+            { "item": "rs:water_rune", "amount": 10, "called": "some water runes" },
+            { "item": "rs:earth_rune", "amount": 10, "called": "some earth runes" },
+            { "item": "rs:fire_rune", "amount": 10, "called": "some fire runes" },
+            { "item": "rs:bronze_arrow", "amount": 20, "called": "some bronze arrows" },
+            { "item": "rs:bronze_bolt", "amount": 10, "called": "some bolts" },
+            { "item": "rs:iron_arrow", "amount": 15, "called": "some iron arrows" },
+            { "item": "rs:attack_potion_2", "amount": 1, "called": "an attack potion" },
+            { "item": "rs:strength_potion_2", "amount": 1, "called": "a strength potion" },
+            { "item": "rs:defence_potion_2", "amount": 1, "called": "a defence potion" }
         ]
     },
     "prisonPete": {

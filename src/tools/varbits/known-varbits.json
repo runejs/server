@@ -2,6 +2,7 @@
     "set": {
         "src/plugins/minigames/barrows/barrows.ts": ["varp 452", "varp 453"],
         "src/plugins/objects/mill/flour-bin.plugin.ts": ["varp 695"],
+        "src/plugins/quests/big-chompy-bird-hunting/spit.ts": [1770],
         "src/plugins/skills/brewing/brewing.plugin.ts": [736, 737, 738, 739],
         "src/plugins/skills/farming/acts.ts": [700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 718, 719, 720, 722, 724, 726, 728, 729, 730, 731, 732, 733, 734, 735, 740, 741, 742, 743, 744, 746, 748, 780, 781, 782, 783],
         "src/plugins/skills/runecrafting/abyss-obstacles.plugin.ts": [625],
@@ -16,14 +17,14 @@
         "Shadow of the Storm": [1380, 1381, 1382],
         "Demon Slayer": [2569],
         "Digsite Quest": [2547, 2548],
-        "Ernest the Chicken": [1788, 1789, 1790, 1791, 1792, 1793, 1794, 1795, 1796, 1797, 1798, 1799, 1800, 1801, 1802]
+        "Ernest the Chicken": [1788, 1789, 1790, 1791, 1792, 1793, 1794, 1795, 1796, 1797, 1798, 1799, 1800, 1801, 1802],
+        "The Tourist Trap": [2801, 2803, 2805, 2808, 2809]
     },
     "wrong": {},
     "quests": {
         "A Soul's Bane": [2014, 2015, 2016, 2017, 2018, 2025, 2026, 2028, 2029, 2030, 2031, 2032, 2034],
         "A Tail of Two Cats": [1028, 1029, 1030, 1031, 1032, 1033, 1036],
         "Between a Rock...": [299, 313],
-        "Big Chompy Bird Hunting": [1770],
         "Cabin Fever": [1741, 1749, 1750, 1751, 1753, 1754, 1755, 1756, 1757, 1758, 1761, 1762],
         "Creature of Fenkenstrain": [185, "varp 399"],
         "Darkness of Hallowvale": [2585, 2586, 2587, 2588, 2589, 2590, 2591, 2592, 2593, 2594, 2595, 2596, 2597, 2598, 2599, 2600, 2601],
@@ -63,7 +64,6 @@
         "The Giant Dwarf": [575, 576, 577, 579, 581, 582],
         "The Hand in the Sand": [1535, 1536, 1537],
         "The Lost Tribe": [532, 538, 540],
-        "The Tourist Trap": [2801, 2803, 2805, 2807, 2808, 2809],
         "Wanted!": [1065, 1067, 1069, 1071, 1073, 1075, 1077, 1079, 1081, 1083, 1085, 1087, 1089, 1091, 1093, 1095, 1097, 1099, 1101],
         "Zogre Flesh Eaters": [488, 495, 496]
     },

@@ -7,7 +7,7 @@ import { npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc } from './core/npc-rules';
 import { pvpStrategy } from './core/pvp';
 import { canAttackPlayer } from './core/pvp-terms';
-import { spellAnswerOf } from './core/spell-targets';
+import { spellAnswerOf, withstandsCrumbling } from './core/spell-targets';
 import { spellbookOf } from './core/spellbook';
 import { ANCIENT_SPELLBOOK_WIDGET, SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
 import { magic } from './core/strategies/magic';
@@ -34,10 +34,10 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
         answer(player, npc, spell);
         return;
     }
-    if (attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
+    if (attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell, npc)) {
         return;
     }
-    if (spell.undeadOnly && !npcDetailsOf(npc)?.combat?.undead) {
+    if (spell.undeadOnly && (!npcDetailsOf(npc)?.combat?.undead || withstandsCrumbling(npc))) {
         player.sendMessage('This spell only affects skeletons, zombies, ghosts and shades.');
         return;
     }
@@ -53,7 +53,7 @@ const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetI
         !spell ||
         (spell.book ?? 'standard') !== spellbookOf(player) ||
         attackRefused(player, otherPlayer, 'magic') ||
-        !canCast(player, spell) ||
+        !canCast(player, spell, otherPlayer) ||
         !canAttackPlayer(player, otherPlayer, 'magic')
     ) {
         return;

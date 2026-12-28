@@ -123,7 +123,7 @@ describe('the scrolls', () => {
             const options = (store.configStore.objectStore.getObject(object)!.options ?? []).map(option => option?.toLowerCase());
             return there && (opens || options.includes('search')) && (opens || !search.lock) ? [] : [scroll];
         });
-        // 7303's, in the desert's mining camp, has no option before The Tourist Trap, which it waits for
+        // 7303's, in the Desert Mining Camp, has no option: a clue's own hook answers it
         expect(wrong).toEqual([7303]);
     });
 

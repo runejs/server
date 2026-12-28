@@ -42,7 +42,7 @@ const POUR = 'rs:sound/holy_water_pour';
 type Label = 'start' | 'tellMe' | 'noTime' | 'yes' | 'no';
 
 /** Whether he told the river's tale or not: GBVtthRFDoQ (5 March 2013), 4:22 to 4:25, has him ask it after "You're right, we don't." too. */
-// UNVERIFIED (CQ-101): that he did so in 2006: Lost City 377 ends the talk there.
+// UNVERIFIED (CQ-101): that he did so in 2006: Lost City 377 ends the talk there. He does on a film of 18 April 2007 (_YOX1OcqCvI, 3:10) as well.
 const willYouAidMe = (goTo: GoTo<Label>): DialogueTree => [
     drezel => [Mood.quiz, `So what do you say adventurer? Will you aid me and all of Misthalin in foiling this Zamorakian plot?`],
     options => [`Yes.`, [goTo('yes')], `No.`, [goTo('no')]],

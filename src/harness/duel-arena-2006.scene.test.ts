@@ -140,6 +140,14 @@ describe('what must be so at the Duel Arena', () => {
         expect(await textOf(d.second, RULES_SCREEN, 113)).toBe('Other player has accepted.');
     }, 400_000);
 
+    it('refuses an attack on anybody where one challenges, in words of its own', async () => {
+        await begin(539, {}, {});
+        const said = jest.spyOn(one(), 'sendMessage');
+        expect([inChallengeArea(one().position), canAttackPlayer(one(), two(), 'magic')]).toEqual([true, false]);
+        expect(said.mock.calls).toEqual([['You cannot attack players in the challenge area.']]);
+        said.mockRestore();
+    }, 240_000);
+
     it('6, 7 and 19: either hand forbidden forbids a bow; and the loser keeps what they wear, and is healed', async () => {
         await begin(
             533,

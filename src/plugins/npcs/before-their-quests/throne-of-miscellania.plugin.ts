@@ -287,7 +287,7 @@ export default {
         ]),
         plainTalk(['rs:prince_brand', 'rs:princess_astrid'], player => [
             npc => [Mood.neutral, `Good day, ${sirOrMadam(player)}.`],
-            player => [Mood.neutral, `Good day, Your Royal Highness.`],
+            player => [Mood.happy, `Good day, Your Royal Highness.`],
         ]),
     ],
 } satisfies ContentPlugin;

@@ -47,6 +47,11 @@ const isDownThere = ({ x, y, level }: Position): boolean => level === 2 && x >= 
 const CLIMBS = 828;
 const HEALS = 1057;
 const KNEELS = 1331;
+/**
+ * viking_drop_to_knee_and_backtoready: begins as the kneeling ends, and ends as one stands. In OSRS one gets up so wherever one comes to (recording 1858,
+ * t8908). UNVERIFIED (FT-44): that it is played here, and in this tick: Lost City 289 leaves them to spring up from the knee. A film would settle it.
+ */
+const GETS_UP = 1332;
 const PUFF = 86;
 const PUFF_SOUND = 'rs:sound/smokepuff';
 const HEARD_FROM = 10;
@@ -293,6 +298,7 @@ const comesRound = async (player: Player, koschei: Npc): Promise<void> => {
     isAlone(player);
     setHitpoints(player, maxHitpointsOf(player));
     player.skills.setLevel('prayer', player.skills.prayer.levelForExp);
+    player.playAnimation(GETS_UP);
     player.sendMessage('...still alive somehow?');
     player.sendMessage("Congratulations! You have passed the warrior's trial!");
 };

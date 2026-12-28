@@ -42,8 +42,7 @@ const doubleDoors = [
     },
     {
         // The Barbarian Village's longhall
-        // UNVERIFIED (CW-27): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of
-        // one opening would settle it
+        // Their leaves and sound as recorded (OSRS 3211 t2353 to t2360)
         closed: [11621, 11620],
         open: [11625, 11624],
     },

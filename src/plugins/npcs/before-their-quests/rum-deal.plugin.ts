@@ -6,7 +6,7 @@ import { plainTalk } from '../talk/plain-talk';
  * Pirate Pete by the sea north of Port Phasmatys: OSRS's Transcript:Pirate Pete, in what he says to those he will not have for Rum Deal, which is how it
  * is for everybody as yet.
  *
- * UNVERIFIED (MF-188): that the words are of 2006, and the faces. A film of 2006 of him would settle them.
+ * UNVERIFIED (MF-188): that the words are of 2006 (both games have them, so of August 2007 or before), and the faces. A film of 2006 of him would settle them.
  */
 export default {
     pluginId: 'rs:before_rum_deal',

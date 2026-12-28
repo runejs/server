@@ -682,6 +682,32 @@ export const LEFT_TO_CONTENT: readonly { id: number; at: { x: number; y: number;
     },
 ];
 
+/** The same for all a place's people of these kinds, where they are placed by hand. */
+export const PLACED_BY_HAND: readonly {
+    ids: readonly number[];
+    from: { x: number; y: number };
+    to: { x: number; y: number };
+    content: string;
+}[] = [
+    {
+        ids: [822, 824, 825, 827, 828, 829, 830, 831, 835, 841, 842],
+        from: { x: 3260, y: 3008 },
+        to: { x: 3327, y: 3135 },
+        content:
+            "the Desert Mining Camp and Irena (npc-spawns/desert): The Tourist Trap's rework of 30 October 2006 has other people, and more of them, than Lost City's game of that May; tile by tile and with their kinds on Old School's pages, and where four recordings see them (1858, 3168, 3273, 3792)",
+    },
+    {
+        ids: [822, 824, 825, 827, 828, 829, 842],
+        from: { x: 3264, y: 9408 },
+        to: { x: 3327, y: 9471 },
+        content: "the Desert Mining Camp's mine (npc-spawns/desert): as the camp above it",
+    },
+];
+/** Whose content places this one, if any does. */
+export const leftToContent = (id: number, { x, y, level }: { x: number; y: number; level: number }): string | undefined =>
+    LEFT_TO_CONTENT.find(left => left.id === id && left.at.x === x && left.at.y === y && left.at.level === level)?.content ??
+    PLACED_BY_HAND.find(({ ids, from, to }) => ids.includes(id) && x >= from.x && x <= to.x && y >= from.y && y <= to.y)?.content;
+
 /** Why a placement is left out, when it is. */
 export type Exclusion =
     | { reason: 'id'; idClass: IdClass }

@@ -39,7 +39,7 @@ const CLOTH = 2;
  * (leather). Gloves of any kind are, vambraces are not. All 147 pieces in Lost City 377's armour_* categories come out so, the two
  * its bonuses miss named in the data.
  */
-const isArmour = (slot: EquipmentSlot, itemId: number): boolean => {
+export const isArmour = (slot: EquipmentSlot, itemId: number): boolean => {
     if (notArmour.has(itemId) || alsoArmour.has(itemId)) {
         return alsoArmour.has(itemId);
     }

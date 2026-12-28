@@ -8,7 +8,8 @@ import { oneOf } from './one-of';
  * Zanaris' queen, chef and co-ordinator and its two talking beasts, to somebody who has not begun A Fairy Tale: OSRS's Transcript:Fairy Queen, Transcript:Fairy chef,
  * Transcript:Co-ordinator, Transcript:Cow and Transcript:Sheep (Zanaris).
  *
- * UNVERIFIED (MF-188, MF-191): that OSRS's words are those of 2006, how often each comes, and the faces; and that
+ * UNVERIFIED (MF-188, MF-191): that OSRS's words are those of 2006 (both games have 16 of its 17 sentences, so of August 2007 or before), how often each
+ * comes, and the faces; and that
  * the cow never answers a poem: "sometimes" it does in OSRS, how often is not known. A film of 2006 of any of them would settle them.
  */
 const POEMS = [

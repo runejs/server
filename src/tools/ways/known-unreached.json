@@ -7,6 +7,7 @@
         "37_47": ["object 2023"],
         "37_48": ["object 2023"],
         "37_49": ["object 1281"],
+        "37_150 a hollow in the rock of the Underground Pass": ["rs:rat"],
         "37_53 Tree Gnome Stronghold": ["rs:duck","rs:duck:45","rs:gnome_child","rs:gnome_troop","rs:gnome_woman:169"],
         "37_55": ["object 1281"],
         "37_56": ["object 1281"],
@@ -54,7 +55,8 @@
         "52_49": ["object 2670"],
         "52_52": ["object 1281"],
         "52_149 the target one shoots at in the caves of the Elid": ["rs:unnamed_3049"],
-        "58_54": ["rs:rat"]
+        "58_54": ["rs:rat"],
+        "51_147 the prison under the Desert Mining Camp: rocks behind its rocks": ["object 2704"]
     },
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
@@ -195,6 +197,7 @@
         "47_85": ["rs:big_snake"]
     },
     "quest: Regicide": {
+        "31_73 Iban's temple, as Regicide finds it": ["rs:iban_disciple","rs:wizard"],
         "33_48 Port Tyras": ["rs:trader_crewmember","rs:trader_crewmember:4654"],
         "34_49 Tyras Camp": ["object 1309","rs:chicken","rs:chicken:1017","rs:grizzly_bear_cub","rs:grizzly_bear:1195","rs:quartermaster","rs:rabbit","rs:rabbit:1194","rs:tyras_guard:1203","rs:tyras_guard:1204"],
         "34_50 Isafdar": ["rs:elf_warrior","rs:elf_warrior:1184","rs:grizzly_bear_cub","rs:grizzly_bear_cub:1197","rs:grizzly_bear:1195","rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
@@ -210,11 +213,6 @@
     },
     "quest: Sea Slug": {
         "43_51 Fishing Platform": ["rs:fishing_spot:316"]
-    },
-    "quest: Shilo Village": {
-        "45_145 Rashiliyia's tomb": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],
-        "45_146 Ah Za Rhoon": ["rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"],
-        "45_148 Rashiliyia's tomb": ["rs:rat","rs:spider","rs:undead_one","rs:undead_one:503","rs:undead_one:504","rs:undead_one:505"]
     },
     "quest: Swan Song": {
         "36_56 south of Piscatoris": ["object 1281","object 1309","object 14902","object 14903","object 14904","object 14905","object 14906","object 14907","object 14913","object 14914"],
@@ -240,27 +238,12 @@
     "quest: The Slug Menace": {
         "42_51 Witchaven": ["rs:ezekial_lovecraft"]
     },
-    "quest: The Tourist Trap": {
-        "51_47 Desert Mining Camp": ["object 2670","object 18991","object 18992","object 18993","object 18994","object 18995","object 18996","object 18997","object 18998","object 18999","object 19000","object 19001","object 19002","rs:rowdy_guard"],
-        "51_147 the mining camp's mine": ["object 18952","object 18953","object 18954","object 19012","object 19013","object 19014","object 19018","object 19019","object 19020","object 19024","object 19025","object 19026","rs:rowdy_guard","rs:rowdy_slave"]
-    },
     "quest: Throne of Miscellania": {
         "39_60 the throne room of Miscellania": ["rs:advisor_ghrim"]
     },
     "quest: Troll Romance": {
         "43_60 Trollweiss": ["rs:brambickle","rs:ice_wolf","rs:ice_wolf:1559"],
         "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
-    },
-    "quest: Underground Pass": {
-        "31_73 Iban's temple": ["rs:iban_disciple","rs:wizard"],
-        "33_71": ["rs:doomion","rs:holthion","rs:othainian"],
-        "33_72 Iban's temple": ["rs:iban_disciple"],
-        "33_73": ["rs:souless"],
-        "36_153": ["rs:souless"],
-        "36_154": ["rs:blessed_spider","rs:kalrag","rs:souless","rs:spider:1004"],
-        "37_150": ["rs:blessed_giant_rat","rs:giant_bat","rs:goblin_with_helmet","rs:goblin_with_spear","rs:rat","rs:skeleton","rs:skeleton:92"],
-        "37_151": ["object 411","rs:blessed_spider","rs:ogre","rs:sir_carl","rs:sir_harry","rs:sir_jerro","rs:zombie","rs:zombie:75"],
-        "38_151": ["rs:blessed_spider","rs:giant_bat","rs:goblin_with_spear","rs:zombie","rs:zombie:75"]
     },
     "quest: Watchtower": {
         "39_47 by Gu'Tanoth": ["rs:ogre"],

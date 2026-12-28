@@ -89,8 +89,9 @@ interface Obstacle {
     says: { tries?: string; pastOutside?: string; pastInside?: string; fails?: string };
 }
 
-// UNVERIFIED (RC-19): these lines are the ones Lost City 377 and 2009scape both have, word for word, with no source given.
-// Where a recording or a video can check the two (the gap, the rock) they are right. A video of the Abyss from 2005-07 would settle them.
+// The eyes' two lines are on a film of 22 October 2006 (Zv7Wh3TIDOc, 1:09 and 1:15).
+// UNVERIFIED (RC-19): the tendrils' and the boil's are the ones Lost City 377 and 2009scape both have, word for word, with no source given.
+// Where a recording or a video can check the two (the gap, the rock, the eyes) they are right. A video of either from 2005-07 would settle them.
 const SAYS = {
     tendrils: { tries: 'You attempt to chop your way through...', fails: '...but fail to cut through the tendrils.' },
     boil: { pastOutside: '...and manage to burn it down and get past.' },

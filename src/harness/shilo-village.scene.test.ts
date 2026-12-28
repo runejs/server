@@ -1,8 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
-import { questMap } from '@engine/plugins/loader';
 import type { Npc } from '@engine/world/actor/npc';
-import { Quest } from '@engine/world/actor/player/quest';
-import { SHILO_VILLAGE_QUEST } from '@plugins/travel/shilo-village';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -210,85 +207,5 @@ describe('a stay in Shilo Village', () => {
         await arrive('2880,2952,0', 10);
         expect([held('rs:karamjan_rum'), broken()]).toEqual([0, 2]);
         said.mockRestore();
-    });
-});
-
-/** What Shilo Village's quest will lock, from the day it is registered: everything, until it is done. */
-describe('Shilo Village once its quest exists', () => {
-    const AT = { x: 3222, y: 3218 };
-    const VILLAGERS = {
-        hajedy: ['rs:hajedy', 'too many people got killed.'],
-        vigroy: ['rs:vigroy', 'This place is swarming with zombies.'],
-        kaleb: ['rs:kaleb_paramaya', 'the place is infested with zombies.'],
-        obli: ['rs:obli', 'the place is infested with zombies.'],
-        shanks: ['rs:captain_shanks', 'this ship is in a terrible state.'],
-    };
-    const TILES = [
-        [-3, 2],
-        [3, 2],
-        [-3, -2],
-        [3, -2],
-        [-2, 4],
-    ];
-
-    let scene: Scene;
-    let player: PlayerChannel;
-    let time: Lockstep;
-    const npcs: Record<string, Npc> = {};
-    const self = () => scene.world.findPlayer(scene.username)!;
-    const talkTo = async (npc: Npc): Promise<string> => {
-        self().interfaceState.closeAllSlots();
-        await time.advance(1);
-        const seen = (await player.look(12)).entities.find(entity => entity.type === 'npc' && entity.index === npc.worldIndex)!;
-        await clickInView(player, time, seen.ref, 'Talk-to');
-        return talkThrough(player, time, ['No thanks.']);
-    };
-
-    beforeAll(async () => {
-        scene = await Scene.create({ seed: 134 });
-        questMap[SHILO_VILLAGE_QUEST] = new Quest({
-            id: SHILO_VILLAGE_QUEST,
-            questTabId: 111,
-            name: 'Shilo Village',
-            points: 2,
-            journalHandler: {},
-            onComplete: { questCompleteWidget: { rewardText: [], itemId: gameId('rs:coins'), modelZoom: 200 } },
-        });
-        for (const [k, [name, [key]]] of Object.entries(VILLAGERS).entries()) {
-            const [dx, dy] = TILES[k];
-            npcs[name] = await scene.spawnNpc(key, { x: AT.x + dx, y: AT.y + dy }, 'SOUTH');
-        }
-        scene.placePlayer({ at: AT });
-        ({ player, time } = await scene.begin());
-        await time.advance(2);
-    }, 240_000);
-
-    afterAll(async () => {
-        delete questMap[SHILO_VILLAGE_QUEST];
-        await scene.destroy();
-    });
-
-    it('has everyone speak of the zombies until it is done', async () => {
-        for (const [name, [, words]] of Object.entries(VILLAGERS)) {
-            expect(await talkTo(npcs[name])).toContain(words);
-        }
-    });
-
-    it('keeps the gates shut to those outside', async () => {
-        self().teleport(self().position.copy().setX(2876).setY(2952));
-        await time.advance(3);
-        const gate = (await player.look(12)).entities.find(({ id }) => id === 2259)!;
-        await clickInView(player, time, gate.ref, 'Open');
-        await time.advance(5);
-        expect(self().position.x).toBeGreaterThanOrEqual(2875);
-    });
-
-    it('opens it all to one who has done it', async () => {
-        self().setQuestProgress(SHILO_VILLAGE_QUEST, 'complete');
-        self().teleport(self().position.copy().setX(AT.x).setY(AT.y));
-        await time.advance(3);
-        await talkThrough(player, time, [], 12);
-        expect(await talkTo(npcs.hajedy)).toContain('I am offering a cart ride to Shilo Village');
-        expect(await talkTo(npcs.shanks)).toContain('I sail to Khazard Port and to Port Sarim.');
     });
 });

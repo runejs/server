@@ -20,6 +20,9 @@ import { type Visit, bringCaller, hasItsAnswer, talkTo, visitorTicks, whileThere
  * That her lines come 12 ticks apart, the last three of them, and that the view goes dark before the player wakes elsewhere are on film
  * (AbhLjr7Rink, 17 January 2007). She reaches the player through a wall there.
  *
+ * "You look hungry to me. I tell you what - have a bread roll on me.", the blow's line and the waking's are on a film of 30 September 2007
+ * (eNKhGfNIL8U, 4:14 to 4:19).
+ *
  * UNVERIFIED (MR-59): her other words after "Sandwiches, ...!", which are the OSRS wiki's from before 2014; and that the blow costs
  * nothing but the journey.
  */
@@ -38,8 +41,8 @@ export const SNACKS = new Map([
     [7, { item: 'rs:chocolate_bar', called: 'chocolate bar' }],
 ]);
 
-/** Her baguette, and the player out cold. */
-const knocksOut = knocksOutWith({ animation: 3045 });
+/** Her baguette, and the player out cold; the line and the waking two seconds on are on a film of 30 September 2007 (eNKhGfNIL8U, 4:17). */
+const knocksOut = knocksOutWith({ animation: 3045, says: 'The sandwich lady hits you with a baguette.' });
 
 /** The snack she has told each player to take. */
 const told = new WeakMap<Visit, number>();

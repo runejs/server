@@ -271,8 +271,11 @@ describe('the Mage Training Arena', () => {
         keptOf(q.me()).mazes = 4;
         const before = { laws: q.held('rs:law_rune'), points: pointsOf(q.me()).telekinetic };
         const moves = solve(maze(), maze().statue)!.length;
-        expect(await solvesMaze()).toContain(
-            'Congratulations on solving five mazes in a row, have 8 bonus points, 10 law runes and extra magic XP!',
+        expect(await solvesMaze()).toEqual(
+            expect.arrayContaining([
+                'Congratulations on solving five mazes in a row, have 8 bonus points,',
+                '10 law runes and extra magic XP!',
+            ]),
         );
         expect(pointsOf(q.me()).telekinetic - before.points).toBe(10);
         expect(q.held('rs:law_rune') - before.laws).toBe(10 - moves);
