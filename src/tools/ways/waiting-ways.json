@@ -37,7 +37,7 @@
         "6560 climb-down"
     ],
     "Dwarf Cannon, which is not built": ["11 climb-up", "15604 open", "15605 open"],
-    "Elemental Workshop I, which is not built": ["3415 climb-down"],
+    "Elemental Workshop II, which is not built: the stairs under the hatch by the workbench": ["3413 climb-down"],
     "Enakhra's Lament, which is not built": ["11045 climb-down", "11046 climb-down", "11047 climb-down", "11048 climb-down"],
     "Fairytale I - Growing Pains, which is not built": ["11999 squeeze-through"],
     "Forgettable Tale, which is not built": ["6108 open"],
@@ -77,7 +77,6 @@
     "Mountain Daughter, which is not built": ["5842 push", "5847 climb-over"],
     "Mourning's End, which is not built": ["8783 open", "8810 open", "8811 open"],
     "My Arm's Big Adventure, which came in December 2006": ["18834 climb-up"],
-    "Observatory Quest, which is not built": ["2187 climb-down"],
     "Plague City, which is not built": ["2532 climb-down", "11422 open"],
     "Royal Trouble, which is not built: the ways under Miscellania and Etceteria": ["15116 climb-down", "15203 climb-down"],
     "Ratcatchers, which is not built": ["10309 climb-up", "10321 climb-down", "10322 climb-down", "10325 open"],

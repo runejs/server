@@ -158,13 +158,17 @@ describe('treasure trails, level 2', () => {
         await setOut(2801, PROFESSOR);
         const beside = { x: PROFESSOR.x, y: PROFESSOR.y + 2 };
         await talkTo('rs:observatory_professor', beside);
-        expect(await talkThrough(player, time)).toContain('Can you teach me to solve treasure trail clues?');
+        expect(await talkThrough(player, time, ['Talk about Treasure Trails.'])).toContain(
+            'Can you teach me to solve treasure trail clues?',
+        );
         await talkTo('rs:murphy', beside);
         expect(await talkThrough(player, time)).toContain('Murphy has given you his old sextant.');
         await talkTo('rs:brother_kojo', beside);
         expect(await talkThrough(player, time)).toContain('Brother Kojo has given you a watch.');
         await talkTo('rs:observatory_professor', beside);
-        expect(await talkThrough(player, time)).toContain('The professor has given you a navigation chart.');
+        expect(await talkThrough(player, time, ['Talk about Treasure Trails.'])).toContain(
+            'The professor has given you a navigation chart.',
+        );
         expect(['rs:sextant', 'rs:watch', 'rs:chart'].filter(key => !self().inventory.has(key))).toEqual([]);
 
         const spot = row(2801).dig!;

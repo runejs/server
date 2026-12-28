@@ -344,7 +344,6 @@
         "rs:guard:3241 talk-to",
         "rs:jailer talk-to"
     ],
-    "Observatory Quest, which is not built": ["rs:goblin_guard talk-to"],
     "Plague City, which is not built": [
         "rs:bravek talk-to",
         "rs:edmond talk-to",
