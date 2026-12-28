@@ -214,7 +214,13 @@ const TALKS: Record<number, (player: Player) => DialogueTree> = {
     [Stage.mayLook]: () => [professor => [Mood.happy, `The telescope is now repaired!\nLet's go to the Observatory.`]],
 };
 
-/** Of treasure trails he is asked before the quest and after it, and not in the middle of it (runehq.net, 2004; tip.it, 2005). */
+/**
+ * Of treasure trails he is asked before the quest and after it, and not in the middle of it: whoever begins it without a chart has the chart when it is
+ * done, which anybody can come to.
+ *
+ * UNVERIFIED (MF-198): Lost City's, whose author names a talk of players of 2004 and tip.it's page of December 2005 for it, neither of which is here.
+ * Jagex's own page of the trails (1989, 5 November 2006) sends everybody to him and says nothing of the quest.
+ */
 export const talkToProfessor = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
     await dialogue([player, { npc, key: 'professor' }], (TALKS[stageOf(player)] ?? returns)(player));
 };
