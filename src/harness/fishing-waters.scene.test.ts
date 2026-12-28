@@ -74,7 +74,7 @@ describe('the recorded waters', () => {
 
     it('have a shore by every tile a spot moves to', async () => {
         const waters = fishing.spots.filter(spot => '___unverified' in spot).map(({ moves }) => moves as Water);
-        expect(waters).toHaveLength(11);
+        expect(waters).toHaveLength(12);
         const cutOff: string[] = [];
         for (const [x, y] of waters.flatMap(water => fishing.moves[water] as number[][])) {
             await put(x - 1, y);
@@ -85,10 +85,10 @@ describe('the recorded waters', () => {
                 [x, y + 1],
                 [x, y - 1],
             ].some(([sx, sy]) => {
-                // Dry ground, or a dock over the water, which the client's map shows
+                // Dry ground, or a dock over the water, which the client's map shows; not where the player has been put themself, which may be water
                 const row = map.lines.find(each => each.trim().startsWith(`${sy} `));
                 const drawn = row?.trimStart().slice(`${sy} `.length)[sx - (map.self.x - map.radius)];
-                return drawn === '.' || drawn === '@' || !activeWorld.chunkManager.getTile(new Position(sx, sy, 0)).blocked;
+                return drawn === '.' || !activeWorld.chunkManager.getTile(new Position(sx, sy, 0)).blocked;
             });
             if (!shore) {
                 cutOff.push(`${x},${y}`);
