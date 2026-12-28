@@ -62,7 +62,8 @@ describe("Eadgar's Ruse, cut short", () => {
     /** Clicks on somebody and through what is said, as far as it goes. */
     const speaksTo = async (who: string, choices: string[] = []): Promise<void> => {
         await hero.clicks('Talk-to', isNpc(who));
-        await chat().through(choices);
+        // The plan alone has six and twenty boxes
+        await chat().through(choices, 300);
     };
     const box = async (): Promise<string> => {
         const { widgets } = await hero.channel.interfaces();
@@ -151,7 +152,7 @@ describe("Eadgar's Ruse, cut short", () => {
             carries('rs:raw_chicken', 'rs:grain', 'rs:oak_logs');
             await put(BY_EADGAR);
             await hero.clicks('Talk-to', isNpc('Eadgar'));
-            await until(() => notesOf(hero.player).chickens === 1);
+            await hero.talksUntil(() => notesOf(hero.player).chickens === 1);
             await leavesAndComesBack();
             expect([stage(), notesOf(hero.player)]).toEqual([
                 Stage.bringsThings,
@@ -208,8 +209,11 @@ describe("Eadgar's Ruse, cut short", () => {
             const lines = told(hero.player);
             const searches = async (): Promise<void> => {
                 await put(BY_DRAWERS);
-                await hero.clicks('Open', isObject(3816)).catch(() => undefined);
-                await time.advance(3);
+                // Once open it stands so for a while
+                if (!(await hero.channel.look(6)).entities.some(isObject(3817))) {
+                    await hero.clicks('Open', isObject(3816));
+                    await until(async () => (await hero.channel.look(6)).entities.some(isObject(3817)));
+                }
                 lines.length = 0;
                 await hero.clicks('Search', isObject(3817));
                 await until(() => lines.length > 1);
