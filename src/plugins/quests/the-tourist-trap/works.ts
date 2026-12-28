@@ -105,11 +105,13 @@ export const looksAtCart = ({ player, object }: ObjectInteractionAction): Promis
 const FULL_CART = 'rs:minecart';
 const EMPTY_CART = 'rs:minecart:4981';
 const ROLLS_FOR = 5;
+/** Of 0.87 seconds each: as long as it rolls. */
+const ROLLS_HEARD = 4;
 const rolls = async (player: Player, form: string, from: Position, to: Position): Promise<void> => {
     const cart: Npc = await activeWorld.spawnNpc(form, from.copy(), 'SOUTH', 0, player.personalInstance, { respawn: false });
     cart.walkingQueue.speed = 'run';
     cart.pathfinding.walkTo(to.copy(), { pathingSearchRadius: 16 });
-    player.playSound('rs:sound/tt_cart_loop');
+    player.playSound('rs:sound/tt_cart_loop', ROLLS_HEARD);
     await pause(ROLLS_FOR);
     if (cart.exists) {
         cart.despawn();
@@ -119,10 +121,20 @@ const rolls = async (player: Player, form: string, from: Position, to: Position)
 const RIDES = { low: 100, high: 250, tries: 3 };
 const FALL_HURTS = [1, 4] as const;
 const MISSES = `You fail to fit yourself into the cart in time before it starts its journey.`;
-const FAILS = [
-    { movement: 5046, cycles: 209, says: 'You bang your head on the cart as you try to jump in.' },
-    { movement: 5047, cycles: 201, says: 'You jump onto the edge of the cart, but fall off.' },
-    { movement: 5048, cycles: 344 },
+interface Failure {
+    movement: number;
+    cycles: number;
+    /** In which tick they are down, and told so. */
+    down: number;
+    says?: string;
+    /** So that its thud, eleven cycles in, is heard as they come down: on the feet at cycle 48, on the back at 149 (rune-js-music, out of the two movements). */
+    heard?: number;
+}
+/** UNVERIFIED (MF-201 w): that the first is heard by the sound of the second, whose name says that one falls back. */
+const FAILS: Failure[] = [
+    { movement: 5046, cycles: 209, down: 2, says: 'You bang your head on the cart as you try to jump in.', heard: 37 },
+    { movement: 5047, cycles: 201, down: 5, says: 'You jump onto the edge of the cart, but fall off.', heard: 138 },
+    { movement: 5048, cycles: 344, down: 2 },
 ];
 const ridesCart = async (player: Player, object: LandscapeObject): Promise<void> => {
     const [from, to] = isEnd(object, BY_LIFT) ? [BY_LIFT, BY_ANA] : [BY_ANA, BY_LIFT];
@@ -132,18 +144,20 @@ const ridesCart = async (player: Player, object: LandscapeObject): Promise<void>
     const { rides } = stateOf(player);
     if (rides < RIDES.tries && !keepsFooting(player, RIDES.low, RIDES.high)) {
         update(player, { rides: rides + 1 });
-        const { movement, cycles, says } = FAILS[randomBetween(0, FAILS.length - 1)];
+        const { movement, cycles, down, says, heard } = FAILS[randomBetween(0, FAILS.length - 1)];
         await onObstacle(player, async () => {
             player.face(from.at.copy());
             player.playAnimation(movement);
-            await pause(2);
+            if (heard !== undefined) {
+                player.playSound('rs:sound/tt_fall_back', 1, heard);
+            }
+            await pause(down);
             player.sendMessage(MISSES);
             if (says) {
                 player.sendMessage(says);
-                player.playSound('rs:sound/tt_fall_back');
                 dealDamage(player, { damage: randomBetween(...FALL_HURTS), atOnce: true });
             }
-            await pause(lasts(cycles) - 2);
+            await pause(lasts(cycles) - down);
         });
         return;
     }
@@ -296,6 +310,8 @@ export const looksAtWinch = ({ player }: ObjectInteractionAction): Promise<boole
     box(player, `This looks like a winch, it probably brings rocks up from underground.`);
 /** Only from here, looking west, does the hand stay at the crank all the way round (rune-js-cutscenes, out of the two movements). */
 const AT_CRANK = new Position(3280, 3018, 0);
+/** Of 1.15 seconds each: as long as the crank turns. */
+const TURNS_HEARD = 6;
 export const operatesWinch = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     if (!(await walkUpTo(player, AT_CRANK))) {
         return;
@@ -305,7 +321,7 @@ export const operatesWinch = async ({ player, object }: ObjectInteractionAction)
         player.face(new Position(AT_CRANK.x - 1, AT_CRANK.y, 0));
         player.instance.animateGameObject(object, Movement.winchTurns);
         player.playAnimation(Movement.winches);
-        player.playSound('rs:sound/tt_winching_loop', 4);
+        player.playSound('rs:sound/tt_winching_loop', TURNS_HEARD);
         await pause(lasts(329));
     });
     if (stateOf(player).ana !== 'lift') {
@@ -314,6 +330,8 @@ export const operatesWinch = async ({ player, object }: ObjectInteractionAction)
     }
     update(player, { ana: 'winch' });
     reaches(player, Stage.anaUp);
+    // UNVERIFIED (MF-201 w): that its three knocks are the "muffled sound" of this box: by the sound's name and shape alone
+    player.playSound('rs:sound/tt_knocking');
     await dialogue(
         [player, { ...ANA, name: 'Ana (in-a-barrel),' }],
         [

@@ -122,6 +122,7 @@ const letsThrough = async (player: Player): Promise<boolean> => {
     await isSeenThrough(player);
     return false;
 };
+/** UNVERIFIED (MF-201 w): the footfalls, which grow fainter on the way down and louder on the way up, and that the doors are heard with them. */
 export const opensMine = async ({ player }: ObjectInteractionAction): Promise<void> => {
     if (!(await letsThrough(player))) {
         return;
@@ -129,6 +130,7 @@ export const opensMine = async ({ player }: ObjectInteractionAction): Promise<vo
     player.sendMessage('The doors open with some effort!');
     player.sendMessage(SEARCHED);
     player.playSound('rs:sound/bigdoor_open');
+    player.playSound('rs:sound/tt_down_stairs');
     if (!(await waitsThere(player, 1))) {
         return;
     }
@@ -158,6 +160,7 @@ export const leavesMine = async ({ player }: ObjectInteractionAction): Promise<v
     player.sendMessage('The doors open with some effort!');
     player.sendMessage(SEARCHED);
     player.playSound('rs:sound/bigdoor_open');
+    player.playSound('rs:sound/tt_up_stairs');
     if (await waitsThere(player, 1)) {
         player.teleport(UP.copy());
     }

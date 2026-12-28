@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
+import type { Player } from '@engine/world/actor/player/player';
 import { ANA_SPAWN } from '@plugins/quests/the-tourist-trap/ana';
 import { isInCamp } from '@plugins/quests/the-tourist-trap/guards';
 import { Stage, isDone, stageOf, stateOf } from '@plugins/quests/the-tourist-trap/stages';
@@ -36,6 +37,7 @@ describe('The Tourist Trap', () => {
     let time: Lockstep;
     let walker: Walker;
     let journal: Entry[];
+    let played: jest.SpyInstance<void, Parameters<Player['playSound']>>;
 
     const stage = (): number => stageOf(walker.me);
     const said = (lines: string[]): string => lines.join(' / ');
@@ -64,15 +66,21 @@ describe('The Tourist Trap', () => {
     const varbit = (id: number): number => Number(getVarbitMorphIndex(id, walker.me.metadata.configs));
     /** The gate, from either side. */
     const throughGate = async (): Promise<string[]> => linesOf(() => walker.use('Gate', 'Open', { near: GATE, quiet: 8 }));
+    /** How each sound of the quest's own was played to them since the beginning. */
+    const heard = (sound: string): unknown[][] => played.mock.calls.filter(([key]) => key === `rs:sound/${sound}`).map(([, ...how]) => how);
     const intoMine = async (): Promise<void> => {
+        const before = heard('tt_down_stairs').length;
         await walker.go(MINE_DOOR.x, MINE_DOOR.y - 1, 1);
         await walker.use('Mine door entrance', 'Open', { near: MINE_DOOR });
         expect(at()).toEqual([3278, 9427, 0]);
+        expect(heard('tt_down_stairs')).toHaveLength(before + 1);
     };
     const outOfMine = async (): Promise<void> => {
+        const before = heard('tt_up_stairs').length;
         await walker.go(WAY_UP.x, WAY_UP.y + 1, 1);
         await walker.use('Mine door entrance', 'Open', { near: WAY_UP });
         expect(at()).toEqual([3301, 3036, 0]);
+        expect(heard('tt_up_stairs')).toHaveLength(before + 1);
     };
 
     beforeAll(async () => {
@@ -92,6 +100,7 @@ describe('The Tourist Trap', () => {
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
+        played = jest.spyOn(walker.me, 'playSound');
         gives('rs:coins', 1000);
         gives('rs:feather', 100);
     }, 240_000);
@@ -428,6 +437,7 @@ describe('The Tourist Trap', () => {
             await walker.go(3281, 3020, 2);
             expect(said(await walker.use('Winch', 'Operate', { near: WINCH, quiet: 14 }))).toContain('Get me OUT OF HERE!');
             expect([stage(), varbit(2808)]).toEqual([Stage.anaUp, 1]);
+            expect([heard('tt_winching_loop'), heard('tt_knocking')]).toEqual([[[6]], [[]]]);
             expect(said(await walker.use('Barrel', 'Search', { near: { x: 3278, y: 3017 } }))).toContain('I feel sick!');
             expect([stage(), varbit(2808), walker.count('rs:ana_in_a_barrel')]).toEqual([Stage.anaFromWinch, 0, 1]);
 

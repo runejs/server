@@ -100,6 +100,8 @@ const trips = (player: Player): void => {
 };
 /** The scrabble of 260 cycles, and with it, if one trips at the end, a fall on the knees. */
 const SCRABBLES = { from: 15, to: 250 };
+/** Its thud comes eleven cycles in, and they are on their knees at 270 (rune-js-music, out of the movement). */
+const TRIP_HEARD = 259;
 export const climbsRock = async ({ player }: ObjectInteractionAction): Promise<void> => {
     const goesOut = player.position.x > BEHIND_ROCK.x + 1;
     const [from, to] = goesOut ? [BEFORE_ROCK, BEHIND_ROCK] : [BEHIND_ROCK, BEFORE_ROCK];
@@ -111,11 +113,13 @@ export const climbsRock = async ({ player }: ObjectInteractionAction): Promise<v
         player.face(to.copy());
         await pause(1);
         player.playAnimation(isSure ? Movement.scrabbles : Movement.scrabblesAndTrips);
+        if (!isSure) {
+            player.playSound('rs:sound/tt_fall_back', 1, TRIP_HEARD);
+        }
         player.exactMove(to.copy(), SCRABBLES.to, goesOut ? Glide.WEST : Glide.EAST, false, SCRABBLES.from);
         await pause(Math.ceil(SCRABBLES.to / CYCLES));
         if (!isSure) {
             trips(player);
-            player.playSound('rs:sound/tt_fall_back');
             await pause(lasts(337) - Math.ceil(SCRABBLES.to / CYCLES));
         }
     });

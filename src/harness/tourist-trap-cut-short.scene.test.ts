@@ -10,6 +10,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Fighter } from './util/cut-short';
 import { fillPack, lyingAbout } from './util/full-pack';
+import { keepJournal, ticksOf } from './util/journal';
 import { standBeside } from './util/stand-beside';
 
 /**
@@ -247,6 +248,12 @@ describe('The Tourist Trap, cut short', () => {
         'trips over the rock and is over it all the same, hurt; and is in the cart by the fourth try at the latest',
         async () => {
             const { skills } = hero.player;
+            const journal = keepJournal(hero.player);
+            const played = jest.spyOn(hero.player, 'playSound');
+            const heard = (sound: string) => played.mock.calls.filter(([key]) => key === `rs:sound/${sound}`).map(([, ...how]) => how);
+            /** How many ticks into a movement they are hurt, each time they made it. */
+            const hurtInto = (movement: number) =>
+                ticksOf(journal, 'gesture', movement).map(began => ticksOf(journal, 'hurt').find(tick => tick > began)! - began);
             const told = jest.spyOn(hero.player, 'sendMessage');
             const trips = () => told.mock.calls.filter(([line]) => String(line).startsWith('You scrape your hands')).length;
             skills.setLevel('agility', 1);
@@ -261,12 +268,17 @@ describe('The Tourist Trap, cut short', () => {
                 await until(() => hero.player.position.x === (goesOut ? 3279 : 3282) && !hero.player.lock.locked, 30);
             }
             expect([trips(), skills.hitpoints.level < whole]).toEqual([1, true]);
+            // The thud is eleven cycles into the sound: as the knees come down, at 270 of 337
+            expect([hurtInto(5042), heard('tt_fall_back')]).toEqual([[9], [[1, 259]]]);
 
             const CART = { x: 3303, y: 9417 };
             const falls = () => told.mock.calls.filter(([line]) => String(line).startsWith('You fail to fit yourself')).length;
             set(Stage.gavePineapple);
             asSlave();
-            for (let ride = 0; ride < 3; ride++) {
+            const [HEAD, EDGE] = [5046, 5047];
+            const hasFallen = () => [HEAD, EDGE].every(movement => ticksOf(journal, 'gesture', movement).length > 0);
+            let rides = 0;
+            for (; rides < 3 || (rides < 20 && !hasFallen()); rides++) {
                 told.mockClear();
                 await put(new Position(3302, 9417, 0));
                 for (let tries = 0; tries < 4 && hero.player.position.x < 3310; tries++) {
@@ -279,8 +291,16 @@ describe('The Tourist Trap, cut short', () => {
                 hero.player.interfaceState.closeAllSlots();
                 hero.heal();
             }
+            // On the feet at cycle 48, on the back at 149
+            expect([new Set(hurtInto(HEAD)), new Set(hurtInto(EDGE))]).toEqual([new Set([2]), new Set([5])]);
+            const fallsOnFeet = ticksOf(journal, 'gesture', HEAD).length;
+            const fallsOnBack = ticksOf(journal, 'gesture', EDGE).length;
+            expect(heard('tt_fall_back').filter(([, delay]) => delay === 37)).toHaveLength(fallsOnFeet);
+            expect(heard('tt_fall_back').filter(([, delay]) => delay === 138)).toHaveLength(fallsOnBack);
+            expect(heard('tt_cart_loop')).toEqual(Array.from({ length: rides }, () => [4]));
             skills.setLevel('agility', 99);
             told.mockRestore();
+            played.mockRestore();
         },
         PLAY,
     );
