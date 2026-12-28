@@ -5,8 +5,9 @@ import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { EXAMS } from '@plugins/quests/digsite-quest/exams';
 import { type DigsiteState, QUEST_ID, Stage, isDone, stageOf, stateOf } from '@plugins/quests/digsite-quest/stages';
-import type { PlayerChannel } from './player';
+import type { EntityView, Interfaces, PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkUntil } from './talk';
 import type { Lockstep } from './time';
 import { Fighter } from './util/cut-short';
 import { atFeet, fillPack } from './util/full-pack';
@@ -20,7 +21,9 @@ describe('Digsite Quest, cut short', () => {
     const WITH_EXAMINER = new Position(3361, 3342, 0);
     const WITH_EXPERT = new Position(3354, 3334, 0);
     const WITH_CURATOR = new Position(3257, 3448, 0);
-    const BY_BUSH = new Position(3357, 3373, 0);
+    const BUSH = { x: 3357, y: 3372 };
+    const BY_BUSH = new Position(3358, 3372, 0);
+    const BARREL = { x: 3364, y: 3378 };
     const BY_BARREL = new Position(3364, 3379, 0);
     const BY_BRICKS = new Position(3379, 9826, 0);
     const BY_TABLET = new Position(3373, 9747, 0);
@@ -69,6 +72,11 @@ describe('Digsite Quest, cut short', () => {
     const npc = (name: string) => (entity: { type: string; name: string | null }) => entity.type === 'npc' && entity.name === name;
     const thing = (name: string) => (entity: { type: string; name: string | null }) => entity.type === 'object' && entity.name === name;
     const talksTo = (name: string) => hero.clicks('Talk-to', npc(name));
+    /** The one on that tile: others of its name stand about it. */
+    const at =
+        ({ x, y }: { x: number; y: number }) =>
+        (entity: EntityView) =>
+            entity.type === 'object' && entity.at.x === x && entity.at.y === y && !!entity.name;
     const uses = async (key: string, on: Parameters<Fighter['clicks']>[1], who = hero) => {
         await who.channel.openTab(INVENTORY);
         await time.advance(1);
@@ -140,8 +148,8 @@ describe('Digsite Quest, cut short', () => {
             fillPack(hero.player);
             await put(WITH_EXAMINER);
             await talksTo('Examiner');
-            const left = ['Yes, I certainly am.', ...right.slice(0, 2)];
-            await hero.talksUntil(() => left.length === 0, left);
+            const lastQuestion = ({ widgets }: Interfaces): boolean => JSON.stringify(widgets).includes('question 3');
+            await talkUntil(hero.channel, time, lastQuestion, ['Yes, I certainly am.', ...right.slice(0, 2)]);
             await leavesAndComesBack();
             expect([stageOf(hero.player), stateOf(hero.player).told.length]).toEqual([Stage.firstExam, 3]);
 
@@ -169,14 +177,14 @@ describe('Digsite Quest, cut short', () => {
                 carries([], who);
                 await put(BY_BUSH, who);
             }
-            await hero.clicks('Search', thing('Bush'));
+            await hero.clicks('Search', at(BUSH));
             await hero.talksUntil(() => held('rs:teddy') === 1);
-            await other.clicks('Search', thing('Bush'));
+            await other.clicks('Search', at(BUSH));
             await other.talksUntil(() => held('rs:teddy', them()) === 1);
             await leavesAndComesBack();
             carries([]);
             await put(BY_BUSH);
-            await hero.clicks('Search', thing('Bush'));
+            await hero.clicks('Search', at(BUSH));
             await hero.talksUntil(() => held('rs:teddy') === 1);
         },
         PLAY,
@@ -191,10 +199,10 @@ describe('Digsite Quest, cut short', () => {
             }
             carries(['rs:trowel', 'rs:vial', 'rs:vial']);
             for (const had of [1, 2]) {
-                await uses('rs:trowel', thing('Barrel'));
+                await uses('rs:trowel', at(BARREL));
                 await until(() => stateOf(hero.player).barrelIsOpen);
                 await hearsOut();
-                await uses('rs:vial', thing('Barrel'));
+                await uses('rs:vial', at(BARREL));
                 await until(() => held('rs:unidentified_liquid') === had);
                 await hearsOut();
             }
@@ -217,10 +225,15 @@ describe('Digsite Quest, cut short', () => {
                 hero.heal();
                 carries([key]);
                 await put(BY_BARREL);
-                const before = hitpointsOf(hero.player);
                 await drops(key);
-                await until(() => hitpointsOf(hero.player) < before, 12);
-                expect([key, before - hitpointsOf(hero.player), held(key), atFeet(hero.player, key)]).toEqual([key, hurts, 0, 0]);
+                // From one tick to the next: a point may grow back while it hisses
+                let hurt = 0;
+                for (let wait = 0; wait < 12 && !hurt; wait++) {
+                    const before = hitpointsOf(hero.player);
+                    await time.advance(1);
+                    hurt = Math.max(0, before - hitpointsOf(hero.player));
+                }
+                expect([key, hurt, held(key), atFeet(hero.player, key)]).toEqual([key, hurts, 0, 0]);
             }
             hero.heal();
         },
