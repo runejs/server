@@ -187,7 +187,11 @@ const testsSamples = async (speakers: Parameters<typeof dialogue>[0], player: Pl
     }
     goesFrom(player, Stage.hasDistillator, Stage.gaveDistillator);
     // What does not fit is not given, as Lost City saw it on a film (_ZNalEQB70o, 10:37); she has more
-    [Item.honey, Item.ethenea, Item.broline, Item.sample].filter(() => player.inventory.hasSpace()).forEach(item => gives(player, item));
+    for (const item of [Item.honey, Item.ethenea, Item.broline, Item.sample]) {
+        if (player.inventory.hasSpace()) {
+            gives(player, item);
+        }
+    }
     player.sendMessage('Elena gives you three vials and a sample in a tin container.');
     if (!(await waitsThere(player, PAUSE))) {
         return;

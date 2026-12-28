@@ -102,10 +102,22 @@ const answer = (player: Player): DialogueTree => {
         ];
     }
     if (stage < Stage.soilIsSoft) {
-        return [
+        const asks: DialogueTree = [
             player => [Mood.happy, `Hello Alrena.`],
             alrena => [Mood.happy, `Hello darling, how's that tunnel coming along?`],
-            player => [Mood.neutral, `I just need to soften the soil a little more and then we'll start digging.`],
+        ];
+        // RuneScape's transcript has both for the time before the last bucket; Old School's has the shorter once the first is poured
+        if (stage > Stage.softensSoil) {
+            return [...asks, player => [Mood.neutral, `I just need to soften the soil a little more and then we'll start digging.`]];
+        }
+        return [
+            ...asks,
+            player => [Mood.neutral, `We're getting there.`],
+            alrena => [Mood.neutral, `Well I'm sure you're quicker than Edmond.`],
+            player => [Mood.neutral, `I just need to soften the soil and then we'll start digging.`],
+            alrena => [Mood.neutral, `I've almost finished the spare protection mask. Come back later and it should be finished.`],
+            player => [Mood.happy, `Great, thanks Alrena!`],
+            alrena => [Mood.neutral, `I'll hide it in the cupboard when it's ready.`],
         ];
     }
     if (stage === Stage.soilIsSoft) {

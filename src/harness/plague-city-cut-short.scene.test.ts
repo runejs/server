@@ -7,7 +7,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { Fighter } from './util/cut-short';
-import { atFeet, fillPack } from './util/full-pack';
+import { atFeet, fillPack, lyingAbout } from './util/full-pack';
 import { questAt } from './util/quest-at';
 import { told } from './util/told';
 import { Walker } from './util/walker/walker';
@@ -301,7 +301,9 @@ describe('Plague City and Biohazard, cut short', () => {
             fillPack(walker.me, { [bio.Item.distillator]: 1 });
             await put(BY_ELENA);
             await walker.talk('Elena', [], 'Talk-to', 5);
-            expect([bio.stageOf(walker.me), ...held(bio.Item.honey, bio.Item.sample)]).toEqual([bio.Stage.gaveDistillator, 1, 0]);
+            const four = [bio.Item.honey, bio.Item.ethenea, bio.Item.broline, bio.Item.sample];
+            expect([bio.stageOf(walker.me), ...held(...four)]).toEqual([bio.Stage.gaveDistillator, 1, 0, 0, 0]);
+            expect(four.map(item => lyingAbout(walker.me, item))).toEqual([0, 0, 0, 0]);
 
             inBiohazard(bio.Stage.hasTouchPaper);
             const all = [bio.Item.ethenea, bio.Item.honey, bio.Item.broline, bio.Item.sample, bio.Item.paper];
@@ -339,6 +341,31 @@ describe('Plague City and Biohazard, cut short', () => {
             expect(hero.stands()).toMatchObject({ shared: true, held: false });
             expect(hero.player.position.x).toBeGreaterThan(2558);
             expect(bio.stageOf(hero.player)).toBe(bio.Stage.overTheWall);
+        },
+        PLAY,
+    );
+
+    it(
+        'breaks the vials of whoever leaves the world on their way by a spirit tree, who is landed where it goes',
+        async () => {
+            const { player } = hero;
+            questAt(player, 'rs:tree_gnome_village', 'complete');
+            questAt(player, bio.QUEST_ID, bio.Stage.hasTouchPaper);
+            player.inventory.clear();
+            const four = [bio.Item.ethenea, bio.Item.honey, bio.Item.broline, bio.Item.sample];
+            [...four, bio.Item.paper].forEach(key => player.giveItem({ itemId: gameId(key), amount: 1 }));
+            // The young one by the battlefield, which goes to the village alone
+            player.teleport(at(2555, 3259));
+            await time.advance(3);
+            await hero.clicks('Talk-to', ({ type, name }) => type === 'object' && name === 'Spirit tree');
+            await hero.talksUntil(() => player.lock.locked, ['Yes please.']);
+            expect(player.position.y).toBeGreaterThan(3200);
+            await hero.isTakenOut();
+            await hero.comesBack();
+            const { x, y } = hero.player.position;
+            expect([x, y]).toEqual([2542, 3170]);
+            const left = [...four, bio.Item.paper].filter(key => hero.player.inventory.has(gameId(key)));
+            expect(left).toEqual([bio.Item.paper]);
         },
         PLAY,
     );

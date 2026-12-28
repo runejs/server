@@ -81,7 +81,12 @@ describe('Plague City', () => {
             await walker.go(...GARDEN, 1);
             expect(heard(await walker.useOn('rs:bucket_of_water', 'Mud patch', 'object'))).toContain('You see no reason to do that');
             expect(heard(await walker.talk('Edmond'))).toContain('Beneath us are the Ardougne sewers');
-            for (const softer of ['softens slightly', 'softens slightly', 'softens slightly', 'now soft enough to dig into']) {
+            expect(heard(await walker.talk('Alrena'))).toContain("I'll hide it in the cupboard when it's ready.");
+            await walker.go(...GARDEN, 1);
+            expect(heard(await walker.useOn('rs:bucket_of_water', 'Mud patch', 'object'))).toContain('softens slightly');
+            expect(heard(await walker.talk('Alrena'))).toContain('I just need to soften the soil a little more');
+            await walker.go(...GARDEN, 1);
+            for (const softer of ['softens slightly', 'softens slightly', 'now soft enough to dig into']) {
                 expect(heard(await walker.useOn('rs:bucket_of_water', 'Mud patch', 'object'))).toContain(softer);
             }
             expect([stage(), walker.count('rs:bucket')]).toEqual([Stage.soilIsSoft, 4]);

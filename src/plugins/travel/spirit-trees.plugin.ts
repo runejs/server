@@ -44,7 +44,11 @@ const isSilent = ({ player }: ObjectInteractionAction): Promise<boolean> =>
     dialogue([player], [text => "The tree doesn't feel like talking."]);
 
 const travels = async (player: Player, to: Position): Promise<void> => {
-    const lands = evenIfTheyLeave(player, () => player.teleport(to.copy()));
+    const lands = evenIfTheyLeave(player, () => {
+        player.teleport(to.copy());
+        // Lost City's spirit_tree.rs2 breaks the plague sample here too
+        breakFragile(player);
+    });
     await onObstacle(player, async () => {
         player.playAnimation(CLIMB);
         await pDelay(1);
@@ -60,8 +64,6 @@ const touches = async (player: Player, to: Position): Promise<void> => {
     );
     if (isOff) {
         await travels(player, to);
-        // Lost City's spirit_tree.rs2 breaks the plague sample here too
-        breakFragile(player);
     }
 };
 
