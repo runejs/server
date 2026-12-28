@@ -7,6 +7,7 @@ import { QUEST_ID as DRAGON_SLAYER, Stage as DragonStage, Oracle } from '@plugin
 import { QUEST_ID as ERNEST, Stage as ErnestStage } from '@plugins/quests/ernest-the-chicken/stages';
 import { Stage as ArenaStage, QUEST_ID as FIGHT_ARENA } from '@plugins/quests/fight-arena/stages';
 import { Stage as CultStage, QUEST_ID as HAZEEL_CULT } from '@plugins/quests/hazeel-cult/stages';
+import { QUEST_ID as MONKS_FRIEND, Stage as MonkStage } from '@plugins/quests/monks-friend/stages';
 import { QUEST_ID as NATURE_SPIRIT, Stage as SpiritStage } from '@plugins/quests/nature-spirit/stages';
 import { QUEST_ID as PIRATES_TREASURE, Stage as TreasureStage } from '@plugins/quests/pirates-treasure/stages';
 import { BLESSED_WATER, MURKY_WATER, QUEST_ID as PRIEST_IN_PERIL, Stage as PriestStage } from '@plugins/quests/priest-in-peril/stages';
@@ -513,6 +514,97 @@ describe('What is lost on a quest', () => {
                 await stands(PRIEST_IN_PERIL, PriestStage.unlockedCell, [3417, 3489, 2], { items: [MURKY_WATER] });
                 await walker.talk('Drezel');
                 expect(counts(MURKY_WATER, BLESSED_WATER)).toEqual([0, 1]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        "has a second lever and second boots for the temple's gate, which is open for good once the lever has been pulled",
+        async () => {
+            const GATE = { near: { x: 2662, y: 9803 } };
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(IKOV, IkovStage.started, [2654, 9766], { state: { openedSouthGate: false } });
+                await walker.take('rs:boots_of_lightness');
+                await stands(IKOV, IkovStage.started, [2638, 9820]);
+                await walker.take('rs:lever');
+                expect(counts('rs:lever')).toEqual([1]);
+            }
+            await stands(IKOV, IkovStage.started, [2662, 9804]);
+            expect(await hears(walker.use('Gate', 'Open', GATE))).toContain("The door won't open!");
+            await stands(IKOV, IkovStage.started, [2670, 9805], { items: ['rs:lever'] });
+            await walker.useOn('rs:lever', 'Lever bracket', 'object');
+            expect(await hears(walker.use('Lever', 'Pull', { near: { x: 2671, y: 9804 } }))).toContain('some hidden machinery.');
+            await stands(IKOV, IkovStage.started, [2662, 9804]);
+            await walker.go(2662, 9801);
+            expect([walker.at.x, walker.at.y]).toEqual([2662, 9801]);
+        },
+        PLAY,
+    );
+
+    it(
+        'lays the Staff of Armadyl there again for who has lost it before Lucien had it',
+        async () => {
+            const STAFF = 'rs:staff_of_armadyl';
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(IKOV, IkovStage.crossedLava, [2638, 9907]);
+                // Where none of the Guardians sees it taken
+                for (const npc of scene.world
+                    .findNearbyNpcs(walker.me.position, 11)
+                    .filter(({ key }) => key.includes('guardian_of_armadyl'))) {
+                    npc.teleport(new Position(2643, 9890, 0));
+                }
+                await walker.take(STAFF);
+                expect(counts(STAFF)).toEqual([1]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        "lays the child's blanket in the thieves' cave again, and brings the ladder for who has been down before",
+        async () => {
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(MONKS_FRIEND, MonkStage.looksForBlanket, [2561, 3225]);
+                await walker.go(2561, 3223);
+                await walker.climb('Climb-down', { x: 2561, y: 3222 });
+                await walker.go(2570, 9603);
+                await walker.take('rs:child_s_blanket');
+                expect(counts('rs:child_s_blanket')).toEqual([1]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        "has the witch's key under the pot and the magnet in the cupboard again, once the diary has been read as well",
+        async () => {
+            const CUPBOARD = { near: { x: 2898, y: 9873 } };
+            for (const at of [HouseStage.foundMagnet, HouseStage.readDiary]) {
+                await stands(WITCHS_HOUSE, at, [2899, 3473]);
+                expect(await hears(walker.use('Potted plant', 'Look-under'))).toContain('You find a key hidden under the flower pot.');
+                await walker.go(2899, 3473);
+                await walker.use('Door', 'Open', { near: { x: 2900, y: 3473 } });
+                expect(walker.at.x).toBe(2901);
+
+                await stands(WITCHS_HOUSE, at, [2899, 9874]);
+                if (await walker.seen('Cupboard', 'object', { ...CUPBOARD, option: 'Open' })) {
+                    await walker.use('Cupboard', 'Open', CUPBOARD);
+                }
+                expect(await hears(walker.use('Cupboard', 'Search', CUPBOARD))).toContain('You find a magnet in the cupboard.');
+                expect([stage(WITCHS_HOUSE), ...counts('rs:magnet')]).toEqual([at, 1]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        "has the golem's strange implement in the ruins again for who needs him in the eighth place",
+        async () => {
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(STORM, StormStage.denathGone, [2713, 4911]);
+                await walker.take('rs:strange_implement');
+                expect(counts('rs:strange_implement')).toEqual([1]);
             }
         },
         PLAY,
