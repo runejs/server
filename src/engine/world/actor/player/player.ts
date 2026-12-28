@@ -1160,6 +1160,8 @@ export class Player extends Actor {
                 scroll.modelZoom || 0,
             );
         }
+        // Every time: the client keeps where the last scroll's thing was moved to
+        this.outgoingPackets.moveWidgetChild(widgets.questReward, 3, 0, scroll.modelDown ?? 0);
         this.interfaceState.openWidget(widgets.questReward, { slot: 'screen', multi: false });
         const jingle = scroll.jingle ?? jingleEvents.questComplete(random());
         if (jingle) {

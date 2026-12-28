@@ -633,6 +633,24 @@
             [2633, 3692, 0],
             [2633, 3693, 0]
         ],
+        "miscellania": [
+            [2571, 3859, 0],
+            [2572, 3860, 0],
+            [2573, 3860, 0],
+            [2574, 3855, 0],
+            [2574, 3856, 0],
+            [2574, 3859, 0],
+            [2576, 3854, 0],
+            [2577, 3854, 0],
+            [2580, 3851, 0],
+            [2580, 3854, 0],
+            [2581, 3851, 0],
+            [2581, 3854, 0],
+            [2582, 3851, 0],
+            [2582, 3854, 0],
+            [2583, 3852, 0],
+            [2583, 3853, 0]
+        ],
         "rellekka_cage": [
             [2639, 3693, 0],
             [2639, 3694, 0],
@@ -853,6 +871,20 @@
                 "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
             },
             "moves": "rellekka_cage"
+        },
+        {
+            "___source": "Miscellania's by Fisherman Frodi, to whom all that is caught there goes (Lost City 289, frodi_intercept_fish; OSRS recording 91, t19088 to t19873: 'You catch a lobster and give it to Fisherman Frodi.').",
+            "___unverified": "UNVERIFIED (FT-37): the tiles the four move among, OSRS's in four recordings (91, 312, 361, 1437), and the tenth of a point of experience, Lost City's. A film of the islands of 2005-07 would settle them.",
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:1399",
+            "options": { "cage": "cage", "harpoon": "harpoon" },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "goesTo": { "npc": "rs:fisherman_frodi", "words": "and give it to Fisherman Frodi.", "xp": 0.1 },
+            "moves": "miscellania"
         },
         {
             "___source": "Rellekka's sharks and big net fish: Tip.it's fishing guide of October 2006, and the RuneScape wiki from May 2006.",

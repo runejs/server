@@ -1074,10 +1074,11 @@
         },
         {
             "___source": "Rellekka's three fish stalls (2 Nov 2004): the OSRS wiki's Fish stall, level, XP, loot and the owner's 15 minutes; its bare stall, 4276, is recorded (OSRS 1768), and so is the guard's cry.",
-            "___unverified": "UNVERIFIED (MF-36): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree) and the lines (the recorded pattern of other thefts). A recording outside Leagues or a 2006 video would settle them. UNVERIFIED (MF-37): it is open to all while The Fremennik Trials is not on the server, and what it says to an outerlander once it is, is not known.",
+            "___unverified": "UNVERIFIED (MF-36): the ticks it stands bare (the OSRS wiki before May 2024; 2006 guides disagree) and the lines (the recorded pattern of other thefts). A recording outside Leagues or a 2006 video would settle them. UNVERIFIED (MF-37): what it says to an outerlander is OSRS's (the wiki's Transcript:The Fremennik Trials, undated). A film of 2006 of one refused would settle it.",
             "object": "rs:object/4277",
             "empty": "rs:object/4276",
             "quest": "rs:the_fremennik_trials",
+            "refusal": "The fishmonger is staring at you suspiciously. You cannot steal from his stall while he distrusts you.",
             "owner": "rs:fish_monger",
             "guards": ["rs:market_guard"],
             "level": 42,
@@ -1113,10 +1114,11 @@
         },
         {
             "___source": "Rellekka's two fur stalls (2 Nov 2004): the RuneScape wiki's Fur stall, level, XP and loot; the bare stall is the fish stall's.",
-            "___unverified": "UNVERIFIED (MF-36): the ticks it stands bare, the ticks the owner remembers and the lines are those of Ardougne's fur stall. A recording or a 2006 video would settle them. UNVERIFIED (MF-37): it is open to all while The Fremennik Trials is not on the server, and what it says to an outerlander once it is, is not known.",
+            "___unverified": "UNVERIFIED (MF-36): the ticks it stands bare, the ticks the owner remembers and the lines are those of Ardougne's fur stall. A recording or a 2006 video would settle them. UNVERIFIED (MF-37): what it says to an outerlander is OSRS's (the wiki's Transcript:The Fremennik Trials, undated). A film of 2006 of one refused would settle it.",
             "object": "rs:object/4278",
             "empty": "rs:object/4276",
             "quest": "rs:the_fremennik_trials",
+            "refusal": "The fur trader is staring at you suspiciously. You cannot steal from his stall while he distrusts you.",
             "owner": "rs:fur_trader:1316",
             "guards": ["rs:market_guard"],
             "level": 35,
@@ -1135,6 +1137,186 @@
             "stall": "fur stall",
             "what": "some fur",
             "rememberedTicks": 1000
+        },
+        {
+            "___source": "Miscellania's two fish stalls. Lost City 289's stealing.dbrow: level, experience, loot, guards and the owner's 15 minutes; the ticks it stands bare are Rellekka's fish stalls'.",
+            "___unverified": "UNVERIFIED (FT-40): that it stands bare as Rellekka's do and the lines, by the recorded pattern of other thefts. A recording or a film of 2006 of one robbed would settle it.",
+            "object": "rs:object/4705",
+            "empty": "rs:object/4276",
+            "owner": "rs:fishmonger:1393",
+            "guards": ["rs:skraeling:1389", "rs:skraeling:1391"],
+            "level": 42,
+            "xp": 42.0,
+            "respawnTicks": 15,
+            "loot": [
+                {
+                    "item": "rs:raw_salmon",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 14,
+                    "message": "a raw salmon"
+                },
+                {
+                    "item": "rs:raw_tuna",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5,
+                    "message": "a raw tuna"
+                },
+                {
+                    "item": "rs:raw_lobster",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1,
+                    "message": "a raw lobster"
+                }
+            ],
+            "lootTotal": 20,
+            "stall": "fish stall",
+            "what": null,
+            "rememberedTicks": 1500
+        },
+        {
+            "___source": "Miscellania's vegetables. Lost City 289's stealing.dbrow: level, experience, loot, guards and the owner's 15 minutes.",
+            "___unverified": "UNVERIFIED (FT-40): that it stands bare as Rellekka's do and the lines, by the recorded pattern of other thefts. A recording or a film of 2006 of one robbed would settle it.",
+            "object": "rs:object/4706",
+            "empty": "rs:object/4276",
+            "owner": "rs:greengrocer:1394",
+            "guards": ["rs:skraeling:1389", "rs:skraeling:1391"],
+            "level": 2,
+            "xp": 10.0,
+            "respawnTicks": 5,
+            "loot": [
+                {
+                    "item": "rs:potato",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 9,
+                    "message": "a potato"
+                },
+                {
+                    "item": "rs:cabbage",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 6,
+                    "message": "a cabbage"
+                },
+                {
+                    "item": "rs:onion",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 6,
+                    "message": "an onion"
+                },
+                {
+                    "item": "rs:tomato",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 6,
+                    "message": "a tomato"
+                },
+                {
+                    "item": "rs:garlic",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 3,
+                    "message": "some garlic"
+                }
+            ],
+            "lootTotal": 30,
+            "stall": "vegetable stall",
+            "what": "some vegetables",
+            "rememberedTicks": 1500
+        },
+        {
+            "___source": "Etceteria's fish. Lost City 289's stealing.dbrow: level, experience, loot, guards and the owner's 15 minutes; the ticks it stands bare are Rellekka's fish stalls'.",
+            "___unverified": "UNVERIFIED (FT-40): that it stands bare as Rellekka's do and the lines, by the recorded pattern of other thefts. A recording or a film of 2006 of one robbed would settle it.",
+            "object": "rs:object/4707",
+            "empty": "rs:object/4276",
+            "owner": "rs:fishmonger",
+            "guards": ["rs:skraeling", "rs:skraeling:1368"],
+            "level": 42,
+            "xp": 42.0,
+            "respawnTicks": 15,
+            "loot": [
+                {
+                    "item": "rs:raw_salmon",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 14,
+                    "message": "a raw salmon"
+                },
+                {
+                    "item": "rs:raw_tuna",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 5,
+                    "message": "a raw tuna"
+                },
+                {
+                    "item": "rs:raw_lobster",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 1,
+                    "message": "a raw lobster"
+                }
+            ],
+            "lootTotal": 20,
+            "stall": "fish stall",
+            "what": null,
+            "rememberedTicks": 1500
+        },
+        {
+            "___source": "Etceteria's vegetables. Lost City 289's stealing.dbrow: level, experience, loot, guards and the owner's 15 minutes.",
+            "___unverified": "UNVERIFIED (FT-40): that it stands bare as Rellekka's do and the lines, by the recorded pattern of other thefts. A recording or a film of 2006 of one robbed would settle it.",
+            "object": "rs:object/4708",
+            "empty": "rs:object/4276",
+            "owner": "rs:greengrocer",
+            "guards": ["rs:skraeling", "rs:skraeling:1368"],
+            "level": 2,
+            "xp": 10.0,
+            "respawnTicks": 5,
+            "loot": [
+                {
+                    "item": "rs:potato",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 9,
+                    "message": "a potato"
+                },
+                {
+                    "item": "rs:cabbage",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 6,
+                    "message": "a cabbage"
+                },
+                {
+                    "item": "rs:onion",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 6,
+                    "message": "an onion"
+                },
+                {
+                    "item": "rs:tomato",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 6,
+                    "message": "a tomato"
+                },
+                {
+                    "item": "rs:garlic",
+                    "min": 1,
+                    "max": 1,
+                    "weight": 3,
+                    "message": "some garlic"
+                }
+            ],
+            "lootTotal": 30,
+            "stall": "vegetable stall",
+            "what": "some vegetables",
+            "rememberedTicks": 1500
         }
     ],
     "chests": [
@@ -1429,9 +1611,27 @@
     "stallOwnerAlert": {
         "___source": "The words are Lost City 377's (stealing.rs2) and the OSRS wiki's transcripts of the owners; Fortunato has a first line of his own (Transcript:Fortunato, rev 15347422).",
         "lines": ["You're the one who stole something from me!", "Guards guards!"],
-        "ownLines": { "rs:fortunato": ["You're the thief who stole from me!", "Guards guards!"] },
+        "ownLines": {
+            "rs:fishmonger:1393": ["It's them!", "Guards, guards!"],
+            "rs:greengrocer:1394": ["That thief {name} has come back!", "Guards, guards!"],
+            "rs:fishmonger": ["Get away from me!", "Guards guards!"],
+            "rs:greengrocer": ["You've got some nerve coming back here!", "Guards guards!"],
+            "rs:fortunato": ["You're the thief who stole from me!", "Guards guards!"]
+        },
         "range": 5,
-        "guards": ["rs:guard:2", "rs:knight:0", "rs:knight:1", "rs:paladin", "rs:hero", "rs:market_guard:2236", "rs:market_guard"]
+        "guards": [
+            "rs:guard:2",
+            "rs:knight:0",
+            "rs:knight:1",
+            "rs:paladin",
+            "rs:hero",
+            "rs:market_guard:2236",
+            "rs:market_guard",
+            "rs:skraeling",
+            "rs:skraeling:1368",
+            "rs:skraeling:1389",
+            "rs:skraeling:1391"
+        ]
     },
     "workmen": {
         "___source": "The Digsite's workmen, 'Steal-from' (Lost City 377's digsite_workman.rs2; the OSRS wiki's Digsite workman: 25, 10.4 XP, a hit of 1, the loot out of 11). Timing, the two lines of a success, sounds and that he does not swing back: recorded, OSRS cap90. The animal skull (3 in 11) belongs to The Dig Site, which is not built: until then those three are coins, as after the quest.",

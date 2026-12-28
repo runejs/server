@@ -48,6 +48,8 @@ export interface Voyage {
     /** The interface shown at sea, if not the {@link SHIP_JOURNEY}, and the jingle played, if not the ships'. */
     journey?: number;
     jingle?: string;
+    /** The ship's way over a `journey` of its own: the part of the screen that is the ship, and the movement that takes it along. */
+    ship?: { child: number; animation: number };
     /** The side tabs left open at sea, if not the friends and ignore lists alone. */
     leftOpen?: ReadonlySet<number>;
     /** The tile the player arrives on, on the ship's deck or ashore. */
@@ -102,6 +104,9 @@ export const setSail = async (player: Player, voyage: Voyage, boarding: string |
         player.outgoingPackets.updateClientConfig(JOURNEY_VARP, voyage.route);
     }
     player.interfaceState.openWidget(voyage.journey ?? SHIP_JOURNEY, { slot: 'screen' });
+    if (voyage.journey !== undefined && voyage.ship) {
+        player.outgoingPackets.playWidgetAnimation(voyage.journey, voyage.ship.child, voyage.ship.animation);
+    }
     player.music.jingle(voyage.jingle ?? SAILING_JINGLE);
     showTabs(player, false, voyage.leftOpen);
     if (boarding) {

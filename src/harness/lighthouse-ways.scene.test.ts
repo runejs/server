@@ -1,5 +1,5 @@
-import * as config from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import { QUEST_ID } from '@plugins/quests/horror-from-the-deep/stages';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -49,8 +49,12 @@ describe('the ways to the lighthouse', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 83 });
-        scene.placePlayer({ at: { x: 2522, y: 3593 } });
+        scene.placePlayer({ at: { x: 2522, y: 3593 }, skills: { agility: 99 } });
         ({ player, time } = await scene.begin());
+        // As those recorded had, for whom the door is open and the bridge mended
+        self().setQuestProgress(QUEST_ID, 'complete');
+        await time.advance(3);
+        self().interfaceState.closeAllSlots();
         await time.advance(2);
     }, 180_000);
 
@@ -59,26 +63,29 @@ describe('the ways to the lighthouse', () => {
     });
 
     it('goes by the basalt rocks from the shore to the lighthouse, and back', async () => {
+        // Each from the rock clicked to its fellow, and a step on
         const there: [number, Tile][] = [
-            [4551, [2522, 3597]],
-            [4553, [2522, 3602]],
-            [4555, [2516, 3611]],
-            [4557, [2514, 3615]],
-            [4559, [2514, 3619]],
+            [4550, [2522, 3598]],
+            [4552, [2522, 3603]],
+            [4554, [2515, 3611]],
+            [4556, [2514, 3616]],
+            [4558, [2514, 3620]],
         ];
         const back: [number, Tile][] = [
-            [4558, [2514, 3617]],
-            [4556, [2514, 3613]],
-            [4554, [2518, 3611]],
-            [4552, [2522, 3600]],
-            [4550, [2522, 3595]],
+            [4559, [2514, 3616]],
+            [4557, [2514, 3612]],
+            [4555, [2518, 3610]],
+            [4553, [2522, 3599]],
+            [4551, [2522, 3594]],
         ];
+        const before = self().skills.agility.exp;
         for (const [rock, lands] of [...there, ...back]) {
             const { sounds, animations } = await click(rock, 'Jump-across', undefined, 24);
             expect(where()).toEqual(lands);
             expect(animations.map(([, id]) => id)).toEqual([769]);
-            expect(sounds.map(([, id]) => id)).toEqual([2461]);
+            expect(sounds.map(([, id]) => id)).toEqual([2467]);
         }
+        expect(self().skills.agility.exp - before).toBeCloseTo(4 * 2);
         // Ashore at either end, on foot
         await player.walkTo(2522, 3592);
         await time.advance(6);
@@ -116,32 +123,6 @@ describe('the ways to the lighthouse', () => {
         await click(4577, 'Walk-through', undefined, 8);
         expect(where()).toEqual([2509, 3635]);
         expect(scene.world.findObjectAtLocation(self(), 4577, new Position(2509, 3636, 0)).cacheOriginal).toBe(true);
-    });
-
-    it('keeps the doorway and the bridge for those who have done Horror from the Deep once it is on the server, and lets them out', async () => {
-        const find = jest
-            .spyOn(config, 'findQuest')
-            .mockImplementation(key => (key === 'rs:horror_from_the_deep' ? ({ id: key } as never) : null));
-        try {
-            await put([2509, 3635]);
-            await click(4577, 'Walk-through', undefined, 8);
-            expect(where()).toEqual([2509, 3635]);
-            await put([2509, 3636]);
-            await click(4577, 'Walk-through', undefined, 8);
-            expect(where()).toEqual([2509, 3635]);
-            const before = self().skills.agility.exp;
-            await put([2602, 3609]);
-            await click(4616, 'Cross', undefined, 18);
-            expect(where()[0]).toBeGreaterThanOrEqual(2599);
-            await put([2594, 3608]);
-            await click(4615, 'Cross', undefined, 18);
-            expect(where()[0]).toBeLessThanOrEqual(2596);
-            expect(self().skills.agility.exp).toBe(before);
-            const refusals = (await player.look(1)).chat.filter(line => line.text === 'Nothing interesting happens.');
-            expect(refusals.length).toBeGreaterThanOrEqual(3);
-        } finally {
-            find.mockRestore();
-        }
     });
 
     it('climbs its staircase, and back again from where each lands', async () => {

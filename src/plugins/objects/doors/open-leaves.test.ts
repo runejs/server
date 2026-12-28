@@ -123,6 +123,10 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [4964, 1523],
     ],
     'quests/hazeel-cult/mansion.ts': [[2854, 2855]],
+    'quests/horror-from-the-deep/strange-wall.ts': [
+        [4545, 4549],
+        [4546, 4548],
+    ],
     'quests/lost-city/way-to-zanaris.ts': [[2406, 10363]],
     'quests/pirates-treasure/food-store.ts': [[2069, 2070]],
     'quests/priest-in-peril/drezels-cell.ts': [[3463, 3464]],
@@ -161,6 +165,11 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [102, 1538],
     ],
     'quests/temple-of-ikov/warrior.ts': [[93, 1532]],
+    'quests/the-fremennik-trials/stage.ts': [[4148, 4249]],
+    'quests/the-fremennik-trials/peers-house.ts': [
+        [4165, 4249],
+        [4166, 4249],
+    ],
     'quests/tree-gnome-village/stronghold.ts': [[2184, 1532]],
     'quests/tribal-totem/mansion.ts': [[2705, 1532]],
     'quests/waterfall/falls.ts': [[2002, 2003]],

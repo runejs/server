@@ -22,7 +22,13 @@ const modifier = async (
     defender: Actor,
     throughDefence?: boolean,
     spell?: string,
-): Promise<{ apply: (value: number) => number; throughDefence?: boolean; stopped?: boolean; shows?: Graphic }> => {
+): Promise<{
+    apply: (value: number) => number;
+    throughDefence?: boolean;
+    stopped?: boolean;
+    shows?: Graphic;
+    isFullHit?: boolean;
+}> => {
     const action: CombatModifierAction = {
         stage,
         combatType,
@@ -42,6 +48,7 @@ const modifier = async (
         throughDefence: action.throughDefence,
         stopped: action.stopped,
         shows: action.shows,
+        isFullHit: action.isFullHit,
     };
 };
 
@@ -214,7 +221,8 @@ export const resolveSwing = async (
     options: SwingOptions = {},
 ): Promise<PendingHit> => {
     const { through, stopped, rollsHigher } = await contest(attacker, defender, swing, combatType, options.spell);
-    const max = (await modifier('maxHit', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(swing.maxHit);
+    const most = await modifier('maxHit', combatType, swing.attackType, attacker, defender, through, options.spell);
+    const max = most.apply(swing.maxHit);
 
     let damage = 0;
     const beats = options.guaranteed || through || rollsHigher();
@@ -224,7 +232,7 @@ export const resolveSwing = async (
     const accurate = beats && (!stopped || options.guaranteed === true || through);
     if (accurate) {
         damage = (await modifier('damage', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(
-            randomBetween(Math.min(swing.minHit ?? 0, max), max),
+            most.isFullHit ? max : randomBetween(Math.min(swing.minHit ?? 0, max), max),
         );
     }
 
