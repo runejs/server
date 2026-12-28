@@ -1,14 +1,14 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
-import { Seq, directionOf, hasAgility, hurt, scramble, squeezeCrevice, squeezePipe, towards } from './shortcut-moves';
+import { keepsFooting, onObstacle, walkOverTo } from './obstacles';
+import { hasAgility, hurt, scramble, squeezeCrevice, squeezePastWall, squeezePipe, towards } from './shortcut-moves';
 
 /**
  * UNRECORDED: the agility shortcuts of 2005 and 2006 nobody was recorded using. Where the 2006 map has them, on the 435
  * cache's ids, they run from end to end as OSRS's transports have them (the Shortest Path data, by Jagex's names), at
  * the OSRS wiki's levels, XP and slip rates (Mod Ash's, research NS-49..58), each with the move of the recorded
- * shortcut most like it. A slip is shown by its hurt alone: no source gives its message or animation. None asks for a
+ * shortcut most like it; but Zanaris' jutting walls, which are recorded whole. A slip is shown by its hurt alone: no source gives its message or animation. None asks for a
  * quest: Jagex's Knowledge Base of 22 Oct 2006 (article 1919), which names Fishing Contest for the Catherby cliffs, says None
  * for the way down from Trollheim and for the Arandar pass, though OSRS has a lock on both today.
  */
@@ -27,7 +27,7 @@ interface Crossing {
     levelBack?: number;
     xp: number;
     move: Move;
-    /** The slip's rate (stat_random's low and high), its hurt (none: the slip still gets past), and its XP. */
+    /** The slip's rate (stat_random's low and high), its hurt (none: the move has its own), and its XP. */
     slip?: { low: number; high: number; hurt: [number, number] | null; xp: number };
     oneWay?: boolean;
 }
@@ -35,7 +35,7 @@ interface Crossing {
 const TROLLHEIM_SLIP = { low: 170, high: 253, xp: 0 };
 
 // UNVERIFIED (CW-1): how every shortcut below moves the player, with its sounds and timing, is a recorded shortcut's most
-// like it (Zanaris' walls: 2009scape's animation, our timing). The levels are Jagex's of October 2006. A recording of any of
+// like it, but Zanaris' walls (squeezePastWall). The levels are Jagex's of October 2006. A recording of any of
 // them in use would settle it.
 const SHORTCUTS: Record<string, Crossing[]> = {
     // Trollheim's cliffside scrambles (troll_mountain_climbrock_2/3/4, trollheim_wildy_climb_rocks)
@@ -295,7 +295,7 @@ SHORTCUTS['rs:object/9297'] = ARANDAR;
 const tile = ([x, y]: [number, number]): Position => new Position(x, y, 0);
 
 /** How the player gets from end to end. */
-const travel = async (player: Player, crossing: Crossing, from: Position, to: Position): Promise<void> => {
+const travel = async (player: Player, crossing: Crossing, from: Position, to: Position, isSure: boolean): Promise<void> => {
     const [dx, dy] = towards(from, to);
     const tiles = Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y));
     const move = crossing.move;
@@ -307,9 +307,7 @@ const travel = async (player: Player, crossing: Crossing, from: Position, to: Po
         case 'pipe':
             return squeezePipe(player, dx, dy, dy < 0 || dx < 0 ? [...move.squeezes].reverse() : move.squeezes);
         case 'jutting-wall':
-            player.playAnimation(Seq.JUTTING_WALL);
-            player.exactMove(to, 90, directionOf(dx, dy));
-            return pDelay(2);
+            return squeezePastWall(player, to, isSure);
     }
 };
 
@@ -334,8 +332,9 @@ const cross = ({ player, position }: ObjectInteractionAction, crossings: Crossin
         if (!player.position.equals(from)) {
             await walkOverTo(player, from);
         }
-        await travel(player, crossing, from, to);
-        if (crossing.slip && !keepsFooting(player, crossing.slip.low, crossing.slip.high)) {
+        const isSure = !crossing.slip || keepsFooting(player, crossing.slip.low, crossing.slip.high);
+        await travel(player, crossing, from, to, isSure);
+        if (crossing.slip && !isSure) {
             if (crossing.slip.hurt) {
                 hurt(player, crossing.slip.hurt);
             }

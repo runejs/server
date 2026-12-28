@@ -1,3 +1,4 @@
+import * as obstacles from '@plugins/skills/agility/obstacles';
 import { Scene } from './scene';
 import { shortcutUser } from './util/use-shortcut';
 
@@ -67,8 +68,17 @@ describe('the unrecorded 2005 and 2006 agility shortcuts', () => {
         expect([12.5, 0]).toContain(paid(await user.shortcut([2877, 9813], 9294, [2879, 9813], 'Jump-over', [2881, 9813])));
     });
 
-    it('squeezes past the jutting wall south of Zanaris', async () => {
-        expect([9.9, 6]).toContain(paid(await user.shortcut([2400, 4402], 12127, [2400, 4403], 'Squeeze-past', [2400, 4404])));
+    it.each([
+        ['north', [2400, 4402], [2400, 4404], 3277],
+        ['south', [2400, 4404], [2400, 4402], 3276],
+    ] as const)('squeezes past the jutting wall south of Zanaris, going %s, as recorded', async (_way, from, to, passes) => {
+        const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(true);
+        try {
+            expect(paid(await user.shortcut([...from], 12127, [2400, 4403], 'Squeeze-past', [...to]))).toBe(9.9);
+        } finally {
+            footing.mockRestore();
+        }
+        expect(user.seen).toMatchObject({ animations: [passes], sounds: [2489, 2490], messages: ['You try to squeeze past.'] });
     });
 
     it('scrambles over the Arandar pass, no quest asked', async () => {

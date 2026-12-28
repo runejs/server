@@ -113,6 +113,32 @@ describe('falling off agility shortcuts', () => {
     });
 
     it.each([
+        ['north', [2400, 4402], [2400, 4404], 3279, 2592],
+        ['south', [2400, 4404], [2400, 4402], 3278, 2593],
+    ] as [string, Tile, Tile, number, number][])(
+        "is caught in Zanaris' jutting wall going %s, and comes through hurt twice",
+        async (_, from, out, isCaught, struggles) => {
+            const caught = await unlucky(from, 12127, [2400, 4403], 'Squeeze-past');
+            const line = caught.messages.find(([, text]) => text === 'You try to squeeze past.')![0];
+            // Tick by tick as recorded (cap359 t5599 to t5605)
+            expect(caught.animations.filter(([, id]) => [isCaught, struggles, 1115].includes(Number(id)))).toEqual([
+                [line, isCaught],
+                [line + 2, struggles],
+                [line + 3, struggles],
+                [line + 4, struggles],
+                [line + 5, 1115],
+            ]);
+            expect(caught.sounds).toContainEqual([line, 2489]);
+            expect(caught.hits).toEqual([
+                [line + 6, 5],
+                [line + 6, 5],
+            ]);
+            expect(caught).toMatchObject({ at: out, lost: 10 });
+            expect(caught.xp).toBeCloseTo(6);
+        },
+    );
+
+    it.each([
         ['north', [2649, 9562], 5110, [2649, 9561], [2648, 9562]],
         ['south', [2647, 9557], 5111, [2647, 9558], [2648, 9557]],
     ] as [string, Tile, number, Tile, Tile][])(
