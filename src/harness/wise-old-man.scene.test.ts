@@ -2,7 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { meetsHim } from '@plugins/npcs/draynor/wise-old-man/acquaintance';
-import { type Favour, favourOf } from '@plugins/npcs/draynor/wise-old-man/favours';
+import { type Favour, type Receiver, favourOf } from '@plugins/npcs/draynor/wise-old-man/favours';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -16,6 +16,8 @@ describe('the Wise Old Man', () => {
     const HIM = 'Wise Old Man';
     const BESIDE_HIM = { x: 3089, y: 3254 };
     const UPSTAIRS = { x: 3089, y: 3253, level: 1 };
+    /** On the grass before his house. */
+    const OUTSIDE = { x: 3083, y: 3247 };
     const SCROLL = 220;
     const DEATH = 2169;
     const STIRS = 2168;
@@ -167,6 +169,50 @@ describe('the Wise Old Man', () => {
         expect([held('rs:old_man_s_message'), favourOf(i.self())]).toEqual([0, undefined]);
         expect(worth()).not.toBe(before);
     }, 300_000);
+
+    it.each([
+        ['aereck', 'rs:father_aereck', 'Father Aereck', 'Oh, did he?', []],
+        [
+            'lawrence',
+            'rs:father_lawrence',
+            'Father Lawrence',
+            "Oh dear, he doesn't look like he's going to be able to read the message!",
+            [],
+        ],
+        ['priest', 'rs:high_priest', 'High Priest', 'May it be spiritually uplifting!', []],
+        ['oracle', 'rs:oracle', 'Oracle', 'few do their own wisdom to me send!', []],
+        [
+            'reldo',
+            'rs:reldo',
+            'Reldo',
+            'I am always delighted to hear from him.',
+            ['The Wise Old Man of Draynor Village sent you this message.'],
+        ],
+        ['thurgo', 'rs:thurgo', 'Thurgo', "I wouldn't mind if he'd send me a pie instead!", []],
+    ] as [Receiver, string, string, string, string[]][])(
+        'has his letter to %s paid for, once, and no room for the pay wait',
+        async (to, key, name, words, answers) => {
+            await goes(OUTSIDE);
+            const receiver = await scene.world.spawnNpc(key, new Position(OUTSIDE.x + 1, OUTSIDE.y, 0), 'WEST', 0, null, {
+                respawn: false,
+            });
+            await time.advance(2);
+            asked({ kind: 'letter', to });
+            gives('rs:old_man_s_message');
+            gives('rs:bucket', 27);
+            expect(await i.talkTo(name, answers)).toMatch(/space for (it|your reward)\. Come back/);
+            expect([held('rs:old_man_s_message'), favourOf(i.self())]).toEqual([1, { kind: 'letter', to }]);
+            i.self().inventory.clear();
+            gives('rs:old_man_s_message');
+            const before = worth();
+            expect(await i.talkTo(name, answers)).toContain(words);
+            expect([held('rs:old_man_s_message'), favourOf(i.self())]).toEqual([0, undefined]);
+            expect(worth()).not.toBe(before);
+            receiver.kill(false);
+            await time.advance(2);
+        },
+        240_000,
+    );
 
     it('has the letter of an errand that is over turn to ashes', async () => {
         gives('rs:old_man_s_message');
