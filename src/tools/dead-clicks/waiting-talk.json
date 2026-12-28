@@ -26,7 +26,6 @@
         "rs:gruh talk-to",
         "rs:scarg talk-to"
     ],
-    "Biohazard, which is not built": ["rs:guidor talk-to"],
     "Cabin Fever, which is not built": [
         "rs:bill_teach:3157 talk-to",
         "rs:bill_teach:3158 talk-to",
@@ -331,8 +330,6 @@
         "rs:kelyn talk-to",
         "rs:mawrth talk-to",
         "rs:mourner:3216 talk-to",
-        "rs:mourner:370 talk-to",
-        "rs:mourner:372 talk-to",
         "rs:oronwen talk-to",
         "rs:unnamed_2370 talk-to",
         "rs:unnamed_2788 talk-to",
@@ -343,17 +340,6 @@
         "rs:cheerleader talk-to",
         "rs:guard:3241 talk-to",
         "rs:jailer talk-to"
-    ],
-    "Plague City, which is not built": [
-        "rs:bravek talk-to",
-        "rs:edmond talk-to",
-        "rs:martha_rehnison talk-to",
-        "rs:milli_rehnison talk-to",
-        "rs:ted_rehnison talk-to",
-        "rs:unnamed_3213 talk-to",
-        "rs:unnamed_3214 talk-to",
-        "rs:unnamed_335 talk-to",
-        "rs:unnamed_715 talk-to"
     ],
     "Rag and Bone Man, which is not built": ["rs:odd_old_man talk-to"],
     "Ratcatchers, which is not built": [

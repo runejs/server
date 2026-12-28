@@ -116,12 +116,6 @@ const searchRobe: itemInteractionActionHandler = ({ player }) => {
     player.sendMessage('You find nothing.');
 };
 
-/** quest_biohazard.rs2, anywhere but by the watchtower of West Ardougne. */
-const openCage: itemInteractionActionHandler = ({ player }) => {
-    player.sendMessage('You open the cage');
-    player.sendMessage("The pigeons don't want to leave");
-};
-
 const inInventory = { type: 'item_interaction', widgets: widgets.inventory } as const;
 
 const plugin: ContentPlugin = {
@@ -135,7 +129,6 @@ const plugin: ContentPlugin = {
         { ...inInventory, itemIds: 'rs:blamish_oil', options: 'drink', handler: refuseOil },
         { ...inInventory, itemIds: 'rs:panning_tray', options: 'search', handler: searchTray },
         { ...inInventory, itemIds: 'rs:shaman_robe', options: 'search', handler: searchRobe },
-        { ...inInventory, itemIds: 'rs:pigeon_cage', options: 'open', handler: openCage },
     ],
 };
 

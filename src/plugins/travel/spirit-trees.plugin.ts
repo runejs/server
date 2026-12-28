@@ -3,6 +3,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { breakFragile } from '@plugins/items/teleports/crossing';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { isDone } from '@plugins/quests/the-grand-tree/stages';
@@ -43,7 +44,11 @@ const isSilent = ({ player }: ObjectInteractionAction): Promise<boolean> =>
     dialogue([player], [text => "The tree doesn't feel like talking."]);
 
 const travels = async (player: Player, to: Position): Promise<void> => {
-    const lands = evenIfTheyLeave(player, () => player.teleport(to.copy()));
+    const lands = evenIfTheyLeave(player, () => {
+        player.teleport(to.copy());
+        // Lost City's spirit_tree.rs2 breaks the plague sample here too
+        breakFragile(player);
+    });
     await onObstacle(player, async () => {
         player.playAnimation(CLIMB);
         await pDelay(1);
