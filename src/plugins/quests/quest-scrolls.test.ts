@@ -10,6 +10,15 @@ import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/a
  * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
  */
 const SCROLLS: { [questId: string]: string[] } = {
+    // Not among those screenshots: the RuneScape wiki's of 18 November 2007 and Old School's of 15 March 2013, the same; the lines run on so
+    'rs:big_chompy_bird_hunting': [
+        'You have completed the Chompy Bird Quest!',
+        '2 Quest Points, 262 Fletching',
+        'XP, 1470 Cooking XP, 735',
+        'Ranged XP',
+        'Ogre Bow',
+        'Ability to make Ogre Arrows',
+    ],
     // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
     'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 coins'],
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
@@ -229,6 +238,7 @@ const SCROLLS: { [questId: string]: string[] } = {
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:big_chompy_bird_hunting': 260,
     'rs:biohazard': 260,
     'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
@@ -306,6 +316,8 @@ const PICTURES_LOWER: { [questId: string]: number } = {
  */
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
+        // UNVERIFIED (MT-90): nobody has heard it
+        'rs:big_chompy_bird_hunting',
         // UNVERIFIED (CB-121): nobody has heard it
         'rs:biohazard',
         'rs:black_knights_fortress',

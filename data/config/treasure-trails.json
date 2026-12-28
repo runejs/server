@@ -2020,8 +2020,7 @@
                     "mood": "happy",
                     "line": "Human done good!",
                     "box": "Fycie has given you another clue scroll!"
-                },
-                "waitsFor": "rs:big_chompy_bird_hunting"
+                }
             },
             {
                 "scroll": 7274,
