@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { ELEMENTS, Item, OFFERINGS, ORBS, QUEST_ID, Stage, isDone, isOnDoll, stageOf } from '@plugins/quests/underground-pass/stages';
+import { IBAN } from '@plugins/quests/underground-pass/temple';
 import { WHISPERS } from '@plugins/quests/underground-pass/voices';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -42,7 +43,10 @@ describe('Underground Pass, the great cavern', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 163, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
-        scene.placePlayer({ at: { x: 2173, y: 4725, level: 1 }, skills: { hitpoints: 99, defence: 99, attack: 99, strength: 99 } });
+        scene.placePlayer({
+            at: { x: 2173, y: 4725, level: 1 },
+            skills: { hitpoints: 99, defence: 99, attack: 99, strength: 99, magic: 50 },
+        });
         const begun = await scene.begin();
         ({ time } = begun);
         walker = new Walker(scene, begun.player, time);
@@ -246,8 +250,21 @@ describe('Underground Pass, the great cavern', () => {
             await wears(Item.robeSkirt);
             hale();
             const sensed = await since(() => walker.use('Door', 'Open', at(2143, 4648)));
-            expect(sensed).toEqual(expect.arrayContaining(['Iban seems to sense danger.', 'Iban: Join the damned, mortal!']));
+            expect(sensed).toEqual(
+                expect.arrayContaining([
+                    'Iban seems to sense danger.',
+                    "Iban: Who dares bring the witch's magic into my temple?",
+                    'Iban: Join the damned, mortal!',
+                ]),
+            );
             expect(stage()).toBe(Stage.facedIban);
+            const cries: string[] = [];
+            const iban = scene.world.npcList.find(npc => npc?.key === IBAN)!;
+            const says = iban.say.bind(iban);
+            jest.spyOn(iban, 'say').mockImplementation(line => {
+                cries.push(...(walker.count(Item.doll) ? [] : [line]));
+                says(line);
+            });
             const end = await since(async () => {
                 for (let tries = 0; tries < 30 && walker.count(Item.doll) > 0; tries++) {
                     hale();
@@ -270,6 +287,13 @@ describe('Underground Pass, the great cavern', () => {
             expect(await since(() => walker.item(Item.staff, 'Check').then(() => time.advance(2)))).toEqual([
                 'You have 120 charges left on the staff.',
             ]);
+            // Once the doll is thrown he threatens nobody
+            expect(cries).toEqual([
+                "What's happening? It's dark here...so dark!",
+                "I'm falling into the dark, what have you done?",
+                'Noooooooo!',
+            ]);
+            expect(await since(() => wears(Item.staff, 'Wield'))).toEqual(['You equip the staff of Iban.']);
         },
         PLAY,
     );
