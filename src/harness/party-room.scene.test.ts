@@ -235,7 +235,8 @@ describe('the Party Room', () => {
         const rubbish = gameId('rs:bronze_dagger');
         chest.takesIn([{ itemId: rubbish, amount: 1 }]);
         const [pete] = scene.world.findNpcsByKey(PETE);
-        await q.goTo({ x: 2733, y: 3472 });
+        // By the wall, out of his way: a walk ends at whoever stands in it
+        await q.goTo({ x: 2729, y: 3467 });
         const said: { tick: number; text: string; stood: string }[] = [];
         const places: string[] = [];
         for (let tick = 0; tick < 1_100 && said.length < 2; tick++) {
