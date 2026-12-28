@@ -533,11 +533,17 @@ describe('What is lost on a quest', () => {
             await stands(IKOV, IkovStage.started, [2662, 9804]);
             expect(await hears(walker.use('Gate', 'Open', GATE))).toContain("The door won't open!");
             await stands(IKOV, IkovStage.started, [2670, 9805], { items: ['rs:lever'] });
-            await walker.useOn('rs:lever', 'Lever bracket', 'object');
+            // The giant bats' blows shut the box before the lever has left the pack: it is kept, and used again
+            self().settings.autoRetaliateEnabled = false;
+            for (let tries = 0; tries < 10 && walker.count('rs:lever'); tries++) {
+                await walker.useOn('rs:lever', 'Lever bracket', 'object');
+            }
+            expect(counts('rs:lever')).toEqual([0]);
             expect(await hears(walker.use('Lever', 'Pull', { near: { x: 2671, y: 9804 } }))).toContain('some hidden machinery.');
             await stands(IKOV, IkovStage.started, [2662, 9804]);
             await walker.go(2662, 9801);
             expect([walker.at.x, walker.at.y]).toEqual([2662, 9801]);
+            self().settings.autoRetaliateEnabled = true;
         },
         PLAY,
     );
