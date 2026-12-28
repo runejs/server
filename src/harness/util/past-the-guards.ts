@@ -25,24 +25,62 @@ const aheadBy = (scene: Scene): number => {
 
 const sightsAt = (clock: number): Set<string> => new Set(ROUND_GUARDS.flatMap(guard => seenFrom(guard, clock).map(keyOf)));
 
-/** The next step of the shortest way at a walk that no guard sees any of: from a tile, as they have their turn there at that clock; the same tile where it is to wait. */
-const nextStep = ({ pathfinding }: Player, from: Position, to: Tile, clock: number): Position | undefined => {
-    let front = new Map<string, { at: Position; first: Position | null }>([[keyOf(from), { at: from, first: null }]]);
+/** One moment of a way: where they stand, and the tiles before it as far back as the client still is. */
+interface Moment {
+    at: Position;
+    /** The oldest is where the client believes them. */
+    before: Position[];
+    first: Position | null;
+}
+/** How long nobody may look at the tile they come to: time enough to click on what is there and be answered. */
+const LEFT_ALONE = 6;
+
+/**
+ * Whether one click brings them from `at` onto this tile in a tick. The client plans the way from the tile it believes them on, so that a click on that
+ * tile moves nobody, and one round a corner may go round the other corner first: the tile is beside it, or straight on.
+ */
+const isOneClickAway = ({ pathfinding }: Player, { at, before }: Omit<Moment, 'first'>, step: Position): boolean => {
+    const legs = [...before, at, step];
+    const [believed] = legs;
+    if (keyOf(step) === keyOf(believed) || !pathfinding.canMoveTo(at, step)) {
+        return false;
+    }
+    const isBeside = Math.max(Math.abs(step.x - believed.x), Math.abs(step.y - believed.y)) <= 1;
+    return isBeside
+        ? pathfinding.canMoveTo(believed, step)
+        : legs.slice(1).every((leg, n) => leg.x - legs[n].x === step.x - at.x && leg.y - legs[n].y === step.y - at.y);
+};
+
+/**
+ * The next step of the shortest way that no guard sees any of: from a tile, as they have their turn there at that clock; the same tile where it is to
+ * wait.
+ */
+const nextStep = (player: Player, { at: from, before }: Omit<Moment, 'first'>, to: Tile, clock: number): Position | undefined => {
+    const stateOf = (moment: Omit<Moment, 'first'>): string => [...moment.before, moment.at].map(keyOf).join(' ');
+    const isLeftAlone = (since: number): boolean =>
+        Array.from({ length: LEFT_ALONE }, (_, tick) => sightsAt(since + tick)).every(seen => !seen.has(keyOf(to)));
+    let front = new Map<string, Moment>([[stateOf({ at: from, before }), { at: from, before, first: null }]]);
     for (let tick = 0; tick < LONGEST; tick++) {
         // They have their turn before the player, who stands yet where the last tick left them
         const seen = sightsAt(clock + tick);
         const next: typeof front = new Map();
-        for (const [key, { at, first }] of front) {
-            if (seen.has(key)) {
+        for (const { at, before, first } of front.values()) {
+            if (seen.has(keyOf(at))) {
                 continue;
             }
-            if (key === keyOf(to)) {
+            if (keyOf(at) === keyOf(to) && isLeftAlone(clock + tick)) {
                 return first ?? at;
             }
             for (const { dx, dy } of WAYS) {
                 const step = new Position(at.x + dx, at.y + dy, at.level);
-                if (!next.has(keyOf(step)) && ((dx === 0 && dy === 0) || pathfinding.canMoveTo(at, step))) {
-                    next.set(keyOf(step), { at: step, first: first ?? step });
+                const isWait = dx === 0 && dy === 0;
+                if (!isWait && !isOneClickAway(player, { at, before }, step)) {
+                    continue;
+                }
+                const moment = { at: step, before: [...before, at].slice(1), first: first ?? step };
+                const state = stateOf(moment);
+                if (!next.has(state)) {
+                    next.set(state, moment);
                 }
             }
         }
@@ -94,11 +132,13 @@ export const walksPastTheGuards = async (
     const trail: string[] = [];
     for (let ticks = 0; ticks < 2 * LONGEST; ticks++) {
         const { position } = player();
-        if (keyOf(position) === keyOf(to)) {
+        // Nothing clicked may still be on its way, or they would step off it again
+        if (keyOf(position) === keyOf(to) && clicked.every(each => keyOf(each) === keyOf(to))) {
             return ticks;
         }
-        const from = clicked[clicked.length - 1] ?? position.copy();
-        const step = nextStep(player(), from, to, scene.world.currentTick + ahead + late);
+        const stood = [position.copy(), ...clicked];
+        const from = stood[stood.length - 1];
+        const step = nextStep(player(), { at: from, before: stood.slice(0, -1) }, to, scene.world.currentTick + ahead + late);
         trail.push(`${scene.world.currentTick + ahead}: at ${keyOf(position)}, to ${step ? keyOf(step) : 'nowhere'}`);
         if (!step) {
             throw new Error(`No way unseen, a click taking ${late + 1} ticks: ${trail.slice(-12).join('; ')}`);
