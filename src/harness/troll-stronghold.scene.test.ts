@@ -1,6 +1,7 @@
 import * as config from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
@@ -301,6 +302,14 @@ describe('its trolls', () => {
     let time: Lockstep;
     let foot: ReturnType<typeof onFoot>;
     const self = () => scene.world.findPlayer(scene.username)!;
+    /** Not on its own tile: whoever stands under a troll is out of its reach until one of them moves. */
+    const tileBeside = ({ position, size, instance }: Npc): Position => {
+        const ring = Array.from({ length: (size + 2) ** 2 }, (_, nth) => [(nth % (size + 2)) - 1, Math.floor(nth / (size + 2)) - 1])
+            // Straight across from it, never at a corner
+            .filter(([dx, dy]) => [dx, dy].filter(way => way === -1 || way === size).length === 1)
+            .map(([dx, dy]) => new Position(position.x + dx, position.y + dy, position.level));
+        return ring.find(tile => canStandAt(instance, tile))!;
+    };
     /** Lets time pass until a troll moves so, and gives that troll. The player eats well meanwhile. */
     const whoever = async (animation: number, atMost: number, wanted?: Npc): Promise<Npc | undefined> => {
         for (let tick = 0; tick < atMost; tick++) {
@@ -342,7 +351,7 @@ describe('its trolls', () => {
                     npc.position.level === level &&
                     npc.position.withinInteractionDistance(new Position(x, y, level), 12),
             )!;
-            self().teleport(near.position.copy());
+            self().teleport(tileBeside(near));
             // Nobody has touched it yet
             const troll = (await whoever(STRIKES, 40))!;
             expect(troll.key).toMatch(/^rs:(mountain_troll|troll_general)/);
