@@ -19,6 +19,8 @@ export const ROPED_FISSURE = 2219;
 const STAYS_OPEN = standsFor(50);
 
 const Seq = { dig: 830, digLong: 831, stumblesBack: 846, reachesDown: 827 } as const;
+/** With each dig, and later into the long one: recorded so 2,236 times of 2,236 and three of three, those with this quest's own "You start digging...". */
+const DIG = { sound: 'rs:sound/digspade', intoLong: 25 } as const;
 /** What burns, and goes out as it falls. RuneScape's today takes a bullseye lantern too. */
 export const LIGHTS = ['rs:lit_candle', 'rs:lit_candle:34', 'rs:lit_black_candle', 'rs:lit_torch', 'rs:torch'] as const;
 const CALLED: Record<string, string> = { 'rs:lit_black_candle': 'lit black candle', 'rs:lit_torch': 'lit torch', 'rs:torch': 'lit torch' };
@@ -169,6 +171,7 @@ export const digsMound = async (action: Clicked): Promise<void> => {
         await onObstacle(player, async () => {
             shows(action, stage >= Stage.ropedMound ? ROPED_FISSURE : FISSURE);
             player.playAnimation(Seq.dig);
+            player.playSound(DIG.sound);
             await pDelay(1);
             player.playAnimation(Seq.stumblesBack);
             await pDelay(1);
@@ -182,6 +185,7 @@ export const digsMound = async (action: Clicked): Promise<void> => {
     await onObstacle(player, async () => {
         player.sendMessage('You start digging...');
         player.playAnimation(Seq.digLong);
+        player.playSound(DIG.sound, 1, DIG.intoLong);
         for (const line of DIGS) {
             await pDelay(1);
             player.sendMessage(line);

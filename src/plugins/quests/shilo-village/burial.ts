@@ -13,11 +13,13 @@ import { Item, carries, gives, says } from './stages';
 const SACRED_GROUND: Area = { x: 2794, y: 3087, w: 5, h: 4, level: 0 };
 const SPIRIT = 'rs:spirit_of_zadimus';
 const Seq = { digs: 830, laysDown: 827 } as const;
+const DIG_SOUND = 'rs:sound/digspade';
 
 const riseAsTheyBury = async (player: Player): Promise<void> => {
     const at = freeTileAround(player, player.position, 1, 1) ?? player.position.copy();
     player.face(at, false, false, false);
     player.playAnimation(Seq.digs);
+    player.playSound(DIG_SOUND);
     player.sendMessage('You dig a hole for the remains.');
     if (!(await waitsThere(player, 1))) {
         return;

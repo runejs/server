@@ -1,3 +1,4 @@
+import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
@@ -5,6 +6,7 @@ import { Item, QUEST_ID, Stage, isDone, notesOf, stageOf } from '@plugins/quests
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { questAt } from './util/quest-at';
+import { SentToPlayer } from './util/sent';
 import { told } from './util/told';
 import { Walker } from './util/walker/walker';
 
@@ -18,6 +20,7 @@ describe('Shilo Village, the two tombs', () => {
     let time: Lockstep;
     let walker: Walker;
     let lines: string[];
+    let sent: SentToPlayer;
 
     const put = async (x: number, y: number, level = 0): Promise<void> => {
         walker.me.interfaceState.closeAllSlots();
@@ -49,6 +52,7 @@ describe('Shilo Village, the two tombs', () => {
         questAt(walker.me, 'rs:jungle_potion', 'complete');
         questAt(walker.me, QUEST_ID, Stage.leftAhZaRhoon, { readTattered: true, readCrumpled: true, usedTable: true });
         lines = told(walker.me);
+        sent = new SentToPlayer(walker.me, scene.world);
         // Whoever is struck while they read has the scroll shut: the undead are in shilo-village-cut-short
         scene.world.npcList.forEach(npc => npc?.key.startsWith('rs:undead_one') && npc.despawn());
         walker.me.skills.setLevel('agility', 500);
@@ -125,6 +129,7 @@ describe('Shilo Village, the two tombs', () => {
             await walker.go(2929, 9518, 1);
             await walker.use('Ancient metal gate', 'Open', { near: { x: 2929, y: 9516 } });
             expect([stage(), lines.at(-1)]).toEqual([Stage.enteredWithBeads, 'The Beads of the Dead start to glow...']);
+            expect(sent.sounds.filter(({ id }) => id === soundId('rs:sound/iron_door_open'))).toHaveLength(1);
             expect(stands()).toEqual([2929, 9515, 0]);
             await walker.use('Rocks', 'Climb', { near: { x: 2929, y: 9514 }, quiet: 8 });
             expect(lines.at(-1)).toBe('You manage to carefully clamber down.');

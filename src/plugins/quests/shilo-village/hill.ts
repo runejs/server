@@ -164,14 +164,20 @@ export const searchesExit: objectInteractionActionHandler = async ({ player }) =
     void queenComes(player);
     await says(player, `You can see a small recepticle, not unlike the one on the opposite side of the door!`);
 };
+const UNLOCKS = 'You unlock the door with the key.';
+/** UNVERIFIED (CB-128): a note of Lost City's that it does not play, as the sound with which Rashiliyia comes. A film with its sound would settle both. */
+const UNLOCK_SOUND = 'rs:sound/scrape';
 export const unlocksExit = async ({ player }: ItemOnObjectAction): Promise<void> => {
     void queenComes(player);
     for (const line of [
-        'You unlock the door with the key.',
+        UNLOCKS,
         'The doors creak open revealing bright daylight.',
         'You walk outside into the warmth of the jungle heat.',
     ]) {
         player.sendMessage(line);
+        if (line === UNLOCKS) {
+            player.playSound(UNLOCK_SOUND);
+        }
         if (!(await waitsThere(player, 1))) {
             return;
         }
@@ -194,6 +200,11 @@ const GATE: Gate = {
         { objectId: 1563, x: 2929, y: 9517, orientation: 2 },
     ],
 };
+/**
+ * UNVERIFIED (CB-133): recorded at the village's metal gate, which is this one's twin by model and by open leaves (OSRS 355 t6117); nobody has recorded
+ * the tomb's. Lost City has grate_open at both. A film of the tomb with its sound would settle it.
+ */
+const GATE_SOUND = 'rs:sound/iron_door_open';
 const GATE_Y = 9516;
 const SOUTH_OF_GATE = new Position(2929, 9515, 0);
 const NORTH_OF_GATE = new Position(2929, 9518, 0);
@@ -209,7 +220,7 @@ export const opensGate = async ({ player }: ObjectInteractionAction): Promise<vo
         return;
     }
     void swing(player.instance, GATE);
-    player.playSound('rs:sound/grate_open');
+    player.playSound(GATE_SOUND);
     if (isGoingIn) {
         player.teleport(SOUTH_OF_GATE.copy());
     } else {

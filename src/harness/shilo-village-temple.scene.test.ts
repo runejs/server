@@ -1,9 +1,11 @@
+import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { Item, QUEST_ID, Stage, notes, notesOf, stageOf } from '@plugins/quests/shilo-village/stages';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { questAt } from './util/quest-at';
+import { SentToPlayer } from './util/sent';
 import { told } from './util/told';
 import { Walker } from './util/walker/walker';
 
@@ -18,6 +20,7 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
     let time: Lockstep;
     let walker: Walker;
     let lines: string[];
+    let sent: SentToPlayer;
 
     const put = async (x: number, y: number, level = 0): Promise<void> => {
         walker.me.interfaceState.closeAllSlots();
@@ -33,6 +36,8 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
         return lines.slice(before);
     };
     const stands = (): [number, number, number] => [walker.at.x, walker.at.y, walker.at.level];
+    /** How many cycles into its tick each dig was heard. */
+    const digs = (): number[] => sent.sounds.filter(({ id }) => id === soundId('rs:sound/digspade')).map(({ delay }) => delay);
     const MOUND = { x: 2921, y: 2999 };
     const TRUFITUS = [2809, 3086] as const;
 
@@ -47,6 +52,7 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
         ({ time } = begun);
         walker = new Walker(scene, begun.player, time);
         lines = told(walker.me);
+        sent = new SentToPlayer(walker.me, scene.world);
         // Whoever is struck while they read has the scroll shut: the undead are in shilo-village-cut-short
         scene.world.npcList.forEach(npc => npc?.key.startsWith('rs:undead_one') && npc.despawn());
         walker.me.skills.setLevel('hitpoints', 2000);
@@ -124,7 +130,7 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
                 'And see that there is a small fissure...',
                 'You might just be able to crawl through it...',
             ]);
-            expect(stage()).toBe(Stage.dugMound);
+            expect([stage(), digs()]).toEqual([Stage.dugMound, [25]]);
 
             const goesIn = (): Promise<string[]> => walker.use('Fissure', 'Search', { near: MOUND, choices: ["Yes, I'll give it a go!"] });
             expect(await since(() => walker.useOn(Item.rope, 'Fissure', 'object', { near: MOUND }))).toEqual([
@@ -231,6 +237,7 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
             const spoken = heard(await walker.outcome([], 8));
             expect(spoken).toContain("'I am the key, but only kin may approach her.'");
             expect(spoken).toContain('a shard of bone forces its way to the surface');
+            expect(digs()).toEqual([25, 0]);
             expect([walker.count(Item.zadimus), walker.count(Item.shard)]).toEqual([0, 1]);
             expect(await walker.seen('Spirit of Zadimus', 'npc')).toBeUndefined();
 

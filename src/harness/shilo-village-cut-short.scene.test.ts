@@ -1,3 +1,4 @@
+import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
@@ -43,6 +44,7 @@ describe('Shilo Village, cut short', () => {
         await act();
         return lines.slice(before);
     };
+    const timesHeard = (sound: string): number => sent.sounds.filter(({ id }) => id === soundId(`rs:sound/${sound}`)).length;
     const stands = (): [number, number, number] => [walker.at.x, walker.at.y, walker.at.level];
     const hale = (): void => walker.me.skills.setLevel('hitpoints', 2000);
     const inQuest = (stage: number | 'complete', metadata = {}): void =>
@@ -98,6 +100,8 @@ describe('Shilo Village, cut short', () => {
             expect(heard(await walker.useOn(Item.spade, 'Mound of earth', 'object', near))).toContain('You decide to give up.');
             inQuest(Stage.ropedMound);
             await walker.use('Mound of earth', 'Look-at', near);
+            expect(heard(await walker.useOn(Item.spade, 'Fissure', 'object', near))).toContain('You have already excavated this area.');
+            expect(timesHeard('digspade')).toBe(1);
             inQuest(Stage.started, { readTattered: false });
             expect(await since(() => walker.use('Fissure', 'Search', near))).toEqual(['Some earth falls down and fills in the fissure.']);
             expect(await walker.seen('Fissure', 'object')).toBeUndefined();
@@ -191,6 +195,7 @@ describe('Shilo Village, cut short', () => {
             expect(stands()).toEqual([2929, 9526, 0]);
             const out = await since(() => walker.useOn(Item.key, 'Tomb exit', 'object', EXIT));
             expect(out).toContain('You get a sense that something seems incomplete.');
+            expect(timesHeard('scrape')).toBe(1);
             expect(stands()).toEqual([2916, 3093, 0]);
             carries();
             await put(2929, 9525);
