@@ -321,10 +321,17 @@ describe('a bar behind a quest', () => {
 });
 
 describe('cannonballs', () => {
-    const cast = (smelter: ReturnType<typeof createSmelter>) =>
-        smeltCannonballs({ player: smelter.player } as Parameters<typeof smeltCannonballs>[0]);
+    const cast = (smelter: ReturnType<typeof createSmelter>, complete = true) => {
+        Object.assign(smelter.player, { quests: [{ questId: 'rs:dwarf_cannon', progress: complete ? 'complete' : 10, complete }] });
+        return smeltCannonballs({ player: smelter.player } as Parameters<typeof smeltCannonballs>[0]);
+    };
 
-    it('need Smithing 35 and an ammo mould', async () => {
+    it('need Smithing 35, an ammo mould and Dwarf Cannon done', async () => {
+        const underWay = createSmelter(['rs:steel_bar', 'rs:ammo_mould']);
+        await cast(underWay, false);
+        expect(underWay.messages()).toEqual(['You need to complete Dwarf Cannon to make cannonballs.']);
+        expect(underWay.held('rs:steel_bar')).toBe(1);
+
         const low = createSmelter(['rs:steel_bar', 'rs:ammo_mould'], 34);
         await cast(low);
         expect(low.messages()).toEqual(['You need a Smithing level of 35 to make cannonballs.']);
