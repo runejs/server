@@ -16,6 +16,7 @@ const TIMES = 4;
 const APART = 4;
 /** The side of the square it fills: its own tile and those beside it. */
 const FILLS = 3;
+/** Recorded so 41 times of 41, in seven recordings. */
 const HEARD_WITHIN = 10;
 
 export const mistRises = async (instance: WorldInstance, at: Position): Promise<void> => {
@@ -24,7 +25,7 @@ export const mistRises = async (instance: WorldInstance, at: Position): Promise<
             await schedule(APART);
         }
         instance.playGraphic(at.copy(), MIST.id, MIST.height, MIST.delay);
-        activeWorld.playLocationSound(at, instance.instanceId, SWAMP_GAS, 1, HEARD_WITHIN);
+        activeWorld.playLocationSound(at, instance.instanceId, SWAMP_GAS, 1, HEARD_WITHIN, HEARD_WITHIN);
         for (const player of activeWorld.findNearbyPlayers(at, FILLS, instance.instanceId)) {
             if (isDying(player)) {
                 continue;

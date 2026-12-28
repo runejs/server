@@ -50,8 +50,14 @@ export const queenComes = async (player: Player): Promise<void> => {
     player.face(at, false, false, false);
     const queen = await activeWorld.spawnNpc(RASHILIYIA, at, 'SOUTH', 0, instance, { respawn: false });
     queen.face(player);
+    // Not to whoever has left the tomb meanwhile: Lost City plays it to them all the same, and asks itself "distance check?"
+    const hears = (sound: string): void => {
+        if (isInTomb(player)) {
+            player.playSound(sound);
+        }
+    };
     const strikes = (): void => {
-        player.playSound(GHOST_SOUND);
+        hears(GHOST_SOUND);
         queen.playAnimation(STRIKES);
     };
     try {
@@ -71,7 +77,7 @@ export const queenComes = async (player: Player): Promise<void> => {
         await schedule(2);
         strikes();
         await schedule(2);
-        player.playSound(SMOKE_SOUND.comes);
+        hears(SMOKE_SOUND.comes);
         mistAt(instance, queen.position);
     } finally {
         if (queen.exists) {

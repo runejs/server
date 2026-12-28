@@ -3,9 +3,11 @@ import { gameId } from '@engine/config/item-keys';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
+import { SWAMP_GAS } from '@plugins/npcs/shilo-village/green-mist';
 import { SHILO_VILLAGE_JOURNAL } from '@plugins/quests/shilo-village/journal';
 import { TOMB } from '@plugins/quests/shilo-village/queen';
 import { Item, QUEST_ID, Stage, notesOf, stageOf } from '@plugins/quests/shilo-village/stages';
+import { SMOKE_SOUND } from '@plugins/random-events/core/smoke';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -22,6 +24,7 @@ import { Walker } from './util/walker/walker';
  */
 describe('Shilo Village, cut short', () => {
     const PLAY = 900_000;
+    const PUFF = SMOKE_SOUND.comes.replace('rs:sound/', '');
     let scene: Scene;
     let time: Lockstep;
     let walker: Walker;
@@ -203,6 +206,19 @@ describe('Shilo Village, cut short', () => {
             await put(2929, 9525);
             expect(heard(await walker.use('Tomb exit', 'Open', EXIT))).toContain('revealing the bright daylight.');
             expect(stands()).toEqual([2916, 3093, 0]);
+
+            // Once she may come again: whoever is out before she is done hears no more of her
+            await time.advance(200);
+            carries(Item.key);
+            hale();
+            await put(2929, 9526);
+            const [struck, puffs] = [timesHeard('ghost_attack'), timesHeard(PUFF)];
+            expect(await since(() => walker.useOn(Item.key, 'Tomb exit', 'object', EXIT))).toContain('Rashiliyia appears!');
+            await time.advance(12);
+            expect(stands()).toEqual([2916, 3093, 0]);
+            // Her first blow may fall while they are still inside, her second not
+            expect(timesHeard('ghost_attack') - struck).toBeLessThanOrEqual(1);
+            expect(timesHeard(PUFF)).toBe(puffs);
         },
         PLAY,
     );
@@ -368,6 +384,7 @@ describe('Shilo Village, cut short', () => {
             const before = lines.length;
             const mists = (): typeof sent.graphics => sent.graphics.filter(({ id, height }) => id === 184 && height === 124);
             const earlier = mists().length;
+            const placed = jest.spyOn(walker.me.outgoingPackets, 'playSoundAtPosition');
             await walker.fight(504);
             const { x, y } = walker.at;
             await time.advance(22);
@@ -376,6 +393,10 @@ describe('Shilo Village, cut short', () => {
             expect(risen).toHaveLength(4);
             expect(risen.map(({ tick }) => tick - risen[0].tick)).toEqual([0, 4, 8, 12]);
             expect(Math.max(Math.abs(risen[0].x - x), Math.abs(risen[0].y - y))).toBeLessThanOrEqual(1);
+            const heardThere = placed.mock.calls.filter(([, atX, atY]) => atX === risen[0].x && atY === risen[0].y);
+            placed.mockRestore();
+            // Once each time, and as far as ten tiles off
+            expect(heardThere.map(([id, , , plays, radius]) => [id, plays, radius])).toEqual(Array(4).fill([soundId(SWAMP_GAS), 1, 10]));
             expect(lines.slice(before)).toContain('A green thick mist rises from the ground and starts choking you.');
         },
         PLAY,
