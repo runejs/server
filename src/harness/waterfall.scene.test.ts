@@ -172,10 +172,15 @@ describe('Waterfall Quest', () => {
             await walker.go(2515, 9574, 1);
             // He strolls about in there, and hears nobody at his gate from farther off than five tiles
             const golrie = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:golrie')!;
-            for (let wait = 0; wait < 200 && golrie.position.y > 9575 + 4; wait++) {
-                await walker.step();
+            const isNear = () => Math.max(Math.abs(golrie.position.x - 2515), Math.abs(golrie.position.y - 9575)) <= 4;
+            let heard: string[] = [];
+            for (let tries = 0; tries < 10 && !heard.length; tries++) {
+                for (let wait = 0; wait < 300 && !isNear(); wait++) {
+                    await walker.step();
+                }
+                heard = await walker.use('Door', 'Open', { near: { x: 2515, y: 9575 } });
             }
-            expect(await walker.use('Door', 'Open', { near: { x: 2515, y: 9575 } })).toContain('Harness Hello, are you okay?');
+            expect(heard).toContain('Harness Hello, are you okay?');
             await walker.go(2548, 9564, 2);
             await walker.use('Crate', 'Search', { near: { x: 2548, y: 9565 }, quiet: 12 });
             expect(walker.count('rs:a_key')).toBe(1);
