@@ -108,6 +108,7 @@ const smelts = async (player: Player): Promise<void> => {
         player.removeFirstItem(COAL);
     }
     player.sendMessage('You place the elemental ore and four heaps of coal into the furnace.');
+    // UNVERIFIED (MF-197): that it is silent, as in Lost City, where this movement is heard at every other furnace (2725). A film with its sound would settle it
     player.playAnimation(SMELTS);
     await makes(player, () => {
         player.skills.addExp('smithing', Experience.bar);
