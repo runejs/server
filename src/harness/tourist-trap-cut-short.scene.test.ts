@@ -9,7 +9,7 @@ import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Fighter } from './util/cut-short';
-import { fillPack } from './util/full-pack';
+import { fillPack, lyingAbout } from './util/full-pack';
 import { standBeside } from './util/stand-beside';
 
 /**
@@ -264,6 +264,22 @@ describe('The Tourist Trap, cut short', () => {
             await hero.clicks('Search', thingAt(BARREL));
             await hero.talksUntil(() => held('rs:ana_in_a_barrel') === 1);
             expect(stageOf(hero.player)).toBe(Stage.anaAcross);
+        },
+        PLAY,
+    );
+
+    it(
+        'leaves her at her rock when they die with her, and nothing of her on the ground',
+        async () => {
+            set(Stage.escaped, { isOut: true });
+            carries(['rs:ana_in_a_barrel']);
+            const died = new Position(3262, 3040, 0);
+            await put(died);
+            await hero.dies();
+            await time.advance(3);
+            expect([anasPlace(hero.player), stateOf(hero.player).isOut, varbit(2805)]).toEqual(['rock', false, 0]);
+            await put(died);
+            expect(lyingAbout(hero.player, 'rs:ana_in_a_barrel')).toBe(0);
         },
         PLAY,
     );

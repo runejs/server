@@ -7,7 +7,7 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
-import { ANA, looksAtBarrel, talkToAna, usesOnAna, watchesOverBarrel } from './ana';
+import { ANA, diesWithAna, looksAtBarrel, talkToAna, usesOnAna, watchesOverBarrel } from './ana';
 import {
     ON_SHABIM,
     SHABIM,
@@ -175,6 +175,7 @@ export default {
         { type: 'npc_init', npcs: SLAVES, handler: swingsPick },
         { type: 'npc_init', npcs: SLAVES, handler: complains },
         { type: 'npc_init', npcs: 'rs:male_slave', handler: warns },
+        { type: 'player_death_rules', priority: -100, handler: diesWithAna },
         CAMP_WATCH,
         { type: 'player_init', handler: watchesAtLogin },
 

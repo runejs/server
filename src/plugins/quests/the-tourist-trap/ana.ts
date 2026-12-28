@@ -1,6 +1,7 @@
 import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
 import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
+import type { playerDeathRulesActionHandler } from '@engine/action/pipe/player-death-rules.action';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, leadTo } from '@engine/world/actor/dialogue';
@@ -384,6 +385,12 @@ const isLetOut = async (player: Player): Promise<void> => {
         player.sendMessage('The guards drag Ana away and then throw you into a cell.');
     });
     await locksUp(player, guard);
+};
+/** She does not lie about for others to pick up, nor stay with who died: she goes back to her rock. UNVERIFIED (MF-201 u): that is ours, so that there is never a second Ana. */
+export const diesWithAna: playerDeathRulesActionHandler = ({ player, rules }) => {
+    if (rules.dropItems && takeItems(player, gameId(ANA_IN_BARREL), 1)) {
+        losesAna(player);
+    }
 };
 /** In the camp she gets out and is heard; outside she will not be left behind. */
 export const watchesOverBarrel = (): void => {
