@@ -382,11 +382,13 @@ const lineOf = (player: Player, name: Name): DialogueTree | undefined => {
 };
 
 /**
- * UNVERIFIED (CQ-110 g): that she is asked for the mould after Denath has gone too, by whoever has lost it and has not sigils enough: without it
- * the quest could not go on. No source has anybody lose one.
+ * UNVERIFIED (CQ-110 g): that she is asked for the mould from the first ritual on, by whoever has it no more, or never asked for it, and has not
+ * sigils enough: without it the quest could not go on. No source has anybody without one. The first ritual asks for the player's own alone.
  */
-const lacksSigils = (player: Player): boolean =>
-    isBetween(player, Stage.denathGone, Stage.eightAgain) && !player.inventory.has(MOULD) && sigilsOf(player) < sigilsWanted(player);
+const lacksSigils = (player: Player): boolean => {
+    const wanted = stageOf(player) === Stage.firstRitual ? 1 : sigilsWanted(player);
+    return isBetween(player, Stage.firstRitual, Stage.eightAgain) && !player.inventory.has(MOULD) && sigilsOf(player) < wanted;
+};
 
 const treeOf = (player: Player, name: Name): DialogueTree | undefined => {
     if (name === 'denath') {

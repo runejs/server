@@ -437,6 +437,29 @@ describe('Shadow of the Storm, cut short', () => {
     );
 
     it(
+        'has Jennifer give a mould to who is called to the first ritual without a sigil, and none to who has one',
+        async () => {
+            const asked = 'Do you have the demonic sigil mould?';
+            set(80);
+            hero.player.inventory.clear();
+            await goesIn();
+            await put(new Position(2720, 4899, 2));
+            await hero.clicks('Talk-to', called('Jennifer'));
+            await talksUntil(() => hero.player.inventory.has(gameId(MOULD)), [asked]);
+            expect(stage()).toBe(80);
+            hero.player.inventory.clear();
+            hero.player.giveItem(gameId(SIGIL));
+            await put(new Position(2720, 4899, 2));
+            await hero.clicks('Talk-to', called('Jennifer'));
+            const heard = await new Conversation(hero.channel, time).through([]);
+            expect(heard.join(' ')).toContain('your place in the circle');
+            expect(heard).not.toContain(asked);
+            expect(hero.player.inventory.has(gameId(MOULD))).toBe(false);
+        },
+        PLAY,
+    );
+
+    it(
         'has two players in rooms of their own at once, neither seeing who is in the other',
         async () => {
             set(40);
