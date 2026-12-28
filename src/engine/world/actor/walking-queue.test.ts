@@ -73,6 +73,38 @@ describe('a walking queue', () => {
         expect(queue.moving()).toBe(false);
     });
 
+    describe('whose next step is left to be picked in its turn', () => {
+        it('picks it from what is so by then, and once', () => {
+            const { actor, queue, turns } = createWalker();
+            let open = new Position(3201, 3200, 0);
+            const picks = jest.fn(() => open);
+            queue.chooseInTurn(picks);
+            open = new Position(3199, 3200, 0);
+            expect(picks).not.toHaveBeenCalled();
+            expect(turns(2)).toEqual([3199, 3199]);
+            expect(actor.walkDirection).toBe(-1);
+            expect(picks).toHaveBeenCalledTimes(1);
+        });
+
+        it('stands where nothing is picked, or another walk has taken its place', () => {
+            const { queue, walk, turns } = createWalker();
+            queue.chooseInTurn(() => null);
+            expect(turns(1)).toEqual([3200]);
+            queue.chooseInTurn(() => new Position(3199, 3200, 0));
+            walk([3201, 3200]);
+            expect(turns(2)).toEqual([3201, 3201]);
+        });
+
+        it('waits with it for as long as it is held', () => {
+            const { actor, queue, turns } = createWalker();
+            queue.chooseInTurn(() => new Position(3201, 3200, 0));
+            actor.isFrozen = () => true;
+            expect(turns(2)).toEqual([3200, 3200]);
+            actor.isFrozen = () => false;
+            expect(turns(1)).toEqual([3201]);
+        });
+    });
+
     describe('of a player who held Ctrl', () => {
         const playerWalker = (runEnabled: boolean) => {
             const walker = createWalker();
