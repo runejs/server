@@ -1,3 +1,4 @@
+import { type EquipmentSlot, equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import { startRegeneration } from '@plugins/combat/core/regeneration';
 import { HEROES_ARMOUR, REFUSAL as ONLY_FOR_HEROES } from '@plugins/quests/dragon-slayer/armour';
@@ -111,4 +112,24 @@ describe('what quests open in the world outside them', () => {
         await time.advance(3);
         expect([q.held('rs:grimy_guam'), q.held('rs:guam_leaf')]).toEqual([0, 1]);
     }, 120_000);
+
+    it('takes nothing from whoever wears the gear of the tribe already: it stays on over a login, and comes off into the pack', async () => {
+        const slots = { head: 'rs:berserker_helm', torso: 'rs:rock_shell_plate', legs: 'rs:skeletal_bottoms' };
+        const pieces = Object.entries(slots) as [EquipmentSlot, string][];
+        const worn = Object.values(slots);
+        q.me().equipment.clear();
+        q.me().inventory.clear();
+        pieces.forEach(([slot, key]) => q.me().equipment.set(equipmentIndex(slot), { itemId: gameId(key), amount: 1 }));
+        Object.assign(q.me().getQuest('rs:the_fremennik_trials'), { progress: 0, complete: false });
+        await time.advance(2);
+        await scene.relog(time);
+        await time.advance(2);
+        expect(worn.map(key => q.me().isItemEquipped(gameId(key)))).toEqual([true, true, true]);
+        pieces.forEach(([slot]) => q.me().unequipItem(slot));
+        await time.advance(2);
+        expect(worn.map(key => [q.me().isItemEquipped(gameId(key)), q.held(key)])).toEqual(worn.map(() => [false, 1]));
+        await q.clicksItem('rs:berserker_helm', 'Wear');
+        expect(await q.told(3)).toEqual(NOT_THE_HELM);
+        expect(q.held('rs:berserker_helm')).toBe(1);
+    }, 240_000);
 });
