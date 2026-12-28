@@ -70,6 +70,10 @@ const run = async (actor: Actor): Promise<void> => {
             } catch {
                 return;
             }
+            // Cured while the beat was on its way: none comes any more, not even one of nothing
+            if (state.poison === 0) {
+                break;
+            }
             const beat = actor.tickQueue.currentTick;
             due = POISON_INTERVAL_TICKS;
             if (state.poison < 0) {
@@ -131,7 +135,7 @@ export const poison = (actor: Actor, severity: number): void => {
  */
 export const curePoison = (actor: Actor, immunityRuns = 0): void => {
     const state = combatStateOf(actor);
-    state.poison = -Math.max(0, immunityRuns);
+    state.poison = immunityRuns > 0 ? -immunityRuns : 0;
     save(actor);
     if (state.poison !== 0) {
         run(actor);
