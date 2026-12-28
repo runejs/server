@@ -19,7 +19,7 @@ describe('calling a fight off', () => {
         const player = createCombatActor('player');
         const steps = jest.fn();
         Object.assign(foe.actor, { initialPosition: new Position(3200, 3200, 0), pathfinding: { canStep: () => true } });
-        Object.assign(foe.actor.walkingQueue, { add: steps, clear: jest.fn() });
+        Object.assign(foe.actor.walkingQueue, { chooseInTurn: steps, clear: jest.fn() });
         Object.assign(player.actor, { position: new Position(3205, 3205, 0) });
         return { foe, npc: foe.actor as unknown as Npc, player: player.actor as unknown as Player, steps };
     };

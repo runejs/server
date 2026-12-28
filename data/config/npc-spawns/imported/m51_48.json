@@ -56,13 +56,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:irena",
-        "spawn_x": 3303,
-        "spawn_y": 3113,
-        "movement_radius": 2,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:shantay_guard:838",
         "spawn_x": 3303,
         "spawn_y": 3118,

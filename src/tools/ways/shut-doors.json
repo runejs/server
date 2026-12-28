@@ -31,11 +31,15 @@
         "Elvarg's gates: whoever has come to kill her (Dragon Slayer)": [2607, 2608],
         "The Hardwood Grove in Tai Bwo Wannai: whoever pays its keeper a hundred trading sticks": [9038, 9039],
         "The Khazard prison and its arena: whoever wears a guard's armour, and the cells with the keys (Fight Arena)": [79, 80, 81, 82],
+        "The gate of Rashiliyia's tomb: into it whoever wears the Beads of the Dead, and out of it anybody (Shilo Village)": [2255, 2256],
+        "The skeletons' door of Rashiliyia's tomb: three bones laid in it (Shilo Village)": [2246, 2247],
         "The temple under Uzer: its four statuettes, turned as they should be (The Golem)": [6310],
         "Golrie's gate under the Tree Gnome Village, and the doors behind the Baxtorian Falls: each the large key of a crate near by (Waterfall Quest)": [
             1991, 2002
         ],
         "The mine east of Ardougne: its three levers, each door by its own order of them (Family Crest)": [2427, 2429, 2430, 2431],
+        "The great doors before Iban's cavern, once the well beside them has had three badges and a horn (Underground Pass)": [3220, 3221],
+        "The witch's house in the great cavern, once she has her cat again, and from within always (Underground Pass)": [3270],
         "Mort Ridge's mine: the key Treus Dayth keeps opens the crystals' doors, and those of the entrance beside them (Haunted Mine)": [
             4963, 4964
         ],
@@ -71,6 +75,9 @@
         ],
         "The mourners' headquarters while they are ill, their gate, whose key one of them has, and Guidor's bedroom, by the quest's stage (Biohazard)": [
             2036, 2034, 2058, 2060, 2032
+        ],
+        "The Desert Mining Camp: the Mercenary Captain's key, a slave's clothes, a pineapple for the guard, and the Bedabin's tent (The Tourist Trap)": [
+            2673, 2674, 2675, 2676, 2685, 2686, 2687, 2688, 2689, 2690, 2691, 2700
         ]
     },
     "stays shut": {
@@ -84,7 +91,7 @@
         "The throne room of Miscellania: its guard lets in a member of the Heroes' Guild alone, whose quest is not built": [4672],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
-            2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 5172, 5174, 12816, 12817
+            2624, 2625, 2626, 2627, 2628, 2706, 2861, 5172, 5174, 12816, 12817
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "The one-way trapdoors Jagex named for the Temple of Ikov, there and at three other places: they open from below alone": [100],

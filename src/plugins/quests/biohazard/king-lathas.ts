@@ -1,6 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
+import { speaksOfPass } from '@plugins/quests/underground-pass/king';
 import { QUEST_ID, Stage, isDone, stageOf } from './stages';
 
 /** King Lathas, who owns up. Whoever does not hear him out has not done the quest, and may ask him again (Lost City 377). */
@@ -54,8 +55,13 @@ const isAccused = (hearsHimOut: () => void): DialogueTree => [
     ],
 ];
 
-/** Once he has owned up he waits for his scouts, whose word is Underground Pass's beginning, and that is not built. */
-export const talkToLathas: npcInteractionActionHandler = async ({ player, npc }) => {
+/** Once he has owned up he speaks of what his scouts have found, which is Underground Pass. */
+export const talkToLathas: npcInteractionActionHandler = async action => {
+    const { player, npc } = action;
+    if (isDone(player)) {
+        await speaksOfPass(action);
+        return;
+    }
     if (stageOf(player) !== Stage.toldElena) {
         player.sendMessage('The king is too busy to talk.');
         return;

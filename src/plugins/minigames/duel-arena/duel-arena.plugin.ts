@@ -85,11 +85,19 @@ const FUN_WEAPONS = /^rs:(flowers(:\d+)?|blue_flowers|red_flowers|rubber_chicken
 // UNVERIFIED (DA-6): on no film of ours; Lost City 377 has the words as those of 2006
 const ONLY_FUN = "This is a 'fun weapon' duel. You can only use flowers or a rubber chicken.";
 
+/**
+ * To whoever casts at somebody before the rings: on films of 1 August 2006 (deCcstuhnGA, 0:57) and 19 January 2008 (zcFLOWkTSIo, 0:00).
+ *
+ * UNVERIFIED (FL-7): "can not" or "cannot" in 2006, for the machine that read the older film has two words and the later one has one, as has Lost City
+ * 377. A clear picture of the older film would settle it.
+ */
+const NOT_HERE = 'You cannot attack players in the challenge area.';
+
 const ground: FightGround = (player, other, means) => {
     const duel = duelInRing(player);
     const theirs = duelInRing(other);
     if (!duel && !theirs) {
-        return undefined;
+        return inChallengeArea(player.position) ? { refusal: NOT_HERE } : undefined;
     }
     if (!duel || duel !== theirs || opponentOf(duel, player) !== other) {
         // The rule is Jagex's (1956); the words are on film: CVKtfse2LvI, 12 July 2006, at 2:22

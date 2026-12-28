@@ -1,5 +1,6 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import * as withNames from '../recorded-faces-with-names.json';
 import * as elsewhere from '../recorded-faces.json';
 import { MESANIM_EMOTES } from './mesanim';
 import * as quests from './recorded-faces.json';
@@ -10,6 +11,8 @@ import * as quests from './recorded-faces.json';
  * boxes may come in one tick). Over a hundred of them were wrong until then, and
  * nothing could tell. Lines that are not here have no proof of their face. A line that is said otherwise, or not at all any more, comes off
  * the list when the script is run again; a film of 2006 or 2007 that shows another face goes before a recording, and its line off the list.
+ * Lines with a name or a number in them, and short ones that are a talk by themselves, are none of that script's: a list of their own has them
+ * (research/captures/work/marks28/named-faces.py, 28 December 2026).
  */
 type Proof = [mood: string, where: string];
 
@@ -37,6 +40,7 @@ const facesIn = (file: string): { line: string; mood: string }[] =>
 const PROVEN = [
     ...Object.entries(quests).map(([file, proofs]) => [`quests/${file}`, proofs] as const),
     ...Object.entries(elsewhere),
+    ...Object.entries(withNames),
 ].filter(([file]) => file.endsWith('.ts'));
 
 describe('the faces of whoever speaks', () => {

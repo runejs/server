@@ -12,6 +12,7 @@
         { "place": "Desert Bandit Camp, up to its northern torches", "x": 3156, "y": 2964, "w": 34, "h": 28 },
         { "place": "Nardah", "x": 3401, "y": 2886, "w": 52, "h": 56 },
         { "place": "Sophanem", "x": 3264, "y": 2752, "w": 60, "h": 59 },
+        { "place": "Desert Mining Camp, from its gate in", "x": 3274, "y": 3011, "w": 33, "h": 33 },
         { "place": "Bedabin Camp", "x": 3156, "y": 3019, "w": 31, "h": 30 },
         { "place": "Bedabin Camp", "x": 3155, "y": 3030, "w": 27, "h": 24 },
         { "place": "Bedabin Camp", "x": 3154, "y": 3031, "w": 14, "h": 25 }

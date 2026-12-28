@@ -1,7 +1,6 @@
 {
     "titled": {
         "rs:between_a_rock": "Between a Rock...",
-        "rs:big_chompy_bird_hunting": "Big Chompy Bird Hunting",
         "rs:cabin_fever": "Cabin Fever",
         "rs:creature_of_fenkenstrain": "Creature of Fenkenstrain",
         "rs:desert_treasure": "Desert Treasure",
@@ -21,13 +20,10 @@
         "rs:royal_trouble": "Royal Trouble",
         "rs:rum_deal": "Rum Deal",
         "rs:sea_slug_quest": "Sea Slug Quest",
-        "rs:shilo_village": "Shilo Village",
         "rs:swan_song": "Swan Song",
         "rs:the_feud": "The Feud",
         "rs:the_lost_tribe": "The Lost Tribe",
-        "rs:the_tourist_trap": "The Tourist Trap",
         "rs:throne_of_miscellania": "Throne of Miscellania",
-        "rs:underground_pass": "Underground Pass",
         "rs:watch_tower": "Watch Tower",
         "rs:zogre_flesh_eaters": "Zogre Flesh Eaters"
     },

@@ -1,0 +1,159 @@
+{
+    "minigames/mage-training-arena/guardians.plugin.ts": {
+        "npc: Ok, I suppose it's my job. You have: ${telekinetic} Telekinetic, ${alchemist} Alchemist, ${enchantment} Enchantment, and ${graveyard} Graveyard Pizazz Points.": [
+            "neutral",
+            "1757 t17454"
+        ]
+    },
+    "minigames/warriors-guild/cyclopes.ts": {
+        "player: I have ${name === 'adamant' ? 'an' : 'a'} ${name[0].toUpperCase()}${name.slice(1)} defender, please let me in to kill some more Cyclopes!": [
+            "happy",
+            "3276 t2077"
+        ]
+    },
+    "npcs/al-kharid/shantay.plugin.ts": {
+        "npc: Guards arrest ${player.appearance.gender === 0 ? 'him' : 'her'}!": ["neutral", "323 t1606"]
+    },
+    "npcs/before-their-quests/throne-of-miscellania.plugin.ts": {
+        "player: My name is ${fremennikName(stranger)}, will you not let me through?": ["neutral", "91 t18265"]
+    },
+    "npcs/desert/zahur.plugin.ts": {
+        "npc: There, all done.": ["happy", "333 t5087"]
+    },
+    "npcs/falador/cassie.plugin.ts": {
+        "player: No thank you.": ["neutral", "3131 t9914"]
+    },
+    "npcs/karamja/zambo.plugin.ts": {
+        "player: No, thank you.": ["neutral", "3173 t300"]
+    },
+    "npcs/morytania/ghostspeak.ts": {
+        "npc: Woooo wooo wooooo woooo": ["neutral", "376 t5521"]
+    },
+    "npcs/morytania/phasmatys-gates.plugin.ts": {
+        "npc: All visitors to Port Phasmatys must pay a toll charge of ${TOLL} Ectotokens. However, you have done the ghosts of our town a service that surpasses all value, so you may pass without charge.": [
+            "neutral",
+            "378 t812"
+        ]
+    },
+    "npcs/port-sarim/malignius/talk.ts": {
+        "npc: So, ${player.displayName}, your curiosity leads you to speak to me?": ["neutral", "465 t11079"]
+    },
+    "npcs/shilo-village/shopkeepers.plugin.ts": {
+        "player: Yes please!": ["happy", "95 t4471"]
+    },
+    "npcs/talk/mages.plugin.ts": {
+        "npc: My name is Zandar Horfyre, and you ${player.displayName} are trespassing in my tower, not to mention attacking my students! I thank you to leave immediately!": [
+            "angry",
+            "469 t1721"
+        ]
+    },
+    "npcs/varrock/gertrudes-boys.plugin.ts": {
+        "player: Hello youngster!": ["happy", "3219 t11278"]
+    },
+    "npcs/varrock/horvik.plugin.ts": {
+        "npc: Hello, do you need any help?": ["happy", "1663 t2647"]
+    },
+    "npcs/varrock/sword-shop.plugin.ts": {
+        "npc: Come back if you need any.": ["neutral", "3219 t4420"]
+    },
+    "quests/demon-slayer/traiborn.ts": {
+        "npc: Hurrah! That's all ${BONES_NEEDED} sets of bones.": ["happy", "1843 t9882"]
+    },
+    "quests/druidic-ritual/kaqemeex.ts": {
+        "npc: Good luck to you, ${player.displayName}.": ["happy", "3131 t12122"]
+    },
+    "quests/goblin-diplomacy/aggie.ts": {
+        "player: What do you need to make ${dye.colour} dye?": ["quiz", "3198 t3138"]
+    },
+    "quests/haunted-mine/key.ts": {
+        "player: What the... ?": ["confused", "1768 t5914"]
+    },
+    "quests/horror-from-the-deep/jossik.ts": {
+        "player: I think it says... ${god}...": ["confused", "90 t4622"],
+        "player: Nope, it definitely says ${god}.": ["neutral", "90 t4626"],
+        "npc: Wow! It's ${bookOf(god).called}! I thought these things had all vanished! Well, it's all yours, I hope you appreciate it.": [
+            "happy",
+            "90 t4628"
+        ]
+    },
+    "quests/shadow-of-the-storm/matthew.ts": {
+        "npc: ${name}, I'm not happy about this ritual. I don't think Agrith-Naar is going to grant all our wishes, I think he's going to kill us all. But if I try to stop it, Denath will kill me like he did Josef!": [
+            "scared",
+            "572 t1086"
+        ]
+    },
+    "quests/shadow-of-the-storm/reen.ts": {
+        "npc: Excuse me, I'm looking for ${player.displayName}. I have an urgent job for ${him(player)}.": ["confused", "572 t602"],
+        "npc: Excuse me, I'm looking for ${player.displayName}. I have an urgent job for ${whom}.": ["confused", "572 t602"]
+    },
+    "quests/shadow-of-the-storm/wizards.ts": {
+        "npc: Indeed? Well we are one wizard short since Josef ran away. Can you vouch for ${whom}?": ["quiz", "572 t867"],
+        "npc: Yeah! ${who}'s totally evil!": ["happy", "572 t868"]
+    },
+    "quests/spirits-of-the-elid/spirits.ts": {
+        "player: Don't many other towns not follow Elidinis though? Why ${isOver ? 'did you pick' : 'pick'} on Nardah specifically?": [
+            "quiz",
+            "3023 t1832"
+        ],
+        "npc: ${isOver ? 'It is true many do not follow Elidinis' : 'This is the truth'}, but there is more to the story than that. The answers": [
+            "neutral",
+            "3023 t1833"
+        ]
+    },
+    "quests/tai-bwo-wannai-trio/timfraku.ts": {
+        "npc: ${NAMES[stateOf(player).title].asThanked}, please accept my eternal gratitude!": ["neutral", "75 t5044"],
+        "npc: Welcome back, ${title}.": ["neutral", "1102 t14986"]
+    },
+    "quests/tai-bwo-wannai-trio/tinsay.ts": {
+        "npc: Have you found my ${WANTED[stateOf(player).tinsay]} yet?": ["quiz", "75 t4835"]
+    },
+    "quests/the-fremennik-trials/jarvald.ts": {
+        "npc: You have not ever travelled to Waterbirth Island, ${name}? I am surprised, it is a place of outstanding natural beauty.": [
+            "neutral",
+            "1710 t8398"
+        ],
+        "npc: You wound us with your questioning, ${name}!": ["sad", "1710 t8407"],
+        "npc: You have not heard, ${name}? I am leading an expedition to Waterbirth Island!": ["neutral", "1710 t8395"]
+    },
+    "quests/the-fremennik-trials/lalli.ts": {
+        "player: My Fremennik name is ${fremennikName(player)}.": ["happy", "86 t21133"]
+    },
+    "quests/the-fremennik-trials/lyre.ts": {
+        "npc: Hello again to you ${fremennikName(player)}. Us bards should stick together, what?": ["quiz", "1862 t13959"]
+    },
+    "quests/the-fremennik-trials/waterbirth-folk.ts": {
+        "npc: Aye, that I can ${fremennikName(player)}! Yonder lies the lair of the daggermouth kings, the three beasts of legend!": [
+            "neutral",
+            "91 t13285"
+        ],
+        "npc: Ah, you did not come prepared ${fremennikName(player)}?": ["neutral", "91 t13288"],
+        "npc: Ah, this will serve me well as a backup! My thanks to you ${fremennikName(player)}, I trust we will one day sing songs together of glorious battles in the Rellekka longhall!": [
+            "neutral",
+            "91 t13297"
+        ]
+    },
+    "random-events/evil-bob.plugin.ts": {
+        "npc: I will never let you go, ${name}!": ["evillaugh", "1718 t6597"],
+        "npc: I will never let you go, ${player.displayName}!": ["evillaugh", "1718 t6597"]
+    },
+    "skills/farming/gardeners.plugin.ts": {
+        "npc: That'll do nicely, ${titleOf(player)}. Leave it with me - I'll make sure that patch grows for you.": ["neutral", "86 t3755"]
+    },
+    "skills/slayer/slayer.plugin.ts": {
+        "npc: We'll start you off hunting ${slayerTask(task.task)!.name}, you'll need to kill ${task.remaining} of them.": [
+            "neutral",
+            "1104 t18930"
+        ],
+        "npc: Your new task is to kill ${quota(task)}.": ["happy", "75 t33398"],
+        "npc: Excellent, you're doing great. Your new task is to kill ${quota(task)}.": ["happy", "1141 t14068"],
+        "npc: Good hunting, ${player.username}.": ["happy", "1040 t197"],
+        "npc: Hello there ${player.username}, what can I help you with?": ["happy", "724 t5724"]
+    },
+    "world/morytania/ectofuntus/temple-ghosts.plugin.ts": {
+        "npc: I have ${tokens} ectotokens waiting for you mortal, but you do not have room in your inventory for them.": [
+            "neutral",
+            "377 t2468"
+        ],
+        "npc: Certainly, mortal. Here's ${tokens} ectotokens.": ["neutral", "377 t2039"]
+    }
+}

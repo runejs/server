@@ -50,6 +50,19 @@ export class WalkingQueue {
         this.blocked = false;
         this.scripted = false;
         this.forced = false;
+        this.choice = null;
+    }
+
+    /** What picks the next step once the actor's turn to move has come ({@link chooseInTurn}). */
+    private choice: (() => Position | null) | null = null;
+
+    /**
+     * Leaves the next step to be picked in the very turn it is taken, in place of the walk there was: of the actors who move before this
+     * one in the tick, some may stand in the way by then. The choice is asked once, and not while the actor is held; null takes no step.
+     */
+    public chooseInTurn(choice: () => Position | null): void {
+        this.clear();
+        this.choice = choice;
     }
 
     /**
@@ -234,13 +247,17 @@ export class WalkingQueue {
         if (this.scriptSteppedOn === turnClock.tick && turnClock.inProgress) {
             return;
         }
-        if (
-            this.queue.length === 0 ||
-            !this.valid ||
-            this.actor.delayManager.isDelayed() ||
-            this.actor.delayManager.holdsFeet() ||
-            this.actor.isFrozen()
-        ) {
+        const { delayManager } = this.actor;
+        const held = delayManager.isDelayed() || delayManager.holdsFeet() || this.actor.isFrozen();
+        if (this.choice && !held) {
+            const step = this.choice();
+            this.clear();
+            if (step) {
+                this.valid = true;
+                this.add(step.x, step.y);
+            }
+        }
+        if (this.queue.length === 0 || !this.valid || held) {
             this.resetDirections();
             if (this.queue.length === 0) {
                 this.runsThisWalk = false;

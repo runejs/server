@@ -17,9 +17,8 @@ import { type Stay, roomEvent, stayIn, things } from './core/rooms';
  * The room, the words and their ticks are recorded in OSRS (86, 579 and 1858); the window and its ten things are the cache's. That it
  * is their lucky day is in RuneHQ too.
  *
- * UNVERIFIED (MR-54): that the four are in a row, so that a wrong answer starts the count again, and every word but the first. "Four
- * questions right, and then you win!" and "Answer four questions correctly in a row" are both OSRS's. A film of 2005 to 2007 would
- * settle it; none is known.
+ * "Answer four questions correctly in a row to be teleported back where you came from.", and his words as one begins and wins, are on a
+ * film of 24 January 2007 too (xxWWetitUrI, 0:27 to 0:40): so a wrong answer starts the count again.
  */
 const KEY = 'quiz';
 const QUIZ_MASTER = 'rs:quiz_master';
@@ -158,7 +157,8 @@ addRandomEvent(
             // It ends with the stay
             sits(stay).catch(() => undefined);
             await stay.ticks(1);
-            player.sendMessage('Answer four questions correctly in a row to be teleported back where you came from.');
+            // Broken there on film, 24 January 2007 (xxWWetitUrI, 0:40)
+            player.sendMessage(['Answer four questions correctly in a row to be teleported back where', 'you came from.']);
             await stay.ticks(3);
             // UNVERIFIED (RW-1): "Gielinor" is Old School's transcript alone. A film of 2006 or 2007 would settle it
             await says(stay, 'WELCOME to the GREATEST QUIZ SHOW in the entire of Gielinor!', 3);

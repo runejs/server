@@ -15,7 +15,7 @@ export interface Step extends Tile {
     door?: LandscapeObject;
 }
 
-const DOOR = /door|gate|railing/i;
+const DOOR = /door|gate|railing|curtain/i;
 const DOOR_COST = 6;
 const MOST_TILES = 600_000;
 export const keyOf = (x: number, y: number): number => x * 16384 + y;

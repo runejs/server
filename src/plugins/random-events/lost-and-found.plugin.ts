@@ -24,8 +24,10 @@ import { addRoom, awaited, sendTo } from './core/rooms';
  * What a lever looks like is its varbit's to say. The words as it begins are Lost City 377's, from a film of 8 June 2007
  * (BX_WYBKR-MU); the rest are the OSRS wiki's.
  *
- * UNVERIFIED (MR-61): the words for a wrong lever, that a lever is pulled without a gesture or a sound, that the essence is noted, and
- * that all four levers change after a wrong one. That film, or Pc0gLKWblPQ's, would settle them.
+ * The words for a wrong lever are on a film of 16 March 2007 (mwUtqgzqgpk, 0:20 and 0:28).
+ *
+ * UNVERIFIED (MR-61): that a lever is pulled without a gesture or a sound, that the essence is noted, and that all four levers change after
+ * a wrong one. The picture of one of those films, or Pc0gLKWblPQ's, would settle them.
  */
 const KEY = 'lost and found';
 const APPENDAGES = [

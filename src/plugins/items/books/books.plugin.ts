@@ -41,22 +41,9 @@ const readBook: itemInteractionActionHandler = ({ player, itemDetails }) => {
     openBook(player, title, pages, { byOpening });
 };
 
+/** Underground Pass's, which has its own way of opening it. */
 const OLD_JOURNAL = 'rs:old_journal';
 const MOONCLAN_MANUAL = 'rs:moonclan_manual';
-
-/** The journal in the Underground Pass, which takes a moment to make out (Lost City 377's old_journal.rs2). */
-const readOldJournal: itemInteractionActionHandler = async details => {
-    const { player } = details;
-    try {
-        player.sendMessage('The journal is old and worn.');
-        await player.delayManager.scriptDelay(2);
-        player.sendMessage('It reads...');
-        await player.delayManager.scriptDelay(2);
-    } catch {
-        return;
-    }
-    readBook(details);
-};
 
 const readMoonclanManual: itemInteractionActionHandler = async details => {
     if (await dialogue([details.player], [player => [Mood.confused, 'Hmmm, seems some of the words are missing from this book...']])) {
@@ -105,7 +92,6 @@ const plugin: ContentPlugin = {
             options: 'read',
             handler: readBook,
         },
-        { type: 'item_interaction', widgets: widgets.inventory, itemIds: OLD_JOURNAL, options: 'read', handler: readOldJournal },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: MOONCLAN_MANUAL, options: 'read', handler: readMoonclanManual },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: SCRUMPLED_PAPER, options: 'read', handler: readRecipe },
         { type: 'widget_interaction', widgetIds: BOOK_INTERFACE, childIds: [PREVIOUS_PAGE, NEXT_PAGE], handler: turnPage },

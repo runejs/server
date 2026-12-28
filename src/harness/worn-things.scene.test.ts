@@ -69,24 +69,47 @@ describe('worn things that do something', () => {
         delete self().savedMetadata[SLAYER_KEY];
     }, 120_000);
 
-    it("spends a mask's ten spells on whoever it is, each lowering their Defence, and is a mask still", async () => {
+    it("spends a mask's ten spells on whoever attacks its wearer, each lowering their Defence, and is a mask still", async () => {
         const goblin = foes.get('rs:goblin')!;
         const natural = goblin.skills.defence.level;
         goblin.skills.setLevel('hitpoints', 5000);
         combatStateOf(goblin).maxHitpoints = 5000;
-        wear('head', 'rs:black_mask:10');
-        const said: string[] = [];
-        for (let round = 0; round < 60 && self().getEquippedItem('head')?.itemId !== id('rs:black_mask'); round++) {
-            for (let blow = 0; blow < 20; blow++) {
-                queueHit(goblin, { source: self(), damage: 0, kind: 'miss', combatType: 'melee', delay: 0 });
+        const blows = async (from: Npc | 'self', count = 20): Promise<string[]> => {
+            const [source, target] = from === 'self' ? [self(), goblin] : [from, self()];
+            for (let blow = 0; blow < count; blow++) {
+                queueHit(target, { source, damage: 0, kind: 'miss', combatType: 'melee', delay: 0 });
             }
-            said.push(...lines((await time.advance(1)).observations));
+            const said = lines((await time.advance(1)).observations).filter(line => line.startsWith('Your black mask'));
             setHitpoints(self(), 99);
+            return said;
+        };
+        const never = async (from: Npc | 'self'): Promise<void> => {
+            for (let round = 0; round < 10; round++) {
+                expect(await blows(from)).toEqual([]);
+            }
+        };
+        // Five tiles off and rooted there: no blow falls but those of this scene
+        goblin.freeze(1000);
+        wear('head', 'rs:black_mask:10');
+        // Not by the wearer's own blows, nor by one half dead, nor by one it has weakened already
+        await never('self');
+        setHitpoints(goblin, 2499);
+        await never(goblin);
+        setHitpoints(goblin, 5000);
+        goblin.skills.setLevel('defence', natural - 1);
+        await never(goblin);
+
+        const said: string[] = [];
+        let lowest = natural;
+        for (let round = 0; round < 60 && self().getEquippedItem('head')?.itemId !== id('rs:black_mask'); round++) {
+            goblin.skills.setLevel('defence', natural);
+            said.push(...(await blows(goblin)));
+            lowest = Math.min(lowest, goblin.skills.defence.level);
         }
-        expect(said.filter(line => line.startsWith('Your black mask'))).toEqual(
+        expect(said).toEqual(
             [9, 8, 7, 6, 5, 4, 3, 2, 1, 'no'].map(left => `Your black mask startles your enemy, you have ${left} charges left.`),
         );
-        expect(goblin.skills.defence.level).toBeLessThan(natural);
+        expect(lowest).toBe(Math.max(0, natural - 3));
         expect(self().getEquippedItem('head')?.itemId).toBe(id('rs:black_mask'));
         wear('head', null);
     }, 240_000);

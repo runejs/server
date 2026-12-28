@@ -55,6 +55,10 @@ const OF_THE_MOMENT: ReadonlySet<number> = new Set([
 /** The sounds the log has already told of, that asked for more than the packet of a sound at a tile can hold. */
 const soundsBeyond = new Set<number>();
 
+/** The client is told of a pile on the ground in two bytes: a larger one is shown as large as they go (Lost City 377, ObjAddEncoder.ts), and picked up whole. */
+const MOST_SHOWN = 0xffff;
+const shownAmount = ({ amount }: WorldItem): number => Math.min(amount, MOST_SHOWN);
+
 /**
  * A helper class for sending various network packets back to the game client.
  */
@@ -333,7 +337,7 @@ export class OutboundPacketHandler {
                     const offset = this.getChunkPositionOffset(update.worldItem.position.x, update.worldItem.position.y, chunk);
                     packet.put(175, 'BYTE');
                     packet.put(update.worldItem.itemId, 'SHORT', 'LITTLE_ENDIAN');
-                    packet.put(update.worldItem.amount, 'SHORT');
+                    packet.put(shownAmount(update.worldItem), 'SHORT');
                     packet.put(offset, 'BYTE');
                 }
             } else if (update.type === 'REMOVE') {
@@ -377,7 +381,7 @@ export class OutboundPacketHandler {
 
         const packet = new Packet(175);
         packet.put(worldItem.itemId, 'SHORT', 'LITTLE_ENDIAN');
-        packet.put(worldItem.amount, 'SHORT');
+        packet.put(shownAmount(worldItem), 'SHORT');
         packet.put(offset, 'BYTE');
 
         this.queue(packet);

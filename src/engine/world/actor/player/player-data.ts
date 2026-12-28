@@ -74,7 +74,6 @@ export interface PlayerSave {
     runEnergy?: number;
     questList: PlayerQuest[];
     musicTracks: Array<number>;
-    achievements: string[];
     friendsList: string[];
     ignoreList: string[];
 }
@@ -161,7 +160,6 @@ export const saveOf = (player: Player): string => {
         runEnergy: player.runEnergy,
         questList: player.quests,
         musicTracks: player.musicTracks,
-        achievements: player.achievements,
         friendsList: [...player.social.friends],
         ignoreList: [...player.social.ignored],
     };

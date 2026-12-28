@@ -30,9 +30,7 @@ export const isTeleblocked = (player: Player): boolean => teleblockTicksLeft(pla
 /**
  * Blocks the target's teleports as a landed cast does, telling them so; false when they are already blocked. The line is
  * the RuneScape wiki's: OSRS's naming the caster and the time left is from 2015-2017 (plans/server/review/combat-hits.md
- * TB-6; the exact 2006 wording is still a needs-source row).
- *
- * UNVERIFIED (CB-12): the line is a later wiki page's. A 2005-07 video would settle it.
+ * TB-6), and it is on a film of 6 September 2006 (tOUAeowTkCM, 2:00).
  */
 export const teleblock = (target: Player, caster: Player): boolean => {
     if (isTeleblocked(target)) {
@@ -48,9 +46,18 @@ export const endTeleblock = (player: Player): void => {
     delete player.savedMetadata[SAVED];
 };
 
+/** Content's own say over a teleport the player tries: true when it keeps them here, and has told them why. */
+export type TeleportRule = (player: Player) => boolean;
+const teleportRules = new Map<string, TeleportRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setTeleportRule = (name: string, rule: TeleportRule): void => {
+    teleportRules.set(name, rule);
+};
+
 /**
- * Whether a teleport the player tries is stopped, telling them so. The words are OSRS's, recorded (rsprox 435): "A teleport
- * block has been cast on you. It should wear off in 1 minute, 27 seconds."; the time left came on 2 March 2017 (the
+ * Whether a teleport the player tries is stopped, telling them so, by a block or by content's own rule. The words are OSRS's, recorded (rsprox
+ * 435): "A teleport block has been cast on you. It should wear off in 1 minute, 27 seconds."; the time left came on 2 March 2017 (the
  * wiki's changes), so 2006 had only the first sentence.
  *
  * UNVERIFIED (CB-12): that the first sentence was there before 2017, on its own. A 2005-07 video of a blocked teleport
@@ -58,7 +65,7 @@ export const endTeleblock = (player: Player): void => {
  */
 export const teleportBlocked = (player: Player): boolean => {
     if (!isTeleblocked(player)) {
-        return false;
+        return [...teleportRules.values()].some(rule => rule(player));
     }
     player.sendMessage('A teleport block has been cast on you.');
     return true;

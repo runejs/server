@@ -1,5 +1,4 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue } from '@engine/world/actor/dialogue';
@@ -34,7 +33,11 @@ import { type Stay, awaited, roomEvent, stayIn, things } from './core/rooms';
  * much as here, is measured on films of April to November 2007 (2gpzn9oNdy0, A0V4NJn11ow, pKHsMpdT0oY, yCBpihIGy68): five minutes in
  * all, where RuneHQ has four.
  *
- * UNVERIFIED (MR-62): what is in the chests, its words and the hundredth part each costs, all OSRS's but the words; and which walls say
+ * What a chest says of what is in it is on film, 24 May 2007 (yCBpihIGy68): the bronze arrows (0:59), a defence potion (1:07) and the bolts, which
+ * "The chest has sent ... to your bank account." (0:25). The other words and "Awww, it's empty!" are Lost City 289's, by that film and two more.
+ *
+ * UNVERIFIED (MR-62): what is in the chests and the hundredth part each costs, all OSRS's; that a thing goes to the bank when there is no room for
+ * it, and when there is none in the bank either, to the ground; and which walls say
  * "I can't open that!", as some do on film: here the plain ones, for the one-way doors are recorded with the other line.
  */
 const KEY = 'maze';
@@ -45,6 +48,7 @@ const LEFT_VARP = 531;
 const WANTED = "You need to reach the maze centre, then you'll be returned to where you were.";
 const WRONG_WAY = "I don't think that's the right way.";
 const NO_DOOR = "I can't open that!";
+const EMPTY = "Awww, it's empty!";
 
 const WALL = 'rs:object/3626';
 const DOOR = 'rs:object/3628';
@@ -153,20 +157,24 @@ const goThrough =
     };
 
 const opensChest = ({ player, object }: { player: Player; object: LandscapeObject }): void => {
-    const { item: found, amount } = oneOf(chest);
+    const { item: found, amount, called } = oneOf(chest);
     player.playAnimation(OPEN_CHEST.animation);
     player.playSound(OPEN_CHEST.sound);
     void player.instance.replaceGameObject(OPEN_CHEST.object, object, OPEN_CHEST.ticks);
-    giveOrDrop(player, { itemId: gameId(found), amount });
+    const thing = { itemId: gameId(found), amount };
+    const isBanked = !player.inventory.canFit(thing) && player.bank.addStacking(thing) !== null;
+    if (!isBanked) {
+        giveOrDrop(player, thing);
+    }
     const stay = stayIn(player, KEY);
     const percent = stay && left.get(stay);
     if (percent) {
         leave(stay, percent - 1);
     }
-    const name = findItem(gameId(found))?.name.toLowerCase() ?? '';
+    const words = `You've found ${called}!`;
     void dialogue(
         [player],
-        [item => [found, `You find ${amount > 1 ? `${amount} ${name}s` : `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`} in the chest.`]],
+        [item => [found, isBanked ? `${words}\nThe chest has sent ${amount > 1 ? 'them' : 'it'} to your bank account.` : words]],
     );
 };
 
@@ -193,7 +201,7 @@ export default {
             objectIds: 'rs:object/3636',
             options: 'search',
             walkTo: true,
-            handler: ({ player }) => player.sendMessage('You find nothing.'),
+            handler: ({ player }) => void dialogue([player], [text => EMPTY]),
         },
         {
             type: 'object_interaction',
