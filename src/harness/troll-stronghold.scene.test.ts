@@ -1,10 +1,12 @@
 import * as config from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
+import { hasLineOfWalk } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
-import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { npcSoundsOf } from '@plugins/combat/core/sounds';
+import { isFree } from '@plugins/combat/core/squares';
 import { Stage } from '@plugins/quests/troll-stronghold/stages';
 import { ROUND_GUARDS, onRound } from '@plugins/world/trollheim/storeroom-rounds';
 import type { Observation } from './clock';
@@ -317,6 +319,46 @@ describe('its trolls', () => {
         return undefined;
     };
 
+    const isUnder = ({ position: { x, y }, size }: Npc): boolean => {
+        const me = self().position;
+        return me.x >= x && me.x < x + size && me.y >= y && me.y < y + size;
+    };
+    /** On the ground, and in the sight, of a troll that looks a tile about its south-western one. */
+    const besideOf = ({ position: { x, y, level } }: Npc): Position =>
+        [
+            [-1, 0],
+            [0, -1],
+            [-1, 1],
+            [1, -1],
+        ]
+            .map(([dx, dy]) => new Position(x + dx, y + dy, level))
+            .find(tile => isFree(self(), tile) && hasLineOfWalk(tile, new Position(x, y, level), scene.world.globalInstance))!;
+    /**
+     * Stands beside a troll until one of them strikes, and gives that one; goes after it when it strolls off, and out from under it. A troll two tiles
+     * wide that stands over its foe takes a step a tick at random, as in Lost City, and needs two the same way: in a corner that may take a minute.
+     */
+    const goesUpTo = async (near: Npc, atMost: number): Promise<Npc | undefined> => {
+        for (let tick = 0; tick < atMost; tick++) {
+            const isAfterThem = combatStateOf(near).target === self();
+            if (isUnder(near) || (!isAfterThem && !self().position.withinInteractionDistance(near.position, 1))) {
+                self().teleport(besideOf(near));
+            }
+            const striker = await whoever(STRIKES, 1);
+            if (striker) {
+                return striker;
+            }
+        }
+        return undefined;
+    };
+    const trollBy = (kind: RegExp, [x, y, level]: Tile): Npc =>
+        scene.world.npcList.find(
+            npc =>
+                npc?.exists &&
+                kind.test(npc.key) &&
+                npc.position.level === level &&
+                npc.position.withinInteractionDistance(new Position(x, y, level), 12),
+        )!;
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1106, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { x: 2842, y: 3691 }, skills: { attack: 99, hitpoints: 99, defence: 99 } });
@@ -334,17 +376,10 @@ describe('its trolls', () => {
         ['a troll general', /^rs:troll_general/, [2831, 10088, 2]],
     ] as [string, RegExp, Tile][])(
         'fall upon whoever comes near, fight and die: %s',
-        async (_troll, kind, [x, y, level]) => {
-            const near = scene.world.npcList.find(
-                npc =>
-                    npc?.exists &&
-                    kind.test(npc.key) &&
-                    npc.position.level === level &&
-                    npc.position.withinInteractionDistance(new Position(x, y, level), 12),
-            )!;
-            self().teleport(near.position.copy());
+        async (_troll, kind, tile) => {
+            const near = trollBy(kind, tile);
             // Nobody has touched it yet
-            const troll = (await whoever(STRIKES, 40))!;
+            const troll = (await goesUpTo(near, 20))!;
             expect(troll.key).toMatch(/^rs:(mountain_troll|troll_general)/);
             const { ref } = (await player.look(8)).entities.find(({ type, index }) => type === 'npc' && index === near.worldIndex)!;
             await player.click(ref, 'Attack');
@@ -363,8 +398,7 @@ describe('its trolls', () => {
     );
 
     it('hold nobody who walks out from among them', async () => {
-        self().teleport(new Position(2836, 10086, 2));
-        expect(await whoever(STRIKES, 40)).toBeDefined();
+        expect(await goesUpTo(trollBy(/^rs:mountain_troll/, [2836, 10086, 2]), 20)).toBeDefined();
         await walkOnFoot(player, time, { x: 2837, y: 10090 });
         await foot.use(3774, [2838, 10090], 'Leave');
         expect(foot.where()).toEqual([2840, 3690, 0]);
