@@ -9,6 +9,7 @@ import { type Area, areaContains } from '@engine/world/map/area';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
+import { fillsStaff } from '@plugins/combat/ibans-staff.plugin';
 import { protectsFrom } from '@plugins/combat/prayer/prayers';
 import { takeOne } from '@plugins/items/take-one';
 import { showStage } from '@plugins/objects/staged-object';
@@ -225,7 +226,11 @@ const endsIban = async (player: Player, iban: Npc): Promise<void> => {
         player.sendMessage(`Iban: ${line}`);
         iban.say(line);
     };
-    const findsLoot = evenIfTheyLeave(player, () => LOOT.forEach(([item, amount]) => gives(player, item, amount)));
+    const findsLoot = evenIfTheyLeave(player, () => {
+        // "This staff has 120 charges" (tip.it, 28 September 2006), and so Lost City
+        fillsStaff(player);
+        LOOT.forEach(([item, amount]) => gives(player, item, amount));
+    });
     player.sendMessage('You throw the doll of Iban into the pit...');
     await pDelay(1);
     says("What's happening? It's dark here...so dark!");

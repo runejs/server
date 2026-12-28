@@ -195,6 +195,8 @@ describe('Underground Pass, the great cavern', () => {
             await put(2355, 9908);
             const slain = await since(async () => {
                 await walker.fight('Kalrag');
+                // Gone before the rest of it is told
+                expect(lines.at(-1)).toBe('Kalrag slumps to the floor...');
                 await time.advance(8);
             });
             expect(slain).toEqual([
@@ -265,6 +267,9 @@ describe('Underground Pass, the great cavern', () => {
             );
             expect([...stands(), stage()]).toEqual([2482, 9607, 0, Stage.ibanIsDead]);
             expect([Item.staff, 'rs:death_rune', 'rs:fire_rune'].map(key => walker.count(key))).toEqual([1, 15, 30]);
+            expect(await since(() => walker.item(Item.staff, 'Check').then(() => time.advance(2)))).toEqual([
+                'You have 120 charges left on the staff.',
+            ]);
         },
         PLAY,
     );

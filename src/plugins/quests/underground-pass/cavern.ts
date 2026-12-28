@@ -268,8 +268,17 @@ export const lightsTomb = async ({ player }: ItemOnObjectAction): Promise<void> 
 export const KALRAG = 'rs:kalrag';
 const HIS_BROOD = 'rs:blessed_spider';
 const BROOD_NEAR = 5;
+const tells = async (player: Player, lines: string[]): Promise<void> => {
+    for (const line of lines) {
+        await activeWorld.ticks(2);
+        if (!player.inWorld || isDying(player)) {
+            return;
+        }
+        player.sendMessage(line);
+    }
+};
 /** What the smearing is about. It is done as he falls, so that nobody loses it who runs from the brood before the last line. */
-export const kalragDies: npcDeathActionHandler = async ({ killer }) => {
+export const kalragDies: npcDeathActionHandler = ({ killer }) => {
     if (!killer || !isPlayer(killer)) {
         return;
     }
@@ -301,11 +310,6 @@ export const kalragDies: npcDeathActionHandler = async ({ killer }) => {
     } else {
         lines.push('You smear the doll of Iban in the poisoned blood...', 'It smells horrific.');
     }
-    for (const line of lines) {
-        await activeWorld.ticks(2);
-        if (!player.inWorld || isDying(player)) {
-            return;
-        }
-        player.sendMessage(line);
-    }
+    // Nobody waits for it: he would lie there until it is told
+    void tells(player, lines);
 };
