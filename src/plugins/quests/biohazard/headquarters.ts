@@ -150,6 +150,11 @@ export const usesKeyOnGate: itemOnObjectActionHandler = async ({ player, object 
     }
 };
 
+/** Down to where Mourning's Ends goes, which is not built. */
+export const triesTrapdoor: objectInteractionActionHandler = ({ player }) => {
+    player.sendMessage('The trapdoor is bolted on the other side.');
+};
+
 /** The crate among the others upstairs. Whoever has lost the distillator finds another, for as long as Elena waits for it. */
 export const searchesCrate: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You search the crate...');

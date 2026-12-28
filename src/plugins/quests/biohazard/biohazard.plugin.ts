@@ -18,6 +18,7 @@ import {
     talkToIllMourner,
     talkToNurse,
     talkToSickMourner,
+    triesTrapdoor,
     usesKeyOnGate,
 } from './headquarters';
 import { BIOHAZARD_JOURNAL } from './journal';
@@ -95,6 +96,7 @@ export default {
         { ...clicked, objectIds: QUARTERS_GATE, options: 'open', handler: opensGate },
         { ...usedOn, objectIds: QUARTERS_GATE, itemIds: Item.key, handler: usesKeyOnGate },
         { ...clicked, objectIds: object(2064), options: 'search', handler: searchesCrate },
+        { ...clicked, objectIds: object(8783), options: 'open', handler: triesTrapdoor },
         ...classicTalkHooks('rs:mourner:371', QUEST_ID, talkToIllMourner),
         ...classicTalkHooks(SICK_MOURNER, QUEST_ID, talkToSickMourner),
         { type: 'npc_death', npcs: SICK_MOURNER, handler: sickMournerDies },

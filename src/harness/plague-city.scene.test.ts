@@ -35,7 +35,7 @@ describe('Plague City', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 165, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
-        scene.placePlayer({ at: { x: GARDEN[0], y: GARDEN[1] }, skills: { hitpoints: 99, defence: 99 } });
+        scene.placePlayer({ at: { x: GARDEN[0], y: GARDEN[1] }, skills: { hitpoints: 99, defence: 99, cooking: 10 } });
         const begun = await scene.begin();
         ({ time } = begun);
         walker = new Walker(scene, begun.player, time);
@@ -203,7 +203,6 @@ describe('Plague City', () => {
             await walker.closeScreen();
 
             give('rs:chocolate_dust', 'rs:bucket_of_milk', 'rs:snape_grass');
-            trainedCook();
             await walker.combine('rs:chocolate_dust', 'rs:bucket_of_milk');
             await walker.combine('rs:snape_grass', 'rs:chocolatey_milk');
             expect(walker.count(Item.cure)).toBe(1);
@@ -216,9 +215,6 @@ describe('Plague City', () => {
         },
         PLAY,
     );
-    const trainedCook = (): void => {
-        walker.me.skills.setLevel('cooking', 4);
-    };
 
     it(
         'slips in with the warrant, finds the key, and lets Elena out',
