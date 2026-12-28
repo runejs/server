@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { standsFor } from '@engine/world/script-length';
 import { LOOT_LIES_TICKS } from '@plugins/combat/core/drop-for';
+import { showStage } from '@plugins/objects/staged-object';
 import type { LandscapeObject } from '@runejs/filestore';
 import { opens } from '../../../../data/config/furniture.json';
 import { type Scroll, scrollOf } from './scrolls';
@@ -33,7 +34,7 @@ const openWith = async (player: Player, object: LandscapeObject, { scroll, searc
     player.playAnimation(OPEN);
     player.playSound(SOUNDS[kind]);
     await player.delayManager.scriptDelay(0);
-    void player.instance.replaceGameObject(open, object, STANDS_OPEN_TICKS);
+    void showStage(player.instance, object, open, STANDS_OPEN_TICKS);
     await player.delayManager.scriptDelay(0);
     const key = search!.lock?.key;
     if (key !== undefined) {

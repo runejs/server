@@ -106,7 +106,7 @@ describe('things on the map that answered nothing', () => {
             await walker.use('Chest', 'Open', { near: chest });
             expect(objectsAt(chest.x, chest.y)).toEqual([14774]);
             await walker.use('Chest', 'Search', { near: chest });
-            expect(walker.chat.splice(0)).toEqual(['You find nothing.']);
+            expect(walker.chat.splice(0)).toEqual(['You search the chest but find nothing.']);
             await walker.use('Chest', 'Close', { near: chest });
             expect(objectsAt(chest.x, chest.y)).toEqual([]);
         },

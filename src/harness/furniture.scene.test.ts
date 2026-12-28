@@ -156,7 +156,7 @@ describe('furniture', () => {
 
     it('opens, searches and shuts a chest', () => {
         expect(results.chestOpened).toContain(378);
-        expect(results.chestSearch).toEqual(['You find nothing.']);
+        expect(results.chestSearch).toEqual(['You search the chest but find nothing.']);
         expect(results.chestShut).toContain(375);
         expect(results.chestShut).not.toContain(378);
     });
@@ -311,6 +311,33 @@ describe('furniture about F2P towns', () => {
         expect(
             (await player.look(3)).entities.filter(e => e.type === 'object' && e.at.x === at.x && e.at.y === at.y).map(e => e.id),
         ).toEqual([OPEN]);
+    });
+
+    it('shuts a chest that stands in for another as an ordinary one, and the map has its own back in time (OSRS 3231, t4986 to t5548)', async () => {
+        const [ROCK_CHEST, OPEN, SHUT, STANDS] = [2380, 378, 375, 299];
+        const at = new Position(3367, 3338, 0);
+        const self = scene.world.findPlayer(scene.username)!;
+        self.inventory.clear();
+        await standAt(at.x - 1, at.y);
+        /** What stands there: for the server, and in the client. */
+        const there = async () => [
+            [ROCK_CHEST, OPEN, SHUT].filter(id => scene.world.findObjectAtLocation(self, id, at).object),
+            (await player.look(3)).entities.filter(e => e.type === 'object' && e.at.x === at.x && e.at.y === at.y).map(e => e.id),
+        ];
+        const both = (id: number) => [[id], [id]];
+        await click([ROCK_CHEST], 'Open', 4);
+        expect(await there()).toEqual(both(OPEN));
+        await click([OPEN], 'Shut', 4);
+        expect(await there()).toEqual(both(SHUT));
+        await click([SHUT], 'Open', 4);
+        expect(await there()).toEqual(both(OPEN));
+        // The rock came of the first opening alone
+        expect(self.inventory.items.filter(Boolean)).toHaveLength(1);
+        await click([OPEN], 'Shut', 4);
+        await time.advance(STANDS - 5);
+        expect(await there()).toEqual(both(SHUT));
+        await time.advance(5);
+        expect(await there()).toEqual(both(ROCK_CHEST));
     });
 
     it("opens, searches and closes Draynor's wardrobe, with its sounds", () => {
