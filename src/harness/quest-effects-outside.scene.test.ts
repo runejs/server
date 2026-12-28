@@ -29,7 +29,10 @@ describe('what quests open in the world outside them', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1936, leaveOutNpcSpawns: [] });
-        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { attack: 99, defence: 99, ranged: 99, magic: 99 } });
+        // At 99 in all that the quests below reward: a level gained is told of in the middle of something else
+        const rewarded = ['strength', 'hitpoints', 'fishing', 'thieving', 'agility', 'crafting', 'fletching', 'woodcutting'] as const;
+        const skills = Object.fromEntries(['attack', 'defence', 'ranged', 'magic', ...rewarded].map(skill => [skill, 99]));
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills });
         ({ player, time } = await scene.begin());
         q = quester(scene, player, time);
         await time.advance(2);
