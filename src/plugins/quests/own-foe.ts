@@ -3,6 +3,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
 import type { Direction } from '@engine/world/direction';
+import type { WorldInstance } from '@engine/world/instances';
 import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
@@ -35,11 +36,12 @@ export const foeOf = (player: Player, forms: readonly string[]): Npc | undefined
     [...foes.values()].find(foe => foe.player === player && forms.includes(foe.npc.key) && foe.npc.exists && !isDying(foe.npc))?.npc;
 export const isFoeOf = (npc: Npc, player: Player): boolean => foes.get(npc)?.player === player;
 export const ownerOf = (npc: Npc): Player | undefined => foes.get(npc)?.player;
-/** Those of these forms within so many tiles, whosever they are. */
-export const foesNear = ({ x, y, level }: Position, tiles: number, forms: readonly string[]): Npc[] =>
+/** Those of these forms in that world within so many tiles, whosever they are. */
+export const foesNear = (world: WorldInstance, { x, y, level }: Position, tiles: number, forms: readonly string[]): Npc[] =>
     [...foes.keys()].filter(
-        ({ key, exists, position }) =>
+        ({ key, exists, position, instance }) =>
             exists &&
+            instance === world &&
             forms.includes(key) &&
             position.level === level &&
             Math.abs(position.x - x) <= tiles &&

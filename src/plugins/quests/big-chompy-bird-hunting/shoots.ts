@@ -40,7 +40,7 @@ const looksUp = async (rantz: Npc): Promise<void> => {
     if (randomBetween(1, LOOKS_UP_ONE_IN) !== 1) {
         return;
     }
-    const bird = foesNear(LOOKS_OVER, SEES, [BIRD]).find(
+    const bird = foesNear(rantz.instance, LOOKS_OVER, SEES, [BIRD]).find(
         each => lastShotAt.get(rantz) !== each && hasLineOfSight(rantz.position, each.position, 2, 1, rantz.instance),
     );
     const player = bird && ownerOf(bird);

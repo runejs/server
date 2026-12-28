@@ -15,7 +15,8 @@ const NEEDS = [
     ['ranged', 30, 'Ranging'],
 ] as const;
 const notBegun = (player: Player): string => {
-    const has = NEEDS.map(([skill, level]) => player.skills.getLevel(skill, true) >= level);
+    // By what was learnt, whatever a drink has taken of it: Lost City's stat_base
+    const has = NEEDS.map(([skill, level]) => player.skills[skill].levelForExp >= level);
     return journal(
         `I can start this quest by speaking to the ogre ${red('Rantz')} who\nlives ${red('East')} of the ${red('Ogre City')}, ${red('North')} of the ${red('Swamp Pool')}.`,
         'To complete this quest I need:',
