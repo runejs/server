@@ -37,6 +37,7 @@ const playerWith = (progress: QuestKey, state: Partial<WorkshopState> = {}, carr
         playSound: jest.fn(),
         playAnimation: jest.fn(),
         onLogout: () => () => undefined,
+        onLeave: () => () => undefined,
         position: { x: 0, y: 0, level: 0, copy: () => ({ x: 0, y: 0, level: 0 }) },
         inWorld: true,
         metadata: {},
