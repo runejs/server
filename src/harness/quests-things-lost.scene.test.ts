@@ -70,7 +70,7 @@ describe('What is lost on a quest', () => {
         scene = await Scene.create({ seed: 1228, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         scene.placePlayer({
             at: { x: 3204, y: 3472, level: 0 },
-            skills: { hitpoints: 99, defence: 99, crafting: 60 },
+            skills: { hitpoints: 99, defence: 99, crafting: 60, herblore: 15 },
             settings: { runEnabled: true },
         });
         const begun = await scene.begin();
@@ -648,9 +648,8 @@ describe('What is lost on a quest', () => {
                 expect(counts('rs:diary:3395')).toEqual([1]);
             }
             await stands(SHADES, MorttonStage.madeSerum, [3482, 3278], { items: ['rs:vial:water', 'rs:ashes', 'rs:tarromin'] });
-            self().skills.setLevel('herblore', 15);
-            await walker.combine('rs:ashes', 'rs:vial:water');
-            await walker.combine('rs:tarromin', 'rs:unfinished_potion:3406');
+            expect(await hears(walker.combine('rs:ashes', 'rs:vial:water'))).toContain('You mix the ashes into the water.');
+            expect(await hears(walker.combine('rs:tarromin', 'rs:unfinished_potion:3406'))).toContain('You make serum 207.');
             expect([stage(SHADES), ...counts('rs:serum_207_3')]).toEqual([MorttonStage.madeSerum, 1]);
         },
         PLAY,
