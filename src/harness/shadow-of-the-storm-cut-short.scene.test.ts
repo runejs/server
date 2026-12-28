@@ -449,7 +449,8 @@ describe('Shadow of the Storm, cut short', () => {
             for (let step = 0; step < 40 && !isTold(); step++) {
                 const shown = await talk.text();
                 heard.push(shown.join(' '));
-                const next = ['I forgot the incantation.', CONTINUE].find(each => shown.includes(each));
+                // The answer is said aloud as well, once it is taken: a box that goes on is clicked on
+                const next = [CONTINUE, 'I forgot the incantation.'].find(each => shown.includes(each));
                 if (next && !isTold()) {
                     await talk.click(next).catch(() => undefined);
                 }
