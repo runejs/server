@@ -247,6 +247,9 @@ describe('Murder Mystery', () => {
         'has the murderer taken by the guards, and their thanks',
         async () => {
             const guilty = culprit();
+            await walker.item(SILVER.anna.clean, 'Wear');
+            await walker.step(2);
+            expect(walker.me.equipment.has(SILVER.anna.clean)).toBe(true);
             await goes([BY_THE_GUARD[0], BY_THE_GUARD[1], 0], 1);
             journal.splice(0);
             const closed = said(await walker.talk('Guard', ['I know who did it!']));
@@ -266,7 +269,7 @@ describe('Murder Mystery', () => {
                 ...ALL.map(suspect => SILVER[suspect].clean),
                 ...Object.values(THREAD),
             ];
-            expect(evidence.filter(key => walker.count(key) > 0)).toEqual([]);
+            expect(evidence.filter(key => walker.count(key) > 0 || walker.me.equipment.has(key))).toEqual([]);
             expect([walker.count('rs:coins'), ticksOf(journal, 'experience', 'crafting').length]).toEqual([2_000, 1]);
             expect(await page()).toContain('QUEST COMPLETE!');
         },

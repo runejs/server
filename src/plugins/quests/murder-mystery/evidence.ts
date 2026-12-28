@@ -336,5 +336,9 @@ export const handsOverEvidence = (player: Player): void => {
                 container.remove(slot);
             }
         });
+    const isWorn = player.equipment.items.some(item => item && evidence.has(item.itemId));
     [player.inventory, player.bank, player.equipment].forEach(goesFrom);
+    if (isWorn) {
+        player.equipmentChanged();
+    }
 };

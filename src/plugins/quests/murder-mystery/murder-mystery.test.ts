@@ -51,6 +51,7 @@ const playerAt = (progress: QuestKey, metadata: object = {}, holds: string[] = [
         equipment,
         hasItemOnPerson: (key: string) => inventory.has(key) || equipment.has(key),
         sendMessage: (line: string) => lines.push(line),
+        equipmentChanged: jest.fn(),
     } as unknown as Player;
     return { player, quest, lines, bank, equipment };
 };
@@ -152,6 +153,8 @@ describe('Murder Mystery', () => {
         handsOverEvidence(player);
         expect(held(player)).toEqual([gameId('rs:pot')]);
         expect([bank.items[3], bank.items[4]?.amount, equipment.items[2]]).toEqual([null, 5, null]);
+        // Whoever stands by sees it gone from the neck
+        expect(player.equipmentChanged).toHaveBeenCalledTimes(1);
     });
 
     it('has six barrels, six people and one name for each', () => {

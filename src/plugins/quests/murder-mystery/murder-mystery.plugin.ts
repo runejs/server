@@ -68,7 +68,7 @@ const BARKS_AFTER = [1, 40] as const;
 
 const REWARD = 2_000;
 
-// Theirs is another way of taking them, below
+// Theirs is another way of taking them, below. Telekinetic Grab fetches them all the same: Lost City names what it does not, and these are not among it
 setPickupRule('murder-mystery', (_player, itemId) => (staysOnFloor(itemId) ? [] : undefined));
 
 export default {
