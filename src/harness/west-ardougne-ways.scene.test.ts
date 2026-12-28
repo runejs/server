@@ -1,26 +1,51 @@
-import * as config from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { ObjectUser } from './util/object-user';
+import { questAt } from './util/quest-at';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
+import { told } from './util/told';
 
 /**
- * West Ardougne's ways: every one is gone through and come back by, so nobody is shut in, and with its quest on the server each
- * keeps out who has not done it and still lets them out.
+ * West Ardougne's ways: each is shut to whoever has not come so far in Plague City or Biohazard, open to whoever has, and lets out of the
+ * houses and the camp anybody at all. Whoever stood in the town on the day the quests came gets out of it by the manhole.
  */
 const TOWN: Area = { west: 2500, east: 2565, south: 3264, north: 3360 };
 type Tile = [x: number, y: number, level?: number];
-/** Each way with a tile on either side, outside and in, the quest that keeps it, and what a player it keeps out is told. */
-const WAYS: [string, number, string, Tile, Tile, string, string][] = [
-    ["the wall's doors", 8739, 'open', [2559, 3300], [2556, 3300], 'rs:biohazard', '...But they will not open.'],
-    ['the plague house', 2535, 'open', [2533, 3272], [2533, 3271], 'rs:plague_city', 'You notice a black cross on the door.'],
-    ["the Rehnisons' door", 2537, 'open', [2531, 3328], [2531, 3329], 'rs:plague_city', "Go away. We don't want any."],
-    ["Bravek's office", 2528, 'open', [2530, 3314], [2529, 3314], 'rs:plague_city', "Go away, I'm busy!"],
-    ["the headquarters' front door", 2036, 'open', [2551, 3320], [2551, 3321], 'rs:biohazard', 'Who are you? Go away!'],
-    ["the training camp's gate", 2039, 'open', [2517, 3356], [2517, 3357], 'rs:biohazard', 'This is a restricted area.'],
+type QuestStage = [quest: string, stage: number | 'complete'];
+const PLAGUE_CITY = 'rs:plague_city';
+const BIOHAZARD = 'rs:biohazard';
+/** Each way with a tile on either side, outside and in, the last stage it is shut at, the first it is open at, and what whoever is kept out is told. */
+const WAYS: [string, number, string, Tile, Tile, QuestStage, QuestStage, string][] = [
+    ["the wall's doors", 8739, 'open', [2559, 3300], [2556, 3300], [BIOHAZARD, 15], [BIOHAZARD, 'complete'], '...But they will not open.'],
+    [
+        'the plague house',
+        2535,
+        'open',
+        [2533, 3272],
+        [2533, 3271],
+        [PLAGUE_CITY, 26],
+        [PLAGUE_CITY, 28],
+        'You notice a black cross on the door.',
+    ],
+    ["the Rehnisons' door", 2537, 'open', [2531, 3328], [2531, 3329], [PLAGUE_CITY, 20], [PLAGUE_CITY, 21], "Go away. We don't want any."],
+    ["Bravek's office", 2528, 'open', [2529, 3314], [2530, 3314], [PLAGUE_CITY, 24], [PLAGUE_CITY, 25], "Go away, I'm busy!"],
+    [
+        "the training camp's gate",
+        2039,
+        'open',
+        [2517, 3356],
+        [2517, 3357],
+        [BIOHAZARD, 15],
+        [BIOHAZARD, 'complete'],
+        'This is a restricted area.',
+    ],
+    ["the headquarters' front door", 2036, 'open', [2551, 3320], [2551, 3321], [BIOHAZARD, 0], [BIOHAZARD, 6], 'Who are you? Go away!'],
+    ["the headquarters' back door", 2036, 'open', [2551, 3328], [2551, 3327], [BIOHAZARD, 10], [BIOHAZARD, 7], 'The door is locked.'],
 ];
 
 describe("West Ardougne's ways", () => {
@@ -61,58 +86,43 @@ describe("West Ardougne's ways", () => {
         await scene.destroy();
     });
 
-    it.each(WAYS)('goes in by %s, and out again', async (_, id, option, outside, inside) => {
-        expect(await from(outside, id, option)).toEqual(inside);
-        expect(await from(inside, wayFrom(id, inside), option)).toEqual(outside);
-    });
+    const atStage = (...[quest, stage]: QuestStage) => questAt(self(), quest, stage);
 
     it.each(WAYS)(
-        'with its quest on the server, keeps out by %s who has not done it, but not in',
-        async (_, id, option, outside, inside, quest, refusal) => {
-            const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === quest ? ({ id: quest } as never) : null));
-            try {
-                expect(await from(outside, id, option)).toEqual(outside);
-                const told = JSON.stringify([await player.interfaces(), (await player.look(0)).chat]);
-                expect(told).toContain(refusal);
-                self().interfaceState.closeAllSlots();
-                // The wall is shut both ways until Biohazard is done
-                expect(await from(inside, wayFrom(id, inside), option)).toEqual(id === 8739 ? inside : outside);
-            } finally {
-                find.mockRestore();
-                self().interfaceState.closeAllSlots();
-            }
+        '%s keeps out who has not come so far, and lets everybody out',
+        async (_, id, option, outside, inside, before, after, refusal) => {
+            self().equipment.clear();
+            atStage(...before);
+            const lines = told(self());
+            expect(await from(outside, id, option)).toEqual(outside);
+            await time.advance(3);
+            expect(JSON.stringify([await player.interfaces(), lines])).toContain(refusal);
+            self().interfaceState.closeAllSlots();
+            // The wall is shut both ways until Biohazard is done
+            expect(await from(inside, wayFrom(id, inside), option)).toEqual(id === 8739 ? inside : outside);
+            self().interfaceState.closeAllSlots();
+
+            atStage(...after);
+            self().equipment.set(4, { itemId: gameId('rs:doctors_gown'), amount: 1 });
+            self().teleport(tile(outside));
+            await time.advance(1);
+            await from(outside, id, option);
+            await talkThrough(player, time);
+            await time.advance(4);
+            const { x, y } = self().position;
+            expect([x, y]).toEqual(inside);
         },
     );
 
-    it.each([
-        [
-            'the door upstairs in the headquarters',
-            2034,
-            'open',
-            [2547, 3325, 1],
-            'rs:biohazard',
-            'The mourner is refusing to open the door.',
-        ],
-        ['the sewer pipe', 2542, 'climb-up', [2514, 9740], 'rs:plague_city', 'Nothing interesting happens.'],
-    ] as [string, number, string, Tile, string, string][])(
-        'with its quest on the server, is kept from %s until it is done',
-        async (_, id, option, start, quest, refusal) => {
-            const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === quest ? ({ id: quest } as never) : null));
-            const said = jest.spyOn(self(), 'sendMessage');
-            try {
-                const area = { west: start[0] - 3, east: start[0] + 3, south: start[1] - 4, north: start[1] + 4 };
-                self().teleport(tile(start));
-                await time.advance(1);
-                await use(placedIn(area, [id])[0], option);
-                expect(self().position.level).toBe(start[2] ?? 0);
-                expect(Math.abs(self().position.y - start[1])).toBeLessThanOrEqual(2);
-                expect(said.mock.calls.map(([line]) => line)).toContain(refusal);
-            } finally {
-                said.mockRestore();
-                find.mockRestore();
-            }
-        },
-    );
+    it('lets nobody to the sick upstairs who is no doctor, and anybody away from them', async () => {
+        const lines = told(self());
+        self().equipment.clear();
+        expect(await from([2546, 3325, 1], 2034, 'open')).toEqual([2546, 3325, 1]);
+        expect(lines).toContain('The mourner is refusing to open the door.');
+        expect(await from([2547, 3325, 1], 2034, 'open')).toEqual([2546, 3325, 1]);
+        self().equipment.set(4, { itemId: gameId('rs:doctors_gown'), amount: 1 });
+        expect(await from([2546, 3325, 1], 2034, 'open')).toEqual([2547, 3325, 1]);
+    });
 
     it("hears the training camp's gate grate", async () => {
         const heard = jest.spyOn(self(), 'playSound');
@@ -121,13 +131,9 @@ describe("West Ardougne's ways", () => {
         heard.mockRestore();
     });
 
-    it("goes about the mourners' headquarters: the back door, the fence behind it and the door upstairs", async () => {
-        expect(await from([2551, 3328], 2036, 'open')).toEqual([2551, 3327]);
-        expect(await from([2551, 3327], 2036, 'open')).toEqual([2551, 3328]);
+    it('goes both ways through the loose fence', async () => {
         expect(await from([2541, 3331], 2068, 'squeeze-through')).toEqual([2542, 3331]);
         expect(await from([2542, 3331], 2068, 'squeeze-through')).toEqual([2541, 3331]);
-        expect(await from([2547, 3325, 1], 2034, 'open')).toEqual([2546, 3325, 1]);
-        expect(await from([2546, 3325, 1], 2034, 'open')).toEqual([2547, 3325, 1]);
     });
 
     it("climbs the plague house's and the Rehnisons' stairs, and back again", async () => {
@@ -136,7 +142,29 @@ describe("West Ardougne's ways", () => {
         expect(await thereAndBack(scene, player, time, stairs)).toEqual([]);
     }, 200_000);
 
+    it('gets out by the manhole who stands in the town with neither quest begun, and never had a mask', async () => {
+        atStage(PLAGUE_CITY, 0);
+        atStage(BIOHAZARD, 0);
+        self().equipment.clear();
+        self().inventory.clear();
+        const [manhole] = placedIn(TOWN, [2543]).filter(({ y }) => y < 3310);
+        self().teleport(new Position(2540, 3300, 0));
+        await time.advance(1);
+        await player.walkTo(manhole.x + 1, manhole.y);
+        await time.advance(16);
+        await use(manhole, 'open');
+        await use({ ...manhole, objectId: 2544 }, 'climb-down');
+        const [mudPile] = placedIn({ west: 2510, east: 2524, south: 9732, north: 9764 }, [2533]);
+        await player.walkTo(mudPile.x, mudPile.y);
+        await time.advance(35);
+        await use(mudPile, 'climb');
+        expect(self().position).toMatchObject({ x: 2566, y: 3331 });
+    });
+
     it('goes down each manhole, and up again by the pipe or by the mud pile', async () => {
+        // Up the pipe it wants the mask on
+        atStage(PLAGUE_CITY, 'complete');
+        self().equipment.set(0, { itemId: gameId('rs:gas_mask'), amount: 1 });
         const manholes = placedIn(TOWN, [2543]);
         expect(manholes).toHaveLength(2);
         const sewer: Area = { west: 2510, east: 2524, south: 9732, north: 9764 };

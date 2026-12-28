@@ -44,10 +44,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
     'objects/doors/quest-doors.plugin.ts': [
-        [2032, 2033],
-        [2058, 2059],
-        [2060, 2061],
-        [2526, 2527],
         [3391, 3393],
         [3390, 3392],
         [2706, 1532],
@@ -70,6 +66,20 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [1600, 1522],
         [1601, 1523],
     ],
+    'quests/biohazard/guidor.ts': [[2032, 2033]],
+    'quests/biohazard/headquarters.ts': [
+        [2036, 2037],
+        [2034, 2035],
+        [2058, 2059],
+        [2060, 2061],
+    ],
+    'quests/plague-city/black-cross.ts': [
+        [2535, 2536],
+        [2526, 2527],
+    ],
+    'quests/plague-city/civic-office.ts': [[2528, 2529]],
+    'quests/plague-city/plague-city.plugin.ts': [[2054, 2055]],
+    'quests/plague-city/rehnisons.ts': [[2537, 2538]],
     'quests/black-knights-fortress/fortress-guard.ts': [
         [2337, 2340],
         [2338, 2340],
@@ -205,11 +215,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     ],
     'world/sophanem/sophanem.plugin.ts': [[6615, 6616]],
     'world/west-ardougne/west-ardougne.plugin.ts': [
-        [2535, 2536],
-        [2537, 2538],
-        [2528, 2529],
-        [2036, 2037],
-        [2034, 2035],
         [2039, 2040],
         [2041, 2042],
     ],

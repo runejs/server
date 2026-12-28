@@ -15,19 +15,22 @@ export const ALRENA = 'rs:alrena';
 const CRUSHING = 'rs:alrena:3211';
 const SMEARING = 'rs:alrena:3210';
 /**
- * UNVERIFIED (CB-120): three ticks for each of the two, which are Lost City's between her lines in the older quest; and that she crushes with
- * the one form and smears with the other, by what each holds. A film would settle it.
+ * The one grinds and the other rubs the mask, so the grinding is first. UNVERIFIED (CB-120): once round of each, which is three ticks and four; Lost
+ * City has three and three between her lines in the older quest. A film would settle it.
  */
-const EACH_TICKS = 3;
+const WORK = [
+    { form: CRUSHING, ticks: 3 },
+    { form: SMEARING, ticks: 4 },
+];
 
 const makesMask = async (player: Player, npc: Npc): Promise<boolean> => {
     void dialogue([player], [text => `Alrena crushes the berries into a smooth paste. She then smears the paste over a strange mask.`], {
         held: true,
     });
     try {
-        for (const form of [CRUSHING, SMEARING]) {
+        for (const { form, ticks } of WORK) {
             npc.transformInto(form);
-            if (!(await waitsThere(player, EACH_TICKS - 1))) {
+            if (!(await waitsThere(player, ticks - 1))) {
                 return false;
             }
         }

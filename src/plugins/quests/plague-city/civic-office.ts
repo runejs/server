@@ -18,9 +18,10 @@ import { BRAVEK, Item, Stage, comesTo, stageOf } from './stages';
 const BRAVEKS_LEAF = 2529;
 
 export const opensBraveks: objectInteractionActionHandler = async ({ player, object }) => {
-    const entering = onDoorAxis(player, object);
-    if (!entering || stageOf(player) >= Stage.spokeToClerk) {
-        await walkThroughDoor(player, object, BRAVEKS_LEAF, entering);
+    // It hangs on his side: whoever stands on its tile is in there with him, and gets out
+    const isWithHim = onDoorAxis(player, object);
+    if (isWithHim || stageOf(player) >= Stage.spokeToClerk) {
+        await walkThroughDoor(player, object, BRAVEKS_LEAF, isWithHim);
         return;
     }
     player.sendMessage(`The door won't open`);

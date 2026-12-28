@@ -120,12 +120,13 @@ export const opensHeadquarters: objectInteractionActionHandler = async ({ player
 };
 
 export const opensUpstairs: objectInteractionActionHandler = async ({ player, object }) => {
-    const entering = onDoorAxis(player, object);
-    if (entering && !wearsGown(player)) {
+    // It hangs on the inside: whoever stands on its tile is with the sick already
+    const isInside = onDoorAxis(player, object);
+    if (!isInside && !wearsGown(player)) {
         player.sendMessage('The mourner is refusing to open the door.');
         return;
     }
-    await walkThroughDoor(player, object, UPSTAIRS_LEAF, entering);
+    await walkThroughDoor(player, object, UPSTAIRS_LEAF, isInside);
 };
 
 const GATE = { left: 2058, right: 2060, leftOpen: 2059, rightOpen: 2061 };

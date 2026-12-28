@@ -76,6 +76,9 @@ export const climbsIntoHole: objectInteractionActionHandler = async ({ player })
     await goesDown(player);
 };
 
+/** farming_pour_water, 160 cycles. UNVERIFIED (CB-120): that it is this one: 2009scape's alone, which has it on this patch. A film would settle it. */
+const POURS = 2283;
+
 export const pours: itemOnObjectActionHandler = async ({ player }) => {
     const stage = stageOf(player);
     if (stage < Stage.softensSoil) {
@@ -92,6 +95,7 @@ export const pours: itemOnObjectActionHandler = async ({ player }) => {
     }
     player.inventory.set(slot, { itemId: gameId('rs:bucket'), amount: 1 });
     comesTo(player, stage + 1);
+    player.playAnimation(POURS);
     await dialogue(
         [player],
         box(

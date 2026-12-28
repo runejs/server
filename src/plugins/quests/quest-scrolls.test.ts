@@ -31,6 +31,10 @@ const SCROLLS: { [questId: string]: string[] } = {
         '18,650 Strength XP',
         '18,650 Defence XP',
     ],
+    // Not among those screenshots: the RuneScape wiki's of 18 November 2007 and Old School's of 15 March 2013, alike
+    'rs:biohazard': ['You have completed the Biohazard Quest!', '3 Quest Points', '1250 Thieving XP'],
+    // Nor is this: the RuneScape wiki's of 21 November 2007 and Old School's of 15 March 2013, alike
+    'rs:plague_city': ['You have completed the Plague City Quest!', '1 Quest Point', 'Ardougne teleport spell', '2425 Mining XP'],
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
     'rs:ernest_the_chicken': ['You have completed the Ernest The Chicken Quest!', '4 Quest Points', '300 coins'],
@@ -177,6 +181,7 @@ const SCROLLS: { [questId: string]: string[] } = {
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:biohazard': 260,
     'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
     'rs:death_plateau': 260,
@@ -203,6 +208,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:lost_city': 260,
     'rs:nature_spirit': 260,
     'rs:pirates_treasure': 260,
+    'rs:plague_city': 260,
     'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
     'rs:the_restless_ghost': 200,
@@ -242,6 +248,8 @@ const PICTURES_LOWER: { [questId: string]: number } = {
  */
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
+        // UNVERIFIED (CB-121): nobody has heard it
+        'rs:biohazard',
         'rs:black_knights_fortress',
         // UNVERIFIED (MF-193): nobody has heard it
         'rs:clock_tower',
@@ -272,6 +280,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:monks_friend',
         // UNVERIFIED (CQ-113): nobody has heard it
         'rs:nature_spirit',
+        // UNVERIFIED (CB-120): nobody has heard it
+        'rs:plague_city',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
