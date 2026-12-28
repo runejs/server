@@ -328,6 +328,23 @@ describe('Big Chompy Bird Hunting, cut short', () => {
     );
 
     it(
+        'has Fycie take a clue scroll that leads to her, by her shorter "Talk", whatever stage the quest is at',
+        async () => {
+            const CLUE = 3618;
+            for (const stage of [Stage.notStarted, 'complete' as const]) {
+                set(stage);
+                hero.player.inventory.clear();
+                hero.player.giveItem({ itemId: CLUE, amount: 1 });
+                await goesTo('rs:fycie', 'Talk');
+                await readsUntil('Human done good!');
+                await readsUntil('Fycie has given you another clue scroll!');
+                expect(hero.player.inventory.items.filter(item => item?.itemId === CLUE)).toEqual([]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
         'gives every hat one has the notches for, as long as there is room, and the rest another time',
         async () => {
             set('complete', { kills: 52 });
