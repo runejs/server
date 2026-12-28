@@ -50,11 +50,17 @@ interface Gate extends DoubleDoorLeaves {
 const isKnownAtGate = (player: Player): boolean => stageOf(player) >= Stage.gaveRelic;
 const isKnownForGold = (player: Player): boolean => stateOf(player).gold === Asked.given;
 
+/**
+ * UNVERIFIED (MT-94): nobody has recorded the city's gates. Shilo Village's metal gate has the same open leaves (1562, 1563) and is
+ * recorded with iron_door_open; Lost City 377 has grate_open here, and one sound for both ways in: let by, and clicked.
+ */
+const GATE_SOUND = 'rs:sound/iron_door_open';
+
 const letsBy = (player: Player, { left, leaf, inside, ...gate }: Gate): void => {
     const { object: door } =
         [left, gate.right].map(id => activeWorld.findObjectAtLocation(player, id, leaf)).find(({ object }) => object) ?? {};
     player.teleport(inside.copy());
-    player.playSound('rs:sound/grate_open');
+    player.playSound(GATE_SOUND);
     if (door) {
         swingDoubleDoor(player, door, { left, ...gate });
     }
@@ -160,7 +166,7 @@ export const opensGate = async ({ player, object }: ObjectInteractionAction): Pr
     const gate = GATES.find(({ left, right }) => left === object.objectId || right === object.objectId)!;
     const isEntering = onDoorAxis(player, object);
     if (!isEntering || gate.mayPass(player)) {
-        await walkThroughDoubleDoor(player, object, gate, isEntering, 'rs:sound/iron_door_open');
+        await walkThroughDoubleDoor(player, object, gate, isEntering, GATE_SOUND);
         return;
     }
     const guard = npcNear(player, gate.guard, SPEAKS_WITHIN);
