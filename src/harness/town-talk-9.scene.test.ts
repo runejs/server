@@ -96,7 +96,7 @@ describe('Gnome Stronghold, Yanille and training camp talk', () => {
     });
 
     it("has the training camp's guards and shop keeper answer", async () => {
-        expect((await talkTo(npcs.cageGuard, [])).said).toContain("they've eaten four of our children this week alone.");
+        expect((await talkTo(npcs.cageGuard, [])).said).toContain("they've eaten four children this week alone.");
         expect((await talkTo(npcs.crossbowGuard, [])).said).toContain('Fight! Fight! Fight!');
         expect((await talkTo(npcs.campKeeper, ['What do you have?'])).shop).toBe(true);
     });

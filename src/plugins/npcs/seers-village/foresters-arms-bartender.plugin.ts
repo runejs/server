@@ -6,18 +6,21 @@ import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
- * The bartender of the Forester's Arms, Seers' Village (737). No OSRS transcript records him, so his talk is Lost City
- * 377's bartender.rs2 (289's), moods and all: beer for 2 coins, a meat pie for 16, stew for 20, refused to a player
- * with no room or too few coins. Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
+ * The bartender of the Forester's Arms, Seers' Village (737): Lost City 377's bartender.rs2 (289's), moods and all, which both
+ * games' transcripts bear out: beer for 2 coins, a meat pie for 16, stew for 20, refused to a player with no room or too few
+ * coins. Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
+ *
+ * UNVERIFIED (RT-1): the messages of what was bought: both transcripts', so of August 2007 or before; the script has none.
  */
 interface Order {
     item: string;
     price: number;
+    bought: string;
 }
 
-const BEER: Order = { item: 'rs:beer', price: 2 };
-const MEAT_PIE: Order = { item: 'rs:meat_pie:0', price: 16 };
-const STEW: Order = { item: 'rs:stew', price: 20 };
+const BEER: Order = { item: 'rs:beer', price: 2, bought: 'You buy a pint of beer.' };
+const MEAT_PIE: Order = { item: 'rs:meat_pie:0', price: 16, bought: 'You buy a nice hot meat pie.' };
+const STEW: Order = { item: 'rs:stew', price: 20, bought: 'You buy a bowl of home made stew.' };
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
@@ -80,6 +83,7 @@ const serve = async (player: Player, participants: Parameters<typeof dialogue>[0
     }
     payCoins(player, order.price);
     player.giveItem(order.item);
+    player.sendMessage(order.bought);
 };
 
 export default {
