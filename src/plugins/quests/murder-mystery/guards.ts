@@ -2,6 +2,7 @@ import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.a
 import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import {
@@ -268,7 +269,7 @@ const THINKS_FOR = 3;
 
 const investigates = async (player: Player, guard: Npc): Promise<void> => {
     let isButler = false;
-    let isHandedOver = false;
+    let solves = (): void => {};
     const accusesButler: DialogueTree = [
         player => [Mood.happy, `The butler did it!`],
         guard => [
@@ -280,18 +281,18 @@ const investigates = async (player: Player, guard: Npc): Promise<void> => {
         }),
     ];
     const handsOver = (): void => {
-        isHandedOver = true;
         handsOverEvidence(player);
+        // Whoever has handed it over has solved it, whatever becomes of the last box
+        solves = evenIfTheyLeave(player, () => {
+            closesCase(player);
+            player.setQuestProgress(QUEST_ID, 'complete');
+        });
     };
     const talks = (tree: DialogueTree): Promise<boolean> => dialogue([player, { npc: guard, key: 'guard' }], tree);
     try {
         await talks(asked(player, accusesButler, handsOver));
     } finally {
-        // Whoever has handed it over has solved it, whatever becomes of the last box
-        if (isHandedOver && isUnderWay(player)) {
-            closesCase(player);
-            player.setQuestProgress(QUEST_ID, 'complete');
-        }
+        solves();
     }
     if (isButler && (await waitsThere(player, THINKS_FOR)) && guard.exists) {
         await talks([guard => [Mood.neutral, `Although having said that the butler is kind of shifty looking...`]]);

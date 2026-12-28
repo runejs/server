@@ -28,7 +28,7 @@ import { Walker } from './util/walker/walker';
 describe('Murder Mystery', () => {
     const PLAY = 900_000;
     const BY_THE_GUARD = [2741, 3571] as const;
-    const IN_THE_STUDY = [2746, 3579] as const;
+    const IN_THE_STUDY = [2746, 3577] as const;
     const LADDER = { x: 2737, y: 3582 };
     const BY_THE_LADDER = [2737, 3581] as const;
     const BY_THE_SALESMAN = [2695, 3494] as const;
@@ -95,7 +95,7 @@ describe('Murder Mystery', () => {
             await goes(WHERE.anna.barrel, 1);
             await walker.use(2656, 'Search');
             expect(heard(`I need the guards' permission to do that.`)).toHaveLength(1);
-            await walker.talk('Anna');
+            await walker.useNpc('Anna', 'Talk-to');
             expect(heard('She is ignoring you.')).toHaveLength(1);
         },
         PLAY,
@@ -208,9 +208,9 @@ describe('Murder Mystery', () => {
         'hears of the salesman who bought his poison, and has the murderer lie about it',
         async () => {
             await walker.go(...BY_THE_SALESMAN, 2);
-            const sold = said(await walker.talk('Poison salesman', ['Who did you sell Poison to at the house?']));
+            const sold = said(await walker.talk('Poison Salesman', ['Who did you sell Poison to at the house?']));
             expect(sold).toContain('Anna, Bob, Carol, David, Elizabeth and Frank all bought a bottle!');
-            const smelt = said(await walker.talk('Poison salesman', ['I have this pot I found at the murder scene...']));
+            const smelt = said(await walker.talk('Poison Salesman', ['I have this pot I found at the murder scene...']));
             expect(smelt).toContain('Perhaps someone else put it in his wine?');
             expect(poisonOf(walker.me)).toBe(Poison.sold);
             const guilty = culprit();

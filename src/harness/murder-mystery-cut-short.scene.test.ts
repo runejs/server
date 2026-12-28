@@ -34,7 +34,7 @@ describe('Murder Mystery, cut short', () => {
     const CONTINUE = 'Click here to continue';
     const ALL = Object.keys(SUSPECTS) as Suspect[];
     const BY_ANNAS_BARREL = new Position(2734, 3575, 0);
-    const IN_THE_STUDY = new Position(2746, 3579, 0);
+    const IN_THE_STUDY = new Position(2746, 3577, 0);
     /** Where one stands before each of the things poison was bought for. */
     const PLACES: Record<Suspect, [objectId: number, at: Position]> = {
         anna: [2650, new Position(2732, 3573, 0)],
@@ -114,6 +114,16 @@ describe('Murder Mystery, cut short', () => {
         return shown;
     };
 
+    const opensAnnasBarrel = async () => {
+        await put(BY_ANNAS_BARREL);
+        await hero.clicks('Search', isObject(2656));
+        await readsUntil(`You take Anna's Silver Necklace.`);
+    };
+    const findsNecklace = async () => {
+        await opensAnnasBarrel();
+        await talk().answer(CONTINUE);
+    };
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 192, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         const at = { x: BY_ANNAS_BARREL.x, y: BY_ANNAS_BARREL.y, level: 0 };
@@ -186,18 +196,18 @@ describe('Murder Mystery, cut short', () => {
     );
 
     it(
-        'gives what is found to who walks off from the box, and at the feet of who has no room',
+        'has what was found still to find for who leaves in the middle of the box, and lays it at the feet of who has no room',
         async () => {
             set(Stage.started, { murderer: 'bob' });
             fillPack(hero.player);
-            await looksAt('Search', 2656, BY_ANNAS_BARREL);
+            await findsNecklace();
             await until(() => atFeet(hero.player, SILVER.anna.clean) === 1, 5);
             carries();
-            await put(BY_ANNAS_BARREL);
-            await hero.clicks('Search', isObject(2656));
-            await readsUntil(`You take Anna's Silver Necklace.`);
+            await opensAnnasBarrel();
             await leavesAndComesBack();
-            expect(held(SILVER.anna.clean)).toBe(1);
+            expect(held(SILVER.anna.clean)).toBe(0);
+            await findsNecklace();
+            await until(() => held(SILVER.anna.clean) === 1, 5);
         },
         PLAY,
     );
@@ -210,15 +220,15 @@ describe('Murder Mystery, cut short', () => {
             await put(IN_THE_STUDY);
             await hero.clicks('Investigate', isObject(2666));
             await readsUntil('Some thread seems to have been caught');
-            await talk().click(CONTINUE);
+            await talk().answer(CONTINUE);
             await until(() => held(THREAD.red) === 1, 5);
             carries();
             expect(hasFoundThread(hero.player)).toBe(true);
             await hero.clicks('Investigate', isObject(2666));
             await readsUntil('Some thread seems to have been caught');
-            await talk().click(CONTINUE);
+            await talk().answer(CONTINUE);
             await readsUntil(`Lucky for you there's some thread left.`);
-            await talk().click(CONTINUE);
+            await talk().answer(CONTINUE);
             await until(() => held(THREAD.red) === 1, 5);
         },
         PLAY,

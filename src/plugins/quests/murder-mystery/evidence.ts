@@ -117,9 +117,8 @@ export const searchesBarrel = async ({ player, object }: ObjectInteractionAction
         player.sendMessage(thing.already);
         return;
     }
-    // It comes as the box is read, and to whoever walks off from it
-    await box(player, thing.found);
-    if (!owns(player, thing.clean)) {
+    // It comes as the box is read: whoever walks off has it still to find
+    if ((await box(player, thing.found)) && !owns(player, thing.clean)) {
         giveOrDrop(player, { itemId: gameId(thing.clean), amount: 1 });
     }
 };
@@ -176,6 +175,10 @@ export const looksAtWindow = async ({ player }: ObjectInteractionAction): Promis
     }
     giveOrDrop(player, { itemId: gameId(THREAD[colour]), amount: 1 });
 };
+
+/** Whether what lies there is not taken as other things are: the two of the study stay for the next, a dropped thread where it is. */
+export const staysOnFloor = (itemId: number): boolean =>
+    [DAGGER, PUNGENT_POT, ...Object.values(THREAD)].some(key => gameId(key) === itemId);
 
 /** Threads that have been dropped: nobody picks one up. */
 export const leavesThread = async ({ player, worldItem }: SpawnedItemInteractionAction): Promise<void> => {

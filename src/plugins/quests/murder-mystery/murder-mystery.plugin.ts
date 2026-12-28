@@ -4,6 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { setPickupRule } from '@plugins/items/item-rules';
 import { byItself } from '@plugins/npcs/by-itself';
 import { GUARD, QUEST_ID, THREAD, isUnderWay, murderVarps } from './case';
 import {
@@ -25,6 +26,7 @@ import {
     looksInSacks,
     potOnFlour,
     searchesBarrel,
+    staysOnFloor,
     takesDagger,
     takesFlour,
     takesPot,
@@ -65,6 +67,9 @@ const talk = (npcs: string | string[], handler: npcInteractionActionHandler, und
 const BARKS_AFTER = [1, 40] as const;
 
 const REWARD = 2_000;
+
+// Theirs is another way of taking them, below
+setPickupRule('murder-mystery', (_player, itemId) => (staysOnFloor(itemId) ? [] : undefined));
 
 export default {
     pluginId: 'rs:murder_mystery_quest',
