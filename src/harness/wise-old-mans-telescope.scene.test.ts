@@ -1,6 +1,7 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hasConfession, watchedTape } from '@plugins/npcs/draynor/bank-robbery/robbery-state';
+import { meetsHim } from '@plugins/npcs/draynor/wise-old-man/acquaintance';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -39,6 +40,7 @@ describe("the Wise Old Man's telescope", () => {
         await scene.spawnNpc('rs:unnamed_3820', { x: 3088, y: 3254 });
         ({ player, time } = await scene.begin());
         talk = new Conversation(player, time);
+        meetsHim(me());
         await time.advance(2);
     }, 180_000);
 
