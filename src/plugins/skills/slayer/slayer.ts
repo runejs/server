@@ -11,7 +11,7 @@ export interface SlayerTask {
     npcs: string[];
     combatLevel?: number;
     quest?: string;
-    /** None of its monsters is in the world yet, so no master gives it: slayer.test.ts holds this to the spawns. */
+    /** None of its monsters stands where players get to yet, so no master gives it: slayer.test.ts holds this to the spawns and to ways:check. */
     nowhere?: boolean;
 }
 
@@ -119,7 +119,7 @@ export const eligibleFor = (player: Player, master: SlayerMaster): Assignment[] 
 /** Whether Turael would replace this task: only one he never sets himself (Jagex's Slayer FAQ, 2007). */
 export const turaelReplaces = (taskId: string): boolean => !masters.turael.assigns.some(assignment => assignment.task === taskId);
 
-/** The task a player is on. One whose monsters are nowhere, given before masters stopped giving it, is none: they may have another. */
+/** The task a player is on. One whose monsters nobody can get to, given before masters stopped giving it, is none: any master gives another. */
 export const currentTask = (player: Player): PlayerSlayerTask | null => {
     const task = player.savedMetadata[SLAYER_KEY] as PlayerSlayerTask | undefined;
     return task && task.remaining > 0 && !tasks[task.task]?.nowhere ? task : null;

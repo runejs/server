@@ -304,7 +304,10 @@ describe('the dwarf multicannon', () => {
         const field = lonelyField(scene.world);
         self().teleport(field);
         await time.advance(3);
-        scene.removeNpcsInView(field);
+        // The cannon reaches nineteen tiles, and a rat may stroll into that from farther off
+        scene.world.npcList
+            .filter(npc => npc?.exists && Math.max(Math.abs(npc.position.x - field.x), Math.abs(npc.position.y - field.y)) < 50)
+            .forEach(npc => scene.world.deregisterNpc(npc!));
         await setUp();
         await add(BALL, CANNON, () => ballsIn(self()) === 30);
         const goblin = await scene.world.spawnNpc('rs:goblin', new Position(field.x, field.y + 4), 'SOUTH', 0, null, { respawn: false });

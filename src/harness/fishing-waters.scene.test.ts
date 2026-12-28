@@ -74,7 +74,7 @@ describe('the recorded waters', () => {
 
     it('have a shore by every tile a spot moves to', async () => {
         const waters = fishing.spots.filter(spot => '___unverified' in spot).map(({ moves }) => moves as Water);
-        expect(waters).toHaveLength(11);
+        expect(waters).toHaveLength(12);
         const cutOff: string[] = [];
         for (const [x, y] of waters.flatMap(water => fishing.moves[water] as number[][])) {
             await put(x - 1, y);
