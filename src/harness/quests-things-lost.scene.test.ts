@@ -351,7 +351,7 @@ describe('What is lost on a quest', () => {
         "has the witch's shed key and the boy's ball a second time",
         async () => {
             for (let lost = 0; lost < 2; lost++) {
-                await stands(WITCHS_HOUSE, HouseStage.unlockedBackDoor, [2908, 3471]);
+                await stands(WITCHS_HOUSE, HouseStage.readDiary, [2908, 3471]);
                 expect(await hears(walker.use('Fountain', 'Check'))).toContain('Inside it you find a small key.');
                 expect(counts('rs:key:2411')).toEqual([1]);
             }
