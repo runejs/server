@@ -87,8 +87,13 @@ describe('Varrock and Falador townsfolk talk', () => {
     });
 
     it("has the Mining Guild's dwarf turn away a miner under 60, and ask again", async () => {
-        const { said } = await talkTo(npcs.dwarf, ['What have you got in the guild?', "No thanks, I'm fine."]);
+        const { said } = await talkTo(npcs.dwarf, [
+            'What have you got in the guild?',
+            'What do you dwarves do with the ore you mine?',
+            "No thanks, I'm fine.",
+        ]);
         expect(said).toContain('Welcome to the Mining Guild. Can I help you with anything?');
         expect(said).toContain('Sorry, but rules are rules.');
+        expect(said).toContain('No, this is only a mining outpost.');
     });
 });

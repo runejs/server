@@ -57,13 +57,19 @@ const throughDoor = ({ player, object }: ObjectInteractionAction): unknown => {
 };
 
 const CAMP_GATE = { left: 2039, right: 2041, leftOpen: 2040, rightOpen: 2042 };
-const campGate = ({ player, object }: ObjectInteractionAction): unknown => {
+const guardKeepsOut = says('rs:guard:4', 'This is a restricted area.\nYou can only enter under the authority of King Lathas.');
+const campGate = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const entering = onDoorAxis(player, object);
+    if (entering && keptBy(player, BIOHAZARD)) {
+        // UNVERIFIED (RT-1): the message: both games' transcripts (Guard (Combat Training Camp)), so of August 2007 or before; Lost City has none
+        if (await guardKeepsOut(player)) {
+            player.sendMessage('The gates are locked.');
+        }
+        return;
+    }
     // The sound: UNVERIFIED (MT-71): Lost City's, and in no recording or film with sound; OSRS records iron_door_open at many gates where Lost City has this. A
     // recording of this one opening would settle it
-    return entering && keptBy(player, BIOHAZARD)
-        ? says('rs:guard:4', 'This is a restricted area.\nYou can only enter under the authority of King Lathas.')(player)
-        : walkThroughDoubleDoor(player, object, CAMP_GATE, entering, 'rs:sound/grate_open');
+    await walkThroughDoubleDoor(player, object, CAMP_GATE, entering, 'rs:sound/grate_open');
 };
 
 /** The wall's two pairs of doors, a pair each side of it, and the tiles before and behind (OSRS's too). */

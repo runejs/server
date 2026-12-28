@@ -1,6 +1,6 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { hasSailed } from './log-book';
@@ -10,10 +10,28 @@ import { Trip } from './trip';
  * What Murphy says of his trips: on the pier as OSRS has it too (recording 3273, ticks 5543 to 5577), but for its two lines about the Kraken, which came later; and Lost City 377's
  * (murphy.rs2, murphy_at_sea.rs2). That he is asked for a sextant comes first (treasure-trails/tools.plugin.ts).
  *
+ * UNVERIFIED (RT-2): his advice to who keeps sinking, and that the trawler is out already: both games' transcripts, so of August 2007 or before, and
+ * not in Lost City 377. The faces are ours, and without the Kraken the advice ends as RuneScape's does. A film of either would settle it.
  * UNVERIFIED (MF-173): what he says at sea, which is Lost City's, its small letters after Old School. A film of somebody who talks to him there would settle it.
  */
 /** On the pier he is the `npc` of an everyday talk (plain-talk.ts). */
-const DEPARTS: DialogueTree = [npc => [Mood.happy, 'Aye aye! Meet me on board the trawler. I just need to get a few things together.']];
+const DEPARTS: DialogueTree = [
+    leadTo(player =>
+        Trip.underWay
+            ? [
+                  npc => [Mood.happy, 'Aye aye! Meet me on board the trawler.'],
+                  npc => [
+                      Mood.confused,
+                      "Oh hang on. I'm already on a fishing trip with someone. You'll have to try back in a few minutes.",
+                  ],
+                  player => [Mood.confused, 'How can you be here and on board the boat?!'],
+                  npc => [Mood.neutral, `That's Game Magic, ${player.appearance.gender === 1 ? 'lass' : 'son'}.`],
+                  player => [Mood.shock, 'What?!'],
+                  npc => [Mood.neutral, 'Never mind. Just try back later OK?'],
+              ]
+            : [npc => [Mood.happy, 'Aye aye! Meet me on board the trawler. I just need to get a few things together.']],
+    ),
+];
 const WHAT_FISH = 'What fish do you catch?';
 const NOT_SAFE = "Your boat doesn't look too safe.";
 const COULD_I_HELP = 'Could I help?';
@@ -82,12 +100,28 @@ const atFirst: DialogueTree = [
         couldIHelp,
     ],
 ];
+const KEEP_SINKING = 'We keep sinking! Can you give me some advice?';
+const advice: DialogueTree = [
+    player => [Mood.sad, KEEP_SINKING],
+    npc => [Mood.happy, "Aye aye matey! We'll soon get you ship shape!"],
+    npc => [Mood.neutral, 'You need a fishing level of 15 or above to catch any fish on the trawler.'],
+    npc => [Mood.neutral, "On occasions the net rips, so you'll need some rope to repair it."],
+    npc => [Mood.neutral, "Repairing the net is difficult in the harsh conditions so you'll find it easier with a higher crafting level."],
+    player => [Mood.neutral, 'Ah yes, got it.'],
+    npc => [Mood.bored, "There's also a slight problem with leaks."],
+    player => [Mood.bored, "Don't say!"],
+    npc => [Mood.happy, "Nothing some swamp paste won't fix..."],
+    player => [Mood.happy, 'Right so I need lots of swamp paste and plenty of rope. Thanks Murphy!'],
+    npc => [Mood.happy, 'If all else fails use a bailing bucket!'],
+];
 const again: DialogueTree = [
     player => [Mood.happy, 'Hello again Murphy.'],
     npc => [Mood.happy, 'Good day to you land lover.\nFancy hitting the high seas again?'],
     options => [
         'No thanks, I still feel ill from last time.',
         [player => [Mood.neutral, 'No thanks, I still feel ill from last time.'], npc => [Mood.bored, 'Hah! ...Softy.']],
+        KEEP_SINKING,
+        advice,
         "Yes, let's do it!",
         [player => [Mood.happy, "Yes, let's do it!"], ...DEPARTS],
     ],

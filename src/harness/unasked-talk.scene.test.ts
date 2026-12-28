@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { LOST_ON_KARAMJA, lostOnKaramja } from '@plugins/npcs/talk/citizens';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -97,8 +98,30 @@ describe('those nobody had asked', () => {
         expect(chat).toContain("The guard won't talk whilst on duty.");
     }, 300_000);
 
+    it('the man lost on Karamja, and Gabooty of his two shops', async () => {
+        const cries = lostOnKaramja.flat().map(line => (line as (npc: string) => [number, string])('npc')[1]);
+        const said = await talk(LOST_ON_KARAMJA);
+        expect(cries.filter(cry => said.includes(cry))).toHaveLength(1);
+        const told = await talk(
+            'rs:gabooty',
+            'What do you do here?',
+            'What are trading sticks?',
+            'You run a shop?',
+            'Why do you only take one sort of Gnome cocktail?',
+            'Can I take a look at what you have to sell?',
+            'The Drinks Store',
+        );
+        expect(told).toContain("it's the Tai Bwo cooperative... catchy name huh!");
+        expect(told).toContain('makes for an interesting tipple!');
+        expect((await player.look(0)).interfaces.screen).toBe(SHOP);
+        const again = await talk('rs:gabooty', 'What do you do here?', 'I want to ask another question.', 'Ok, thanks.');
+        expect(again).toContain('Sure, what do you want to ask?');
+    }, 120_000);
+
     it('people at their posts', async () => {
-        expect(await talk('rs:guard:3')).toContain('Goblins! They wander everywhere');
+        const mineGuard = await talk('rs:guard:3');
+        expect(mineGuard).toContain('Goblins! They wander everywhere');
+        expect(mineGuard).toContain("Alright, I'll leave you alone now.");
         expect(await talk('rs:guard:2705', "No-one, there's no-one here.")).toContain('Maybe you should leave him alone now.');
         expect(await talk('rs:black_knight_captain')).toContain('what are you doing out of uniform?');
         expect(await talk('rs:ruantun', 'Can I use your anvil?')).toContain('Of courssse you may...');

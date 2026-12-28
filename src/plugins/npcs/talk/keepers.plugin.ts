@@ -10,12 +10,15 @@ import { plainTalk } from './plain-talk';
 
 /**
  * People at their posts, by the OSRS wiki's transcripts but for two: the dwarves' guards at the mine, before Dwarf Cannon, which is not
- * built (Lost City 377's mcannonguard.rs2), and Lucy, who serves over the bar upstairs of Seers' Village's Party Room (its
+ * built (Lost City 377's mcannonguard.rs2; once the quest is done he is told "Well, I've done my bit to help with that." instead), and
+ * Lucy, who serves over the bar upstairs of Seers' Village's Party Room (its
  * partyroom_lucy.rs2, faces too; OSRS had the same words until it dropped the "sir" and "ma'am"). The others: the lookout on the roof of
  * Port Sarim's jail (Guard (Port Sarim), rev 14898704); the Black Knight Captain in his fortress (rev 15366336); Ruantun under Draynor Manor
  * (rev 15095302, and recorded where one asks for his anvil, OSRS 321 t3826 to t3832; the server of 2009 has all of it); the fighters of the
  * Bedabin camp (rev 14289177).
  *
+ * UNVERIFIED (RT-1): "Cannons? Those sound expensive.", which is in both games' transcripts, so of August 2007 or before, and not in the
+ * script; and its face, which is ours.
  * UNVERIFIED (CW-122): that the lookout, the captain and the fighters said this in 2006, and their faces. A film of 2005
  * to 2007 would settle it.
  */
@@ -27,12 +30,14 @@ const mineGuard: DialogueTree = [
         Mood.angry,
         `Goblins! They wander everywhere, attacking anyone they think is small enough to be an easy victim. We need more cannons to fight them off properly.`,
     ],
+    player => [Mood.quiz, `Cannons? Those sound expensive.`],
     npc => [
         Mood.neutral,
         `A new cannon can cost 750,000 coins, and the ammo isn't easy to get, but they do up to 30 hitpoints of damage with each shot. When you've got an important mine like this one to protect, it's worth the expense.`,
     ],
     player => [Mood.happy, `Thanks for the information.`],
     npc => [Mood.neutral, `You're welcome. Now please let me get on with my guard duties.`],
+    player => [Mood.neutral, `Alright, I'll leave you alone now.`],
 ];
 
 const lookout = ({ displayName }: Player): DialogueTree => [
