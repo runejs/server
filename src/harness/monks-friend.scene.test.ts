@@ -24,7 +24,9 @@ describe("Monk's Friend", () => {
     const LIQUID = 2401;
     const WITH_OMAD = [2604, 3210] as const;
     const WITH_CEDRIC = [2611, 3258] as const;
+    /** South of the ladder, the one side it is climbed from. */
     const IN_THE_RING = [2561, 3221] as const;
+    const NORTH_OF_IT = [2561, 3223] as const;
     /** Three tiles from the ladder's: too far for it to come. */
     const BY_THE_RING = [2561, 3225] as const;
 
@@ -164,7 +166,11 @@ describe("Monk's Friend", () => {
     it(
         'brings the blanket out of the cave and is thanked for it',
         async () => {
+            await walker.go(...NORTH_OF_IT);
+            const steps = journal.length;
             await walker.climb('Climb-down', LADDER_AT);
+            const above = journal.slice(steps).filter(({ what, detail }) => what === 'step' && String(detail).split(',')[1].length === 4);
+            expect(above.at(-1)?.detail).toBe(IN_THE_RING.join());
             expect(walker.at).toEqual({ x: 2561, y: 9621, level: 0 });
             await walker.go(2570, 9603);
             await walker.take('rs:child_s_blanket');
