@@ -95,6 +95,11 @@ describe('Underground Pass, the first cave', () => {
             expect(heard(await walker.talk('Koftik'))).toContain("but you'll have to go in alone.");
             expect(await since(() => walker.use(3213, 'Enter'))).toContain('You cautiously enter the cave...');
             expect(stands()).toEqual([2494, 9716, 0]);
+            // Out by the mouth, and in again
+            expect(await since(() => walker.use(3214, 'Leave', at(2496, 9713)))).toEqual(['You leave the underground pass.']);
+            expect(stands()).toEqual([2436, 3315, 0]);
+            await walker.use(3213, 'Enter');
+            expect(stands()).toEqual([2494, 9716, 0]);
         },
         PLAY,
     );
