@@ -28,7 +28,8 @@ import { type Visit, appears, bringCaller, visitorTicks, whileThere } from './co
  * Frogland is on a film of 14 June 2006 (qWXGTYFe12s): everybody is in it together, what is said there, the tabs a frog has, and that
  * they are back in the same second, with nothing said and nothing given.
  *
- * UNVERIFIED (MR-65): the royal frog's words before the kiss for 2006, where a player lands in Frogland, and how they are taken.
+ * UNVERIFIED (MR-65): the royal frog's words before the kiss for 2006 (those in Frogland are on that film, 2:07 to 2:25), where a player lands in Frogland,
+ * and how they are taken.
  */
 const KEY = 'frogs';
 const CRIER = 'rs:frog:2472';

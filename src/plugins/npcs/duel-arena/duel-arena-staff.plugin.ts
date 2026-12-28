@@ -86,7 +86,7 @@ const nurse: npcInteractionActionHandler = async ({ player, npc }) => {
         [player, { npc, key: 'healer' }],
         [
             player => [Mood.neutral, `Hi!`],
-            // UNVERIFIED (NS-46): OSRS's words; Lost City has "...help you?". A 2006 screenshot of the nurse would settle it.
+            // Both games' words, so of August 2007 or before (RuneScape's transcript of Tafani, Old School's of Sabreen); Lost City has "...help you?"
             healer => [Mood.neutral, `Hi. How can I help?`],
             options => [
                 `Can you heal me?`,

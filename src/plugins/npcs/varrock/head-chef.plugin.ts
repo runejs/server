@@ -38,8 +38,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     }
 
     // UNVERIFIED (MT-2): the sale's faces are 2009scape's, or neutral where it has none, but for two that others who sell a
-    // cape are recorded with (OSRS 3129 t295 and t462); and the asking line is its own. A 2006-07 screenshot or a recording of
-    // him would settle them.
+    // cape are recorded with (OSRS 3129 t295 and t462). The words, the asking line too, are on a film of 27 November 2006
+    // (8Xoau7Nh-lM, 0:12 to 0:31). A recording of him, or that film's picture, would settle the faces.
     let buying = false;
     let hood = false;
     const buy: DialogueTree = [

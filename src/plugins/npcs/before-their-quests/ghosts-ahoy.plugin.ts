@@ -17,7 +17,8 @@ const heard =
  * whose talk is the quest from the first; the farmer, of whom there is no page; and the banker and the two captains, who have plugins of their own
  * (morytania/ghost-banker, travel/dragontooth-boat).
  *
- * UNVERIFIED (MF-188): that OSRS's words are those of 2006, and the faces but the sailor's and the wail's, which are recorded (OSRS 1846 t6271 to t6277).
+ * UNVERIFIED (MF-188): that OSRS's words are those of 2006 (both games have 38 of its 41 sentences, so of August 2007 or before), and the faces but the
+ * sailor's and the wail's, which are recorded (OSRS 1846 t6271 to t6277).
  * A film of 2006 in Port Phasmatys would settle them.
  */
 const innkeeper: DialogueTree = [

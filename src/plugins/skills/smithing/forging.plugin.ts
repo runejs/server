@@ -8,6 +8,7 @@ import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { ItemContainer } from '@engine/world/items/item-container';
 import { Position } from '@engine/world/position';
+import { Stage, stageOf } from '@plugins/quests/the-tourist-trap/stages';
 import {
     ANVIL_WIDGET,
     type Metal,
@@ -42,13 +43,12 @@ const SMITHBARS_VARP = 210;
 const MODIFIED_SMITH_VARP = 211;
 const DARTS_LEARNED_VARP = 261;
 
-const TOURIST_TRAP = 'rs:the_tourist_trap';
 const DEATH_PLATEAU = 'rs:death_plateau';
 
 const completed = (player: Player, questId: string): boolean => player.quests.some(quest => quest.questId === questId && quest.complete);
 
-/** Darts are taught in The Tourist Trap; claws are on the screen once Death Plateau is done (Lost City 377). */
-const learnedDarts = (player: Player): boolean => completed(player, TOURIST_TRAP);
+/** Darts are taught in the middle of The Tourist Trap; claws are on the screen once Death Plateau is done (Lost City 377). */
+const learnedDarts = (player: Player): boolean => stageOf(player) >= Stage.learnedDarts;
 const knowsClaws = (player: Player): boolean => completed(player, DEATH_PLATEAU);
 
 const barsHeld = (player: Player, smithable: Smithable): number => player.inventory.findAll(smithable.ingredient.itemId).length;

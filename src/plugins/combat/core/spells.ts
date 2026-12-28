@@ -190,9 +190,9 @@ const runeName = (key: string): string => {
 };
 
 /**
- * Whether the player can cast the spell now, saying why not: the level first, then each rune in turn.
+ * Whether the player can cast the spell now, at the target if there is one yet, saying why not: the level first, then each rune in turn.
  */
-export const canCast = (player: Player, spell: CombatSpell): boolean => {
+export const canCast = (player: Player, spell: CombatSpell, target?: Actor): boolean => {
     if (player.skills.magic.level < spell.level) {
         player.sendMessage('Your Magic level is not high enough for this spell.');
         return false;
@@ -211,7 +211,7 @@ export const canCast = (player: Player, spell: CombatSpell): boolean => {
         }
     }
     for (const rule of castRules.values()) {
-        const refusal = rule(player, spell);
+        const refusal = rule(player, spell, target);
         if (refusal) {
             refusal.forEach(line => player.sendMessage(line));
             return false;
@@ -224,7 +224,7 @@ export const canCast = (player: Player, spell: CombatSpell): boolean => {
  * Content's own rule on casting a spell, after its level, staff and runes: the lines that refuse it, or undefined to
  * let it be (the Mage Arena's god spells, cast outside the arena before they are learned).
  */
-export type CastRule = (player: Player, spell: CombatSpell) => string[] | undefined;
+export type CastRule = (player: Player, spell: CombatSpell, target?: Actor) => string[] | undefined;
 
 /** What content does when a combat spell is cast, its runes spent (the Mage Arena counts its god spells' casts). */
 export type CastListener = (player: Player, spell: CombatSpell, target: Actor) => void;

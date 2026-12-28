@@ -97,7 +97,6 @@ describe('a farm, when the server is started anew', () => {
             savedMetadata: { farm },
             quests: [],
             musicTracks: [],
-            achievements: [],
         } as unknown as Player;
         expect(saveAlone(player)).toBe(true);
         return loadPlayerSave('farmer')!.savedMetadata.farm;

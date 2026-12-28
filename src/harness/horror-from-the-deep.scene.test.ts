@@ -1,11 +1,13 @@
+import { ActionPipeline } from '@engine/action/action-pipeline';
+import type { CombatHitAction } from '@engine/action/pipe/combat-hit.action';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { combatStateOf, hitpointsOf } from '@plugins/combat/core/combat-state';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { MOTHER, MOTHER_RISES, YOUNG_ONE, goesFrom, isInCave } from '@plugins/quests/horror-from-the-deep/dagannoths';
+import { MOTHER, MOTHER_RISES, YOUNG_ONE, goesFrom, harms, isInCave } from '@plugins/quests/horror-from-the-deep/dagannoths';
 import { type Done, QUEST_ID, Stage, does, isComplete, stageOf } from '@plugins/quests/horror-from-the-deep/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -282,9 +284,21 @@ describe('Horror from the Deep', () => {
                 await waitFor(() => standing(MOTHER[0]) !== undefined, 20);
                 const mother = standing(MOTHER[0])!;
                 await time.advance(3);
+                /** What has hurt her, with her colour then and, for a blow on its way as she changed, the tick before. */
+                const hurts: { colours: string[]; combatType: string; spell?: string; what: string }[] = [];
+                let [was, is] = [mother.key, mother.key];
+                const unwatch = ActionPipeline.observe((type, [action]) => {
+                    const { hit, source, target } = (type === 'combat_hit' ? action : {}) as Partial<CombatHitAction>;
+                    if (hit?.damage && target === mother) {
+                        const { combatType = 'none', spell } = hit;
+                        const what = `${hit.damage} by ${source === self() ? 'the player' : source ? 'another' : 'nobody'}, ${JSON.stringify(hit)}`;
+                        hurts.push({ colours: [was, mother.key], combatType, spell, what });
+                    }
+                });
                 const seen: string[] = [];
                 for (let ticks = 0; seen.length < 6 && ticks < 200; ticks++) {
                     self().skills.hitpoints.level = 90;
+                    [was, is] = [is, mother.key];
                     await time.advance(1);
                     const last = journal.filter(({ what }) => what === 'line').map(({ detail }) => String(detail));
                     seen.splice(0, seen.length, ...last.filter(line => line.startsWith('The Dagannoth changes to')));
@@ -294,7 +308,12 @@ describe('Horror from the Deep', () => {
                 );
                 const at = seen.map(line => ticksOf(journal, 'line', line)[0]);
                 expect(at.slice(1).map((tick, i) => tick - at[i])).toEqual([30, 30, 30, 30, 30]);
-                expect([mother.exists, hitpointsOf(mother)]).toEqual([true, 120]);
+                unwatch();
+                // They strike back with their fists by themselves, which harms her while she is orange and never else
+                expect(
+                    hurts.filter(by => !by.colours.some(key => harms(key, by))).map(({ colours, what }) => `${colours}: ${what}`),
+                ).toEqual([]);
+                expect(mother.exists).toBe(true);
                 // Nor does she leave after her thousand ticks while she is fought
                 for (let ticks = 0; ticks < 1000; ticks += 2) {
                     self().skills.hitpoints.level = 90;

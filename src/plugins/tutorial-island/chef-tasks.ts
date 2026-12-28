@@ -76,8 +76,8 @@ whenTabOpened(Step.openEmotes, player => goToTutorialStep(player, Step.tryEmote)
 /** Any emote at all moves the player on; the locked ones only say that they are. */
 export const tryEmote: buttonActionHandler = details => {
     playEmote(details);
-    const { unlockable, name } = emotes[details.buttonId];
-    if (tutorialStep(details.player) === Step.tryEmote && !unlockable && name !== 'SKILLCAPE') {
+    const { locked, name } = emotes[details.buttonId];
+    if (tutorialStep(details.player) === Step.tryEmote && !locked && name !== 'SKILLCAPE') {
         goToTutorialStep(details.player, Step.openRunControls);
     }
 };

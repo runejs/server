@@ -1,0 +1,478 @@
+[
+    {
+        "npc": "rs:unnamed_4984",
+        "spawn_x": 3302,
+        "spawn_y": 9466,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave",
+        "spawn_x": 3266,
+        "spawn_y": 9459,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3271,
+        "spawn_y": 9450,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3272,
+        "spawn_y": 9429,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3276,
+        "spawn_y": 9464,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3281,
+        "spawn_y": 9438,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3292,
+        "spawn_y": 9460,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3297,
+        "spawn_y": 9412,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3297,
+        "spawn_y": 9463,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3298,
+        "spawn_y": 9438,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3299,
+        "spawn_y": 9425,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3300,
+        "spawn_y": 9453,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3301,
+        "spawn_y": 9413,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3304,
+        "spawn_y": 9451,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3307,
+        "spawn_y": 9424,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3307,
+        "spawn_y": 9457,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3320,
+        "spawn_y": 9465,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4975",
+        "spawn_x": 3323,
+        "spawn_y": 9432,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3266,
+        "spawn_y": 9457,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3267,
+        "spawn_y": 9431,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3267,
+        "spawn_y": 9443,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3269,
+        "spawn_y": 9420,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3273,
+        "spawn_y": 9430,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3274,
+        "spawn_y": 9465,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3282,
+        "spawn_y": 9446,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3290,
+        "spawn_y": 9466,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3292,
+        "spawn_y": 9413,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3295,
+        "spawn_y": 9468,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3303,
+        "spawn_y": 9425,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:male_slave:4976",
+        "spawn_x": 3323,
+        "spawn_y": 9439,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3314,
+        "spawn_y": 9458,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3322,
+        "spawn_y": 9426,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3306,
+        "spawn_y": 9425,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3306,
+        "spawn_y": 9412,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3298,
+        "spawn_y": 9413,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3305,
+        "spawn_y": 9443,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3297,
+        "spawn_y": 9468,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3289,
+        "spawn_y": 9468,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3289,
+        "spawn_y": 9459,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3297,
+        "spawn_y": 9426,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3277,
+        "spawn_y": 9454,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3275,
+        "spawn_y": 9459,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3272,
+        "spawn_y": 9452,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3272,
+        "spawn_y": 9433,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4977",
+        "spawn_x": 3273,
+        "spawn_y": 9422,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3273,
+        "spawn_y": 9460,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3267,
+        "spawn_y": 9441,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3276,
+        "spawn_y": 9434,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3267,
+        "spawn_y": 9428,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3270,
+        "spawn_y": 9415,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3301,
+        "spawn_y": 9425,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3309,
+        "spawn_y": 9422,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3300,
+        "spawn_y": 9412,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:female_slave:4978",
+        "spawn_x": 3294,
+        "spawn_y": 9413,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rowdy_slave",
+        "spawn_x": 3273,
+        "spawn_y": 9420,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rowdy_slave",
+        "spawn_x": 3288,
+        "spawn_y": 9446,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4999",
+        "spawn_x": 3279,
+        "spawn_y": 9414,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:5000",
+        "spawn_x": 3279,
+        "spawn_y": 9416,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4994",
+        "spawn_x": 3287,
+        "spawn_y": 9414,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4995",
+        "spawn_x": 3287,
+        "spawn_y": 9416,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:5001",
+        "spawn_x": 3291,
+        "spawn_y": 9423,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4999",
+        "spawn_x": 3293,
+        "spawn_y": 9435,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4993",
+        "spawn_x": 3268,
+        "spawn_y": 9417,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4996",
+        "spawn_x": 3277,
+        "spawn_y": 9452,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4997",
+        "spawn_x": 3286,
+        "spawn_y": 9466,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4998",
+        "spawn_x": 3298,
+        "spawn_y": 9432,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4994",
+        "spawn_x": 3299,
+        "spawn_y": 9467,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:4995",
+        "spawn_x": 3317,
+        "spawn_y": 9441,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

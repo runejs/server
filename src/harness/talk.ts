@@ -37,7 +37,9 @@ export const talkUntil = async (
         previous = click ? '' : text;
         await time.advance(1);
     }
-    throw new Error('The conversation never came that far.');
+    const { dialogue = [], chatbox = [] } = (await player.interfaces()).widgets;
+    const stands = [...dialogue, ...chatbox].filter(({ visible, text }) => visible && text).map(({ text }) => text);
+    throw new Error(`The conversation never came that far: ${stands.length ? `it stands at "${stands.join(' / ')}"` : 'nobody speaks'}.`);
 };
 
 /**

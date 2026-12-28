@@ -124,6 +124,8 @@ describe('the magic carpets', () => {
             expect(heard).toContain(line);
         }
         expect(heard).not.toContain('I want to travel to Uzer.');
+        // Nor to the Bedabin, before The Tourist Trap
+        expect(heard).not.toContain('Bedabin camp.');
         expect(coins()).toBe(50);
         const seen = await fly();
         expect(animations(seen)).toEqual(expect.arrayContaining([2266, 2262, 2263]));
@@ -156,6 +158,16 @@ describe('the magic carpets', () => {
         expect(`${heard} ${told.mock.calls.flat().join(' ')}`).toContain(line);
         told.mockRestore();
         expect([coins(), self().lock.has('cutscene')]).toEqual([amount, false]);
+    });
+
+    it('flies to the Bedabin whoever has done The Tourist Trap', async () => {
+        await goTo(SHANTAY_PASS.x, SHANTAY_PASS.y);
+        give(250);
+        Object.assign(self().getQuest('rs:the_tourist_trap'), { progress: 'complete', complete: true });
+        await talkTo('Rug Merchant');
+        await chat.through(['Yes please.', 'I want to travel to the Bedabin camp.']);
+        await fly();
+        expect(at()).toEqual([3181, 3045]);
     });
 
     it('finds the merchant outside Sophanem, though the quest that brings him is not built', async () => {

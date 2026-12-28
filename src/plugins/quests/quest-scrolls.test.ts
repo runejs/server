@@ -10,6 +10,15 @@ import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/a
  * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
  */
 const SCROLLS: { [questId: string]: string[] } = {
+    // Not among those screenshots: the RuneScape wiki's of 18 November 2007 and Old School's of 15 March 2013, the same; the lines run on so
+    'rs:big_chompy_bird_hunting': [
+        'You have completed the Chompy Bird Quest!',
+        '2 Quest Points, 262 Fletching',
+        'XP, 1470 Cooking XP, 735',
+        'Ranged XP',
+        'Ogre Bow',
+        'Ability to make Ogre Arrows',
+    ],
     // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
     'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 coins'],
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
@@ -36,6 +45,13 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Not among those screenshots: the RuneScape wiki's of 18 November 2007 and Old School's of 15 March 2013, alike
     'rs:biohazard': ['You have completed the Biohazard Quest!', '3 Quest Points', '1250 Thieving XP'],
     // Nor is this: the RuneScape wiki's of 21 November 2007 and Old School's of 15 March 2013, alike
+    'rs:underground_pass': [
+        `You have completed the\n'Underground Pass Quest'!`,
+        '5 Quest Points',
+        '3000 Agility XP',
+        '3000 Attack XP',
+        'Iban Staff',
+    ],
     'rs:plague_city': ['You have completed the Plague City Quest!', '1 Quest Point', 'Ardougne teleport spell', '2425 Mining XP'],
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
@@ -167,6 +183,14 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Kept 27 October 2007
     'rs:shades_of_mortton': ["You have completed the Shades of Mort'ton Quest!", '3 Quest Points', '2000 Crafting XP', '2000 Herblore XP'],
     'rs:shadow_of_the_storm': ['You have completed Shadow of the Storm!', '1 quest point', 'Darklight sword', '10,000 Strength XP'],
+    // Not among those screenshots: the wikis' pictures of 21 November 2007 and 15 March 2013
+    'rs:shilo_village': [
+        'You have completed the Shilo Village Quest!',
+        '2 Quest Points',
+        '3875 Crafting XP',
+        'Access to Shilo Village',
+        'Access to Gem Rocks',
+    ],
     'rs:tai_bwo_wannai_trio': [
         "You have completed the 'Tai Bwo Wannai Trio' Quest!",
         '2 Quest Points',
@@ -210,9 +234,19 @@ const SCROLLS: { [questId: string]: string[] } = {
         "Access to Nardah's Shrine",
     ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
+    // The RuneScape wiki's picture of 27 January 2008; Old School's of 17 March 2013 is the same
+    'rs:the_tourist_trap': [
+        'You have completed the Tourist Trap Quest!',
+        '2 Quest Points',
+        '4650 XP in each of two skills',
+        'Ability to make throwing darts',
+        'Access to desert mining camp',
+        'mithril and adamantite rocks.',
+    ],
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:big_chompy_bird_hunting': 260,
     'rs:biohazard': 260,
     'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
@@ -239,7 +273,9 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:murder_mystery': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
+    'rs:the_tourist_trap': 260,
     'rs:tree_gnome_village': 260,
+    'rs:underground_pass': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
@@ -260,6 +296,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     // UNVERIFIED (SE-J): nobody has seen it
+    'rs:shilo_village': 260,
     'rs:spirits_of_the_elid': 260,
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
@@ -288,6 +325,8 @@ const PICTURES_LOWER: { [questId: string]: number } = {
  */
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
+        // UNVERIFIED (MT-90): nobody has heard it
+        'rs:big_chompy_bird_hunting',
         // UNVERIFIED (CB-121): nobody has heard it
         'rs:biohazard',
         'rs:black_knights_fortress',
@@ -314,7 +353,7 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:fight_arena',
         // UNVERIFIED (MF-195): nobody has heard it
         'rs:fishing_contest',
-        // UNVERIFIED (GC-11): nobody has heard it
+        // UNVERIFIED (GC-39): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',
         // UNVERIFIED (CQ-118): nobody has heard it
@@ -340,6 +379,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shadow_of_the_storm',
         // UNVERIFIED (MF-194): nobody has heard it
         'rs:sheep_herder',
+        // UNVERIFIED (CB-131): nobody has heard it
+        'rs:shilo_village',
         // OSRS recording 1788, t5539
         'rs:spirits_of_the_elid',
         // UNVERIFIED (CQ-117): nobody has heard it
@@ -350,12 +391,16 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
         'rs:the_restless_ghost',
+        // UNVERIFIED (MF-201 t): nobody has heard it
+        'rs:the_tourist_trap',
         // UNVERIFIED (CQ-120): nobody has heard it
         'rs:tree_gnome_village',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',
         // UNVERIFIED (CB-107): nobody has heard it
         'rs:troll_stronghold',
+        // UNVERIFIED (CB-127): nobody has heard it
+        'rs:underground_pass',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],

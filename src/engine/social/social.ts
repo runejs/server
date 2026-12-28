@@ -22,6 +22,7 @@ export interface SocialPlayer {
         updateFriendStatus(friendName: string, worldId: number): void;
         sendPrivateMessage(sender: Pick<SocialPlayer, 'username' | 'rights'>, message: number[]): void;
         echoPrivateMessage(recipient: string, message: number[]): void;
+        chatboxMessage(message: string): void;
     };
 }
 
@@ -142,10 +143,15 @@ export class Social {
         }
     }
 
-    /** Delivers a message, in the client's own packed form, if the one it is for is online. */
+    /**
+     * Delivers a message, in the client's own packed form, or tells its sender that the one it is for is not online: on six films, the first of
+     * 6 June 2006 (1ITDFFB7aiI, 6:45), and in OSRS (559 t40).
+     */
     public sendMessage(sender: SocialAccount, recipientName: string, message: number[]): void {
         const recipient = this.online.get(recipientName.toLowerCase());
-        if (recipient) {
+        if (!recipient) {
+            sender.player.outgoingPackets.chatboxMessage('Unable to send message - player unavailable.');
+        } else {
             recipient.player.outgoingPackets.sendPrivateMessage(sender.player, message);
             // The 435's client writes the sender's own "To ..." line only when the message comes back to it
             sender.player.outgoingPackets.echoPrivateMessage(recipient.name, message);

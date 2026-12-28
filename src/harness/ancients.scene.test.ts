@@ -152,6 +152,7 @@ describe.each([
                 .filter(observation => observation.type === 'self.hit')
                 .reduce((sum, observation) => sum + Number(observation.damage), 0);
             expect(scene.truth().player.combat.hitpoints).toBe(hitpointsBefore + healed - struck);
+            expect(messages(seen)).toContain("You drain some of your opponent's health.");
         } else {
             expect(state.frozen).toBe(true);
         }

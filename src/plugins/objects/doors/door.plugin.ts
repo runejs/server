@@ -164,8 +164,7 @@ export const doors: DoorConfig[] = [
     },
     {
         // Yanille's western houses', single and double
-        // UNVERIFIED (CW-39): their swing and sound, the ordinary door's, as no recording or script of theirs is known. A
-        // recording of one opening would settle it
+        // Their swing and sound as recorded (OSRS 3216 t13160 to t13166)
         closed: 17089,
         open: 17090,
         hinge: 'RIGHT',

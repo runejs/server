@@ -12,7 +12,10 @@ import { setHuntRule } from '@plugins/combat/core/hunt';
  * "stay aggressive even past the normal 20 minutes" (tip.it, 2006, monster 737). Everybody else they leave alone, but for one who fights another of
  * them: whoever is free within four tiles of that one joins in, in the tick he strikes back.
  *
- * UNVERIFIED (CB-82): what they cry, and from how far off they come: OSRS's of 2024 (rsprox 1757, 1862 and 559: 40 cries by 17 bandits, up to 15 tiles off, as far as the
+ * "Prepare to suffer, Zamorakian scum!" is on a film of 16 March 2007 (E6c-R6xJOuI, 3:31).
+ *
+ * UNVERIFIED (CB-82): what they cry at Saradomin's, and from how far off they come: OSRS's of 2024 (rsprox 1757, 1862 and 559: 40 cries by 17 bandits, up to
+ * 15 tiles off, as far as the
  * recorder sees). A film before 2008 of somebody walking in with a symbol on would settle both.
  * UNVERIFIED (CB-95): that they stand by one another, and what they cry then: OSRS's of 2024 (1757 from t20258 on: 247 cries, 240 of them within
  * four tiles of one who fights; he who was struck first says nothing), and 2009scape has the line as well. A film before 2008 of a fight there would settle it.

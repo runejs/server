@@ -6,7 +6,7 @@ import { Mood } from '@plugins/quests/mesanim';
  * Brother Althric, who tends the roses behind the Edgeville monastery. The words are the OSRS wiki's Transcript:Brother
  * Althric (rev 15033314); his parts in Garden of Tranquillity and Fairytale I are those quests'.
  *
- * UNVERIFIED (MT-20): no source gives the faces here, so they are neutral. A recording would settle them.
+ * Both faces are recorded (OSRS 3243 t48).
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(

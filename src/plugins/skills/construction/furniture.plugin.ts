@@ -125,7 +125,7 @@ const change = (
         : player => whileLoading(player, () => home.compose());
 };
 
-// UNVERIFIED (MF-131): 2009scape's words. A film of 2006-07 of a bench or a tool store upgraded would settle them.
+// As recorded (OSRS 3271 t3264)
 const ONLY_AN_UPGRADE = 'That can only be built by upgrading the previous piece of furniture.';
 
 /** Builds a piece there of its materials; or puts one up that comes in a pack, which takes the tools alone, and teaches nothing. */

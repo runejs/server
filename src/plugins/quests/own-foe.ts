@@ -3,11 +3,18 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
 import type { Direction } from '@engine/world/direction';
+import type { WorldInstance } from '@engine/world/instances';
 import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { freeTileAround } from '@plugins/combat/core/squares';
+
+/** What anybody else who goes for it is told: the same to all, or by who asks. */
+type Refusal = string | ((other: Player) => string);
+
+/** What is seen of it as its time is up, before it is gone. */
+type Leaves = (npc: Npc) => Promise<void>;
 
 /** A monster that has come for one player alone, whom nobody else may strike: a quest's, in each of its forms. */
 interface Foe {
@@ -15,8 +22,8 @@ interface Foe {
     player: Player;
     /** The tick in which it is gone, if it still stands. */
     until: number;
-    /** What anybody else who goes for it is told. */
-    refusal: string;
+    refusal: Refusal;
+    leaves?: Leaves;
 }
 const foes = new Map<Npc, Foe>();
 /** The first forms of those sent for that are not here yet. */
@@ -28,6 +35,18 @@ const arrows = new WeakMap<Player, Npc>();
 export const foeOf = (player: Player, forms: readonly string[]): Npc | undefined =>
     [...foes.values()].find(foe => foe.player === player && forms.includes(foe.npc.key) && foe.npc.exists && !isDying(foe.npc))?.npc;
 export const isFoeOf = (npc: Npc, player: Player): boolean => foes.get(npc)?.player === player;
+export const ownerOf = (npc: Npc): Player | undefined => foes.get(npc)?.player;
+/** Those of these forms in that world within so many tiles, whosever they are. */
+export const foesNear = (world: WorldInstance, { x, y, level }: Position, tiles: number, forms: readonly string[]): Npc[] =>
+    [...foes.keys()].filter(
+        ({ key, exists, position, instance }) =>
+            exists &&
+            instance === world &&
+            forms.includes(key) &&
+            position.level === level &&
+            Math.abs(position.x - x) <= tiles &&
+            Math.abs(position.y - y) <= tiles,
+    );
 
 /** Gone without a fall. */
 export const vanishes = (npc: Npc): void => {
@@ -39,6 +58,9 @@ export const vanishes = (npc: Npc): void => {
 const goesInTime = async (foe: Foe): Promise<void> => {
     while (foe.npc.exists && activeWorld.currentTick < foe.until) {
         await schedule(foe.until - activeWorld.currentTick);
+    }
+    if (foe.npc.exists && !isDying(foe.npc)) {
+        await foe.leaves?.(foe.npc);
     }
     if (!isDying(foe.npc)) {
         vanishes(foe.npc);
@@ -54,7 +76,7 @@ export const staysOn = (npc: Npc, ticks: number): void => {
 };
 
 export interface Coming {
-    refusal: string;
+    refusal: Refusal;
     stays: number;
     /** Where it comes, within a tile or two of the player otherwise. */
     at?: Position;
@@ -64,10 +86,18 @@ export interface Coming {
     isWanted?: () => boolean;
     /** An arrow over it for as long as it is there. */
     hasArrow?: boolean;
+    /** It comes though others of its kind are there for the player: a bird to each bait. The arrow is over the last. */
+    isOneOfMany?: boolean;
+    /** How far it strolls from where it came; it stays put otherwise. */
+    wanders?: number;
+    leaves?: Leaves;
 }
 
-/** For so many ticks, or until the player has gone from the world. Nothing comes for whom it has come, or been sent for, already. */
+/** For so many ticks, or until the player has gone from the world. Nothing comes for whom it has come, or been sent for, already, but one of many. */
 export const comesFor = async (player: Player, form: string, coming: Coming): Promise<Npc | undefined> => {
+    if (coming.isOneOfMany) {
+        return comes(player, form, coming);
+    }
     const awaited = sentFor.get(player) ?? new Set<string>();
     if (awaited.has(form) || foeOf(player, [form])) {
         return undefined;
@@ -83,7 +113,7 @@ export const comesFor = async (player: Player, form: string, coming: Coming): Pr
 const comes = async (
     player: Player,
     form: string,
-    { refusal, stays, at, face = 'SOUTH', wait = 0, isWanted = () => true, hasArrow = false }: Coming,
+    { refusal, stays, at, face = 'SOUTH', wait = 0, isWanted = () => true, hasArrow = false, wanders = 0, leaves }: Coming,
 ): Promise<Npc | undefined> => {
     if (wait > 0) {
         await schedule(wait);
@@ -92,8 +122,8 @@ const comes = async (
         return undefined;
     }
     const tile = at ?? freeTileAround(player, player.position, 1, 2) ?? player.position.copy();
-    const npc = await activeWorld.spawnNpc(form, tile, face, 0, player.instance, { respawn: false });
-    const foe: Foe = { npc, player, refusal, until: activeWorld.currentTick + stays };
+    const npc = await activeWorld.spawnNpc(form, tile, face, wanders, player.instance, { respawn: false });
+    const foe: Foe = { npc, player, refusal, until: activeWorld.currentTick + stays, leaves };
     foes.set(npc, foe);
     if (hasArrow) {
         arrows.set(player, npc);
@@ -117,5 +147,8 @@ const comes = async (
 
 setAttackRule('own-foe', (player, target) => {
     const foe = isNpc(target) ? foes.get(target) : undefined;
-    return foe && foe.player !== player ? foe.refusal : undefined;
+    if (!foe || foe.player === player) {
+        return undefined;
+    }
+    return typeof foe.refusal === 'string' ? foe.refusal : foe.refusal(player);
 });
