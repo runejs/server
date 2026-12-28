@@ -131,6 +131,22 @@ describe("West Ardougne's ways", () => {
         heard.mockRestore();
     });
 
+    it("learns six times from the camp's dummies, and no seventh", async () => {
+        const lines = told(self());
+        const attack = self().skills.get('attack');
+        const before = attack.exp;
+        self().equipment.clear();
+        const [dummy] = placedIn({ west: 2505, east: 2516, south: 3365, north: 3373 }, [2038]);
+        self().teleport(new Position(dummy.x, dummy.y - 1, 0));
+        await time.advance(2);
+        for (let hit = 0; hit < 7; hit++) {
+            await use(dummy, 'hit', 6);
+        }
+        expect(self().skills.get('attack').exp - before).toBe(300);
+        expect(lines.filter(line => line === 'You hit the dummy.')).toHaveLength(6);
+        expect(lines.at(-1)).toBe("There's no more to learn from hitting this dummy.");
+    });
+
     it('goes both ways through the loose fence', async () => {
         expect(await from([2541, 3331], 2068, 'squeeze-through')).toEqual([2542, 3331]);
         expect(await from([2542, 3331], 2068, 'squeeze-through')).toEqual([2541, 3331]);

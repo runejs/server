@@ -115,8 +115,10 @@ export const hasOne = (player: Player, item: string): boolean => ownsAny(player,
 export const wearsMask = (player: Player): boolean => player.isItemEquipped(Item.mask);
 
 /** Two of each stand in the world, and which of them a player sees goes by varp 667: Edmond's above and below, Elena's in the cell and at home. */
-export const EDMOND = ['rs:unnamed_3213', 'rs:unnamed_3214'];
-export const ELENA_IN_CELL = 'rs:unnamed_715';
-export const ELENA_AT_HOME = 'rs:unnamed_335';
+export const EDMONDS = ['rs:unnamed_3213', 'rs:unnamed_3214'];
+export const PRISONER = 'rs:unnamed_715';
+/** As whom they are seen, and clicked. */
+export const EDMOND = 'rs:edmond';
+export const ELENA_IN_CELL = 'rs:elena:3215';
 export const BRAVEK = 'rs:bravek';
 export const TED = 'rs:ted_rehnison';

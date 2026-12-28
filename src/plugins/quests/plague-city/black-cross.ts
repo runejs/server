@@ -11,7 +11,7 @@ import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { speaker } from './speakers';
-import { ELENA_IN_CELL, Item, Stage, comesTo, stageOf } from './stages';
+import { Item, PRISONER, Stage, comesTo, stageOf } from './stages';
 
 /** The house with the black cross, the two mourners before it, the barrel upstairs and Elena's cell below. */
 
@@ -151,7 +151,7 @@ export const opensCell: objectInteractionActionHandler = async ({ player, object
         return;
     }
     await dialogue(
-        [player, speaker(player, ELENA_IN_CELL, 'elena')],
+        [player, speaker(player, PRISONER, 'elena')],
         [
             text => `The door is locked.`,
             elena => [Mood.shock, `Hey get me out of here please!`],

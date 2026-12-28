@@ -4,6 +4,16 @@ import type { Player } from '@engine/world/actor/player/player';
 import { thePull } from './pull';
 import { QUEST_ID, Stage, plagueCityVarps, seesPipeOpen } from './stages';
 
+// The game names its sounds through the config the server loads at boot; here straight from Jagex's names for them
+jest.mock('@engine/config/config-handler', () => {
+    const { SoundNames } = jest.requireActual('@engine/config/sound-names');
+    const names = SoundNames.load('data/config/registry/sound-names.json');
+    return {
+        ...jest.requireActual('@engine/config/config-handler'),
+        soundId: (ref: string) => names.idOf(ref.replace(/^rs:sound\//, '')),
+    };
+});
+
 const at = (progress: number | 'complete', metadata: Record<string, unknown> = {}) => {
     const quest = new PlayerQuest(QUEST_ID);
     Object.assign(quest, { progress, complete: progress === 'complete' });

@@ -72,7 +72,8 @@ export const wearsGown = (player: Player): boolean => player.isItemEquipped(Item
 export const isDressedAsPriest = (player: Player): boolean =>
     player.isItemEquipped(Item.priestTop) && player.isItemEquipped(Item.priestSkirt);
 
-export const ELENA = 'rs:unnamed_335';
+/** As she is seen at home, once she is free. */
+export const ELENA = 'rs:elena';
 export const JERICO = 'rs:jerico';
 export const OMART = 'rs:omart';
 export const KILRON = 'rs:kilron';
