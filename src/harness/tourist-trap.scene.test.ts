@@ -476,6 +476,7 @@ describe('The Tourist Trap', () => {
             expect([walker.count('rs:ana_in_a_barrel'), walker.count('rs:wrought_iron_key'), varbit(2807), varbit(2805)]).toEqual([
                 0, 1, 1, 0,
             ]);
+            await walker.window();
             const scroll = said(await walker.screen());
             expect(scroll).toContain('You have completed the Tourist Trap Quest!');
             expect(scroll).toContain('Ability to make throwing darts');
