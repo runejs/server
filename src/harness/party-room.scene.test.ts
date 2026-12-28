@@ -189,6 +189,14 @@ describe('the Party Room', () => {
         expect([q.me().position.x, q.me().position.y]).toEqual([near.x, near.y]);
         expect(seen.some(({ type, id }) => type === 'self.animation' && id === 794)).toBe(true);
 
+        /** Whatever lies there, before it goes: a thing lies a hundred ticks, and the search for a balloon to be seen may last longer. */
+        const takes = async (): Promise<void> => {
+            const lying = (await player.look(6)).groundItems.find(({ id }) => id === gameId('rs:bronze_sword'));
+            if (lying) {
+                await player.click(lying.ref, 'Take').catch(() => undefined);
+                await comesDown(3);
+            }
+        };
         // One who bursts them all finds what the other gave
         for (let burst = 0; burst < 90 && partyChest().count > 0; burst++) {
             const { x: atX, y: atY } = q.me().position;
@@ -205,13 +213,10 @@ describe('the Party Room', () => {
                 if (isClicked) {
                     break;
                 }
+                await takes();
             }
             await comesDown(4);
-            const lying = (await player.look(1)).groundItems.find(({ id }) => id === gameId('rs:bronze_sword'));
-            if (lying) {
-                await player.click(lying.ref, 'Take');
-                await comesDown(2);
-            }
+            await takes();
         }
         const found = q.held('rs:bronze_sword');
         expect(found).toBeGreaterThan(0);
