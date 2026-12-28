@@ -225,6 +225,8 @@ describe("Witch's House", () => {
                 await walker.outcome([], 3);
             };
             journal.splice(0);
+            // From the first on: the player strikes back unasked, and the forms change while the scene still waits
+            const comes = hearsPlaces();
             await takesBall();
             expect(heard('A shapeshifter appears, and knocks you back from the ball!')).toHaveLength(1);
             await walker.step(5);
@@ -233,7 +235,6 @@ describe("Witch's House", () => {
             expect(heard('The shapeshifter glares at you. You feel slightly weakened.')).toHaveLength(1);
             expect(walker.me.skills.attack.level).toBeLessThan(90);
             const TURNS = ['into a spider!', 'into a bear!', 'into a wolf!'];
-            const comes = hearsPlaces();
             for (let tick = 0; tick < 900 && stage() < Stage.beatExperiment; tick++) {
                 walker.me.skills.hitpoints.level = 99;
                 if (tick % 6 === 0) {
