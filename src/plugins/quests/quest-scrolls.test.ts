@@ -94,6 +94,13 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:haunted_mine': ['You have completed the Haunted Mine Quest!', '2 Quest Points', '22,000 Strength XP'],
     // Kept 10 February 2007
     'rs:hazeel_cult': ['You have completed the Hazeel Cult Quest!', '1 Quest Point', '2000 Coins', '1500 Thieving XP'],
+    // Not among those screenshots: pictures of 14 December 2008 and 18 March 2013, the same
+    'rs:horror_from_the_deep': [
+        'You have survived the Horror From The Deep!',
+        '2 Quest Points',
+        '4662 XP in each of: Ranged,',
+        'Magic, Strength',
+    ],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     // Kept 5 February 2007
     'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
@@ -151,6 +158,15 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     // Kept 11 November 2007, of whoever did it for Armadyl
     'rs:temple_of_ikov': ['Temple of Ikov Quest completed for Armadyl!', '1 Quest Point', '10,500 Ranged XP', '8,000 Fletching XP'],
+    // Not among those screenshots: pictures of June 2008 and March 2013, the same. The double "the" is the game's
+    'rs:the_fremennik_trials': [
+        'You have completed the The Fremennik Trials Quest!',
+        '3 Quest Points, 2.8k XP in:',
+        'Strength, Defence, Attack,',
+        'Hitpoints, Fishing, Thieving,',
+        'Agility, Crafting, Fletching,',
+        'Woodcutting',
+    ],
     // Kept 10 February 2007
     'rs:tribal_totem': ['You have completed the Tribal Totem Quest!', '1 Quest Point', '1775 Thieving XP', 'Swordfish'],
     // Lost City's note: a picture kept 8 November 2005 (salmoneus.net)
@@ -194,6 +210,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
     'rs:hazeel_cult': 260,
+    'rs:horror_from_the_deep': 220,
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
@@ -220,12 +237,19 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:spirits_of_the_elid': 260,
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
+    'rs:the_fremennik_trials': 260,
     'rs:tribal_totem': 260,
     'rs:troll_stronghold': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
     'rs:witchs_house': 180,
     'rs:witchs_potion': 400,
+};
+
+/** How many pixels lower than on every other scroll it stands, measured the same way beside the two quests' pictures of March 2013. */
+const PICTURES_LOWER: { [questId: string]: number } = {
+    'rs:horror_from_the_deep': 20,
+    'rs:the_fremennik_trials': 40,
 };
 
 /**
@@ -260,6 +284,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:haunted_mine',
         // UNVERIFIED (CQ-118): nobody has heard it
         'rs:hazeel_cult',
+        // UNVERIFIED (HD-10): nobody has heard it
+        'rs:horror_from_the_deep',
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',
@@ -279,6 +305,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:spirits_of_the_elid',
         // UNVERIFIED (CQ-117): nobody has heard it
         'rs:temple_of_ikov',
+        // UNVERIFIED (FT-19): nobody has heard it
+        'rs:the_fremennik_trials',
         'rs:the_golem',
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
@@ -347,6 +375,13 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
         expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget?.modelZoom).toBe(size);
+    });
+
+    it('have their picture where the screenshot has it', () => {
+        const lower = quests.flatMap(({ id, onComplete: { questCompleteWidget } }) =>
+            questCompleteWidget?.modelDown ? [[id, questCompleteWidget.modelDown]] : [],
+        );
+        expect(Object.fromEntries(lower)).toEqual(PICTURES_LOWER);
     });
 
     it('open with the jingle of their quest', () => {

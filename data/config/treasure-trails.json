@@ -2243,7 +2243,7 @@
                     "y": 3865,
                     "level": 0
                 },
-                "waitsFor": "rs:the_fremennik_trials"
+                "quest": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7288,
@@ -2323,6 +2323,7 @@
             {
                 "scroll": 7298,
                 "text": ["Go to this building to be illuminated, and check the drawers while you are there."],
+                "quest": "rs:horror_from_the_deep",
                 "search": {
                     "object": 350,
                     "x": 2512,
@@ -2393,7 +2394,7 @@
                     "y": 3881,
                     "level": 0
                 },
-                "waitsFor": "rs:the_fremennik_trials"
+                "quest": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7307,
@@ -3654,7 +3655,7 @@
                     "y": 3879,
                     "level": 0
                 },
-                "waitsFor": "rs:the_fremennik_trials"
+                "quest": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7245,

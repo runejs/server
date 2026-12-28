@@ -1,5 +1,6 @@
 import type { PluginHook } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Appearance } from '@engine/world/actor/player/player-data';
 
 /**
  * The 435's makeover screens: rows of pictures and colours, and a button to confirm. A pick is lit by the client from a
@@ -77,4 +78,11 @@ export const pickerHooks = (screen: PickerScreen): PluginHook[] => {
             handler: ({ player, childId }) => press(player, screen, childId),
         },
     ];
+};
+
+/** The screen shut, and the player looking as they picked. */
+export const dress = (player: Player, look: Partial<Appearance>): void => {
+    player.interfaceState.closeAllSlots();
+    player.appearance = { ...player.appearance, ...look };
+    player.updateFlags.appearanceUpdateRequired = true;
 };

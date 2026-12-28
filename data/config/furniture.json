@@ -88,7 +88,7 @@
         { "owner": "Underground Pass", "objects": [3360] },
         { "owner": "Elemental Workshop I (built)", "objects": [3389, 3394, 3395, 3396, 3397, 3398, 3399, 3400, 3401] },
         { "owner": "The Fremennik Trials", "objects": [4171, 4177, 4183, 4184, 4185, 4186] },
-        { "owner": "Horror from the Deep", "objects": [4617] },
+        { "owner": "Horror from the Deep (built)", "objects": [4617] },
         {
             "owner": "Monkey Madness",
             "objects": [4714, 4715, 4716, 4717, 4718, 4719, 4720, 4721, 4722, 4723, 4724, 4725, 4726, 4727, 4746]

@@ -188,7 +188,7 @@ describe('Death Plateau', () => {
             journal.splice(0);
             await player.say(String(DICE_STAKE));
             await walker.step(2);
-            expect(said(await walker.outcome([], 1))).toContain('Right...er...here goes...');
+            expect(said(await walker.hearOut())).toContain('Right...er...here goes...');
             await walker.window();
             expect([await shows(33), await shows(31), await shows(32)]).toEqual(['Harold rolls...', `${DICE_STAKE}`, `${DICE_STAKE}`]);
             for (let tick = 0; tick < 14 && (await shows(33)) !== 'Your roll...'; tick++) {

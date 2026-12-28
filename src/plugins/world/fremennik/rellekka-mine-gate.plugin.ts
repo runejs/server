@@ -5,7 +5,7 @@ import { Position } from '@engine/world/position';
 import { stepThrough } from '@plugins/objects/doors/walk-through-door';
 
 /**
- * The gate of the mine north of Rellekka: for those who have done The Fremennik Trials, which is not built, so for nobody yet.
+ * The gate of the mine north of Rellekka: for those who have done The Fremennik Trials.
  */
 const GATE = ['rs:object/4311', 'rs:object/4312'];
 const QUEST = 'rs:the_fremennik_trials';
@@ -16,7 +16,7 @@ const GATE_SOUND = 67;
  * Through it as OSRS records it (cap1851, cap102, cap799): onto the gate's tile, and from the south a step further the tick after.
  * It is never seen to stand open.
  *
- * UNVERIFIED (MR-40): the line, and that it was so in 2006. It is OSRS's (the wiki's Transcript:The Fremennik Trials); the RuneScape
+ * UNVERIFIED (MR-40): the line, and that it was so in 2006. It is OSRS's (the wiki's Transcript:The Fremennik Trials) and Lost City 289's; the RuneScape
  * wiki of 4 January 2007 says only that all of Rellekka is for those who have done the quest. A film of somebody refused would
  * settle it.
  */

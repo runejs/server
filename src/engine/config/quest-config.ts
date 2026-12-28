@@ -37,6 +37,8 @@ export interface QuestCompletion {
         modelRotationX?: number;
         modelRotationY?: number;
         modelZoom?: number;
+        /** How many pixels lower than usual the thing stands on the scroll, as the game's own script moves it for some quests (if_setposition). */
+        modelDown?: number;
         /** The jingle it opens with, each quest's own; without one, any of those of jingles.json. */
         jingle?: string;
     };

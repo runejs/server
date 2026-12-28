@@ -43,7 +43,6 @@
     "Forgettable Tale, which is not built": ["6108 open"],
     "Ghosts Ahoy, which is not built": ["5265 climb-up"],
     "Heroes' Quest, which is not built": ["2629 push"],
-    "Horror from the Deep, which is not built": ["4383 climb"],
     "Icthlarin's Little Helper, which is not built": [
         "6581 enter",
         "6588 open",
@@ -79,6 +78,7 @@
     "Mourning's End, which is not built": ["8783 open", "8810 open", "8811 open"],
     "My Arm's Big Adventure, which came in December 2006": ["18834 climb-up"],
     "Plague City, which is not built": ["2532 climb-down", "11422 open"],
+    "Royal Trouble, which is not built: the ways under Miscellania and Etceteria": ["15116 climb-down", "15203 climb-down"],
     "Ratcatchers, which is not built": ["10309 climb-up", "10321 climb-down", "10322 climb-down", "10325 open"],
     "Recipe for Disaster, which is not built": ["12266 go-down", "12266 open", "12389 climb-down"],
     "Regicide, which is not built": ["3944 enter", "3945 enter", "4026 operate"],
@@ -87,15 +87,6 @@
     "The Champions' Challenge, which waits for the end of the freeze": ["10558 open"],
     "The Eyes of Glouphrie, which is not built": ["17269 walk-across", "17282 operate"],
     "The Feud, which is not built": ["6238 open", "6240 open"],
-    "The Fremennik Trials, which is not built": [
-        "4147 enter",
-        "4148 open",
-        "4158 climb-down",
-        "4165 open",
-        "4166 open",
-        "4187 climb-down",
-        "4187 climb-up"
-    ],
     "The Grand Tree's ways out of its trunk, upstairs, nameless and never shut: one walks through, and no script has anything for them": [
         "1980 open",
         "1981 open"
