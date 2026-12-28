@@ -19,6 +19,7 @@ describe('The Tourist Trap', () => {
     const GATE = { x: 3273, y: 3028 };
     const BY_GATE = [3272, 3028] as const;
     const IN_CELL = { x: 3285, y: 3034 };
+    const CURTAIN = { x: 3291, y: 3030 };
     const BY_SLAVE = [3303, 3027] as const;
     const MINE_DOOR = { x: 3301, y: 3036 };
     const WAY_UP = { x: 3278, y: 9426 };
@@ -277,6 +278,10 @@ describe('The Tourist Trap', () => {
 
             await walker.go(...BY_GATE, 1);
             await throughGate();
+            await walker.go(CURTAIN.x, CURTAIN.y - 1);
+            if (await walker.seen('Curtain', 'object', { near: CURTAIN, option: 'Open' })) {
+                await walker.use('Curtain', 'Open', { near: CURTAIN });
+            }
             await walker.go(3290, 3034, 1);
             await walker.climb('Climb-up');
             expect(walker.at.level).toBe(1);
