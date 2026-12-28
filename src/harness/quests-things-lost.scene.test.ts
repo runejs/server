@@ -80,7 +80,7 @@ describe('What is lost on a quest', () => {
     );
 
     it(
-        'has him sell one while the storm blows, once Father Reen has gone in to the ritual; and the book is in its kiln still',
+        'has him sell one while the storm blows, once Father Reen has gone in to the ritual; and the book is in its kiln until it is read',
         async () => {
             self().setQuestProgress(DEMON_SLAYER, 'complete');
             await stands(STORM, StormStage.tanyaDead, [3204, 3472], {
@@ -94,7 +94,8 @@ describe('What is lost on a quest', () => {
             ]);
             expect(counts('rs:silverlight', 'rs:coins')).toEqual([1, 0]);
 
-            await stands(STORM, StormStage.bookRead, [3478, 3084]);
+            // A kiln can be looked into at this stage alone: the cache's
+            await stands(STORM, StormStage.knowsOfKiln, [3478, 3084]);
             expect(await hears(walker.use(/kiln/i, 'Look-in', { near: { x: 3478, y: 3082 } }))).toContain('You find a book in the kiln.');
             expect(counts('rs:demonic_tome')).toEqual([1]);
         },
@@ -140,7 +141,8 @@ describe('What is lost on a quest', () => {
             }
             expect(counts('rs:torn_robe', 'rs:torn_robe:6789')).toEqual([1, 1]);
 
-            await stands(ELID, ElidStage.hasStatuette, [3371, 9318]);
+            // By a candle: the crevice is dark, and what bites there shuts a talk
+            await stands(ELID, ElidStage.hasStatuette, [3371, 9318], { items: ['rs:lit_candle'] });
             expect(await hears(walker.talk('Genie'))).toContain('I will go and get one then.');
             expect(counts('rs:statuette:6785')).toEqual([0]);
 
@@ -149,7 +151,7 @@ describe('What is lost on a quest', () => {
             expect(counts('rs:shoes')).toEqual([1]);
 
             // Out of the mayor's sight
-            await stands(ELID, ElidStage.hasStatuette, [3371, 9318], { items: ['rs:shoes', 'rs:knife'] });
+            await stands(ELID, ElidStage.hasStatuette, [3371, 9318], { items: ['rs:shoes', 'rs:knife', 'rs:lit_candle'] });
             await walker.combine('rs:knife', 'rs:shoes');
             expect(counts('rs:sole')).toEqual([2]);
             expect(await hears(walker.talk('Genie'))).toContain("It's good doing business with you again.");
