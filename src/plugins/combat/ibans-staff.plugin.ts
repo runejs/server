@@ -1,3 +1,4 @@
+import type { equipmentChangeActionHandler } from '@engine/action/pipe/equipment-change.action';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -37,9 +38,18 @@ const checksStaff: itemInteractionActionHandler = ({ player }) => {
     player.sendMessage(`You have ${charges || 'no'} charge${charges === 1 ? '' : 's'} left on the staff.`);
 };
 
+/** On two films of 2007 (qLOlt012bXI, 9:44; ya7Cp845W_M, 8:23) and in Lost City 377. */
+const takesInHand: equipmentChangeActionHandler = ({ player, equipmentSlot }) => {
+    // What a player logs in with is told without its slot
+    if (equipmentSlot) {
+        player.sendMessage('You equip the staff of Iban.');
+    }
+};
+
 export default {
     pluginId: 'rs:ibans_staff',
     hooks: [
+        { type: 'equipment_change', eventType: 'equip', itemIds: IBANS_STAFF, multi: true, handler: takesInHand },
         {
             type: 'item_interaction',
             widgets: [widgets.inventory, widgets.equipment],

@@ -83,7 +83,7 @@ const isSensed = async (player: Player): Promise<void> => {
         iban.say(line);
     };
     player.sendMessage('Iban seems to sense danger.');
-    player.sendMessage("Iban: Who dares to bring the witch's magic into my temple?");
+    player.sendMessage("Iban: Who dares bring the witch's magic into my temple?");
     player.sendMessage('His eyes fixate on you as he raises his arm...');
     says('An imposter dares desecrate this sacred place!');
     for (const line of ['...Home to the only true child of Zamorak.', 'Join the damned, mortal!']) {
@@ -94,6 +94,9 @@ const isSensed = async (player: Player): Promise<void> => {
         says(line);
     }
 };
+
+/** Those whose doll is in the pit. */
+const falling = new WeakSet<Npc>();
 
 // --- What he rains on whoever comes in ---
 
@@ -165,10 +168,13 @@ const threatens = async (iban: Npc): Promise<void> => {
             await activeWorld.ticks(RAIN.rounds);
             continue;
         }
-        const { x, y, level } = iban.position;
-        iban.face(new Position(x + 8, y, level), false, false, false);
-        iban.playAnimation(RAISES_ARM);
-        iban.say(THREATS[randomBetween(0, THREATS.length - 1)]);
+        // Whoever is dying threatens nobody: his own last words would come a tick late
+        if (!falling.has(iban)) {
+            const { x, y, level } = iban.position;
+            iban.face(new Position(x + 8, y, level), false, false, false);
+            iban.playAnimation(RAISES_ARM);
+            iban.say(THREATS[randomBetween(0, THREATS.length - 1)]);
+        }
         // What is on its way falls, whatever becomes of him
         for (let round = 0; round < RAIN.rounds; round++) {
             rains(iban);
@@ -200,8 +206,6 @@ const LOOT: [string, number][] = [
     ['rs:death_rune', 15],
     ['rs:fire_rune', 30],
 ];
-const falling = new WeakSet<Npc>();
-
 export const throwsDollIn = async ({ player }: ItemOnObjectAction): Promise<void> => {
     const iban = npcNear(player, IBAN, HE_IS_NEAR);
     if (stageOf(player) >= Stage.ibanIsDead || !iban || falling.has(iban)) {
