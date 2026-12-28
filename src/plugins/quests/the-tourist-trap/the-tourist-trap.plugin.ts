@@ -118,7 +118,7 @@ export default {
     quests: [
         new Quest({
             id: QUEST_ID,
-            questTabId: 99,
+            questTabId: 121,
             name: 'The Tourist Trap',
             points: 2,
             journalHandler: TOURIST_TRAP_JOURNAL,
