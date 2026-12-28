@@ -1,5 +1,6 @@
 import { fadeIn, fadeOut } from '@engine/interface/fade';
 import { activeWorld } from '@engine/world';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { openArena } from '@engine/world/arena';
@@ -98,12 +99,18 @@ const turnInTheWorld = (player: Player, npc: Npc, member: TurnedCastMember, as: 
     }
 };
 
+/**
+ * Whether one is after the other now. Whom they fight is not enough: somebody taken away by a ladder, a cave or a script has let go of the
+ * fight without its being noted.
+ */
+const isAfter = (one: Actor, other: Actor): boolean => combatStateOf(one).target === other && one.interaction.active;
+
 /** Whether the player will not win this fight any more: gone, dead, or neither of the two after the other for as long as combat lasts. */
 const isOutOfIt = (npc: Npc, foe: Player, foes: Map<Player, number>): boolean => {
     if (foe.hasLeft || isDying(foe) || foe.instance !== npc.instance) {
         return true;
     }
-    const isInIt = combatStateOf(npc).target === foe || combatStateOf(foe).target === npc;
+    const isInIt = isAfter(npc, foe) || isAfter(foe, npc);
     const apart = isInIt ? 0 : (foes.get(foe) ?? 0) + 1;
     foes.set(foe, apart);
     return apart >= IN_COMBAT_TICKS;
