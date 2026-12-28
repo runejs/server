@@ -15,7 +15,7 @@ import { Item, Stage, comesTo, notesOf, stageOf } from './stages';
 
 /** Edmond's garden, where the tunnel begins, and the cupboard in his house. */
 
-const box = (...text: string[]): DialogueTree => [text_ => text.join('\n')];
+const box = (...lines: string[]): DialogueTree => [text => lines.join('\n')];
 
 /** human_dig, with its sound. */
 const DIGS = 830;
