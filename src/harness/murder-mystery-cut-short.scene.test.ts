@@ -88,7 +88,8 @@ describe('Murder Mystery, cut short', () => {
     const goesTo = async (key: string) => {
         const [npc] = scene.world.findNpcsByKey(key);
         await put(npc.position);
-        await hero.clicks('Talk-to', ({ type, name }) => type === 'npc' && name === npc.name);
+        // Themselves: another guard, or the other Gossip, may be in sight behind a wall
+        await hero.clicks('Talk-to', ({ ref }) => ref === `npc:${npc.worldIndex}`);
         return npc;
     };
     /** Talks with somebody to the end, and what was said. */
