@@ -73,7 +73,7 @@ describe("a player's own foe", () => {
 
     it('comes as often as it is called where it is one of many, each for the same player', async () => {
         const player = someone();
-        const birds = [];
+        const birds: (Npc | undefined)[] = [];
         for (let bait = 0; bait < 3; bait++) {
             birds.push(await comesFor(player, GHOST, { ...coming, isOneOfMany: true }));
         }

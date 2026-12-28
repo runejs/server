@@ -25,7 +25,7 @@ export const TOAD = 'rs:bloated_toad';
 export const BIRD = 'rs:chompy_bird';
 export const DEAD_BIRD = 'rs:chompy_bird:1016';
 
-const BOWS = ['rs:ogre_bow', 'rs:comp_ogre_bow'];
+export const BOWS = ['rs:ogre_bow', 'rs:comp_ogre_bow'];
 
 const Seq = { LANDS: 1014, EATS: 1011 };
 const BURST = 240;

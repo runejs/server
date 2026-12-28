@@ -616,25 +616,8 @@
                 "death": 1450
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:raw_chompy",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:feather",
-                "frequency": "always",
-                "amount": 10,
-                "amountMax": 30
-            }
-        ],
-        "drop_source": "OSRS wiki \"Chompy bird\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 6; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Chompy chick"
+        "drop_table": [],
+        "drop_source": "none as it falls: it is left lying there, and plucked (Lost City 377, chompy_bird.rs2; plugins/minigames/chompy-hunt)"
     },
     "rs:chompy_bird:1016": {
         "cache": {
