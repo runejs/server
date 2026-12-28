@@ -43,6 +43,8 @@ describe('Underground Pass, the first cave', () => {
         for (const skill of ['agility', 'thieving', 'ranged'] as const) {
             walker.me.skills.setLevel(skill, 500);
         }
+        // Spikes, spears and the well's blast would kill whoever brings no food
+        walker.me.skills.setLevel('hitpoints', 900);
     };
 
     beforeAll(async () => {
