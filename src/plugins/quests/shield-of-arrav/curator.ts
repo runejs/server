@@ -3,6 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { curatorOnDigsite } from '@plugins/quests/digsite-quest/curator';
 import { Mood } from '@plugins/quests/mesanim';
 import { askOfStatuette } from '@plugins/quests/the-golem/museum';
 import { takeExactly } from '@plugins/travel/fare';
@@ -11,7 +12,7 @@ import { BLACK_ARM_HALF, BlackArm, CERTIFICATE, PHOENIX_HALF, Phoenix, carried, 
 /**
  * The Curator of Varrock Museum: 377's curator.rs2. He takes the two halves of the shield from a gang member and
  * writes two certificates, one for the player and one for the friend who helped. The Golem has a question of its own for him
- * (the-golem/museum.ts). His lines for the Dig Site, which is not built, are left out.
+ * (the-golem/museum.ts), and the Digsite Quest has him stamp a letter and keep the certificates (digsite-quest/curator.ts).
  */
 
 export const CERTIFICATES_WRITTEN = 2;
@@ -82,6 +83,6 @@ const menu = (player: Player): DialogueTree => [
 export const talkToCurator: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
         [player, { npc, key: 'curator' }],
-        [curator => [Mood.neutral, `Welcome to the museum of Varrock.`], ...(shield(player) ?? menu(player))],
+        [curator => [Mood.neutral, `Welcome to the museum of Varrock.`], ...curatorOnDigsite(player), ...(shield(player) ?? menu(player))],
     );
 };

@@ -12,8 +12,7 @@ const TABS_AWAY = [tabIndex.inventory, tabIndex.equipment];
 export const openDepositBoxInterface: objectInteractionActionHandler = ({ player }) => {
     const { interfaceState, outgoingPackets } = player;
     interfaceState.openWidget(widgets.bank.depositBoxWidget.widgetId, { slot: 'screen' });
-    // Straight to the client, past the player's own record of their tabs, which puts them back
-    TABS_AWAY.forEach(tab => outgoingPackets.sendTabWidget(tab, null));
+    TABS_AWAY.forEach(tab => player.showInTabForNow(tab, null));
     outgoingPackets.sendUpdateAllWidgetItems(widgets.bank.depositBoxWidget, player.inventory);
 
     void interfaceState.widgetClosed('screen').then(() => {

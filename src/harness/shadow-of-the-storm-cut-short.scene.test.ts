@@ -258,6 +258,12 @@ describe('Shadow of the Storm, cut short', () => {
             await arms();
             await goesIn();
             expect(names()).toEqual(['badden', 'dave', 'golem', 'jennifer', 'matthew', 'patrick', 'reen']);
+            await put(new Position(HEAD_OF_THE_CIRCLE.x, HEAD_OF_THE_CIRCLE.y - 2, HEAD_OF_THE_CIRCLE.level));
+            await hero.channel.openTab(INVENTORY_TAB);
+            await time.advance(1);
+            await hero.channel.click(`item:${hero.player.inventory.findIndex(gameId(SIGIL))}`, 'Chant');
+            await time.advance(2);
+            expect(await new Conversation(hero.channel, time).text()).toContain('You should take your place in the circle first.');
             await callsDemon();
             const graphics: number[] = [];
             const plays = hero.player.playGraphics.bind(hero.player);

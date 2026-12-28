@@ -55,13 +55,24 @@ const looksThrough = (pete: Npc): void => {
     pete.say(thrown.length > 0 ? THROWS_OUT[randomBetween(0, THROWS_OUT.length - 1)] : 'Good, good.');
 };
 
-const goesRound = async (pete: Npc): Promise<void> => {
+/** Onto the very tile before the chest, where `walkTo` of an actor would stop beside it. Whoever steps in his way ends his walk: he sets off again. */
+const getsToChest = async (pete: Npc): Promise<boolean> => {
+    for (let tick = 0; tick < WALKS_AT_MOST && !pete.position.equals(BEFORE_CHEST); tick++) {
+        if (!pete.walkingQueue.moving()) {
+            pete.pathfinding.walkTo(BEFORE_CHEST, { pathingSearchRadius: WALKS_AT_MOST });
+        }
+        await pete.tickQueue.requestTicks({ ticks: 1 });
+    }
+    return pete.position.equals(BEFORE_CHEST);
+};
+
+export const goesRound = async (pete: Npc): Promise<void> => {
     const ticks = (count: number): Promise<void> => pete.tickQueue.requestTicks({ ticks: count });
     pete.haltRandomMovement();
-    // Onto the very tile: `walkTo` of an actor stops beside it
-    pete.pathfinding.walkTo(BEFORE_CHEST, { pathingSearchRadius: WALKS_AT_MOST });
-    for (let tick = 0; tick < WALKS_AT_MOST && !pete.position.equals(BEFORE_CHEST); tick++) {
-        await ticks(1);
+    if (!(await getsToChest(pete))) {
+        // Kept from it all that time: he opens nothing from afar, and comes again on his next round
+        pete.resumeWandering();
+        return;
     }
     pete.face(CHEST_AT);
     await ticks(1);

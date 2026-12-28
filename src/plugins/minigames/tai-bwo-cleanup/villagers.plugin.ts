@@ -5,6 +5,7 @@ import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { FULL, VILLAGERS, type Villager, cleanupOf, hasSticks, spendFavour } from './favour';
+import { gabooty } from './gabooty';
 import { offerMachetes } from './machete-deal';
 import { tellOfWork } from './murcaily';
 import { PARCELS, runParcelService, sendParcel } from './parcels';
@@ -202,13 +203,7 @@ const DOES: Record<Villager, (talk: Talk) => Promise<boolean>> = {
         ),
     karaday: talk => say(talk, says("Oh, I'm a fisherman by trade and I sometimes help out my father, Safta Doc.")),
     safta_doc: offerMachetes,
-    gabooty: talk =>
-        say(
-            talk,
-            says(
-                "Not much really... I run a local shop which earns me a few trading sticks, but that's about it. I keep myself to myself really.",
-            ),
-        ),
+    gabooty,
     fanellaman: talk =>
         say(
             talk,

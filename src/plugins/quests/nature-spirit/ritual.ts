@@ -106,6 +106,8 @@ export const laysOnStone = async ({ player, object, item }: ItemOnObjectAction):
     });
     const what = isNature ? 'the fungus' : item.itemId === gameId(SPELL) ? 'the spell scroll' : 'the used spell scroll';
     player.sendMessage(`The stone seems to absorb ${what}.`);
+    // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has him say nothing to it
+    await says(player, atHisCamp(), [filliman => [Mood.happy, `Aha, yes, that seems right well done!`]]);
 };
 
 /** "I think I've solved the puzzle!": the third thing is the player, blessed, upon the stone of faith. */

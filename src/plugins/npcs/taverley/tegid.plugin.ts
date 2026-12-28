@@ -1,11 +1,12 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
+import { asksForRobe } from '@plugins/quests/eadgars-ruse/laundry';
 import { Mood } from '@plugins/quests/mesanim';
 import { byItself } from '../by-itself';
 
 /**
- * Tegid at his washing by Taverley's lake: the OSRS wiki's Transcript:Tegid (rev 15079298), as before Eadgar's Ruse.
+ * Tegid at his washing by Taverley's lake: the OSRS wiki's Transcript:Tegid (rev 15079298); of his robes he speaks by Eadgar's Ruse.
  *
  * The faces are recorded (OSRS 3249 t603 to t606), and so is the washing, heard every 2 to 7 ticks: 493 times in four recordings.
  */
@@ -21,6 +22,7 @@ const talkToTegid: npcInteractionActionHandler = async ({ player, npc }) => {
             tegid => [Mood.neutral, `Yes. What is it to you?`],
             player => [Mood.happy, `Nice day for it.`],
             tegid => [Mood.neutral, `I suppose it is.`],
+            ...asksForRobe(player),
         ],
     );
 };

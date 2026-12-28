@@ -97,11 +97,6 @@
                             "MENU Well, that's friendly. | I've lost the Amulet of Ghostspeak. | I've come to repossess your house."
                         ]
                     ]
-                },
-                {
-                    "stages": [2, 3, 4, "complete"],
-                    "carried": ["rs:ghostspeak_amulet"],
-                    "says": [["npc: Go away! I'm meditating!", "MENU Well, that's friendly. | I've come to repossess your house."]]
                 }
             ]
         },

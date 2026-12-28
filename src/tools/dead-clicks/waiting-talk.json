@@ -344,7 +344,6 @@
         "rs:guard:3241 talk-to",
         "rs:jailer talk-to"
     ],
-    "Observatory Quest, which is not built": ["rs:goblin_guard talk-to"],
     "Plague City, which is not built": [
         "rs:bravek talk-to",
         "rs:edmond talk-to",
@@ -491,7 +490,6 @@
         "rs:unnamed_2395 talk-to",
         "rs:unnamed_2396 talk-to"
     ],
-    "The Dig Site, which is not built": ["rs:doug_deeping talk-to", "rs:panning_guide talk-to"],
     "The Feud, which is not built": [
         "rs:unnamed_1876 talk-to",
         "rs:unnamed_1877 talk-to",

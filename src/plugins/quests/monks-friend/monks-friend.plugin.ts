@@ -12,7 +12,7 @@ import { LADDER, LADDER_AT, climbsDown, ladderHooks } from './ladder';
 import { talkToOmad } from './omad';
 import { CEDRIC, LAW_RUNE, MONK, OMAD, QUEST_ID, Stage, isDone, monkVarps, stageOf } from './stages';
 
-/** The other monks of the place: ardounge_monk.rs2. UNVERIFIED (CQ-115). */
+/** The other monks of the place: ardounge_monk.rs2, and but for one line in a later game's transcript too. The faces are Lost City's. */
 const talkToMonk = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
     const stage = stageOf(player);
     if (stage === Stage.notStarted) {

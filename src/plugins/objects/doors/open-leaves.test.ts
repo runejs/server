@@ -48,8 +48,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2058, 2059],
         [2060, 2061],
         [2526, 2527],
-        [3391, 3393],
-        [3390, 3392],
         [2706, 1532],
         [1586, 1588],
         [3211, 3212],
@@ -107,6 +105,16 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'quests/clock-tower/rats.ts': [
         [37, 1541],
         [39, 1541],
+    ],
+    'quests/dwarf-cannon/nulodion.ts': [[3, 1532]],
+    'quests/eadgars-ruse/storeroom.ts': [[3810, 3811]],
+    'quests/elemental-workshop/way-in.ts': [
+        [3391, 3393],
+        [3390, 3392],
+    ],
+    'quests/observatory-quest/cavern.ts': [
+        [2200, 1562],
+        [2199, 1563],
     ],
     'quests/ernest-the-chicken/manor.ts': [
         [134, 11446],

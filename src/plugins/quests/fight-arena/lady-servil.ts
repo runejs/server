@@ -46,7 +46,8 @@ const tree = (player: Player): DialogueTree => {
         case Stage.spokenDrunkGuard:
         case Stage.givenKhaliBrew:
             return [
-                player => [Mood.neutral, `Lady Servil, I've managed to infiltrate General Khazard's arena.`],
+                // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has "I've"
+                player => [Mood.neutral, `Lady Servil, I have managed to infiltrate General Khazard's arena.`],
                 lady => [Mood.quiz, `And my family?`],
                 player => [Mood.neutral, `I'm working on it.`],
                 lady => [Mood.sad, `Please hurry.`],

@@ -23,6 +23,38 @@ export const roaldOnDrezel = (player: Player): DialogueTree | null => {
     return LINES[stage](player);
 };
 
+const WHY_HE_CARES: DialogueTree = [
+    king => [Mood.neutral, `Well, that is a slightly impertinent question to ask of your King, but I shall overlook it this time.`],
+    king => [
+        Mood.neutral,
+        `As you are no doubt aware, this kingdom worships Saradomin, and is a peaceful place to live and prosper. The temple where Drezel lives stands`,
+    ],
+    king => [
+        Mood.neutral,
+        `on the Eastern border of Misthalin, and further East lie the evil lands of Morytania, a fearful land of undead monsters and Zamorakians.`,
+    ],
+    king => [
+        Mood.neutral,
+        `The sacred river Salve marks a natural border between our kingdoms, and the temple prevents any invasions to this land from Morytania.`,
+    ],
+    king => [
+        Mood.neutral,
+        `By keeping the water of the river blessed, our defences remain strong, as the fiends that inhabit Morytania cannot cross such a holy barrier.`,
+    ],
+    king => [
+        Mood.neutral,
+        `Drezel is the descendant of one of the original Saradominist priests who first blessed the river, and built the temple there.`,
+    ],
+    king => [
+        Mood.neutral,
+        `His job is to ensure nothing happens to the river at the source that might allow the evil Morytanians to invade this land. This is the reason`,
+    ],
+    king => [
+        Mood.neutral,
+        `why the lack of communication from him bothers me somewhat, although I am sure nobody would dare to try and attack our kingdom!`,
+    ],
+];
+
 const LINES: { [stage: number]: (player: Player) => DialogueTree } = {
     [Stage.notStarted]: player => [
         king => [Mood.quiz, `Well hello there. What do you want?`],
@@ -61,12 +93,40 @@ const LINES: { [stage: number]: (player: Player) => DialogueTree } = {
     [Stage.started]: () => [
         king => [Mood.quiz, `Well hello there. What do you want?`],
         king => [Mood.neutral, `You have news of Drezel for me?`],
-        player => [Mood.quiz, `Where am I supposed to go again?`],
-        king => [
-            Mood.neutral,
-            `The temple east of here where Drezel lives. It lies south of the cliffs, at the source of the River Salve.`,
+        // UNVERIFIED (CQ-121): the four choices and their faces. Both games have them, so August 2007 had; the words are RuneScape's, which are the older.
+        // Lost City 377 has the second asked without a choice.
+        options => [
+            `Who's Drezel?`,
+            [
+                player => [Mood.quiz, `Who's Drezel?`],
+                king => [
+                    Mood.neutral,
+                    `Drezel is the priest who lives in the Temple to the east of here. You're supposed to go make sure nothing's happened to him. Remember?`,
+                ],
+                player => [Mood.neutral, `Ooooooooh, THAT Drezel. Yup, I'll go do that then.`],
+            ],
+            `Where am I supposed to go again?`,
+            [
+                player => [Mood.quiz, `Where am I supposed to go again?`],
+                king => [
+                    Mood.neutral,
+                    `The temple where Drezel lives is but a short journey east from here. It lies south of the cliffs, on the source of the river Salve.`,
+                ],
+                king => [Mood.neutral, `Don't worry, you can't miss it.`],
+            ],
+            `Why do you care about Drezel anyway?`,
+            [player => [Mood.quiz, `Why do you care about Drezel anyway?`], ...WHY_HE_CARES],
+            `Do I get a reward for this?`,
+            [
+                player => [Mood.quiz, `Do I get a reward for this?`],
+                king => [
+                    Mood.neutral,
+                    `You will be rewarded in the knowledge that you have done the right thing and assisted the King of Misthalin.`,
+                ],
+                player => [Mood.neutral, `Soooooo...... that would be a 'no' then?`],
+                king => [Mood.neutral, `That is correct.`],
+            ],
         ],
-        king => [Mood.neutral, `Don't worry, you can't miss it.`],
     ],
     [Stage.agreedToKillDog]: () => [
         king => [Mood.neutral, `You have news of Drezel for me?`],

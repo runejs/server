@@ -6,7 +6,7 @@ import { Stage } from './stages';
  * Lost City 377's druid_journal.rs2, whose words are those of the films that open it: with the meats to fetch and complete in the
  * game of August 2007 (uWhSsATZubQ, 2:18 and 12:38), with the reward to claim on 15 October 2007 (4o0_I0tTeRQ, 2:22).
  */
-// UNVERIFIED (CQ-57): the pages before the quest and on the way to Sanfew, on no film. One would settle them.
+// The pages before the quest and on the way to Sanfew are on no film, but their texts are in the two later games' journals, so of August 2007 at the latest.
 
 const toldKaqemeex = done(`I told Kaqemeex I would help them prepare their ceremony.`);
 const gaveMeats = done(`The ceremony required various meats being placed in the Cauldron of Thunder. I did this and gave them to Sanfew.`);

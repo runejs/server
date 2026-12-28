@@ -33,6 +33,8 @@ const FULL: Record<string, string> = {
     // A house's, which never leaves it, at its sink. UNVERIFIED (MF-123): with the others' line, animation and sound
     'rs:kettle': 'rs:full_kettle',
 };
+/** All that can be filled with water. */
+export const VESSELS: string[] = Object.keys(FULL);
 /** Those that pour into one another: a vial does not, and nothing says a fishbowl does. */
 const POURS = ['rs:bucket', 'rs:jug', 'rs:bowl'];
 const TAP_FILL = 'rs:sound/tap_fill';
@@ -95,7 +97,7 @@ const wells = Object.keys(data.wells);
 export default {
     pluginId: 'rs:fill_container',
     hooks: [
-        { type: 'item_on_object', objectIds: sources, itemIds: Object.keys(FULL), walkTo: true, handler: fillWith(TAP_FILL) },
+        { type: 'item_on_object', objectIds: sources, itemIds: VESSELS, walkTo: true, handler: fillWith(TAP_FILL) },
         { type: 'item_on_object', objectIds: wells, itemIds: 'rs:bucket', walkTo: true, handler: fillWith(WELL_FILL) },
         ...POURS.flatMap(from =>
             POURS.filter(into => into !== from).map(

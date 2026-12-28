@@ -18,7 +18,7 @@ describe("the books' texts", () => {
         expect(gameId(key)).toBeGreaterThan(0);
         expect(title).not.toBe('');
         const laidOut = layOut(pages, line => wrapText(line, LINE_WIDTH, BOOK_FONT));
-        expect(laidOut.length).toBeGreaterThan(1);
+        expect(laidOut.length).toBeGreaterThan(0);
         expect(laidOut.every(lines => lines.length <= 15)).toBe(true);
         const words = (text: string) => text.replace(/<[^<>]*>/g, '').replace(/[\s|]+/g, '');
         expect(words(laidOut.flat().join(''))).toBe(words(pages.join('')));

@@ -243,7 +243,7 @@ export default {
                     player => [Mood.happy, `Hello, how's it going?`],
                     npc => [Mood.quiz, `Who are you?`],
                     player => [Mood.happy, `I'm a bold adventurer.`],
-                    npc => [Mood.happy, `Ah, a most noble profession.`],
+                    npc => [Mood.happy, `Ah, a very noble profession.`],
                 ],
             ]),
         ),

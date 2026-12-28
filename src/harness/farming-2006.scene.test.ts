@@ -206,10 +206,13 @@ describe('farming as it was', () => {
     it('19: a cactus is examined, and its spines are picked with care', async () => {
         await comes(BY_THE_CACTUS.at, {});
         await has(BY_THE_CACTUS.object, { crop: 'cactus', stage: crops.get('cactus')!.stages, fruit: 3 });
+        const jingles = jest.spyOn(q.me().music, 'jingle');
         await clickInView(player, time, BY_THE_CACTUS.ref, 'Check-health');
         expect(await saidUntil(() => patch(BY_THE_CACTUS.object).checked === true)).toContain(
             'You examine the cactus for signs of disease and find that it is in perfect health.',
         );
+        expect(jingles.mock.calls.filter(([jingle]) => jingle === 'rs:jingle_9')).toHaveLength(1);
+        jingles.mockRestore();
         await clickInView(player, time, BY_THE_CACTUS.ref, 'Pick-spine');
         expect(await saidUntil(() => q.held('rs:cactus_spine') === 1)).toContain('You carefully pick a spine from the cactus.');
     }, 300_000);

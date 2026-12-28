@@ -445,7 +445,7 @@ describe('Dragon Slayer', () => {
         const rope = await talkTo('Ned', ['Yes, I would like some rope.', "That's a little more than I want to pay."]);
         expect(rope).toContain("You're a sailor? Could you take me to the island of Crandor?");
         expect(rope).toContain('Well, I can sell you some rope for 15 coins.');
-        expect(rope.split('me friends call me Ned').length - 1).toBe(1);
+        expect(rope.split('Me friends call me Ned').length - 1).toBe(1);
         const hired = await talkTo('Ned', ["You're a sailor? Could you take me to the island of Crandor?"]);
         expect(hired).toContain('I miss those days. If you could get me a ship I would take you anywhere.');
         expect(hired).toContain('Just show me the map and we can get ready to go!');

@@ -121,7 +121,7 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             expect(his()!.position.equals(at)).toBe(true);
             whole();
             await takeKey();
-            expect(heard('You should deal with that ghost before trying to take the key again.')).toBe(true);
+            expect(heard('I should deal with that ghost before trying to take the key again.')).toBe(true);
         },
         PLAY,
     );

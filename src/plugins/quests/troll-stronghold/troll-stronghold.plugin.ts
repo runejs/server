@@ -51,8 +51,10 @@ export default {
             type: 'item_on_object',
             objectIds: object(Loc.eadgarsPot),
             walkTo: true,
-            handler: ({ player }: { player: Player }) =>
-                dialogue([player], [player => [Mood.neutral, `I'd better not mess around with Eadgar's stew!`]]),
+            handler: async ({ player }: { player: Player }) => {
+                await dialogue([player], [player => [Mood.neutral, `I'd better not mess around with Eadgar's stew!`]]);
+                player.sendMessage("You decide to leave Eadgar's stew alone.");
+            },
         },
     ],
 };

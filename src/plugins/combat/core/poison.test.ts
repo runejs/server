@@ -84,6 +84,20 @@ describe('poison', () => {
         expect(strikes).toEqual([52]);
     });
 
+    it('comes no more once cured, not even as a beat of nothing', async () => {
+        const { actor, advance } = poisoned();
+        const lands = jest.spyOn(actor.updateFlags, 'addDamage');
+        poison(actor, 20);
+        await advance(10);
+        curePoison(actor);
+        await advance(60);
+        expect(lands).not.toHaveBeenCalled();
+        expect(poisonOf(actor)).toBe(0);
+        poison(actor, 20);
+        await advance(33);
+        expect(lands).toHaveBeenCalledTimes(1);
+    });
+
     it('has immunity wait as well', async () => {
         const { actor, advance, open } = poisoned();
         curePoison(actor, 2);

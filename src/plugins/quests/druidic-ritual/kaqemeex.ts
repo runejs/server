@@ -14,9 +14,8 @@ import { KAQEMEEX, QUEST_ID, Stage, stageOf } from './stages';
  * The end as on the three: his word from Sanfew, at once the quest's scroll, and once that is closed the fundamentals of Herblore,
  * with the level gained shown last.
  */
-// UNVERIFIED (CQ-57): what he says to "Who are you?", "Did you build this?", "So... is there anything in this for me?" and "No, that
-// doesn't sound very interesting.", to a player back too soon and to one who has done the quest, and his faces: Lost City 377's and the
-// OSRS transcript's. The films have these choices but never pick them. A film that does would settle it.
+// What he says to choices the films never pick is Lost City 377's, recorded or in the later games' transcripts too, but for two lines; his faces there are
+// Lost City's.
 
 type Label =
     | 'start'

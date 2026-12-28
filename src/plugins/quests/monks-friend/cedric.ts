@@ -6,8 +6,8 @@ import { Mood } from '@plugins/quests/mesanim';
 import { IN_BOX, JUG_OF_WATER, LOGS, Stage, goesFrom, stageOf } from './stages';
 
 /**
- * Brother Cedric, by his broken cart: brother_cedric.rs2. UNVERIFIED (CQ-115). In OSRS he takes a plank as well; tip.it knows of logs alone in
- * 2005, and so does Lost City.
+ * Brother Cedric, by his broken cart: brother_cedric.rs2. He takes logs, as in RuneScape ("some wood") and at tip.it in 2005: the plank is Old
+ * School's alone. The faces are Lost City's.
  */
 const DRINKS = 'rs:sound/liquid';
 

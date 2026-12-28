@@ -183,7 +183,7 @@ const takesOn = (player: Player): DialogueTree => [
     ],
     options => [
         `No thanks, I'm no cook.`,
-        [player => [Mood.neutral, `No thank, I'm no cook.`], aluft => [Mood.neutral, `In that case, please eat and enjoy.`]],
+        [player => [Mood.neutral, `No thanks, I'm no cook.`], aluft => [Mood.neutral, `In that case, please eat and enjoy.`]],
         `Ok, I'll give it a go.`,
         [
             player => [Mood.happy, `Ok, I'll give it a go.`],

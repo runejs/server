@@ -145,8 +145,11 @@ describe('the sellers of skillcapes', () => {
 
     it.each(IN_TALK)('$npc sells a player at 99 the $cape cape and hood', async ({ npc, skill, cape, buys, farewell }) => {
         const seller = await meet(npc, { [skill]: XP_99 }, 100_000);
+        const jingles = jest.spyOn(self().music, 'jingle');
         await use(seller, 'Talk-to');
         expect(await talkThrough(player, time, buys, 200)).toContain(farewell);
+        expect(jingles.mock.calls).toEqual([['rs:jingle_231']]);
+        jingles.mockRestore();
         expect([held(`rs:${cape}_cape`), held(`rs:${cape}_cape_t`), held(`rs:${cape}_hood`), held('rs:coins')]).toEqual([
             1,
             0,
