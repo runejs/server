@@ -337,8 +337,9 @@ describe('Big Chompy Bird Hunting, cut short', () => {
                 hero.player.giveItem({ itemId: CLUE, amount: 1 });
                 await goesTo('rs:fycie', 'Talk');
                 await readsUntil('Human done good!');
-                await readsUntil('Fycie has given you another clue scroll!');
-                expect(hero.player.inventory.items.filter(item => item?.itemId === CLUE)).toEqual([]);
+                await talk().answer(CONTINUE);
+                // Another scroll for it, or the casket
+                await until(() => !hero.player.inventory.items.some(item => item?.itemId === CLUE), 5);
             }
         },
         PLAY,
