@@ -58,7 +58,8 @@
         "Farmer Brumty's enclosure north of Ardougne: whoever wears the protective suit on the quest, and from within for anybody (Sheep Herder)": [
             166, 167
         ],
-        "Khazard's stronghold on his battlefield: from within for anybody (Tree Gnome Village)": [2184]
+        "Khazard's stronghold on his battlefield: from within for anybody (Tree Gnome Village)": [2184],
+        "Nulodion's house by the dwarves' camp: whoever Captain Lawgof sends there, and from within for anybody (Dwarf Cannon)": [3]
     },
     "stays shut": {
         "The Games Room's empty rooms, for games that never came: \"This door is locked.\"": [4631, 4632, 4640],
@@ -71,7 +72,7 @@
         "The throne room of Miscellania: its guard lets in a member of the Heroes' Guild alone, whose quest is not built": [4672],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
-            3, 2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391, 5172, 5174, 12816, 12817
+            2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391, 5172, 5174, 12816, 12817
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "The one-way trapdoors Jagex named for the Temple of Ikov, there and at three other places: they open from below alone": [100],

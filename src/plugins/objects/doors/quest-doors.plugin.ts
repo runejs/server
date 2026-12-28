@@ -55,8 +55,6 @@ const answers = async (player: Player, keys: string[], within: number, tree: Dia
 const MOURNERS_GATE_TICKS = 4;
 
 const QUEST_DOORS: QuestDoor[] = [
-    // Dwarf Cannon: Nulodion's
-    { objects: [3], refuses: 'The door is locked.' },
     // Biohazard: Guidor's bedroom in Varrock, and the mourners' upstairs in West Ardougne
     {
         objects: [2032],

@@ -1,3 +1,4 @@
+import { questProgressOf } from '@engine/action/hook/hook-filters';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -9,8 +10,8 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { plainTalk } from './plain-talk';
 
 /**
- * People at their posts, by the OSRS wiki's transcripts but for two: the dwarves' guards at the mine, before Dwarf Cannon, which is not
- * built (Lost City 377's mcannonguard.rs2), and Lucy, who serves over the bar upstairs of Seers' Village's Party Room (its
+ * People at their posts, by the OSRS wiki's transcripts but for two: the dwarves' guards at the mine (Lost City 377's mcannonguard.rs2, which
+ * has another end for whoever has done Dwarf Cannon), and Lucy, who serves over the bar upstairs of Seers' Village's Party Room (its
  * partyroom_lucy.rs2, faces too; OSRS had the same words until it dropped the "sir" and "ma'am"). The others: the lookout on the roof of
  * Port Sarim's jail (Guard (Port Sarim), rev 14898704); the Black Knight Captain in his fortress (rev 15366336); Ruantun under Draynor Manor
  * (rev 15095302, and recorded where one asks for his anvil, OSRS 321 t3826 to t3832; the server of 2009 has all of it); the fighters of the
@@ -19,7 +20,20 @@ import { plainTalk } from './plain-talk';
  * UNVERIFIED (CW-122): that the lookout, the captain and the fighters said this in 2006, and their faces. A film of 2005
  * to 2007 would settle it.
  */
-const mineGuard: DialogueTree = [
+const HEARD_OF_YOU: DialogueTree = [
+    player => [Mood.happy, `Well, I've done my bit to help with that.`],
+    npc => [Mood.neutral, `Yes, I heard. Now please let me get on with my guard duties.`],
+];
+const PRICE_OF_CANNONS: DialogueTree = [
+    npc => [
+        Mood.neutral,
+        `A new cannon can cost 750,000 coins, and the ammo isn't easy to get, but they do up to 30 hitpoints of damage with each shot. When you've got an important mine like this one to protect, it's worth the expense.`,
+    ],
+    player => [Mood.happy, `Thanks for the information.`],
+    npc => [Mood.neutral, `You're welcome. Now please let me get on with my guard duties.`],
+];
+/** The Black Guard's sentries by the Coal Trucks: mcannonguard.rs2, which has another end for whoever has mended their cannon. */
+const mineGuard = (player: Player): DialogueTree => [
     player => [Mood.happy, `Hello.`],
     npc => [Mood.angry, `Don't distract me while I'm on duty! This mine has to be protected!`],
     player => [Mood.quiz, `What's going to attack a mine?`],
@@ -27,12 +41,7 @@ const mineGuard: DialogueTree = [
         Mood.angry,
         `Goblins! They wander everywhere, attacking anyone they think is small enough to be an easy victim. We need more cannons to fight them off properly.`,
     ],
-    npc => [
-        Mood.neutral,
-        `A new cannon can cost 750,000 coins, and the ammo isn't easy to get, but they do up to 30 hitpoints of damage with each shot. When you've got an important mine like this one to protect, it's worth the expense.`,
-    ],
-    player => [Mood.happy, `Thanks for the information.`],
-    npc => [Mood.neutral, `You're welcome. Now please let me get on with my guard duties.`],
+    ...(questProgressOf(player, 'rs:dwarf_cannon') === 'complete' ? HEARD_OF_YOU : PRICE_OF_CANNONS),
 ];
 
 const lookout = ({ displayName }: Player): DialogueTree => [

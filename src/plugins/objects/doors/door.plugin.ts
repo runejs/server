@@ -365,6 +365,20 @@ export const doors: DoorConfig[] = [
         sounds: MEMBERS_GATE,
     },
     {
+        // The gates of the Black Guard's outpost: Jagex's names pair each with its open leaf (mcannon_dwarf_railing_gate_inact).
+        // UNVERIFIED (CQ-122): their sound, the other iron gates'. A film or recording of one opened would settle it
+        closed: 15605,
+        open: 15606,
+        hinge: 'LEFT',
+        sounds: GRATE,
+    },
+    {
+        closed: 15604,
+        open: 15607,
+        hinge: 'RIGHT',
+        sounds: GRATE,
+    },
+    {
         // Falador's houses and the farms south of it, from the 2006 rework: Jagex's names pair them (24056 and 24055, 24057
         // and 24058 in OSRS), and recordings show both swing (cap4101 t9078 and t9136, cap359 t72)
         closed: 11713,

@@ -108,6 +108,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [37, 1541],
         [39, 1541],
     ],
+    'quests/dwarf-cannon/nulodion.ts': [[3, 2527]],
     'quests/ernest-the-chicken/manor.ts': [
         [134, 11446],
         [135, 11447],
