@@ -183,7 +183,7 @@ describe('Observatory Quest', () => {
             const watch = scene.world.tickComplete.subscribe(() => {
                 isAfterThem ||= scene.world.findNpcsByKey('rs:goblin_guard').some(npc => combatStateOf(npc).target === walker.me);
             });
-            expect(said(await walker.talk('Goblin guard'))).toContain('Begone foul human!');
+            expect(said(await walker.talk('Goblin guard', [], 'Talk-to', 0))).toContain('Begone foul human!');
             await walker.step(3);
             watch.unsubscribe();
             expect(isAfterThem).toBe(true);
