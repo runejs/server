@@ -1,6 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { combatStateOf, rememberAttack } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, rememberAttack } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { WHOLE_AFTER } from '@plugins/world/fremennik/dagannoth-eggs.plugin';
 import type { Observation } from './clock';
@@ -122,10 +122,11 @@ describe.each([
             expect(npc.interaction.active).toBe(false);
         }, 120_000);
 
-        it('brings another a hundred ticks after the last, slain or not, and each is gone after a thousand', async () => {
+        it('brings another a hundred ticks after the last, slain or not, each soon healed, and gone after a thousand', async () => {
             self().teleport(off(2));
             const came: number[] = [];
             const known = new Set<Npc>();
+            let healed = 0;
             for (let tick = 0; tick < 215; tick++) {
                 isUnhurt();
                 await time.advance(1);
@@ -134,10 +135,17 @@ describe.each([
                     came.push(scene.world.currentTick);
                     if (known.size === 1) {
                         dealDamage(vampire, { damage: 500, source: self(), delay: 10 });
+                    } else if (known.size === 2) {
+                        dealDamage(vampire, { damage: 25, source: self() });
                     }
+                }
+                if (came.length === 2 && scene.world.currentTick === came[1] + 60) {
+                    healed = hitpointsOf([...known][1]);
                 }
             }
             expect(came.slice(1).map((tick, nth) => tick - came[nth])).toEqual([100, 100]);
+            // Struck for 25 of his 50, he has one back every five ticks
+            expect([36, 37]).toContain(healed);
             self().teleport(new Position(AWAY.x, AWAY.y, 0));
             await time.advance(came[1] + 1000 - 2 - scene.world.currentTick);
             expect(named(HERE)).toHaveLength(2);
