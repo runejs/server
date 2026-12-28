@@ -260,12 +260,12 @@ describe('The Tourist Trap, cut short', () => {
             set(Stage.inCamp);
             carries([]);
             hero.heal();
-            await put(new Position(3282, 3037, 0));
             const whole = skills.hitpoints.level;
             for (let climb = 0; climb < 12 && !trips(); climb++) {
-                const goesOut = hero.player.position.x === 3282;
+                // Each try from before it: on its other side one stands two tiles off, and it cannot be reached
+                await put(new Position(3282, 3037, 0));
                 await hero.clicks('Climb', thingAt({ x: 3281, y: 3037 }));
-                await until(() => hero.player.position.x === (goesOut ? 3279 : 3282) && !hero.player.lock.locked, 30);
+                await until(() => hero.player.position.x === 3279 && !hero.player.lock.locked, 30);
             }
             expect([trips(), skills.hitpoints.level < whole]).toEqual([1, true]);
             // The thud is eleven cycles into the sound: as the knees come down, at 270 of 337
