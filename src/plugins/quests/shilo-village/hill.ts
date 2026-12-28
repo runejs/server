@@ -262,7 +262,8 @@ export const climbsRocks: objectInteractionActionHandler = async ({ player }) =>
 
 // The coins that are none
 
-const HEAR_IT_WITHIN = 5;
+/** The side of the square in which they hear it: five tiles every way. */
+const HEAR_IT_WITHIN = 11;
 export const touchesCoins = (player: Player): string[] => {
     const { position, instance } = player;
     const isFighting = inCombat(player);

@@ -58,7 +58,8 @@ const FORMS: Record<number, Form> = {
 export const NAZASTAROOL = Object.values(FORMS).map(({ key }) => key);
 const LAST = 3;
 const STAYS = standsFor(500);
-const COMES_FOR_WITHIN = 5;
+/** The side of the square in which one who stands is still awake: five tiles every way. */
+const STILL_AWAKE_WITHIN = 11;
 
 /** For whom each of them has come. */
 const comeFor = new WeakMap<Npc, Player>();
@@ -182,7 +183,7 @@ export const searchesHerDolmen: objectInteractionActionHandler = async ({ player
         );
         return;
     }
-    const about = activeWorld.findNearbyNpcs(player.position, COMES_FOR_WITHIN, player.instance.instanceId);
+    const about = activeWorld.findNearbyNpcs(player.position, STILL_AWAKE_WITHIN, player.instance.instanceId);
     if (about.some(npc => comeFor.get(npc) === player)) {
         player.sendMessage('The dolmen remains silent.');
         return;

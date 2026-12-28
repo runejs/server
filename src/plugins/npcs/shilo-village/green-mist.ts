@@ -14,7 +14,8 @@ const MIST = { id: 184, height: 124, delay: 3 };
 export const SWAMP_GAS = 'rs:sound/swamp_gas';
 const TIMES = 4;
 const APART = 4;
-const REACHES = 1;
+/** The side of the square it fills: its own tile and those beside it. */
+const FILLS = 3;
 const HEARD_WITHIN = 10;
 
 export const mistRises = async (instance: WorldInstance, at: Position): Promise<void> => {
@@ -24,8 +25,8 @@ export const mistRises = async (instance: WorldInstance, at: Position): Promise<
         }
         instance.playGraphic(at.copy(), MIST.id, MIST.height, MIST.delay);
         activeWorld.playLocationSound(at, instance.instanceId, SWAMP_GAS, 1, HEARD_WITHIN);
-        for (const player of activeWorld.findNearbyPlayers(at, REACHES, instance.instanceId)) {
-            if (player.position.level !== at.level || isDying(player)) {
+        for (const player of activeWorld.findNearbyPlayers(at, FILLS, instance.instanceId)) {
+            if (isDying(player)) {
                 continue;
             }
             if (time === 0) {

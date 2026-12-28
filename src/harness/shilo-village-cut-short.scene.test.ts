@@ -184,10 +184,10 @@ describe('Shilo Village, cut short', () => {
             inQuest(Stage.unlockedHill);
             carries(Item.key);
             hale();
-            await put(2929, 9525);
+            await put(2929, 9526);
             const EXIT = { near: { x: 2929, y: 9527 }, quiet: 10 };
             expect(await since(() => walker.use('Tomb exit', 'Open', EXIT))).toContain('The door seems to be locked!');
-            expect(stands()).toEqual([2929, 9525, 0]);
+            expect(stands()).toEqual([2929, 9526, 0]);
             const out = await since(() => walker.useOn(Item.key, 'Tomb exit', 'object', EXIT));
             expect(out).toContain('You get a sense that something seems incomplete.');
             expect(stands()).toEqual([2916, 3093, 0]);
@@ -230,15 +230,19 @@ describe('Shilo Village, cut short', () => {
             expect(walker.at.y).toBeLessThan(4000);
             expect(notesOf(walker.me).beaten).toEqual([1]);
 
-            carries('rs:rune_scimitar');
+            // He stands there yet, for his five minutes
+            carries('rs:rune_scimitar', Item.beads);
             hale();
             await put(2892, 9485);
-            expect(await walker.seen('Nazastarool', 'npc')).toBeUndefined();
             await walker.item('rs:rune_scimitar', 'Wield');
-            await walker.use('Tomb dolmen', 'Search', { ...DOLMEN, quiet: 12 });
+            await walker.item(Item.beads, 'Wear');
+            expect(await since(() => walker.use('Tomb dolmen', 'Search', DOLMEN))).toContain('The dolmen remains silent.');
             await walker.fight('Nazastarool');
             await walker.outcome([], 8);
             expect(notesOf(walker.me).beaten).toEqual([1, 2]);
+            await walker.fight('Nazastarool');
+            await walker.outcome([], 8);
+            expect(notesOf(walker.me).beaten).toEqual([1, 2, 3]);
         },
         PLAY,
     );
@@ -247,9 +251,11 @@ describe('Shilo Village, cut short', () => {
         'has the remains off the dolmen who searches it, loses her who drops them, and must wake Nazastarool again',
         async () => {
             inQuest(Stage.unlockedTomb, { beaten: [1, 2, 3] });
-            carries();
+            // Rashiliyia would close every box in anger
+            carries(Item.beads);
             hale();
             await put(2892, 9485);
+            await walker.item(Item.beads, 'Wear');
             expect(heard(await walker.use('Tomb dolmen', 'Search', DOLMEN))).toContain('And find the mumified remains');
             expect([walker.count(Item.remains), stageOf(walker.me)]).toEqual([1, Stage.hasRemains]);
             expect(await since(() => walker.use('Tomb dolmen', 'Search', DOLMEN))).toContain('You find nothing new on the dolmen.');
