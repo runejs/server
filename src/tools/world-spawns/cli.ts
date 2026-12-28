@@ -21,6 +21,7 @@ import {
     LEFT_TO_CONTENT,
     MISPLACED,
     MOVED_BY_2006,
+    ROAMS,
     STANDS_STILL,
     classifyId,
     exclusionOf,
@@ -279,7 +280,7 @@ const main = async (): Promise<void> => {
             // the source's type
             wander: placement.addedBy
                 ? (placement.wander ?? 0)
-                : (placement.wander ?? (STANDS_STILL.has(placement.id) ? 0 : wanderOf(props))),
+                : (placement.wander ?? (STANDS_STILL.has(placement.id) ? 0 : (ROAMS.get(placement.id) ?? wanderOf(props)))),
             idClass,
             exclusion,
             provenance: original && provenance ? provenance.get(placementKey(original)) : undefined,

@@ -8412,7 +8412,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "max_range": 10,
             "sounds": {
                 "attack": 2567,
                 "defend": 29,
@@ -8472,7 +8471,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "max_range": 10,
             "sounds": {
                 "attack": 2562,
                 "defend": 1972,
@@ -8819,8 +8817,7 @@
                 "attack": 2693,
                 "defend": 455,
                 "death": 454
-            },
-            "max_range": 7
+            }
         },
         "drop_table": [
             {
@@ -8961,7 +8958,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "max_range": 14,
             "sounds": {
                 "attack": 832,
                 "defend": 834,
