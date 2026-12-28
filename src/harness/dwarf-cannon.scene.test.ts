@@ -197,7 +197,11 @@ describe('Dwarf Cannon', () => {
             await player.screenshot('.harness/dwarf-cannon-window.png');
             const [wrench, pliers, hook] = WINDOW.tools;
             const { safety, spring, gear } = WINDOW.parts;
-            const works = async () => (await varp(1)) & 31;
+            // The client has them a tick after the press
+            const works = async () => {
+                await walker.step();
+                return (await varp(1)) & 31;
+            };
             journal.splice(0);
             await walker.press(WINDOW.widgetId, gear);
             expect(heard('You need to select a tool first.')).toBe(1);
