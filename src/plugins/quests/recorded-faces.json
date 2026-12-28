@@ -796,7 +796,6 @@
             "572 t871"
         ],
         "npc: Thank you, Dave.": ["neutral", "572 t869"],
-        "npc: It is time for the ritual to commence!": ["happy", "572 t1103"],
         "player: Do you know what happened to Josef?": ["quiz", "572 t911"],
         "player: Do you have the demonic sigil mould?": ["quiz", "572 t902"],
         "npc: Huh. So that's all you want. Here it is.": ["sad", "572 t903"],

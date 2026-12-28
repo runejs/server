@@ -437,6 +437,36 @@ describe('Shadow of the Storm, cut short', () => {
     );
 
     it(
+        'has Denath tell the words again to who has forgotten them, once the ritual is called',
+        async () => {
+            set(80);
+            await goesIn();
+            await put(new Position(2720, 4902, 2));
+            const heard: string[] = [];
+            const talk = new Conversation(hero.channel, time);
+            await hero.clicks('Talk-to', called('Denath'));
+            const isTold = () => heard.some(line => line.includes('Ignoramus!'));
+            for (let step = 0; step < 40 && !isTold(); step++) {
+                const shown = await talk.text();
+                heard.push(shown.join(' '));
+                // The answer is said aloud as well, once it is taken: a box that goes on is clicked on
+                const next = [CONTINUE, 'I forgot the incantation.'].find(each => shown.includes(each));
+                if (next && !isTold()) {
+                    await talk.click(next).catch(() => undefined);
+                }
+                await time.advance(1);
+            }
+            const all = heard.join(' ');
+            expect(all).toContain('Get to your place in the circle, fool!');
+            const taught = [...AT_FIRST.words].reverse().map(place => WORDS[place]);
+            expect(all.replace(/\s+/g, ' ')).toContain(taught.join(' '));
+            expect(stage()).toBe(80);
+            hero.player.interfaceState.closeAllSlots();
+        },
+        PLAY,
+    );
+
+    it(
         'has Jennifer give a mould to who is called to the first ritual without a sigil, and none to who has one',
         async () => {
             const asked = 'Do you have the demonic sigil mould?';
