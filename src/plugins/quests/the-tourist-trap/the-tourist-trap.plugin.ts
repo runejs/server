@@ -107,8 +107,8 @@ const holdOut = (npcs: string | string[], itemIds: string | string[], handler: I
     handler,
 });
 /** Ahead of the fight itself, which has its turn if this passes. */
-const attack = (npcs: string | string[], handler: NpcInteractionActionHook['handler']): NpcInteractionActionHook => ({
-    type: 'npc_interaction',
+const attack = (npcs: string | string[], handler: NpcInteractionActionHook['handler']) => ({
+    type: 'npc_interaction' as const,
     npcs,
     options: 'attack',
     priority: 10,

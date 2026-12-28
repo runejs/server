@@ -119,6 +119,9 @@ describe('The Tourist Trap, cut short', () => {
             await talksTo('rs:unnamed_4985');
             await time.advance(4);
             expect(hero.player.interfaceState.widgetOpen('chatbox')).toBe(false);
+            // Nor is it a place for whoever is no slave: a guard has seen it
+            await until(() => isAt(CELL), 40);
+            await time.advance(2);
             expect(stageOf(hero.player)).toBe(Stage.notStarted);
         },
         PLAY,
