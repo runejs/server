@@ -250,6 +250,40 @@ describe('Underground Pass, cut short', () => {
     );
 
     it(
+        'leaves where they woke up whoever is killed in the rush over the bridge, which they have not crossed',
+        async () => {
+            const { player } = hero;
+            questAt(player, QUEST_ID, Stage.metKoftik, { grid: [1, 1, 1] });
+            player.inventory.clear();
+            player.equipment.clear();
+            for (const key of ['rs:shortbow', 'rs:bronze_fire_arrows_lit']) {
+                player.giveItem({ itemId: gameId(key), amount: 1 });
+                await hero.channel.openTab(3);
+                await time.advance(1);
+                await hero.channel.click(`item:${player.inventory.findIndex(gameId(key))}`, 'Wield');
+                await time.advance(2);
+            }
+            player.skills.setLevel('ranged', 500);
+            const said = told(player);
+            player.teleport(new Position(2454, 9723, 0));
+            await time.advance(3);
+            await hero.clicks('Fire-at', ({ type, id }) => type === 'object' && id === 3340);
+            for (let tick = 0; tick < 12 && !said.includes('The arrow impales the rope support.'); tick++) {
+                await time.advance(1);
+            }
+            await time.advance(2);
+            await hero.dies();
+            await time.advance(30);
+            expect(said).toContain('The arrow impales the rope support.');
+            expect(said).not.toContain('You rush across the bridge.');
+            expect(player.position.y).toBeLessThan(4000);
+            expect(hero.stands().held).toBe(false);
+            expect(stageOf(player)).toBe(Stage.metKoftik);
+        },
+        PLAY,
+    );
+
+    it(
         'has slain Iban who leaves the world with the doll in the air, with his staff and thrown clear of the temple',
         async () => {
             const { player } = hero;
