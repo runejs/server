@@ -232,7 +232,7 @@ const BLESS_THIS_WATER = `I have some water from the Salve. It seems to have bee
  * He is asked of the water before he hears of any key: GBVtthRFDoQ (5 March 2013), 7:26 to 7:31, with murky water and the iron key in the
  * pack.
  */
-// UNVERIFIED (CQ-94): that he was asked so in 2006. Lost City 377 has no such words, and only this one film shows them.
+// RuneScape's transcript has his answer word for word as well, so August 2007 had it. Lost City 377 has no such words.
 const lookingForTheKey = (player: Player): DialogueTree => [
     drezel => [Mood.neutral, `How goes it adventurer? Any luck in finding the key to the cell or a way of stopping the vampire yet?`],
     ...(player.inventory.has(MURKY_WATER)

@@ -6,6 +6,7 @@ import { projectileLockOn } from '@engine/world/actor/util';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
+import { showProjectile } from '@plugins/combat/core/projectiles';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { BALL, SHED_KEY, Stage, goesFrom } from './stages';
 
@@ -24,9 +25,18 @@ const HEDGE_CORNER = 1117;
 
 const OUTSIDE = new Position(2929, 3456, 0);
 const CASTS = { id: 108, height: 92, delay: 0 };
-const FLIES = { id: 109, height: 31, sets: 61, lands: 100, slope: 16, offset: 128 };
+/** So long however far off they are, which `lands` says. */
+const FLIES = { id: 109, lands: 100, profile: { startHeight: 31, endHeight: 31, delay: 61, slope: 16, offset: 128, length: 0, step: 0 } };
 const STRIKES = { id: 110, height: 124, delay: 100 };
-const CURSE = 'rs:sound/curse_all';
+/**
+ * Heard by all about, the one from her and the other from the one she strikes, as the light does: OSRS 3270 t4090, by a looker-on, who is shown the
+ * missile too.
+ *
+ * UNVERIFIED (CQ-114): that 2006 had the two, as Lost City has no sound here. A film of somebody caught would settle it.
+ */
+const CAST = 'rs:sound/curse_cast_and_fire';
+const HIT = { sound: 'rs:sound/curse_hit', delay: 100 };
+const HEARD_WITHIN = 10;
 
 const isAt = (player: Player, id: number, x: number, y: number): boolean =>
     !!activeWorld.findObjectAtLocation(player, id, new Position(x, y, 0)).object;
@@ -75,22 +85,15 @@ const turnsOut = async (nora: Npc, player: Player): Promise<void> => {
         }
         nora.say('Klarata... Sepptento... Valkan!');
         nora.playGraphics(CASTS);
-        player.playSound(CURSE);
+        const { instanceId } = nora.instance;
+        activeWorld.playLocationSound(nora.position, instanceId, CAST, 1, HEARD_WITHIN, HEARD_WITHIN);
+        activeWorld.playLocationSound(player.position, instanceId, HIT.sound, 1, HEARD_WITHIN, HEARD_WITHIN, HIT.delay);
         player.playGraphics(STRIKES);
-        const { height, sets, lands, slope, offset, id } = FLIES;
-        const [dx, dy] = [player.position.x - nora.position.x, player.position.y - nora.position.y];
-        player.outgoingPackets.sendProjectile(
-            nora.position,
-            dx,
-            dy,
-            id,
-            height,
-            height,
-            lands,
-            projectileLockOn(player),
-            sets,
-            slope,
-            offset,
+        showProjectile(
+            { from: nora.position, to: player.position, lockon: projectileLockOn(player), instanceId },
+            FLIES.id,
+            FLIES.lands,
+            FLIES.profile,
         );
         if (!(await waitsThere(player, 3))) {
             return;

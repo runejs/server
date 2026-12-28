@@ -11,7 +11,10 @@ import { waitsThere } from '@plugins/quests/waits-there';
 import { provesIt } from './ceril';
 import { CHEST_KEY, CLAUS, POISON, SCROLL, Stage, goesFrom, isDone, isForHazeel, stageOf } from './stages';
 
-/** What the Carnilleans' house hides: quest_hazeelcult.rs2, and the range from claus_the_chef.rs2. UNVERIFIED (CQ-118). */
+/**
+ * What the Carnilleans' house hides: quest_hazeelcult.rs2, and the range from claus_the_chef.rs2. The words are in a later game's transcript too, but for
+ * two. UNVERIFIED (CQ-118): the ticks and movements, Lost City's alone.
+ */
 export const CUPBOARD = { shut: 2850, open: 2851 } as const;
 export const WALL = 2854;
 export const CHEST = { shut: 2856, open: 2857 } as const;

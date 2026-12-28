@@ -322,7 +322,7 @@ describe("Pirate's Treasure", () => {
         expect(said).toContain("Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please.");
         expect(quest().metadata.employed).toBe(2);
         await player.click((await objectAt('Door', BACK_ROOM_DOOR_AT, 'Open')).ref, 'Open');
-        expect(await talkThrough(player, time, [], 40)).toContain('Can you put your apron on before going in there, please?');
+        expect(await talkThrough(player, time, [], 40)).toContain('Can you put your white apron on before going in there, please?');
         expect(server().position.x).toBeGreaterThanOrEqual(BACK_ROOM_DOOR_AT.x);
         await itemOption('rs:white_apron', 'Wear');
         await time.advance(2);
@@ -365,6 +365,18 @@ describe("Pirate's Treasure", () => {
 
     it("trades the rum to Frank for One-Eyed Hector's key", async () => {
         await goTo(BY_FRANK);
+        // With a banana in it he will not have it: a whole one, or slices
+        server().removeFirstItem('rs:karamjan_rum');
+        for (const [rum, complaint] of [
+            ['rs:karamjan_rum:3165', "Arr - this here rum's got a banana stuck in it!"],
+            ['rs:karamjan_rum:3164', "Arr - I don't likes banana in me rum!"],
+        ]) {
+            give(rum);
+            expect(await talkTo('Redbeard Frank')).toContain(complaint);
+            expect([held(rum), stage()]).toEqual([1, 1]);
+            server().removeFirstItem(rum);
+        }
+        give('rs:karamjan_rum');
         const said = await talkTo('Redbeard Frank', ["So why didn't you ever get it?"]);
         expect(said).toContain("Yes, I've got some.");
         expect(said).toContain('I used to serve under a pirate captain called One-Eyed Hector.');

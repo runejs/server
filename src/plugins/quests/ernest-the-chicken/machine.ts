@@ -23,8 +23,9 @@ const TURNS = 2;
 /**
  * Ernest's coins are told of, and the scroll opens these ticks later, the room in view meanwhile: two pictures of it on both videos.
  *
- * UNVERIFIED (CQ-92): that it is two, and that the coins come with the scroll. Both videos are at one or two pictures a second here,
- * which fits one to three. The same moment at ten a second would settle it.
+ * Two is the one number that both videos allow, each timed by its own nine recorded ticks before (quest-sequences.md, EC-1).
+ *
+ * UNVERIFIED (CQ-92): that the coins themselves come with the scroll, Lost City 377's and 2009scape's. The pack in view would settle it.
  */
 const COINS_TO_SCROLL = 2;
 const HANDS_COINS = 'Ernest hands you 300 coins.';

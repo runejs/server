@@ -247,7 +247,15 @@ export const talkToThurgo: npcInteractionActionHandler = async ({ player, npc })
         await dialogue(participants, aboutSword(player, stage));
         return;
     }
-    // UNVERIFIED (ST-10): Lost City 377's, before Reldo has told of the dwarves. Old School's transcript has "I don't talk about that sort of thing
-    // anymore. I'm getting old." to one who has the quest. A film would settle it.
+    if (stage === Stage.started) {
+        // UNVERIFIED (ST-10): Old School's words, to one who has the quest and has not been to Reldo; RuneScape has "No. I don't do that anymore. I'm
+        // getting old.", and neither has Lost City 377's line below.
+        await dialogue(participants, [
+            player => [Mood.quiz, `Are you an Imcando dwarf? I need a special sword.`],
+            thurgo => [Mood.neutral, `I don't talk about that sort of thing anymore. I'm getting old.`],
+            player => [Mood.neutral, `I'll come back another time.`],
+        ]);
+        return;
+    }
     await dialogue(participants, [text => `Thurgo doesn't appear to be interested in talking.`]);
 };

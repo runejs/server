@@ -55,7 +55,8 @@ export const labelsBlockCrate = async ({ player }: ItemOnObjectAction): Promise<
         player.sendMessage('You have already replaced the delivery address label.');
         return;
     }
-    const covers = `You carefully place the delivery label over the existing label, covering it completely.`;
+    // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has it without "address"
+    const covers = `You carefully place the delivery address label over the existing label, covering it completely.`;
     if ((await boxed(player, covers)) && player.removeFirstItem(LABEL) !== -1) {
         goesFrom(player, Stage.started, Stage.swappedLabel);
         await dialogue([player], [player => [Mood.happy, `Now I just need someone to deliver it for me.`]]);

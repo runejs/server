@@ -71,7 +71,9 @@ const parts = (player: Player, handOver: (choice: NedChoice) => void) => ({
     greeting: (goTo: GoTo<Label>): DialogueTree => [
         ned => [
             Mood.neutral,
-            `Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?`,
+            // UNVERIFIED (CQ-95): both games' words and a film's of 29 November 2007 (aCLYSayRErw, 3:18), so of August 2007 at the latest; Lost City 377
+            // has "Why hello there, me friends call me Ned."
+            `Why, hello there, ${player.appearance.gender === 0 ? 'lad' : 'lass'}. Me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?`,
         ],
         options => [
             `You're a sailor? Could you take me to the island of Crandor?`,

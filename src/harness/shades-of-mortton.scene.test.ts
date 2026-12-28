@@ -397,10 +397,17 @@ describe("Shades of Mort'ton", () => {
             const villager = scene.world.findNpcsByKey(AFFLICTED).find(npc => npc.exists)!;
             await walker.go(villager.position.x, villager.position.y, 2);
             journal.splice(0);
+            let cured = 0;
+            const changeType = villager.changeType.bind(villager);
+            villager.changeType = key => {
+                cured ||= now();
+                changeType(key);
+            };
             const thanked = said(await walker.useOn('rs:serum_207_4', villager.id, 'npc'));
             expect(thanked).toContain('Oh... thank you, you used the serum on me. Here have something for your trouble.');
             expect(thanked).toContain('The local gives you');
-            const [cured] = ticksOf(journal, 'sound', Sound.pours);
+            // Nothing is heard of it: OSRS 3088, t3515
+            expect(ticksOf(journal, 'sound', Sound.pours)).toEqual([]);
             expect(walker.count('rs:serum_207_3')).toBe(1);
             const one = scene.world.findNpcsByKey(HERSELF).filter(npc => npc.exists);
             expect(one).toHaveLength(1);

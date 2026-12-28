@@ -164,7 +164,8 @@ function moreQuestions(): DialogueTree {
             ],
             `What can you tell me about that temple?`,
             [
-                player => [Mood.neutral, `What can you tell me about the temple?`],
+                // UNVERIFIED (CQ-121): both games, so of August 2007, as Ulsquire is asked (OSRS 1846, t7468); Lost City 289 has "the temple"
+                player => [Mood.neutral, `What can you tell me about that temple?`],
                 razmire => [
                     Mood.neutral,
                     `It's ancient and has been desecrated since before I was born. I've always felt that it was quite a nice place to sit and have a picnic, quite a nice view out of the swamps of Mort Myre.`,

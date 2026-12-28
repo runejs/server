@@ -10,7 +10,7 @@ import type { PickupRule } from '@plugins/items/item-rules';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
 import { clearsShed, guardsBall } from './experiment';
-import { BALL, SHED, SHED_KEY, Stage, isDone, owns, stageOf } from './stages';
+import { BALL, SHED, SHED_KEY, Stage, isDone, knowsDiary, owns, stageOf } from './stages';
 
 /** The fountain, the shed and the ball in it: quest_ball.rs2. UNVERIFIED (CQ-114). */
 export const FOUNTAIN = 2864;
@@ -18,9 +18,13 @@ export const SHED_DOOR = 2863;
 const LEAF = 1532;
 const HEARD_WITHIN = 11;
 
-/** Whoever has read the diary or not: Lost City's writer says so, against tip.it's "You must have read the whole diary" (ruled 25 December 2026). */
+/**
+ * UNVERIFIED (CQ-114): that nobody finds the key before the diary, as tip.it (9 October 2006, "You must have read the whole diary to find the key")
+ * and the RuneScape wiki (12 September 2007) have it against Lost City's writer (ruled 27 December 2026); that opening it is enough, and that the
+ * others are told there is nothing, is ours.
+ */
 export const searchesFountain = async ({ player }: ObjectInteractionAction): Promise<void> => {
-    if (owns(player, SHED_KEY)) {
+    if (owns(player, SHED_KEY) || !knowsDiary(player)) {
         player.sendMessage('There is nothing in the fountain.');
         return;
     }

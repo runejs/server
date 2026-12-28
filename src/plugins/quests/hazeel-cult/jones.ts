@@ -4,7 +4,10 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { COMPLETE, MARK, SCROLL, Stage, isForHazeel, stageOf } from './stages';
 
-/** Butler Jones, whom nobody but the player suspects: butler_jones.rs2. UNVERIFIED (CQ-118). */
+/**
+ * Butler Jones, whom nobody but the player suspects: butler_jones.rs2. The words are in the later games' transcripts too, but for four lines; the faces are
+ * Lost City's.
+ */
 const howLong: DialogueTree = [
     player => [Mood.quiz, `How long have you worked here?`],
     jones => [Mood.neutral, `Long enough to know the Carnilleans are not as innocent or noble as they seem.`],

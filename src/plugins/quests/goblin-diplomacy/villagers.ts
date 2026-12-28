@@ -18,7 +18,7 @@ const REASONS: Record<Colour, string> = {
 const GENERAL: Record<Colour, string> = { red: 'General Bentnoze', green: 'General Wartface' };
 
 /** Asked of one that is quarrelling, who answers and is answered back (the OSRS wiki's transcript, its third dialogue). */
-// UNVERIFIED (CQ-44): that it was there in 2006, and the faces; Lost City 377 has no such talk. A film of it would settle both.
+// Both later games have it, so August 2007 had; Lost City 377 has no such talk. The faces are ours.
 const askWhy = (player: Player, goblin: Npc, rival: Npc): Promise<boolean> => {
     const [mine, theirs] = [colourOf(goblin), colourOf(rival)];
     return dialogue(
@@ -42,13 +42,12 @@ export const talkToArmedGoblin: npcInteractionActionHandler = async ({ player, n
         [player, { npc, key: 'goblin' }],
         [
             goblin => [Mood.goblinchat, colour === 'red' ? `Red armour best!` : `Green armour best.`],
-            // UNVERIFIED (ST-12): the words and order of OSRS's transcript; Lost City 377 has "Err ok." first, then the question, and nothing dated speaks
-            // for either. A film of the choices would settle it.
+            // UNVERIFIED (ST-12): Lost City 377's words and order, and RuneScape's; Old School has "Err, okay.", and has it last. Nothing dated shows it.
             options => [
+                `Err ok.`,
+                [player => [Mood.confused, `Err ok.`]],
                 `Why is ${colour} best?`,
                 [player => [Mood.confused, `Why is ${colour} best?`], goblin => [Mood.goblinchat, REASONS[colour]]],
-                `Err, okay.`,
-                [player => [Mood.confused, `Err, okay.`]],
             ],
         ],
     );

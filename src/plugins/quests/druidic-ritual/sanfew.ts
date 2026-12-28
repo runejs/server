@@ -23,8 +23,8 @@ import { ENCHANTED_MEATS, QUEST_ID, Stage, hasAllEnchantedMeats, stageOf } from 
  * Sanfew, upstairs in his house in Taverley: Lost City 377's sanfew.rs2, whose words are those of the films wherever they show him
  * (kaqemeex.ts names them): the meats asked for, not brought yet, and handed over. What he says of goutweed is Eadgar's Ruse's.
  */
-// UNVERIFIED (CQ-57): what he says before the quest and after it, and to a player who does not need him, and his faces: Lost City 377's
-// and the OSRS transcript's. A film would settle it.
+// What he says before the quest and after it, and to a player who does not need him, is Lost City 377's, recorded or in the later games' transcripts too;
+// his faces there are Lost City's.
 
 type Label = 'greeting' | 'information' | 'questions' | 'ingredients' | 'teachHerblore' | 'dontNeed' | 'moreWork' | 'exchange';
 

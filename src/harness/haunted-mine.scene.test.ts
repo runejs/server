@@ -349,6 +349,15 @@ describe('Haunted Mine', () => {
             expect([where(), await stage()]).toEqual([[2730, 4563], 6]);
             await walker.use('Stairs', 'Walk-up');
             expect(where()).toEqual([2750, 4437]);
+            // Nor does another light help
+            walker.me.giveItem('rs:torch');
+            await walker.go(2745, 4437, 1);
+            expect((await walker.use('Stairs', 'Walk-down', { near: { x: 2746, y: 4436 } })).join(' ')).toContain(
+                "Hey - my light source isn't working!",
+            );
+            expect(where()).toEqual([2730, 4563]);
+            walker.me.removeFirstItem('rs:torch');
+            await walker.use('Stairs', 'Walk-up');
 
             walker.me.giveItem('rs:glowing_fungus');
             await walker.go(2745, 4437, 1);

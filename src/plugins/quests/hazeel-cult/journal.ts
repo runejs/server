@@ -4,9 +4,7 @@ import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text
 import { MARK, Stage, isForHazeel, owns } from './stages';
 
 /**
- * Lost City 377's hazeelcult_journal.rs2, from pictures, Old School before 2023 and RuneScape 3.
- *
- * UNVERIFIED (CQ-118): every page: none of 2006 is known. A picture of each would settle it.
+ * Lost City 377's hazeelcult_journal.rs2, from pictures, Old School before 2023 and RuneScape 3, whose journal has all of these texts.
  */
 const agreed = done('I spoke to Sir Ceril Carnillean at his house, and\nagreed to help him investigate the theft of a\nfamily heirloom.');
 const met = journal(agreed, done("I found a member of the cult called Clivet at the entrance\nto the cult's hideout, south of Ardougne."));

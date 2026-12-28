@@ -52,7 +52,11 @@ describe('Family Crest, cut short', () => {
     const stage = (who = hero.player) => who.getQuest(QUEST).progress;
     const state = (who = hero.player) => who.getQuest(QUEST).metadata as Partial<CrestState>;
     const set = (progress: QuestKey, metadata: Partial<CrestState> = {}, who = hero.player) => {
-        Object.assign(who.getQuest(QUEST), { progress, complete: progress === 'complete', metadata: { ...metadata } });
+        Object.assign(who.getQuest(QUEST), {
+            progress,
+            complete: progress === 'complete',
+            metadata: { piecesAreRight: true, ...metadata },
+        });
         who.sendQuestVarps(QUEST);
     };
     const carry = (...items: string[]) => {
@@ -243,7 +247,7 @@ describe('Family Crest, cut short', () => {
                 await hero.clicks('Talk-to', called('Caleb'));
                 await readsTo('I suggest you be less careless', ['I have lost the piece you gave me.']);
                 // The one of the time before lies there still
-                expect(lyingAbout(hero.player, 'rs:crest_part')).toBe(before + 1);
+                expect(lyingAbout(hero.player, 'rs:crest_part:780')).toBe(before + 1);
                 await readsOut();
                 await puts(hero.player, BY_DIMINTHEIS);
             }
@@ -251,7 +255,7 @@ describe('Family Crest, cut short', () => {
             await hero.clicks('Talk-to', called('Man'));
             await readsTo('In hindsight, it seems I was right.', ['I have lost the fragment you gave me.']);
             await readsOut();
-            await until(() => atFeet(hero.player, 'rs:crest_part:780') === 1);
+            await until(() => atFeet(hero.player, 'rs:crest_part') === 1);
 
             // Banked, it is not lost
             hero.player.inventory.clear();
@@ -280,6 +284,38 @@ describe('Family Crest, cut short', () => {
             await time.advance(1);
             await joins();
             expect(held('rs:family_crest')).toBe(1);
+        },
+        PLAY,
+    );
+
+    it(
+        'puts the pieces right of who had them while the brothers handed out each other’s, once, and neither brother gives another',
+        async () => {
+            const [calebs, avans] = ['rs:crest_part:780', 'rs:crest_part'];
+            const pieces = () => [held(calebs), held(avans), ...[calebs, avans].map(key => hero.player.bank.amount(gameId(key)))];
+            hero.player.bank.clear();
+            // Caleb's, as it was handed out then, in the pack
+            set(5, { piecesAreRight: false });
+            carry(avans);
+            await leavesAndComesBack();
+            expect(pieces()).toEqual([1, 0, 0, 0]);
+            await puts(hero.player, BY_CALEB);
+            await hero.clicks('Talk-to', called('Caleb'));
+            await readsTo('Then why are you wasting your time here?');
+            await readsOut();
+            // Avan's in the bank beside it; and a second login changes nothing
+            set(9, { piecesAreRight: false });
+            carry(avans);
+            hero.player.bank.add({ itemId: gameId(calebs), amount: 1 });
+            for (let logins = 0; logins < 2; logins++) {
+                await leavesAndComesBack();
+                expect(pieces()).toEqual([1, 0, 0, 1]);
+            }
+            await puts(hero.player, BY_AVAN);
+            await hero.clicks('Talk-to', called('Man'));
+            await readsTo("I hope you succeed for my father's sake.");
+            await readsOut();
+            hero.player.bank.clear();
         },
         PLAY,
     );

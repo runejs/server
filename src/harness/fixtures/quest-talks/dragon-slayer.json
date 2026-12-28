@@ -226,7 +226,7 @@
                     "stages": [0, 1, 8, "complete"],
                     "says": [
                         [
-                            "npc: Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
+                            "npc: Why, hello there, lad. Me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
                             "MENU Yes, I would like some rope. | No thanks, Ned. I don't need any."
                         ]
                     ]
@@ -235,7 +235,7 @@
                     "stages": [2, 3, 7],
                     "says": [
                         [
-                            "npc: Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
+                            "npc: Why, hello there, lad. Me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
                             "MENU You're a sailor? Could you take me to the island of Crandor? | Yes, I would like some rope. | No thanks, Ned. I don't need any."
                         ]
                     ]

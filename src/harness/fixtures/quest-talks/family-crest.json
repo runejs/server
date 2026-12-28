@@ -112,7 +112,7 @@
                 },
                 {
                     "stages": [4],
-                    "carried": ["rs:crest_part"],
+                    "carried": ["rs:crest_part:780"],
                     "says": [
                         [
                             "player: Where did you say I could find Avan again?",
@@ -124,7 +124,7 @@
                 },
                 {
                     "stages": [5, 6, 7, 8, 9, 10],
-                    "carried": ["rs:crest_part"],
+                    "carried": ["rs:crest_part:780"],
                     "says": [
                         [
                             "npc: How are you doing getting the crest pieces?",
@@ -220,7 +220,7 @@
                 },
                 {
                     "stages": [9, 10],
-                    "carried": ["rs:crest_part:780"],
+                    "carried": ["rs:crest_part"],
                     "says": [
                         [
                             "npc: Greetings again, adventurer. How are you doing on retrieving the crest pieces?",

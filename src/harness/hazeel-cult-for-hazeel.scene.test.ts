@@ -72,6 +72,7 @@ describe('Hazeel Cult, for Hazeel', () => {
         async () => {
             await leavesCave(walker);
             await walker.go(...IN_THE_HOUSE, 1);
+            expect(said(await walker.talk('Henryeta Carnillean'))).toContain("Humph. You really are useless aren't you?");
             await walker.climb('Climb-down', CELLAR);
             expect(said(await walker.useOn(POISON, 'Range', 'object'))).toContain('The poison dissolves into the soup.');
             expect([walker.count(POISON), ...(await at())]).toEqual([0, Stage.pouredPoison, 5]);

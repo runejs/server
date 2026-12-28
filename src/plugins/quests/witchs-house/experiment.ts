@@ -49,6 +49,14 @@ export const clearsShed = (): void => {
     }
 };
 
+/**
+ * What the next is heard with as it comes, by all about (OSRS 362 t7063, t7087, t7130 and 3131 t12576, both by a looker-on); the first has none.
+ *
+ * UNVERIFIED (CQ-114): that 2006 had them, as Lost City has no sound here. A film of the shed with its sound would settle it.
+ */
+const HEARD_AS = ['rs:sound/insect_attack', 'rs:sound/bear_attack', 'rs:sound/wolfcry_1'];
+const HEARD_WITHIN = 10;
+
 const comes = async (form: string): Promise<Npc> => {
     const npc = await activeWorld.spawnNpc(form, STANDS_AT.copy(), 'SOUTH', 0, null, { respawn: false });
     void schedule(STAYS_FOR).then(() => {
@@ -97,8 +105,14 @@ export const changesForm: npcDefeatActionHandler = async ({ npc, spare }) => {
         return;
     }
     const next = await comes(FORMS[nth + 1]);
-    turnOn(next, hero);
+    activeWorld.playLocationSound(STANDS_AT, next.instance.instanceId, HEARD_AS[nth], 1, HEARD_WITHIN, HEARD_WITHIN);
     TURNS[nth].forEach(line => hero.sendMessage(line));
+    // UNVERIFIED (CQ-114): that it begins to fight a tick after it has come. In the same tick its first blow would be heard over its coming, with the
+    // same sound; no recording shows the first blow
+    await schedule(1);
+    if (next.exists && hero.inWorld) {
+        turnOn(next, hero);
+    }
 };
 
 /** The wolf dies as monsters do, and it is over when it is gone. */
