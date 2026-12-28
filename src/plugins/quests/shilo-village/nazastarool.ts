@@ -16,7 +16,7 @@ import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { isInTomb, queenComes } from './queen';
-import { Item, Stage, carries, gives, goesFrom, hasBeaten, hasOne, isDone, notes, notesOf, says, stageOf } from './stages';
+import { Item, Stage, goesFrom, hasBeaten, hasOne, isDone, notes, notesOf, says, stageOf } from './stages';
 
 /**
  * Nazastarool, who keeps Rashiliyia's remains in three forms, one after another: nazastarool.rs2. Whom one has beaten stays beaten, over a death
@@ -158,6 +158,24 @@ const hasRemains = (player: Player): void => {
     notes(player, { beaten: [] });
 };
 
+const NOTHING_NEW = 'You find nothing new on the dolmen.';
+/** What was laid at the feet of whoever had no room for it. */
+const atTheirFeet = new WeakMap<Player, WorldItem>();
+/** Into the pack, or once to the feet of who has no room: they are had when they are taken up from there. */
+const findsRemains = (player: Player): boolean => {
+    const remains = { itemId: gameId(Item.remains), amount: 1 };
+    if (player.giveItem(remains)) {
+        hasRemains(player);
+        return true;
+    }
+    const lies = atTheirFeet.get(player);
+    if (lies && !lies.removed) {
+        return false;
+    }
+    atTheirFeet.set(player, player.instance.spawnWorldItem(remains, player.position.copy(), { owner: player, expires: REMAINS_LIE_FOR }));
+    return true;
+};
+
 export const searchesHerDolmen: objectInteractionActionHandler = async ({ player }) => {
     void queenComes(player);
     if (isDone(player)) {
@@ -168,14 +186,13 @@ export const searchesHerDolmen: objectInteractionActionHandler = async ({ player
         return;
     }
     if (hasOne(player, Item.remains)) {
-        player.sendMessage('You find nothing new on the dolmen.');
+        player.sendMessage(NOTHING_NEW);
         return;
     }
     if (hasBeaten(player, LAST)) {
-        gives(player, Item.remains);
-        // At the feet of who has no room, and to be had from there: taken up, they are theirs
-        if (carries(player, Item.remains)) {
-            hasRemains(player);
+        if (!findsRemains(player)) {
+            player.sendMessage(NOTHING_NEW);
+            return;
         }
         await dialogue(
             [player],

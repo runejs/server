@@ -281,10 +281,15 @@ describe('Shilo Village, cut short', () => {
             hale();
             await put(2892, 9485);
             await walker.item(Item.beads, 'Wear');
+            // Worn before the pack is emptied
+            await walker.step(2);
+            expect(walker.me.equipment.has(Item.beads)).toBe(true);
             fillPack(walker.me);
             await walker.use('Tomb dolmen', 'Search', DOLMEN);
             expect([walker.count(Item.remains), atFeet(walker.me, Item.remains), stageOf(walker.me)]).toEqual([0, 1, Stage.unlockedTomb]);
             expect(notesOf(walker.me).beaten).toEqual([1, 2, 3]);
+            expect(await since(() => walker.use('Tomb dolmen', 'Search', DOLMEN))).toContain('You find nothing new on the dolmen.');
+            expect(atFeet(walker.me, Item.remains)).toBe(1);
             walker.me.inventory.clear();
             await walker.take(Item.remains);
             await walker.outcome();
