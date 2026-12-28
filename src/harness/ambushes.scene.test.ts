@@ -1,6 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { combatStateOf, rememberAttack } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { WHOLE_AFTER } from '@plugins/world/fremennik/dagannoth-eggs.plugin';
 import type { Observation } from './clock';
 import { Scene } from './scene';
@@ -11,7 +12,7 @@ import type { Lockstep } from './time';
  * (world/fremennik/dagannoth-eggs.plugin.ts), and the spiders of the Haunted Woods, who bring a vampire
  * (world/morytania/haunted-woods-spiders.plugin.ts). Both as recorded in OSRS.
  */
-/** On open ground: with a bush on one side of the player and the spider on the other, the vampire waits on his corner for as long as nobody moves. */
+/** On open ground: with a bush on one side of the player and the spider on the other, a vampire waits on his corner for as long as nobody moves. */
 const PLACE = { x: 3223, y: 3212 };
 const AWAY = { x: 3182, y: 3218 };
 const off = (tiles: number) => new Position(PLACE.x - tiles, PLACE.y, 0);
@@ -84,27 +85,32 @@ describe.each([
             expect(npc.key).toBe('rs:egg');
         }, 120_000);
     } else {
-        it('brings the vampire down beside them, who strikes the tick after, or as he has stepped off a corner, and follows them till they are away', async () => {
+        const HERE = 'rs:vampire:1220';
+        const isUnhurt = (): void => void (self().skills.hitpoints.level = 99);
+        const from = ({ position }: Npc): number[] => {
+            const { x, y } = self().position;
+            return [Math.abs(position.x - x), Math.abs(position.y - y)];
+        };
+
+        it('brings a vampire down one to three tiles off, who strikes as he stands beside them, and follows them till they are away', async () => {
             self().teleport(off(2));
             const seen: Observation[] = [];
-            for (let tick = 0; tick < 5 && named('rs:vampire:1220').length === 0; tick++) {
+            for (let tick = 0; tick < 5 && named(HERE).length === 0; tick++) {
                 seen.push(...(await time.advance(1)).observations);
             }
             const landed = scene.world.currentTick;
-            const [vampire] = named('rs:vampire:1220');
-            const from = ({ position }: Npc) => {
-                const { x, y } = self().position;
-                return [Math.abs(position.x - x), Math.abs(position.y - y)];
-            };
-            expect(Math.max(...from(vampire))).toBe(1);
+            const [vampire] = named(HERE);
+            const tiles = Math.max(...from(vampire));
+            expect([tiles >= 1, tiles <= 3]).toEqual([true, true]);
             expect(heard(seen)).toContain(885);
-            // From a corner he has a step to take first
             let beside = 0;
             for (let tick = 0; tick < 12 && !beside; tick++) {
                 seen.push(...(await time.advance(1)).observations);
                 const [dx, dy] = from(vampire);
                 beside = dx + dy === 1 ? scene.world.currentTick : 0;
             }
+            // A step a tick from the one after, and off a corner one more
+            expect(beside - landed).toBeLessThanOrEqual(tiles + 1);
             const shown = seen.filter(({ type, index }) => type === 'npc.animation' && index === vampire.worldIndex);
             expect(shown.map(({ tick }) => tick)).toEqual([landed, beside]);
             expect(shown[0].animation).toBe(1265);
@@ -115,5 +121,28 @@ describe.each([
             await time.advance(2);
             expect(npc.interaction.active).toBe(false);
         }, 120_000);
+
+        it('brings another a hundred ticks after the last, slain or not, and each is gone after a thousand', async () => {
+            self().teleport(off(2));
+            const came: number[] = [];
+            const known = new Set<Npc>();
+            for (let tick = 0; tick < 215; tick++) {
+                isUnhurt();
+                await time.advance(1);
+                for (const vampire of named(HERE).filter((each): each is Npc => !!each && !known.has(each))) {
+                    known.add(vampire);
+                    came.push(scene.world.currentTick);
+                    if (known.size === 1) {
+                        dealDamage(vampire, { damage: 500, source: self(), delay: 10 });
+                    }
+                }
+            }
+            expect(came.slice(1).map((tick, nth) => tick - came[nth])).toEqual([100, 100]);
+            self().teleport(new Position(AWAY.x, AWAY.y, 0));
+            await time.advance(came[1] + 1000 - 2 - scene.world.currentTick);
+            expect(named(HERE)).toHaveLength(2);
+            await time.advance(4);
+            expect(named(HERE)).toHaveLength(1);
+        }, 300_000);
     }
 });

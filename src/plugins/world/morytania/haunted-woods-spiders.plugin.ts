@@ -14,27 +14,28 @@ import { turnOn } from '@plugins/combat/core/turn-on';
  * they "leap from the swampy waters of the Haunted Woods to attack anyone that strays too close"; the cache names the spider
  * vampire_spider and the vampire vampire_flyer).
  *
- * Recorded in OSRS once whole (capture 3280): the player two tiles off, the vampire lands beside them that tick (1265, with his
- * landing's sound heard ten tiles around) and strikes the next, and the spider follows them till they are some fifteen tiles away.
- * One three tiles off for nine ticks it left alone (capture 100).
- *
- * UNVERIFIED (CB-50): that he is gone after five minutes, and that a spider brings no other while he is there. One was seen for 71
- * ticks. A longer recording among them would settle both.
+ * Lost City 289 has the script (vampire_spider.rs2), and seven landings recorded in OSRS agree with it (captures 368 and 3280): he comes down
+ * in sight of the player, one to three tiles from where they stood as the tick began (3, 2, 2, 3, 3 and 1; the seventh time on the tile they
+ * had just run from), with his landing's movement and its sound heard ten tiles around. From the next tick on he comes for them, and strikes as
+ * he stands beside them: that very tick if a step brings him there (368, t145). The spider follows them till they are some fifteen tiles away,
+ * and brings another a hundred ticks after the last: so the same spider at t44 and t144 of 368, though the first had been dead since t79. One
+ * three tiles off for nine ticks it left alone (capture 100).
  */
 const SPIDER = 'rs:spider:1221';
 const VAMPIRE = 'rs:vampire:1220';
 const NOTICES_WITHIN = 2;
 const LETS_GO_BEYOND = 15;
-const STAYS = 500;
+/** Lost City's, measured in OSRS by its own word: no recording stays so long. */
+const STAYS = 1000;
+const BRINGS_ANOTHER_AFTER = 100;
+const COMES_DOWN = { least: 1, most: 3 };
 const WANDERS = 5;
 const LANDS = { animation: 1265, sound: 885, radius: 10 };
 
-const isAbout = (vampire: Npc | undefined): boolean => vampire !== undefined && vampire.exists && !isDying(vampire);
-
-const summon = async (spider: Npc, player: Player): Promise<Npc | undefined> => {
-    const at = freeTileAround(spider, player.position, 1, 1);
+const summon = async (spider: Npc, player: Player): Promise<void> => {
+    const at = freeTileAround(spider, player.position, COMES_DOWN.least, COMES_DOWN.most, 'sight');
     if (!at) {
-        return undefined;
+        return;
     }
     const vampire = await activeWorld.spawnNpc(VAMPIRE, at, 'SOUTH', WANDERS, spider.instance, { respawn: false });
     vampire.playAnimation(LANDS.animation);
@@ -43,45 +44,51 @@ const summon = async (spider: Npc, player: Player): Promise<Npc | undefined> => 
     state.nextAttackTick = vampire.tickQueue.currentTick + 1;
     turnOn(vampire, player);
     vampire.tickQueue.requestTicks({ ticks: STAYS, type: QueueType.SOFT }).then(
-        () => isAbout(vampire) && vampire.despawn(),
+        () => vampire.exists && !isDying(vampire) && vampire.despawn(),
         () => undefined,
     );
-    return vampire;
 };
 
-/** Keeps the spider after the player until they are well away. */
-const follow = async (spider: Npc, player: Player): Promise<void> => {
+/** Keeps the spider after the player until they are well away, and has it bring what it brings meanwhile. */
+const follow = async (spider: Npc, player: Player, brings: (player: Player) => Promise<void>): Promise<void> => {
     spider.haltRandomMovement();
     spider.follow(player);
-    const near = (): boolean =>
+    const isWithin = (tiles: number): boolean =>
         !player.hasLeft &&
         player.instance === spider.instance &&
         player.position.level === spider.position.level &&
-        Math.max(Math.abs(player.position.x - spider.position.x), Math.abs(player.position.y - spider.position.y)) < LETS_GO_BEYOND;
-    while (spider.exists && near()) {
+        Math.max(Math.abs(player.position.x - spider.position.x), Math.abs(player.position.y - spider.position.y)) <= tiles;
+    while (spider.exists && isWithin(LETS_GO_BEYOND - 1)) {
         await spider.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT });
+        if (isWithin(NOTICES_WITHIN) && !isDying(player)) {
+            await brings(player);
+        }
     }
     spider.interaction.cancel();
     spider.resumeWandering();
 };
 
 const crawls: npcInitActionHandler = ({ npc }) => {
-    let vampire: Npc | undefined;
-    let busy = false;
+    let isBusy = false;
+    let bringsFrom = Number.NEGATIVE_INFINITY;
+    const brings = async (player: Player): Promise<void> => {
+        if (activeWorld.currentTick >= bringsFrom) {
+            bringsFrom = activeWorld.currentTick + BRINGS_ANOTHER_AFTER;
+            await summon(npc, player);
+        }
+    };
     const found = async (player: Player): Promise<void> => {
-        busy = true;
+        isBusy = true;
         try {
-            vampire = await summon(npc, player);
-            if (vampire) {
-                await follow(npc, player);
-            }
+            await brings(player);
+            await follow(npc, player, brings);
         } catch {
             // The spider is gone from the world, and its ticks with it
         } finally {
-            busy = false;
+            isBusy = false;
         }
     };
-    void lieInWait(npc, NOTICES_WITHIN, () => !busy && !isAbout(vampire), found);
+    void lieInWait(npc, NOTICES_WITHIN, () => !isBusy, found);
 };
 
 export default {
