@@ -266,6 +266,26 @@ describe('Watch Tower, cut short', () => {
     );
 
     it(
+        "gets to Grew's island and off it again without a level of Agility, by a rope and by nothing else",
+        async () => {
+            const lines = told(hero.player);
+            hero.player.skills.setLevel('agility', 1);
+            carries('rs:rope', 'rs:jug');
+            const BEFORE_BRANCH = new Position(2501, 3087, 0);
+            await put(BEFORE_BRANCH);
+            await uses('rs:jug', isObject(2326));
+            expect(lines.at(-1)).toBe('You see no way to do that.');
+            await uses('rs:rope', isObject(2326));
+            await time.advance(4);
+            expect([hero.player.position.x, hero.player.position.y, held('rs:rope')]).toEqual([2505, 3087, 0]);
+            await useObject(2324, 'Swing-on', new Position(2511, 3091, 0));
+            expect([hero.player.position.x, hero.player.position.y]).toEqual([2511, 3096]);
+            hero.player.skills.setLevel('agility', 40);
+        },
+        PLAY,
+    );
+
+    it(
         'is gone for by the guard of the low wall when one tires of ogres, who has no Attack on his menu',
         async () => {
             set(Stage.gaveRelic);

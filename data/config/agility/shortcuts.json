@@ -25,21 +25,24 @@
                 "start": [2709, 3209, 0],
                 "end": [2704, 3209, 0],
                 "direction": 3,
-                "noLevel": false
+                "noLevel": false,
+                "waitsByStep": false
             },
             {
                 "object": "rs:object/2323",
                 "start": [2705, 3205, 0],
                 "end": [2709, 3205, 0],
                 "direction": 1,
-                "noLevel": true
+                "noLevel": true,
+                "waitsByStep": true
             },
             {
                 "object": "rs:object/2324",
                 "start": [2511, 3091, 0],
                 "end": [2511, 3096, 0],
                 "direction": 0,
-                "noLevel": false
+                "noLevel": true,
+                "waitsByStep": false
             }
         ]
     },
