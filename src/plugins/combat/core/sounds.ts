@@ -77,8 +77,8 @@ const NOBODYS_DEATH_HEARD = 10;
 
 /**
  * A monster's death, as it falls: heard by the player alone who struck the last blow, whoever has done it the most damage; and by everybody near where no
- * player struck it, one monster killed by another. Of our kinds two are always heard by everybody near, by their
- * config's `death_heard`: a gargoyle that cracks apart, four tiles off (846 of 846), and a chompy bird, seven (11 of 11, others' hunts in 948 and 1694).
+ * player struck it, one monster killed by another. Some of our kinds are always heard by everybody near, by their
+ * config's `death_heard`: so a gargoyle that cracks apart, four tiles off (846 of 846), and a chompy bird, seven (11 of 11, others' hunts in 948 and 1694).
  *
  * Recorded in OSRS (486 recordings with sounds): of 20,200 falls of monsters the recorder alone had struck and that have a sound, 19,599 were theirs alone and
  * 601 placed on a tile, those of a few kinds; of falls others had struck, 5,428 in sight of a player's swing were not heard and 61 were, 57 of those
