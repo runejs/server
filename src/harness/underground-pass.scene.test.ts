@@ -211,14 +211,14 @@ describe('Underground Pass, the first cave', () => {
     it(
         'comes past the holes in the wall, and has the four orbs, one of them from under a log',
         async () => {
-            for (const [holeX, holeY, from] of [
-                [2443, 9677, 2444],
-                [2440, 9677, 2441],
-                [2435, 9675, 2436],
-                [2432, 9675, 2433],
-                [2430, 9675, 2431],
+            for (const [holeX, holeY, from, row] of [
+                [2443, 9677, 2444, 9677],
+                [2440, 9677, 2441, 9677],
+                [2435, 9675, 2436, 9676],
+                [2432, 9675, 2433, 9676],
+                [2430, 9675, 2431, 9676],
             ]) {
-                await walker.go(from, holeY);
+                await walker.go(from, row);
                 const past = await since(() =>
                     walker.use(3234, 'Search', { near: { x: holeX, y: holeY }, choices: ["Yes, I'll give it a go."], quiet: 5 }),
                 );
