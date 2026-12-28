@@ -9,7 +9,7 @@ import { Quest } from '@engine/world/actor/player/quest';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { CURATOR } from '@plugins/quests/shield-of-arrav/stages';
-import { BRICKS, TABLET_PLACE, searchesBricks, takesTablet, usesOnBricks } from './cavern';
+import { BRICKS, TABLET_PLACE, searchesBricks, showsDroppedTablet, takesTablet, usesOnBricks } from './cavern';
 import { MIXTURES, explodesWhenDropped, grindsCharcoal, mixes } from './chemistry';
 import { ON_CURATOR, usesOnCurator } from './curator';
 import { SOIL, SPECIMEN_TRAY, searchesTray, usesOnSoil } from './dig';
@@ -63,6 +63,7 @@ import {
 import { ON_STUDENTS, STUDENTS, talkToStudent, usesOnStudent } from './students';
 
 explodesWhenDropped();
+showsDroppedTablet();
 
 const MINING_XP = 15300;
 const HERBLORE_XP = 2000;

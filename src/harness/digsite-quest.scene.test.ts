@@ -1,5 +1,4 @@
 import { gameId } from '@engine/config/item-keys';
-import { RUNS } from '@plugins/quests/digsite-quest/cavern';
 import { EXAMS } from '@plugins/quests/digsite-quest/exams';
 import { Stage, isDone, stageOf, stateOf } from '@plugins/quests/digsite-quest/stages';
 import type { PlayerChannel } from './player';
@@ -382,9 +381,6 @@ describe('Digsite Quest', () => {
             await near({ x: BRICKS.x, y: BRICKS.y + 1 }, 2);
             expect(said(await walker.useOn('rs:chemical_compound', 'Brick', 'object', { near: BRICKS }))).toContain('all over the bricks.');
             expect([stage(), walker.count('rs:chemical_compound')]).toEqual([Stage.compoundPoured, 0]);
-            const from = { ...walker.at };
-            // From the tile beside them the first stretch is two tiles, as every other
-            expect(Math.max(Math.abs(from.x - RUNS[0][0]), Math.abs(from.y - RUNS[0][1]))).toBeLessThanOrEqual(3);
             const heard = said(await walker.useOn('rs:tinderbox', 'Brick', 'object', { near: BRICKS, quiet: 14 }));
             expect(heard).toContain(`I'd better run!`);
             expect(heard).toContain('Sounds like bones moving or something...');

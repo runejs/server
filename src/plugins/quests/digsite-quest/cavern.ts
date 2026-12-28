@@ -7,6 +7,7 @@ import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { setDropRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { PICKAXES } from '@plugins/skills/mining/pickaxes';
@@ -49,6 +50,9 @@ export const RUNS: [x: number, y: number][] = [
     [3369, 9831],
     [3368, 9831],
 ];
+/** Whence they are lit, and it all begins: anywhere else the first stretch would be longer than two tiles, which the client draws as a flash. */
+const LIT_FROM = new Position(3379, 9826, 0);
+const BRICKS_AT = new Position(3378, 9824, 0);
 const AXES = [0, 1, 2, 3, 4] as const;
 const SHAKES = 20;
 const SHAKES_FOR = 2;
@@ -98,6 +102,13 @@ const strikes = async (player: Player): Promise<void> => {
         player.forceChat('Now, what am I trying to achieve here?');
         return;
     }
+    if (!player.position.equals(LIT_FROM)) {
+        player.jumpTo(LIT_FROM.copy());
+        if (!(await waitsThere(player, 0))) {
+            return;
+        }
+        player.face(BRICKS_AT.copy());
+    }
     player.sendMessage('You strike the tinderbox...');
     player.sendMessage('Fizz...');
     if (await dialogue([player], [player => [Mood.shock, `Whoa! This is going to blow! I'd better run!`]])) {
@@ -130,6 +141,9 @@ export const usesOnBricks = async ({ player, item }: ItemOnObjectAction): Promis
 /** Off the floor, for whoever has it neither with them nor in the bank. */
 export const takesTablet = ({ player }: ObjectInteractionAction): void => {
     if (tabletIsGone(player)) {
+        // Taken up again off the ground since it was dropped: the altar is still to hear of it
+        player.sendQuestVarps(QUEST_ID);
+        player.sendMessage(NOTHING_INTERESTING);
         return;
     }
     if (!player.giveItem({ itemId: gameId(TABLET), amount: 1 })) {
@@ -139,3 +153,16 @@ export const takesTablet = ({ player }: ObjectInteractionAction): void => {
     player.sendMessage('You pick the stone tablet up.');
     player.sendQuestVarps(QUEST_ID);
 };
+
+/** Dropped, it lies on the altar again too, for whoever stands there: as soon as it has left the pack. */
+export const showsDroppedTablet = (): void =>
+    setDropRule('digsite-tablet', (player, item) => {
+        if (item.itemId === gameId(TABLET)) {
+            void activeWorld.ticks(1).then(() => {
+                if (activeWorld.playerOnline(player)) {
+                    player.sendQuestVarps(QUEST_ID);
+                }
+            });
+        }
+        return false;
+    });

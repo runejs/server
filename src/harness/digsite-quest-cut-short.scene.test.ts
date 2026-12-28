@@ -3,6 +3,7 @@ import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
+import { RUNS } from '@plugins/quests/digsite-quest/cavern';
 import { EXAMS } from '@plugins/quests/digsite-quest/exams';
 import { DOUG, EXAMINER, EXPERT, GUIDE, WORKMAN } from '@plugins/quests/digsite-quest/people';
 import { type DigsiteState, QUEST_ID, Stage, isDone, stageOf, stateOf } from '@plugins/quests/digsite-quest/stages';
@@ -27,6 +28,7 @@ describe('Digsite Quest, cut short', () => {
     const BY_BUSH = new Position(3358, 3372, 0);
     const BARREL = { x: 3364, y: 3378 };
     const BY_BARREL = new Position(3364, 3379, 0);
+    const BESIDE_BRICKS = new Position(3378, 9825, 0);
     const BY_BRICKS = new Position(3379, 9826, 0);
     const BY_TABLET = new Position(3373, 9747, 0);
     const BY_SOUTH_WINCH = new Position(3352, 3416, 0);
@@ -281,9 +283,21 @@ describe('Digsite Quest, cut short', () => {
             await leavesAndComesBack();
             expect(stageOf(hero.player)).toBe(Stage.compoundPoured);
 
-            await put(BY_BRICKS);
+            // From the tile a click on them leads to, and by no stretch longer than the client draws as a run
+            await put(BESIDE_BRICKS);
             await uses('rs:tinderbox', thing('Brick'));
+            const stretches: number[] = [];
+            let { x, y } = hero.player.position;
+            const watch = scene.world.tickComplete.subscribe(() => {
+                const now = hero.player.position;
+                if (stageOf(hero.player) === Stage.compoundPoured) {
+                    stretches.push(Math.max(Math.abs(now.x - x), Math.abs(now.y - y)));
+                }
+                ({ x, y } = now);
+            });
             await hero.talksUntil(() => stageOf(hero.player) === Stage.wayIsOpen);
+            watch.unsubscribe();
+            expect([Math.max(...stretches), stretches.filter(Boolean).length]).toEqual([2, RUNS.length + 1]);
             expect([hero.player.position.x, hero.player.position.y]).toEqual([3368, 9767]);
             await leavesAndComesBack();
             expect([hero.player.position.x, hero.player.position.y]).toEqual([3368, 9767]);
@@ -353,6 +367,12 @@ describe('Digsite Quest, cut short', () => {
                 await until(() => held('rs:stone_tablet') === 1, 12);
                 // Lost without the client being told what that means for the altar: the way down again is to show it
                 expect((await hero.channel.look(4)).entities.some(thing('Stone Tablet'))).toBe(false);
+                await drops('rs:stone_tablet');
+                await time.advance(3);
+                expect((await hero.channel.look(4)).entities.some(thing('Stone Tablet'))).toBe(true);
+                hero.player.giveItem(gameId('rs:stone_tablet'));
+                hero.player.sendQuestVarps(QUEST_ID);
+                await time.advance(1);
             }
             // One taken is not everybody's
             await put(BY_TABLET, them());
