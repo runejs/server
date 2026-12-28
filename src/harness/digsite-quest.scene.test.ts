@@ -270,8 +270,10 @@ describe('Digsite Quest', () => {
 
             await asksAll();
             expect(stateOf(walker.me).told).toEqual(expect.not.arrayContaining(['purple']));
+            // The digs may have turned up another
+            const opals = walker.count('rs:opal');
             expect(await asks(617)).toContain('This will look beautiful set in my necklace.');
-            expect(walker.count('rs:opal')).toBe(0);
+            expect(walker.count('rs:opal')).toBe(opals - 1);
             await walker.go(...WITH_EXAMINER, 2);
             await walker.talk('Examiner', ['I am ready for the last exam...', ...rightOnes(Stage.thirdExam)]);
             expect([stage(), walker.count('rs:level_3_certificate')]).toEqual([Stage.needsFind, 1]);
