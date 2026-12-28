@@ -9,7 +9,7 @@ import { hasLineOfSight, hasLineOfWalk } from '@engine/world/map/line-of-sight';
 import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { type AttackMeans, setAttackRule } from '@plugins/combat/core/attack-rules';
-import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { setMeekRule } from '@plugins/combat/core/meek';
 import { retreat } from '@plugins/combat/core/retreat';
@@ -82,7 +82,7 @@ setMeekRule('chompy-hunt', npc => npc.key === BIRD);
  * t3740). A film of a hunt of 2006 would settle it.
  */
 export const isShotAt: combatHitActionHandler = ({ source, target }) => {
-    if (source && isPlayer(source) && isNpc(target) && !isDying(target) && randomBetween(0, 1) === 0) {
+    if (source && isPlayer(source) && isNpc(target) && hitpointsOf(target) > 0 && randomBetween(0, 1) === 0) {
         target.say('Screech!');
         void retreat(target, source);
     }
@@ -156,7 +156,8 @@ export const comesDown = async (toad: Npc, hunter: Player): Promise<void> => {
 
 /**
  * Unshot, it flies away: so the RuneScape wiki's guide of 5 June 2007. UNVERIFIED (MT-90): that this is how it looks. Lost City calls the
- * movement chompy_death and Old School seagull_death, whose gulls leave no body; it climbs forward out of sight in 54 cycles, as the bird has come. The chompy's
+ * movement chompy_death and Old School seagull_death, whose gulls leave no body; it climbs forward in 54 cycles, as the bird has come,
+ * and is gone in plain view, three tiles on and two up. The chompy's
  * fall is another, which ends as the dead one lies. A film would settle it.
  */
 const FLIGHT_TICKS = 2;
