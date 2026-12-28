@@ -221,6 +221,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
     'rs:nature_spirit': 260,
+    // A bare model, whose size counts the other way: the smaller the nearer
+    'rs:observatory_quest': 2300,
     'rs:pirates_treasure': 260,
     'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
@@ -246,9 +248,10 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:witchs_potion': 400,
 };
 
-/** How many pixels lower than on every other scroll it stands, measured the same way beside the two quests' pictures of March 2013. */
+/** How many pixels lower than on every other scroll it stands, measured the same way beside the quests' pictures of March 2013. */
 const PICTURES_LOWER: { [questId: string]: number } = {
     'rs:horror_from_the_deep': 20,
+    'rs:observatory_quest': 19,
     'rs:the_fremennik_trials': 40,
 };
 
@@ -375,6 +378,11 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
         expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget?.modelZoom).toBe(size);
+    });
+
+    it('has the telescope of the Observatory Quest look the way it does on its pictures', () => {
+        const { questCompleteWidget } = quests.find(({ id }) => id === 'rs:observatory_quest')!.onComplete;
+        expect([questCompleteWidget?.modelRotationX, questCompleteWidget?.modelRotationY]).toEqual([1830, 0]);
     });
 
     it('have their picture where the screenshot has it', () => {

@@ -60,14 +60,18 @@ export default {
             journalHandler: OBSERVATORY_JOURNAL,
             varps: observatoryVarps,
             onComplete: {
-                /** Old School's of 15 March 2013, and its telescope. UNVERIFIED (MF-198): nobody has seen ours, and the jingle nobody has heard. */
+                /**
+                 * Old School's of 15 March 2013, and its telescope: turn, size and place are measured beside four pictures of it, of 2008 and 2013, 125 of 1,297
+                 * pixels otherwise at the best (quest-observatory-quest.md, OQ-S). UNVERIFIED (MF-198): nobody has seen ours of 2006, and the jingle nobody has heard.
+                 */
                 questCompleteWidget: {
                     title: 'You have completed the Observatory Quest!',
                     rewardText: ['2,250 Crafting XP', 'A payment depending on', 'which constellation you', 'observed'],
                     modelId: TELESCOPE_MODEL,
                     modelZoom: 2300,
-                    modelRotationX: 150,
+                    modelRotationX: 1830,
                     modelRotationY: 0,
+                    modelDown: 19,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: givesRewards,
