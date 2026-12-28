@@ -186,6 +186,46 @@
         ],
         "npc: Not a problem for a friend of Sir What's-his-face.": ["happy", "1843 t9892"]
     },
+    "digsite-quest/dig.ts": {
+        "npc: Oi! What are you doing?": ["angry", "3231 t1047"],
+        "player: I am on an errand.": ["happy", "3231 t1051"],
+        "npc: Oh yeah? And whose errand is that then? Where is your specimen jar?": ["quiz", "3231 t1052"],
+        "player: Oh I don't have one.": ["confused", "3231 t1053"],
+        "npc: And you reckon you have been sent on an errand - without a specimen jar? Sorry, I can't let you do that!": [
+            "confused",
+            "3231 t1054"
+        ],
+        "player: I am searching this tray.": ["neutral", "3231 t1062"],
+        "npc: Oh you are, are you? Well where's your specimen jar?": ["neutral", "3231 t1063"],
+        "player: Ah... I don't have one.": ["shifty", "3231 t1064"],
+        "npc: Well how can you handle the specimens without it? As you should know, specimens are to be kept in specimen jars to keep them safe and preserved. Next time bring it along!": [
+            "neutral",
+            "3231 t1065"
+        ]
+    },
+    "digsite-quest/expert.ts": {
+        "npc: Hello again. How goes the archaeology?": ["quiz", "1703 t879"],
+        "player: Hello. Who are you?": ["happy", "1692 t960"]
+    },
+    "digsite-quest/panning.ts": {
+        "player: Hello, who are you?": ["happy", "70 t1272"],
+        "npc: Hello, I am the panning guide. I'm here to teach you how to pan for gold.": ["happy", "70 t1274"],
+        "player: Excellent!": ["happy", "70 t1275"],
+        "npc: Let me explain how panning works. First you need a panning tray. Use the tray in the panning points in the water and then search your tray.": [
+            "neutral",
+            "70 t1276"
+        ],
+        "player: I already have a full panning tray; perhaps I should search it first.": ["confused", "3231 t2657"]
+    },
+    "digsite-quest/places.ts": {
+        "player: I can't pick this up with my bare hands! I'll need something to put it in. It looks and smells rather dangerous though, so it'll need to be something small and capable of containing dangerous chemicals.": [
+            "quiz",
+            "3231 t3988"
+        ]
+    },
+    "digsite-quest/shafts.ts": {
+        "player: Hey, I think I could fit down here. I need something to help me get all the way down.": ["quiz", "3231 t46"]
+    },
     "dragon-slayer/wormbrain.ts": {
         "player: What are you in for?": ["quiz", "323 t4667"],
         "player: Well, did the stuff belong to you?": ["neutral", "323 t4669"],

@@ -65,8 +65,8 @@ const MEETS: DialogueTree = [
 const talk = (player: Player): DialogueTree => {
     if (isDone(player)) {
         return [
-            expert => [Mood.happy, `Hello again. How goes the archaeology?`],
-            player => [Mood.neutral, `Pretty good, thanks.`],
+            expert => [Mood.quiz, `Hello again. How goes the archaeology?`],
+            player => [Mood.happy, `Pretty good, thanks.`],
             expert => [Mood.happy, `Glad to hear it!`],
         ];
     }

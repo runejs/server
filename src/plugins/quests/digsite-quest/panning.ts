@@ -69,7 +69,7 @@ const TEACHES: DialogueTree = [
         Mood.neutral,
         `Let me explain how panning works. First you need a panning tray. Use the tray in the panning points in the water and then search your tray.`,
     ],
-    npc => [Mood.neutral, `If you find any gold, take it to the archaeological expert. He will calculate its value for you.`],
+    npc => [Mood.happy, `If you find any gold, take it to the archaeological expert. He will calculate its value for you.`],
     ...TELLS_MORE,
 ];
 
