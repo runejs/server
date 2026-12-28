@@ -38,11 +38,13 @@ const mixes =
     };
 /** human_explodingvial and the vial's own burst, about the chest. */
 const BURSTS = { movement: 365, burst: { id: 176, height: 92 } };
+/** The second line is Old School's transcript's, for bones on guam: in Lost City its condition holds for nothing one can mix. */
 const explodes =
     (line: string) =>
     (action: ItemOnItemAction): void => {
         const { player } = action;
         player.sendMessage(line);
+        player.sendMessage('You mixed the ingredients incorrectly and the mixture exploded.');
         becomes(player, action, 'rs:vial');
         player.playAnimation(BURSTS.movement);
         player.playGraphics(BURSTS.burst);

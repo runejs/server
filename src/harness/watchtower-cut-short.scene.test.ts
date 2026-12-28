@@ -266,6 +266,19 @@ describe('Watch Tower, cut short', () => {
     );
 
     it(
+        'is gone for by the guard of the low wall when one tires of ogres, who has no Attack on his menu',
+        async () => {
+            set(Stage.gaveRelic);
+            carries();
+            await hears('rs:ogre_guard:860', ['Not if I can help it.', 'I tire of ogres; prepare to die!']);
+            await hero.isStruckAt();
+            expect(hero.stands().foes).toEqual(['rs:ogre_guard:860']);
+            await put(AT_TOP);
+        },
+        PLAY,
+    );
+
+    it(
         'comes out of another cave without a map, and goes among the rocks without a light, from where a rope leads out',
         async () => {
             const MOUTH = new Position(2540, 3054, 0);
@@ -337,6 +350,23 @@ describe('Watch Tower, cut short', () => {
                 expect([one, onto, held(one), held(onto), held('rs:vial')]).toEqual([one, onto, 0, 0, 1]);
                 expect(99 - hero.player.skills.hitpoints.level).toBe(hurts);
             }
+        },
+        PLAY,
+    );
+
+    it(
+        'nearly breaks a tooth on a rock cake, and says so before it hurts',
+        async () => {
+            await put(AT_TOP);
+            carries('rs:rock_cake');
+            await reads('rs:rock_cake', 'Eat');
+            expect([await box(), held('rs:rock_cake'), hero.player.skills.hitpoints.level]).toEqual([
+                expect.stringContaining('I nearly broke a tooth!'),
+                0,
+                99,
+            ]);
+            await talk().through([]);
+            expect(hero.player.skills.hitpoints.level).toBe(95);
         },
         PLAY,
     );

@@ -438,11 +438,12 @@ export const talkToGorad = async ({ player, npc }: NpcInteractionAction): Promis
         player.sendMessage('Gorad is busy; try again later.');
     }
 };
-export const goradFalls = async ({ killer }: NpcDeathAction): Promise<void> => {
+export const goradFalls = ({ killer }: NpcDeathAction): void => {
     if (!killer || !isPlayer(killer) || !wantsHisTooth(killer) || !killer.inventory.hasSpace() || ownsTooth(killer)) {
         return;
     }
     killer.sendMessage('Gorad has gone.');
     gives(killer, TOOTH);
-    await dialogue([killer], [item => [TOOTH, `He's dropped a tooth; I'll keep that!`]]);
+    // Not waited for: he lies there for as long as this hook has not come to its end
+    void dialogue([killer], [item => [TOOTH, `He's dropped a tooth; I'll keep that!`]]);
 };

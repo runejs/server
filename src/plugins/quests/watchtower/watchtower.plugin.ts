@@ -70,10 +70,11 @@ import {
 } from './guards';
 import { WATCH_JOURNAL } from './journal';
 import { POTION_HOOKS } from './potion';
+import { bitesRockCake } from './rock-cake';
 import { ROPE_TREE, swingsToGrew } from './rope';
 import { MAD, SCARED, TEACHERS, talkToMad, talkToScared, talkToTeacher } from './skavids';
 import { QUEST_ID, watchVarps } from './stages';
-import { DEATH_RUNE, GOLD_BAR, NIGHTSHADE, Part, RELIC, SPELL_SCROLL, TOBANS_KEY, gives } from './things';
+import { DEATH_RUNE, GOLD_BAR, NIGHTSHADE, Part, RELIC, ROCK_CAKE, SPELL_SCROLL, TOBANS_KEY, gives } from './things';
 import { WIZARD, holdsOut, talkToWizard } from './wizard';
 
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
@@ -133,7 +134,7 @@ export default {
         { type: 'npc_death', npcs: GORAD, handler: goradFalls },
         { ...clicked, objectIds: object(2790), options: 'open', handler: opensTobansChest },
         { type: 'item_on_object', objectIds: object(2790), itemIds: TOBANS_KEY, walkTo: true, handler: keyOnTobansChest },
-        { type: 'item_on_object', objectIds: object(ROPE_TREE), itemIds: 'rs:rope', walkTo: false, handler: swingsToGrew },
+        { type: 'item_on_object', objectIds: object(ROPE_TREE), walkTo: false, handler: swingsToGrew },
         {
             type: 'item_on_item',
             items: PARTS.flatMap((item1, nth) => PARTS.slice(nth + 1).map(item2 => ({ item1, item2 }))),
@@ -148,6 +149,7 @@ export default {
         { ...heldOut, npcs: GATE_GUARD, handler: showsGateGuard },
         { ...heldOut, npcs: GOLD_GUARD, itemIds: GOLD_BAR, handler: goldForGuard },
         { ...heldOut, npcs: WALL_GUARD, handler: showsWallGuard },
+        { ...inInventory, itemIds: ROCK_CAKE, options: 'eat', handler: bitesRockCake },
         { ...heldOut, npcs: CITY_GUARD, itemIds: DEATH_RUNE, handler: answersRiddle },
         {
             ...clicked,
