@@ -54,11 +54,13 @@ describe('things in the pack clicked while held', () => {
     ] as const)('are not %s in any tick of a script, and are after it', async (_, item, option, isDone) => {
         await carries();
         void me.delayManager.applyDelay(TICKS);
-        for (let tick = 0; tick < TICKS; tick++) {
+        // A click comes to the server after the tick it is made in, so the last of them would be there once the hold is over
+        for (let tick = 1; tick < TICKS; tick++) {
             await player.click(item, option);
             await time.advance(1);
+            expect([me.delayManager.isDelayed(), isDone()]).toEqual([true, false]);
         }
-        await time.advance(2);
+        await time.advance(3);
         expect(me.delayManager.isDelayed()).toBe(false);
         expect(isDone()).toBe(false);
         await player.click(item, option);
