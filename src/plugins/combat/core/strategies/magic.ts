@@ -74,9 +74,9 @@ const areaTargets = (caster: Player, target: Actor): Actor[] =>
 /**
  * The spell striking one target: the projectile, the roll, the splash or the impact and the spell's effects, and
  * the hit queued for the flight. An Ice spell's hold, a Smoke spell's poison and a Blood spell's healing come with
- * a successful roll, as the other effects do.
+ * a successful roll, as the other effects do. Answers whether the roll was one.
  */
-const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promise<void> => {
+const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promise<boolean> => {
     const distance = distanceToFootprint(caster, target);
     // As 2004scape's player_magic: the impact shows as the projectile lands, and a player's spell hits a tick after
     // the flight's whole ticks ("delayed an extra tick in osrs"); a spell with no projectile is timed as one would fly
@@ -131,7 +131,15 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
         }
     }
     queueHit(target, hit);
+    return hit.accurate;
 };
+
+/**
+ * What a Blood spell tells its caster, with the cast and whatever the blows then come to: of one it struck and of more, on films from 6 December 2006
+ * (8vNeG5bHg0Q, 6:04) and 7 August 2006 (1SmEIXMqolY, 2:36). With every one of the 393 casts looked at in OSRS 552, 1702, 101, 1433 and 1779 that
+ * struck anybody, in the cast's own tick, and with none that splashed.
+ */
+const drained = (struck: number): string => `You drain some of your ${struck === 1 ? "opponent's" : "opponents'"} health.`;
 
 export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStrategy => ({
     means: 'magic',
@@ -164,7 +172,7 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         }
         playFightSound([attacker, target], spell.sounds?.cast);
         spellCast(attacker, spell, target);
-        await strike(attacker, target, spell);
+        let struck = (await strike(attacker, target, spell)) ? 1 : 0;
         // An Ancient burst or barrage, in a multi-way area, strikes everything within a tile of the target too, each
         // with a roll of its own, for the one set of runes
         if (spell.area && inMultiwayArea(target.position)) {
@@ -172,8 +180,11 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
                 if (isPlayer(other)) {
                     strikeFirst(attacker, other, 'magic');
                 }
-                await strike(attacker, other, spell);
+                struck += (await strike(attacker, other, spell)) ? 1 : 0;
             }
+        }
+        if (spell.healOfDamage && struck > 0) {
+            attacker.sendMessage(drained(struck));
         }
         return options.autocast ? undefined : false;
     },
