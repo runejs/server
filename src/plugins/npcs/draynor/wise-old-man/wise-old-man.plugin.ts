@@ -1,10 +1,16 @@
 import { questProgressOf } from '@engine/action/hook/hook-filters';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, leadTo, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { plainTalk } from '@plugins/npcs/talk/plain-talk';
 import { Mood } from '@plugins/quests/mesanim';
 import { WISE_OLD_MAN, hasMetHim, meetsHim } from './acquaintance';
+import { WHAT_TO_SAY, comesBack, favourTalk } from './errands';
+import { LETTER, favourOf } from './favours';
+import { type Place, looksThrough } from './junk';
+import { letterHooks, readsLetter } from './letters';
 import { looksAt } from './looks-at';
 import { SOME_OTHER_TIME, asksSomething, farewell } from './tales';
 
@@ -47,22 +53,70 @@ const introduction = (player: Player): DialogueTree => [
     man => [Mood.happy, "Yes, that's right. Or I'd be happy to chat with you about the wonders of this world!"],
 ];
 
-const talk = (player: Player): DialogueTree => [
-    man => [Mood.happy, `Greetings, ${player.displayName}.`],
-    ...(hasMetHim(player) ? [] : introduction(player)),
-    options => [
-        LOOK_AT_THIS,
-        [
-            player => [Mood.neutral, LOOK_AT_THIS],
-            man => [Mood.happy, "Jolly good. Give it to me, and I'll tell you anything I know about it."],
-        ],
-        ...asksSomething,
-        SOME_OTHER_TIME,
-        farewell(player),
-    ],
+const FREE_STUFF = 'Could I have some free stuff, please?';
+const WANTS_TO_HELP = 'Is there anything I can do for you?';
+const REMIND_ME = 'What did you ask me to do?';
+const WHAT_THEN = 'Ok, what do you want me to do?';
+
+const asksForWork = (player: Player): [string, DialogueTree] => {
+    const words = favourOf(player) ? REMIND_ME : WANTS_TO_HELP;
+    return [words, [player => [Mood.quiz, words], leadTo(favourTalk)]];
+};
+
+const wantsFreeStuff = (player: Player): DialogueTree => [
+    player => [Mood.happy, FREE_STUFF],
+    man => [Mood.sad, 'Deary deary me...'],
+    man => [Mood.neutral, "I'm not giving out free money, but I'd be happy to reward you if you'll do a little job for me."],
+    options => titled(WHAT_TO_SAY, [WHAT_THEN, [player => [Mood.quiz, WHAT_THEN], leadTo(favourTalk)], SOME_OTHER_TIME, farewell(player)]),
 ];
+
+const FOR_JUNK = 'Could you check my things for junk, please?';
+const clearsOut = (place: Place): [string, DialogueTree] => {
+    const words = `Could you check my ${place} for junk, please?`;
+    return [words, [player => [Mood.quiz, words], leadTo(player => looksThrough(player, place))]];
+};
+const checksForJunk: [string, DialogueTree] = [
+    FOR_JUNK,
+    [options => titled(WHAT_TO_SAY, [...clearsOut('bank'), ...clearsOut('inventory')])],
+];
+
+const choices = (player: Player): unknown[] => [
+    ...asksForWork(player),
+    ...checksForJunk,
+    LOOK_AT_THIS,
+    [player => [Mood.neutral, LOOK_AT_THIS], man => [Mood.happy, "Jolly good. Give it to me, and I'll tell you anything I know about it."]],
+    ...asksSomething,
+];
+const choicesOfStranger = (player: Player): unknown[] => [
+    FREE_STUFF,
+    wantsFreeStuff(player),
+    ...asksSomething,
+    ...asksForWork(player),
+    ...checksForJunk,
+    SOME_OTHER_TIME,
+    farewell(player),
+];
+
+const talk: npcInteractionActionHandler = async ({ player, npc }) => {
+    const speaks = (tree: DialogueTree): Promise<boolean> => dialogue([player, { npc, key: 'man' }], tree);
+    if (!(await speaks([man => [Mood.happy, `Greetings, ${player.displayName}.`]]))) {
+        return;
+    }
+    if (!hasMetHim(player)) {
+        await speaks([...introduction(player), options => titled(WHAT_TO_SAY, choicesOfStranger(player))]);
+        return;
+    }
+    if (!(await comesBack(player, npc))) {
+        await speaks([options => titled(WHAT_TO_SAY, choices(player))]);
+    }
+};
 
 export default {
     pluginId: 'rs:wise_old_man',
-    hooks: [plainTalk(WISE_OLD_MAN, talk), { type: 'item_on_npc', npcs: WISE_OLD_MAN, walkTo: true, handler: looksAt }],
+    hooks: [
+        { type: 'npc_interaction', npcs: WISE_OLD_MAN, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: talk },
+        { type: 'item_on_npc', npcs: WISE_OLD_MAN, walkTo: true, handler: looksAt },
+        ...letterHooks,
+        { type: 'item_interaction', widgets: widgets.inventory, itemIds: gameId(LETTER), options: 'read', handler: readsLetter },
+    ],
 } satisfies ContentPlugin;

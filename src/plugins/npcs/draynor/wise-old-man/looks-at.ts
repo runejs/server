@@ -6,6 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
 import { hasMetHim } from './acquaintance';
+import { LETTER, favourOf } from './favours';
 
 /**
  * A thing shown to the Wise Old Man, and what he thinks of it: both games' transcripts. RuneScape's wiki of 2009 and 2010 says which runes he helps
@@ -39,6 +40,14 @@ const thinksOf = (player: Player, itemId: number): DialogueTree => {
             man => [Mood.neutral, "That's mine. I'll take it back, thank you very much!"],
             execute(() => HIS_BOOKS.forEach(key => takeItems(player, gameId(key), Number.POSITIVE_INFINITY))),
         ];
+    }
+    if (itemId === gameId(LETTER)) {
+        return favourOf(player)?.kind === 'letter'
+            ? [man => [Mood.angry, "Yes, you're meant to be delivering it for me!"]]
+            : [
+                  man => [Mood.neutral, 'I asked you to deliver that for me. But I may as well take it back now.'],
+                  execute(() => takeItems(player, itemId, Number.POSITIVE_INFINITY)),
+              ];
     }
     if (itemId === gameId('rs:coins')) {
         return [
