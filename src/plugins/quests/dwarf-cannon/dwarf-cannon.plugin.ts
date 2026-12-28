@@ -13,8 +13,7 @@ import { REMAINS_OBJECT, TOP_LADDER, climbsToTop, takesRemains } from './tower';
 
 const refs = (ids: number | readonly number[]) => [ids].flat().map(id => `rs:object/${id}` as const);
 const clicked = { type: 'object_interaction', walkTo: true } as const;
-const WHOLE_RAILING = 15601;
-const GOBLIN_CAVE = 2;
+const Loc = { wholeRailing: 15601, goblinCave: 2 } as const;
 
 export default {
     pluginId: 'rs:dwarf_cannon_quest',
@@ -45,15 +44,23 @@ export default {
         ...classicTalkHooks(LOLLK, QUEST_ID, talkToLollk),
         // The stockade
         { ...clicked, objectIds: refs(RAILINGS), options: 'inspect', handler: inspectsBroken },
-        { ...clicked, objectIds: refs(WHOLE_RAILING), options: 'inspect', handler: inspectsWhole },
+        { ...clicked, objectIds: refs(Loc.wholeRailing), options: 'inspect', handler: inspectsWhole },
         { type: 'item_on_object', objectIds: refs(RAILINGS), itemIds: RAILING, walkTo: true, handler: inspectsBroken },
-        { type: 'item_on_object', objectIds: refs(WHOLE_RAILING), itemIds: RAILING, walkTo: true, handler: inspectsWhole },
-        { type: 'item_on_object', objectIds: refs([...RAILINGS, WHOLE_RAILING]), itemIds: HAMMER, walkTo: true, handler: hammersAt },
+        { type: 'item_on_object', objectIds: refs(Loc.wholeRailing), itemIds: RAILING, walkTo: true, handler: inspectsWhole },
+        { type: 'item_on_object', objectIds: refs([...RAILINGS, Loc.wholeRailing]), itemIds: HAMMER, walkTo: true, handler: hammersAt },
         // The watch tower
         { ...clicked, objectIds: refs(TOP_LADDER), options: 'climb-up', scriptArriveDelay: true, handler: climbsToTop },
         { ...clicked, objectIds: refs(REMAINS_OBJECT), options: 'take', handler: takesRemains },
         // The goblins' cave
-        { ...clicked, objectIds: refs(GOBLIN_CAVE), options: 'enter', arriveDelay: false, priority: 10, mayPass: true, handler: findsBase },
+        {
+            ...clicked,
+            objectIds: refs(Loc.goblinCave),
+            options: 'enter',
+            arriveDelay: false,
+            priority: 10,
+            mayPass: true,
+            handler: findsBase,
+        },
         { ...clicked, objectIds: refs(LOLLKS_CRATE), options: 'search', handler: searchesLollksCrate },
         { ...clicked, objectIds: refs(OTHER_CRATES), options: 'search', handler: searchesCrate },
         // The cannon
