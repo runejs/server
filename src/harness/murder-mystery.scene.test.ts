@@ -31,6 +31,8 @@ describe('Murder Mystery', () => {
     const IN_THE_STUDY = [2746, 3577] as const;
     const LADDER = { x: 2737, y: 3582 };
     const BY_THE_LADDER = [2737, 3581] as const;
+    const BY_THE_SACKS = [2731, 3581] as const;
+    const BY_THE_FLOUR = [2734, 3581] as const;
     const BY_THE_SALESMAN = [2695, 3494] as const;
     /** Of all six: where one stands to reach their barrel, where they are met, and by what they lied about. */
     const WHERE: Record<
@@ -169,16 +171,17 @@ describe('Murder Mystery', () => {
     it(
         'takes prints with flour and flypaper, and finds whose are on the dagger',
         async () => {
-            await walker.go(2734, 3581);
-            const flour = async () => walker.use('Barrel of flour', 'Take From');
-            const paper = async () => {
+            // One sheet for the dagger and one for each of two people
+            await walker.go(...BY_THE_SACKS);
+            for (let sheet = 0; sheet < 3; sheet++) {
                 expect(said(await walker.use('Sacks', 'Investigate', { choices: ['Yes, it might be useful.'] }))).toContain(
                     'You take a piece of fly paper.',
                 );
-            };
+            }
+            await walker.go(...BY_THE_FLOUR);
+            const flour = async () => walker.use('Barrel of flour', 'Take From');
             await flour();
             expect(said(await walker.useOn(PUNGENT_POT, 'Barrel of flour', 'object'))).toContain(`You probably shouldn't use evidence`);
-            await paper();
             await walker.combine('rs:pot_of_flour', DAGGER);
             await walker.combine('rs:flypaper', 'rs:criminal_s_dagger:1814');
             expect([walker.count('rs:unknown_print'), walker.count(DAGGER), walker.count('rs:pot')]).toEqual([1, 1, 1]);
@@ -188,7 +191,6 @@ describe('Murder Mystery', () => {
             for (const suspect of [innocent, guilty]) {
                 const { clean, floured, print } = SILVER[suspect];
                 await flour();
-                await paper();
                 await walker.combine('rs:pot_of_flour', clean);
                 await walker.combine('rs:flypaper', floured);
                 const compared = said(await walker.combine(print, 'rs:unknown_print'));
