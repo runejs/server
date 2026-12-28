@@ -66,6 +66,8 @@ describe('lines on film', () => {
     ])('say of an emote that is locked how to have it: %s', async (_whose, emote, line) => {
         await player.openTab(Tab.EMOTES);
         await time.advance(1);
+        // Further down the tab than it shows at first
+        await player.scroll(`widget:${(EMOTES << 16) | emote}`);
         await clickPart(EMOTES, emote);
         await talk.until(line, 5);
         await talk.answer('Click here to continue');
