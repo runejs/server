@@ -8,7 +8,7 @@ import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
-import { QUEST_ID, Stage, isDone, stageOf, update } from './stages';
+import { QUEST_ID, Stage, stageOf, update } from './stages';
 import { SPELL_SCROLL, gives, givesUpCrystals, holdsAllCrystals } from './things';
 import { WIZARD } from './wizard';
 
@@ -66,7 +66,8 @@ export const pullsLever = async ({ player }: ObjectInteractionAction): Promise<v
 };
 
 export const readsScroll = async ({ player }: ItemInteractionAction): Promise<void> => {
-    if (isDone(player)) {
+    // It is in the pack while the wizard still speaks, and the quest is done when he has
+    if (stageOf(player) >= Stage.showedCrystals) {
         update(player, { hasReadScroll: true });
     }
     player.removeFirstItem(gameId(SPELL_SCROLL));
