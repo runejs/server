@@ -80,8 +80,6 @@ const QUEST_DOORS: QuestDoor[] = [
     { objects: [2628], refuses: 'This door seems to be locked...' },
     // Tribal Totem: Lord Handelmort's mansion
     { objects: [2706], refuses: 'This door is securely locked.', opens: { from: 'beyond', leaf: 1532 } },
-    // The Tourist Trap: the mining camp
-    { objects: [2673, 2674], refuses: 'This gate needs a key in order to be opened.' },
     // Creature of Fenkenstrain: the gardener's shed and the way up to the lightning conductor (the OSRS wiki's Transcript:Creature of
     // Fenkenstrain, rev 15407230)
     { objects: [5174], refuses: 'The door is locked.' },

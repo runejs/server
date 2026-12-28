@@ -217,6 +217,15 @@ const SCROLLS: { [questId: string]: string[] } = {
         "Access to Nardah's Shrine",
     ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
+    // The RuneScape wiki's picture of 27 January 2008; Old School's of 17 March 2013 is the same
+    'rs:the_tourist_trap': [
+        'You have completed the Tourist Trap Quest!',
+        '2 Quest Points',
+        '4650 XP in each of two skills',
+        'Ability to make throwing darts',
+        'Access to desert mining camp',
+        'mithril and adamantite rocks.',
+    ],
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
@@ -246,6 +255,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:murder_mystery': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
+    'rs:the_tourist_trap': 260,
     'rs:tree_gnome_village': 260,
     'rs:underground_pass': 260,
     'rs:black_knights_fortress': 260,
@@ -358,6 +368,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
         'rs:the_restless_ghost',
+        // UNVERIFIED (MF-201 t): nobody has heard it
+        'rs:the_tourist_trap',
         // UNVERIFIED (CQ-120): nobody has heard it
         'rs:tree_gnome_village',
         // UNVERIFIED (CQ-116): nobody has heard it

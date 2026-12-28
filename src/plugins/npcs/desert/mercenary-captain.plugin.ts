@@ -4,8 +4,8 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue } from '@engine/world/actor/dialogue';
 import { isPlayer } from '@engine/world/actor/util';
-import { ownsAny } from '@plugins/combat/core/drop-for';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { captainFalls } from '@plugins/quests/the-tourist-trap/captain';
 
 /**
  * The Mercenary Captain at the gate of the Desert Mining Camp, watched, quest or none (Lost City 377's mercenary_captain.rs2; the
@@ -24,18 +24,33 @@ const watch = async ({ player }: NpcInteractionAction): Promise<void> => {
 const KEY = 'rs:metal_key';
 
 /**
- * The key to the camp's gate, for whoever has none: into the pack, not onto the ground, quest or none. Tip.it's page of 12 October 2006 has him
- * leave bones alone.
- *
- * UNVERIFIED (MF-148): Lost City's words, which it has from the game before the quest's rework. It tells one who has the key banked so; it doubts
- * that itself, and it is left out here. A film of him killed would settle both.
+ * The key to the camp's gate, for whoever has none: into the pack, quest or none, or onto the ground if there is no room. Tip.it's page of 12 October
+ * 2006 has him leave bones alone. The box in the tick he dies is recorded (3792, t14948); one who has the key banked is told so in both games of today.
  */
 const loseTheKey: npcDeathActionHandler = async ({ killer }) => {
     if (!killer || !isPlayer(killer)) {
         return;
     }
+    captainFalls(killer);
     killer.sendMessage('You kill the captain!');
-    if (ownsAny(killer, KEY)) {
+    if (killer.inventory.has(KEY)) {
+        return;
+    }
+    if (killer.bank.has(KEY)) {
+        killer.sendMessage('After killing the captain, you remember that you stored a mining gate key in your bank.');
+        return;
+    }
+    if (!killer.inventory.hasSpace()) {
+        giveOrDrop(killer, { itemId: gameId(KEY), amount: 1 });
+        void dialogue(
+            [killer],
+            [
+                item => [
+                    KEY,
+                    `The mercenary captain drops a metal key on the floor, you try to add it to your inventory, but it won't fit in. You drop the key on the floor.`,
+                ],
+            ],
+        );
         return;
     }
     giveOrDrop(killer, { itemId: gameId(KEY), amount: 1 });

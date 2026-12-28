@@ -167,6 +167,9 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/11740',
     'rs:object/11741',
     'rs:object/11742',
+    // Up to Captain Siad in the Desert Mining Camp and down again, with the same two ticks (OSRS 3792 t14976 to t14979)
+    'rs:object/18903',
+    'rs:object/18904',
     // prison_ladder_up and its top, recorded with the same two ticks (cap465 t2800 to t2803), and the jail roof's trapdoor
     'rs:object/9558',
     'rs:object/9559',

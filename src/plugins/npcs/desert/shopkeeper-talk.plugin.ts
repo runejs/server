@@ -3,6 +3,7 @@ import { type DialogueTree, goto } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { askRokuh } from '@plugins/quests/spirits-of-the-elid/neighbours';
+import { Stage, stageOf } from '@plugins/quests/the-tourist-trap/stages';
 import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
 
 /**
@@ -115,9 +116,9 @@ const aliTheBarman = (shop: DialogueTree): DialogueTree => [
     ],
 ];
 
-// Lost City 377's bedabin_nomad.rs2, its moods too, and Transcript:Bedabin Nomad. Its question about a tenti pineapple comes
-// with The Tourist Trap, which is not built
-const bedabinNomad = (shop: DialogueTree): DialogueTree => [
+// Lost City 377's bedabin_nomad.rs2, its moods too, and Transcript:Bedabin Nomad, with the question both games have for who looks for a Tenti pineapple
+const ASKS_FOR_PINEAPPLE = `Do you know where I could get a tenti pineapple?`;
+const bedabinNomad = (shop: DialogueTree, player: Player): DialogueTree => [
     keeper => [Mood.neutral, `Hello Effendi! How can I help you?`],
     (options, tag_menu) => [
         `What is this place?`,
@@ -129,6 +130,18 @@ const bedabinNomad = (shop: DialogueTree): DialogueTree => [
             ],
             goto('tag_menu'),
         ],
+        ...(stageOf(player) === Stage.wantsPineapple
+            ? [
+                  ASKS_FOR_PINEAPPLE,
+                  [
+                      player => [Mood.neutral, ASKS_FOR_PINEAPPLE],
+                      keeper => [
+                          Mood.neutral,
+                          `Oooh, you're looking for a really very special item then! You must go and talk to our very illustrious leader, Al Shabim. He's located in the largest tent in our village.`,
+                      ],
+                  ],
+              ]
+            : []),
         `Where is the Shantay Pass?`,
         [
             player => [Mood.neutral, `Where is the Shantay Pass?`],

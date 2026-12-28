@@ -15860,7 +15860,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377's desertminingmercenary1, whose own death drop is the one every man has; no page names more"
     },
     "rs:mercenary:4990": {
         "cache": {
@@ -15918,7 +15926,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377's desertminingmercenary1, whose own death drop is the one every man has; no page names more"
     },
     "rs:mercenary:4991": {
         "cache": {
@@ -15976,7 +15992,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377's desertminingmercenary1, whose own death drop is the one every man has; no page names more"
     },
     "rs:mercenary:4992": {
         "cache": {
@@ -16032,7 +16056,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377's desertminingmercenary1, whose own death drop is the one every man has; no page names more"
     },
     "rs:guard:4993": {
         "cache": {
@@ -16088,7 +16120,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Guard (Desert Mining Camp)\", fetched 2026-12-28: bones alone"
     },
     "rs:guard:4994": {
         "cache": {
@@ -16144,7 +16184,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Guard (Desert Mining Camp)\", fetched 2026-12-28: bones alone"
     },
     "rs:guard:4995": {
         "cache": {
@@ -16200,7 +16248,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Guard (Desert Mining Camp)\", fetched 2026-12-28: bones alone"
     },
     "rs:guard:4996": {
         "cache": {
@@ -16256,7 +16312,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Guard (Desert Mining Camp)\", fetched 2026-12-28: bones alone"
     },
     "rs:guard:4997": {
         "cache": {
@@ -16312,7 +16376,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Guard (Desert Mining Camp)\", fetched 2026-12-28: bones alone"
     },
     "rs:guard:4998": {
         "cache": {
@@ -16368,7 +16440,15 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Guard (Desert Mining Camp)\", fetched 2026-12-28: bones alone"
     },
     "rs:guard:4999": {
         "cache": {
@@ -16424,6 +16504,14 @@
                 "defend": 513,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Guard (Desert Mining Camp)\", fetched 2026-12-28: bones alone"
     }
 }

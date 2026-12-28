@@ -2373,7 +2373,7 @@
                     "y": 3022,
                     "level": 0
                 },
-                "waitsFor": "rs:the_tourist_trap"
+                "quest": "rs:the_tourist_trap"
             },
             {
                 "scroll": 7304,
