@@ -5,6 +5,7 @@ import { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
+import { POISON_INTERVAL_TICKS, curePoison } from '@plugins/combat/core/poison';
 import { LASTS_TICKS, OUTSIDE, TOMB, chamberIn, putIn } from '@plugins/minigames/pyramid-plunder/game';
 import { MUMMIES, SCARABS } from '@plugins/minigames/pyramid-plunder/guards';
 import { CHAMBERS } from '@plugins/minigames/pyramid-plunder/rooms';
@@ -313,6 +314,9 @@ describe('Pyramid Plunder', () => {
             expect(at()).toEqual([...CHAMBERS[1].arrive, 0]);
             expect([await bits(VARPS.urns, 0, 30), await bits(VARPS.rest, 2, 2), await bits(VARPS.room, 0, 9)]).toEqual([0, 0, 31]);
 
+            // The urn's snake has poisoned them, and what that takes comes in its own time: it is waited out
+            curePoison(self());
+            await time.advance(POISON_INTERVAL_TICKS + 2);
             self().teleport(new Position(CHAMBERS[1].chest[0] + 1, CHAMBERS[1].chest[1] + 2, 0));
             await time.advance(3);
             page();

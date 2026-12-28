@@ -3,6 +3,7 @@ import { PASS } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { setEquipRule } from '@engine/world/actor/player/equip-rules';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { setPickupRule } from '@plugins/items/item-rules';
@@ -21,6 +22,7 @@ import {
     talkToSalesman,
 } from './beer';
 import { BRUNDT, givesName, talkToBrundt } from './brundt';
+import { tribesGear } from './gear';
 import { DRAUGEN, draugenIsBeaten, findsNothingMore, locates } from './hunt';
 import { FREMENNIK_TRIALS_JOURNAL } from './journal';
 import { KOSCHEI, climbsDown, climbsUp, diesDownThere, fallsToKoschei, formIsBeaten, offTheRoof, toTheRoof, wakesAbove } from './koschei';
@@ -141,6 +143,7 @@ const fromThePack = (
 });
 
 setPickupRule('fremennik-trials keg', kegGuarded);
+setEquipRule('fremennik-trials gear', tribesGear);
 
 export default {
     pluginId: 'rs:the_fremennik_trials_quest',

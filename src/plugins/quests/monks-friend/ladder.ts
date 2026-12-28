@@ -8,11 +8,14 @@ import { Stage, stageOf } from './stages';
 
 /**
  * The ladder in the ring of stones, which comes for whoever has heard of the cave, then and ever after, and is everybody's while it stands.
- * UNVERIFIED (CQ-115): how near one has to come, and how long it stands (Lost City has a note by its 200 that it might be wrong).
+ * It comes the tick after they are within two tiles, as in both recordings.
+ * UNVERIFIED (CQ-115): how long it stands (Lost City has a note by its 200 that it might be wrong; in 1694 one stands there 143 ticks on).
  */
 export const LADDER = 1765;
 export const LADDER_AT = new Position(2561, 3222, 0);
 const CENTREPIECE = 10;
+/** Lost City 377 and two recordings alike (OSRS 1694 t6210, 1698 t1093). */
+const TURNED = 1;
 const NEAR = 2;
 const RING: Area = { x: LADDER_AT.x - NEAR, y: LADDER_AT.y - NEAR, w: NEAR * 2 + 1, h: NEAR * 2 + 1, level: 0 };
 
@@ -23,7 +26,7 @@ const appears = (player: Player): number => {
     if (stageOf(player) >= Stage.looksForBlanket && !stands(player)) {
         player.sendMessage('A ladder mysteriously appears.');
         const { x, y, level } = LADDER_AT;
-        const ladder = { objectId: LADDER, x, y, level, type: CENTREPIECE, orientation: 0 };
+        const ladder = { objectId: LADDER, x, y, level, type: CENTREPIECE, orientation: TURNED };
         void player.instance.spawnTemporaryGameObject(ladder, LADDER_AT, standsFor(200));
     }
     return 1;

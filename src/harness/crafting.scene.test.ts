@@ -611,6 +611,8 @@ describe('crafting', () => {
     it("spins at Rellekka's wheel", async () => {
         // Open ground, all on one floor: the test before may have left the player up in the castle
         self().teleport(new Position(3222, 3218, 0));
+        // It is for Fremenniks alone: one without the quest's levels, whose boxes would stand in the way
+        Object.assign(self().getQuest('rs:the_fremennik_trials'), { progress: 'complete', complete: true });
         await time.advance(2);
         // A wheel is used from its south side only
         const wheel = { id: 4309, x: 3222, y: 3219 };
