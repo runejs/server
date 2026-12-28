@@ -287,6 +287,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:shadow_of_the_storm',
         // UNVERIFIED (MF-194): nobody has heard it
         'rs:sheep_herder',
+        // UNVERIFIED (CB-131): nobody has heard it
+        'rs:shilo_village',
         // OSRS recording 1788, t5539
         'rs:spirits_of_the_elid',
         // UNVERIFIED (CQ-117): nobody has heard it

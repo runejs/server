@@ -61,6 +61,7 @@ const ENDS: Record<string, Record<number, string>> = {
         2726: 'no movement: a tile the camera stands on',
     },
     'plugins/quests/shadow-of-the-storm/scenes.ts': { 836: CUTSCENE, 2888: CUTSCENE },
+    'plugins/quests/shilo-village/mound.ts': { 831: 'the script, as the fissure is open' },
     'plugins/quests/the-restless-ghost/animations.ts': { 4018: NOT_ON_A_PLAYER },
     'plugins/quests/vampire-slayer/coffin.ts': { 3114: NOT_ON_A_PLAYER },
     'plugins/random-events/core/knock-out.ts': { 2304: 'the script, as they wake up' },
