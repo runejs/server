@@ -1,3 +1,4 @@
+import { questProgressOf } from '@engine/action/hook/hook-filters';
 import type { ButtonActionHook, buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ItemOnObjectActionHook, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
@@ -216,8 +217,9 @@ export const buttonClicked: buttonActionHandler = details => {
     details.player.outgoingPackets.showNumberInputDialogue();
 };
 
-/** Cannonballs: Smithing 35 and an ammo mould (Lost City 377's smelt_cannonballs, its OSRS refusals). */
+/** Cannonballs: Smithing 35, Dwarf Cannon done and an ammo mould (Lost City 377's smelt_cannonballs, its OSRS refusals). */
 export const CANNONBALL_LEVEL = 35;
+const CANNON_QUEST = 'rs:dwarf_cannon';
 /** 22 Jun 2005: "The experience received when smelting cannonballs was reduced from 37.5 to 25.6 xp." (RS wiki). */
 export const CANNONBALL_XP = 25.6;
 /**
@@ -235,6 +237,12 @@ const PICK_UP_ANIMATION = 827;
 export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) => {
     if (!player.skills.hasLevel(Skill.SMITHING, CANNONBALL_LEVEL)) {
         player.sendMessage(`You need a Smithing level of ${CANNONBALL_LEVEL} to make cannonballs.`);
+        return;
+    }
+    // Jagex's manual, article 1896 (2 November 2006): "Cannonballs are only smithable upon completion of the Dwarf Cannon Quest."
+    // UNVERIFIED (CQ-122): the words. A film or recording of a bar used without the quest would settle them
+    if (questProgressOf(player, CANNON_QUEST) !== 'complete') {
+        player.sendMessage('You need to complete Dwarf Cannon to make cannonballs.');
         return;
     }
     if (!player.hasItemInInventory(gameId('rs:ammo_mould'))) {

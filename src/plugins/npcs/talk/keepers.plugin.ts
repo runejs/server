@@ -1,3 +1,4 @@
+import { questProgressOf } from '@engine/action/hook/hook-filters';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -9,27 +10,23 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { plainTalk } from './plain-talk';
 
 /**
- * People at their posts, by the OSRS wiki's transcripts but for two: the dwarves' guards at the mine, before Dwarf Cannon, which is not
- * built (Lost City 377's mcannonguard.rs2; once the quest is done he is told "Well, I've done my bit to help with that." instead), and
- * Lucy, who serves over the bar upstairs of Seers' Village's Party Room (its
+ * People at their posts, by the OSRS wiki's transcripts but for two: the dwarves' guards at the mine (Lost City 377's mcannonguard.rs2, which
+ * has another end for whoever has done Dwarf Cannon), and Lucy, who serves over the bar upstairs of Seers' Village's Party Room (its
  * partyroom_lucy.rs2, faces too; OSRS had the same words until it dropped the "sir" and "ma'am"). The others: the lookout on the roof of
  * Port Sarim's jail (Guard (Port Sarim), rev 14898704); the Black Knight Captain in his fortress (rev 15366336); Ruantun under Draynor Manor
  * (rev 15095302, and recorded where one asks for his anvil, OSRS 321 t3826 to t3832; the server of 2009 has all of it); the fighters of the
  * Bedabin camp (rev 14289177).
  *
- * UNVERIFIED (RT-1): "Cannons? Those sound expensive.", which is in both games' transcripts, so of August 2007 or before, and not in the
- * script; and its face, which is ours.
+ * UNVERIFIED (RT-1): "Cannons? Those sound expensive." and "Alright, I'll leave you alone now.", which are in both games' transcripts, so of
+ * August 2007 or before, and not in the script; and their faces, which are ours.
  * UNVERIFIED (CW-122): that the lookout, the captain and the fighters said this in 2006, and their faces. A film of 2005
  * to 2007 would settle it.
  */
-const mineGuard: DialogueTree = [
-    player => [Mood.happy, `Hello.`],
-    npc => [Mood.angry, `Don't distract me while I'm on duty! This mine has to be protected!`],
-    player => [Mood.quiz, `What's going to attack a mine?`],
-    npc => [
-        Mood.angry,
-        `Goblins! They wander everywhere, attacking anyone they think is small enough to be an easy victim. We need more cannons to fight them off properly.`,
-    ],
+const HEARD_OF_YOU: DialogueTree = [
+    player => [Mood.happy, `Well, I've done my bit to help with that.`],
+    npc => [Mood.neutral, `Yes, I heard. Now please let me get on with my guard duties.`],
+];
+const PRICE_OF_CANNONS: DialogueTree = [
     player => [Mood.quiz, `Cannons? Those sound expensive.`],
     npc => [
         Mood.neutral,
@@ -37,6 +34,17 @@ const mineGuard: DialogueTree = [
     ],
     player => [Mood.happy, `Thanks for the information.`],
     npc => [Mood.neutral, `You're welcome. Now please let me get on with my guard duties.`],
+];
+/** The sentries of the dwarves' camp south of Ice Mountain, where Nulodion is: mcannonguard.rs2, which has another end for whoever has mended their cannon. */
+const mineGuard = (player: Player): DialogueTree => [
+    player => [Mood.happy, `Hello.`],
+    npc => [Mood.angry, `Don't distract me while I'm on duty! This mine has to be protected!`],
+    player => [Mood.quiz, `What's going to attack a mine?`],
+    npc => [
+        Mood.angry,
+        `Goblins! They wander everywhere, attacking anyone they think is small enough to be an easy victim. We need more cannons to fight them off properly.`,
+    ],
+    ...(questProgressOf(player, 'rs:dwarf_cannon') === 'complete' ? HEARD_OF_YOU : PRICE_OF_CANNONS),
     player => [Mood.neutral, `Alright, I'll leave you alone now.`],
 ];
 

@@ -105,6 +105,14 @@ const SCROLLS: { [questId: string]: string[] } = {
         '4662 XP in each of: Ranged,',
         'Magic, Strength',
     ],
+    // Kept 5 February 2007, and on its page by 7 November 2006
+    'rs:dwarf_cannon': [
+        'You have completed the Dwarf Cannon Quest!',
+        '1 Quest Point',
+        '750 Crafting XP',
+        'Permission to purchase and',
+        'use the Dwarf Multicannon',
+    ],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     // Kept 5 February 2007
     'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
@@ -205,6 +213,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:demon_slayer': 260,
     'rs:digsite_quest': 190,
     'rs:dorics_quest': 260,
+    'rs:dwarf_cannon': 250,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
     'rs:eadgars_ruse': 260,
@@ -282,6 +291,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:dorics_quest',
         'rs:dragon_slayer',
         'rs:druidic_ritual',
+        // UNVERIFIED (CQ-122): nobody has heard it
+        'rs:dwarf_cannon',
         // UNVERIFIED (CB-115): nobody has named it
         'rs:eadgars_ruse',
         // UNVERIFIED (MF-197): nobody has heard it

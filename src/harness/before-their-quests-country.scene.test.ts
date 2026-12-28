@@ -48,7 +48,6 @@ describe('people outside the towns whose quests are still to come', () => {
         ['rs:archer:1075', 3, 'No problem!'],
         ['rs:caroline', 8, `Is there any chance you could visit the platform and find out what's going on?`],
         ['rs:dark_mage', 4, `There's nothing to see here, just despair and death.`],
-        ['rs:captain_lawgof', 5, 'a chance to join this prestigious regiment. What do you say?'],
         ['rs:burntmeat', 5, 'Nothing. I was just leaving.'],
         ['rs:aga', 2, `Errr... I've got to go.`],
         ['rs:arrg', 2, 'O-oh, he seems cheesed off...'],

@@ -264,6 +264,7 @@ describe('smithing, as the review has it', () => {
         });
 
         it('casts cannonballs: a steel bar on the furnace with an ammo mould, four steps, four balls and 25.6 experience', async () => {
+            Object.assign(self().getQuest('rs:dwarf_cannon'), { progress: 'complete', complete: true });
             give(35, 'rs:ammo_mould', 'rs:steel_bar');
             await player.openTab(3);
             await time.advance(1);
