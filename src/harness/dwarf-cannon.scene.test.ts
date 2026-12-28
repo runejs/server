@@ -153,8 +153,9 @@ describe('Dwarf Cannon', () => {
             expect(await page()).toContain('Dwarf child, Lollk.');
             await walker.go(LOLLKS_CRATE.x, LOLLKS_CRATE.y, 2);
             journal.splice(0);
-            await walker.use('Crates', 'Search');
-            expect(heard('You search the crate but find nothing.')).toBe(1);
+            await walker.use('Crates', 'Search', { near: { x: 2571, y: 9848 }, quiet: 6 });
+            const lines = journal.filter(({ what }) => what === 'line').map(({ detail }) => detail);
+            expect([walker.at, ...lines]).toEqual([expect.anything(), 'You search the crate...', 'You search the crate but find nothing.']);
 
             journal.splice(0);
             const freed = said(await walker.use('Crate', 'Search', { near: LOLLKS_CRATE, quiet: 10 }));
