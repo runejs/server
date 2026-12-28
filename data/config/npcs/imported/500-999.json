@@ -8614,7 +8614,49 @@
                 "walk": 358
             },
             "options": ["Talk-to", null, null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 70,
+            "strength": 70,
+            "defence": 70
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 9,
+            "strength": 13
+        },
+        "defensive_stats": {
+            "stab": 13,
+            "slash": 24,
+            "crush": 19,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 359,
+            "defend": 360,
+            "death": 361
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_range": 7,
+            "sounds": {
+                "attack": 448,
+                "defend": 451,
+                "death": 450
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Lost City 377, ogre_guard3: his death_drop"
     },
     "rs:ogre_guard:861": {
         "cache": {
@@ -12491,7 +12533,13 @@
                     "step": 5
                 }
             },
-            "attacks": [{ "type": "ranged", "attack_range": 1, "max_hit": 1 }],
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_range": 1,
+                    "max_hit": 1
+                }
+            ],
             "retaliates": false,
             "ignores_single_way": true,
             "sounds": {

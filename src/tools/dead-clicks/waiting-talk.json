@@ -527,18 +527,6 @@
         "rs:slave:985 talk-to",
         "rs:witch_s_cat talk-to"
     ],
-    "Watchtower, which is not built": [
-        "rs:mad_skavid talk-to",
-        "rs:ogre_guard:858 talk-to",
-        "rs:ogre_guard:859 talk-to",
-        "rs:ogre_guard:860 talk-to",
-        "rs:ogre_shaman talk-to",
-        "rs:scared_skavid talk-to",
-        "rs:skavid:865 talk-to",
-        "rs:skavid:866 talk-to",
-        "rs:skavid:867 talk-to",
-        "rs:skavid:868 talk-to"
-    ],
     "Zogre Flesh Eaters, which is not built": ["rs:grish talk-to", "rs:ogre_guard:2042 talk-to", "rs:ogre_guard:2043 talk-to"],
     "Zogre Flesh Eaters and the ogres' feasts, which are not built": ["rs:gargh talk-to", "rs:gruh talk-to", "rs:scarg talk-to"]
 }

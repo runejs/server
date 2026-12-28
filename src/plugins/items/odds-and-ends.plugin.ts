@@ -110,12 +110,6 @@ const searchTray: itemInteractionActionHandler = async ({ player }) => {
     await dialogue([player], [player => [Mood.quiz, 'Err, why am I searching an empty tray?']]);
 };
 
-/** quest_itwatchtower.rs2: the crystal is there once the shamans are dealt with. */
-const searchRobe: itemInteractionActionHandler = ({ player }) => {
-    player.sendMessage('You search the robe.');
-    player.sendMessage('You find nothing.');
-};
-
 const inInventory = { type: 'item_interaction', widgets: widgets.inventory } as const;
 
 const plugin: ContentPlugin = {
@@ -128,7 +122,6 @@ const plugin: ContentPlugin = {
         { ...inInventory, itemIds: 'rs:swamp_toad', options: 'remove-legs', handler: pullLegsOff },
         { ...inInventory, itemIds: 'rs:blamish_oil', options: 'drink', handler: refuseOil },
         { ...inInventory, itemIds: 'rs:panning_tray', options: 'search', handler: searchTray },
-        { ...inInventory, itemIds: 'rs:shaman_robe', options: 'search', handler: searchRobe },
     ],
 };
 

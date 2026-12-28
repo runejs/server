@@ -149,46 +149,25 @@ describe('teleport spells', () => {
 
     const RUNES = { 'rs:law_rune': 2, 'rs:water_rune': 2, 'rs:fire_rune': 2, 'rs:earth_rune': 2, 'rs:banana': 1 };
 
-    describe.each([['Watchtower', 389, 'rs:watch_tower', 'You must have completed Watch Tower to use this spell.', [2933, 4713]]] as const)(
-        '%s Teleport, whose quest is not built',
-        (_, button, quest, refusal, [x, y]) => {
-            it('is open to the level and the runes while the server has no such quest', async () => {
-                expect(findQuest(quest)).toBeNull();
-                give(RUNES);
-                await cast(button);
-                expect(within(2, x, y)).toBe(true);
-                expect(held('rs:law_rune')).toBe(0);
-            });
-
-            it('still wants the level', async () => {
-                trainedTo(self(), 'magic', 50);
-                give(RUNES);
-                await cast(button);
-                trainedTo(self(), 'magic', 99);
-                expect(stillHere()).toBe(true);
-                expect(held('rs:law_rune')).toBe(2);
-            });
-
-            it('locks by itself once the quest is registered, until the player has done it', async () => {
-                const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
-                questMap[quest] = { id: quest } as Quest;
-                try {
-                    give(RUNES);
-                    await cast(button);
-                    expect(said.mock.calls.map(([line]) => line)).toContain(refusal);
-                    expect(stillHere()).toBe(true);
-                    expect(held('rs:law_rune')).toBe(2);
-                    self().quests.push({ questId: quest, progress: 'complete', complete: true } as unknown as PlayerQuest);
-                    await cast(button);
-                    expect(within(2, x, y)).toBe(true);
-                } finally {
-                    said.mockRestore();
-                    self().quests = self().quests.filter(({ questId }) => questId !== quest);
-                    delete questMap[quest];
-                }
-            });
-        },
-    );
+    it("locks the Watchtower's until Watch Tower is done and the wizard's scroll is read", async () => {
+        const WATCHTOWER = 389;
+        const lines = told(self());
+        const tries = async (refusal: string) => {
+            give(RUNES);
+            await cast(WATCHTOWER);
+            expect(lines.at(-1)).toBe(refusal);
+            expect(stillHere()).toBe(true);
+            expect(held('rs:law_rune')).toBe(2);
+        };
+        questAt(self(), 'rs:watch_tower', 11);
+        await tries('You must have completed Watch Tower to use this spell.');
+        questAt(self(), 'rs:watch_tower', 'complete');
+        await tries("You havn't learnt how to cast this spell yet.");
+        questAt(self(), 'rs:watch_tower', 'complete', { hasReadScroll: true });
+        give(RUNES);
+        await cast(WATCHTOWER);
+        expect(within(2, 2933, 4713)).toBe(true);
+    });
 
     it("takes to Trollheim nobody but who has done Eadgar's Ruse, whatever their level", async () => {
         questAt(self(), 'rs:eadgars_ruse', 100);

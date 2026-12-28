@@ -189,15 +189,7 @@ export const walkThroughDoubleDoor = async (
     entering: boolean,
     sound: CacheRef = soundIds.openDoor,
 ): Promise<void> => {
-    const [cx, cy] = doorCloseOffset(door);
-    // Where both are the same object the left one is the one with the other beside it
-    const left =
-        leaves.left === leaves.right
-            ? !!activeWorld.findObjectAtLocation(player, leaves.right, new Position(door.x + cx, door.y + cy, door.level)).object
-            : door.objectId === leaves.left;
-    const otherAt = new Position(door.x + (left ? cx : -cx), door.y + (left ? cy : -cy), door.level);
-    const otherId = left ? leaves.right : leaves.left;
-    const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
+    const { otherAt } = otherLeafOf(player, door, leaves);
     const doorway = new Position(door.x, door.y, door.level);
 
     await onTheirTurn(player);
@@ -212,11 +204,27 @@ export const walkThroughDoubleDoor = async (
         destination = new Position(door.x + dx, door.y + dy, door.level);
     }
     stepThrough(player, destination);
+    swingDoubleDoor(player, door, leaves);
+};
 
-    // The left leaf turns back a quarter and the right on a quarter, each the other way for the other leaf
+/** Which of the two a leaf is, and where the other stands. */
+const otherLeafOf = (player: Player, door: LandscapeObject, leaves: DoubleDoorLeaves): { isLeft: boolean; otherAt: Position } => {
+    const [cx, cy] = doorCloseOffset(door);
+    // Where both are the same object the left one is the one with the other beside it
+    const isLeft =
+        leaves.left === leaves.right
+            ? !!activeWorld.findObjectAtLocation(player, leaves.right, new Position(door.x + cx, door.y + cy, door.level)).object
+            : door.objectId === leaves.left;
+    return { isLeft, otherAt: new Position(door.x + (isLeft ? cx : -cx), door.y + (isLeft ? cy : -cy), door.level) };
+};
+
+/** Both leaves swing open and shut again, whoever goes through: the left leaf turns back a quarter and the right on a quarter. */
+export const swingDoubleDoor = (player: Player, door: LandscapeObject, leaves: DoubleDoorLeaves): void => {
+    const { isLeft, otherAt } = otherLeafOf(player, door, leaves);
+    const { object: other } = activeWorld.findObjectAtLocation(player, isLeft ? leaves.right : leaves.left, otherAt);
     const turn = (quarters: number) => (door.orientation + quarters) & 3;
-    void swingDoor(player.instance, door, left ? leaves.leftOpen : leaves.rightOpen, turn(left ? 3 : 1));
+    void swingDoor(player.instance, door, isLeft ? leaves.leftOpen : leaves.rightOpen, turn(isLeft ? 3 : 1));
     if (other) {
-        void swingDoor(player.instance, other, left ? leaves.rightOpen : leaves.leftOpen, turn(left ? 1 : 3));
+        void swingDoor(player.instance, other, isLeft ? leaves.rightOpen : leaves.leftOpen, turn(isLeft ? 1 : 3));
     }
 };

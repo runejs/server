@@ -7,6 +7,7 @@ import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { leadsTo } from './util/leads-to';
+import { questAt } from './util/quest-at';
 import { trainedTo } from './util/trained-to';
 
 /**
@@ -61,8 +62,14 @@ describe("Gu'Tanoth's ways", () => {
         // An ogre in the first part of the city, away from its ways, and the guard who minds the jump
         ogre = (await scene.spawnNpc('rs:ogre', { ...OGRE_AT }, 'WEST', { respawn: false }))!;
         guard = (await scene.spawnNpc('rs:ogre_guard:861', { x: 2532, y: 3025 }, 'WEST', { respawn: false }))!;
+        // Who keeps the two gates and the low wall
+        await scene.spawnNpc('rs:ogre_guard:859', { x: 2507, y: 3062 }, 'WEST', { respawn: false });
+        await scene.spawnNpc('rs:ogre_guard:858', { x: 2549, y: 3031 }, 'SOUTH', { respawn: false });
+        await scene.spawnNpc('rs:ogre_guard:860', { x: 2503, y: 3012 }, 'EAST', { respawn: false });
         ({ player, time } = await scene.begin());
         await time.advance(2);
+        // Known to every guard: the relic shown, the rock cake eaten, the gold paid
+        questAt(self(), 'rs:watch_tower', 4, { bits: 2 << 10, gold: 2 });
     }, 180_000);
 
     afterAll(async () => {
@@ -111,23 +118,19 @@ describe("Gu'Tanoth's ways", () => {
         120_000,
     );
 
-    it('has its guards turn away those who have not done Watchtower once it is on the server, but lets them out', async () => {
-        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watch_tower' ? ({ id: key } as never) : null));
-        try {
-            for (const [step, line] of [
-                [MAIN_CITY[0], 'Stop, creature!'],
-                [MAIN_CITY[1], 'You are for the cooking pot!'],
-                [EAST_PART[0], 'Halt! You cannot pass here.'],
-            ] as const) {
-                await use(step.id, step.option, step.from);
-                expect(where()).toEqual(step.from);
-                expect(await told()).toContain(line);
-                await shutTalk();
-                await use(step.back, step.option, step.to);
-                expect(where()).toEqual(step.from);
-            }
-        } finally {
-            find.mockRestore();
+    it('has its guards turn away whoever they do not know, but lets them out', async () => {
+        questAt(self(), 'rs:watch_tower', 0);
+        for (const [step, line] of [
+            [MAIN_CITY[0], 'Stop, creature!'],
+            [MAIN_CITY[1], 'You are for the cooking pot!'],
+            [EAST_PART[0], 'Halt! You cannot pass here.'],
+        ] as const) {
+            await use(step.id, step.option, step.from);
+            expect(where()).toEqual(step.from);
+            expect(await told()).toContain(line);
+            await shutTalk();
+            await use(step.back, step.option, step.to);
+            expect(where()).toEqual(step.from);
         }
     });
 

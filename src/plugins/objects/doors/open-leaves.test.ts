@@ -205,6 +205,12 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [3268, 3269],
     ],
     'quests/underground-pass/witch.ts': [[3270, 1532]],
+    'quests/watchtower/guards.ts': [
+        [2786, 1562],
+        [2787, 1563],
+        [2788, 1562],
+        [2789, 1563],
+    ],
     'quests/waterfall/falls.ts': [[2002, 2003]],
     'quests/waterfall/golrie.ts': [[1991, 1541]],
     'random-events/evil-twin.plugin.ts': [[14982, 14983]],
@@ -220,12 +226,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2866, 1563],
     ],
     'tutorial-island/tutorial-island.plugin.ts': [3014, 3017, 3018, 3019, 3024, 3025, 3026].map((door): Leaf => [door, 1532]),
-    'world/gu-tanoth/gu-tanoth.plugin.ts': [
-        [2786, 1562],
-        [2787, 1563],
-        [2788, 1562],
-        [2789, 1563],
-    ],
     'world/mort-myre/mort-myre.plugin.ts': [
         [3506, 1562],
         [3507, 1563],

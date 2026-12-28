@@ -233,6 +233,14 @@ const SCROLLS: { [questId: string]: string[] } = {
         '1,000 Magic XP',
         "Access to Nardah's Shrine",
     ],
+    // UNVERIFIED (MT-92): Lost City's; its first line is from a picture kept in December 2004
+    'rs:watch_tower': [
+        'You have finished the Watchtower Quest.',
+        '4 Quest Points',
+        '15,250 Magic XP',
+        '5,000 Coins',
+        'Watchtower Teleport Spell',
+    ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
     // The RuneScape wiki's picture of 27 January 2008; Old School's of 17 March 2013 is the same
     'rs:the_tourist_trap': [
@@ -304,6 +312,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:tribal_totem': 260,
     'rs:troll_stronghold': 260,
     'rs:vampire_slayer': 260,
+    // UNVERIFIED (MT-92): Lost City's, of the old quest's relic; the remake's picture has a statue our cache has not
+    'rs:watch_tower': 260,
     'rs:waterfall_quest': 260,
     'rs:witchs_house': 180,
     'rs:witchs_potion': 400,
@@ -401,6 +411,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:troll_stronghold',
         // UNVERIFIED (CB-127): nobody has heard it
         'rs:underground_pass',
+        // UNVERIFIED (MT-92): nobody has heard it
+        'rs:watch_tower',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],

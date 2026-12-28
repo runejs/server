@@ -56,7 +56,9 @@
         "52_52": ["object 1281"],
         "52_149 the target one shoots at in the caves of the Elid": ["rs:unnamed_3049"],
         "58_54": ["rs:rat"],
-        "51_147 the prison under the Desert Mining Camp: rocks behind its rocks": ["object 2704"]
+        "51_147 the prison under the Desert Mining Camp: rocks behind its rocks": ["object 2704"],
+        "39_47 the rise by Gu'Tanoth": ["rs:ogre"],
+        "40_147 a pocket of the ogres' enclave": ["rs:giant_bat","rs:greater_demon"]
     },
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
@@ -245,13 +247,6 @@
         "43_60 Trollweiss": ["rs:brambickle","rs:ice_wolf","rs:ice_wolf:1559"],
         "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
     },
-    "quest: Watchtower": {
-        "39_47 by Gu'Tanoth": ["rs:ogre"],
-        "39_48 by Gu'Tanoth": ["rs:grew","rs:ogre:115"],
-        "39_147 skavid caves": ["object 450","object 452","object 453","rs:rat"],
-        "40_47 Gorad's island": ["rs:gorad","rs:ogre:115","rs:toban"],
-        "40_147 the ogre enclave": ["rs:blue_dragon","rs:giant_bat","rs:greater_demon","rs:ogre_chieftain","rs:ogre_shaman","rs:skeleton","rs:spider"]
-    },
     "quest: Zogre Flesh Eaters": {
         "38_47 Jiggig": ["rs:skogre","rs:skogre:2056","rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2051","rs:zogre:2052","rs:zogre:2053","rs:zogre:2054","rs:zogre:2055"],
         "38_146 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048"],
@@ -274,5 +269,8 @@
     },
     "the watchtower at West Ardougne's wall: its mourners stand behind the fence, and are spoken to over it": {
         "39_51 the watchtower": ["rs:mourner:372"]
+    },
+    "the Watchtower's top until its quest is done: the check's traveller has done them all, and is led to the tower as it is afterwards": {
+        "39_48 the Watchtower": ["rs:watchtower_wizard"]
     }
 }

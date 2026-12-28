@@ -1,9 +1,8 @@
-import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findQuest } from '@engine/config/config-handler';
 import { dialogue } from '@engine/world/actor/dialogue';
 import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
+import { Stage, isDone, stageOf } from '@plugins/quests/watchtower/stages';
 import { climb, onObstacle } from '@plugins/skills/agility/obstacles';
 
 /**
@@ -27,26 +26,31 @@ const LADDERS: Record<number, { way: string; to?: [x: number, y: number, level: 
 /** The top floor as the quest's end leaves it. */
 const TOP_LADDER = 2796;
 const TOP_AFTER_QUEST = new Position(2933, 4712, 2);
-/** The ladder up from the ground, which the tower's guard keeps, and the quest that has him let a player by. */
+/** The ladder up from the ground, which the tower's guard keeps. */
 const GUARDED = 2833;
-const WATCHTOWER = 'rs:watch_tower';
 const GUARD = 'rs:tower_guard';
 
-/**
- * UNVERIFIED (CW-40): the ladder is open to all only because Watchtower is not built; in 2006 the guard let up those who had
- * begun it. Registering the quest settles it.
- */
+/** The guard lets up who has begun the quest, and says so each time. */
 const climbLadder: objectInteractionActionHandler = async ({ player, object }) => {
-    if (object.objectId === GUARDED && findQuest(WATCHTOWER) && !questStageReached(questProgressOf(player, WATCHTOWER), 1)) {
-        await dialogue([player, { npc: GUARD, key: 'guard' }], [guard => [Mood.angry, "You can't go up there.\nThat's private that is."]]);
-        return;
+    if (object.objectId === GUARDED) {
+        const isLetUp = stageOf(player) !== Stage.notStarted;
+        const heard = await dialogue(
+            [player, { npc: GUARD, key: 'guard' }],
+            [
+                isLetUp
+                    ? guard => [Mood.neutral, `It is the wizards' helping hand - let 'em up.`]
+                    : guard => [Mood.angry, `You can't go up there.\nThat's private that is.`],
+            ],
+        );
+        if (!isLetUp || !heard) {
+            return;
+        }
     }
     const { to } = LADDERS[object.objectId];
-    const done = !!findQuest(WATCHTOWER) && questStageReached(questProgressOf(player, WATCHTOWER), 'complete');
     const { x, y, level } = player.position;
     player.playAnimation(REACH);
     await player.delayManager.applyDelay(1);
-    if (object.objectId === TOP_LADDER && done) {
+    if (object.objectId === TOP_LADDER && isDone(player)) {
         player.teleport(TOP_AFTER_QUEST.copy());
         return;
     }
@@ -78,18 +82,6 @@ const enterPortal: objectInteractionActionHandler = ({ player, object }) => {
     player.teleport(new Position(to[0], to[1], 0));
 };
 
-/** The lever at the tower's top, which sets off the shield at Watchtower's end: before that it does nothing, and says so. */
-const LEVER = 2794;
-/** human_leverdown. */
-const PULL_DOWN = 834;
-const pullLever: objectInteractionActionHandler = async ({ player }) => {
-    player.sendMessage('You pull the lever...');
-    player.playAnimation(PULL_DOWN);
-    player.playSound('rs:sound/lever');
-    await player.delayManager.applyDelay(1);
-    player.sendMessage('It had no effect.');
-};
-
 const hook = (id: number | string, options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
     type: 'object_interaction',
     objectIds: `rs:object/${id}`,
@@ -103,7 +95,6 @@ export default {
     hooks: [
         ...Object.entries(LADDERS).map(([id, { way }]) => hook(id, way, climbLadder)),
         hook(WALL.id, 'climb-up', climbWall),
-        hook(LEVER, 'pull', pullLever),
         ...Object.keys(PORTALS).map(id => hook(id, 'enter', enterPortal)),
     ],
 };

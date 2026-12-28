@@ -184,7 +184,8 @@ const ropeswing =
             player.sendMessage('You cannot do that from here.');
             return;
         }
-        // The way back from the inner island is not barred by level, or a player could be stranded there
+        // The ways back from the inner island and from the ogres' are not barred by level, or a player could be stranded there. Lost City says so of both, and
+        // forgets the second: over to it one swings by a rope of one's own, at any level (Watch Tower)
         if (!swing.noLevel && player.skills.getLevel('agility') < data.ropeswings.level) {
             player.sendMessage(`You need an agility level of ${data.ropeswings.level} to attempt to swing on this vine.`);
             return;
@@ -197,7 +198,7 @@ const ropeswing =
                 return;
             }
             if (far > 0) {
-                await pDelay(swing.noLevel ? Math.max(0, far - 1) : 0);
+                await pDelay(swing.waitsByStep ? Math.max(0, far - 1) : 0);
             }
             player.instance.animateGameObject(object, ROPE_ANIMATION);
             await glide(player, ROPESWING, 20, at(swing.end), 45, 70, swing.direction, 0);
