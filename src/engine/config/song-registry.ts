@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'fs';
 import { join, resolve } from 'path';
 import { Js5Store } from '@engine/cache/js5';
 import { isModNamespace } from '@engine/config/item-additions';
-import { midiDurationMs } from '@engine/world/sound/midi';
+import { jingleDurationMs, midiDurationMs } from '@engine/world/sound/midi';
 import { logger } from '@runejs/common';
 import { z } from 'zod';
 
@@ -205,7 +205,7 @@ export class SongRegistry {
             if (!midi) {
                 return null;
             }
-            const length = midiDurationMs(midi);
+            const length = song.archive === 'jingle' ? jingleDurationMs(midi) : midiDurationMs(midi);
             this.lengths.set(song.key, length);
             return length;
         } catch (error) {

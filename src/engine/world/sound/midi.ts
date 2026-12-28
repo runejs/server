@@ -21,11 +21,14 @@ interface TempoChange {
     microsPerQuarter: number;
 }
 
+/** The whole file, its end-of-track mark included, or only as far as anything is played in it: the last note or control change. */
+type Until = 'end' | 'last played';
+
 /**
  * The time from the start of a standard MIDI file to its last event, in milliseconds, following its tempo changes.
  * Throws on anything that is not a format 0 or 1 file with a metrical time division.
  */
-export const midiDurationMs = (data: Buffer): number => {
+const microsOf = (data: Buffer, until: Until): number => {
     if (data.length < 14 || data.toString('latin1', 0, 4) !== 'MThd') {
         throw new Error('Not a standard MIDI file.');
     }
@@ -55,8 +58,10 @@ export const midiDurationMs = (data: Buffer): number => {
             const delta = readVarLength(data, position);
             tick += delta.value;
             position = delta.next;
-            lastTick = Math.max(lastTick, tick);
             const byte = data[position];
+            if (until === 'end' || (byte !== 0xff && byte !== 0xf0 && byte !== 0xf7)) {
+                lastTick = Math.max(lastTick, tick);
+            }
             if (byte === 0xff) {
                 const type = data[position + 1];
                 const length = readVarLength(data, position + 2);
@@ -97,6 +102,16 @@ export const midiDurationMs = (data: Buffer): number => {
         tick = change.tick;
         microsPerQuarter = change.microsPerQuarter;
     }
-    micros += ((lastTick - tick) * microsPerQuarter) / division;
-    return Math.round(micros / 1000);
+    return micros + ((lastTick - tick) * microsPerQuarter) / division;
 };
+
+/** A song's: the whole file. Some songs too end long before their file does; when 2006's server sent one again is written down nowhere. */
+export const midiDurationMs = (data: Buffer): number => Math.round(microsOf(data, 'end') / 1000);
+
+/**
+ * A jingle's, as the game's own server sends it: up to its last note or control change. The end-of-track mark comes up to four minutes later, and until
+ * the sent time has run out the client leaves the music silent. Of the 91 of the 435's jingles in OSRS's recordings 48 are sent so to the
+ * millisecond, 32 of them with a file that ends later: "Agility complete" (71) as 6077, where its file ends at 228363. None is sent as its file ends where
+ * the two differ; the other 43 are presumably other files by now.
+ */
+export const jingleDurationMs = (data: Buffer): number => Math.floor(microsOf(data, 'last played') / 1000);
