@@ -13,10 +13,20 @@ export interface Fisher {
 
 /**
  * Puts the player on a shore tile beside the nearest fishing spot of `npcId`, square on, and clicks its option
- * there, or uses an item on it (`use <item id>`). A spot that moves off as they step up to it is let go, and the next one taken. (Routing from further off to a spot only a corner away is the engine's to fix; this scene tests fishing.)
+ * there, or uses an item on it (`use <item id>`). (Routing from further off to a spot only a corner away is the engine's to fix; this scene tests fishing.)
+ * Spots move on by themselves, and one that has gone before the click is looked for again.
  */
-export const fishAtNearest = async (fisher: Fisher, npcId: number, option: string, tries = 4): Promise<void> => {
-    const { self, player, time, put } = fisher;
+export const fishAtNearest = async (fisher: Fisher, npcId: number, option: string): Promise<void> => {
+    for (let tries = 0; tries < 5; tries++) {
+        if (await clicksNearest(fisher, npcId, option)) {
+            return;
+        }
+    }
+    throw new Error(`The fishing spots ${npcId} moved on five times before a click`);
+};
+
+/** False where the spot has moved on in the meantime. */
+const clicksNearest = async ({ self, player, time, put }: Fisher, npcId: number, option: string): Promise<boolean> => {
     const here = self().position;
     const spot = (await player.look(12)).entities
         .filter(entity => entity.type === 'npc' && entity.id === npcId)
@@ -40,14 +50,13 @@ export const fishAtNearest = async (fisher: Fisher, npcId: number, option: strin
         throw new Error(`no shore beside the spot at ${spot.at.x},${spot.at.y}`);
     }
     await put(beside[0], beside[1]);
-    const again = (await player.look(4)).entities.find(
-        entity => entity.type === 'npc' && entity.id === npcId && entity.at.x === spot.at.x && entity.at.y === spot.at.y,
-    );
+    const there = async () =>
+        (await player.look(4)).entities.find(
+            entity => entity.type === 'npc' && entity.id === npcId && entity.at.x === spot.at.x && entity.at.y === spot.at.y,
+        );
+    const again = await there();
     if (!again) {
-        if (tries <= 1) {
-            throw new Error(`every fishing spot ${npcId} moved off as the player came`);
-        }
-        return fishAtNearest(fisher, npcId, option, tries - 1);
+        return false;
     }
     if (option.startsWith('use ')) {
         // Use, then the spot's Use row
@@ -56,9 +65,20 @@ export const fishAtNearest = async (fisher: Fisher, npcId: number, option: strin
         await time.advance(1);
         await player.click(`item:${slot}`, 'Use');
         await time.advance(1);
+        if (!(await there())) {
+            return false;
+        }
         const row = (await player.menuFor(again.ref)).menu.find(each => each.option.startsWith('Use'))!;
         await player.click(again.ref, row.option);
-        return;
+        return true;
     }
-    await clickInView(player, time, again.ref, option);
+    try {
+        await clickInView(player, time, again.ref, option);
+    } catch (error) {
+        if (await there()) {
+            throw error;
+        }
+        return false;
+    }
+    return true;
 };
