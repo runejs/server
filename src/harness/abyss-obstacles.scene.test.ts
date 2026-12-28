@@ -103,21 +103,24 @@ describe('the Abyss, outer ring', () => {
             18,
             ['You use your thieving skills to misdirect the eyes...', "...and sneak past while they're not looking."],
         ],
-    ] as const)('layout %i: the %s lets a player at 99 through for 25 experience', async (layout, name, option, carried, skill, animation, givesWay, lines) => {
-        const obstacle = await face(layout, name, [...carried]);
-        const before = self().skills.get(skill).exp;
-        const { seen, layouts } = await attempt(obstacle.ref, option);
-        expect(at()).toEqual(INNER);
-        expect(self().skills.get(skill).exp - before).toBeCloseTo(25, 5);
-        if (animation !== null) {
-            expect(animations(seen)).toContain(animation);
-        }
-        expect(layouts).toContain(givesWay);
-        // Past it, the ring is as it was
-        await time.advance(1);
-        expect(layoutIn((await player.varp(491)).value)).toBe(layout);
-        expect(said(seen)).toEqual(lines);
-    });
+    ] as const)(
+        'layout %i: the %s lets a player at 99 through for 25 experience',
+        async (layout, name, option, carried, skill, animation, givesWay, lines) => {
+            const obstacle = await face(layout, name, [...carried]);
+            const before = self().skills.get(skill).exp;
+            const { seen, layouts } = await attempt(obstacle.ref, option);
+            expect(at()).toEqual(INNER);
+            expect(self().skills.get(skill).exp - before).toBeCloseTo(25, 5);
+            if (animation !== null) {
+                expect(animations(seen)).toContain(animation);
+            }
+            expect(layouts).toContain(givesWay);
+            // Past it, the ring is as it was
+            await time.advance(1);
+            expect(layoutIn((await player.varp(491)).value)).toBe(layout);
+            expect(said(seen)).toEqual(lines);
+        },
+    );
 
     /** Mines at the rock, and gives each tick's lines, layout and place, from the tick of the first line. */
     const mineRock = async (level: number, pickaxe = 'rs:rune_pickaxe') => {
@@ -237,6 +240,35 @@ describe('the Abyss, outer ring', () => {
         expect(ticks[begins + 9].exp).toBeCloseTo(25, 5);
     });
 
+    it('has a player who does not fit through the gap get up again four ticks after the kneel, where they stood', async () => {
+        const gap = await face(5, 'Gap');
+        const from = at();
+        self().skills.setLevel('agility', 1);
+        try {
+            let failed = false;
+            // Two in a hundred get through at that level
+            for (let tries = 0; tries < 10 && !failed; tries++) {
+                await player.click(gap.ref, 'Squeeze-through');
+                const ticks: unknown[][] = [];
+                for (let tick = 0; tick < 12; tick++) {
+                    ticks.push(animations((await time.advance(1)).observations));
+                }
+                const kneels = ticks.findIndex(played => played.includes(1331));
+                expect(kneels).toBeGreaterThanOrEqual(0);
+                failed = ticks[kneels + 4].includes(1332);
+                if (!failed) {
+                    await face(5, 'Gap');
+                    self().skills.setLevel('agility', 1);
+                }
+            }
+            expect(failed).toBe(true);
+            expect(at().y).toBeLessThan(INNER.y);
+            expect(Math.abs(at().x - from.x)).toBeLessThanOrEqual(1);
+        } finally {
+            self().skills.setLevel('agility', 99);
+        }
+    });
+
     it('lets a player through the passage at once, and offers nothing at the blockage', async () => {
         const passage = await face(6, 'Passage');
         await attempt(passage.ref, 'Go-through');
@@ -247,7 +279,13 @@ describe('the Abyss, outer ring', () => {
     it('takes a player past unhurt, with creatures striking at them', async () => {
         const rock = await face(1, 'Rock', ['rs:rune_pickaxe']);
         self().skills.setLevel('defence', 1);
-        for (const [x, y] of [[3041, 4809], [3043, 4809], [3042, 4809], [3041, 4810], [3043, 4810]]) {
+        for (const [x, y] of [
+            [3041, 4809],
+            [3043, 4809],
+            [3042, 4809],
+            [3041, 4810],
+            [3043, 4810],
+        ]) {
             const leech = await activeWorld.spawnNpc('rs:abyssal_leech', new Position(x, y, 0), 'NORTH', 0, null, { respawn: false });
             turnOn(leech as Npc, self());
         }
