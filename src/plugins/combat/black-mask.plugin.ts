@@ -23,9 +23,11 @@ import { SALVE_AMULET, SALVE_BONUS, salveHelpsAgainst } from './salve-amulet.plu
  * within ten tiles attacks, one time in ten, while it has half its hitpoints or more and its Defence is not lowered already. The charge is spent; then
  * the wearer's Magic is rolled against the foe's, and on a success it loses two levels and seven in the hundred.
  *
- * UNVERIFIED (CB-81): that it was so before August 2007; that another player's blow sets it off by the same rule; the line, which is 2009scape's, and that
- * it is said when the roll fails too; and that the bonus does not come on top of the amulet's, 2009scape's as well. A film of 2006 or 2007 of a charged
- * mask at work would settle them.
+ * The bonus "can't be added to the effect of a Salve amulet against undead Slayer tasks" (RuneScape's wiki, 4 July 2007).
+ *
+ * UNVERIFIED (CB-81): that the spells went off so before August 2007 (RuneScape's wiki of 9 November 2006: "completely at random"); that another player's
+ * blow sets one off by the same rule; the line, which is 2009scape's, and that it is said when the roll fails too. A film of 2006 or 2007 of a charged mask
+ * at work would settle them.
  */
 const CHARGES = 10;
 /** By the charges left: `rs:black_mask`, `rs:black_mask:1` and on to ten. */
