@@ -1,6 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { comesFor, foeOf, isFoeOf, staysOn } from './own-foe';
 
 const world = { currentTick: 0, spawnNpc: jest.fn(), playerOnline: jest.fn() };
@@ -68,6 +69,25 @@ describe("a player's own foe", () => {
         // Gone, it may come again
         ghost!.despawn();
         expect(await comesFor(player, GHOST, coming)).toBeDefined();
+    });
+
+    it('comes as often as it is called where it is one of many, each for the same player', async () => {
+        const player = someone();
+        const birds = [];
+        for (let bait = 0; bait < 3; bait++) {
+            birds.push(await comesFor(player, GHOST, { ...coming, isOneOfMany: true }));
+        }
+        expect(new Set(birds).size).toBe(3);
+        expect(birds.every(bird => isFoeOf(bird!, player))).toBe(true);
+    });
+
+    it('refuses anybody else, in the same words or by who asks, and never its own player', async () => {
+        const [, rule] = jest.mocked(setAttackRule).mock.calls[0];
+        const [player, other] = [someone(), someone()];
+        const ghost = await comesFor(player, GHOST, coming);
+        const knight = await comesFor(player, KNIGHT, { ...coming, refusal: who => (who === other ? 'Nor yours.' : '') });
+        const asked = [ghost!, knight!].flatMap(foe => [player, other].map(who => rule(who, foe, 'other', 'click')));
+        expect(asked).toEqual([undefined, 'Not yours.', undefined, 'Nor yours.']);
     });
 
     it('stays away from whoever has gone meanwhile, and can be called again', async () => {
