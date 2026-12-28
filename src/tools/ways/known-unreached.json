@@ -7,6 +7,7 @@
         "37_47": ["object 2023"],
         "37_48": ["object 2023"],
         "37_49": ["object 1281"],
+        "37_150 a hollow in the rock of the Underground Pass": ["rs:rat"],
         "37_53 Tree Gnome Stronghold": ["rs:duck","rs:duck:45","rs:gnome_child","rs:gnome_troop","rs:gnome_woman:169"],
         "37_55": ["object 1281"],
         "37_56": ["object 1281"],
@@ -195,6 +196,7 @@
         "47_85": ["rs:big_snake"]
     },
     "quest: Regicide": {
+        "31_73 Iban's temple, as Regicide finds it": ["rs:iban_disciple","rs:wizard"],
         "33_48 Port Tyras": ["rs:trader_crewmember","rs:trader_crewmember:4654"],
         "34_49 Tyras Camp": ["object 1309","rs:chicken","rs:chicken:1017","rs:grizzly_bear_cub","rs:grizzly_bear:1195","rs:quartermaster","rs:rabbit","rs:rabbit:1194","rs:tyras_guard:1203","rs:tyras_guard:1204"],
         "34_50 Isafdar": ["rs:elf_warrior","rs:elf_warrior:1184","rs:grizzly_bear_cub","rs:grizzly_bear_cub:1197","rs:grizzly_bear:1195","rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
@@ -250,17 +252,6 @@
     "quest: Troll Romance": {
         "43_60 Trollweiss": ["rs:brambickle","rs:ice_wolf","rs:ice_wolf:1559"],
         "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
-    },
-    "quest: Underground Pass": {
-        "31_73 Iban's temple": ["rs:iban_disciple","rs:wizard"],
-        "33_71": ["rs:doomion","rs:holthion","rs:othainian"],
-        "33_72 Iban's temple": ["rs:iban_disciple"],
-        "33_73": ["rs:souless"],
-        "36_153": ["rs:souless"],
-        "36_154": ["rs:blessed_spider","rs:kalrag","rs:souless","rs:spider:1004"],
-        "37_150": ["rs:blessed_giant_rat","rs:giant_bat","rs:goblin_with_helmet","rs:goblin_with_spear","rs:rat","rs:skeleton","rs:skeleton:92"],
-        "37_151": ["object 411","rs:blessed_spider","rs:ogre","rs:sir_carl","rs:sir_harry","rs:sir_jerro","rs:zombie","rs:zombie:75"],
-        "38_151": ["rs:blessed_spider","rs:giant_bat","rs:goblin_with_spear","rs:zombie","rs:zombie:75"]
     },
     "quest: Watchtower": {
         "39_47 by Gu'Tanoth": ["rs:ogre"],
