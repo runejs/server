@@ -5,12 +5,14 @@ import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { EXAMS } from '@plugins/quests/digsite-quest/exams';
 import { type DigsiteState, QUEST_ID, Stage, isDone, stageOf, stateOf } from '@plugins/quests/digsite-quest/stages';
+import { STUDENTS } from '@plugins/quests/digsite-quest/students';
 import type { EntityView, Interfaces, PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkUntil } from './talk';
 import type { Lockstep } from './time';
 import { Fighter } from './util/cut-short';
 import { atFeet, fillPack } from './util/full-pack';
+import { standBeside } from './util/stand-beside';
 
 /**
  * Digsite Quest cut short: every thing that can be lost, had again at its place; gone in an exam, at the bricks and on the run from them; below without
@@ -25,9 +27,6 @@ describe('Digsite Quest, cut short', () => {
     const BY_BUSH = new Position(3358, 3372, 0);
     const BARREL = { x: 3364, y: 3378 };
     const BY_GUIDE = new Position(3376, 3376, 0);
-    /** One of the four stands at 3360,3409. */
-    const BY_ORANGE = new Position(3360, 3407, 0);
-    const ORANGE = 616;
     const BY_BARREL = new Position(3364, 3379, 0);
     const BY_BRICKS = new Position(3379, 9826, 0);
     const BY_TABLET = new Position(3373, 9747, 0);
@@ -316,8 +315,11 @@ describe('Digsite Quest, cut short', () => {
             // Found before its student has said a word of it: asked for all the same, and then given
             set(Stage.firstExam);
             carries(['rs:special_cup']);
-            await put(BY_ORANGE);
-            const orange = ({ type, id }: EntityView) => type === 'npc' && id === ORANGE;
+            hero.player.interfaceState.closeAllSlots();
+            // One of four, who stroll about the site
+            const [student] = scene.world.findNpcsByKey(STUDENTS.orange);
+            await standBeside(scene, time, student, hero.player);
+            const orange = ({ type, index }: EntityView) => type === 'npc' && index === student.worldIndex;
             await hero.clicks('Talk-to', orange);
             await hero.talksUntil(() => stateOf(hero.player).asked.includes('orange'));
             expect([held('rs:special_cup'), stateOf(hero.player).told]).toEqual([1, []]);
