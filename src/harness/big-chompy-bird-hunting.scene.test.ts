@@ -101,7 +101,7 @@ describe('Big Chompy Bird Hunting', () => {
         scene = await Scene.create({ seed: 246, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         scene.placePlayer({
             at: { x: 2634, y: 2984 },
-            // Strong enough for the ogres and wolves about to let them be
+            // Strong enough for the ogres about to let them be
             skills: {
                 hitpoints: 99,
                 attack: 99,
@@ -123,6 +123,8 @@ describe('Big Chompy Bird Hunting', () => {
             ],
         });
         ({ player, time } = await scene.begin());
+        // The wolves among the toads are not to be impressed: whoever hunts there kills them or takes food along, and that is not what is looked at
+        scene.world.findNpcsByKey('rs:wolf').forEach(wolf => wolf.despawn());
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
     }, 240_000);
