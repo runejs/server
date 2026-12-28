@@ -2,12 +2,10 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import { findQuest } from '@engine/config/config-handler';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
-import { schedule } from '@engine/world/task';
 import { breakRum } from '@plugins/items/teleports/crossing';
-import { DOOR_SWING_TICKS, INVISIBLE_WALL, stepThrough } from '@plugins/objects/doors/walk-through-door';
-import type { LandscapeObject } from '@runejs/filestore';
+import { type Gate, swing } from '@plugins/objects/doors/swinging-gates';
+import { stepThrough } from '@plugins/objects/doors/walk-through-door';
 import { SHILO_VILLAGE_QUEST, shiloIsOverrun } from './shilo-village';
 
 /**
@@ -18,16 +16,10 @@ import { SHILO_VILLAGE_QUEST, shiloIsOverrun } from './shilo-village';
 const CART = { x: 2877, y: 2951 };
 const CART_SIZE = 3;
 
-type Leaf = Pick<LandscapeObject, 'objectId' | 'x' | 'y' | 'orientation'>;
-
-/** A pair of gates: the shut leaves, and where the open ones stand. */
-interface Gate {
-    shut: Leaf[];
-    open: Leaf[];
+interface SoundingGate extends Gate {
     sound: string;
 }
-
-const METAL: Gate = {
+const METAL: SoundingGate = {
     shut: [
         { objectId: 2259, x: 2875, y: 2952, orientation: 0 },
         { objectId: 2260, x: 2875, y: 2953, orientation: 0 },
@@ -39,7 +31,7 @@ const METAL: Gate = {
     // Both as recorded (OSRS, 355 t6117 and t6112)
     sound: 'rs:sound/iron_door_open',
 };
-const WOODEN: Gate = {
+const WOODEN: SoundingGate = {
     shut: [
         { objectId: 2262, x: 2867, y: 2952, orientation: 2 },
         { objectId: 2261, x: 2867, y: 2953, orientation: 2 },
@@ -51,31 +43,7 @@ const WOODEN: Gate = {
     sound: 'rs:sound/gate_open',
 };
 
-const placed = (leaf: Leaf): LandscapeObject => ({ ...leaf, level: 0, type: 0 });
-
-/** Which gates stand open, by instance, so that a second player does not open one again. */
-const standingOpen = new WeakMap<WorldInstance, Set<Gate>>();
-
-const swing = async (instance: WorldInstance, gate: Gate): Promise<void> => {
-    const { shut, open } = gate;
-    const others = standingOpen.get(instance) ?? new Set<Gate>();
-    if (others.has(gate)) {
-        return;
-    }
-    standingOpen.set(instance, others.add(gate));
-    const walls = shut.map(leaf => placed({ ...leaf, objectId: INVISIBLE_WALL }));
-    shut.forEach(leaf => instance.hideGameObject(placed(leaf)));
-    walls.forEach(wall => instance.spawnGameObject(wall));
-    open.forEach(leaf => instance.spawnGameObject(placed(leaf)));
-    await schedule(DOOR_SWING_TICKS);
-    open.forEach(leaf => instance.despawnGameObject(placed(leaf)));
-    // The walls first: on the gate's own tiles, removing them after would remove the gate too
-    walls.forEach(wall => instance.despawnGameObject(wall));
-    shut.forEach(leaf => instance.showGameObject(placed(leaf)));
-    others.delete(gate);
-};
-
-const goThrough = (player: Player, gate: Gate, to: Position, message: string): void => {
+const goThrough = (player: Player, gate: SoundingGate, to: Position, message: string): void => {
     player.sendMessage(message);
     player.playSound(gate.sound);
     stepThrough(player, to);

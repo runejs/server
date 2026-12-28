@@ -131,6 +131,14 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Kept 27 October 2007
     'rs:shades_of_mortton': ["You have completed the Shades of Mort'ton Quest!", '3 Quest Points', '2000 Crafting XP', '2000 Herblore XP'],
     'rs:shadow_of_the_storm': ['You have completed Shadow of the Storm!', '1 quest point', 'Darklight sword', '10,000 Strength XP'],
+    // Not among those screenshots: the wikis' pictures of 21 November 2007 and 15 March 2013
+    'rs:shilo_village': [
+        'You have completed the Shilo Village Quest!',
+        '2 Quest Points',
+        '3875 Crafting XP',
+        'Access to Shilo Village',
+        'Access to Gem Rocks',
+    ],
     'rs:tai_bwo_wannai_trio': [
         "You have completed the 'Tai Bwo Wannai Trio' Quest!",
         '2 Quest Points',
@@ -215,6 +223,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     // UNVERIFIED (SE-J): nobody has seen it
+    'rs:shilo_village': 260,
     'rs:spirits_of_the_elid': 260,
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
