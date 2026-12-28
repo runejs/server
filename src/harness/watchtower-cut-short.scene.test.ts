@@ -247,16 +247,16 @@ describe('Watch Tower, cut short', () => {
     );
 
     it(
-        'has the riddle answered by nobody who has not shown the relic, though gold has let them in',
+        'takes one death rune for the riddle, asked or not, and has another map for who has lost it',
         async () => {
             const lines = told(hero.player);
-            for (const stage of [Stage.notStarted, Stage.showedNails]) {
-                set(stage, { gold: Asked.given });
-                carries(DEATH_RUNE);
-                await uses(DEATH_RUNE, await by('rs:city_guard'));
-                expect(lines.at(-1)).toBe('The guard is not listening to you.');
-                expect([held(DEATH_RUNE), held(SKAVID_MAP), stageOf(hero.player)]).toEqual([1, 0, stage]);
-            }
+            set(Stage.gaveRelic);
+            carries(DEATH_RUNE, DEATH_RUNE);
+            await uses(DEATH_RUNE, await by('rs:city_guard'));
+            expect([held(DEATH_RUNE), held(SKAVID_MAP), stageOf(hero.player)]).toEqual([1, 1, Stage.solvedRiddle]);
+            await uses(DEATH_RUNE, await by('rs:city_guard'));
+            expect(lines.at(-1)).toBe('The guard is not listening to you.');
+            expect(held(DEATH_RUNE)).toBe(1);
             set(Stage.solvedRiddle);
             carries();
             await hears('rs:city_guard', ['I have lost the map you gave me.']);
@@ -387,13 +387,16 @@ describe('Watch Tower, cut short', () => {
         async () => {
             set(Stage.hasPotion, { bits: SHAMANS(ALL_SHAMANS - 2) });
             set(Stage.hasPotion, { bits: SHAMANS(2) }, other);
+            const lines = told(hero.player);
             fillPack(hero.player, { [MAGIC_POTION]: 1 });
             const wanted = await by('rs:ogre_shaman');
             const shaman = nearest('rs:ogre_shaman');
             await uses(MAGIC_POTION, wanted);
             expect(shaman.exists).toBe(false);
             expect([countOf(hero.player, 'shamans'), countOf(other, 'shamans')]).toEqual([ALL_SHAMANS - 1, 2]);
+            expect((await talk().through([])).join(' ')).toContain('only one more left now...');
             await uses(MAGIC_POTION, await by('rs:ogre_shaman'));
+            expect(lines).toContain('You snatch it up quickly.');
             expect([countOf(hero.player, 'shamans'), held(MAGIC_POTION), held('rs:vial')]).toEqual([ALL_SHAMANS, 0, 1]);
             expect(atFeet(hero.player, Crystal.shaman)).toBe(1);
             await put(BY_SHAMAN);

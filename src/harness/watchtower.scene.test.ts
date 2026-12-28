@@ -29,7 +29,7 @@ describe('Watch Tower', () => {
     const BY_OG = [2506, 3114] as const;
     const BY_BRANCH = [2501, 3087] as const;
     const BY_ROPE_BACK = [2511, 3089] as const;
-    const TOBANS_CAVE = [2501, 2991] as const;
+    const TOBANS_CAVE = [2500, 2988] as const;
     const NORTH_WEST_GATE = [2505, 3062] as const;
     const SOUTH_EAST_GATE = [2549, 3029] as const;
     const BY_COUNTER = [2513, 3034] as const;
@@ -110,7 +110,7 @@ describe('Watch Tower', () => {
     const swingsBack = async () => {
         await goes(BY_ROPE_BACK, 1);
         await walker.use(2324, 'Swing-on');
-        expect(walker.at.x).toBeLessThan(2511);
+        expect([walker.at.x, walker.at.y]).toEqual([2511, 3096]);
     };
 
     beforeAll(async () => {
@@ -225,7 +225,7 @@ describe('Watch Tower', () => {
     it(
         'comes to Toban by the tunnel, gives him a bone, robs his chest and knocks a tooth out of Gorad',
         async () => {
-            await goes(TOBANS_CAVE, 2);
+            await goes(TOBANS_CAVE, 1);
             expect(said(await walker.use(2811, 'Enter'))).toContain('That tunnel went a long way.');
             const meets = said(await walker.talk('Toban', [`I seek entrance to the city of ogres.`, `I could do something for you...`]));
             expect(meets).toContain('bring me the bones of an adult dragon');
@@ -307,10 +307,12 @@ describe('Watch Tower', () => {
             await walker.useOn('rs:death_rune', 'City guard', 'npc');
             expect([walker.count(SKAVID_MAP), walker.count('rs:death_rune'), stage()]).toEqual([1, 0, Stage.solvedRiddle]);
             expect(heard('The guard gives you a map.')).toHaveLength(1);
-            // Out by the other gate, which asks nothing of who leaves
-            await goes([2549, 3027], 0);
-            await walker.use(2787, 'Open');
-            expect(walker.at.y).toBeGreaterThanOrEqual(3028);
+            // Out as they came: his side of the chasm has no other way
+            await goes([2531, 3030], 1);
+            await walker.use(2831, 'Jump-From');
+            await goes([2508, 3012], 0);
+            await walker.use(2832, 'Climb-over');
+            await leavesCity();
         },
         PLAY,
     );

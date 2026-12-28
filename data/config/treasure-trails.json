@@ -3321,7 +3321,8 @@
                     "y": 3031,
                     "level": 0
                 },
-                "guardian": "saradomin"
+                "guardian": "saradomin",
+                "quest": "rs:watch_tower"
             },
             {
                 "scroll": 3548,

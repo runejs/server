@@ -212,6 +212,7 @@ const goesOverWall = (player: Player, wall: { x: number; y: number }): Promise<v
         await glide(player, STEP_OVER, 30, over, 30, 90, way > 0 ? Glide.EAST : Glide.WEST, 2);
     });
 };
+/** It is climbed from 2506, 3012 to 2508, 3012, or a tile south of that. */
 const WALL_X = 2507;
 /** Over it at once for who stands before it; from further off they walk there and climb it themselves. */
 const maySendOver = async (player: Player): Promise<void> => {
@@ -400,15 +401,9 @@ const inStreets = (player: Player, npc: Npc, atItsEnd: AtItsEnd): DialogueTree =
 export const talkToCityGuard = ({ player, npc }: NpcInteractionAction): Promise<void> =>
     talksWith(player, npc, atItsEnd => inStreets(player, npc, atItsEnd));
 
-/**
- * The riddle's answer.
- *
- * UNVERIFIED (MT-92): that he listens to nobody who has not shown the relic. Lost City takes the rune at any stage, of who has not begun the quest too, and jumps to
- * where the riddle is solved: the gold of the south-east gate brings anybody to him. A film of the rune given early would settle it.
- */
+/** The riddle's answer, whether or not it has been asked: nobody gets to him without the relic, as he stands across the chasm. */
 export const answersRiddle = async ({ player, npc }: ItemOnNpcAction): Promise<void> => {
-    const stage = stageOf(player);
-    if (stage < Stage.gaveRelic || stage > Stage.heardRiddle || !swaps(player, DEATH_RUNE, SKAVID_MAP)) {
+    if (stageOf(player) > Stage.heardRiddle || !swaps(player, DEATH_RUNE, SKAVID_MAP)) {
         player.sendMessage('The guard is not listening to you.');
         return;
     }

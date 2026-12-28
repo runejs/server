@@ -323,6 +323,51 @@
         "at": [[3792, 3559, 0]]
     },
     "And back": { "in": "src/plugins/travel/dragontooth-boat.plugin.ts", "from": [[3792, 3559, 0]], "at": [[3702, 3487, 0]] },
+    "The Watchtower's first floor, by its climbing rocks at 18 Agility": {
+        "in": "src/plugins/world/yanille/yanille.plugin.ts",
+        "from": [[2548, 3120, 0]],
+        "at": [[2548, 3117, 1]]
+    },
+    "Grew's island, by a rope on the branch across the water": {
+        "in": "src/plugins/quests/watchtower/rope.ts",
+        "from": [[2501, 3087, 0]],
+        "at": [[2505, 3087, 0]]
+    },
+    "The skavids' six caves, with their map and a light": {
+        "in": "src/plugins/quests/watchtower/caves.ts",
+        "quest": "rs:watch_tower",
+        "from": [[2562, 3024, 0]],
+        "at": [[2498, 9418, 0], [2532, 9469, 0], [2518, 9455, 0], [2498, 9451, 0], [2504, 9441, 0]]
+    },
+    "Through Gu'Tanoth's south-east gate, for a bar of gold": {
+        "in": "src/plugins/quests/watchtower/guards.ts",
+        "from": [[2549, 3029, 0]],
+        "at": [[2549, 3027, 0]]
+    },
+    "The mad skavid's cave, behind the gate that costs a bar of gold": {
+        "in": "src/plugins/quests/watchtower/caves.ts",
+        "quest": "rs:watch_tower",
+        "from": [[2529, 3013, 0]],
+        "at": [[2522, 9411, 0]]
+    },
+    "Among the rocks under the skavids' land, for who has the map and no light": {
+        "in": "src/plugins/quests/watchtower/caves.ts",
+        "quest": "rs:watch_tower",
+        "from": [[2540, 3054, 0]],
+        "at": [[2505, 9460, 0]]
+    },
+    "Over Gu'Tanoth's low wall, for a rock cake": {
+        "in": "src/plugins/quests/watchtower/guards.ts",
+        "quest": "rs:watch_tower",
+        "from": [[2506, 3012, 0]],
+        "at": [[2508, 3012, 0]]
+    },
+    "Across the chasm in Gu'Tanoth, for 20 coins": {
+        "in": "src/plugins/world/gu-tanoth/gu-tanoth.plugin.ts",
+        "quest": "rs:watch_tower",
+        "from": [[2531, 3025, 0]],
+        "at": [[2530, 3029, 0]]
+    },
     "The rooms of the random events, each a copy of this ground or shared, until the player has done what is wanted there": {
         "in": "src/plugins/random-events",
         "at": [
