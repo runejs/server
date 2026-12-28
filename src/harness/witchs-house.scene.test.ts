@@ -227,6 +227,20 @@ describe("Witch's House", () => {
             journal.splice(0);
             // From the first on: the player strikes back unasked, and the forms change while the scene still waits
             const comes = hearsPlaces();
+            // By the world's clock: the journal goes by the player's, who has not had their turn yet as a monster strikes
+            const blows: { tick: number; id: number }[] = [];
+            const comings: { tick: number; id: number }[] = [];
+            const { outgoingPackets } = walker.me;
+            const playSound = outgoingPackets.playSound.bind(outgoingPackets);
+            const playSoundAtPosition = outgoingPackets.playSoundAtPosition.bind(outgoingPackets);
+            outgoingPackets.playSoundAtPosition = (id, ...rest) => {
+                comings.push({ tick: scene.world.currentTick, id });
+                playSoundAtPosition(id, ...rest);
+            };
+            outgoingPackets.playSound = (sound, ...rest) => {
+                blows.push({ tick: scene.world.currentTick, id: Number(sound) });
+                playSound(sound, ...rest);
+            };
             await takesBall();
             expect(heard('A shapeshifter appears, and knocks you back from the ball!')).toHaveLength(1);
             await walker.step(5);
@@ -250,9 +264,9 @@ describe("Witch's House", () => {
             expect(comes().filter(({ id, x, y }) => forms.includes(id) && x === 2935 && y === 3462)).toEqual(
                 forms.map((id, nth) => ({ tick: heard(`The shapeshifter turns ${TURNS[nth]}`)[0], id, x: 2935, y: 3462, delay: 0 })),
             );
-            // And its first blow, which sounds alike, not in the same tick
-            for (const [nth, id] of forms.entries()) {
-                expect(ticksOf(journal, 'sound', id)).not.toContain(heard(`The shapeshifter turns ${TURNS[nth]}`)[0]);
+            // And the first blow, which sounds alike with the first two, in the tick after
+            for (const { id, tick } of comings.filter(({ id }) => id === Sound.spiderComes || id === Sound.bearComes)) {
+                expect(blows.filter(blow => blow.id === id)[0].tick).toBe(tick + 1);
             }
             expect(heard('You finally kill the shapeshifter once and for all.')).toHaveLength(1);
             expect([stage(), await varp()]).toEqual([Stage.beatExperiment, 6]);
