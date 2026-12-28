@@ -155,9 +155,10 @@ describe('Big Chompy Bird Hunting', () => {
         'makes ogre arrows out of a tree, bones and feathers, and gives him six',
         async () => {
             const has = (key: string, many: number) => walker.count(key) >= many;
-            for (let tries = 0; tries < 12 && !has('rs:ogre_arrow_shaft', 14); tries++) {
-                await walker.go(...BY_TREE, 3);
-                await walker.use('Achey Tree', 'Chop');
+            for (let tries = 0; tries < 30 && !has('rs:ogre_arrow_shaft', 12); tries++) {
+                await walker.go(...BY_TREE, 2);
+                // Felled, the few that stand there take their time to grow again
+                await walker.use('Achey Tree', 'Chop').catch(() => walker.step(20));
                 while (walker.count('rs:achey_logs')) {
                     await walker.combine('rs:knife', 'rs:achey_logs');
                 }
