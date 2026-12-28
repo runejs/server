@@ -183,6 +183,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:cooks_assistant': 260,
     'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
+    'rs:digsite_quest': 190,
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,

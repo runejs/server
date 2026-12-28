@@ -67,8 +67,8 @@ explodesWhenDropped();
 const MINING_XP = 15300;
 const HERBLORE_XP = 2000;
 const GOLD_BARS = 2;
-/** Rock pick, brush and trowel side by side. */
-const TOOLS_MODEL = 17343;
+/** Rock pick, brush and trowel side by side, which nobody holds: qip_digsite_objects. */
+const TOOLS = 'rs:unnamed_9628';
 
 const refs = (ids: number | readonly number[]) => [ids].flat().map(id => `rs:object/${id}` as const);
 const click = (ids: number | readonly number[], options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({
@@ -117,16 +117,14 @@ export default {
             varps: digsiteVarps,
             onComplete: {
                 /**
-                 * As on the RuneScape wiki's picture of 18 November 2007, and Old School's of 15 March 2013: the tools are one model there, and their size is reckoned
-                 * from the picture's. UNVERIFIED (MF-200): the jingle, which nobody has heard. A film of the end would settle it.
+                 * As on the RuneScape wiki's picture of 18 November 2007, and Old School's of 15 March 2013: the tools are one item, and their size within a
+                 * pixel of the picture's. UNVERIFIED (MF-200): the jingle, which nobody has heard. A film of the end would settle it.
                  */
                 questCompleteWidget: {
                     title: 'You have completed Digsite Quest!',
                     rewardText: ['15,300 Mining XP', '2,000 Herblore XP', '2 Gold Bars'],
-                    modelId: TOOLS_MODEL,
-                    modelZoom: 1110,
-                    modelRotationX: 0,
-                    modelRotationY: 0,
+                    itemId: gameId(TOOLS),
+                    modelZoom: 190,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
