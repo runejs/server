@@ -36,10 +36,26 @@ interface Moment {
 const LEFT_ALONE = 6;
 
 /**
- * The next step of the shortest way that no guard sees any of: from a tile, as they have their turn there at that clock; the same tile where it is to
- * wait. A click on the tile the client believes one stands on moves nobody, so no step leads back onto it.
+ * Whether one click brings them from `at` onto this tile in a tick. The client plans the way from the tile it believes them on, so that a click on that
+ * tile moves nobody, and one round a corner may go round the other corner first: the tile is beside it, or straight on.
  */
-const nextStep = ({ pathfinding }: Player, { at: from, before }: Omit<Moment, 'first'>, to: Tile, clock: number): Position | undefined => {
+const isOneClickAway = ({ pathfinding }: Player, { at, before }: Omit<Moment, 'first'>, step: Position): boolean => {
+    const legs = [...before, at, step];
+    const [believed] = legs;
+    if (keyOf(step) === keyOf(believed) || !pathfinding.canMoveTo(at, step)) {
+        return false;
+    }
+    const isBeside = Math.max(Math.abs(step.x - believed.x), Math.abs(step.y - believed.y)) <= 1;
+    return isBeside
+        ? pathfinding.canMoveTo(believed, step)
+        : legs.slice(1).every((leg, n) => leg.x - legs[n].x === step.x - at.x && leg.y - legs[n].y === step.y - at.y);
+};
+
+/**
+ * The next step of the shortest way that no guard sees any of: from a tile, as they have their turn there at that clock; the same tile where it is to
+ * wait.
+ */
+const nextStep = (player: Player, { at: from, before }: Omit<Moment, 'first'>, to: Tile, clock: number): Position | undefined => {
     const stateOf = (moment: Omit<Moment, 'first'>): string => [...moment.before, moment.at].map(keyOf).join(' ');
     const isLeftAlone = (since: number): boolean =>
         Array.from({ length: LEFT_ALONE }, (_, tick) => sightsAt(since + tick)).every(seen => !seen.has(keyOf(to)));
@@ -58,7 +74,7 @@ const nextStep = ({ pathfinding }: Player, { at: from, before }: Omit<Moment, 'f
             for (const { dx, dy } of WAYS) {
                 const step = new Position(at.x + dx, at.y + dy, at.level);
                 const isWait = dx === 0 && dy === 0;
-                if (!isWait && ((before.length > 0 && keyOf(step) === keyOf(before[0])) || !pathfinding.canMoveTo(at, step))) {
+                if (!isWait && !isOneClickAway(player, { at, before }, step)) {
                     continue;
                 }
                 const moment = { at: step, before: [...before, at].slice(1), first: first ?? step };
