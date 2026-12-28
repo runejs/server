@@ -150,6 +150,7 @@ describe("Monk's Friend", () => {
             await walker.go(...IN_THE_RING);
             await walker.step(2);
             const [first] = ticksOf(journal, 'line', 'A ladder mysteriously appears.');
+            expect(ladder()).toMatchObject({ orientation: 1 });
             expect(await walker.seen('Ladder', 'object', { near: LADDER_AT })).toMatchObject({ id: LADDER, at: { x: 2561, y: 3222 } });
             for (let tick = 0; tick < 210 && ticksOf(journal, 'line', 'A ladder mysteriously appears.').length < 2; tick++) {
                 await walker.step();
