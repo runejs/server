@@ -567,7 +567,10 @@ describe('What is lost on a quest', () => {
             for (let lost = 0; lost < 2; lost++) {
                 await stands(MONKS_FRIEND, MonkStage.looksForBlanket, [2561, 3225]);
                 await walker.go(2561, 3223);
+                // It comes the tick after; until then the next ladder is another cave's
+                await walker.step(2);
                 await walker.climb('Climb-down', { x: 2561, y: 3222 });
+                expect([walker.at.x, walker.at.y]).toEqual([2561, 9621]);
                 await walker.go(2570, 9603);
                 await walker.take('rs:child_s_blanket');
                 expect(counts('rs:child_s_blanket')).toEqual([1]);
