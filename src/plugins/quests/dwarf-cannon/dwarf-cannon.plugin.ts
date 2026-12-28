@@ -32,7 +32,7 @@ export default {
                     title: 'You have completed the Dwarf Cannon Quest!',
                     rewardText: ['750 Crafting XP', 'Permission to purchase and', 'use the Dwarf Multicannon'],
                     itemId: gameId(TOOLKIT),
-                    modelZoom: 260,
+                    modelZoom: 250,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => player.skills.addExp('crafting', 750),

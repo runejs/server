@@ -82,7 +82,7 @@ export const talkToNulodion: npcInteractionActionHandler = async ({ player, npc 
 };
 
 export const NULODIONS_DOOR = 3;
-const LEAF = 2527;
+const LEAF = 1532;
 /** Locked until the Captain has sent them (Lost City 377, 2009scape); from within it opens to anybody, which is ours. */
 export const opensNulodionsDoor = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const goesIn = onDoorAxis(player, object);

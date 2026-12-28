@@ -190,6 +190,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
     'rs:dorics_quest': 260,
+    'rs:dwarf_cannon': 250,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
     'rs:ernest_the_chicken': 260,
