@@ -2,7 +2,7 @@ import { PASS } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { dialogue } from '@engine/world/actor/dialogue';
+import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { onDoorAxis, onTheirTurn, walkThroughDoubleDoor } from '@plugins/objects/doors/walk-through-door';
@@ -15,9 +15,11 @@ import { asks, choose, say, says } from './talk';
  * in all the same, but not cut: the gate, the talk for that and the trees' line are recorded (OSRS, captures 1858 at 20684 and 1102 at
  * 17304).
  *
+ * Whoever leaves without a log is asked whether they mean it (recorded three times: OSRS 1757 at 22020, 1858 at 20729, 3030 at 2579; the
+ * RuneScape wiki of 2008 has the warning too).
+ *
  * UNVERIFIED (CW-105): Murcaily's question to one who has helped, here his line of today for those who go in free with the price in it;
- * what one hears who cannot pay; and the warning to whoever leaves without a log, which the OSRS wiki mentions without its words and
- * which is not here. A film or a recording of each would settle it.
+ * and what one hears who cannot pay. A film or a recording of each would settle it.
  */
 const DOORS = { left: 9038, right: 9039, leftOpen: 9040, rightOpen: 9041 };
 const DOOR_SOUND = 40;
@@ -27,8 +29,36 @@ const TREES = ['rs:object/9034', 'rs:object/9036'];
 const GROVE = { x: 2817, y: 3076, w: 14, h: 16, level: 0 };
 const MURCAILY = 'rs:murcaily';
 
+const LOGS = ['rs:teak_logs', 'rs:mahogany_logs'];
+
 const goThrough = ({ player, object }: ObjectInteractionAction): Promise<void> =>
     walkThroughDoubleDoor(player, object, DOORS, onDoorAxis(player, object), DOOR_SOUND);
+
+const GET_OUT = 'Yes, I wanna get out of here!';
+const STAY = 'Erk! No, I want to stay in the grove.';
+/** Out for nothing; whoever has not a log on them is asked first. */
+const goOut = async (action: ObjectInteractionAction): Promise<void> => {
+    const { player } = action;
+    if (!LOGS.some(log => player.inventory.has(log))) {
+        let leaves = false;
+        await dialogue(
+            [player],
+            [
+                text => `You don't seem to have any Teak or Mahogany logs. Are you sure you wish to leave?`,
+                options => [GET_OUT, [execute(() => (leaves = true))], STAY, []],
+            ],
+        );
+        if (!leaves) {
+            return;
+        }
+        try {
+            await onTheirTurn(player);
+        } catch {
+            return;
+        }
+    }
+    await goThrough(action);
+};
 
 const payAndGoIn = async (action: ObjectInteractionAction): Promise<void> => {
     const { player } = action;
@@ -62,7 +92,7 @@ const gate =
     async (action: ObjectInteractionAction): Promise<void> => {
         const { player, object } = action;
         if (onDoorAxis(player, object)) {
-            await goThrough(action);
+            await goOut(action);
             return;
         }
         const talk = { player, npc: MURCAILY };
