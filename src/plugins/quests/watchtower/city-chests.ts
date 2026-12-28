@@ -2,6 +2,8 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import { randomBetween } from '@engine/util/rng';
 import { type Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Position } from '@engine/world/position';
+import { freeTileAround } from '@plugins/combat/core/squares';
 import { showStage } from '@plugins/objects/staged-object';
 import { Mood } from '@plugins/quests/mesanim';
 import { comesFor } from '@plugins/quests/own-foe';
@@ -34,8 +36,8 @@ const CONTENTS: readonly Content[] = [
     { foe: 'rs:poison_spider', mood: Mood.shock, says: `Oh no, not one of these spider things!` },
 ];
 
-const jumpsOut = async (player: Player, foe: string): Promise<void> => {
-    const npc = await comesFor(player, foe, { refusal: '', stays: STAYS });
+const jumpsOut = async (player: Player, foe: string, at: Position): Promise<void> => {
+    const npc = await comesFor(player, foe, { refusal: '', stays: STAYS, at });
     if (npc) {
         goesFor(npc, player);
     }
@@ -50,7 +52,7 @@ export const opensCityChest = async ({ player, object }: ObjectInteractionAction
     if (object.objectId === SPIDER_CHEST) {
         player.sendMessage('Ahh! There is a spider inside.');
         player.sendMessage(`Someone's idea of a joke...`);
-        await jumpsOut(player, 'rs:poison_spider');
+        await jumpsOut(player, 'rs:poison_spider', player.position.copy());
         return;
     }
     const content = CONTENTS[randomBetween(0, CONTENTS.length - 1)];
@@ -58,7 +60,7 @@ export const opensCityChest = async ({ player, object }: ObjectInteractionAction
         gives(player, content.gives);
     }
     if (content.foe) {
-        await jumpsOut(player, content.foe);
+        await jumpsOut(player, content.foe, freeTileAround(player, player.position, 1, 1) ?? player.position.copy());
     }
     await dialogue([player], [player => [content.mood, content.says]]);
 };

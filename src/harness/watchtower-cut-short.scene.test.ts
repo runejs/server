@@ -345,16 +345,21 @@ describe('Watch Tower, cut short', () => {
             const lines = told(hero.player);
             const sounds = jest.spyOn(hero.player, 'playSound');
             const standing = (id: number, chest: number) => scene.world.findObjectAtLocation(hero.player, id, AT[chest]).object;
+            const standsBy = (chest: number) => new Position(AT[chest].x + 1, AT[chest].y, 0);
             const opens = async (chest: number) => {
                 carries();
-                await put(new Position(AT[chest].x + 1, AT[chest].y, 0));
+                await put(standsBy(chest));
                 sounds.mockClear();
                 await hero.clicks('Open', isObject(chest));
                 await time.advance(3);
                 expect([!!standing(chest, chest), !!standing(OPENED, chest)]).toEqual([false, true]);
                 expect(sounds.mock.calls.filter(([sound]) => sound === 'rs:sound/chest_open')).toHaveLength(1);
             };
-            const isSetUponBy = (key: string) => {
+            const spawns = jest.spyOn(scene.world, 'spawnNpc');
+            const isSetUponBy = (key: string, chest: number, tilesOff: number) => {
+                const [, at] = spawns.mock.calls.filter(([kind]) => kind === key).at(-1)!;
+                const { x, y } = standsBy(chest);
+                expect([key, Math.max(Math.abs(at.x - x), Math.abs(at.y - y))]).toEqual([key, tilesOff]);
                 const foe = foeOf(hero.player, [key]);
                 expect([key, foe && combatStateOf(foe).target === hero.player]).toEqual([key, true]);
                 vanishes(foe!);
@@ -363,7 +368,9 @@ describe('Watch Tower, cut short', () => {
             await opens(SPIDER_CHEST);
             const opened = scene.world.currentTick;
             expect(lines.slice(-2)).toEqual(['Ahh! There is a spider inside.', "Someone's idea of a joke..."]);
-            isSetUponBy('rs:poison_spider');
+            // It steps off their tile, and bites
+            await hero.isStruckAt();
+            isSetUponBy('rs:poison_spider', SPIDER_CHEST, 0);
 
             const lucky = standing(LUCKY_CHEST, LUCKY_CHEST)!;
             const things: [says: string, item?: string, foe?: string][] = [
@@ -385,7 +392,7 @@ describe('Watch Tower, cut short', () => {
                 expect(await box()).toContain(says);
                 expect(hero.player.inventory.items.filter(Boolean).map(thing => thing!.itemId)).toEqual(item ? [gameId(item)] : []);
                 if (foe) {
-                    isSetUponBy(foe);
+                    isSetUponBy(foe, LUCKY_CHEST, 1);
                 }
                 // Shut again for the next of them, sooner than it would be by itself
                 await showStage(hero.player.instance, lucky, LUCKY_CHEST, 0);
@@ -396,6 +403,7 @@ describe('Watch Tower, cut short', () => {
             await time.advance(opened + STANDS_OPEN - scene.world.currentTick);
             expect([!!standing(SPIDER_CHEST, SPIDER_CHEST), standing(OPENED, SPIDER_CHEST)]).toEqual([true, null]);
             sounds.mockRestore();
+            spawns.mockRestore();
         },
         PLAY,
     );
