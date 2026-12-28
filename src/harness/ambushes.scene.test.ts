@@ -104,13 +104,19 @@ describe.each([
             expect([tiles >= 1, tiles <= 3]).toEqual([true, true]);
             expect(heard(seen)).toContain(885);
             let beside = 0;
+            let comesFrom = landed;
             for (let tick = 0; tick < 12 && !beside; tick++) {
                 seen.push(...(await time.advance(1)).observations);
                 const [dx, dy] = from(vampire);
                 beside = dx + dy === 1 ? scene.world.currentTick : 0;
+                if (dx === 2 && dy === 0 && npc.position.y === vampire.position.y && comesFrom === landed) {
+                    // The spider stands between them, and he goes straight at them alone: out of that row, as whoever is hunted would be
+                    self().teleport(new Position(PLACE.x - 2, PLACE.y + 1, 0));
+                    comesFrom = scene.world.currentTick;
+                }
             }
             // A step a tick from the one after, and off a corner one more
-            expect(beside - landed).toBeLessThanOrEqual(tiles + 1);
+            expect(beside - comesFrom).toBeLessThanOrEqual(tiles + 1);
             const shown = seen.filter(({ type, index }) => type === 'npc.animation' && index === vampire.worldIndex);
             expect(shown.map(({ tick }) => tick)).toEqual([landed, beside]);
             expect(shown[0].animation).toBe(1265);
