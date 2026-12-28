@@ -70,13 +70,6 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:unnamed_3213",
-        "spawn_x": 2568,
-        "spawn_y": 3334,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
         "npc": "rs:warrior_woman",
         "spawn_x": 2569,
         "spawn_y": 3387,
@@ -115,13 +108,6 @@
         "npc": "rs:mourner:718",
         "spawn_x": 2582,
         "spawn_y": 3329,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:unnamed_335",
-        "spawn_x": 2592,
-        "spawn_y": 3336,
         "movement_radius": 5,
         "face": "SOUTH"
     },

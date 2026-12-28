@@ -63,7 +63,8 @@
         "188": "tbwt_cooking",
         "189": "tbwt_fishing",
         "190": "tbwt_hunting",
-        "193": "treasure_hunt_win"
+        "193": "treasure_hunt_win",
+        "201": "thing_under_the_bed"
     },
     "levelUp": {
         "attack": {

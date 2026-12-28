@@ -1,0 +1,34 @@
+[
+    {
+        "___source": "Edmond in his garden, whom a player sees until they have dug through (varbit 1783, quests/plague-city/stages.ts). The tile is 2009scape's; OSRS's edmond_top was seen from outside at 2570,3331 (787).",
+        "npc": "rs:unnamed_3213",
+        "spawn_x": 2568,
+        "spawn_y": 3334,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "___source": "Edmond in the sewer, from then until the end. The tile is 2009scape's. UNVERIFIED (CB-120): how far he strolls there; a film would show it.",
+        "npc": "rs:unnamed_3214",
+        "spawn_x": 2517,
+        "spawn_y": 9755,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "___source": "Elena in her cell, until she is freed (varbit 1784). The tile is Lost City 377's and 2009scape's.",
+        "npc": "rs:unnamed_715",
+        "spawn_x": 2541,
+        "spawn_y": 9672,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "___source": "Elena at home, from then on. The tile is Lost City 377's and 2009scape's.",
+        "npc": "rs:unnamed_335",
+        "spawn_x": 2592,
+        "spawn_y": 3336,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    }
+]

@@ -65,7 +65,13 @@
         "The goblins' keep under the Observatory: the key in one of the chests around it, and from within for anybody (Observatory Quest)": [
             2199, 2200
         ],
-        "Nulodion's house by the dwarves' camp: whoever Captain Lawgof sends there, and from within for anybody (Dwarf Cannon)": [3]
+        "Nulodion's house by the dwarves' camp: whoever Captain Lawgof sends there, and from within for anybody (Dwarf Cannon)": [3],
+        "West Ardougne: Bravek's office, the Rehnisons', the house with the black cross and Elena's cell under it, her home, and the grill in the sewer, each by the quest's stage (Plague City)": [
+            2528, 2537, 2535, 2526, 2054, 11422
+        ],
+        "The mourners' headquarters while they are ill, their gate, whose key one of them has, and Guidor's bedroom, by the quest's stage (Biohazard)": [
+            2036, 2034, 2058, 2060, 2032
+        ]
     },
     "stays shut": {
         "The Games Room's empty rooms, for games that never came: \"This door is locked.\"": [4631, 4632, 4640],
@@ -78,7 +84,7 @@
         "The throne room of Miscellania: its guard lets in a member of the Heroes' Guild alone, whose quest is not built": [4672],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
-            2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 5172, 5174, 12816, 12817
+            2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 5172, 5174, 12816, 12817
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "The one-way trapdoors Jagex named for the Temple of Ikov, there and at three other places: they open from below alone": [100],
@@ -91,6 +97,7 @@
         "Death Plateau: the equipment room, whose lock its stone balls open, Harold's bedroom and Tenzing's hut, each by the quest's stage": [
             3743, 3745, 3746, 3747
         ],
-        "The hatch in the workshop under Seers' Village, until Elemental Workshop II, which is not built": [3413]
+        "The hatch in the workshop under Seers' Village, until Elemental Workshop II, which is not built": [3413],
+        "The trapdoor in the mourners' headquarters: bolted on the other side, until Mourning's Ends, which is not built": [8783]
     }
 }

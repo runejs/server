@@ -2127,7 +2127,8 @@
                             "line": "Please enter the answer to the question."
                         }
                     }
-                }
+                },
+                "quest": "rs:plague_city"
             },
             {
                 "scroll": 7280,
@@ -3155,7 +3156,8 @@
                     "x": 2488,
                     "y": 3308,
                     "level": 0
-                }
+                },
+                "quest": "rs:plague_city"
             },
             {
                 "scroll": 3524,

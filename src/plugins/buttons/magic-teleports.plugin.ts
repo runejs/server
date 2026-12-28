@@ -19,7 +19,8 @@ import { stillInTheFight } from '@plugins/combat/core/combat-state';
 import { depart, onDeparture } from '@plugins/combat/core/departure';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
-import { breakRum, landByTeleport } from '@plugins/items/teleports/crossing';
+import { breakFragile, breakRum, landByTeleport } from '@plugins/items/teleports/crossing';
+import { knowsArdougneTeleport } from '@plugins/quests/plague-city/scroll';
 import { knowsWatchtowerTeleport } from '@plugins/quests/watchtower/stages';
 import { houseOf } from '@plugins/skills/construction/owned-house';
 import { arriveHome } from '@plugins/skills/construction/visits';
@@ -148,8 +149,6 @@ interface QuestLock {
  * spell away for good, so the spell is open to any who have the level and the runes. A quest built under another id than the
  * one here must change it here too.
  *
- * UNVERIFIED (MF-31): Ardougne is open only because Plague City is not built; in 2006 it was
- * locked. Registering the quest settles it.
  * UNVERIFIED (MF-30): Trollheim's and Ape Atoll's refusals are Lost City's sentence for the other two; their quests are
  * sourced, their words are not. A 2006 video would settle them.
  */
@@ -176,15 +175,20 @@ export const teleportQuestLocked = (player: Player, spell: Teleports): boolean =
     return !questStageReached(questProgressOf(player, lock.quest), 'complete');
 };
 
-/** The wizard's scroll teaches the spell itself, once Watch Tower is done; its tablet and the portal want the quest alone. Lost City's words, slip and all. */
+/** Two scrolls teach the spell itself, Edmond's once Plague City is done and the wizard's once Watch Tower is; tablets and portals want the quest alone. Lost City's words, slip and all. */
 const NOT_LEARNT = "You havn't learnt how to cast this spell yet.";
+const LEARNT_BY_SCROLL: Partial<Record<number, (player: Player) => boolean>> = {
+    [Teleports.Ardougne]: knowsArdougneTeleport,
+    [Teleports.Watchtower]: knowsWatchtowerTeleport,
+};
 
 /** Why a quest keeps the spell from the player, or undefined when none does. */
 const questRefusal = (player: Player, spell: Teleports): string | undefined => {
     if (teleportQuestLocked(player, spell)) {
         return TeleportQuest[spell].refusal;
     }
-    return spell === Teleports.Watchtower && !knowsWatchtowerTeleport(player) ? NOT_LEARNT : undefined;
+    const isLearnt = LEARNT_BY_SCROLL[spell]?.(player) ?? true;
+    return isLearnt ? undefined : NOT_LEARNT;
 };
 
 const TeleportXP: Record<number, number> = {
@@ -536,6 +540,7 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     const intoTheHouse = async () => {
         // The tick before the house is there (OSRS recording 1653)
         breakRum(player);
+        breakFragile(player);
         await player.delayManager.scriptDelay(ARRIVE_HOUSE_AT - ARRIVE_AT - 1);
     };
     if (!(await leaveByTeleport(player, STANDARD_LOOK, landing ? undefined : intoTheHouse))) {

@@ -33,6 +33,10 @@ const SCROLLS: { [questId: string]: string[] } = {
         '18,650 Strength XP',
         '18,650 Defence XP',
     ],
+    // Not among those screenshots: the RuneScape wiki's of 18 November 2007 and Old School's of 15 March 2013, alike
+    'rs:biohazard': ['You have completed the Biohazard Quest!', '3 Quest Points', '1250 Thieving XP'],
+    // Nor is this: the RuneScape wiki's of 21 November 2007 and Old School's of 15 March 2013, alike
+    'rs:plague_city': ['You have completed the Plague City Quest!', '1 Quest Point', 'Ardougne teleport spell', '2425 Mining XP'],
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
     // Not among those looked at: the RuneScape wiki's picture of 20 November 2007. UNVERIFIED (CB-115): the apostrophe in 2006
@@ -123,6 +127,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Kept 28 February 2007
     'rs:monks_friend': ["You have completed the Monk's Friend Quest!", '1 Quest Point', '8 Law Runes', '2000 Woodcutting XP'],
     // Kept 5 February 2007
+    // Not among those screenshots: the RuneScape wiki's picture of 9 May 2007, before the quest was remade
+    'rs:murder_mystery': ['You have completed the Murder Mystery Quest!', '3 Quest Points', '2000 coins', '1406 Crafting XP'],
     'rs:nature_spirit': [
         'You have completed the Nature Spirit Quest!',
         '2 Quest Points',
@@ -215,6 +221,7 @@ const SCROLLS: { [questId: string]: string[] } = {
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:biohazard': 260,
     'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
     'rs:death_plateau': 260,
@@ -237,6 +244,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
+    'rs:murder_mystery': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
     'rs:tree_gnome_village': 260,
@@ -247,6 +255,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     // A bare model, whose size counts the other way: the smaller the nearer
     'rs:observatory_quest': 2230,
     'rs:pirates_treasure': 260,
+    'rs:plague_city': 260,
     'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
     'rs:the_restless_ghost': 200,
@@ -289,6 +298,8 @@ const PICTURES_LOWER: { [questId: string]: number } = {
  */
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
+        // UNVERIFIED (CB-121): nobody has heard it
+        'rs:biohazard',
         'rs:black_knights_fortress',
         // UNVERIFIED (MF-193): nobody has heard it
         'rs:clock_tower',
@@ -325,10 +336,14 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:jungle_potion',
         // UNVERIFIED (CQ-115): nobody has heard it
         'rs:monks_friend',
+        // UNVERIFIED (MT-89): nobody has heard it
+        'rs:murder_mystery',
         // UNVERIFIED (CQ-113): nobody has heard it
         'rs:nature_spirit',
         // UNVERIFIED (MF-198): nobody has heard it
         'rs:observatory_quest',
+        // UNVERIFIED (CB-120): nobody has heard it
+        'rs:plague_city',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434

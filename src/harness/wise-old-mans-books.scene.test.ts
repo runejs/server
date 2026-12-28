@@ -1,6 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { meetsHim } from '@plugins/npcs/draynor/wise-old-man/acquaintance';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -81,6 +82,13 @@ describe("the Wise Old Man's bookshelves", () => {
     afterAll(async () => {
         await scene.destroy();
     });
+
+    it('stay shut to a stranger', async () => {
+        const said = await search({ id: 7066, x: 3087, y: 3253 }, { x: 3088, y: 3253 });
+        expect(said).toContain("It'd be politer to come and talk to me before you start messing around with my possessions!");
+        expect(BOOKS.map(held)).toEqual([0, 0, 0]);
+        meetsHim(self());
+    }, 120_000);
 
     it('say what stands on them', async () => {
         expect(await search({ id: 7065, x: 3087, y: 3254 }, { x: 3088, y: 3254 })).toContain(

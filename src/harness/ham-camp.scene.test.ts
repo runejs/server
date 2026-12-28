@@ -1,6 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Animation } from '@engine/world/actor/update-flags';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { AMENS, VERSES } from '@plugins/npcs/ham/sermon';
 import { HAM_CLOTHING } from '@plugins/skills/thieving/ham-members.plugin';
@@ -137,7 +139,15 @@ describe('the H.A.M. camp', () => {
         return talkThrough(player, time, choices);
     };
     const visit = async (npc: Npc): Promise<void> => {
-        self().teleport(new Position(npc.position.x, npc.position.y - 1));
+        // They stroll along the walls of the cave, where not every side of them is ground
+        const { position, instance } = npc;
+        const beside = [
+            [0, -1],
+            [0, 1],
+            [-1, 0],
+            [1, 0],
+        ].map(([dx, dy]) => new Position(position.x + dx, position.y + dy, position.level));
+        self().teleport(beside.find(tile => canStandAt(instance, tile) && hasLineOfSight(tile, position, 1, 1, instance))!);
         await time.advance(3);
     };
 

@@ -53,6 +53,17 @@ describe("Gertrude's Cat", () => {
     /** Seven ticks from the reaching hand to the box: a hiss, a scratch, and time to think. */
     const reachesForFluffs = () => walker.useNpc("Gertrude's cat", 'Pick-up', { quiet: 10 });
     const crate = () => CRATES[walker.me.getQuest('rs:gertrudes_cat').metadata.crate as number];
+    /** How many steps it is on foot from where the player stands to beside that crate. */
+    const stepsBack = (crateX: number, crateY: number): number => {
+        const { position, pathfinding } = walker.me;
+        const way = pathfinding.search(16).to((x, y) => Math.max(Math.abs(x - crateX), Math.abs(y - crateY)) <= 1);
+        let from: { x: number; y: number } = position;
+        return (way ?? [{ x: Number.POSITIVE_INFINITY, y: 0 }]).reduce((sum, to) => {
+            const steps = Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y));
+            from = to;
+            return sum + steps;
+        }, 0);
+    };
     const searches = async () => {
         const [x, y] = crate();
         return said(walker.useNpc('Crate', 'Search', { near: { x, y }, quiet: 12 }));
@@ -175,9 +186,13 @@ describe("Gertrude's Cat", () => {
             ]) {
                 if (walker.me.pathfinding.search(12).to((x, y) => x === crateX + dx && y === crateY + dy)) {
                     await walker.go(crateX + dx, crateY + dy);
-                    break;
+                    // Not from round a corner: it is gone after five ticks, and its first steps would bring it no nearer
+                    if (stepsBack(crateX, crateY) <= 4) {
+                        break;
+                    }
                 }
             }
+            expect(stepsBack(crateX, crateY)).toBeLessThanOrEqual(4);
             follows('rs:kitten', { x: crateX, y: crateY });
             await walker.item(KITTEN, 'Drop');
             expect(await said(walker.outcome([], 14))).toContain('The kitten has run off!');

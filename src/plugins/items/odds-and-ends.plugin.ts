@@ -110,12 +110,6 @@ const searchTray: itemInteractionActionHandler = async ({ player }) => {
     await dialogue([player], [player => [Mood.quiz, 'Err, why am I searching an empty tray?']]);
 };
 
-/** quest_biohazard.rs2, anywhere but by the watchtower of West Ardougne. */
-const openCage: itemInteractionActionHandler = ({ player }) => {
-    player.sendMessage('You open the cage');
-    player.sendMessage("The pigeons don't want to leave");
-};
-
 const inInventory = { type: 'item_interaction', widgets: widgets.inventory } as const;
 
 const plugin: ContentPlugin = {
@@ -128,7 +122,6 @@ const plugin: ContentPlugin = {
         { ...inInventory, itemIds: 'rs:swamp_toad', options: 'remove-legs', handler: pullLegsOff },
         { ...inInventory, itemIds: 'rs:blamish_oil', options: 'drink', handler: refuseOil },
         { ...inInventory, itemIds: 'rs:panning_tray', options: 'search', handler: searchTray },
-        { ...inInventory, itemIds: 'rs:pigeon_cage', options: 'open', handler: openCage },
     ],
 };
 
