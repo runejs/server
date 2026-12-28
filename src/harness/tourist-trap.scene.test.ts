@@ -385,6 +385,7 @@ describe('The Tourist Trap', () => {
                 1,
             ]);
             expect(scene.world.findNpcsByKey(ANA_SPAWN)).toHaveLength(1);
+            await walker.go(3319, 9431, 1);
             expect(said(await walker.use('Mine Cart', 'Search', { near: CART_EAST, choices: ['Yes, of course.'] }))).toContain(
                 `There isn't enough space for both you and this barrel in the cart.`,
             );
