@@ -11,11 +11,12 @@ import { showScroll } from '@plugins/items/books/papers.plugin';
 import type { DropRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsBeside } from '@plugins/quests/waits-there';
-import { SMOKE_SOUND, puffOfSmoke } from '@plugins/random-events/core/smoke';
+import { SMOKE_SOUND } from '@plugins/random-events/core/smoke';
 import { hurt } from '@plugins/skills/agility/obstacles';
 import { buriesZadimus } from './burial';
 import { RASHILIYIA } from './queen';
 import { Item, carries, gives, isDone, notes, notesOf, says } from './stages';
+import { groundSmoke } from './undead';
 
 /** What is read, worked and thrown away of what Shilo Village's quest has one carry: quest_zombiequeen.rs2, scroll.rs2. */
 
@@ -388,7 +389,7 @@ const goesFree = async (player: Player): Promise<void> => {
     }
     const lying = instance.spawnWorldItem({ itemId: gameId(Item.remains), amount: 1 }, at.copy(), { owner: player, expires: 5 });
     const isThere = await waitsBeside(player, 1);
-    puffOfSmoke(instance, at);
+    groundSmoke(instance, at);
     player.playSound(SMOKE_SOUND.comes);
     const isStillThere = isThere && (await waitsBeside(player, 1));
     if (!lying.removed) {
@@ -410,7 +411,7 @@ const goesFree = async (player: Player): Promise<void> => {
         );
     } finally {
         if (queen.exists) {
-            puffOfSmoke(instance, queen.position);
+            groundSmoke(instance, queen.position);
             queen.despawn();
         }
     }

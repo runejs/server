@@ -6,8 +6,8 @@ import { type Area, areaContains } from '@engine/world/map/area';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsBeside, waitsThere } from '@plugins/quests/waits-there';
-import { puffOfSmoke } from '@plugins/random-events/core/smoke';
 import { Item, carries, gives, says } from './stages';
+import { groundSmoke } from './undead';
 
 /** Zadimus laid to rest before the statue of Tai Bwo Wannai: quest_zombiequeen.rs2 (`bury_zadimus_corpse`). */
 const SACRED_GROUND: Area = { x: 2794, y: 3087, w: 5, h: 4, level: 0 };
@@ -35,7 +35,7 @@ const riseAsTheyBury = async (player: Player): Promise<void> => {
     }
     gives(player, Item.shard);
     await says(player, `You hear an unearthly moaning sound as you see an apparition materialise right in front of you.`);
-    puffOfSmoke(player.instance, at);
+    groundSmoke(player.instance, at);
     await activeWorld.ticks(1);
     if (!player.inWorld) {
         return;

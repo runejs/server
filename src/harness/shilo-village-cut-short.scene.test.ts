@@ -453,6 +453,10 @@ describe('Shilo Village, cut short', () => {
             expect(freed).toContain('You have my gratitude for releasing my spirit.');
             expect([isDone(walker.me), walker.count(Item.remains)]).toEqual([true, 0]);
             await walker.closeScreen();
+            // Hers as she goes free, and her undead ones' before: all of it on the ground
+            const smoke = sent.graphics.filter(({ id }) => id === 86).map(({ height }) => height);
+            expect(smoke.length).toBeGreaterThan(2);
+            expect(new Set(smoke)).toEqual(new Set([5]));
         },
         PLAY,
     );
