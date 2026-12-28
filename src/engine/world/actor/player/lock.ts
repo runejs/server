@@ -83,7 +83,7 @@ const CUTSCENE_ALLOWED: ReadonlySet<number> = new Set([
  * Clicks on what the player carries or wears: an item's options, its drop, an item used on something, a spell cast on one. Lost City
  * 377's engine takes none of them from a player its script holds (OpHeldHandler, OpHeldUHandler, OpHeldTHandler, InvButtonHandler).
  */
-const ITEM_CLICKS: ReadonlySet<number> = new Set([38, 98, 228, 26, 147, 124, 240, 102, 163, 29, 40, 208, 24, 110, 172, 21]);
+export const ITEM_CLICKS: ReadonlySet<number> = new Set([38, 98, 228, 26, 147, 124, 240, 102, 163, 29, 40, 208, 24, 110, 172, 21]);
 
 /** The logout tab's "Click here to logout" button. */
 export const LOGOUT_BUTTON = 6;
