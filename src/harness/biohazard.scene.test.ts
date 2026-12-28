@@ -166,6 +166,7 @@ describe('Biohazard', () => {
     it(
         'fights the one upstairs for his key, and finds the distillator',
         async () => {
+            await walker.go(2543, 3326, 1);
             expect(await since(() => walker.use(8783, 'Open'))).toEqual(['The trapdoor is bolted on the other side.']);
             await walker.climb('Climb-up', { x: 2542, y: 3324 });
             expect(walker.at.level).toBe(1);

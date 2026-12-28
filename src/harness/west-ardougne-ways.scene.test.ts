@@ -125,6 +125,7 @@ describe("West Ardougne's ways", () => {
     });
 
     it("hears the training camp's gate grate", async () => {
+        atStage(BIOHAZARD, 'complete');
         const heard = jest.spyOn(self(), 'playSound');
         await from([2517, 3356], 2039, 'open');
         expect(heard.mock.calls.map(([sound]) => sound)).toEqual(['rs:sound/grate_open']);
