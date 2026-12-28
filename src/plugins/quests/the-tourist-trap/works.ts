@@ -33,7 +33,10 @@ const ANA = { npc: 'rs:ana:4982', key: 'ana', name: 'Ana (in a Barrel)' };
 const TOO_MUCH = `You're carrying so many items that you cannot manage Ana as well.`;
 const Movement = { lifts: 5050, holds: 5051, setsDown: 5052, jumpsIn: 5049, winches: 5054, winchTurns: 5053, climbsOn: 828 };
 const pause = (ticks: number): Promise<void> => activeWorld.ticks(ticks);
-const lasts = (cycles: number): number => Math.ceil(cycles / 30);
+const CYCLES = 30;
+const lasts = (cycles: number): number => Math.ceil(cycles / CYCLES);
+/** Begun so late that it ends with its last tick: none of these holds its last picture, and one would be seen standing there between it and what follows. */
+const endsWithTick = (id: number, cycles: number) => ({ id, delay: lasts(cycles) * CYCLES - cycles });
 const box = (player: Player, ...lines: string[]): Promise<boolean> =>
     dialogue(
         [player],
@@ -43,7 +46,7 @@ const boxed = (player: Player, tree: DialogueTree): Promise<boolean> => dialogue
 
 /** The barrel lifted, held and set down on something: each movement begins where the one before it ends. */
 const setsBarrelOn = async (player: Player): Promise<void> => {
-    player.playAnimation(Movement.lifts);
+    player.playAnimation(endsWithTick(Movement.lifts, 47));
     await pause(lasts(47));
     player.playAnimation(Movement.holds);
     await pause(1);
@@ -164,7 +167,7 @@ const ridesCart = async (player: Player, object: LandscapeObject): Promise<void>
     update(player, { rides: 0 });
     await onObstacle(player, async () => {
         player.face(from.at.copy());
-        player.playAnimation(Movement.jumpsIn);
+        player.playAnimation(endsWithTick(Movement.jumpsIn, 50));
         await pause(lasts(50));
         try {
             player.setUnseen(true);

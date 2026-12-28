@@ -15,6 +15,12 @@ import { Walker } from './util/walker/walker';
  * The Tourist Trap on foot and by the client: Irena, the captain and a bet on him, caught armed and out by the window, the slave's clothes, a pineapple
  * for a guard and what it costs, Ana in a barrel, up the shaft and out on the wagon. What must be so: plans/server/review/quest-the-tourist-trap.md.
  */
+const CLIMBS = 5039;
+const CLIMBS_BADLY = 5043;
+/** Of 47 cycles and of 50, in two ticks of 30 each. */
+const LIFTS_BARREL = { id: 5050, delay: 13 };
+const JUMPS_IN = { id: 5049, delay: 10 };
+
 describe('The Tourist Trap', () => {
     const PLAY = 2_400_000;
     const GATE = { x: 3273, y: 3028 };
@@ -204,7 +210,12 @@ describe('The Tourist Trap', () => {
             expect(at()).toEqual([3283, 3034, 0]);
             await walker.use('Rock', 'Climb', { near: { x: 3281, y: 3037 }, quiet: 14 });
             expect(at()).toEqual([3279, 3037, 0]);
+            journal.splice(0);
             await walker.use('Cliff', 'Climb-up', { near: { x: 3278, y: 3037 }, quiet: 14 });
+            // The climb is seen to its end before they stand on the edge: 208 cycles are seven ticks, and of the bad one 288 are ten
+            const climb = journal.findIndex(({ what, detail }) => what === 'gesture' && [CLIMBS, CLIMBS_BADLY].includes(Number(detail)));
+            const onTop = journal.slice(climb + 1).find(({ what }) => what === 'gesture')!;
+            expect(onTop.tick - journal[climb].tick).toBe(journal[climb].detail === CLIMBS ? 7 : 10);
             expect(at()).toEqual([3277, 3037, 0]);
             await walker.use('Cliff', 'Climb-down', { near: { x: 3273, y: 3039 }, quiet: 14 });
             expect(at()).toEqual([3269, 3039, 0]);
@@ -405,12 +416,16 @@ describe('The Tourist Trap', () => {
     it(
         'sends her ahead in the cart, finds her among the barrels, and has the guard help her onto the lift',
         async () => {
+            const moves = jest.spyOn(walker.me, 'playAnimation');
             await walker.useOn('rs:ana_in_a_barrel', 'Mine Cart', 'object', { near: CART_EAST, quiet: 16 });
             expect([stage(), walker.count('rs:ana_in_a_barrel'), stateOf(walker.me).ana]).toEqual([Stage.anaInCart, 0, 'mineCart']);
             for (let tries = 0; tries < 5 && walker.at.x > 3310; tries++) {
                 await walker.use('Mine Cart', 'Search', { near: CART_EAST, choices: ['Yes, of course.'], quiet: 14 });
             }
             expect(at()).toEqual([3302, 9417, 0]);
+            // Neither is held at its end: so each ends with a tick, or the barrel blinks out of the hands and the player out of the cart
+            expect(moves.mock.calls.flat()).toEqual(expect.arrayContaining([LIFTS_BARREL, JUMPS_IN]));
+            moves.mockRestore();
             expect(said(await walker.use('Barrel', 'Search', { near: { x: 3303, y: 9415 } }))).toContain(
                 'You search the barrels and find Ana.',
             );

@@ -134,8 +134,8 @@ export const climbsCliff = async ({ player }: ObjectInteractionAction): Promise<
         player.face(ON_EDGE.copy());
         await pause(1);
         player.playAnimation(isSure ? Movement.climbs : Movement.climbsBadly);
-        await pause(lasts(isSure ? 208 : 310) - 1);
-        // The movement has carried them to the edge, and holds its last picture until they stand there
+        // The movement carries them to the edge, and holds its last picture until they stand there: the bad climb's comes at its cycle 288
+        await pause(lasts(isSure ? 208 : 288));
         player.playAnimation(null);
         player.appearAt(ON_EDGE.copy());
         await pause(1);
