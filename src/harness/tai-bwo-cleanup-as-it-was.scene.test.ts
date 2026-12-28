@@ -121,6 +121,9 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
             }
             expect(await i.has(spar)).toBe(1);
             forASection.push(xp(Skill.WOODCUTTING) - before);
+            // They hack on until they turn to something else, and with the world's own dice something may burst out at them, to follow them all the scene
+            i.self().interrupt('interaction');
+            await time.advance(1);
             jest.restoreAllMocks();
         }
         expect(forASection).toEqual([...forASection].sort((one, other) => one - other));
