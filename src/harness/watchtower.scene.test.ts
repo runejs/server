@@ -108,7 +108,7 @@ describe('Watch Tower', () => {
         expect([walker.at.x, walker.at.y]).toEqual([2505, 3087]);
     };
     const swingsBack = async () => {
-        await goes(BY_ROPE_BACK, 1);
+        await goes(BY_ROPE_BACK, 0);
         await walker.use(2324, 'Swing-on');
         expect([walker.at.x, walker.at.y]).toEqual([2511, 3096]);
     };

@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { takeOne } from '@plugins/items/take-one';
 
 export const NAILS = 'rs:finger_nails';
 export const ROBE = 'rs:old_robe';
@@ -44,12 +45,12 @@ export const givesUpCrystals = (player: Player): void => {
 };
 
 export const gives = (player: Player, key: string, amount = 1): void => giveOrDrop(player, { itemId: gameId(key), amount });
-/** One of what they hold for something else, or neither if they hold it no more. */
+/** One of what they hold for something else, of a stack as well, or neither if they hold it no more. */
 export const swaps = (player: Player, key: string, ...others: string[]): boolean => {
     if (!holds(player, key)) {
         return false;
     }
-    player.removeFirstItem(gameId(key));
+    takeOne(player, key);
     others.forEach(other => gives(player, other));
     return true;
 };

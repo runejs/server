@@ -149,7 +149,8 @@ export default {
         { ...heldOut, npcs: GATE_GUARD, handler: showsGateGuard },
         { ...heldOut, npcs: GOLD_GUARD, itemIds: GOLD_BAR, handler: goldForGuard },
         { ...heldOut, npcs: WALL_GUARD, handler: showsWallGuard },
-        { ...inInventory, itemIds: ROCK_CAKE, options: 'eat', handler: bitesRockCake },
+        // Before the general hook for all that is eaten, which knows no such food and says nothing
+        { ...inInventory, itemIds: ROCK_CAKE, options: 'eat', priority: 1, handler: bitesRockCake },
         { ...heldOut, npcs: CITY_GUARD, itemIds: DEATH_RUNE, handler: answersRiddle },
         {
             ...clicked,
