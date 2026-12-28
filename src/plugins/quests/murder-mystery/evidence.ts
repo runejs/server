@@ -45,20 +45,20 @@ interface Silver extends Shiny {
     already: string;
     found: string;
 }
-/** Each thing clean; the floured one is the item after it. */
-const SILVER_IDS = { necklace: 1797, cup: 1799, bottle: 1801, book: 1803, needle: 1805, pot: 1807 } as const;
+/** The things coated with flour, which the game calls by the names of the clean ones: their ids tell them apart. */
+const FLOURED_IDS = { necklace: 1797, cup: 1799, bottle: 1801, book: 1803, needle: 1805, pot: 1807 } as const;
 
 const silver = (
     barrel: number,
     of: Suspect,
-    thing: keyof typeof SILVER_IDS,
+    thing: keyof typeof FLOURED_IDS,
     { called = thing, asFound = thing }: { called?: string; asFound?: string } = {},
 ): Silver => {
     const { name } = SUSPECTS[of];
     return {
         barrel,
         clean: `rs:silver_${thing}`,
-        floured: `rs:silver_${thing}:${SILVER_IDS[thing]}`,
+        floured: `rs:silver_${thing}:${FLOURED_IDS[thing]}`,
         print: `rs:${of}_s_print`,
         already: `I already have ${name}'s ${called}.`,
         found: `There's something shiny hidden at the bottom.\nYou take ${name}'s ${asFound}.`,
