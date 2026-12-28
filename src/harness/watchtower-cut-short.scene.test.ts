@@ -1,9 +1,14 @@
 import { gameId } from '@engine/config/item-keys';
 import type { QuestKey } from '@engine/config/quest-config';
+import * as rng from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { standDown, turnOn } from '@plugins/combat/core/turn-on';
+import { showStage } from '@plugins/objects/staged-object';
+import { foeOf, vanishes } from '@plugins/quests/own-foe';
+import { LUCKY_CHEST, SPIDER_CHEST } from '@plugins/quests/watchtower/city-chests';
 import {
     ALL_SHAMANS,
     Asked,
@@ -327,6 +332,70 @@ describe('Watch Tower, cut short', () => {
             carries(SKAVID_MAP, 'rs:lit_candle');
             await useObject(2807, 'Enter', MOUTH);
             expect([hero.player.position.x, hero.player.position.y]).toEqual([2518, 9455]);
+        },
+        PLAY,
+    );
+
+    it(
+        "opens the two chests of the city's streets: a spider in one, and in the other any of eight things, four of which bite",
+        async () => {
+            const OPENED = 378;
+            const STANDS_OPEN = 300;
+            const AT = { [SPIDER_CHEST]: new Position(2526, 3032, 0), [LUCKY_CHEST]: new Position(2511, 3024, 0) };
+            const lines = told(hero.player);
+            const sounds = jest.spyOn(hero.player, 'playSound');
+            const standing = (id: number, chest: number) => scene.world.findObjectAtLocation(hero.player, id, AT[chest]).object;
+            const opens = async (chest: number) => {
+                carries();
+                await put(new Position(AT[chest].x + 1, AT[chest].y, 0));
+                sounds.mockClear();
+                await hero.clicks('Open', isObject(chest));
+                await time.advance(3);
+                expect([!!standing(chest, chest), !!standing(OPENED, chest)]).toEqual([false, true]);
+                expect(sounds.mock.calls.filter(([sound]) => sound === 'rs:sound/chest_open')).toHaveLength(1);
+            };
+            const isSetUponBy = (key: string) => {
+                const foe = foeOf(hero.player, [key]);
+                expect([key, foe && combatStateOf(foe).target === hero.player]).toEqual([key, true]);
+                vanishes(foe!);
+            };
+
+            await opens(SPIDER_CHEST);
+            const opened = scene.world.currentTick;
+            expect(lines.slice(-2)).toEqual(['Ahh! There is a spider inside.', "Someone's idea of a joke..."]);
+            isSetUponBy('rs:poison_spider');
+
+            const lucky = standing(LUCKY_CHEST, LUCKY_CHEST)!;
+            const things: [says: string, item?: string, foe?: string][] = [
+                ['Wow, look at the size of this emerald!', 'rs:emerald'],
+                ['Burnt fish - why did I bother?', 'rs:burnt_fish:343'],
+                ['Oh dear, I bet these apples taste disgusting.', 'rs:rotten_apple'],
+                ['Oh great, some bones!', 'rs:bones'],
+                ['How on earth did this dwarf get in here?', undefined, 'rs:chaos_dwarf'],
+                ['Ugh! a dirty rat!', undefined, 'rs:rat'],
+                ['Hey! A scorpion is in here!', undefined, 'rs:scorpion'],
+                ['Oh no, not one of these spider things!', undefined, 'rs:poison_spider'],
+            ];
+            const { randomBetween } = jest.requireActual<typeof rng>('@engine/util/rng');
+            for (const [n, [says, item, foe]] of things.entries()) {
+                const roll = jest
+                    .spyOn(rng, 'randomBetween')
+                    .mockImplementation((low, high) => (low === 0 && high === things.length - 1 ? n : randomBetween(low, high)));
+                await opens(LUCKY_CHEST).finally(() => roll.mockRestore());
+                expect(await box()).toContain(says);
+                expect(hero.player.inventory.items.filter(Boolean).map(thing => thing!.itemId)).toEqual(item ? [gameId(item)] : []);
+                if (foe) {
+                    isSetUponBy(foe);
+                }
+                // Shut again for the next of them, sooner than it would be by itself
+                await showStage(hero.player.instance, lucky, LUCKY_CHEST, 0);
+            }
+
+            await put(AT_TOP);
+            expect(standing(OPENED, SPIDER_CHEST)).toBeTruthy();
+            await time.advance(opened + STANDS_OPEN - scene.world.currentTick);
+            expect([!!standing(SPIDER_CHEST, SPIDER_CHEST), standing(OPENED, SPIDER_CHEST)]).toEqual([true, null]);
+            sounds.mockRestore();
         },
         PLAY,
     );
