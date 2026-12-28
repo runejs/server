@@ -204,6 +204,39 @@ describe('DelayManager', () => {
         });
     });
 
+    describe("a hold on what is in the player's hands", () => {
+        const heldFor = (ticks: number): boolean[] =>
+            Array.from({ length: ticks }, () => {
+                const isHeld = delayManager.holdsHands();
+                delayManager.tick();
+                return isHeld;
+            });
+
+        it("lasts as long as a script's delay", () => {
+            void delayManager.applyDelay(3);
+            expect(heldFor(4)).toEqual([true, true, true, false]);
+        });
+
+        it('is none in a stun, in which one eats', () => {
+            void delayManager.applyStun(3);
+            expect(delayManager.isDelayed()).toBe(true);
+            expect(heldFor(3)).toEqual([false, false, false]);
+        });
+
+        it('begins with the script, not with the tick between the last step and what is walked up to', () => {
+            void delayManager.applyArriveDelay(1);
+            expect(heldFor(2)).toEqual([false, false]);
+            void delayManager.applyArriveDelay(2);
+            expect(heldFor(3)).toEqual([false, true, false]);
+        });
+
+        it("is a script's from the start when one delays in the tick of an arrival", () => {
+            void delayManager.applyArriveDelay(1);
+            void delayManager.applyDelay(2);
+            expect(heldFor(3)).toEqual([true, true, false]);
+        });
+    });
+
     describe('when ticking without a delay', () => {
         it('should not drop below zero', () => {
             delayManager.tick();

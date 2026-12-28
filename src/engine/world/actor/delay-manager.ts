@@ -48,6 +48,9 @@ export class DelayManager {
     /** Ticks remaining in current script's delay */
     private delayTicks: number = 0;
 
+    /** Whether the arrive delay under way is still in its first tick: the engine's own wait after a step, before any script has begun */
+    private isArriving = false;
+
     /** Ticks remaining in a stun, which runs beside a script's delay and ends by itself: neither lengthens the other */
     private stunTicks: number = 0;
 
@@ -74,6 +77,7 @@ export class DelayManager {
             this.actor.wake();
             this.currentDelay = DelayType.ARRIVE;
             this.delayTicks = ticks;
+            this.isArriving = true;
             this.delayStartTick = this.actor.tickQueue.currentTick;
         }
 
@@ -157,6 +161,7 @@ export class DelayManager {
         }
         this.delayTicks = Math.max(0, this.delayTicks - 1);
         this.stunTicks = Math.max(0, this.stunTicks - 1);
+        this.isArriving = false;
         if (this.delayTicks === 0) {
             this.currentDelay = null;
         }
@@ -179,6 +184,15 @@ export class DelayManager {
      */
     public holdsFeet(): boolean {
         return this.stunLeft() > 0;
+    }
+
+    /**
+     * Whether a script holds the actor, so that nothing they carry or wear is to be clicked, used, dropped or dragged: Lost City 377's
+     * `player.delayed` (OpHeldHandler.ts and its sisters). A stun is no script's hold, and neither is the tick between the last step and
+     * what is walked up to, in which no script has begun yet.
+     */
+    public holdsHands(): boolean {
+        return this.delayTicks > 0 && !(this.currentDelay === DelayType.ARRIVE && this.isArriving);
     }
 
     /** What is left of a stun in this tick; asked between ticks, by a click, in the coming one, which the click is played in. */
