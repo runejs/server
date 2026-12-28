@@ -1210,7 +1210,6 @@
         "Bolt pouch: open": ["rs:bolt_pouch"],
         "Bone in vinegar: empty": ["rs:bone_in_vinegar","rs:bone_in_vinegar:7816","rs:bone_in_vinegar:7819","rs:bone_in_vinegar:7822","rs:bone_in_vinegar:7825","rs:bone_in_vinegar:7828","rs:bone_in_vinegar:7831","rs:bone_in_vinegar:7834","rs:bone_in_vinegar:7837","rs:bone_in_vinegar:7840","rs:bone_in_vinegar:7843","rs:bone_in_vinegar:7846","rs:bone_in_vinegar:7849","rs:bone_in_vinegar:7852","rs:bone_in_vinegar:7855","rs:bone_in_vinegar:7858","rs:bone_in_vinegar:7861","rs:bone_in_vinegar:7864","rs:bone_in_vinegar:7867","rs:bone_in_vinegar:7870","rs:bone_in_vinegar:7873","rs:bone_in_vinegar:7876","rs:bone_in_vinegar:7879","rs:bone_in_vinegar:7882","rs:bone_in_vinegar:7885","rs:bone_in_vinegar:7888","rs:bone_in_vinegar:7891","rs:bone_in_vinegar:7894","rs:bone_in_vinegar:7897","rs:bone_in_vinegar:7900","rs:bone_in_vinegar:7903","rs:bone_in_vinegar:7906","rs:bone_in_vinegar:7909","rs:bone_in_vinegar:7912","rs:bone_in_vinegar:7915"],
         "Bone seeds: open": ["rs:bone_seeds"],
-        "Bone shard: inspect": ["rs:bone_shard"],
         "Book of 'h.a.m': read": ["rs:book_of_h_a_m"],
         "Book of binding: enchant-vials": ["rs:book_of_binding"],
         "Book of binding: read": ["rs:book_of_binding"],
@@ -1497,7 +1496,6 @@
         "Yo-yo: loop": ["rs:yo_yo"],
         "Yo-yo: play": ["rs:yo_yo"],
         "Yo-yo: walk": ["rs:yo_yo"],
-        "Yommi tree seeds: look (on the ground)": ["rs:yommi_tree_seeds","rs:yommi_tree_seeds:736"],
-        "Zadimus corpse: bury": ["rs:zadimus_corpse"]
+        "Yommi tree seeds: look (on the ground)": ["rs:yommi_tree_seeds","rs:yommi_tree_seeds:736"]
     }
 }
