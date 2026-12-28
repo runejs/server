@@ -1,0 +1,448 @@
+{
+    "cooks-assistant": {
+        "RuneScape": [
+            "I need to find a bucket of milk.",
+            "I have found a bucket of milk to give to the cook.",
+            "I have given the cook a bucket of milk.",
+            "I need to find a pot of flour.",
+            "I have found a pot of flour to give to the cook.",
+            "I have given the cook a pot of flour."
+        ],
+        "Old School": [
+            "It's the Duke of Lumbridge's birthday and I have to help his Cook make him a birthday cake. To do this I need to bring him the following ingredients",
+            "I need to find a bucket of milk. There's a cattle field east of Lumbridge, I should make sure I take an empty bucket with me.",
+            "I need to find a pot of flour. There's a mill found north-west of Lumbridge, I should take an empty pot with me.",
+            "I need to find an egg. The cook normally gets his eggs from the Groats' farm, found just to the west of the cattle field.",
+            "It was the Duke of Lumbridge's birthday, but his cook had forgotten to buy the ingredients he needed to make him a cake. I brought the cook an egg, some flour and some milk and the cook made a delicious looking cake with them."
+        ]
+    },
+    "dragon-slayer": {
+        "RuneScape": [
+            "I can start this quest by speaking to the Guildmaster in the Champions' Guild, south-west of Varrock.",
+            "To defeat the dragon I will need to find a map to Crandor, a ship, a captain to take me there and some kind of protection against the dragon's breath.",
+            "One-third of the map is in Melzar's maze, near Rimmington.",
+            "I found the piece of the map that was hidden in Melzar's Maze.",
+            "One-third of the map is hidden, and only the Oracle on Ice Mountain will know where it is.",
+            "One-third of the map was stolen by a goblin from the Goblin Village.",
+            "I found the piece of the map that the goblin, Wormbrain, stole.",
+            "I should ask the Duke of Lumbridge for an anti-dragonbreath shield.",
+            "The Duke of Lumbridge gave me an anti-dragonbreath shield.",
+            "I should see if there is a ship for sale in Port Sarim.",
+            "My ship will need some repairs, using wooden planks and steel nails, before it is seaworthy again.",
+            "I have repaired my ship using wooden planks and steel nails.",
+            "I still need to find a captain for my ship.",
+            "Now I should go to my ship in Port Sarim and set sail for Crandor!"
+        ],
+        "Old School": [
+            "32 Quest Points",
+            "I found the piece of the map that was hidden in Melzar’s Maze.",
+            "I found the piece of the map that the goblin, Wormbrain, stole.",
+            "The Duke of Lumbridge gave me an anti-dragonbreath shield."
+        ]
+    },
+    "ernest-the-chicken": {
+        "RuneScape": [
+            "I need to find Ernest He went into Draynor Manor and hasn't returned.",
+            "I have collected all the parts for the machine.",
+            "We turned Ernest back to normal and he rewarded me."
+        ]
+    },
+    "family-crest": {
+        "RuneScape": [
+            "I have agreed to restore Dimintheis' family crest to him.",
+            "I discovered the Crest had been split into three with each of Dimintheis' three sons taking a piece each.",
+            "Caleb will let me have his piece in return for",
+            "I have cooked Tuna with me",
+            "I have cooked Bass with me",
+            "I have cooked Salmon with me",
+            "I have cooked Shrimp with me",
+            "I have cooked Swordfish with me",
+            "I gave Caleb the Swordfish, Bass, Tuna, Salmon and Shrimp he needed for his salad in return for his crest piece.",
+            "The Al Kharid Gem Trader told me that Avan is wearing a yellow cape, and headed into the desert by the scorpions",
+            "I found Avan by some gold rocks North of Al Kharid.",
+            "Avan will give me his crest piece if I can bring him a ruby ring and ruby necklace made from 'perfect gold'",
+            "I need to make a ruby ring made of 'perfect gold'",
+            "I have a ruby ring made of 'perfect gold' with me",
+            "I need to make a ruby necklace made of 'perfect gold'",
+            "I have a ruby necklace made of 'perfect gold' with me",
+            "Avan gave me his crest piece in return for a ruby ring and ruby necklace made of high quality 'perfect gold'.",
+            "I found Johnathon looking very ill at the Jolly Boar Inn",
+            "I found Johnathon looking very ill at the Jolly Boar Inn.",
+            "He soon recovered when I used an antipoison potion on him.",
+            "I took all three pieces of the crest back to Dimintheis in Varrock. As a reward Dimintheis gave me some magical gauntlets that could be enchanted by his sons to give them bonuses in specific skills, and would always return to Dimintheis for me to reclaim if I ever lost them."
+        ]
+    },
+    "fight-arena": {
+        "RuneScape": ["I had to fight a large ogre to stop it killing Sir Servil. When I'd defeated it, General Khazard had me locked up."]
+    },
+    "goblin-diplomacy": {
+        "RuneScape": [
+            "I brought the goblins some orange goblin armour, but they didn't like it.",
+            "I brought the goblins some blue goblin armour, but they didn't like it .",
+            "Unfortunately the goblins were very stupid, and it turned out they liked the original colour the most. That's goblins for you I guess."
+        ]
+    },
+    "haunted-mine": {
+        "RuneScape": [
+            "Now I must reach the lower levels where apparently the crystals can be found.",
+            "I managed to start the lift which allowed me to get to the lower levels.",
+            "Now I can continue my search for the crystals.",
+            "The lower levels of the mine were too dark to navigate.",
+            "I had to use a glowing fungus from the upper levels to Light the way.",
+            "I used this key to reach the legendary crystals, from which I cut a salve shard to aid in fighting the undead.",
+            "I met a fanatic Saradominist just outside the Morytanian mines. He told me that the mines had been sealed, but contained within them crystals of a great power over evil.",
+            "I managed to get into the mines via a thin tunnel high up in the mountains."
+        ]
+    },
+    "hazeel-cult": {
+        "RuneScape": [
+            "I can start this quest by talking to Sir Ceril Carnillean at the house due West of Ardougne Zoo.",
+            "I spoke to Sir Ceril Carnillean at his house, and agreed to help him investigate the theft of a family heirloom.",
+            "The Cult who were responsible live in a cave South of the Carnillean Mansion near the start of the forest.",
+            "I found a member of the cult called Clivet at the entrance to the cult's hideout, south of Ardougne.",
+            "He told me a pack of lies about the Carnilleans, then asked me to join the cult. Obviously, I refused.",
+            "I was still no closer to recovering the missing armour",
+            "I was still no closer to recovering the missing armour.",
+            "After speaking to him, he jumped onto a raft and headed into the sewer system. I need to find a way to follow.",
+            "I managed to enter the hideout, kill the cult leader and retrieve the armour. I discovered that Jones the Butler was secretly a member of the cult and a traitor.",
+            "I should return Ceril's armour and tell him about Jones",
+            "I returned the armour, but Ceril didn't believe Jones was involved with the cult and was responsible for the theft.",
+            "I have to find some evidence linking Butler Jones to the Cult so that I can clear my name and claim my reward",
+            "I found undeniable evidence that the Butler was involved with the cult and gave it to Ceril. My name was cleared and I graciously accepted the reward for all of my help.",
+            "Clivet told me the truth about the Carnilleans, and I decided I would help them in their revenge. He gave me some poison to put into the family's food.",
+            "Having decided to assist the cult in their mission to revive Hazeel, I have poisoned some food to try and poison the Carnilleans.",
+            "I should report back to Clivet.",
+            "I spoke to Clivet and he told me that I had failed, but he gave me an amulet anyway.",
+            "By turning the sewer valves in the directions shown by the amulet, I can take the sewer raft to the hideout",
+            "I spoke to Clivet and he told me that I had failed, but he gave me an amulet anyway. Then I managed to take the sewer rafts to the cult hideout.",
+            "Alomone told me to find a spell scroll that is hidden somewhere within the Carnillean household",
+            "I found the scroll needed to revive Hazeel in a secret compartment upstairs at the Carnillean Mansion.",
+            "I should take the scroll to Alomone so they can perform the ceremony to revive Hazeel and get my reward.",
+            "I gave Alomone the scroll from the Carnillean Mansion and helped perform the revivification of Hazeel. I was rewarded for all of my help in returning Hazeel to his followers.",
+            "Having decided to assist the cult in their mission to revive Hazeel, I tried to poison the Carnilleans but instead only managed to kill their pet dog."
+        ]
+    },
+    "imp-catcher": {
+        "RuneScape": ["I have collected all the beads."],
+        "Old School": [
+            "I have spoken to Wizard Mizgog.",
+            "I have collected all the missing beads and need to return them to Wizard Mizgog.",
+            "I have collected all the beads.",
+            "Wizard Mizgog thanked me for finding his beads and gave me an Amulet of Accuracy."
+        ]
+    },
+    "jungle-potion": {
+        "RuneScape": [
+            "I can start this quest by speaking to Trufitus Shakaya who lives in the main hut in Tai Bwo Wannai village on the island of Karamja.",
+            "I picked some fresh snake weed for Trufitus.",
+            "I need to give the snake weed to Trufitus.",
+            "I picked some fresh ardrigal for Trufitus.",
+            "I need to give the ardrigal to Trufitus.",
+            "I picked some fresh sito foil for Trufitus.",
+            "I need to give the sito foil to Trufitus.",
+            "I picked some fresh volencia moss for Trufitus.",
+            "I need to give the volencia moss to Trufitus.",
+            "I picked some fresh rogue's purse for Trufitus.",
+            "I need to give the rogue's purse to Trufitus.",
+            "As a reward he showed me some herblore techniques."
+        ],
+        "Old School": [
+            "I spoke to Trufitus, he needs to commune with the gods, he's asked me to help him by collecting herbs.",
+            "I need to pick some fresh Snakeweed for Trufitus.",
+            "I picked some fresh Snakeweed for Trufitus.",
+            "I need to give the Snake Weed to Trufitus.",
+            "I've given Snakeweed to Trufitus.",
+            "I need to pick some fresh Ardrigal for Trufitus.",
+            "I picked some fresh Ardrigal for Trufitus.",
+            "I need to give the Ardrigal to Trufitus.",
+            "I've given Snakeweed and Ardrigal to Trufitus.",
+            "I need to pick some fresh Sito Foil for Trufitus.",
+            "I picked some fresh Sito Foil for Trufitus.",
+            "I need to give the Sito Foil to Trufitus.",
+            "I've given Snakeweed, Ardrigal and Sito Foil to Trufitus.",
+            "I need to pick some fresh Volencia Moss for Trufitus.",
+            "I picked some fresh Volencia Moss for Trufitus.",
+            "I need to give the Volencia Moss to Trufitus.",
+            "I've given Snakeweed, Ardrigal, Sito Foil and Volencia Moss to Trufitus.",
+            "I need to pick some fresh Rogues Purse for Trufitus.",
+            "I picked some fresh Rogues Purse for Trufitus.",
+            "I need to give the Rogue Purse to Trufitus.",
+            "I have given Trufitus Snakeweed, Ardrigal, Sito Foil,Volencia moss and Rogues purse.",
+            "Trufitus needs to commune with the gods.",
+            "I should speak to Trufitus.",
+            "Trufitus Shakaya of the Tai Bwo Wannai village needed some jungle herbs in order to make a potion which would help him commune with the gods. I collected five lots of jungle herbs for him and he was able to commune with the gods.",
+            "As a reward he showed me some herblore techniques."
+        ]
+    },
+    "lost-city": {
+        "RuneScape": [
+            "According to one of the adventurers in Lumbridge Swamp, the entrance to Zanaris is somewhere around there.",
+            "Apparently, there is a leprechaun hiding in a tree nearby who can tell me how to enter the lost city of Zanaris.",
+            "I found a leprechaun hiding in a nearby tree.",
+            "He told me that the entrance to Zanaris is in the shed in Lumbridge Swamp, but only if I am carrying a dramen staff.",
+            "The dramen tree was guarded by a powerful tree spirit."
+        ],
+        "Old School": [
+            "According to one of the adventurers in Lumbridge Swamp the entrance to Zanaris is somewhere around there.",
+            "Apparently there is a leprechaun hiding in a tree nearby who can tell me how to enter the Lost City of Zanaris",
+            "I found a Leprechaun hiding in a nearby tree.",
+            "He told me that the entrance to Zanaris is in the shed in Lumbridge swamp but only if I am carrying a Dramen Staff",
+            "I can find a Dramen Tree in a cave on Entrana somewhere",
+            "He told me that the entrance to Zanaris is in the shed in Lumbridge swamp but only if I am carrying a Dramen Staff.",
+            "The Dramen Tree was guarded by a powerful Tree Spirit.",
+            "With the Spirit defeated I can cut a branch from the tree",
+            "I should craft the branch from the tree into a staff",
+            "I cut a branch from the tree and crafted a Dramen Staff.",
+            "I should enter Zanaris by going to the shed in Lumbridge Swamp while keeping the Dramen staff with me"
+        ]
+    },
+    "monks-friend": {
+        "RuneScape": [
+            "I can start this quest by speaking to Brother Omad in the Monastery south of Ardougne.",
+            "Brother Omad asked me to recover a child's blanket. I found the secret cave and gave back the blanket.",
+            "I found Brother Cedric in the forest south of Ardougne. I sobered him up and I helped him fix his cart.",
+            "I had a party with the Monks. There were party balloons and we danced the night away!"
+        ]
+    },
+    "pirates-treasure": {
+        "RuneScape": [
+            "I have spoken to Redbeard Frank. He has agreed to tell me the location of some treasure for some Karamja Rum.",
+            "I need to go to Karamja and buy some rum. I hope it is not too expensive.",
+            "I have taken employment on the banana plantation, as the Customs Officers might not notice the rum if it is covered in bananas.",
+            "Now all I need is some rum to hide in the next crate destined for Wydin's store...",
+            "I have hidden my rum in the crate and filled it with bananas. I should speak to Luthas and have it shipped over.",
+            "I have spoken to Luthas and the crate has been shipped to Wydin's store in Port Sarim. Now all I have to do is get to it...",
+            "I have taken a job at Wydin's store. I now have access to the back room of his shop where the rum is hidden...",
+            "I have the Karamja Rum. I should take it to Redbeard Frank.",
+            "I have smuggled some rum off Karamja, and retrieved it from the back room of Wydin's shop.",
+            "I have given the rum to Redbeard Frank. He has told me that the treasure is hidden in the chest in the upstairs room of the Blue Moon inn in Varrock.",
+            "I have lost the key that Redbeard Frank gave me. I should see if he has another.",
+            "I have a key that can be used to unlock the chest that holds the treasure.",
+            "I have opened the chest in the Blue Moon, and found a note inside. I think it will tell me where to dig."
+        ]
+    },
+    "priest-in-peril": {
+        "RuneScape": [
+            "I spoke to King Roald who asked me to investigate why his friend Priest Drezel has stopped communicating with him.",
+            "Drezel lives in a temple to the east of Varrock Palace. I should head there and investigate what's happened to him.",
+            "I spoke to King Roald who asked me to investigate why his friend Priest Drezel has stopped communicating with him. I headed to the temple where Drezel lives, but it was all locked shut. I spoke through the Locked door to Drezel.",
+            "He told me that there was an annoying dog below the temple, and has asked me to kill it for him.",
+            "He told me that there was an annoying dog below the temple, and asked me to kill it, which I did easily.",
+            "He told me that there was an annoying dog below the temple, and asked me to kill it, which I did easily. When I told Roald what I had done, he was furious. The person who told me to kill the dog wasn't Drezel at all!",
+            "I must return to the temple and find out what happened to the real Drezel, or the king will have me executed!",
+            "I need to find the key to his cell and free him!",
+            "I should speak to Drezel again.",
+            "I should head downstairs to the monument like Drezel asked me to, and assess what damage has been done.",
+            "I followed Drezel downstairs only to find that the Salve had been contaminated and now needed purifying."
+        ]
+    },
+    "scorpion-catcher": {
+        "RuneScape": [
+            "I can start this quest by speaking to Thormac who is in the Sorcerer's Tower south-west of Catherby.",
+            "I've spoken to Thormac in the Sorcerer's Tower south-west of Catherby. He's lost his pet Kharid Scorpions and needs my help to find them.",
+            "I need to go to the Seers' Village and talk to the Seers about the lost Kharid Scorpions.",
+            "I've spoken to a Seer and been given the location of one of the Kharid Scorpions.",
+            "I'll need to talk to a Seer again once I've caught the first Kharid Scorpion.",
+            "I need to take the Kharid Scorpions to Thormac.",
+            "I've spoken to Thormac and he thanked me for finding his pet Kharid Scorpions."
+        ]
+    },
+    "shades-of-mortton": {
+        "RuneScape": [
+            "I travelled to the town of Mor'tton where the people had an affliction. I found the diary of 'Herbi Flax' and managed to work out the ingredients for a special serum. The serum worked on the afflicted and I was able to speak to several villagers."
+        ]
+    },
+    "sheep-shearer": {
+        "RuneScape": ["I need to collect [2-20] more balls of wool.", "I have enough balls of wool to give Fred and get my reward money!"]
+    },
+    "shield-of-arrav": {
+        "RuneScape": [
+            "Reldo says there is a quest hidden in one of the books in his library somewhere. I should look for it and see.",
+            "I read about a valuable shield stolen long ago by a gang of thieves with an outstanding reward upon it.",
+            "I should ask Reldo in the Varrock palace library if he knows anything more about this.",
+            "Baraek told me that the Phoenix Gang have a hideout in the south-eastern part of Varrock, disguising themselves as the VTAM Corporation."
+        ],
+        "Old School": [
+            "I spoke to Straven in the Phoenix Gang Headquarters south east of the Blue Moon Inn. He offered to let me join the Gang in return for killing Jonny the Beard and recovering an Intelligence Report from him. I can find Jonny in the Blue Moon Inn.",
+            "I spoke to Straven in the Phoenix Gang Headquarters south east of the Blue Moon Inn. He offered to let me join the Gang in return for killing Jonny the Beard and recovering an Intelligence Report from him.",
+            "I confronted and killed Jonny the Beard in the Blue Moon Inn and took an Intelligence Report from him. I should take this Report to Straven.",
+            "With the help of a Fellow Adventurer, I was able to obtain two Phoenix Crossbows. I gave them to Katrine and she allowed me to join the Black Arm Gang. I can now search the Gang Headquarters for the Shield of Arrav.",
+            "I confronted and killed Jonny the Beard in the Blue Moon Inn and took an Intelligence Report from him. I gave this Report to Straven and he allowed me to join the Phoenix Gang. I can now search the Gang Headquarters for the Shield of Arrav.",
+            "With the help of a Fellow Adventurer, I was able to obtain two Phoenix Crossbows. I gave them to Katrine and she allowed me to join the Black Arm Gang.",
+            "I confronted and killed Jonny the Beard in the Blue Moon Inn and took an Intelligence Report from him. I gave this Report to Straven and he allowed me to join the Phoenix Gang.",
+            "I took my Certificate to King Roald in Varrock Palace and he rewarded me for helping to return the Shield of Arrav."
+        ]
+    },
+    "tai-bwo-wannai-trio": {
+        "RuneScape": [
+            "Trufitus communed with the gods to determine Tai Bwo Wannai Village is safe. I delivered the news to Timfraku, who requested that I seek out his sons and return them to the village.",
+            "I had to help a depressed fisherman, betray another, assist in destroying an insurmountable beast and do unspeakable things to Jogre bones.",
+            "As a reward Timfraku gave me a stack of gold coins.",
+            "Tamayu has given me a Karambwan poisoned rune spear and has trained me in combat technique.",
+            "Tiadeche has shown me how to properly cook Karambwan, is willing to sell them at a low price and has trained me in fishing technique."
+        ]
+    },
+    "temple-of-ikov": {
+        "RuneScape": [
+            "I can start this quest at the Flying Horse Inn in Ardougne by speaking to Lucien",
+            "Lucien has asked me to retrieve the Staff of Armadyl from the Temple of Ikov. The entrance is near Hemenster. He has given me a pendant so I can enter the chamber of fear."
+        ]
+    },
+    "the-golem": {
+        "RuneScape": [
+            "I have spoken to the golem.",
+            "The golem asked me to repair him.",
+            "I have repaired the golem.",
+            "The golem asked me to open the portal so it could defeat a demon.",
+            "To open the portal I will need to find a missing statuette.",
+            "Elissa told me that Varmen's expedition notes are in the library in the Exam Centre.",
+            "According to Varmen's notes, he removed the statuette during his expedition.",
+            "To open the portal I will need the missing statuette which is in the Varrock Museum.",
+            "I have retrieved the missing statuette from the Varrock Museum.",
+            "I should take the statuette to Uzer and put it back in the temple.",
+            "I have retrieved the missing statuette from the Varrock Museum and repaired the puzzle in the temple.",
+            "I have opened the portal.",
+            "I should find out what happened to the demon.",
+            "I have visited the demon's lair and seen its skeleton.",
+            "I should inform the golem that the demon is dead.",
+            "I told the golem that the demon was dead, but it did not believe me!",
+            "I should find some way to convince the golem that its task is done.",
+            "I reprogrammed the golem so that it knows its task is complete."
+        ]
+    },
+    "the-knights-sword": {
+        "RuneScape": [
+            "I told the Squire I would help him to replace the sword he had lost.",
+            "It could only be made by an Imcando dwarf.",
+            "I found an Imcando dwarf named Thurgo thanks to information provided by Reldo. He wasn't very talkative until I gave him a Redberry pie, which he gobbled up."
+        ]
+    },
+    "the-restless-ghost": {
+        "RuneScape": [
+            "I should find Father Urhney , who is an expert on ghosts.",
+            "I should find Father Urhney, who is an expert on ghosts."
+        ]
+    },
+    "tribal-totem": {
+        "RuneScape": [
+            "I agreed to help Kangai Mau on Brimhaven recover the tribal totem stolen from his village by Lord Handelmort.",
+            "I need to get into Lord Handelmorts mansion in Ardougne",
+            "I found a package due for delivery to Lord Handelmort at the R.P.D.T. depot, and swapped the label for the Wizard Cromperty's experimental teleport block.",
+            "I should get the R.P.D.T. men to deliver the crate now",
+            "I got the R.P.D.T. men to deliver the teleport block.",
+            "I should get Wizard Cromperty to teleport me inside now",
+            "I got the R.P.D.T. men to deliver the teleport block to Lord Handelmort and teleported myself inside.",
+            "I need to find the combination for the security door",
+            "I worked out the combination for the door.",
+            "I should find the Tribal Totem and return it!",
+            "I should take the tribal totem back to Kangai Mau in Brimhaven and claim my reward for helping his tribe",
+            "After bypassing the traps and security inside the mansion I was able to reclaim the totem, and take it back to Kangai Mau, who rewarded me for all of my help."
+        ]
+    },
+    "vampire-slayer": {
+        "RuneScape": ["I need to speak to Dr Harlow, who can normally be found in the Blue Moon inn in Varrock."]
+    },
+    "waterfall": {
+        "RuneScape": [
+            "I can start this quest by speaking to Almera in her house next to the Baxtorian Falls.",
+            "I spoke to Almera in a house close to the Baxtorian waterfall. Her son was missing so I offered to help find him. The boy, Hudon's looking for treasure in the waterfall.",
+            "I found Hudon a short raft ride down the river. He is convinced there is treasure here somewhere. Maybe I need to do a little research.",
+            "The book also mentions Glarial's tomb and a pebble, it appears that the pebble is used to enter the tomb.",
+            "From what I understand Glarial's pebble was hidden in a cave under the Tree Gnome Village by Golrie's ancestors.",
+            "Inside the tomb I found Glarial's amulet.",
+            "Inside the tomb I found Glarial's amulet and ashes. I wonder if I can find my way into Baxtorian's home through the waterfall?",
+            "Inside the tomb I found Glarial's amulet and ashes."
+        ]
+    },
+    "witchs-house": {
+        "RuneScape": [
+            "I have found a magnet in a cupboard in the basement.",
+            "I have worked out how to unlock the back door to the garden.",
+            "Now the shapeshifter is dead, I should return the boy's ball.",
+            "After puzzling through the strangely elaborate security system, and defeating a very strange monster, I returned the child's ball to him, and he thanked me for my help."
+        ],
+        "Old School": [
+            "A small boy has kicked his ball over the fence into the nearby garden, and I have agreed to retrieve it for him.",
+            "I should find a way into the garden where the ball is.",
+            "I should avoid the witch to reach the shed with the ball.",
+            "Now the shapeshifter is dead I should return the boy's ball",
+            "After puzzling through the strangely elaborate security system, and defeating a very strange monster, I returned the child's ball to him, and he thanked me for my help."
+        ]
+    },
+    "witchs-potion": {
+        "Old School": [
+            "I spoke to Hetty in her house at Rimmington. Hetty told me she could increase my magic power if I can bring her certain ingredients for a potion.",
+            "Hetty needs me to bring her the following",
+            "I brought her an onion, a rat's tail, a piece of burnt meat and an eye of newt which she used to make a potion.",
+            "I should drink from the cauldron and improve my magic!",
+            "I drank from the cauldron and my magic power increased!"
+        ]
+    },
+    "druidic-ritual": {
+        "Old School": [
+            "I told Kaqemeex I would help them prepare their ceremony.",
+            "I should speak to Sanfew in the village to the South",
+            "Sanfew told me for the ritual they would need me to place raw bear meat, raw chicken, raw rat meat and raw beef in the Cauldron of Thunder in the dungeon South of Taverley",
+            "The ceremony required various meats being placed in the Cauldron of Thunder. I did this and gave them to Sanfew.",
+            "I should speak to Kaqemeex again and claim my reward",
+            "Kaqemeex then taught me the basics of the skill Herblore."
+        ]
+    },
+    "shadow-of-the-storm": {
+        "RuneScape": [
+            "I can start this quest by speaking to Father Reen in Al Kharid.",
+            "I talked to Fr. Reen in Al Kharid. He told me that a group of dark wizards led by Denath is planning to summon a demon, and wants me to slay the demon once it is summoned.",
+            "Reen asked me to speak to his partner Badden who is in Uzer.",
+            "I talked to Fr. Reen in Al Kharid and Fr. Badden in Uzer and agreed to help them slay the demon Agrith Naar.",
+            "I need to infiltrate the group of dark wizards led by Denath, so that I can be in a position to slay Agrith Naar when they summon him.",
+            "I have got into the throne room where the group is meeting, but I still need to talk to Denath to join the group.",
+            "I infiltrated a group of dark wizards that is planning to summon the demon Agrith Naar, so that I can slay the demon when it appears.",
+            "Denath told me to make myself a demonic sigil out of silver. I should speak to the wizards and find out which one has the sigil mould.",
+            "Denath told me to make myself a demonic sigil. I have the sigil mould, and now I need to cast the sigil from silver.",
+            "Matthew told me that another wizard stole a book from Denath and tried to run away. I should look for it.",
+            "Matthew told me that another wizard stole a book from Denath and tried to run away. The golem told me it saw the wizard hide the book in one of the broken kilns.",
+            "I found a book that another wizard hid in the ruins. I should show it to Matthew.",
+            "I found a book that one of the wizards hid in the ruins when he tried to run away from the group. Matthew thinks that Denath is not telling the wizards his true plans. I told him I was planning to slay Agrith Naar.",
+            "I made a demonic sigil, which I will need in the summoning ritual.",
+            "I should make sure that I have Silverlight with me and wait in the throne room for the ritual to start.",
+            "Denath has started the summoning ritual. I should take my place in the circle and lead the group in the incantation using my demonic sigil.",
+            "I joined a group of dark wizards in Uzer who were going to summon the demon Agrith Naar, so that I could kill the demon when it was summoned. But the leader of the group, Denath, turned out to be Agrith Naar in human form, and the summoning ritual actually returned him to his own dimension where he would be far more powerful!",
+            "Three of the wizards ran away. I should convince them to come back so that we can perform the ritual again and I can kill Agrith Naar.",
+            "I joined a group of dark wizards in Uzer who were going to summon the demon Agrith Naar, so that I could kill the demon when it was summoned. But the leader of the group, Denath, turned out to be Agrith Naar in human form, and the summoning ritual actually returned him to his own dimension where he would be far more powerful! Agrith Naar has already killed two of the wizards.",
+            "I need to find four more people to help with the ritual, so that I can summon Agrith Naar again and slay him.",
+            "I convinced Dave (who had tried to run away) to return and help with the ritual.",
+            "I convinced Fr. Badden to help me with the ritual.",
+            "I convinced Fr. Reen to help me with the ritual.",
+            "The golem will only be able to help with the ritual once I have reprogrammed it so that it can go through the portal.",
+            "I convinced the golem to help with the ritual.",
+            "I need to find three more people to help with the ritual, so that I can summon Agrith Naar again and slay him.",
+            "I need to find two more people to help with the ritual, so that I can summon Agrith Naar again and slay him.",
+            "I need to find one more person to help with the ritual, so that I can summon Agrith Naar again and slay him.",
+            "Now I have enough people, I should lead them in the ritual so that I can slay Agrith Naar.",
+            "I joined a group of dark wizards in Uzer who were going to summon the demon Agrith Naar, so that I could kill the demon when it was summoned. But the leader of the group, Denath, turned out to be Agrith Naar in human form, and the summoning ritual actually returned him to his own dimension where he would be far more powerful! I assembled the surviving wizards, Fr. Badden, Fr. Reen and the golem, and we summoned Agrith Naar.",
+            "Now I must slay Agrith Naar using Silverlight!",
+            "I joined a group of dark wizards in Uzer who were going to summon the demon Agrith Naar, so that I could kill the demon when it was summoned. But the leader of the group, Denath, turned out to be Agrith Naar in human form, and the summoning ritual actually returned him to his own dimension where he would be far more powerful! I assembled the surviving wizards, Fr. Badden, Fr. Reen and the golem, and we summoned Agrith Naar. I killed Agrith Naar using Silverlight."
+        ]
+    },
+    "spirits-of-the-elid": {
+        "RuneScape": [
+            "I spoke to Awusah the mayor of Nardah.",
+            "Awusah asked me to look around Nardah for clues as to why the town's water source had dried up.",
+            "I worked out that I needed to enter a cave at the source of the river Elid.",
+            "I used an ancestral key and wore some robes of Eldinis that I had found in the shrine in Nardah to get through some double doors in the cave.",
+            "I killed 3 golems and unblocked three waterchannels in various ways. This allowed me to get through another pair of double doors.",
+            "I have spoken to the Spirits of the Elid.",
+            "As a result they were cursed to have no water. As long as they did not have the statue the curse will stand.",
+            "I spoke to Awusah again. He told me the statuette was thrown down a crevice to the west of Nardah.",
+            "I met a genie down the crevice. He told me that he had the statuette which he would give it to me exchange for the sole of Awusah!",
+            "I have cut the soles from Awusah's shoes. Fortunately the genie wanted Awusah's soles and not Awusah's soul. We have completed the trade.",
+            "I have returned the statuette to the shrine of Elidinis. The curse is lifted and the town has its water supply back."
+        ]
+    },
+    "nature-spirit": {
+        "RuneScape": [
+            "Drezel, a priest of Saradomin, asked me to look for the druid Filliman Tarlock in the swamps of Mort Myre. However Filliman had been slain and appeared as a ghost. After persuading Filliman that he was in fact dead I helped him to make a transformation into a Nature Spirit.",
+            "In return for this help Filliman blessed a silver sickle and showed me how to defeat the ghasts of Mort Myre."
+        ]
+    }
+}

@@ -93,13 +93,14 @@ describe("Cook's Assistant", () => {
             await time.advance(2);
         }, 180_000);
 
-        it('is thanked, told what is missing, and not thanked again for coming back with nothing', () => {
-            expect(handed).toContain('Thanks for the ingredients you have got so far');
-            expect(handed).toContain('You still need to get: A pot of flour. An egg.');
+        it('is thanked and told what is missing, and again for coming back with nothing', () => {
+            // Both games have him say it whether anything is brought or not
+            for (const said of [handed, back]) {
+                expect(said).toContain('Thanks for the ingredients you have got so far');
+                expect(said).toContain('You still need to get: A pot of flour. An egg.');
+            }
             expect(back).toContain('How are you getting on with finding the ingredients?');
             expect(back).toContain("I'll get right on it.");
-            expect(back).not.toContain('Thanks for the ingredients');
-            expect(back).not.toContain('You still need to get');
         });
 
         it('keeps the milk as given', () => {

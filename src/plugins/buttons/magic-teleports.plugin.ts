@@ -148,7 +148,7 @@ interface QuestLock {
  * spell away for good, so the spell is open to any who have the level and the runes. A quest built under another id than the
  * one here must change it here too.
  *
- * UNVERIFIED (MF-31): Ardougne and Trollheim are open only because Plague City and Eadgar's Ruse are not built; in 2006 both were
+ * UNVERIFIED (MF-31): Ardougne is open only because Plague City is not built; in 2006 it was
  * locked. Registering the quest settles it.
  * UNVERIFIED (MF-30): Trollheim's and Ape Atoll's refusals are Lost City's sentence for the other two; their quests are
  * sourced, their words are not. A 2006 video would settle them.

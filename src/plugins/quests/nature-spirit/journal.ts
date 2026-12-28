@@ -5,7 +5,7 @@ import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text
 import { FUNGUS, JOURNAL, SICKLE, Stage, stateOf } from './stages';
 
 /**
- * Lost City 377's druidspirit_journal.rs2, line for line, its slip included ("pesuading").
+ * Lost City 377's druidspirit_journal.rs2, line for line, but for its slip "pesuading", for which RuneScape has "persuading" (JN-2).
  *
  * UNVERIFIED (CQ-113): all of it; Lost City names no source. That Level 15 Herblore stands beside the Crafting is Jagex's page of 2 November 2006
  * (settled, coordinator, 25 December 2026). A picture of each page would settle it.
@@ -146,7 +146,7 @@ export const SPIRIT_JOURNAL: QuestJournalHandler = {
     ),
     complete: journal(
         done(
-            'Drezel, a priest of Saradomin, asked me to look for the\ndruid Filliman Tarlock in the swamps of Mort Myre. However\nFilliman had been slain and appeared as a ghost. After\npesuading Filliman that he was in fact dead I helped him to\nmake a transformation into a Nature Spirit.',
+            'Drezel, a priest of Saradomin, asked me to look for the\ndruid Filliman Tarlock in the swamps of Mort Myre. However\nFilliman had been slain and appeared as a ghost. After\npersuading Filliman that he was in fact dead I helped him to\nmake a transformation into a Nature Spirit.',
         ),
         '',
         done(

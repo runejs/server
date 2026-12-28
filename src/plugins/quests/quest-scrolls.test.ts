@@ -22,6 +22,8 @@ const SCROLLS: { [questId: string]: string[] } = {
         'Ability to make claws',
     ],
     'rs:demon_slayer': ['You have completed the Demon Slayer Quest!', '3 Quest Points', 'Silverlight'],
+    // The RuneScape wiki's picture of 18 November 2007
+    'rs:digsite_quest': ['You have completed Digsite Quest!', '2 Quest Points', '15,300 Mining XP', '2,000 Herblore XP', '2 Gold Bars'],
     'rs:dorics_quest': ["You have completed Doric's Quest!", '1 Quest Point', '1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
     'rs:dragon_slayer': [
         'You have completed the Dragon Slayer Quest!',
@@ -33,6 +35,17 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
+    // Not among those looked at: the RuneScape wiki's picture of 20 November 2007. UNVERIFIED (CB-115): the apostrophe in 2006
+    'rs:eadgars_ruse': ["You have completed Eadgar's Ruse!", '1 Quest Point', '11,000 Herblore XP', 'Trollheim Teleport'],
+    // Not among those screenshots: the RuneScape wiki's picture of 1 October 2007
+    'rs:elemental_workshop_i': [
+        'You have completed the Elemental Workshop I Quest!',
+        '1 Quest Point,',
+        '5000 Crafting XP,',
+        '5000 Smithing XP,',
+        'The ability to make',
+        'elemental shields.',
+    ],
     'rs:ernest_the_chicken': ['You have completed the Ernest The Chicken Quest!', '4 Quest Points', '300 coins'],
     'rs:family_crest': [
         'You have completed the Family Crest Quest!',
@@ -92,6 +105,14 @@ const SCROLLS: { [questId: string]: string[] } = {
         '4662 XP in each of: Ranged,',
         'Magic, Strength',
     ],
+    // Kept 5 February 2007, and on its page by 7 November 2006
+    'rs:dwarf_cannon': [
+        'You have completed the Dwarf Cannon Quest!',
+        '1 Quest Point',
+        '750 Crafting XP',
+        'Permission to purchase and',
+        'use the Dwarf Multicannon',
+    ],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     // Kept 5 February 2007
     'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
@@ -108,6 +129,15 @@ const SCROLLS: { [questId: string]: string[] } = {
         '3000 Crafting XP',
         '2000 Hitpoints XP',
         '2000 Defence XP',
+    ],
+    // Old School's of 15 March 2013. UNVERIFIED (MF-198): nobody has seen ours
+    'rs:observatory_quest': [
+        'You have completed the Observatory Quest!',
+        '2 Quest Points',
+        '2,250 Crafting XP',
+        'A payment depending on',
+        'which constellation you',
+        'observed',
     ],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
     // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
@@ -189,9 +219,13 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:cooks_assistant': 260,
     'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
+    'rs:digsite_quest': 190,
     'rs:dorics_quest': 260,
+    'rs:dwarf_cannon': 250,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
+    'rs:eadgars_ruse': 260,
+    'rs:elemental_workshop_i': 260,
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
     'rs:fight_arena': 260,
@@ -210,6 +244,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
     'rs:nature_spirit': 260,
+    // A bare model, whose size counts the other way: the smaller the nearer
+    'rs:observatory_quest': 2230,
     'rs:pirates_treasure': 260,
     'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
@@ -237,9 +273,10 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:witchs_potion': 400,
 };
 
-/** How many pixels lower than on every other scroll it stands, measured the same way beside the two quests' pictures of March 2013. */
+/** How many pixels lower than on every other scroll it stands, measured the same way beside the quests' pictures of March 2013. */
 const PICTURES_LOWER: { [questId: string]: number } = {
     'rs:horror_from_the_deep': 20,
+    'rs:observatory_quest': 20,
     'rs:the_fremennik_trials': 40,
 };
 
@@ -259,9 +296,17 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CB-106): nobody has heard it
         'rs:death_plateau',
         'rs:demon_slayer',
+        // UNVERIFIED (MF-200): nobody has heard it
+        'rs:digsite_quest',
         'rs:dorics_quest',
         'rs:dragon_slayer',
         'rs:druidic_ritual',
+        // UNVERIFIED (CQ-122): nobody has heard it
+        'rs:dwarf_cannon',
+        // UNVERIFIED (CB-115): nobody has named it
+        'rs:eadgars_ruse',
+        // UNVERIFIED (MF-197): nobody has heard it
+        'rs:elemental_workshop_i',
         'rs:ernest_the_chicken',
         // UNVERIFIED (CQ-105): nobody has heard it
         'rs:family_crest',
@@ -282,6 +327,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:monks_friend',
         // UNVERIFIED (CQ-113): nobody has heard it
         'rs:nature_spirit',
+        // UNVERIFIED (MF-198): nobody has heard it
+        'rs:observatory_quest',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
@@ -364,6 +411,11 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
         expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget?.modelZoom).toBe(size);
+    });
+
+    it('has the telescope of the Observatory Quest look the way it does on its pictures', () => {
+        const { questCompleteWidget } = quests.find(({ id }) => id === 'rs:observatory_quest')!.onComplete;
+        expect([questCompleteWidget?.modelRotationX, questCompleteWidget?.modelRotationY]).toEqual([1840, 2036]);
     });
 
     it('have their picture where the screenshot has it', () => {

@@ -12,7 +12,7 @@ type Spot = [x: number, y: number, level?: number];
 /** Shut, to whoever has not begun the quest: the door, where they stand, and the line in the chat. */
 const SHUT: [name: string, door: number, at: Spot, from: Spot, line: string][] = [
     ["the Witch's House", 2861, [2900, 3473], [2899, 3473], 'The door is locked.'],
-    ["Nulodion's", 3, [3015, 3453], [3014, 3453], 'The door is locked.'],
+    ["Nulodion's", 3, [3015, 3453], [3016, 3453], 'The door is locked.'],
     ["the equipment room of Burthorpe's castle", 3743, [2894, 3566], [2894, 3565], 'The door is locked.'],
     ["Khazard's stronghold", 2184, [2502, 3250], [2502, 3249], 'The door is locked from the inside.'],
     ['the mansion in Ardougne', 2706, [2635, 3321], [2635, 3320], 'This door is securely locked.'],

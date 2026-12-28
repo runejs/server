@@ -1,3 +1,4 @@
+import type { CombatHitAction } from '@engine/action/pipe/combat-hit.action';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { combatStateOf, hitpointsOf } from '@plugins/combat/core/combat-state';
@@ -143,9 +144,12 @@ describe('two players in her chamber as the cocoons burst', () => {
 
     it('has the worker go for whoever is near it, though they have done nothing', async () => {
         expect(worker()).toBeDefined();
-        const before = passerBy().skills.hitpoints.level;
+        const told = jest.spyOn(passerBy().actionPipeline, 'call');
         await time.advance(40);
-        expect(passerBy().skills.hitpoints.level).toBeLessThan(before);
+        // Whether a blow hurts is the dice', and ten may miss: that it strikes is asked, every fourth tick
+        const blows = told.mock.calls.filter(([type, blow]) => type === 'combat_hit' && (blow as CombatHitAction).source === worker());
+        told.mockRestore();
+        expect(blows.length).toBeGreaterThanOrEqual(9);
     });
 
     it('leaves the worker at it while the Queen changes, who has a new number then', async () => {

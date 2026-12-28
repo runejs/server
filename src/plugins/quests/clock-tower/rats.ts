@@ -47,6 +47,20 @@ const makesFor = (rat: Npc, { x, y }: Position): void => {
     }
 };
 
+/** Makes for it for so many ticks, and again in each that another's back has held it up: a step somebody stands on is tried anew, as in the game. */
+const runsTo = async (rat: Npc, to: Position, ticks: number): Promise<boolean> => {
+    makesFor(rat, to);
+    for (let tick = 0; tick < ticks; tick++) {
+        if (!(await livesOn(rat, 1))) {
+            return false;
+        }
+        if (tick < ticks - 1 && !rat.walkingQueue.moving()) {
+            makesFor(rat, to);
+        }
+    }
+    return true;
+};
+
 /**
  * It leaves its fight for the trough, makes for the gate at the back, falls there and is gone, to come back as any other does.
  *
@@ -60,12 +74,10 @@ const diesOfIt = async (rat: Npc): Promise<void> => {
     combatStateOf(rat).target = null;
     rat.interaction.cancel();
     rat.walkingQueue.clear();
-    makesFor(rat, SUPPER_AT);
-    if (!(await livesOn(rat, EATS_FOR))) {
+    if (!(await runsTo(rat, SUPPER_AT, EATS_FOR))) {
         return;
     }
-    makesFor(rat, BEFORE_BACK_GATE);
-    if (!(await livesOn(rat, randomBetween(RUNS_AT_LEAST, RUNS_AT_MOST)))) {
+    if (!(await runsTo(rat, BEFORE_BACK_GATE, randomBetween(RUNS_AT_LEAST, RUNS_AT_MOST)))) {
         return;
     }
     // Nobody strikes it any more

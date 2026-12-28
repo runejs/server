@@ -140,8 +140,7 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
                 ...aboutArmour(goTo),
             ],
         ],
-        // UNVERIFIED (MF-144): this answer and the next, and that they lead back to the choice: Lost City 377's, 2009scape much the
-        // same. The films have both questions in the menu and ask neither. A film of either would settle it.
+        // This answer is Lost City 377's and RuneScape's word for word, the next on a film of 2013
         why: goTo => [
             player => [Mood.confused, `Why are you arguing about the colour of your armour?`],
             bentnoze => [
@@ -186,8 +185,8 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
                 ],
             ],
         ],
-        // UNVERIFIED (MF-144): what they say to red and to green, and that it leads back to the choice: the OSRS transcript's alone.
-        // The film of 2013 has both in the menu and takes neither; Lost City and 2009scape have none. A film of either would settle it.
+        // What they say to red and to green is in both later games' transcripts, so of August 2007 at the latest; a film of 2013 has both in the menu. Lost
+        // City and 2009scape have none.
         red: goTo => [
             player => [Mood.neutral, `You should wear red.`],
             bentnoze => [Mood.goblin, `See? Even stupid human think red best. Now we all wear red!`],
@@ -221,8 +220,7 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             wartface => [Mood.goblin, `There some spare armour around village somewhere. You can take that.`],
             bentnoze => [Mood.goblin, `It in crates somewhere. Can't remember which crates now.`],
         ],
-        // UNVERIFIED (CQ-53): the answer, which 2009scape has and ends the talk with, and OSRS's transcript nearly the same: the
-        // video chooses only the other. A film of this one chosen would settle it.
+        // The answer is in both later games' transcripts, word for word, so of August 2007 at the latest; the film chooses only the other
         whereDye: () => [
             player => [Mood.confused, `But where do I get dye?`],
             bentnoze => [Mood.goblin, `You go north of here into wilderness. There you find many ways to die!`],

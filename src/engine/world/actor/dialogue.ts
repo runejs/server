@@ -36,6 +36,8 @@ export enum Emote {
     ASLEEP = 'ASLEEP',
     /** The glow in a talking door, the only thing about it that moves: the Stronghold of Security's (OSRS, recorded). */
     TALKING_DOOR = 'TALKING_DOOR',
+    /** A bird's, bobbing (Lost City's `parrot`, by which the parrots of its Agility Arena and of Eadgar's Ruse speak). */
+    PARROT = 'PARROT',
     /** A head shown still: for a speaker whose head animation in 2006 no source gives. */
     NONE = 'NONE',
 }
@@ -100,6 +102,7 @@ enum EmoteAnimation {
     LAUGH_EVIL = 609,
     ASLEEP = 3321,
     TALKING_DOOR = 4281,
+    PARROT = 1126,
     NONE = -1,
     SAD_1LINE = 610,
     SAD_2LINE = 611,
@@ -122,6 +125,7 @@ const nonLineEmotes = [
     Emote.LAUGH_EVIL,
     Emote.ASLEEP,
     Emote.TALKING_DOOR,
+    Emote.PARROT,
     Emote.NONE,
 ];
 
@@ -227,6 +231,11 @@ const setPrompt = (player: Player, widgetId: number, child: number, held?: boole
 interface NpcParticipant {
     npc: Npc | number | string;
     key: string;
+    /**
+     * The model shown as the head in place of the NPC's own: somebody or something that speaks and is no NPC (a parrot in the pack, a dummy).
+     * With a `name`, and the NPC beside whom it is heard; that one neither turns nor stands still for it (RuneScript's ~chatnpc_model).
+     */
+    head?: number;
     // The name over the chathead; the NPC's cache name when absent.
     name?: string;
     /**
@@ -238,8 +247,8 @@ interface NpcParticipant {
 }
 
 /** What a line of this participant's does to the NPC itself; nothing where only a head speaks, or a cutscene has them all in hand. */
-const minding = (player: Player, { npc, minds = 'beside' }: NpcParticipant): (() => void) | undefined =>
-    npc instanceof Actor && isNpc(npc) && minds !== 'no'
+const minding = (player: Player, { npc, head, minds = 'beside' }: NpcParticipant): (() => void) | undefined =>
+    npc instanceof Actor && isNpc(npc) && head === undefined && minds !== 'no'
         ? () => {
               if (!player.lock.has('cutscene')) {
                   npc.minds(player, minds);
@@ -309,6 +318,7 @@ interface ActorDialogueAction extends DialogueAction {
 interface NpcDialogueAction extends ActorDialogueAction {
     npcId: number;
     name?: string;
+    head?: number;
     /** Has the speaker mind the player as the line is shown. No NPC here: a conversation's tree is copied whole. */
     turnsSpeaker?: () => void;
 }
@@ -525,6 +535,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             let dialogueDetails: [Emote, string];
             let npc = -1;
             let npcName: string | undefined;
+            let head: number | undefined;
             let turnsSpeaker: (() => void) | undefined;
 
             if (dialogueType !== 'player') {
@@ -536,6 +547,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
 
                 npc = speakingAs(player, participant.npc);
                 npcName = participant.name;
+                head = participant.head;
                 turnsSpeaker = minding(player, participant);
 
                 dialogueDetails = dialogueAction(npc);
@@ -563,6 +575,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                     const npcDialogueAction: NpcDialogueAction = {
                         npcId: npc,
                         name: npcName,
+                        head,
                         turnsSpeaker,
                         animation,
                         lines,
@@ -782,7 +795,12 @@ async function runDialogueAction(
 
             if (dialogueAction.type === 'NPC') {
                 widgetId = npcWidgetIds[lines.length - 1];
-                player.outgoingPackets.setWidgetNpcHead(widgetId, 0, npcId);
+                const { head } = dialogueAction as NpcDialogueAction;
+                if (head === undefined) {
+                    player.outgoingPackets.setWidgetNpcHead(widgetId, 0, npcId);
+                } else {
+                    player.outgoingPackets.updateWidgetModel1(widgetId, 0, head);
+                }
                 (dialogueAction as NpcDialogueAction).turnsSpeaker?.();
 
                 const name = npcName ?? npcDefinition(npcId)?.name;

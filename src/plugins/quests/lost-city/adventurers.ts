@@ -9,8 +9,8 @@ import { Stage, isComplete, setStage, stageOf } from './stages';
  * The four adventurers camped in Lumbridge Swamp: Lost City 377's warrior_zanaris.rs2, archer_zanaris.rs2, monk_zanaris.rs2 and
  * wizard_zanaris.rs2. The Warrior's way to the leprechaun is on both films, word for word.
  *
- * UNVERIFIED (CQ-82): what the other three say, the Warrior's other answers, and what all four say later on: Lost City's. A film of
- * those choices would settle it.
+ * What the other three say, the Warrior's other answers, and what all four say later on is Lost City's, and recorded or in a later game's transcript too;
+ * the faces there are Lost City's.
  */
 type Label = 'start' | 'campedOut' | 'who' | 'what' | 'here' | 'hidden' | 'noSuchThing' | 'adventures' | 'pleaseTell' | 'dontKnow';
 

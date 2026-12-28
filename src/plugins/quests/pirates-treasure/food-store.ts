@@ -185,7 +185,8 @@ export const openBackRoomDoor: objectInteractionActionHandler = async ({ player,
             return;
         }
         if (!player.isItemEquipped(WHITE_APRON)) {
-            await dialogue(participants, [wydin => [Mood.neutral, `Can you put your apron on before going in there, please?`]]);
+            // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has it without "white"; OSRS 465, t6320, has the word
+            await dialogue(participants, [wydin => [Mood.neutral, `Can you put your white apron on before going in there, please?`]]);
             return;
         }
     }

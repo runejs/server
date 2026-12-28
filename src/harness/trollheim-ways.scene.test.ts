@@ -17,6 +17,7 @@ import { HOME, type Tile, UP, type Way } from './util/trollheim-ways';
  * and the next checked to be walkable; and home from the top for a player whom the teleport brings there with no Agility at all.
  */
 const TROLL_STRONGHOLD = 'rs:troll_stronghold';
+const EADGARS_RUSE = 'rs:eadgars_ruse';
 const BURTHORPE: Tile = [2899, 3550];
 /** The middle of where Trollheim Teleport lands (magic-teleports.plugin.ts), two tiles round. */
 const TOP: Tile = [2890, 3679];
@@ -85,6 +86,8 @@ describe('the way over Trollheim', () => {
     it('leads home a player with no Agility whom Trollheim Teleport brings up', async () => {
         trainedTo(self(), 'agility', 1);
         trainedTo(self(), 'magic', 99);
+        // Without it nobody is taken there: teleport-spells
+        questAt(self(), EADGARS_RUSE, 'complete');
         for (const rune of ['rs:law_rune', 'rs:fire_rune']) {
             self().inventory.add({ itemId: config.findItem(rune)!.gameId, amount: 2 });
         }

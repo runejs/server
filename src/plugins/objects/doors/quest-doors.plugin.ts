@@ -27,7 +27,6 @@ interface QuestDoor {
     opens?: { from: 'door' | 'beyond'; leaf: number | DoubleDoorLeaves; sound?: CacheRef };
 }
 
-const LOCKED = 'rs:sound/locked';
 const GRATE = 'rs:sound/grate_open';
 /** A piece of wall that turns. */
 const WALL_TURNS = 'rs:sound/coffin_open';
@@ -55,8 +54,6 @@ const answers = async (player: Player, keys: string[], within: number, tree: Dia
 const MOURNERS_GATE_TICKS = 4;
 
 const QUEST_DOORS: QuestDoor[] = [
-    // Dwarf Cannon: Nulodion's
-    { objects: [3], refuses: 'The door is locked.' },
     // Biohazard: Guidor's bedroom in Varrock, and the mourners' upstairs in West Ardougne
     {
         objects: [2032],
@@ -76,15 +73,6 @@ const QUEST_DOORS: QuestDoor[] = [
     { objects: [2054], refuses: 'The door is locked.' },
     // ...and her cell under West Ardougne. She is not in it before the quest is built, and calls to nobody
     { objects: [2526], refuses: says([text => `The door is locked.`]), opens: { from: 'beyond', leaf: 2527 } },
-    // Elemental Workshop I
-    {
-        objects: [3390, 3391],
-        refuses: ({ player }) => {
-            player.playSound(LOCKED);
-            player.sendMessage('You see a small hole in the wall but no way to open it.');
-        },
-        opens: { from: 'beyond', leaf: { left: 3391, right: 3390, leftOpen: 3393, rightOpen: 3392 }, sound: WALL_TURNS },
-    },
     // Heroes' Quest: the guild, the Black Arm's house in Brimhaven, Scarface Pete's mansion and the kitchen beside it
     {
         objects: [2624, 2625],

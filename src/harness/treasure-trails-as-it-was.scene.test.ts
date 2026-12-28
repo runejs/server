@@ -210,16 +210,18 @@ describe('treasure trails, as they were', () => {
         expect(trailItems()).toEqual([]);
     }, 240_000);
 
+    /** One of the choices of his talk, for who carries such a scroll. */
+    const OF_TRAILS = 'Talk about Treasure Trails.';
     it("send for the navigator's three things on foot, from the Observatory to Port Khazard and the Clock Tower", async () => {
         await setOut(COORDINATES, 0);
         await goTo(2438, 3184);
-        await walker.talk('Observatory professor');
+        await walker.talk('Observatory professor', [OF_TRAILS]);
         await walker.go(2668, 3161, 1);
         expect(await walker.talk('Murphy')).toContain('Murphy has given you his old sextant.');
         await walker.go(2569, 3249, 1);
         expect(await walker.talk('Brother Kojo')).toContain('Brother Kojo has given you a watch.');
         await walker.go(2438, 3186, 2);
-        expect(await walker.talk('Observatory professor')).toContain('The professor has given you a navigation chart.');
+        expect(await walker.talk('Observatory professor', [OF_TRAILS])).toContain('The professor has given you a navigation chart.');
         expect(TOOLS.map(key => walker.count(key))).toEqual([1, 1, 1]);
     }, 600_000);
 

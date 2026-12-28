@@ -1,8 +1,17 @@
 import type { PlayerInitAction } from '@engine/action/pipe/player-init.action';
 import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
+import { VESSELS } from '@plugins/items/buckets/fill-container.plugin';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
-import { fishFoodOnFountain, poisonFishFood, poisonedFoodOnFountain, searchCompost, searchFountain, spadeOnCompost } from './grounds';
+import {
+    fishFoodOnFountain,
+    poisonFishFood,
+    poisonedFoodOnFountain,
+    searchCompost,
+    searchFountain,
+    spadeOnCompost,
+    vesselOnFountain,
+} from './grounds';
 import { ERNEST_JOURNAL } from './journal';
 import { ernestRewards, finishIfRestored } from './machine';
 import {
@@ -85,6 +94,7 @@ export default {
             handler: poisonedFoodOnFountain,
         },
         { type: 'item_on_object', objectIds: ['rs:object/153'], itemIds: FISH_FOOD, walkTo: true, handler: fishFoodOnFountain },
+        { type: 'item_on_object', objectIds: ['rs:object/153'], itemIds: VESSELS, walkTo: true, handler: vesselOnFountain },
         { type: 'item_on_item', items: [{ item1: POISON, item2: FISH_FOOD }], handler: poisonFishFood },
         {
             type: 'object_interaction',

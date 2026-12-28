@@ -6,6 +6,7 @@ import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
@@ -22,11 +23,17 @@ const GATE_OPEN = 1541;
 // UNVERIFIED (MT-76): it sounds as any door does, door_open 62: this very gate is in no recording. 62 is Lost City's, whose same routine and leaf
 // are recorded with it at the Wilderness course's south door. A recording or a film with sound would prove it
 
-/** How far off he hears who is at his gate. */
+/** How far off he hears who is at his gate: from two tiles beyond them, which is in his room (Lost City 377, quest_waterfall.rs2). */
 const HEARS_WITHIN = 5;
-const golrieBy = ({ position }: Player): Npc | undefined =>
-    activeWorld.npcList.find(npc => npc?.exists && npc.key === GOLRIE && npc.position.withinInteractionDistance(position, HEARS_WITHIN)) ??
-    undefined;
+const BEYOND_GATE = 2;
+const golrieBy = ({ position: { x, y, level } }: Player): Npc | undefined => {
+    const inHisRoom = new Position(x, y + BEYOND_GATE, level);
+    return (
+        activeWorld.npcList.find(
+            npc => npc?.exists && npc.key === GOLRIE && npc.position.withinInteractionDistance(inHisRoom, HEARS_WITHIN),
+        ) ?? undefined
+    );
+};
 
 export const searchKeyCrate: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You search the crate');

@@ -118,6 +118,11 @@ const doubleDoors = [
         closed: [10262, 10264],
         open: [10263, 10265],
     },
+    {
+        // The Black Guard's outpost south of the Coal Trucks (door.plugin.ts)
+        closed: [15605, 15604],
+        open: [15606, 15607],
+    },
 ];
 
 const closingDelta = {
@@ -305,6 +310,10 @@ export default {
                 'rs:object/13119',
                 'rs:object/13120',
                 'rs:object/13121',
+                'rs:object/15604',
+                'rs:object/15605',
+                'rs:object/15606',
+                'rs:object/15607',
             ],
             options: ['open', 'close'],
             walkTo: true,

@@ -6,7 +6,7 @@ import { Stage } from './stages';
  * Lost City 377's priestperil_journal.rs2, each line broken where Jagex broke it: nine pages of it are on screenshots of 28 February
  * to 5 March 2013 (github.com/Indio3/quest-journals), the last of them "but I still have to do something about that vampire".
  *
- * UNVERIFIED (CQ-80): the pages from the blessed water on, which are Lost City's alone. A picture of one would settle it.
+ * The pages from the blessed water on are on RuneScape's journal pages too, but for one line.
  */
 const askedByRoald = [
     done('I spoke to King Roald who asked me to investigate why his'),

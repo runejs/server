@@ -21,7 +21,7 @@ import { fightOf } from '../../bosses/boss-fight';
 import { loadBosses, reloadBosses } from '../../bosses/boss-registry';
 import { standDown } from '../../combat/core/turn-on';
 import { type BossSummary, type NearbyObject, contextFor, frontierRole } from './context';
-import { endFight, onBossWon } from './fights';
+import { endFight, goHome, onBossWon } from './fights';
 import { renderJournal } from './journal';
 import { observationOf } from './listen';
 import { type Observation, ObservationLog, areaAt, chunkTarget } from './observe';
@@ -235,7 +235,12 @@ const defeat: npcDefeatActionHandler = async ({ npc, killer, spare }) => {
     } else {
         standDown(npc, killer);
     }
-    await answer(killer, castKey, role => ({ defeat: role }), speaker);
+    try {
+        await answer(killer, castKey, role => ({ defeat: role }), speaker);
+    } finally {
+        // In the shared world it may have been led away; an arena's copy is gone by now
+        goHome(npc);
+    }
 };
 
 // A boss fight a cast member sent the player into, won: that cast member's defeat beat plays.

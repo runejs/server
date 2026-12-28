@@ -8,6 +8,8 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 /**
  * The ways about Gu'Tanoth, the ogres' city, that ask for no quest, as Lost City 377 has them (quest_itwatchtower.rs2): the jump across the chasm behind the low wall,
  * and the broken bridge. The gates, the wall and who keeps them are Watch Tower's.
+ *
+ * UNVERIFIED (RT-1): how the guard asks for the toll: both games' transcripts, so of August 2007 or before; 377 has "you can pay me first".
  */
 /** The jump across the chasm: 25 Agility and the guard's 20 coins going north, and nothing coming back. */
 const JUMP = { out: 2830, back: 2831, level: 25, xp: 5, guardWithin: 8 };
@@ -27,7 +29,7 @@ const jumpOut = async ({ player }: ObjectInteractionAction): Promise<void> => {
         await dialogue(
             [player, { npc: guard, key: 'guard' }],
             [
-                guard => [Mood.neutral, `Oi! Little thing, if you want to cross here,\nyou can pay me first - ${TOLL} gold pieces!`],
+                guard => [Mood.neutral, `Oi! Little thing. If you want to cross here, you must pay me ${TOLL} gold pieces first!`],
                 player => [Mood.quiz, `${TOLL} gold pieces to jump off a bridge!!?`],
                 guard => [Mood.happy, "That's what I said, like it or lump it."],
                 options => [

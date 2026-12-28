@@ -26,6 +26,8 @@ const OTHER_VIALS = [
     ),
     'rs:cat_antipoison',
     'rs:coconut_milk',
+    // UNVERIFIED (MF-200): that it runs out as any other, and does not blow up: no source has it emptied. A film would settle it
+    'rs:unidentified_liquid',
     'rs:unfinished_potion',
     ...[93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 2483, 3002, 3004, 4840, 5936, 5939, 5942, 5951, 7652, 7654, 7656, 7658].map(
         id => `rs:unfinished_potion:${id}`,

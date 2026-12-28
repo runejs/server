@@ -69,7 +69,11 @@ describe('the rest of the people whose quests are still to come', () => {
 
     const ENDS_WITH: [string, string[], string][] = [
         ['rs:observatory_professor', ['I am lost!!!'], 'The professor carries on with his studies.'],
-        ['rs:observatory_professor', [`I'd like to have a look through that telescope.`], 'you would be willing to help?'],
+        [
+            'rs:observatory_professor',
+            [`I'd like to have a look through that telescope.`, `Oh, sorry, I don't have time for that.`],
+            'carries on with his duties.',
+        ],
         ['rs:observatory_professor', [`What's the ladder over there for?`], 'that leads from here to the observatory.'],
         ['rs:observatory_professor', ['It is of no concern of yours...'], `there's no need to be insulting!`],
         ['rs:observatory_assistant', ['Yes, what do you two do here?'], 'before the telescope was damaged by those monsters outside...'],

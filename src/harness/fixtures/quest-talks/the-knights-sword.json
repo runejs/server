@@ -107,8 +107,18 @@
             "npc": "rs:thurgo",
             "talks": [
                 {
-                    "stages": [0, 1],
+                    "stages": [0],
                     "says": [["box: Thurgo doesn't appear to be interested in talking."]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Are you an Imcando dwarf? I need a special sword.",
+                            "npc: I don't talk about that sort of thing anymore. I'm getting old.",
+                            "player: I'll come back another time."
+                        ]
+                    ]
                 },
                 {
                     "stages": [2],

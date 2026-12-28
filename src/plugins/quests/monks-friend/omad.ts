@@ -5,7 +5,10 @@ import { Mood } from '@plugins/quests/mesanim';
 import { party } from './party';
 import { BLANKET, IN_BOX, LAW_RUNE, QUEST_ID, Stage, goesFrom, isDone, stageOf } from './stages';
 
-/** Brother Omad, who cannot sleep, and then wants his wine: brother_omad.rs2. UNVERIFIED (CQ-115). */
+/**
+ * Brother Omad, who cannot sleep, and then wants his wine: brother_omad.rs2, and but for one line in a later game's transcript too. The faces are Lost
+ * City's.
+ */
 const cannotSleep = (player: Player): DialogueTree => [
     player => [Mood.quiz, `Hello there, What's wrong?`],
     omad => [Mood.sad, `*yawn*...oh, hello...*yawn* I'm sorry! I'm just so tired! I haven't slept in a week!`],

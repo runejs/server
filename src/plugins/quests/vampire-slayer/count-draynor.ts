@@ -57,8 +57,8 @@ export const stakeOutcome = (hasStake: boolean, hasHammer: boolean): StakeOutcom
     return hasHammer ? 'staked' : 'cannotPush';
 };
 
-// UNVERIFIED (CB-57): that he is whole again at once without a stake or a hammer, and both his lines, are Lost City 377's
-// (count_draynor.rs2). On no film of the Count found so far. One of a player who comes without either would settle it.
+// He is whole again at once without a stake or a hammer: Lost City 377 (count_draynor.rs2); both lines are recorded (1710 t6588) and in RuneScape's words of
+// him.
 export const STAKE_MESSAGES: { [outcome in StakeOutcome]: string[] } = {
     regenerates: ['The vampire seems to regenerate!'],
     cannotPush: ["You're unable to push the stake far enough in!", 'The vampire seems to regenerate!'],

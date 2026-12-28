@@ -5,15 +5,16 @@ import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text
 import { Stage } from './stages';
 
 /**
- * Lost City 289's hauntedmine_journal.rs2, line for line, its slips included ("Saradominst", "a thin tunnel high mountains").
+ * Lost City 289's hauntedmine_journal.rs2, line for line, but for two slips of its typing ("Saradominst", "a thin tunnel high mountains"), for which
+ * stand RuneScape's words (JN-1).
  *
  * UNVERIFIED (CQ-104): all of it. Lost City has the pages from Old School, but for the one before the start, which is from a film, and says
  * itself that breaks are guessed. A picture of each would settle it.
  */
 const met = done(
-    'I met a fanatic Saradominst just outside the Morytanian\nmines. He told me that the mines had been sealed, but\ncontained within them crystals of a great power over evil.',
+    'I met a fanatic Saradominist just outside the Morytanian\nmines. He told me that the mines had been sealed, but\ncontained within them crystals of a great power over evil.',
 );
-const gotIn = done('I managed to get into the mines via a thin tunnel high\nmountains.');
+const gotIn = done('I managed to get into the mines via a thin tunnel high\nup in the mountains.');
 const mustGoDown = done('Now I must reach the lower levels where apparently the\ncrystals can be found.');
 const startedLift = done('I managed to start the lift which allowed me to get to the lower\nlevels.');
 const searchesOn = done('Now I can continue my search for the crystals.');

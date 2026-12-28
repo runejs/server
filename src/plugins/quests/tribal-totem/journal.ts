@@ -6,7 +6,7 @@ import { Stage, THIEVING_NEEDED, hasFound, hasTotem } from './stages';
 /**
  * Lost City 377's totem_journal.rs2, which has it from films of Old School and one picture.
  *
- * UNVERIFIED (CQ-116): every page: none of 2006 is known. A picture of each would settle it.
+ * RuneScape's journal has twelve of its fifteen texts.
  */
 const agreed = done('I agreed to help Kangai Mau on Brimhaven recover the\ntribal totem stolen from his village by Lord Handelmort.');
 const swapped = done(

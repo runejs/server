@@ -2,19 +2,34 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
+import {
+    ASKS_FOR_CLOTHES,
+    TELLS_AGAIN,
+    THANKS_FOR_GOUTWEED,
+    WHAT_WAS_IT,
+    exchangeOption,
+    exchanges,
+    hasBroughtGoutweed,
+    hasGoutweedForHim,
+    isAfterGoutweed,
+    takesGoutweed,
+    wantsClothes,
+    workFor,
+} from '@plugins/quests/eadgars-ruse/sanfew';
 import { Mood } from '@plugins/quests/mesanim';
 import { ENCHANTED_MEATS, QUEST_ID, Stage, hasAllEnchantedMeats, stageOf } from './stages';
 
 /**
  * Sanfew, upstairs in his house in Taverley: Lost City 377's sanfew.rs2, whose words are those of the films wherever they show him
- * (kaqemeex.ts names them): the meats asked for, not brought yet, and handed over.
+ * (kaqemeex.ts names them): the meats asked for, not brought yet, and handed over. What he says of goutweed is Eadgar's Ruse's.
  */
-// UNVERIFIED (CQ-57): what he says before the quest and after it, and to a player who does not need him, and his faces: Lost City 377's
-// and the OSRS transcript's. A film would settle it.
+// What he says before the quest and after it, and to a player who does not need him, is Lost City 377's, recorded or in the later games' transcripts too;
+// his faces there are Lost City's.
 
-type Label = 'greeting' | 'information' | 'questions' | 'ingredients' | 'teachHerblore' | 'dontNeed' | 'moreWork';
+type Label = 'greeting' | 'information' | 'questions' | 'ingredients' | 'teachHerblore' | 'dontNeed' | 'moreWork' | 'exchange';
 
 const DONT_NEED = "Actually, I don't need to speak to you.";
+const MORE_WORK = `Have you any more work for me, to help reclaim the circle?`;
 
 /**
  * Takes the four enchanted meats for the potion, one of each, and moves the quest on: only all four together, and
@@ -32,7 +47,20 @@ export const handOverMeats = (player: Player): boolean => {
 };
 
 /** What the player may say to Sanfew's greeting, by the stage. */
-const greetingOptions = (stage: number | 'complete', goTo: GoTo<Label>): DialogueTree => {
+const greetingOptions = (player: Player, goTo: GoTo<Label>): DialogueTree => {
+    const stage = stageOf(player);
+    if (hasGoutweedForHim(player)) {
+        return THANKS_FOR_GOUTWEED;
+    }
+    if (wantsClothes(player)) {
+        return ASKS_FOR_CLOTHES;
+    }
+    if (isAfterGoutweed(player)) {
+        return [options => [WHAT_WAS_IT, TELLS_AGAIN, DONT_NEED, [goTo('dontNeed')]]];
+    }
+    if (hasBroughtGoutweed(player)) {
+        return [options => [exchangeOption(player), [goTo('exchange')], MORE_WORK, [goTo('moreWork')], DONT_NEED, [goTo('dontNeed')]]];
+    }
     if (stage === Stage.started) {
         return [
             options => [`I've been sent to help purify the Varrock stone circle.`, [goTo('information')], DONT_NEED, [goTo('dontNeed')]],
@@ -48,7 +76,7 @@ const greetingOptions = (stage: number | 'complete', goTo: GoTo<Label>): Dialogu
             ],
         ];
     }
-    return [options => [`Have you any more work for me, to help reclaim the circle?`, [goTo('moreWork')], DONT_NEED, [goTo('dontNeed')]]];
+    return [options => [MORE_WORK, [goTo('moreWork')], DONT_NEED, [goTo('dontNeed')]]];
 };
 
 /** Past the meats: Lost City 377's `%druidquest > ^druid_spoken_sanfew`, its completion counted. */
@@ -57,7 +85,7 @@ const pastTheMeats = (stage: number | 'complete'): boolean => stage === 'complet
 const parts = (player: Player): Parts<Label> => ({
     greeting: (goTo: GoTo<Label>): DialogueTree => [
         sanfew => [Mood.quiz, `What can I do for you young 'un?`],
-        ...greetingOptions(stageOf(player), goTo),
+        ...greetingOptions(player, goTo),
     ],
     information: (goTo: GoTo<Label>): DialogueTree => [
         player => [Mood.neutral, `I've been sent to assist you with the ritual to purify the Varrockian stone circle.`],
@@ -142,13 +170,20 @@ const parts = (player: Player): Parts<Label> => ({
     ],
     moreWork: (): DialogueTree => [
         player => [Mood.quiz, `Have you any more work for me to help reclaim the stone circle?`],
-        sanfew => [
-            Mood.neutral,
-            `Well, not right now I don't think young 'un. In fact, I need to make some more preparations myself for the ritual. Rest assured, if I need any more help I will ask you again.`,
-        ],
+        ...(workFor(player, stageOf(player) === 'complete') ?? [
+            sanfew => [
+                Mood.neutral,
+                `Well, not right now I don't think young 'un. In fact, I need to make some more preparations myself for the ritual. Rest assured, if I need any more help I will ask you again.`,
+            ],
+        ]),
     ],
+    exchange: () => exchanges(player),
 });
 
 export const talkToSanfew: npcInteractionActionHandler = async ({ player, npc }) => {
+    const thanked = hasGoutweedForHim(player);
     await converse([player, { npc, key: 'sanfew' }], parts(player), stageOf(player) === Stage.spokenToSanfew ? 'ingredients' : 'greeting');
+    if (thanked) {
+        takesGoutweed(player);
+    }
 };

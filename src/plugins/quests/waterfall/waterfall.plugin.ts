@@ -60,7 +60,7 @@ const Thing = {
 
 /** The rock is spoken of, and roped, from as far as it can be clicked. */
 const FROM_AFAR = 20;
-/** Hudon hears over the water. */
+/** Hudon is called to over the water. */
 const OVER_THE_WATER = 10;
 
 const refs = (ids: number | readonly number[]) => [ids].flat().map(id => `rs:object/${id}` as const);

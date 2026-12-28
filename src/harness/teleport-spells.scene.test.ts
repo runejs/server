@@ -151,7 +151,6 @@ describe('teleport spells', () => {
 
     describe.each([
         ['Ardougne', ARDOUGNE, 'rs:plague_city', 'You must have completed Plague City to use this spell.', [2661, 3302]],
-        ['Trollheim', 492, 'rs:eadgars_ruse', "You must have completed Eadgar's Ruse to use this spell.", [2890, 3679]],
     ] as const)('%s Teleport, whose quest is not built', (_, button, quest, refusal, [x, y]) => {
         it('is open to the level and the runes while the server has no such quest', async () => {
             expect(findQuest(quest)).toBeNull();
@@ -208,6 +207,18 @@ describe('teleport spells', () => {
         give(RUNES);
         await cast(WATCHTOWER);
         expect(within(2, 2933, 4713)).toBe(true);
+    });
+
+    it("takes to Trollheim nobody but who has done Eadgar's Ruse, whatever their level", async () => {
+        questAt(self(), 'rs:eadgars_ruse', 100);
+        give(RUNES);
+        await cast(492);
+        expect(await chat()).toContain("You must have completed Eadgar's Ruse to use this spell.");
+        expect([stillHere(), held('rs:law_rune')]).toEqual([true, 2]);
+        questAt(self(), 'rs:eadgars_ruse', 'complete');
+        await cast(492);
+        expect(within(2, 2890, 3679)).toBe(true);
+        expect(held('rs:law_rune')).toBe(0);
     });
 
     it.each([['Ape Atoll', 569, 'rs:recipe_for_disaster_awowogei', 'You must have completed Recipe for Disaster to use this spell.']])(

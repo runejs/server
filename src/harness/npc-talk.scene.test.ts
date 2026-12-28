@@ -74,7 +74,7 @@ describe('talking to the common people', () => {
             'killing citizens at random',
             "I don't want to buy anything",
             'classified information',
-            'Have this flyer...',
+            'Have this flier...',
             'Yo, wassup!',
         ];
         expect(replies.some(reply => said.includes(reply))).toBe(true);

@@ -119,7 +119,7 @@ export const usesSerumOnLocal: itemOnNpcActionHandler = async ({ player, npc, it
     if (!CURED[npc.key] || !usesUp(player, isPermanent ? PERMANENT_SERUM : SERUM, item.itemId)) {
         return;
     }
-    player.playSound('rs:sound/oil_pour');
+    // Without a sound, as recorded (3088 t3515); Razmire and Ulsquire have one
     cures(npc, npc.key);
     await dialogue(
         [player, { npc, key: 'local' }],

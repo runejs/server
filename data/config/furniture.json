@@ -86,7 +86,7 @@
         { "owner": "The Tourist Trap", "objects": [2678] },
         { "owner": "The Hazeel Cult (built)", "objects": [2850, 2858] },
         { "owner": "Underground Pass", "objects": [3360] },
-        { "owner": "Elemental Workshop I", "objects": [3389, 3394, 3395, 3396, 3397, 3398, 3399, 3400, 3401] },
+        { "owner": "Elemental Workshop I (built)", "objects": [3389, 3394, 3395, 3396, 3397, 3398, 3399, 3400, 3401] },
         { "owner": "The Fremennik Trials", "objects": [4171, 4177, 4183, 4184, 4185, 4186] },
         { "owner": "Horror from the Deep (built)", "objects": [4617] },
         {
@@ -106,7 +106,7 @@
         { "owner": "Death to the Dorgeshuun", "objects": [15695, 15696, 15704, 15720, 15721] },
         { "owner": "Goblin Diplomacy (built)", "objects": [16559, 16560, 16561] },
         {
-            "owner": "Elemental Workshop II",
+            "owner": "Elemental Workshop II (the first three of them empty in the first quest, which is built)",
             "objects": [18506, 18507, 18508, 18612, 18613, 18614, 18615, 18616, 18617, 18618, 18619]
         },
         {
