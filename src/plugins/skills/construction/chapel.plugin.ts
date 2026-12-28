@@ -102,7 +102,9 @@ const Kindling = { tinderbox: 'rs:tinderbox', herb: 'rs:marrentill' };
 const holds = (player: Player, key: string): boolean => player.inventory.has(gameId(key));
 
 /**
- * UNVERIFIED (MF-135): the lines are 2009scape's, but that for a torch or a candle, which is ours: that those take a tinderbox alone is by their being
+ * "You burn some marrentill in the incense burner." is recorded (OSRS 86 t1571 and 55 times more).
+ *
+ * UNVERIFIED (MF-135): the other lines are 2009scape's, but that for a torch or a candle, which is ours: that those take a tinderbox alone is by their being
  * no burners. A film of 2006-07 of each lit would settle them.
  */
 const light: objectInteractionActionHandler = async ({ player, object }) => {

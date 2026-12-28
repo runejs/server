@@ -263,7 +263,7 @@ export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
     }
     if (player.skills.prayer.level < 1) {
         if (player.skills.prayer.levelForExp >= prayer.level) {
-            // UNVERIFIED (MR-9): Lost City 377's line, in no recording or film we have read
+            // On film: XOE4NWuQR5c, 26 July 2006, 4:49
             player.sendMessage('You need to recharge your prayer at an altar.');
         }
         player.playSound(REFUSED_SOUND);

@@ -81,8 +81,7 @@ const climbWall =
  * Down off a wall top (Jump): Falador's recorded jump (17052, #349): the jump (2586) and its sound a tick after, and
  * the next tick the player on the ground beyond the wall, landing (2588).
  */
-// UNVERIFIED (CW-4): Falador's other wall top (17051) and Yanille's (17048) are not recorded and take 17052's jump. A
-// recording of either would settle it.
+// Falador's other wall top (17051) and Yanille's (17048) are jumped off alike: OSRS 349 t861 to t865, 358 t4374 and t4549.
 const jumpDown = async ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         const dx = Math.sign(position.x - player.position.x);

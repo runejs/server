@@ -126,7 +126,10 @@ export const IS_SERGEANT: DialogueTree = [
 
 export const ANOTHER_TALISMAN = `Can I have another law talisman?`;
 export const mayHaveTalisman = (player: Player): boolean => isDone(player) && !ownsAny(player, LAW_TALISMAN);
-/** UNVERIFIED (CB-107): that he gives another to whoever has lost theirs, and for nothing, which is Lost City's own guess from Old School. */
+/**
+ * "You can get your law talisman back from Dunstan" (the RuneScape wiki, 1 August 2007), and for nothing: Old School's 1,000 coins came with a patch of
+ * 23 May 2013.
+ */
 export const givesTalisman = (player: Player): DialogueTree => [
     player => [Mood.neutral, ANOTHER_TALISMAN],
     dunstan => [Mood.neutral, `Well, I've got one here you can have if you'd like it?`],
