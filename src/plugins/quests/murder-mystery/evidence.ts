@@ -45,18 +45,20 @@ interface Silver extends Shiny {
     already: string;
     found: string;
 }
+/** Each thing clean; the floured one is the item after it. */
+const SILVER_IDS = { necklace: 1797, cup: 1799, bottle: 1801, book: 1803, needle: 1805, pot: 1807 } as const;
+
 const silver = (
     barrel: number,
     of: Suspect,
-    thing: string,
+    thing: keyof typeof SILVER_IDS,
     { called = thing, asFound = thing }: { called?: string; asFound?: string } = {},
 ): Silver => {
     const { name } = SUSPECTS[of];
-    const id = { necklace: 1797, cup: 1799, bottle: 1801, book: 1803, needle: 1805, pot: 1807 }[thing];
     return {
         barrel,
         clean: `rs:silver_${thing}`,
-        floured: `rs:silver_${thing}:${id}`,
+        floured: `rs:silver_${thing}:${SILVER_IDS[thing]}`,
         print: `rs:${of}_s_print`,
         already: `I already have ${name}'s ${called}.`,
         found: `There's something shiny hidden at the bottom.\nYou take ${name}'s ${asFound}.`,
@@ -177,8 +179,11 @@ export const looksAtWindow = async ({ player }: ObjectInteractionAction): Promis
 
 /** Threads that have been dropped: nobody picks one up. */
 export const leavesThread = async ({ player, worldItem }: SpawnedItemInteractionAction): Promise<void> => {
-    const [colour] = Object.entries(THREAD).find(([, key]) => gameId(key) === worldItem.itemId) ?? [];
-    await box(player, `Some ${colour} thread. Not enough to be worth taking.`);
+    for (const [colour, key] of Object.entries(THREAD)) {
+        if (gameId(key) === worldItem.itemId) {
+            await box(player, `Some ${colour} thread. Not enough to be worth taking.`);
+        }
+    }
 };
 
 export const looksAtGate = async ({ player }: ObjectInteractionAction): Promise<void> => {

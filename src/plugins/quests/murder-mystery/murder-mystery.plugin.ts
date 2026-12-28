@@ -40,8 +40,10 @@ const object = (...ids: number[]) => ids.map(id => `rs:object/${id}` as const);
 const clicked = { type: 'object_interaction', walkTo: true } as const;
 const onFloor = { type: 'spawned_item_interaction', options: 'pick-up', walkTo: true } as const;
 
-const [FLOUR_BARREL, SACKS, WINDOW] = [2662, 2663, 2666];
-const GATE = [2664, 2665];
+const FLOUR_BARREL = 'rs:object/2662';
+const SACKS = 'rs:object/2663';
+const GATE = ['rs:object/2664', 'rs:object/2665'];
+const WINDOW = 'rs:object/2666';
 
 /**
  * Talked to as in any classic quest (classicTalkHooks), but after what else the same person is asked for: Donovan for a clue (priority 2), the salesman by
@@ -100,13 +102,13 @@ export default {
         // What there is to see
         { ...clicked, objectIds: object(...Object.values(SILVER).map(({ barrel }) => barrel)), options: 'search', handler: searchesBarrel },
         { ...clicked, objectIds: object(...PLACE_IDS), options: 'investigate', handler: looksAtPlace },
-        { ...clicked, objectIds: object(...GATE), options: 'investigate', handler: looksAtGate },
-        { ...clicked, objectIds: object(WINDOW), options: 'investigate', scriptArriveDelay: true, handler: looksAtWindow },
-        { ...clicked, objectIds: object(SACKS), options: 'investigate', handler: looksInSacks },
-        { ...clicked, objectIds: object(FLOUR_BARREL), options: 'take from', handler: takesFlour },
+        { ...clicked, objectIds: GATE, options: 'investigate', handler: looksAtGate },
+        { ...clicked, objectIds: WINDOW, options: 'investigate', scriptArriveDelay: true, handler: looksAtWindow },
+        { ...clicked, objectIds: SACKS, options: 'investigate', handler: looksInSacks },
+        { ...clicked, objectIds: FLOUR_BARREL, options: 'take from', handler: takesFlour },
         {
             type: 'item_on_object',
-            objectIds: object(FLOUR_BARREL),
+            objectIds: FLOUR_BARREL,
             itemIds: ['rs:pot', ...EVIDENCE_POTS],
             walkTo: true,
             handler: potOnFlour,
