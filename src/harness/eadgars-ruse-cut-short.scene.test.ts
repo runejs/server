@@ -150,6 +150,7 @@ describe("Eadgar's Ruse, cut short", () => {
             await until(() => hero.player.position.y > 10000);
             await time.advance(2);
             expect(hero.player.position.level).toBe(2);
+            await walksTo(BY_EADGAR.x, BY_EADGAR.y);
             await speaksTo('Eadgar', ['No thanks, Eadgar.']);
             expect(stage()).toBe(Stage.metEadgar);
         },
