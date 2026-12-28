@@ -796,9 +796,9 @@ export const STANDS_STILL: ReadonlySet<number> = new Set([
 ]);
 
 /**
- * How far those go whom OSRS's recordings show roaming farther than the source's default: the fighters north of the Tree Gnome Village, each
- * followed by its number through five recordings (4005, 3279, 821, 822, 1698), cover 20 tiles and more, up to 38 (place-battlefield.md). Of 8, 12, 15, 18
- * and 22 tiles tried in our own world the last two fit, by how wide they roam and how many of them have a foe near.
+ * How far those go whom OSRS's recordings show roaming farther than the source's default: the fighters north of the Tree Gnome Village. They
+ * are numbered in the order they are put down, the same in three worlds, so each can be followed to his own spawn: 501 times seen in recordings
+ * 4005, 3279, 821, 822, 1698 and 1694, never more than 19 tiles from it (place-battlefield.md).
  */
 export const ROAMS: ReadonlyMap<number, number> = new Map([2245, 2246, 2247, 2248, 2249, 2250, 2251, 2252].map(id => [id, 20]));
 
