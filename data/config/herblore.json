@@ -634,7 +634,8 @@
             "item": "rs:ashes",
             "product": "rs:ground_ashes",
             "message": "You grind down the ashes."
-        }
+        },
+        { "item": "rs:dried_thistle", "product": "rs:ground_thistle", "message": "You grind the Troll Thistle." }
     ],
     "pours": {
         "___source": "What comes in doses and is not drunk: poured together and out like a potion (Lost City 289's decant_potion.enum; the 435 has Empty on every one).",

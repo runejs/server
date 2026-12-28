@@ -203,6 +203,7 @@ describe('Clock Tower', () => {
             const eaters = rats();
             expect(eaters.length).toBeGreaterThan(8);
             const fell = new Map<Npc, number>();
+            const fellAt = new Map<Npc, { x: number; y: number }>();
             /** The client draws one figure a tile: of two that fall on one, one would never be seen to. */
             const shared: string[] = [];
             const gone = new Map<Npc, number>();
@@ -213,6 +214,7 @@ describe('Clock Tower', () => {
                     // One the player has struck down falls the same way, with nothing left
                     if (animation === falls && hitpointsOf(rat) > 0) {
                         fell.set(rat, scene.world.currentTick);
+                        fellAt.set(rat, { x: rat.position.x, y: rat.position.y });
                         if (eaters.some(other => other !== rat && other.exists && other.position.equals(rat.position))) {
                             shared.push(`${rat.position.x},${rat.position.y}`);
                         }
@@ -241,6 +243,9 @@ describe('Clock Tower', () => {
             const far = [...comes.values()].filter(([first]) => first > 1);
             expect(far.length).toBeGreaterThan(4);
             expect(far.filter(away => Math.min(...away) < away[0]).length).toBeGreaterThan(far.length / 2);
+            // And from there all run on, however many are in one another's way (rune-js-cutscenes' CT-2: three of eleven had stood still)
+            const beside = [...fellAt.values()].filter(({ x, y }) => Math.max(Math.abs(x - SUPPER.x), Math.abs(y - SUPPER.y)) <= 1);
+            expect(beside.length).toBeLessThan(2);
             const fed = [
                 'The rats swarm towards the poisoned food...',
                 '...and devour it hungrily.',

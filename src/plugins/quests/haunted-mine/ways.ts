@@ -2,6 +2,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { lightsOn } from '@plugins/items/light-sources';
 import { Mood } from '@plugins/quests/mesanim';
 import { onObstacle, pDelay } from '@plugins/skills/agility/obstacles';
 import { directionOf, hasAgility } from '@plugins/skills/agility/shortcut-moves';
@@ -127,6 +128,19 @@ export const walkDown: objectInteractionActionHandler = async ({ player, object 
         reach(player, Stage.foundDarkness);
     }
     player.teleport(dark.copy());
+    if (lightsOn(player).length) {
+        // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 289 has the line below for everybody
+        await dialogue(
+            [player],
+            [
+                player => [
+                    Mood.neutral,
+                    `Hey - my light source isn't working! I'd better find a more suitable one before trying to go any further.`,
+                ],
+            ],
+        );
+        return;
+    }
     await dialogue(
         [player],
         [player => [Mood.neutral, `It's kind of dark down here. I should probably find some form of light before going further.`]],

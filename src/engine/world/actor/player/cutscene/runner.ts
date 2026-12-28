@@ -722,15 +722,14 @@ class CutsceneRun {
     }
 
     /**
-     * Hides the side tabs without forgetting them (straight to the client, past the player's own record), or puts back
-     * what each held, as the player's record has it. Hiding leaves those named in `but` alone.
+     * Hides the side tabs without forgetting them, or puts back what each held, as the player's record has it. Hiding leaves those named in `but` alone.
      */
     private showTabs(shown: boolean, but: string[] = []): void {
         for (const [name, index] of Object.entries(tabIndex)) {
             if (shown) {
                 this.player.setSidebarWidget(index, this.player.sidebarWidget(index));
             } else if (!but.includes(name)) {
-                this.player.outgoingPackets.sendTabWidget(index, null);
+                this.player.showInTabForNow(index, null);
             }
         }
         this.hidden.tabs = !shown;

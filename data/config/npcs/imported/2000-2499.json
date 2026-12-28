@@ -8412,7 +8412,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "max_range": 10,
             "sounds": {
                 "attack": 2567,
                 "defend": 29,
@@ -8472,7 +8471,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "max_range": 10,
             "sounds": {
                 "attack": 2562,
                 "defend": 1972,
@@ -8819,8 +8817,7 @@
                 "attack": 2693,
                 "defend": 455,
                 "death": 454
-            },
-            "max_range": 7
+            }
         },
         "drop_table": [
             {
@@ -8961,7 +8958,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "max_range": 14,
             "sounds": {
                 "attack": 832,
                 "defend": 834,
@@ -9006,7 +9002,9 @@
             "options": ["Kick", null, null, null, null],
             "turn_speed": 0,
             "minimap": false
-        }
+        },
+        "respawn_time": 1,
+        "move_restrict": "nomove"
     },
     "rs:thing_under_the_bed": {
         "cache": {
@@ -9019,7 +9017,46 @@
             },
             "options": [null, "Attack", null, null, null],
             "turn_speed": 0
-        }
+        },
+        "killable": true,
+        "move_restrict": "nomove",
+        "skills": {
+            "hitpoints": 25,
+            "attack": 1,
+            "strength": 1,
+            "defence": 5,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2167,
+            "defend": 2168,
+            "death": 2169
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "max_hit": 1,
+            "death_ticks": 11,
+            "sounds": {
+                "attack": 1371,
+                "defend": 1373,
+                "death": 1372
+            }
+        },
+        "drop_table": [{ "itemKey": "rs:bones", "frequency": "always", "amount": 1 }]
     },
     "rs:paladin:2256": {
         "cache": {

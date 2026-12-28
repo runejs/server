@@ -212,6 +212,10 @@ describe('Temple of Ikov, for Armadyl', () => {
                 heals();
                 const [x, y] = CHESTS[chest];
                 await walker.go(x, y, 2);
+                // The arrows are had before the box says so, and the first blow shuts it: nobody is to strike while it is read
+                for (const spider of scene.world.findNearbyNpcs(walker.me.position, 31).filter(({ key }) => key === 'rs:ice_spider')) {
+                    scene.world.deregisterNpc(spider);
+                }
                 await walker.use('Closed chest', 'Open', { near: { x, y } });
                 journal.splice(0);
                 const found = said(await walker.use('Open chest', 'Search', { near: { x, y } }));

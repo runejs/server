@@ -5,6 +5,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { hasMetHim, sendsStrangerOff } from '../wise-old-man/acquaintance';
 import { hasConfession, hasWatchedTape, heardConfession } from './robbery-state';
 import { throughTheTelescope } from './telescope';
 
@@ -106,6 +107,10 @@ const asksHim = async (player: Player): Promise<void> => {
 };
 
 const looks: objectInteractionActionHandler = async ({ player }) => {
+    if (!hasMetHim(player)) {
+        await sendsStrangerOff(player);
+        return;
+    }
     player.playAnimation(LOOKS);
     // He is spoken to as the light comes back
     await playCutscene(player, throughTheTelescope, { onPutBack: () => void asksHim(player) });

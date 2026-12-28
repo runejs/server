@@ -92,7 +92,9 @@ describe('people of the Ardougnes', () => {
 
     it('has a civilian after mice, and the clerk guard a door', async () => {
         expect(await talkTo(npcs.civilian)).toContain("you don't see many around.");
-        expect(await talkTo(npcs.clerk, ['Who is through that door?'])).toContain('He has asked not to be disturbed.');
+        expect(await talkTo(npcs.clerk, ['Who is through that door?', "Ok, I'll leave him alone."])).toContain(
+            'He has asked not to be disturbed.',
+        );
     });
 });
 
@@ -162,7 +164,9 @@ describe('men and women with words of their own', () => {
     it('has West Ardougne ask to be let out, or to be let alone', async () => {
         expect(await talkTo(npcs.outsider)).toContain('An outsider! Can you get me out of this hell hole?');
         expect(await talkTo(npcs.shutIn)).toContain('People from the outside shut us in like animals.');
-        expect(await talkTo(npcs.mourners)).toContain("They won't even let me send a letter out to my family.");
+        expect(await talkTo(npcs.mourners, ['You should stand up to them more.'])).toContain(
+            "They won't even let me send a letter out to my family.",
+        );
     });
 
     it('has them answer what they are asked of the plague', async () => {

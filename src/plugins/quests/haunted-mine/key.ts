@@ -66,7 +66,8 @@ export const takeKey: npcInteractionActionHandler = async action => {
     if (player.inventory.has(CRYSTAL_KEY)) {
         player.sendMessage('You already have a key like that.');
     } else if (isHauntedBy(player)) {
-        player.sendMessage('You should deal with that ghost before trying to take the key again.');
+        // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 289 has "You should"
+        player.sendMessage('I should deal with that ghost before trying to take the key again.');
     } else if (stageOf(player) >= Stage.beatDayth) {
         await isTaken(player, npc);
     } else {

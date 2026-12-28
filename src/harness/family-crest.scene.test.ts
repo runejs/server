@@ -122,7 +122,7 @@ describe('Family Crest', () => {
             walker.me.giveItem('rs:shrimps');
             const said = await walker.talk('Caleb', ['Uh... what happened to the rest of it?']);
             expect(said).toContain("You exchange the fish for Caleb's piece of the crest.");
-            expect(walker.count('rs:crest_part')).toBe(1);
+            expect([walker.count('rs:crest_part:780'), walker.count('rs:crest_part')]).toEqual([1, 0]);
             expect(['rs:swordfish', 'rs:bass', 'rs:tuna', 'rs:salmon', 'rs:shrimps'].map(fish => walker.count(fish))).toEqual([
                 0, 0, 0, 0, 0,
             ]);
@@ -242,7 +242,7 @@ describe('Family Crest', () => {
             await walker.go(3295, 3284, 2);
             const said = await walker.talk('Man');
             expect(said).toContain('You hand Avan the perfect gold ring and necklace.');
-            expect([walker.count('rs:crest_part:780'), walker.count('rs:perfect_ring'), walker.count('rs:perfect_necklace')]).toEqual([
+            expect([walker.count('rs:crest_part'), walker.count('rs:perfect_ring'), walker.count('rs:perfect_necklace')]).toEqual([
                 1, 0, 0,
             ]);
             expect(await stage()).toBe(8);

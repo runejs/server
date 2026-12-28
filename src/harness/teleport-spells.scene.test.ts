@@ -9,6 +9,8 @@ import { giveHouse } from '@plugins/skills/construction/owned-house';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { questAt } from './util/quest-at';
+import { told } from './util/told';
 import { trainedTo } from './util/trained-to';
 
 /**
@@ -147,46 +149,95 @@ describe('teleport spells', () => {
 
     const RUNES = { 'rs:law_rune': 2, 'rs:water_rune': 2, 'rs:fire_rune': 2, 'rs:earth_rune': 2, 'rs:banana': 1 };
 
-    describe.each([
-        ['Ardougne', ARDOUGNE, 'rs:plague_city', 'You must have completed Plague City to use this spell.', [2661, 3302]],
-        ['Watchtower', 389, 'rs:watch_tower', 'You must have completed Watch Tower to use this spell.', [2933, 4713]],
-        ['Trollheim', 492, 'rs:eadgars_ruse', "You must have completed Eadgar's Ruse to use this spell.", [2890, 3679]],
-    ] as const)('%s Teleport, whose quest is not built', (_, button, quest, refusal, [x, y]) => {
-        it('is open to the level and the runes while the server has no such quest', async () => {
-            expect(findQuest(quest)).toBeNull();
-            give(RUNES);
-            await cast(button);
-            expect(within(2, x, y)).toBe(true);
-            expect(held('rs:law_rune')).toBe(0);
-        });
-
-        it('still wants the level', async () => {
-            trainedTo(self(), 'magic', 50);
-            give(RUNES);
-            await cast(button);
-            trainedTo(self(), 'magic', 99);
-            expect(stillHere()).toBe(true);
-            expect(held('rs:law_rune')).toBe(2);
-        });
-
-        it('locks by itself once the quest is registered, until the player has done it', async () => {
-            const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
-            questMap[quest] = { id: quest } as Quest;
-            try {
+    describe.each([['Watchtower', 389, 'rs:watch_tower', 'You must have completed Watch Tower to use this spell.', [2933, 4713]]] as const)(
+        '%s Teleport, whose quest is not built',
+        (_, button, quest, refusal, [x, y]) => {
+            it('is open to the level and the runes while the server has no such quest', async () => {
+                expect(findQuest(quest)).toBeNull();
                 give(RUNES);
                 await cast(button);
-                expect(said.mock.calls.map(([line]) => line)).toContain(refusal);
+                expect(within(2, x, y)).toBe(true);
+                expect(held('rs:law_rune')).toBe(0);
+            });
+
+            it('still wants the level', async () => {
+                trainedTo(self(), 'magic', 50);
+                give(RUNES);
+                await cast(button);
+                trainedTo(self(), 'magic', 99);
                 expect(stillHere()).toBe(true);
                 expect(held('rs:law_rune')).toBe(2);
-                self().quests.push({ questId: quest, progress: 'complete', complete: true } as unknown as PlayerQuest);
-                await cast(button);
-                expect(within(2, x, y)).toBe(true);
-            } finally {
-                said.mockRestore();
-                self().quests = self().quests.filter(({ questId }) => questId !== quest);
-                delete questMap[quest];
-            }
-        });
+            });
+
+            it('locks by itself once the quest is registered, until the player has done it', async () => {
+                const said = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+                questMap[quest] = { id: quest } as Quest;
+                try {
+                    give(RUNES);
+                    await cast(button);
+                    expect(said.mock.calls.map(([line]) => line)).toContain(refusal);
+                    expect(stillHere()).toBe(true);
+                    expect(held('rs:law_rune')).toBe(2);
+                    self().quests.push({ questId: quest, progress: 'complete', complete: true } as unknown as PlayerQuest);
+                    await cast(button);
+                    expect(within(2, x, y)).toBe(true);
+                } finally {
+                    said.mockRestore();
+                    self().quests = self().quests.filter(({ questId }) => questId !== quest);
+                    delete questMap[quest];
+                }
+            });
+        },
+    );
+
+    it("takes to Trollheim nobody but who has done Eadgar's Ruse, whatever their level", async () => {
+        questAt(self(), 'rs:eadgars_ruse', 100);
+        give(RUNES);
+        await cast(492);
+        expect(await chat()).toContain("You must have completed Eadgar's Ruse to use this spell.");
+        expect([stillHere(), held('rs:law_rune')]).toEqual([true, 2]);
+        questAt(self(), 'rs:eadgars_ruse', 'complete');
+        await cast(492);
+        expect(within(2, 2890, 3679)).toBe(true);
+        expect(held('rs:law_rune')).toBe(0);
+    });
+
+    it("locks Ardougne's until Plague City is done and Edmond's scroll is read; the tablet wants the quest alone", async () => {
+        const lines = told(self());
+        const tablet = async (): Promise<void> => {
+            self().inventory.clear();
+            self().giveItem({ itemId: gameId('rs:ardougne_teleport'), amount: 1 });
+            await player.openTab(3);
+            await time.advance(1);
+            await player.click('item:0', 'Break');
+            await time.advance(7);
+        };
+        questAt(self(), 'rs:plague_city', 28);
+        give(RUNES);
+        await cast(ARDOUGNE);
+        expect(lines).toContain('You must have completed Plague City to use this spell.');
+        await tablet();
+        expect(lines).toContain('You need to complete Plague City to use this tablet.');
+        expect(stillHere()).toBe(true);
+
+        questAt(self(), 'rs:plague_city', 'complete');
+        give(RUNES);
+        await cast(ARDOUGNE);
+        expect(lines).toContain("You havn't learnt how to cast this spell yet.");
+        expect(stillHere()).toBe(true);
+        expect(held('rs:law_rune')).toBe(2);
+        await tablet();
+        expect(within(2, 2661, 3302)).toBe(true);
+
+        self().teleport(new Position(START.x, START.y, 0));
+        await time.advance(2);
+        questAt(self(), 'rs:plague_city', 'complete', { readScroll: true });
+        // What a fight and a teleport break of Biohazard's
+        give({ ...RUNES, 'rs:plague_sample': 1, 'rs:ethenea': 1, 'rs:touch_paper': 1 });
+        await cast(ARDOUGNE);
+        expect(within(2, 2661, 3302)).toBe(true);
+        expect(lines).toContain('The plague sample is too delicate...it disintegrates in the crossing.');
+        expect([held('rs:plague_sample'), held('rs:ethenea'), held('rs:touch_paper')]).toEqual([0, 0, 1]);
     });
 
     it.each([['Ape Atoll', 569, 'rs:recipe_for_disaster_awowogei', 'You must have completed Recipe for Disaster to use this spell.']])(

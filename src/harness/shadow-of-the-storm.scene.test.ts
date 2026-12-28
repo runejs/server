@@ -58,12 +58,14 @@ describe('Shadow of the Storm', () => {
         await walker.go(2721, 4887, 1);
         await walker.climb('Climb-up');
     };
+    /** From the portal those at the far end, who stroll about, are out of the client's sight. */
+    const goesUpTheRoom = () => walker.go(2720, 4893, 1);
     const goesIn = async () => {
         await walker.go(2721, 4909, 1);
         await walker.use(/door|portal/i, 'Enter', { near: { x: 2720, y: 4912 } });
         // Up to where they are all in sight, unless he has turned one away
         if (walker.at.level === 2) {
-            await walker.go(2720, 4893, 1);
+            await goesUpTheRoom();
         }
     };
     const goesOut = async () => {
@@ -222,6 +224,7 @@ describe('Shadow of the Storm', () => {
     it(
         'has Jennifer give the mould, once, and Matthew tell of Josef',
         async () => {
+            await goesUpTheRoom();
             expect(said(await walker.talk('Jennifer', ['Do you have the demonic sigil mould?']))).toContain("So that's all you want.");
             expect(walker.count(MOULD)).toBe(1);
             expect(said(await walker.talk('Jennifer', ['Do you have the demonic sigil mould?']))).toContain('I already gave that to you!');
@@ -282,9 +285,19 @@ describe('Shadow of the Storm', () => {
             await notes(70);
             await notes(80);
             await walker.outcome([], 2);
-            await walker.go(FIRST_PLACE.x, FIRST_PLACE.y);
-            await walker.step(16);
             const room = scene.world.findNpcsByInstance(walker.me.instance.instanceId);
+            const denath = room.find(({ name }) => name === 'Denath')!;
+            const cries: string[] = [];
+            const says = denath.say.bind(denath);
+            denath.say = words => {
+                cries.push(words);
+                return says(words);
+            };
+            await waitsUntil(() => cries.length === 1);
+            expect(cries).toEqual(['Harness, please take your place in the circle!']);
+            await walker.go(FIRST_PLACE.x, FIRST_PLACE.y);
+            await waitsUntil(() => cries.length === 2);
+            expect(cries[1]).toBe('Harness will lead us in the incantation.');
             const where = Object.fromEntries(room.map(npc => [npc.name, [npc.position.x, npc.position.y]]));
             expect(where).toEqual({
                 Denath: [2720, 4903],

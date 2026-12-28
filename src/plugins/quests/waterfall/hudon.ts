@@ -2,10 +2,11 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
 import { Stage, isDone, reach, stageOf } from './stages';
 
-/** Hudon on the far bank, who shares his treasure with nobody: hudon.rs2. He is spoken to across the water, too. */
+/** Hudon on his island, who shares his treasure with nobody: hudon.rs2. Over the water he hears nothing. */
 const doneTalking = (player: Player) => execute(() => reach(player, Stage.spokenToHudon));
 
 const started = (player: Player): DialogueTree => [
@@ -88,7 +89,21 @@ const talkOf = (player: Player): DialogueTree => {
     return BY_STAGE[stage] ?? (isDone(player) ? lostHisTreasure : inTheFalls);
 };
 
+/** The island he is on, corner to corner (Lost City 289's zone). */
+const ISLAND = [new Position(2510, 3476), new Position(2514, 3481)] as const;
+
 export const talkToHudon: npcInteractionActionHandler = async ({ player, npc }) => {
+    if (!player.position.within(...ISLAND)) {
+        // UNVERIFIED (CQ-121): Lost City 289's and both games'; Lost City 377 lets them talk over the water. The lines break as in 289.
+        await dialogue(
+            [player],
+            [
+                text =>
+                    `Hudon can't hear you because of the noise of the waterfall.\nPerhaps the acoustics would be better from that island?`,
+            ],
+        );
+        return;
+    }
     await dialogue([player, { npc, key: 'hudon' }], talkOf(player));
 };
 

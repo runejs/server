@@ -88,7 +88,8 @@ function questions(): DialogueTree {
             goingOn(questions),
             `What are all these shadowy creatures?`,
             creatures(questions),
-            `Is there anything else worth talking to around here?`,
+            // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 289 has "anything else"
+            `Is there anyone else worth talking to around here?`,
             worthTalkingTo,
         ],
     ];
@@ -172,7 +173,8 @@ function ofRemains(): DialogueTree {
                     Mood.neutral,
                     `The shade remains are made of a strange substance which I've not come across before. I believe we should put these tormented spirits to rest.`,
                 ],
-                player => [Mood.neutral, `How do we do that? You can't even bury the remains!`],
+                // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 289 has "How do we"
+                player => [Mood.neutral, `How can we do that? You can't even bury the remains!`],
                 ulsquire => [
                     Mood.neutral,
                     `Quite right...I was thinking that a holy cremation would do the trick, but the funeral pyres need specially prepared 'pyre logs' - normal logs that have been treated with 'sacred oil' to give it a nice holy touch.`,

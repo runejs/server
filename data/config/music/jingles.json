@@ -63,7 +63,8 @@
         "188": "tbwt_cooking",
         "189": "tbwt_fishing",
         "190": "tbwt_hunting",
-        "193": "treasure_hunt_win"
+        "193": "treasure_hunt_win",
+        "201": "thing_under_the_bed"
     },
     "levelUp": {
         "attack": {
@@ -81,14 +82,20 @@
         "strength": {
             "jingle": "rs:advance_strength",
             "unlockJingle": "rs:advance_strength2",
-            "unlockLevels": [],
-            "note": "2004scape lists no unlock levels."
+            "unlockLevels": [
+                50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+                81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99
+            ],
+            "note": "No level of it opens anything. OSRS plays the first up to 49 and the second from 50 on: 10 and 88 times, without exception (house/levels.py over 681 recordings). UNVERIFIED (MT-91): that it was so in 2006; both are in the cache of 2004. A film with its sound of one gained at 50 or above would settle it."
         },
         "hitpoints": {
             "jingle": "rs:advance_hitpoints",
             "unlockJingle": "rs:advance_hitpoints2",
-            "unlockLevels": [],
-            "note": "2004scape lists no unlock levels."
+            "unlockLevels": [
+                50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80,
+                81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99
+            ],
+            "note": "No level of it opens anything. OSRS plays the first up to 49 and the second from 50 on: 54 and 120 times, without exception (house/levels.py over 681 recordings). UNVERIFIED (MT-91): that it was so in 2006; both are in the cache of 2004. A film with its sound of one gained at 50 or above would settle it."
         },
         "ranged": {
             "jingle": "rs:advance_ranged",

@@ -19,8 +19,6 @@
         "rs:unnamed_1836 talk-to",
         "rs:unnamed_1845 talk-to"
     ],
-    "Zogre Flesh Eaters and the ogres' feasts, which are not built": ["rs:gargh talk-to", "rs:gruh talk-to", "rs:scarg talk-to"],
-    "Biohazard, which is not built": ["rs:guidor talk-to"],
     "Cabin Fever, which is not built": [
         "rs:bill_teach:3157 talk-to",
         "rs:bill_teach:3158 talk-to",
@@ -325,8 +323,6 @@
         "rs:kelyn talk-to",
         "rs:mawrth talk-to",
         "rs:mourner:3216 talk-to",
-        "rs:mourner:370 talk-to",
-        "rs:mourner:372 talk-to",
         "rs:oronwen talk-to",
         "rs:unnamed_2370 talk-to",
         "rs:unnamed_2788 talk-to",
@@ -337,18 +333,6 @@
         "rs:cheerleader talk-to",
         "rs:guard:3241 talk-to",
         "rs:jailer talk-to"
-    ],
-    "Observatory Quest, which is not built": ["rs:goblin_guard talk-to"],
-    "Plague City, which is not built": [
-        "rs:bravek talk-to",
-        "rs:edmond talk-to",
-        "rs:martha_rehnison talk-to",
-        "rs:milli_rehnison talk-to",
-        "rs:ted_rehnison talk-to",
-        "rs:unnamed_3213 talk-to",
-        "rs:unnamed_3214 talk-to",
-        "rs:unnamed_335 talk-to",
-        "rs:unnamed_715 talk-to"
     ],
     "Rag and Bone Man, which is not built": ["rs:odd_old_man talk-to"],
     "Ratcatchers, which is not built": [
@@ -485,7 +469,6 @@
         "rs:unnamed_2395 talk-to",
         "rs:unnamed_2396 talk-to"
     ],
-    "The Dig Site, which is not built": ["rs:doug_deeping talk-to", "rs:panning_guide talk-to"],
     "The Feud, which is not built": [
         "rs:unnamed_1876 talk-to",
         "rs:unnamed_1877 talk-to",
@@ -523,7 +506,6 @@
         "rs:rowdy_guard talk-to",
         "rs:rowdy_slave talk-to"
     ],
-    "The Wise Old Man, which is not built": ["rs:unnamed_3820 talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Troll Romance, which is not built": [
         "rs:unnamed_1943 talk-to",
@@ -565,5 +547,6 @@
         "rs:skavid:867 talk-to",
         "rs:skavid:868 talk-to"
     ],
-    "Zogre Flesh Eaters, which is not built": ["rs:grish talk-to", "rs:ogre_guard:2042 talk-to", "rs:ogre_guard:2043 talk-to"]
+    "Zogre Flesh Eaters, which is not built": ["rs:grish talk-to", "rs:ogre_guard:2042 talk-to", "rs:ogre_guard:2043 talk-to"],
+    "Zogre Flesh Eaters and the ogres' feasts, which are not built": ["rs:gargh talk-to", "rs:gruh talk-to", "rs:scarg talk-to"]
 }

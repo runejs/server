@@ -11,7 +11,7 @@ import { depart } from '@plugins/combat/core/departure';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { houseOf } from '@plugins/skills/construction/owned-house';
 import { arriveHome } from '@plugins/skills/construction/visits';
-import { breakRum, landByTeleport } from './crossing';
+import { breakFragile, breakRum, landByTeleport } from './crossing';
 
 /**
  * Teleport tablets (31 May 2006, with player-owned houses), broken from the inventory: recorded six times out of six
@@ -98,6 +98,7 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
 const arrive = (player: Player, landing: Position | null): void => {
     if (!landing) {
         breakRum(player);
+        breakFragile(player);
         arriveHome(player, false);
         return;
     }

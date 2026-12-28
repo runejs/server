@@ -26,9 +26,8 @@ import {
  * reason to (not looking for the pieces, not told of the goblin by Oziach, or holding his piece already).
  */
 
-// UNVERIFIED (CQ-49): his talk, OSRS's (recording 323, t4667 to 4672) with the goblin's own faces: Old School's human ones are for a head it
-// has made anew, and ours is still the goblin of 2006. The 10,000 coins are in every guide of 2005 and 2006. A film
-// of the talk would settle it.
+// His talk is OSRS's (recording 323, t4667 to 4672), and all of it on film, recorded or in a later game's transcript; with the goblin's own faces: Old
+// School's human ones are for a head it has made anew, and ours is still the goblin of 2006. The 10,000 coins are in every guide of 2005 and 2006.
 type Label = 'inFor' | 'zoo' | 'map' | 'forgetIt' | 'kill' | 'pay' | 'acceptPay' | 'story' | 'start';
 
 /** The menu that offers his piece: looking for the pieces, told of the goblin, and without his piece. */

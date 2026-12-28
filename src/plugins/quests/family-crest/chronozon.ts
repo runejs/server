@@ -20,7 +20,8 @@ const hasAllBlasts = (player: Player): boolean => stateOf(player).blasts.length 
 /**
  * Said again for a spell that has hit him before (the film, 1:16, by Lost City).
  */
-// UNVERIFIED (CQ-105): that a blast has to hurt. "The spells have to do damage!" (tip.it, 7 August 2006); Lost City counts one that hits for nothing
+// A blast has to hurt: "The spells have to do damage!" (tip.it, 7 August 2006), "You have to actually hit Chronozon with" each (RuneScape wiki, 5 December
+// 2006). Lost City counts one that hits for nothing.
 export const chronozonIsHit: combatHitActionHandler = ({ hit, source, target }) => {
     const blast = hit.spell && BY_SPELL.get(hit.spell);
     if (!blast || hit.damage === 0 || !isNpc(target) || target.key !== CHRONOZON || !source || !isPlayer(source)) {

@@ -133,7 +133,7 @@ const throneIsBare: DialogueTree = [
 ];
 
 const oneOfUs = (player: Player, as = player.appearance.gender === 0 ? 'brother' : 'sister'): DialogueTree => [
-    // UNVERIFIED (CQ-110 c): "sister" alone is in Old School's transcript, whose player it was; a man is "brother" by us
+    // "[brother/sister]" in RuneScape's transcript; Old School's has "sister", as its player was
     dave => [Mood.happy, `Welcome, ${as}! Soon we'll summon the great demon! Aren't we evil?`],
     options => [
         `Yeah!`,

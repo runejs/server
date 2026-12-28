@@ -1,4 +1,5 @@
 import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
 import type { Arena } from '@engine/world/arena';
 
 /**
@@ -12,6 +13,8 @@ export interface TurnedCastMember {
     castKey: string;
     /** For a fight in an arena: the arena, where this NPC is the cast member's private copy. */
     arena?: Arena;
+    /** For a fight in the shared world: whom it was turned on, and for how many ticks each has not been in the fight. */
+    foes?: Map<Player, number>;
 }
 
 const turned = new Map<string, TurnedCastMember>();

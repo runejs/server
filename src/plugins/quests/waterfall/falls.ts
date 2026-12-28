@@ -166,7 +166,8 @@ const WHIRLS = scriptedStance(528, 528);
 const WHIRLS_FOR = 10;
 
 /** With nothing in return, the river comes for it. */
-// UNVERIFIED (CQ-106): the flood, its lines too, has no source but Lost City. A film of the treasure taken for nothing would settle it
+// Lost City's flood; RuneScape's transcript has all its lines, and "Just don't take treasure before putting the urn in the chalice" its wiki's talk page of
+// 9 February 2008. UNVERIFIED (CQ-106): the ticks, Lost City's alone.
 export const takeTreasure: objectInteractionActionHandler = async ({ player }) => {
     if (isDone(player)) {
         player.sendMessage(OLD_ASHES);

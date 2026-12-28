@@ -49,7 +49,10 @@ const rocksFall = async (player: Player): Promise<void> => {
         player.camera.reset();
         return;
     }
-    dealDamage(player, { damage: 1, atOnce: true });
+    // A talk may have begun since they came loose, and the hit would shut it
+    if (!isBusy(player)) {
+        dealDamage(player, { damage: 1, atOnce: true });
+    }
     await activeWorld.ticks(1);
     if (!player.lock.has('cutscene')) {
         player.camera.reset();

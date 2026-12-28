@@ -163,7 +163,9 @@ describe('Priest in Peril', () => {
         expect(stage()).toBe(1);
         expect((await player.varp(VARP)).value).toBe(1);
         expect(await journal()).toContain('should head there and');
-        expect(await talkTo('King Roald')).toContain('The temple east of here where Drezel lives.');
+        expect(await talkTo('King Roald', ['Where am I supposed to go again?'])).toContain(
+            'The temple where Drezel lives is but a short journey east from here.',
+        );
     }, 300_000);
 
     it('leaves the guardian alone until the voices behind the locked doors want him dead', async () => {

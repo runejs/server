@@ -153,7 +153,7 @@ const getsWet = (player: Player): void => {
         player.giveItem('rs:damp_tinderbox');
         soaked = true;
     }
-    // UNVERIFIED (CQ-104): that a tinderbox is soaked too, and the line: Lost City's alone, neither recording has it
+    // The tinderbox and its line are Lost City's and in Old School's transcript; neither recording has one
     if (soaked) {
         player.sendMessage('The water soaks your tinderbox!');
     }

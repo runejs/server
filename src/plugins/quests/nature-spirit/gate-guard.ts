@@ -3,7 +3,7 @@ import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
 import { Stage, isDone, stageOf } from './stages';
 
-/** Ulizius, at Mort Myre's gate: mort_myre_gate_guard.rs2. UNVERIFIED (CQ-113). */
+/** Ulizius, at Mort Myre's gate: mort_myre_gate_guard.rs2; his words recorded or in a later game's transcript, but for one; the faces Lost City's. */
 const STRICT = `Absolutely not. I've been given strict instructions not to let anyone through. It's just too dangerous. No one gets in without Drezels say so!`;
 
 export const talkToUlizius = async ({ player, npc }: NpcInteractionAction): Promise<void> => {

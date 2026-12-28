@@ -46,9 +46,11 @@ export interface CrestState {
     southUp: boolean;
     /** What the brothers have made of the gauntlets; nothing yet while they are steel. */
     gauntlets: Skill | null;
+    /** Whether the pieces this player has are from after each brother was given his own to hand out (pieces.ts). */
+    piecesAreRight: boolean;
 }
 
-const UNTOUCHED: CrestState = { blasts: [], northRoomUp: false, northUp: false, southUp: false, gauntlets: null };
+const UNTOUCHED: CrestState = { blasts: [], northRoomUp: false, northUp: false, southUp: false, gauntlets: null, piecesAreRight: false };
 
 export const stateOf = (player: Player): CrestState => ({ ...UNTOUCHED, ...player.getQuest(QUEST_ID).metadata });
 
@@ -68,11 +70,10 @@ export const setStage = (player: Player, stage: number): void => player.setQuest
 export const crestVarps: QuestVarps = quest => [{ varp: VARP, value: quest.complete ? COMPLETE : Number(quest.progress) }];
 
 /**
- * The three pieces, all "Crest part". Lost City names them the other way round than it hands them out: Caleb gives its `avan_crest` and Avan its
- * `caleb_crest`.
+ * The three pieces, all "Crest part": 780 is Caleb's, 779 Avan's, by both wikis and by Jagex's own names for them (`caleb_crest`, `avan_crest`).
+ * Lost City has those names and hands the two out crosswise.
  */
-// UNVERIFIED (CQ-105): which picture is whose; a film that shows Caleb's piece in the pack settles it
-export const Piece = { caleb: 'rs:crest_part', avan: 'rs:crest_part:780', johnathon: 'rs:crest_part:781' } as const;
+export const Piece = { caleb: 'rs:crest_part:780', avan: 'rs:crest_part', johnathon: 'rs:crest_part:781' } as const;
 export const PIECES: string[] = Object.values(Piece);
 export const CREST = 'rs:family_crest';
 export const PERFECT_RING = 'rs:perfect_ring';

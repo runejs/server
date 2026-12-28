@@ -13138,12 +13138,31 @@
                 "group": "main"
             },
             {
+                "itemKey": "rs:unholy_mould",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main",
+                "questRequirement": {
+                    "questId": "rs:observatory_quest",
+                    "stages": ["complete"]
+                }
+            },
+            {
                 "table": "rs:gem_drop_table",
-                "frequency": "2/128",
+                "frequency": "1/128",
+                "group": "main",
+                "questRequirement": {
+                    "questId": "rs:observatory_quest",
+                    "stages": [0, 1, 2, 3, 4, 5, 6]
+                }
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/128",
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/chaos_druid.rs2\" [ai_queue3,chaos_druid]; members; a drop for itgronigen at itgronigen_complete left out",
+        "drop_source": "2004scape \"drop tables/scripts/chaos_druid.rs2\" [ai_queue3,chaos_druid]; members; the unholy mould for who has done the Observatory Quest, to anybody else a gem in its share",
         "___unverified": "UNVERIFIED (CB-71): how his spell goes is Lost City 377's (chaos_druid.rs2): Bind's look, Confuse's effect, three ticks' hold, from up to eight tiles and one time in three beside his target. That he lowers Attack is tip.it's of 12 October 2006. A film of a fight would settle the rest."
     },
     "rs:pirate": {

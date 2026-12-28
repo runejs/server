@@ -264,6 +264,8 @@ export class Player extends Actor {
     private cameBack = false;
     private readonly logoutListeners = new Set<() => void>();
     private readonly sidebarWidgets = new Map<number, number | null>();
+    /** What a side tab shows for now in place of what it holds: another window, or nothing. */
+    private readonly tabsForNow = new Map<number, number | null>();
     private readonly _outgoingPackets: OutboundPacketHandler;
     private readonly _equipment: ItemContainer;
     private _rights: Rights;
@@ -1219,6 +1221,23 @@ export class Player extends Actor {
         return this.sidebarWidgets.get(sidebarId) ?? null;
     }
 
+    /** Whether the player has a window before them, open or in a side tab, so that something in it can be clicked. */
+    public hasBeforeThem(widgetId: number): boolean {
+        const isInTab = [...this.sidebarWidgets].some(
+            ([tab, held]) => (this.tabsForNow.has(tab) ? this.tabsForNow.get(tab) : held) === widgetId,
+        );
+        return isInTab || this.interfaceState.isOnScreen(widgetId);
+    }
+
+    /**
+     * Has a side tab show another window for now, or with null none, without forgetting what it holds: {@link setSidebarWidget} with its
+     * {@link sidebarWidget} puts that back.
+     */
+    public showInTabForNow(sidebarId: number, widgetId: number | null): void {
+        this.tabsForNow.set(sidebarId, widgetId);
+        this.outgoingPackets.sendTabWidget(sidebarId, widgetId);
+    }
+
     /**
      * Sets the player's specified sidebar widget to the given widget id.
      * @param sidebarId The sidebar to change.
@@ -1226,6 +1245,7 @@ export class Player extends Actor {
      */
     public setSidebarWidget(sidebarId: number, widgetId: number | null): void {
         this.sidebarWidgets.set(sidebarId, widgetId || null);
+        this.tabsForNow.delete(sidebarId);
         this.outgoingPackets.sendTabWidget(sidebarId, widgetId || null);
 
         if (widgetId === widgets.questTab) {

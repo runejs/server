@@ -23,6 +23,7 @@ describe("Monk's Friend", () => {
     const DANCE = 866;
     const LIQUID = 2401;
     const WITH_OMAD = [2604, 3210] as const;
+    const BESIDE_THEM = [2607, 3210, 0] as const;
     const WITH_CEDRIC = [2611, 3258] as const;
     /** South of the ladder, the one side it is climbed from. */
     const IN_THE_RING = [2561, 3221] as const;
@@ -52,6 +53,25 @@ describe("Monk's Friend", () => {
             }
         }
         return lying;
+    };
+    /** The nearest that offers it: anybody may be standing on one. */
+    const burstsOne = async (): Promise<void> => {
+        const away = ({ x, y }: LandscapeObject) => Math.hypot(x - walker.at.x, y - walker.at.y);
+        for (const { x, y } of balloons().sort((one, other) => away(one) - away(other))) {
+            const isBurst = await walker.use('Party Balloon', 'Burst', { near: { x, y } }).then(
+                () => true,
+                (error: Error) => {
+                    if (!error.message.includes('is not offered')) {
+                        throw error;
+                    }
+                    return false;
+                },
+            );
+            if (isBurst) {
+                return;
+            }
+        }
+        throw new Error('No balloon could be clicked');
     };
     /** Writes down what somebody says over their head, and whether they dance to it. */
     const hearsOverhead = (who: string, actor: Player | Npc) => {
@@ -235,6 +255,10 @@ describe("Monk's Friend", () => {
         'dances with the monks among the balloons, and is paid when it is over',
         async () => {
             await walker.go(...WITH_OMAD, 1);
+            // A monk speaks if one is near and in sight as his turn comes: they stroll, and with none there his word goes unsaid, as in Lost City
+            const [guest] = scene.world.findNpcsByKey(MONK).filter(({ position: { level } }) => level === 0);
+            guest.haltRandomMovement();
+            guest.teleport(new Position(...BESIDE_THEM));
             const { woodcutting } = walker.me.skills;
             const before = woodcutting.exp;
             journal.splice(0);
@@ -245,6 +269,7 @@ describe("Monk's Friend", () => {
                 await walker.step();
             }
             await walker.step();
+            guest.resumeWandering();
             const [{ tick: began }] = words;
             const [scroll] = ticksOf(journal, 'opens', 277);
             expect(words.map(({ tick, who, says }) => `${tick - began} ${who}: ${says}`)).toEqual([
@@ -279,7 +304,7 @@ describe("Monk's Friend", () => {
         'bursts a balloon that has nothing in it, and hears of the party from everybody',
         async () => {
             const before = balloons().length;
-            await walker.use('Party Balloon', 'Burst');
+            await burstsOne();
             expect(balloons().length).toBeLessThan(before);
             // Stamped on where the player stands now
             const here = ({ at }: { at: { x: number; y: number } }) => at.x === walker.at.x && at.y === walker.at.y;

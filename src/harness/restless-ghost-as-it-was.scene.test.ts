@@ -66,6 +66,17 @@ describe('The Restless Ghost, as it was', () => {
         expect(walker.count(AMULET)).toBe(1);
     }, 300_000);
 
+    it('is told off for asking for another while it is carried, or lies in the bank', async () => {
+        const askAgain = ["I've lost the Amulet of Ghostspeak."];
+        expect((await walker.talk('Father Urhney', askAgain)).at(-1)).toContain("I can see you've got it with you!");
+        walker.me.removeFirstItem(AMULET);
+        walker.me.bank.add(AMULET);
+        expect((await walker.talk('Father Urhney', askAgain)).at(-1)).toContain('Has it even occurred to you to look in your bank?');
+        expect(walker.count(AMULET)).toBe(0);
+        walker.me.bank.clear();
+        walker.me.giveItem(AMULET);
+    }, 180_000);
+
     it('gets another for one that is dropped, and may end with two', async () => {
         await walker.item(AMULET, 'Drop');
         await walker.outcome();

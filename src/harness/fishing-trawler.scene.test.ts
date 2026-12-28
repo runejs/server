@@ -277,6 +277,10 @@ describe('a trip on the Fishing Trawler', () => {
 
     it('goes down when it is full, and a barrel brings one ashore', async () => {
         // He knows them now
+        expect(await talkToMurphy('We keep sinking! Can you give me some advice?')).toContain('If all else fails use a bailing bucket!');
+        const out = jest.spyOn(Trip, 'underWay', 'get').mockReturnValue({} as Trip);
+        expect(await talkToMurphy("Yes, let's do it!")).toContain("I'm already on a fishing trip with someone.");
+        out.mockRestore();
         const again = await talkToMurphy("Yes, let's do it!");
         expect(again).toContain('Hello again Murphy.');
         expect(again).toContain('Aye aye! Meet me on board the trawler.');

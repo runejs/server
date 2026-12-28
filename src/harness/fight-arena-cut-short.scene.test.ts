@@ -3,6 +3,7 @@ import { isPerforming } from '@engine/world/actor/player/cutscene/runner';
 import { Position } from '@engine/world/position';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { standDown } from '@plugins/combat/core/turn-on';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -56,7 +57,11 @@ describe('The Khazard fights, cut short', () => {
         await fighter.clicks('Open', isArenaDoor);
         await talkThrough(fighter.channel, time, [], 60);
     };
-    const fights = (key: string) => fighter.stands().foes.includes(key) && !fighter.player.lock.has('cutscene');
+    /** In the fight, and not still on the way back from the door to a scene that lets another creature out. */
+    const fights = (key: string) => {
+        const { lock, delayManager } = fighter.player;
+        return fighter.stands().foes.includes(key) && !lock.has('cutscene') && !delayManager.isDelayed();
+    };
     const isFought = async (key: string): Promise<Npc> => {
         for (let tick = 0; tick < 40 && !fights(key); tick++) {
             await wait(1);
@@ -67,6 +72,13 @@ describe('The Khazard fights, cut short', () => {
     const fightAgain = async (key: string): Promise<void> => {
         await isStoppedAtTheDoor();
         await isFought(key);
+    };
+    /** One that is out goes for whoever comes by of its own accord, and the door then lets out a second: the scorpion back to be let out. */
+    const cageAgain = () => {
+        for (const scorpion of all(SCORPION)) {
+            standDown(scorpion, fighter.player);
+            scorpion.teleport(scorpion.initialPosition.copy());
+        }
     };
     const nobodyPerforms = () => scene.world.npcList.filter(npc => npc?.exists && isPerforming(npc)).map(npc => npc!.key);
 
@@ -122,6 +134,7 @@ describe('The Khazard fights, cut short', () => {
     }, 300_000);
 
     it('lets the scorpion be fought again, and left again by a teleport', async () => {
+        cageAgain();
         await at(SENT_TO_JAIL);
         await fightAgain(SCORPION);
         await fighter.teleports();
@@ -129,6 +142,7 @@ describe('The Khazard fights, cut short', () => {
         expect(Math.abs(x - VARROCK.x) + Math.abs(y - VARROCK.y)).toBeLessThan(8);
         expect([held, foes]).toEqual([false, []]);
         expect([stage(), all(SCORPION).length]).toEqual([SENT_TO_JAIL, 1]);
+        cageAgain();
         await at(SENT_TO_JAIL);
         await fightAgain(SCORPION);
     }, 300_000);

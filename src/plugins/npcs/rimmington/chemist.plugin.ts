@@ -4,7 +4,7 @@ import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * The Chemist of Rimmington, who has a still for lamp oil. The words are the OSRS wiki's Transcript:Chemist (rev 15095868),
- * less impling jars, which came after 2006. The touch paper and the plague sample are Biohazard's.
+ * less impling jars, which came after 2006. While Biohazard sends a player to him for touch paper he talks of that alone (quests/biohazard/samples.ts).
  *
  * UNVERIFIED (MT-20): no source gives the faces here, so they are neutral. A recording would settle them.
  */

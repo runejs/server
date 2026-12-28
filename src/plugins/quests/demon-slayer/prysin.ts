@@ -21,6 +21,7 @@ import {
     TRAIBORN_KEY,
     carries,
     lostSwordOf,
+    ownsBrightSilverlight,
     ownsSilverlight,
     setStage,
     stageOf,
@@ -351,7 +352,7 @@ const keyHunt = async (player: Player, npc: Npc): Promise<void> => {
 };
 
 const sortedDemon = (player: Player): DialogueTree => {
-    if (ownsSilverlight(player)) {
+    if (ownsBrightSilverlight(player)) {
         return [
             prysin => [Mood.neutral, `Have you sorted that demon out yet?`],
             player => [Mood.happy, `No, not yet.`],
