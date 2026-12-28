@@ -41,6 +41,7 @@ import { ELENA, Item, JERICO, KILRON, OMART, QUEST_ID, SICK_MOURNER, WATCHTOWER_
 
 setFragile('biohazard samples', breakInCrossing);
 
+const Loc = { mournersStew: 2043, headquartersDoor: 2036, upstairsDoor: 2034, crate: 2064, trapdoor: 8783, guidorsDoor: 2032 } as const;
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
 const clicked = { type: 'object_interaction', walkTo: true } as const;
 const usedOn = { type: 'item_on_object', walkTo: true } as const;
@@ -88,15 +89,15 @@ export default {
         { ...usedOn, objectIds: FENCE, itemIds: Item.feed, handler: throwsFeed },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: Item.pigeons, options: 'open', handler: opensCage },
 
-        { ...usedOn, objectIds: object(2043), itemIds: Item.apple, handler: spoilsStew },
+        { ...usedOn, objectIds: object(Loc.mournersStew), itemIds: Item.apple, handler: spoilsStew },
         ...classicTalkHooks('rs:nurse_sarah', QUEST_ID, talkToNurse),
         { ...clicked, objectIds: object(GOWN_CUPBOARD.open), options: 'search', handler: searchesForGown },
-        { ...clicked, objectIds: object(2036), options: 'open', handler: opensHeadquarters },
-        { ...clicked, objectIds: object(2034), options: 'open', handler: opensUpstairs },
+        { ...clicked, objectIds: object(Loc.headquartersDoor), options: 'open', handler: opensHeadquarters },
+        { ...clicked, objectIds: object(Loc.upstairsDoor), options: 'open', handler: opensUpstairs },
         { ...clicked, objectIds: QUARTERS_GATE, options: 'open', handler: opensGate },
         { ...usedOn, objectIds: QUARTERS_GATE, itemIds: Item.key, handler: usesKeyOnGate },
-        { ...clicked, objectIds: object(2064), options: 'search', handler: searchesCrate },
-        { ...clicked, objectIds: object(8783), options: 'open', handler: triesTrapdoor },
+        { ...clicked, objectIds: object(Loc.crate), options: 'search', handler: searchesCrate },
+        { ...clicked, objectIds: object(Loc.trapdoor), options: 'open', handler: triesTrapdoor },
         ...classicTalkHooks('rs:mourner:371', QUEST_ID, talkToIllMourner),
         ...classicTalkHooks(SICK_MOURNER, QUEST_ID, talkToSickMourner),
         { type: 'npc_death', npcs: SICK_MOURNER, handler: sickMournerDies },
@@ -111,7 +112,7 @@ export default {
         ...classicTalkHooks('rs:hops:341', QUEST_ID, meetsHops),
         { ...clicked, objectIds: VARROCK_GATE, options: 'open', priority: 10, mayPass: true, handler: isSearched },
 
-        { ...clicked, objectIds: object(2032), options: 'open', handler: opensBedroom },
+        { ...clicked, objectIds: object(Loc.guidorsDoor), options: 'open', handler: opensBedroom },
         ...classicTalkHooks('rs:guidor_s_wife', QUEST_ID, talkToWife),
         ...classicTalkHooks('rs:guidor', QUEST_ID, talkToGuidor),
         ...classicTalkHooks('rs:king_lathas', QUEST_ID, talkToLathas),
