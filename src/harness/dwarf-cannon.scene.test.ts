@@ -239,6 +239,7 @@ describe('Dwarf Cannon', () => {
         async () => {
             walker.me.teleport(BY_DWARVES_CAMP.copy());
             await walker.step(4);
+            expect(said(await walker.talk('Guard'))).toContain("Alright, I'll leave you alone now.");
             await walker.go(NULODIONS_DOOR.x + 1, NULODIONS_DOOR.y, 1);
             await walker.use('Door', 'Open', { near: NULODIONS_DOOR });
             expect(walker.at.x).toBeLessThan(NULODIONS_DOOR.x);
@@ -281,6 +282,7 @@ describe('Dwarf Cannon', () => {
         async () => {
             walker.me.teleport(BY_DWARVES_CAMP.copy());
             await walker.step(4);
+            expect(said(await walker.talk('Guard'))).toContain('Yes, I heard. Now please let me get on with my guard duties.');
             await walker.go(NULODIONS_DOOR.x + 1, NULODIONS_DOOR.y, 1);
             await walker.use('Door', 'Open', { near: NULODIONS_DOOR });
             const sale = said(

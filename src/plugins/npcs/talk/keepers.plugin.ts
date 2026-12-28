@@ -35,7 +35,7 @@ const PRICE_OF_CANNONS: DialogueTree = [
     player => [Mood.happy, `Thanks for the information.`],
     npc => [Mood.neutral, `You're welcome. Now please let me get on with my guard duties.`],
 ];
-/** The Black Guard's sentries by the Coal Trucks: mcannonguard.rs2, which has another end for whoever has mended their cannon. */
+/** The sentries of the dwarves' camp south of Ice Mountain, where Nulodion is: mcannonguard.rs2, which has another end for whoever has mended their cannon. */
 const mineGuard = (player: Player): DialogueTree => [
     player => [Mood.happy, `Hello.`],
     npc => [Mood.angry, `Don't distract me while I'm on duty! This mine has to be protected!`],
