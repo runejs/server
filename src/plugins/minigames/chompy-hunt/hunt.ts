@@ -132,7 +132,7 @@ export const laysToad = async (hunter: Player): Promise<void> => {
 
 // --- The bird ---
 
-const comesDown = async (toad: Npc, hunter: Player): Promise<void> => {
+export const comesDown = async (toad: Npc, hunter: Player): Promise<void> => {
     const at = freeTileAround(toad, toad.position, COMES_DOWN, COMES_DOWN, 'sight');
     if (!at) {
         return;
