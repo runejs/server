@@ -131,7 +131,7 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
         }
     }
     queueHit(target, hit);
-    return hit.accurate;
+    return !!hit.accurate;
 };
 
 /**
