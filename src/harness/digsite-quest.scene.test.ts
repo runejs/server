@@ -28,6 +28,7 @@ describe('Digsite Quest', () => {
     const CHEST = { x: 3374, y: 3378 };
     const BARREL = { x: 3364, y: 3378 };
     const JAR_CUPBOARD = { x: 3354, y: 3332 };
+    const ROCK_CHEST = { x: 3367, y: 3338 };
     const PICK_CUPBOARD = { x: 3355, y: 3337 };
     const SOUTH_WINCH = { x: 3352, y: 3417 };
     const NORTH_WINCH = { x: 3370, y: 3428 };
@@ -243,6 +244,14 @@ describe('Digsite Quest', () => {
             await walker.talk('Examiner', ['I am ready for the next exam.', ...rightOnes(Stage.secondExam)]);
             expect([stage(), walker.count('rs:level_2_certificate')]).toEqual([Stage.thirdExam, 1]);
 
+            // The chest with the rock: the hand and a cupboard's sound, and the rock a tick later (OSRS 3231, t4985)
+            await near(ROCK_CHEST);
+            journal.splice(0);
+            expect(said(await walker.use(2380, 'Open', { near: ROCK_CHEST }))).toContain('You find a rock sample.');
+            const [opened] = ticksOf(journal, 'gesture', 536);
+            expect([ticksOf(journal, 'sound', 58), ticksOf(journal, 'opens', 249)]).toEqual([[opened], [opened + 1]]);
+            sheds('rs:cracked_sample');
+
             await near(PICK_CUPBOARD);
             expect(await linesOf(() => walker.use('Cupboard', 'Open', { near: PICK_CUPBOARD }))).toEqual(['You open the cupboard.']);
             expect(said(await walker.use('Cupboard', 'Search', { near: PICK_CUPBOARD }))).toContain('You find a rock pick.');
@@ -341,7 +350,9 @@ describe('Digsite Quest', () => {
         async () => {
             await near(CHEST);
             expect(await linesOf(() => walker.use('Chest', 'Open', { near: CHEST }))).toEqual(['The chest is locked.']);
+            journal.splice(0);
             await walker.useOn('rs:chest_key:709', 'Chest', 'object', { near: CHEST });
+            expect(ticksOf(journal, 'sound', 52)).toHaveLength(1);
             expect(said(await walker.use('Chest', 'Search', { near: CHEST }))).toContain('You find some unusual powder inside...');
 
             await near(BARREL);

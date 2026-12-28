@@ -57,7 +57,7 @@ export const searchesCupboard = async ({ player, object }: ObjectInteractionActi
     await shows(player, has, says);
 };
 
-/** A chest with a rock in it, that opens as any other does, and is any other after (OSRS 3231, t4951 to t5000). */
+/** A chest with a rock in it, that opens with a cupboard's sound, once, and is a chest like any other after (OSRS 3231, t4951 to t5000). */
 export const ROCK_CHEST = 2380;
 const PLAIN_CHEST_OPEN = 378;
 export const searchesRockChest = ({ player }: ObjectInteractionAction): void => {
@@ -65,7 +65,7 @@ export const searchesRockChest = ({ player }: ObjectInteractionAction): void => 
 };
 export const opensRockChest = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     let isOpen = false;
-    await afterTheGesture(player, { animation: OPENS, sound: 'rs:sound/chest_open' }, () => {
+    await afterTheGesture(player, { animation: OPENS, sound: 'rs:sound/cupboard_open' }, () => {
         void player.instance.replaceGameObject(PLAIN_CHEST_OPEN, object, STANDS_OPEN_FOR);
         isOpen = true;
     });
@@ -134,10 +134,15 @@ export const isLocked = ({ player }: ObjectInteractionAction): void => {
     player.sendMessage('The chest is locked.');
     player.playSound('rs:sound/locked');
 };
+/** UNVERIFIED (MF-200): that it is heard, and as any other chest: nobody has recorded it, and Lost City has no sound for it, as for none here. A film with sound would settle it. */
 export const unlocksChest = async ({ player, object }: ItemOnObjectAction): Promise<void> => {
     player.sendMessage('You use the key in the chest.');
     takeExactly(player, [CHEST_KEY, 1]);
-    await afterTheGesture(player, { animation: OPENS }, () => void showStage(player.instance, object, Chest.open, STANDS_OPEN_FOR));
+    await afterTheGesture(
+        player,
+        { animation: OPENS, sound: 'rs:sound/chest_open' },
+        () => void showStage(player.instance, object, Chest.open, STANDS_OPEN_FOR),
+    );
 };
 export const shutsChest = ({ player, object }: ObjectInteractionAction): Promise<void> =>
     afterTheGesture(
