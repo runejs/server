@@ -69,7 +69,7 @@ const answer = (player: Player): DialogueTree => {
     if (stageOf(player) >= Stage.returnedBook) {
         return [jethick => [Mood.neutral, `Hello. We don't get many newcomers around here.`]];
     }
-    const greets = jethick => [Mood.neutral, `Hello I don't recognise you. We don't get many newcomers around here.`];
+    const greets = jethick => [Mood.neutral, `Hello, I don't recognise you. We don't get many newcomers around here.`];
     return isBetween(player, Stage.openedPipe, Stage.showedPicture)
         ? [
               greets,
