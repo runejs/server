@@ -28,6 +28,7 @@ interface Correspondent {
     letter: string[];
     hands: DialogueTree;
     says: Payer['says'];
+    speaksFirst?: Payer['speaksFirst'];
     /** Their last word, whatever they gave. */
     ends?: DialogueTree;
 }
@@ -127,6 +128,7 @@ export const CORRESPONDENTS: Record<Receiver, Correspondent> = {
                 ],
             ],
         },
+        speaksFirst: ['gem', 'herbs'],
         ends: [giver => [Mood.happy, 'Enjoy your stay here. May it be spiritually uplifting!']],
     },
     oracle: {
@@ -213,7 +215,7 @@ const noSpace = (to: Receiver): string =>
     to === 'oracle' ? "It doesn't look like you have space for your reward. Come back later when you do." : NO_SPACE;
 
 export const deliversLetter = async (player: Player, npc: Npc, to: Receiver): Promise<void> => {
-    const { called, hands, says, ends = [] } = CORRESPONDENTS[to];
+    const { called, hands, says, speaksFirst, ends = [] } = CORRESPONDENTS[to];
     const speaks = (tree: DialogueTree): Promise<boolean> => dialogue([player, { npc, key: 'giver' }], tree);
     if (!(await speaks(hands))) {
         return;
@@ -222,7 +224,7 @@ export const deliversLetter = async (player: Player, npc: Npc, to: Receiver): Pr
         await speaks([giver => [Mood.neutral, noSpace(to)]]);
         return;
     }
-    const isPaid = await pays(player, { npc, called, says }, false, () => {
+    const isPaid = await pays(player, { npc, called, says, speaksFirst }, false, () => {
         if (!carriesLetterTo(player, to)) {
             throw new Error(`${player.username} has no letter to hand over any more`);
         }

@@ -4,8 +4,8 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Npc } from '@engine/world/actor/npc';
 import { isPlayer } from '@engine/world/actor/util';
 import { schedule } from '@engine/world/task';
-import { endFightsWith } from '@plugins/combat/core/call-off';
-import { isDying } from '@plugins/combat/core/combat-state';
+import { callOffFight, endFightsWith } from '@plugins/combat/core/call-off';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { byItself } from '../../by-itself';
 import { favourOf } from './favours';
@@ -32,7 +32,12 @@ const JINGLE = 'rs:thing_under_the_bed';
 const becomesBed = async (npc: Npc): Promise<void> => {
     await schedule(STAYS);
     if (npc.exists && npc.key === THING && !isDying(npc)) {
+        // Theirs with it, and its own, which would go on as a bed's
         endFightsWith(npc);
+        const { target } = combatStateOf(npc);
+        if (target && isPlayer(target)) {
+            callOffFight(npc, target);
+        }
         npc.changeType(BED);
     }
 };

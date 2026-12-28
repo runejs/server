@@ -31,7 +31,7 @@ const FEWEST = 3;
 const MOST = 15;
 
 const couldMake = (player: Player, { needs = {}, after }: Thing): boolean =>
-    Object.entries(needs).every(([skill, level]) => player.skills.get(skill as SkillName).level >= level) &&
+    Object.entries(needs).every(([skill, level]) => player.skills[skill as SkillName].levelForExp >= level) &&
     (!after || questProgressOf(player, after) === 'complete');
 
 /** Each of his 59 favours is as likely as the next (Ash, 4 December 2019), but for things the player lacks the skill to make. */

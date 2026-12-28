@@ -16,7 +16,10 @@ const SCROLL_LINES = 12;
 
 const playerWith = ({ level = 99, done = [] as string[], bank = [] as string[] } = {}): Player =>
     ({
-        skills: { get: () => ({ level }), getLevel: () => level },
+        // What is left of every one is nothing: he goes by what has been learnt
+        skills: Object.fromEntries(
+            ['prayer', 'smithing', 'mining', 'fishing', 'crafting'].map(skill => [skill, { level: 0, levelForExp: level }]),
+        ),
         quests: done.map(questId => ({ questId, complete: true, progress: 'complete' })),
         getQuest: () => ({ metadata: {} }),
         inventory: { has: () => false },

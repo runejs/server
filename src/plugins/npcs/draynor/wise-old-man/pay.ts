@@ -96,7 +96,7 @@ export const drawsReward = (player: Player, isHard: boolean): Reward => {
     const kind = drawn(SHARES);
     switch (kind) {
         case 'prayer':
-            return player.skills.getLevel('prayer') >= PRAYER_NEEDED
+            return player.skills.prayer.levelForExp >= PRAYER_NEEDED
                 ? { kind, experience: randomBetween(...prayer), items: [] }
                 : { kind: 'coins', items: [['rs:coins', randomBetween(...coins)]] };
         case 'coins':
@@ -118,11 +118,12 @@ export const drawsReward = (player: Player, isHard: boolean): Reward => {
     }
 };
 
-/** Who pays, and what they say with each kind of reward; before the box for a blessing, after it for a gift, as the transcripts have it. */
+/** Who pays, and what they say with each kind of reward: after its box, and before it for the kinds named, as Old School's transcripts have it person by person. */
 export interface Payer {
     npc: Npc;
     called: string;
     says: Partial<Record<Kind, DialogueTree>>;
+    speaksFirst?: Kind[];
 }
 
 const BLUE = '000080';
@@ -157,7 +158,12 @@ const BLESSING = 1374;
  * Pays for a favour. What was brought is taken and the favour ended by `settles`, in the tick in which the reward is given: whoever walks off in the middle of the
  * thanks has both behind them. It throws where the thing is no longer there, and nothing has happened then.
  */
-export const pays = async (player: Player, { npc, called, says }: Payer, isHard: boolean, settles: () => void): Promise<boolean> => {
+export const pays = async (
+    player: Player,
+    { npc, called, says, speaksFirst = [] }: Payer,
+    isHard: boolean,
+    settles: () => void,
+): Promise<boolean> => {
     const { kind, experience = 0, items } = drawsReward(player, isHard);
     settles();
     items.forEach(([key, amount]) => giveOrDrop(player, { itemId: gameId(key), amount }));
@@ -165,18 +171,23 @@ export const pays = async (player: Player, { npc, called, says }: Payer, isHard:
         player.skills.prayer.addExp(experience);
     }
     const speaks = (tree: DialogueTree = []): Promise<boolean> => dialogue([player, { npc, key: 'giver' }], tree);
+    const words = says[kind] ?? [];
+    const isFirst = speaksFirst.includes(kind);
     if (kind === 'prayer') {
-        if (says.prayer && !(await speaks(says.prayer))) {
+        if (isFirst && !(await speaks(words))) {
             return false;
         }
         player.playSound(BLESSING);
-        return tellsOfExperience(player, 'prayer', `${called} blesses you.`);
+        return (
+            (await tellsOfExperience(player, 'prayer', `${called} blesses you.`)) &&
+            (isFirst || words.length === 0 || (await speaks(words)))
+        );
     }
     const box: DialogueTree =
         kind === 'gem'
             ? [item => [items[0][0], `<col=${BLUE}>${called} gives you an uncut ${GEM_NAMES[items[0][0]]}!</col>`]]
             : boxes[kind](called);
-    return speaks([...box, ...(says[kind] ?? [])]);
+    return speaks(isFirst ? [...words, ...box] : [...box, ...words]);
 };
 
 export const NO_SPACE = "I'd give you a reward, but you don't seem to have any space for it. Come back when you do.";

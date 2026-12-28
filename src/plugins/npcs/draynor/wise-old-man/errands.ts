@@ -91,6 +91,7 @@ const payer = (npc: Npc): Payer => ({
         herbs: thanksFor('these herbs'),
         seeds: thanksFor('these seeds'),
     },
+    speaksFirst: ['prayer', 'gem'],
 });
 
 /** Takes up to so many of what he wants from the pack: how many there were. */
