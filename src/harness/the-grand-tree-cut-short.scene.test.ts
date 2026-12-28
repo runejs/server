@@ -491,6 +491,8 @@ describe('The Grand Tree, cut short', () => {
     it(
         'meets the demon anew after a death, and nobody else may strike it',
         async () => {
+            // A rat that strolls before its feet holds the demon up for as long as it likes
+            scene.world.npcList.filter(npc => npc?.key === 'rs:rat' && npc.position.y > 6400).forEach(rat => rat!.despawn());
             const demon = await intoTrap();
             await hero.isStruckAt();
             const other = scene.world.findPlayer(scene.username)!;
