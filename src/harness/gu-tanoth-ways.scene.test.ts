@@ -62,6 +62,10 @@ describe("Gu'Tanoth's ways", () => {
         // An ogre in the first part of the city, away from its ways, and the guard who minds the jump
         ogre = (await scene.spawnNpc('rs:ogre', { ...OGRE_AT }, 'WEST', { respawn: false }))!;
         guard = (await scene.spawnNpc('rs:ogre_guard:861', { x: 2532, y: 3025 }, 'WEST', { respawn: false }))!;
+        // Who keeps the two gates and the low wall
+        await scene.spawnNpc('rs:ogre_guard:859', { x: 2507, y: 3062 }, 'WEST', { respawn: false });
+        await scene.spawnNpc('rs:ogre_guard:858', { x: 2549, y: 3031 }, 'SOUTH', { respawn: false });
+        await scene.spawnNpc('rs:ogre_guard:860', { x: 2503, y: 3012 }, 'EAST', { respawn: false });
         ({ player, time } = await scene.begin());
         await time.advance(2);
         // Known to every guard: the relic shown, the rock cake eaten, the gold paid

@@ -63,12 +63,9 @@ describe('Watch Tower', () => {
         await walker.closeScreen();
         return text;
     };
-    /** Rested between the fights that are not this quest's. */
     const rests = () => walker.me.skills.setHitpoints(99);
     const goes = async ([x, y]: readonly [number, number], near = 1) => {
-        rests();
         await walker.go(x, y, near);
-        rests();
     };
     const goesUp = async (): Promise<string> => {
         await goes(BY_LADDER);
@@ -82,7 +79,7 @@ describe('Watch Tower', () => {
         await walker.use(17122, 'Climb-down');
         expect(walker.at.level).toBe(0);
     };
-    const wizard = async (choices: string[] = []) => said(await walker.talk('Watchtower Wizard', choices));
+    const wizard = async (choices: string[] = []) => said(await walker.talk('Watchtower wizard', choices));
     const entersCity = async () => {
         await goes(NORTH_WEST_GATE, 0);
         await walker.use(2788, 'Open');
@@ -147,6 +144,14 @@ describe('Watch Tower', () => {
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
+        // Whoever goes there takes food and prayers along: here they are whole again each tick, as the ogres, demons and dragons about are not what is looked at
+        const step = walker.step.bind(walker);
+        walker.step = async (ticks = 1) => {
+            for (let n = 0; n < ticks; n++) {
+                rests();
+                await step();
+            }
+        };
     }, 240_000);
 
     afterAll(async () => {
@@ -232,7 +237,6 @@ describe('Watch Tower', () => {
             await goes([2577, 3024], 2);
             await walker.talk('Gorad', [], 'Talk-to', 0);
             for (let rounds = 0; rounds < 20 && !walker.count('rs:ogre_tooth'); rounds++) {
-                rests();
                 await walker.useNpc('Gorad', 'Attack', { quiet: 4 }).catch(() => walker.step(5));
             }
             expect(walker.count('rs:ogre_tooth')).toBe(1);
@@ -259,7 +263,7 @@ describe('Watch Tower', () => {
             expect(heard(`I think these fit together, but I can't seem to make them fit.`)).toHaveLength(1);
             await goesUp();
             for (const part of Object.values(Part)) {
-                await walker.useOn(part, 'Watchtower Wizard', 'npc');
+                await walker.useOn(part, 'Watchtower wizard', 'npc');
             }
             expect([walker.count(RELIC), stage()]).toEqual([1, Stage.hasRelic]);
             await goesDown();

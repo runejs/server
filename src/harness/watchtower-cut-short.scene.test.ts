@@ -145,6 +145,10 @@ describe('Watch Tower, cut short', () => {
         hero = new Fighter(scene, time, begun.second!);
         other = scene.world.playerList.find(player => player && player.username !== scene.secondUsername)!;
         await hero.channel.openTab(3);
+        // They break into every talk in the market and the enclave, as in the game: not what is looked at here
+        for (const key of ['rs:ogre', 'rs:ogre:115', 'rs:ogre_chieftain', 'rs:blue_dragon', 'rs:greater_demon']) {
+            scene.world.findNpcsByKey(key).forEach(npc => npc.despawn());
+        }
     }, 300_000);
 
     afterAll(async () => {
@@ -305,6 +309,7 @@ describe('Watch Tower, cut short', () => {
             await reads('rs:shaman_robe', 'Search');
             expect(held(Crystal.shaman)).toBe(1);
             await useObject(2816, 'Mine', new Position(2591, 9448, 0));
+            await time.advance(4);
             expect(held(Crystal.rock)).toBe(1);
             set('complete');
             carries('rs:shaman_robe');
