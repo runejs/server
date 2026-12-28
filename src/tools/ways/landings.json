@@ -1,4 +1,22 @@
 {
+    "Ah Za Rhoon: down the rope into it, through its cave-in, and out onto the lake's shore by raft or ledge": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2920, 2998, 0]],
+        "at": [[2898, 9401, 0], [2888, 9283, 0], [2887, 9374, 0], [2931, 2953, 0], [2932, 2945, 0]]
+    },
+    "The tomb of Bervirius, by the crawl under Cairn Isle's stacked rocks, and out by its handholds": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2762, 2989, 0]],
+        "at": [[2760, 9389, 0], [2765, 2976, 0]]
+    },
+    "Rashiliyia's tomb: through the hill's doors behind the palms, its gate, and down its rocks": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2916, 3093, 0]],
+        "at": [[2929, 9525, 0], [2929, 9515, 0], [2928, 9511, 0]]
+    },
     "Swensen's maze under his house, and on from room to room by its portals, or astray: down his ladder for whoever takes his trial, and never again": {
         "in": "src/plugins/quests/the-fremennik-trials/maze.ts",
         "quest": "rs:the_fremennik_trials",
