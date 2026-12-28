@@ -24,6 +24,10 @@ describe('Digsite Quest, cut short', () => {
     const BUSH = { x: 3357, y: 3372 };
     const BY_BUSH = new Position(3358, 3372, 0);
     const BARREL = { x: 3364, y: 3378 };
+    const BY_GUIDE = new Position(3376, 3376, 0);
+    /** One of the four stands at 3360,3409. */
+    const BY_ORANGE = new Position(3360, 3407, 0);
+    const ORANGE = 616;
     const BY_BARREL = new Position(3364, 3379, 0);
     const BY_BRICKS = new Position(3379, 9826, 0);
     const BY_TABLET = new Position(3373, 9747, 0);
@@ -52,7 +56,6 @@ describe('Digsite Quest, cut short', () => {
     const carries = (keys: string[], who = hero.player) => {
         who.inventory.clear();
         keys.forEach(key => who.giveItem({ itemId: gameId(key), amount: 1 }));
-        who.sendQuestVarps(QUEST_ID);
     };
     const put = async (at: Position, who = hero.player) => {
         who.interfaceState.closeAllSlots();
@@ -293,6 +296,59 @@ describe('Digsite Quest, cut short', () => {
     );
 
     it(
+        'keeps what was done before it was asked for: the barrel, the tea, the teddy and the cup',
+        async () => {
+            set(Stage.notStarted);
+            carries(['rs:trowel']);
+            await put(BY_BARREL);
+            await uses('rs:trowel', at(BARREL));
+            await until(() => stateOf(hero.player).barrelIsOpen);
+            await hearsOut();
+            carries(['rs:cup_of_tea']);
+            await put(BY_GUIDE);
+            await talksTo('Panning guide');
+            await hero.talksUntil(() => stateOf(hero.player).hadTea);
+            await put(WITH_EXAMINER);
+            await talksTo('Examiner');
+            await hero.talksUntil(() => stageOf(hero.player) === Stage.needsStamp, ['Can I take an exam?']);
+            expect(stateOf(hero.player)).toMatchObject({ barrelIsOpen: true, hadTea: true });
+
+            // Found before its student has said a word of it: asked for all the same, and then given
+            set(Stage.firstExam);
+            carries(['rs:special_cup']);
+            await put(BY_ORANGE);
+            const orange = ({ type, id }: EntityView) => type === 'npc' && id === ORANGE;
+            await hero.clicks('Talk-to', orange);
+            await hero.talksUntil(() => stateOf(hero.player).asked.includes('orange'));
+            expect([held('rs:special_cup'), stateOf(hero.player).told]).toEqual([1, []]);
+            await hero.clicks('Talk-to', orange);
+            await hero.talksUntil(() => stateOf(hero.player).told.includes('orange'));
+            expect(held('rs:special_cup')).toBe(0);
+        },
+        PLAY,
+    );
+
+    it(
+        'has the expert see the talisman before the exams are passed, and the workman wait with his leave until they are',
+        async () => {
+            set(Stage.thirdExam);
+            carries(['rs:ancient_talisman']);
+            await put(WITH_EXPERT);
+            await uses('rs:ancient_talisman', npc('Archaeological expert'));
+            await hero.talksUntil(() => held('rs:invitation_letter') === 1);
+            await put(BY_SOUTH_WINCH);
+            await uses('rs:invitation_letter', npc('Digsite workman'));
+            await hearsOut();
+            expect([stageOf(hero.player), held('rs:invitation_letter')]).toEqual([Stage.thirdExam, 1]);
+            set(Stage.needsFind, stateOf(hero.player));
+            await uses('rs:invitation_letter', npc('Digsite workman'));
+            await hero.talksUntil(() => stageOf(hero.player) === Stage.mayGoDown);
+            expect(held('rs:invitation_letter')).toBe(0);
+        },
+        PLAY,
+    );
+
+    it(
         'finds the tablet there again when it is lost before the expert has it, and is done with it',
         async () => {
             set(Stage.wayIsOpen, { ropes: ['south'] });
@@ -305,7 +361,8 @@ describe('Digsite Quest, cut short', () => {
                 await put(BY_TABLET);
                 await hero.clicks('Take', thing('Stone Tablet'));
                 await until(() => held('rs:stone_tablet') === 1, 12);
-                await leavesAndComesBack();
+                // Lost without the client being told what that means for the altar: the way down again is to show it
+                expect((await hero.channel.look(4)).entities.some(thing('Stone Tablet'))).toBe(false);
             }
             // One taken is not everybody's
             await put(BY_TABLET, them());

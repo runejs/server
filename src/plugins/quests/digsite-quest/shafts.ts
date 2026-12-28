@@ -12,7 +12,7 @@ import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { takeExactly } from '@plugins/travel/fare';
 import { workmanSays } from './people';
-import { CHEST_KEY, INVITATION, ROPE, Stage, type Winch, carries, goesFrom, isDone, stageOf, stateOf, update } from './stages';
+import { CHEST_KEY, INVITATION, QUEST_ID, ROPE, Stage, type Winch, carries, goesFrom, isDone, stageOf, stateOf, update } from './stages';
 
 /**
  * The two winches, and who is met below: area_digsite.rs2, digsite_workman.rs2 and private_dig_worker.rs2, with the ticks of OSRS recording 3231.
@@ -69,6 +69,8 @@ const goesDown = async (player: Player, { lands }: Shaft): Promise<void> => {
         return;
     }
     player.skills.addExp('agility', GOES_DOWN_XP);
+    // Whoever has lost the tablet since is to see it lie there again
+    player.sendQuestVarps(QUEST_ID);
     player.teleport(new Position(lands.x, lands.y + (stageOf(player) < Stage.wayIsOpen ? WITH_BRICKS : 0), 0));
     player.sendMessage('You find yourself in a cavern...');
 };
