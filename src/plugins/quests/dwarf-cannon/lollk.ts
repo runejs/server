@@ -5,6 +5,7 @@ import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { makesRoomAt } from '@plugins/quests/makes-room';
@@ -91,6 +92,21 @@ const comesOut = async (player: Player): Promise<Npc> => {
     return lollk;
 };
 
+/** One tile, and one comes out on it after another: two who untie him in the same tick would both find it free. */
+const lastOut = new WeakMap<WorldInstance, Promise<unknown>>();
+const inTurn = <T>(instance: WorldInstance, comes: () => Promise<T>): Promise<T> => {
+    const turn = (lastOut.get(instance) ?? Promise.resolve()).then(comes, comes);
+    lastOut.set(instance, turn);
+    return turn;
+};
+
+/** One of the three tiles the crate is searched from is the one he comes out on, and another's Lollk may stand there still. */
+const hasRoomToComeOut = async (player: Player, stood: Position): Promise<Npc | undefined> => {
+    await makesRoomAt(COMES_OUT_AT, player);
+    const hasSteppedAside = stood.equals(COMES_OUT_AT) && player.position.withinInteractionDistance(COMES_OUT_AT);
+    return isStillThere(player, hasSteppedAside ? player.position : stood) ? comesOut(player) : undefined;
+};
+
 export const searchesLollksCrate = async ({ player }: ObjectInteractionAction): Promise<void> => {
     if (unties.has(player)) {
         return;
@@ -109,19 +125,18 @@ export const searchesLollksCrate = async ({ player }: ObjectInteractionAction): 
     if (!(await waitsThere(player, 0))) {
         return;
     }
-    // One of the three tiles the crate is searched from is the one he comes out on, and another's Lollk may stand there still
+    // Before their turn comes: whoever goes meanwhile has not freed him
     const stood = player.position.copy();
     unties.add(player);
+    let lollk: Npc | undefined;
     try {
-        await makesRoomAt(COMES_OUT_AT, player);
+        lollk = await inTurn(player.instance, () => hasRoomToComeOut(player, stood));
     } finally {
         unties.delete(player);
     }
-    const hasSteppedAside = stood.equals(COMES_OUT_AT) && player.position.withinInteractionDistance(COMES_OUT_AT);
-    if (!isStillThere(player, hasSteppedAside ? player.position : stood)) {
+    if (!lollk) {
         return;
     }
-    const lollk = await comesOut(player);
     lollk.face(player);
     lollk.say('Hooray!');
     await isThanked(player, lollk);
