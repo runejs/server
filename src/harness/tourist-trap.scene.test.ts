@@ -52,7 +52,7 @@ describe('The Tourist Trap', () => {
     const said = (lines: string[]): string => lines.join(' / ');
     /**
      * Watches the rails tick by tick as something is done: there is one cart at all times, the map's or another, never none and never two; each other stands where
-     * it starts before it rolls, and is seen where it arrives. Gives their kinds, and how long after the barrel was out of the hands the first was there.
+     * it starts before it rolls, and gets to where it is going. Gives their kinds, and how long after the barrel was out of the hands the first was there.
      */
     const watchesCart = async (
         at: { x: number; y: number },
@@ -81,7 +81,7 @@ describe('The Tourist Trap', () => {
         kinds.forEach((key, nth) => {
             const way = seen.flatMap(({ others }) => others.filter(each => each.key === key)).map(({ x, y }) => ({ x, y }));
             const [from, to] = nth === 0 ? [at, turnsAt] : [turnsAt, at];
-            expect([way[0], way.at(-1), way.at(-2)]).toEqual([from, to, to]);
+            expect([way[0], way[1], way.at(-1)]).toEqual([from, from, to]);
         });
         const first = seen.find(({ others }) => others.length)!.tick;
         return [kinds, first - (ticksOf(journal, 'gesture', SETS_DOWN)[0] ?? first)];
