@@ -145,7 +145,7 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
             return false;
         }
         // A spell of the other book cannot be cast, as a staff set to an Ancient spell finds after the altar
-        if (!canCast(attacker, spell) || (spell.book ?? 'standard') !== spellbookOf(attacker)) {
+        if (!canCast(attacker, spell, target) || (spell.book ?? 'standard') !== spellbookOf(attacker)) {
             // A staff that cannot cast its spell forgets it, as the game's does
             if (options.autocast) {
                 clearAutocast(attacker);
