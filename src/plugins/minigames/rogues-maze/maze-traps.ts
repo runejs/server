@@ -17,8 +17,10 @@ import { isInMaze, putOut, runOf, spend } from './maze-run';
  * On that film a trap in the floor springs with its line, and three ticks later the player is out. The dive past pendulums, blades
  * and saws is in Jagex's own pictures (Knowledge Base, article 1985), and is the Brimhaven arena's. The costs are that article's.
  *
- * UNVERIFIED (CW-90): what is seen and heard of each trap but the spikes in the floor, and the line for one in a wall. The animations
- * and sounds are the maze's own, put together by Jagex's names for them. A film or a recording of each springing would settle it.
+ * Which movement is whose, Jagex's names for them say, and the cache bears them out: each moves the parts its trap's model is made of.
+ *
+ * UNVERIFIED (CW-90): what is heard of each trap, put together by Jagex's names for the sounds, and the line for one in a wall. A film or a recording of
+ * each springing would settle it.
  */
 export const Seq = { SPIKED: 1113, SPRUNG: 2239, CHOKED: 2241, BLOWN_UP: 2242, SEARCH_FLOOR: 2244, SEARCH_WALL: 2246, DIVE: 1115 };
 interface Springs {
@@ -33,7 +35,8 @@ const IN_THE_WALL = 'You triggered a wall trap!';
 const SPRINGS: Record<TrapKind, Springs> = {
     spikes: { seq: 1111, player: Seq.SPIKED, sound: 'rs:sound/floor_spikes', line: IN_THE_FLOOR },
     explosion: { seq: 2202, player: Seq.BLOWN_UP, sound: 'rs:sound/explosion', line: IN_THE_FLOOR },
-    spring: { player: Seq.SPRUNG, sound: 'rs:sound/spring_floor', line: IN_THE_FLOOR },
+    // The plate goes up on its coil in the moment they do
+    spring: { seq: 2207, player: Seq.SPRUNG, sound: 'rs:sound/spring_floor', line: IN_THE_FLOOR },
     'wall-spikes': { seq: 2195, player: Seq.SPIKED, sound: 'rs:sound/floor_spikes', line: IN_THE_WALL },
     gas: { seq: 2200, player: Seq.CHOKED, sound: 'rs:sound/gas_hiss', line: IN_THE_WALL },
     crusher: { seq: 2211, player: Seq.SPIKED, sound: 'rs:sound/wall_crusher', line: IN_THE_WALL },
