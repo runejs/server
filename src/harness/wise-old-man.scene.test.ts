@@ -18,6 +18,7 @@ describe('the Wise Old Man', () => {
     const UPSTAIRS = { x: 3089, y: 3253, level: 1 };
     const SCROLL = 220;
     const DEATH = 2169;
+    const STIRS = 2168;
     const JOB = 'What did you ask me to do?';
 
     let scene: Scene;
@@ -175,18 +176,24 @@ describe('the Wise Old Man', () => {
 
     it('has a bed that anybody may kick, and a thing under it for one he has asked', async () => {
         await goes(UPSTAIRS);
+        // It stirs by itself, at the latest in the 29th tick
+        const { observations } = await time.advance(30);
+        expect(observations.some(seen => JSON.stringify(seen).includes(String(STIRS)))).toBe(true);
         await i.starts('Bed', 'Kick');
         await time.advance(4);
         expect(bed.key).toBe('rs:bed');
+        const jingles = jest.spyOn(i.self().music, 'jingle');
         asked({ kind: 'monster' });
         await i.starts('Bed', 'Kick');
         await time.advance(3);
         expect(bed.key).toBe('rs:thing_under_the_bed');
+        expect(jingles.mock.calls.flat()).toEqual(['rs:thing_under_the_bed']);
+        jingles.mockRestore();
         const falls: number[] = [];
         await i.starts('Thing under the bed', 'Attack');
         for (let tick = 0; tick < 150 && bed.exists; tick++) {
-            const { observations } = await time.advance(1);
-            if (observations.some(seen => JSON.stringify(seen).includes(String(DEATH)))) {
+            const seenNow = (await time.advance(1)).observations;
+            if (seenNow.some(seen => JSON.stringify(seen).includes(String(DEATH)))) {
                 falls.push(tick);
             }
         }

@@ -49,7 +49,12 @@ const boxOf = ({ item: first, second, text: words, scale, y }: Unlock): Dialogue
  * after that, as on film: Smithing's sword and armour come first (_z-_WIzU0Ww, 11 January 2007, at 1:20). The fireworks are
  * the ordinary ones, with the level-up box, and there are no more of them with this one.
  */
-export const handler: widgetInteractionActionHandler = async ({ player, widgetId }) => {
+export const handler: widgetInteractionActionHandler = async ({ player, widgetId, childId }) => {
+    if (!player.interfaceState.tellsOfALevel) {
+        // The box with other words in it, as the Wise Old Man's blessing has it: read like any other
+        player.interfaceState.closeWidget('chatbox', widgetId, childId);
+        return;
+    }
     await player.interfaceState.readOnAfterALevel(async () => {
         const skill = skillByWidget.get(widgetId);
         if (skill === undefined) {
