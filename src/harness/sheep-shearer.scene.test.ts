@@ -17,6 +17,7 @@ describe('Sheep Shearer', () => {
     const BESIDE_FRED = { x: 3190, y: 3272 };
     /** Fred's sheep field, east of the farmhouse. */
     const IN_THE_FIELD = { x: 3200, y: 3268 };
+    const FLOCK = ['rs:sheep', 'rs:ram', 'rs:spy_penguin_sheep'];
     const QUEST = 'rs:sheep_shearer';
     /** The world map's general store and spinning wheel icons as items (Jagex's ..._icon_dummy). */
     const GENERAL_STORE_ICON = 5094;
@@ -182,6 +183,14 @@ describe('Sheep Shearer', () => {
             expect(server().inventory.has(id('rs:shears'))).toBe(true);
             // Out in the open field east of the farmhouse, where the client can see it
             server().teleport(new Position(IN_THE_FIELD.x, IN_THE_FIELD.y));
+            // Without those that graze there: one that steps into its way as it sets off costs it a tick
+            const grazing = scene.world.npcList.filter(
+                npc =>
+                    npc?.exists &&
+                    FLOCK.some(key => npc.key.startsWith(key)) &&
+                    npc.position.withinInteractionDistance(server().position, 10),
+            );
+            grazing.forEach(npc => npc!.despawn());
             const theThing = await scene.world.spawnNpc('rs:spy_penguin_sheep', new Position(IN_THE_FIELD.x + 2, IN_THE_FIELD.y), 'WEST');
             await time.advance(3);
             const seen = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.index === theThing.worldIndex)!;
