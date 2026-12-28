@@ -254,4 +254,21 @@ describe('falling off agility shortcuts', () => {
             expect(slipped.xp).toBeCloseTo(1);
         },
     );
+
+    it('puts whoever leaves the world caught in the jutting wall on its far side', async () => {
+        await user.put([2400, 4402]);
+        const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(false);
+        try {
+            await user.use(12127, [2400, 4403], 'Squeeze-past');
+            for (let waited = 0; self().position.y !== 4403 && waited < 8; waited++) {
+                await time.advance(1);
+            }
+            expect(self().position.y).toBe(4403);
+            await scene.relog(time);
+        } finally {
+            footing.mockRestore();
+        }
+        await time.advance(2);
+        expect([self().position.x, self().position.y]).toEqual([2400, 4404]);
+    });
 });
