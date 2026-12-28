@@ -281,6 +281,8 @@ describe('Shilo Village, cut short', () => {
     it(
         'has her remains at the feet with a full pack, and takes them up from there without another fight',
         async () => {
+            // Whoever is struck all the while stands there until the remains have gone again: Nazastarool was woken in the part before
+            scene.world.npcList.forEach(npc => npc && /^rs:(nazastarool|undead_one)/.test(npc.key) && npc.despawn());
             inQuest(Stage.unlockedTomb, { beaten: [1, 2, 3] });
             carries(Item.beads);
             hale();
