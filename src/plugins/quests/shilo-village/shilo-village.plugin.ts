@@ -127,7 +127,8 @@ export default {
     ],
     hooks: [
         ...classicTalkHooks('rs:mosol_rei', QUEST_ID, talkToMosol),
-        ...classicTalkHooks('rs:trufitus', QUEST_ID, talkToTrufitus),
+        // Before the quest and after it, ahead of what Jungle Potion has him say to who has done that
+        ...classicTalkHooks('rs:trufitus', QUEST_ID, talkToTrufitus).map(hook => ({ ...hook, priority: Math.max(hook.priority ?? 0, -9) })),
 
         // The mound
         { ...clicked, objectIds: MOUNDS, options: 'look-at', scriptArriveDelay: true, handler: looksAtMound },

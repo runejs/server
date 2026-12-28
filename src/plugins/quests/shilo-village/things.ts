@@ -7,6 +7,7 @@ import { type DialogueTree, dialogue, execute, titled } from '@engine/world/acto
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { freeTileAround } from '@plugins/combat/core/squares';
+import { showScroll } from '@plugins/items/books/papers.plugin';
 import type { DropRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
@@ -20,7 +21,6 @@ import { Item, carries, gives, isDone, notes, notesOf, says } from './stages';
 
 // Read
 
-const SCROLL = { screen: 220, firstLine: 1, lines: 12 };
 const PAGES = {
     tattered: [
         '',
@@ -75,12 +75,9 @@ const PAGES = {
         'draining on the body...',
     ],
 };
-const opens = (player: Player, page: keyof typeof PAGES): void => {
-    for (let line = 0; line < SCROLL.lines; line++) {
-        player.modifyWidget(SCROLL.screen, { childId: SCROLL.firstLine + line, text: PAGES[page][line] ?? '' });
-    }
-    player.interfaceState.openWidget(SCROLL.screen, { slot: 'screen', multi: false });
-};
+const BLACK = '000000';
+/** Black but for the first, which is in the scroll's own yellow. */
+const opens = (player: Player, page: keyof typeof PAGES): void => showScroll(player, PAGES[page], page === 'tattered' ? undefined : BLACK);
 
 export const readsPlaque: itemInteractionActionHandler = ({ player }) =>
     void says(
