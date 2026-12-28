@@ -1,12 +1,14 @@
 import { widgets } from '@engine/config/config-handler';
+import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { Conversation } from './util/conversation';
 
-/** Falador's east bank, whose booths are another object (11758) than Varrock's and Al Kharid's. */
-describe("Falador's bank booths", () => {
+/** Falador's east bank, whose booths are another object (11758) than Varrock's and Al Kharid's; and three whose banker is not the common one. */
+describe('bank booths', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -47,6 +49,22 @@ describe("Falador's bank booths", () => {
         await time.advance(2);
         expect(await bankIsOpen()).toBe(true);
         await shuts();
+    });
+
+    it.each([
+        ["Canifis', a level up in the map", [3511, 3480], 'Good day, how may I help you?'],
+        ["Port Phasmatys', whose ghost nobody understands", [3688, 3467], 'Woooo wooo wooooo woooo'],
+        ["the Warriors' Guild's", [2844, 3543], 'Greetings warrior, how may I help you?'],
+    ] as const)('have their own banker speak: %s', async (_, [x, y], words) => {
+        self().teleport(new Position(x, y, 0));
+        await time.advance(5);
+        await uses('Use');
+        const talk = new Conversation(player, time);
+        await talk.until(words);
+        expect(await bankIsOpen()).toBe(false);
+        await shuts();
+        self().teleport(new Position(3012, 3356, 0));
+        await time.advance(5);
     });
 
     it('open the bank at once with no banker by', async () => {
