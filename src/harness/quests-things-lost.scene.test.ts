@@ -432,7 +432,9 @@ describe('What is lost on a quest', () => {
         async () => {
             for (let lost = 0; lost < 2; lost++) {
                 await stands(PIRATES_TREASURE, TreasureStage.receivedKey, [3053, 3252]);
-                expect(await hears(walker.talk('Redbeard Frank'))).toContain('I took the precaution to have another one made.');
+                expect(await hears(walker.talk('Redbeard Frank', ['Do you have anything for trade?']))).toContain(
+                    'I took the precaution to have another one made.',
+                );
                 expect(counts('rs:chest_key')).toEqual([1]);
 
                 await stands(ERNEST, ErnestStage.spokenToOddenstein, [3086, 3360], { items: ['rs:spade'] });
