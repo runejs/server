@@ -18,11 +18,10 @@ const [WRENCH, PLIERS, HOOK] = [0, 1, 2];
 const TOOL_FOR: Record<number, number> = { [WINDOW.parts.safety]: PLIERS, [WINDOW.parts.spring]: HOOK, [WINDOW.parts.gear]: WRENCH };
 
 /**
- * The works' movements, by Jagex's names for them (mcannon_interface_...). Those of a part being turned stay on their last frame; the idle ones and
- * the gear's go round.
- *
- * UNVERIFIED (CQ-122): which is shown when, read from those names, as nobody shows the window; and that each part may be turned back again, for which
- * there are movements. A film of it would settle both.
+ * The works' movements, by Jagex's names for them (mcannon_interface_...): each can only follow one that ends as it begins, which leaves one place
+ * for every one of the twelve (measured part by part in the cache; the map is at the end of dwarf-cannon-should-be-so.md). The works tremble while
+ * the safety is on, and stand still on the last picture with it off. The guides' order is the one way through without a jump: the switch off, the
+ * spring on, the gear; and either part may be turned back.
  */
 const Works = {
     idle: { bare: 3196, sprung: 3197 },
@@ -32,12 +31,28 @@ const Works = {
     springOff: { safe: 3203, unsafe: 4156 },
     gear: { bare: 3204, sprung: 3205 },
 } as const;
-/** The gear's movement once round, 126 cycles with the spring; 2009scape shuts the window after as many ticks. */
+/** A part takes 34 cycles to turn, on or off. */
+const PART_TURNS_FOR = 2;
+/** The gear with the spring goes round in 126 cycles; 2009scape shuts the window after five ticks. */
 const GEAR_TURNS_FOR = 5;
 
 const moves = (player: Player, movement: number): void =>
     player.outgoingPackets.playWidgetAnimation(WINDOW.widgetId, WINDOW.works, movement);
 const isOpen = (player: Player): boolean => !!player.interfaceState.findWidget(WINDOW.widgetId);
+
+/**
+ * With the safety on the works tremble again once the part has turned.
+ *
+ * UNVERIFIED (CQ-122): that they do so then: the movement for it with the spring set (3197) has no other place. A film of the window would settle it.
+ */
+const tremblesAgain = async (player: Player): Promise<void> => {
+    const turned = worksOf(player);
+    await schedule(PART_TURNS_FOR);
+    const { safetyIsOn, springIsSet } = worksOf(player);
+    if (player.inWorld && isOpen(player) && safetyIsOn && turned.safetyIsOn && turned.springIsSet === springIsSet) {
+        moves(player, springIsSet ? Works.idle.sprung : Works.idle.bare);
+    }
+};
 
 const opensWindow = (player: Player): void => {
     setWorks(player, null);
@@ -84,20 +99,19 @@ export const picksUpCannon = async ({ player }: ObjectInteractionAction): Promis
 
 const turnsGear = async (player: Player): Promise<void> => {
     const { safetyIsOn, springIsSet } = worksOf(player);
-    moves(player, springIsSet ? Works.gear.sprung : Works.gear.bare);
-    const isRight = safetyIsOn && springIsSet;
-    if (isRight) {
-        goesFrom(player, Stage.hasToolkit, Stage.mendedCannon);
-        player.sendMessage("Well done! You've fixed the cannon! Better go and tell Captain Lawgof.");
-    }
-    await schedule(GEAR_TURNS_FOR);
-    if (!player.inWorld || !isOpen(player)) {
+    if (safetyIsOn) {
+        // UNVERIFIED (CQ-122): that nothing is said. There is no movement of the gear with the safety on
         return;
     }
-    if (isRight) {
+    moves(player, springIsSet ? Works.gear.sprung : Works.gear.bare);
+    if (!springIsSet) {
+        return;
+    }
+    goesFrom(player, Stage.hasToolkit, Stage.mendedCannon);
+    player.sendMessage("Well done! You've fixed the cannon! Better go and tell Captain Lawgof.");
+    await schedule(GEAR_TURNS_FOR);
+    if (player.inWorld && isOpen(player)) {
         player.interfaceState.closeAllSlots();
-    } else if (worksOf(player).safetyIsOn === safetyIsOn && worksOf(player).springIsSet === springIsSet) {
-        moves(player, springIsSet ? Works.idle.sprung : Works.idle.bare);
     }
 };
 
@@ -126,12 +140,14 @@ export const pressesPart = async ({ player, buttonId }: ButtonAction): Promise<v
             setWorks(player, { safetyIsOn: !safetyIsOn });
             const turned = safetyIsOn ? Works.safetyOff : Works.safetyOn;
             moves(player, springIsSet ? turned.sprung : turned.bare);
+            await tremblesAgain(player);
             return;
         }
         case WINDOW.parts.spring: {
             setWorks(player, { springIsSet: !springIsSet });
             const turned = springIsSet ? Works.springOff : Works.springOn;
             moves(player, safetyIsOn ? turned.safe : turned.unsafe);
+            await tremblesAgain(player);
             return;
         }
         default:

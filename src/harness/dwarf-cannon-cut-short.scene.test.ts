@@ -349,7 +349,7 @@ describe('Dwarf Cannon, cut short', () => {
             hero.player.interfaceState.closeAllSlots();
             await time.advance(1);
             await opens();
-            expect(await works()).toBe(0);
+            expect(await works()).toBe(0b01000);
             await presses(pliers, safety, hook, spring, wrench, gear);
             expect(stage()).toBe(Stage.mendedCannon);
             await leavesAndComesBack();

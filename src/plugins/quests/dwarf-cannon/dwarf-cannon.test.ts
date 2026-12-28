@@ -65,9 +65,11 @@ describe('Dwarf Cannon', () => {
         it('are mended by the pliers on the switch, the hook on the spring and the wrench on the gear', async () => {
             const at = playerAt(Stage.hasToolkit);
             await presses(at, PLIERS, safety, HOOK, spring, WRENCH);
-            expect(varps(at)).toMatchObject({ 2235: 1, 2236: 0, 2237: 0, 2238: 1, 2239: 1 });
+            expect(varps(at)).toMatchObject({ 2235: 1, 2236: 0, 2237: 0, 2238: 0, 2239: 1 });
             expect(stageOf(at.player)).toBe(Stage.hasToolkit);
             await presses(at, gear);
+            // Each begins as the one before it ends: from the trembling works to the gear with the spring
+            expect(at.movements).toEqual([3200, 4155, 3205]);
             expect([stageOf(at.player), at.isOpen(), at.told]).toEqual([
                 Stage.mendedCannon,
                 false,
@@ -85,19 +87,20 @@ describe('Dwarf Cannon', () => {
             expect([at.told, at.movements, worksOf(at.player).safetyIsOn, worksOf(at.player).springIsSet]).toEqual([
                 [line],
                 [],
-                false,
+                true,
                 false,
             ]);
         });
 
-        it.each<[string, number[]]>([
-            ['nothing set', [WRENCH, gear]],
-            ['the spring alone', [HOOK, spring, WRENCH, gear]],
-            ['the switch alone', [PLIERS, safety, WRENCH, gear]],
-            ['the switch turned back', [PLIERS, safety, HOOK, spring, PLIERS, safety, WRENCH, gear]],
-        ])('are not mended by the gear with %s', async (_, buttons) => {
+        it.each<[string, number[], number[]]>([
+            ['the safety on and no spring', [WRENCH, gear], []],
+            ['the spring set and the safety on', [HOOK, spring, WRENCH, gear], [3202, 3197]],
+            ['the safety off and no spring', [PLIERS, safety, WRENCH, gear], [3200, 3204]],
+            ['the safety turned back', [PLIERS, safety, HOOK, spring, PLIERS, safety, WRENCH, gear], [3200, 4155, 3199, 3197]],
+        ])('are not mended by the gear with %s', async (_, buttons, movements) => {
             const at = playerAt(Stage.hasToolkit);
             await presses(at, ...buttons);
+            expect(at.movements).toEqual(movements);
             expect([stageOf(at.player), at.isOpen(), at.told]).toEqual([Stage.hasToolkit, true, []]);
         });
     });

@@ -65,7 +65,8 @@ export interface Works {
     springIsSet: boolean;
 }
 const works = new WeakMap<Player, Works>();
-const UNTOUCHED: Works = { tool: null, safetyIsOn: false, springIsSet: false };
+/** As the window opens the safety is on: every movement begins where one before it ends, and 3196 has the lever so (rune-js-cutscenes, measured). */
+const UNTOUCHED: Works = { tool: null, safetyIsOn: true, springIsSet: false };
 export const worksOf = (player: Player): Works => works.get(player) ?? UNTOUCHED;
 export const setWorks = (player: Player, changes: Partial<Works> | null): void => {
     works.set(player, changes ? { ...worksOf(player), ...changes } : UNTOUCHED);
