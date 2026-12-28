@@ -9032,6 +9032,18 @@
             "ranged": 1,
             "magic": 1
         },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
         "animations": {
             "attack": 2167,
             "defend": 2168,

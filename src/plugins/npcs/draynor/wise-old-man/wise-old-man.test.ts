@@ -7,6 +7,11 @@ import { CORRESPONDENTS, onScroll } from './letters';
 import { type Reward, drawsReward } from './pay';
 import { THINGS } from './things';
 
+jest.mock('@server/game/game-server', () => {
+    const { Filestore } = jest.requireActual('@runejs/filestore');
+    return { filestore: new Filestore('cache', { xteas: {} }) };
+});
+
 const SCROLL_LINES = 12;
 
 const playerWith = ({ level = 99, done = [] as string[], bank = [] as string[] } = {}): Player =>
@@ -43,7 +48,7 @@ describe("the Wise Old Man's favours", () => {
 
     it('have letters that fit the scroll', () => {
         for (const { letter } of Object.values(CORRESPONDENTS)) {
-            expect(onScroll(letter).length).toBeLessThanOrEqual(SCROLL_LINES);
+            expect([letter[0], onScroll(letter).length <= SCROLL_LINES]).toEqual([letter[0], true]);
         }
     });
 });

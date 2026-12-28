@@ -11,6 +11,8 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
  * wrote down job by job in June 2009 bear them out, all but one: Prayer 210, 213, 213 and 412, coins 188 to 211 and 991, a gem. The runes were exactly ten
  * sets both times and the herbs exactly three and ten, so the wikis' "up to" is taken as the number itself.
  *
+ * Snape grass seeds are in today's lists, and not in our cache.
+ *
  * UNVERIFIED (RT-8): that last; the odds among the gems but for the red topaz, 2 in 25 (Ash, 9 October 2023), and among the seeds, of which the wikis say no more than
  * common, uncommon and rare; that three seeds are drawn or thirteen (what the player of 2009 got); and that a letter pays as the easy things do.
  */
@@ -69,7 +71,7 @@ const SEEDS = [
         ...['guam', 'marrentill', 'tarromin', 'toadflax', 'harralander', 'watermelon', 'rosemary', 'krandorian', 'redberry'],
         ...['dwellberry', 'asgarnian', 'sweetcorn', 'whiteberry', 'wildblood'],
     ].map(weighing(4)),
-    ...['limpwurt', 'snape_grass'].map(weighing(1)),
+    ...['limpwurt'].map(weighing(1)),
 ];
 
 const drawn = <T>(table: readonly [T, number][]): T => {
