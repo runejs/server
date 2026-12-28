@@ -7,6 +7,7 @@ import { combatStateOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/cor
 import { dealDamage } from '@plugins/combat/core/hits';
 import { comesFor } from '@plugins/quests/own-foe';
 import { DRAUGEN, locates } from '@plugins/quests/the-fremennik-trials/hunt';
+import { LALLI } from '@plugins/quests/the-fremennik-trials/lalli';
 import {
     QUEST_ID,
     TradeStep,
@@ -214,11 +215,16 @@ describe('The Fremennik Trials', () => {
             await put(2771, 3620);
             expect(await hears(walker.talk('Lalli'))).toContain('You have a cunning plan to trick this troll.');
 
+            // He strolls, and speaks up at the pot only within five tiles of whoever stands there, as in Lost City
+            const [lalli] = scene.world.findNpcsByKey(LALLI);
+            lalli.haltRandomMovement();
+            lalli.teleport(lalli.initialPosition.copy());
             give('rs:cabbage', 'rs:potato', 'rs:onion');
             for (const key of ['rs:onion', 'rs:cabbage', 'rs:pet_rock']) {
                 expect(await hears(walker.useOn(key, "Lalli's Stew", 'object'))).toContain('Not just yet...');
             }
             expect(await hears(walker.useOn('rs:potato', "Lalli's Stew", 'object'))).toContain('That are delicious!');
+            lalli.resumeWandering();
             expect(await hears(walker.talk('Lalli'))).toContain('All you got is worthless golden fleece!');
             expect(walker.count('rs:golden_fleece')).toBe(1);
         },
