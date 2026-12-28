@@ -186,7 +186,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
-    'rs:eadgars_ruse': 250,
+    'rs:eadgars_ruse': 260,
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
     'rs:fight_arena': 260,
