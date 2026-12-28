@@ -218,7 +218,7 @@ const whatsThatThen = (): DialogueTree => [
     player => [Mood.neutral, `What's that then?`],
     slave => [
         Mood.neutral,
-        `<col=000080>-- The slave rattles the chains on his arms loudly. -- These bracelets, I can't seem to get them off. If I could get them off, I'd be able to climb my way out of here.</col>`,
+        `<col=000080>-- The slave rattles the chains on his arms loudly. --</col> These bracelets, I can't seem to get them off. If I could get them off, I'd be able to climb my way out of here.`,
     ],
     options => [
         `I can try to undo them for you.`,
@@ -294,7 +294,7 @@ const thatsAShame = (): DialogueTree => [
     slave => [Mood.angry, `...in a mining camp...`],
     slave => [Mood.angry, `...in the middle of the desert.`],
     player => [Mood.neutral, `Well I suppose I'd better be getting on my way now...`],
-    slave => [Mood.idle, `<col=000080>-- The slave nods in agreement and goes back towork.</col>`],
+    slave => [Mood.idle, `<col=000080>-- The slave nods in agreement and goes back to work.</col>`],
 ];
 
 const talk = (player: Player): DialogueTree => {

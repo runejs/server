@@ -246,7 +246,7 @@ const knowsCarts = (player: Player): DialogueTree => [
     driver => [Mood.neutral, `Are you saying I don't know anything about carts?`],
     driver => [
         Mood.angry,
-        `Why you cheeky little.... <col=000080>-- The cart driver seems mortally offended -- -- his temper explodes as he calls the guards.-- Guards! Guards!</col>`,
+        `Why you cheeky little....\n<col=000080>-- The cart driver seems mortally offended --</col>\n<col=000080>-- his temper explodes as he calls the guards.--</col>\nGuards! Guards!`,
     ],
     comesTo(player, () => callsGuards(player)),
 ];

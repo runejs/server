@@ -25,6 +25,7 @@ describe('The Tourist Trap, cut short', () => {
     const GATE = { x: 3273, y: 3028 };
     const CELL = [3285, 3034];
     const PRISON = [3288, 9437];
+    const LONESOME = 168;
     const INVENTORY = 3;
     const MY_ANA = 'rs:unnamed_4984';
 
@@ -216,6 +217,24 @@ describe('The Tourist Trap, cut short', () => {
             await hearsOut();
             await until(() => isAt(CELL), 40);
             expect([anasPlace(hero.player), held('rs:ana_in_a_barrel')]).toEqual(['rock', 0]);
+        },
+        PLAY,
+    );
+
+    it(
+        'is out of the desert’s heat inside the camp, and hears its own song there',
+        async () => {
+            set(Stage.inCamp);
+            asSlave();
+            carries(['rs:waterskin_4']);
+            await put(OUTSIDE_GATE);
+            const songs = jest.spyOn(hero.player.outgoingPackets, 'playSong');
+            await put(INSIDE_GATE);
+            await time.advance(2);
+            expect(songs.mock.calls.map(([song]) => song)).toEqual([LONESOME]);
+            songs.mockRestore();
+            await time.advance(200);
+            expect([held('rs:waterskin_4'), isInCamp(hero.player.position)]).toEqual([1, true]);
         },
         PLAY,
     );

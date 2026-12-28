@@ -199,7 +199,7 @@ const isBhasimTough = (player: Player): DialogueTree => [
 ];
 const orderedToKill = (): DialogueTree => [
     player => [Mood.neutral, `Does the Captain order you to kill a lot of people?`],
-    mercenary => [Mood.bored, `<col=000080>-- The guard snorts. -- *Snort* Just about anyone who talks to him.</col>`],
+    mercenary => [Mood.bored, `<col=000080>-- The guard snorts. --</col>\n*Snort*\nJust about anyone who talks to him.`],
     mercenary => [
         Mood.bored,
         `Unless he has a use for you, he'll probably just order us to kill you. And it's such a horrible job cleaning up the mess afterwards.`,
