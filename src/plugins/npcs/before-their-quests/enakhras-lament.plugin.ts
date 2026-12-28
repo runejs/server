@@ -6,7 +6,8 @@ import { plainTalk } from '../talk/plain-talk';
  * Aristarchus in the desert south of Pollnivneach and Lazim by the quarry, to somebody who has not begun Enakhra's Lament: OSRS's Transcript:Aristarchus and
  * Transcript:Enakhra's Lament. Whether to help with the statue is the quest's to ask.
  *
- * UNVERIFIED (MF-188, MF-191): that the words are of 2006, and the faces. A film of 2006 of either would settle them.
+ * UNVERIFIED (MF-188, MF-191): that the words are of 2006 (both games have 11 of its 12 sentences, so of August 2007 or before), and the faces. A film of
+ * 2006 of either would settle them.
  */
 export default {
     pluginId: 'rs:before_enakhras_lament',

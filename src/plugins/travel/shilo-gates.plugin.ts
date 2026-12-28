@@ -124,7 +124,7 @@ const lookAtCart = async ({ player }: ObjectInteractionAction): Promise<void> =>
  * Over the cart, as on film (videos TwihE8LB6FE, 2 July 2006, at 1:11, and mxX7rB1PnEM, 20 May 2007, at 0:51): two lines
  * together, and the third as the player lands.
  *
- * UNVERIFIED (MF-72): that they land a tick later. It is 0.6 seconds in one film and 1.2 in the other. A third would settle it.
+ * They land a tick later: 0.6 seconds in one of the films, 1.2 in the other, and one tick recorded (OSRS 355 t6119).
  *
  * Karamjan rum does not come along: whoever tries to climb over drops it, and it is gone (the OSRS wiki's Karamjan rum).
  *

@@ -9,7 +9,8 @@ import { plainTalk } from '../talk/plain-talk';
  * Sigmund, the Duke of Lumbridge's advisor, to somebody who has not begun The Lost Tribe: OSRS's Transcript:Sigmund while the Duke still has his own errand
  * for them, Rune Mysteries, and its Transcript:The Lost Tribe after that. Whether to help with the cellar is the quest's to ask.
  *
- * UNVERIFIED (MF-191): that the words are of 2006, and the faces. A film of 2006 of him would settle them.
+ * UNVERIFIED (MF-191): that the words are of 2006 (both games have 7 of its 9 sentences, so of August 2007 or before), and the faces. A film of 2006 of him
+ * would settle them.
  */
 const DUKES_ERRAND = 'rs:rune_mysteries';
 

@@ -10,7 +10,8 @@ import { fremennikName } from './stages';
  * which are the same but for a hyphen in "dagger-mouths" and a space in "long hall"; the words are Old School's.
  *
  * UNVERIFIED (FT-42): that he says so in 2006, as he is in no script of the time; that he speaks of every part one carries, one after
- * the other; and his faces. A film of him after the quest would settle it.
+ * the other. A film of him after the quest would settle it. What he says to one of the
+ * tribe, up to "Can I come?", is recorded with its faces (OSRS 1710 t8390 to t8412); the other faces are ours.
  */
 export const NOT_OF_THE_COUNCIL: DialogueTree = [
     player => [Mood.quiz, `Hi, I don't suppose you are a member of the council of elders are you?`],
@@ -45,10 +46,10 @@ const ofTheIsland = (player: Player, goesAlong: () => void): DialogueTree => {
                 `Waterbirth Island?`,
                 [
                     jarvald => [
-                        Mood.quiz,
+                        Mood.neutral,
                         `You have not ever travelled to Waterbirth Island, ${name}? I am surprised, it is a place of outstanding natural beauty.`,
                     ],
-                    jarvald => [Mood.sad, `Or at least it used to be! But things have now changed...`],
+                    jarvald => [Mood.angry, `Or at least it used to be! But things have now changed...`],
                     player => [Mood.quiz, `Changed? How do you mean, changed?`],
                     jarvald => [
                         Mood.neutral,
@@ -56,18 +57,18 @@ const ofTheIsland = (player: Player, goesAlong: () => void): DialogueTree => {
                     ],
                     player => [Mood.quiz, `Dagger-mouths?`],
                     jarvald => [
-                        Mood.neutral,
+                        Mood.angry,
                         `Aye, the dagger-mouths! The vile creatures lived near here once, but we had thought them all driven back to the ocean depths many moons past.`,
                     ],
                     jarvald => [
-                        Mood.neutral,
+                        Mood.angry,
                         `I can only imagine a dagger-mouth queen has nested somewhere nearby, and spawned her foul brood under the sea once more, and some of them have migrated to fair Waterbirth Island.`,
                     ],
                     player => [Mood.quiz, `So you're scared they might attack Rellekka?`],
                     jarvald => [Mood.laugh, `Scared? Ha ha ha!`],
-                    jarvald => [Mood.laugh, `You wound us with your questioning, ${name}!`],
+                    jarvald => [Mood.sad, `You wound us with your questioning, ${name}!`],
                     jarvald => [
-                        Mood.happy,
+                        Mood.neutral,
                         `We are glad the dagger-mouths have returned to these shores, for it means we will get the chance to hunt them once again as our ancestors did!`,
                     ],
                     jarvald => [
@@ -96,7 +97,7 @@ const ofTheIsland = (player: Player, goesAlong: () => void): DialogueTree => {
     };
     return [
         player => [Mood.quiz, `So what are you doing here?`],
-        jarvald => [Mood.happy, `You have not heard, ${name}? I am leading an expedition to Waterbirth Island!`],
+        jarvald => [Mood.neutral, `You have not heard, ${name}? I am leading an expedition to Waterbirth Island!`],
         ...asks([]),
     ];
 };
@@ -117,7 +118,7 @@ export const greetsTribe = async (player: Player, npc: Npc): Promise<boolean> =>
                   ]
                 : []),
             jarvald => [
-                Mood.happy,
+                Mood.neutral,
                 `So what brings you back to fair Rellekka? It has been too long since you have drunk in the longhall with us and sang of your battles!`,
             ],
             options =>

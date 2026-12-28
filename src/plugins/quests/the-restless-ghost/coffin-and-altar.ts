@@ -84,7 +84,8 @@ export const closeCoffin: objectInteractionActionHandler = async ({ player, obje
     void raiseGhost(player);
 };
 
-// UNVERIFIED (CQ-10): the line for the skull used on it, borrowed; Lost City does the same and calls it a guess.
+// The line is on a film of 15 October 2005 (QX-ieoyDXh4, 16:10), after the skull is found and before it is put in. UNVERIFIED (CQ-10): that it answers the
+// skull used on the coffin, as the film's text does not show the click; Lost City has it so and calls it a guess.
 export const searchClosedCoffin: objectInteractionActionHandler = ({ player }) => box(player, 'Maybe I should open it first.');
 
 export const searchOpenCoffin: objectInteractionActionHandler = ({ player }) => {

@@ -1,8 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
-import { dialogue, execute, goto } from '@engine/world/actor/dialogue';
+import { dialogue, execute, goto, leadTo } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
@@ -16,12 +17,21 @@ import { CADAVA_BERRIES, CADAVA_POTION, QUEST_ID, Stage, carries, carriesOrBanks
 const RED_SPIDERS_EGGS = 'rs:red_spiders_eggs';
 const LIMPWURT_ROOT = 'rs:limpwurt_root';
 const STRENGTH_POTION_FEE = 5;
-/** 2009scape hands over item 115, the three-dose strength potion. */
-const STRENGTH_POTION = 'rs:strength_potion_3';
+/** Of four doses: the RuneScape wiki of 15 December 2007, and Lost City 377. */
+const STRENGTH_POTION = 'rs:strength_potion_4';
+/** "This is meant to be good for spots." */
+const SPOT_CREAM = 'rs:potion';
 
+const hasForStrength = (player: Player): boolean =>
+    carries(player, RED_SPIDERS_EGGS) && carries(player, LIMPWURT_ROOT) && player.hasCoins(STRENGTH_POTION_FEE) !== -1;
+
+/**
+ * With all he asks for in the pack it is offered to him, on film from first to last: -tUhc9naLbo, 26 May 2007, 1:51 to 2:06. Without, his words are both
+ * RuneScape's transcript's and 2009scape's.
+ */
 const strengthPotion = (player: Player): DialogueTree => {
     const asked: DialogueTree = [player => [Mood.neutral, `Can you make a strength potion?`]];
-    if (!carries(player, RED_SPIDERS_EGGS) || !carries(player, LIMPWURT_ROOT)) {
+    if (!hasForStrength(player)) {
         return [
             ...asked,
             apothecary => [
@@ -34,33 +44,53 @@ const strengthPotion = (player: Player): DialogueTree => {
             player => [Mood.neutral, `Ok, I'll look out for them.`],
         ];
     }
-    // UNVERIFIED (MR-94): "Certainly, just hand over the ingredients and 5 coins.", here and below, and the message about the 5 gold coins, are 2009scape's alone. A film would settle it.
-    if (player.hasCoins(STRENGTH_POTION_FEE) === -1) {
-        // 2009scape ends the talk here with a game message
-        return [
-            ...asked,
-            apothecary => [Mood.neutral, `Certainly, just hand over the ingredients and 5 coins.`],
-            execute(() => player.sendMessage(`You need 5 gold coins to do that.`)),
-        ];
-    }
     return [
         ...asked,
-        apothecary => [Mood.neutral, `Certainly, just hand over the ingredients and 5 coins.`],
-        text => `You hand over the ingredients and money.`,
-        execute(() => {
-            const coins = player.hasCoins(STRENGTH_POTION_FEE);
-            if (coins === -1 || !carries(player, RED_SPIDERS_EGGS) || !carries(player, LIMPWURT_ROOT)) {
-                return;
-            }
-            const held = player.inventory.items[coins]!;
-            const left = held.amount > STRENGTH_POTION_FEE ? { ...held, amount: held.amount - STRENGTH_POTION_FEE } : null;
-            player.inventory.set(coins, left);
-            player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, coins, left);
-            player.removeFirstItem(RED_SPIDERS_EGGS);
-            player.removeFirstItem(LIMPWURT_ROOT);
-            player.giveItem(gameId(STRENGTH_POTION));
-        }),
+        player => [Mood.happy, `I have the root and spiders eggs needed to make it.`],
+        apothecary => [Mood.neutral, `Well give me them and 5 gold and I'll make you your potion.`],
+        options => [
+            `Yes ok.`,
+            [
+                player => [Mood.happy, `Yes ok.`],
+                text => `You give a limpwurt root, some red spiders eggs and 5 coins to the Apothecary. The Apothecary brews up a potion.`,
+                leadTo(() => (brewsStrength(player) ? [text => `The Apothecary gives you a strength potion.`] : [])),
+            ],
+            `No thanks.`,
+            [player => [Mood.neutral, `No thanks.`]],
+        ],
     ];
+};
+
+/** The things for the potion, if they are all there still. */
+const brewsStrength = (player: Player): boolean => {
+    if (!hasForStrength(player)) {
+        return false;
+    }
+    const coins = player.hasCoins(STRENGTH_POTION_FEE);
+    const held = player.inventory.items[coins]!;
+    const left = held.amount > STRENGTH_POTION_FEE ? { ...held, amount: held.amount - STRENGTH_POTION_FEE } : null;
+    player.inventory.set(coins, left);
+    player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, coins, left);
+    player.removeFirstItem(RED_SPIDERS_EGGS);
+    player.removeFirstItem(LIMPWURT_ROOT);
+    player.giveItem(gameId(STRENGTH_POTION));
+    return true;
+};
+
+/**
+ * He gives his spot cream away at times, one at a time (the RuneScape wiki of 15 December 2007 has it, the words are Lost City 377's and RuneScape's transcript's).
+ *
+ * UNVERIFIED (FL-6): how often: every other time, as Lost City has it. A count of many who asked him would settle it.
+ */
+const givesAway = (player: Player): DialogueTree => {
+    if (randomBetween(1, 2) === 1) {
+        return [apothecary => [Mood.sad, `Sorry, charity is not my strong point.`]];
+    }
+    if (carries(player, SPOT_CREAM)) {
+        return [apothecary => [Mood.happy, `Only that spot cream. Hope you enjoy it.`]];
+    }
+    giveOrDrop(player, { itemId: gameId(SPOT_CREAM), amount: 1 });
+    return [apothecary => [Mood.neutral, `Ok then. Try this potion.`]];
 };
 
 const brewsPotions = (player: Player): DialogueTree => [
@@ -76,10 +106,7 @@ const brewsPotions = (player: Player): DialogueTree => [
             apothecary => [Mood.neutral, `I do indeed. I gave it to my mother. That's why I now live alone.`],
         ],
         `Have you got any good potions to give away?`,
-        [
-            player => [Mood.neutral, `Have you got any good potions to give away?`],
-            apothecary => [Mood.neutral, `Sorry, charity is not my strong point.`],
-        ],
+        [player => [Mood.neutral, `Have you got any good potions to give away?`], leadTo(() => givesAway(player))],
         `Can you make a potion that makes it seem like I'm dead?`,
         [
             // This question and his two answers are 2009scape's, and word for word on RuneScape's page of him

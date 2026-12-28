@@ -12,7 +12,6 @@ export interface GameServerConfig {
     updateServerPort: number;
     showWelcome: boolean;
     expRate: number;
-    giveAchievements: boolean;
     checkCredentials: boolean;
     /**
      * Where a brand-new character starts: on Tutorial Island, with nothing (`tutorial`), or as

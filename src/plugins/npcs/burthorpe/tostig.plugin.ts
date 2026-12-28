@@ -8,8 +8,10 @@ import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
  * Tostig, the barman of the Toad and Chicken in Burthorpe. The words are the OSRS wiki's Transcript:Tostig (rev 14309843), which
  * 2009scape has too; the moods, and that he serves across the bar, are Lost City 377's tostig.rs2. Trade is the shops plugin's.
  *
- * UNVERIFIED (MR-25): the password to the Rogues' Den. Lost City leaves it as still to be found; that it was there in 2006 follows from
- * the Den's opening on 22 June 2005. Nothing gives its faces. A film of 2005-07 of a drink declined would settle both.
+ * The password to the Rogues' Den and its three answers are recorded (OSRS 3247 t543 to t774), as Lost City leaves them to be found.
+ *
+ * UNVERIFIED (MR-25): that it was there in 2006, which follows from the Den's opening on 22 June 2005; and its faces, which that recording was
+ * kept without. A film of 2005-07 of a drink declined would settle both.
  */
 const tostig = (shop: DialogueTree, player: Player): DialogueTree => [
     player => [Mood.quiz, `Hi, what ales are you serving?`],

@@ -239,7 +239,6 @@ export class Player extends Actor {
     /** Nothing of the player is drawn, for them or anybody else: a script has them out of the picture where they stand. */
     public unseen: boolean = false;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
-    public achievements: string[] = [];
     /** Their friends, ignores and private chat, which the world's `social` looks after. */
     public readonly social = new SocialAccount(this);
     /** The cutscene camera: where it stands and what it looks at while it is away from the player. */
@@ -2206,9 +2205,6 @@ export class Player extends Actor {
             }
             if (playerSave.musicTracks) {
                 this.musicTracks = [...new Set([...SONGS_FROM_THE_START, ...playerSave.musicTracks])];
-            }
-            if (playerSave.achievements) {
-                this.achievements = playerSave.achievements;
             }
 
             this._lastAddress = playerSave.lastLogin?.address || (this._socket?.address() as AddressInfo)?.address || '127.0.0.1';

@@ -24,6 +24,7 @@ describe('the friends list', () => {
                 updateFriendStatus: (name, worldId) => (shown[name] = worldId),
                 sendPrivateMessage: (sender, message) => seen.push(`from ${sender.username}: ${message}`),
                 echoPrivateMessage: (recipient, message) => seen.push(`to ${recipient}: ${message}`),
+                chatboxMessage: message => seen.push(message),
             },
         });
         account.restore({ friends, chatMode });
@@ -119,6 +120,6 @@ describe('the friends list', () => {
         social.sendMessage(ann, 'Bob', [1, 2]);
         social.sendMessage(ann, 'carl', [3]);
         expect(messages.get('bob')).toEqual(['from ann: 1,2']);
-        expect(messages.get('ann')).toEqual(['to bob: 1,2']);
+        expect(messages.get('ann')).toEqual(['to bob: 1,2', 'Unable to send message - player unavailable.']);
     });
 });

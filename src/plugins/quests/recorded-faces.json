@@ -29,6 +29,24 @@
         "npc: She's Maemi... aren't you dear....": ["neutral", "469 t6049"],
         "npc: Purrr....": ["happy", "469 t6050"]
     },
+    "death-plateau/denulth.ts": {
+        "npc: You are right citizen. The White Knights have taken advantage of the old and weak king, they control most of Asgarnia, including Falador. However they do not control Burthorpe!": [
+            "sad",
+            "3250 t11773"
+        ],
+        "npc: We are the prince's elite troops! We keep Burthorpe secure!": ["angry", "3250 t11774"],
+        "npc: The White Knights have overlooked us, until now! They are pouring money into their war against the Black Knights, they are looking for an excuse to stop our funding and I'm afraid they may have found it!": [
+            "sad",
+            "3250 t11775"
+        ],
+        "npc: If we can not destroy the troll camp on Death Plateau then the Imperial Guard will be disbanded and Burthorpe will come under control of the White Knights. We can not let this happen!": [
+            "angry",
+            "3250 t11776"
+        ],
+        "npc: God speed friend!": ["happy", "3250 t11966"],
+        "npc: Welcome back friend!": ["happy", "3250 t11768"],
+        "player: Hello!": ["happy", "3250 t11572"]
+    },
     "demon-slayer/aris.ts": {
         "npc: Hello young one. Cross my palm with silver and the future will be revealed to you.": ["neutral", "1723 t10363"],
         "player: Ok, but how old are you?": ["neutral", "3219 t10202"],
@@ -208,13 +226,13 @@
         "player: Hello. Who are you?": ["happy", "1692 t960"]
     },
     "digsite-quest/panning.ts": {
-        "player: Hello, who are you?": ["happy", "70 t1272"],
         "npc: Hello, I am the panning guide. I'm here to teach you how to pan for gold.": ["happy", "70 t1274"],
         "player: Excellent!": ["happy", "70 t1275"],
         "npc: Let me explain how panning works. First you need a panning tray. Use the tray in the panning points in the water and then search your tray.": [
             "neutral",
             "70 t1276"
         ],
+        "player: Hello, who are you?": ["happy", "70 t1272"],
         "player: I already have a full panning tray; perhaps I should search it first.": ["confused", "3231 t2657"]
     },
     "digsite-quest/places.ts": {
@@ -276,6 +294,30 @@
             "3249 t3009"
         ]
     },
+    "eadgars-ruse/eadgar.ts": {
+        "player: Hi!": ["happy", "739 t50"],
+        "npc: Would you care to sample our delicious home cooking?": ["happy", "739 t52"],
+        "player: Why do you live so close to the trolls? Isn't it dangerous?": ["confused", "739 t209"],
+        "npc: Well, I suppose I do keep getting captured by the trolls and thrown in prison...But they always release me in the end, I'm far too old and skinny for their tastes.": [
+            "happy",
+            "739 t210"
+        ],
+        "npc: In any case, this is my home, and I'm not leaving it. And this area has the tastiest goats!": ["happy", "739 t211"],
+        "npc: The chef's recommendation for today is mountain goat stew. I'll give some stew in exchange for logs for my fire. They're hard to come by around here.": [
+            "happy",
+            "739 t376"
+        ],
+        "npc: Here you go! Enjoy!": ["happy", "739 t848"],
+        "npc: You don't have any logs! I may be mad, but I'm not stupid!": ["angry", "739 t381"],
+        "npc: Your loss!": ["happy", "739 t615"]
+    },
+    "eadgars-ruse/sanfew.ts": {
+        "player: Did you say you needed more goutweed?": ["quiz", "3249 t2946"],
+        "npc: I don't need any more goutweed for the ritual, but it's still quite difficult for me to get. If you ever come across some, bring it to me; I'll exchange it for some other herbs.": [
+            "neutral",
+            "3249 t2947"
+        ]
+    },
     "ernest-the-chicken/oddenstein.ts": {
         "player: Is this your house?": ["quiz", "3209 t10635"],
         "npc: No, I'm just one of the tenants. It belongs to the count who lives in the basement.": ["neutral", "3209 t10636"],
@@ -297,6 +339,15 @@
     "fight-arena/khazard-barman.ts": {
         "player: Hello.": ["neutral", "1694 t6292"],
         "npc: Hi, what can I get you? We have a range of quality brews.": ["happy", "1694 t6294"]
+    },
+    "fishing-contest/dwarves.ts": {
+        "npc: Welcome, oh great Fishing Champion! Feel free to pop by and use our tunnel any time.": ["happy", "3250 t4671"],
+        "player: Thank you, I think I'll stop by for a beer one day.": ["happy", "3250 t4673"]
+    },
+    "fishing-contest/ground.ts": {
+        "npc: Competition pass please.": ["neutral", "1441 t33547"],
+        "player: What are you sitting around here for?": ["confused", "1441 t33554"],
+        "npc: I'm making sure only those with a competition pass enter the fishing contest.": ["neutral", "1441 t33556"]
     },
     "gertrudes-cat/boys.ts": {
         "player: Hello again.": ["happy", "1663 t2463"],
@@ -433,6 +484,16 @@
         "player: Er... you're welcome?": ["confused", "3063 t6479"],
         "player: Hello there.": ["neutral", "1768 t4970"]
     },
+    "horror-from-the-deep/jossik.ts": {
+        "npc: Are you sure? I mean, are you REALLY sure? Maybe you'd better look again...": ["quiz", "90 t4623"],
+        "npc: I think you're right! Hand it here, and let's see what's inside!": ["neutral", "90 t4627"],
+        "player: I never had any casket from that monster...?": ["confused", "90 t4614"],
+        "npc: Why, of course you did! You dropped it and I picked it up! I have it right here!": ["happy", "90 t4615"],
+        "npc: Now let's have a look at it... There is some writing on it, but it is very faint... Can you make it out?": [
+            "happy",
+            "90 t4616"
+        ]
+    },
     "imp-catcher/imp-catcher.plugin.ts": {
         "player: Got any more quests?": ["neutral", "3202 t2281"],
         "npc: No, everything is good with the world today.": ["neutral", "3202 t2282"],
@@ -504,6 +565,9 @@
         "player: Hello there.": ["neutral", "365 t7760"],
         "npc: What... Oh, don't creep up on me like that... I thought you were a Ghast!": ["scared", "365 t7762"],
         "player: Can I go through the gate please?": ["neutral", "365 t7763"]
+    },
+    "pirates-treasure/food-store.ts": {
+        "npc: Can you put your white apron on before going in there, please?": ["neutral", "465 t6320"]
     },
     "pirates-treasure/luthas.ts": {
         "npc: Yes, I can sort something out. There's a crate ready to be loaded onto the ship.": ["happy", "1102 t14495"],
@@ -583,6 +647,7 @@
         ],
         "player: Can you open a store for me?": ["neutral", "3088 t2622"],
         "npc: Sure, which store do you wanna see?": ["happy", "3088 t2623"],
+        "player: What can you tell me about that temple?": ["neutral", "1846 t7468"],
         "npc: Hey, have you killed the five shades yet?": ["happy", "1846 t7291"],
         "player: Yes I have actually!": ["neutral", "1846 t7292"],
         "npc: Great, I'll experiment on these! I think that Ulsquire might be keen to see some shade remains, if you take some over to him, he can possibly give you some extra information about them.": [
@@ -992,6 +1057,231 @@
         "npc: Weirdo...": ["shifty", "468 t882"],
         "player: Loony...": ["shifty", "468 t884"]
     },
+    "spirits-of-the-elid/caves.ts": {
+        "player: That's odd. I wonder what I can have forgotten.": ["quiz", "1788 t5050"]
+    },
+    "spirits-of-the-elid/genie.ts": {
+        "player: Well I must be off now.": ["neutral", "1788 t5488"],
+        "npc: Yes, run. Ruuuun in fear of.. The crevice genie of Nardah! Muhahaha!": ["laugh", "1788 t5489"],
+        "player: Ok I agree to the deal.": ["neutral", "1788 t5452"],
+        "player: Maybe I can make a deal for the statuette?": ["quiz", "1788 t5447"],
+        "npc: Hmm a deal eh? I think we can come to some sort of arrangement. I'll give you the valuable statuette in return for, let me think ....": [
+            "shifty",
+            "1788 t5448"
+        ],
+        "npc: How about I give you the statue in exchange for the sole of the mayor of Nardah?": ["laugh", "1788 t5449"],
+        "npc: Ahh yes someone did drop a statue on my head recently. Very nice workmanship, looks quite old and valuable too. I'm surprised someone threw it away!": [
+            "shifty",
+            "1788 t5444"
+        ],
+        "npc: I have accepted it as a gift as they clearly respect my terrible powers. They seek to keep me at bay by giving me valuables.": [
+            "happy",
+            "1788 t5445"
+        ],
+        "npc: Not all genies are goody two shoes who go round granting wishes. It's something that my pathetic brother does to make people like him, but that's not my style.": [
+            "angry",
+            "1788 t5473"
+        ],
+        "npc: I like to think of myself more as an evil and scary sort of genie, who people talk about in hushed and fearful tones.": [
+            "shifty",
+            "1788 t5474"
+        ],
+        "player: Well you seem quite scary.": ["happy", "1788 t5477"],
+        "npc: Why thank you, I put a lot of effort into my terrifyingness.": ["happy", "1788 t5478"],
+        "npc: Wait! Did you say quite scary? I'll have you know I am VERY scary!": ["angry", "1788 t5479"],
+        "player: Erm yes that's what I meant.": ["confused", "1788 t5480"],
+        "player: Why are you sitting here in the dark?": ["quiz", "1788 t5483"],
+        "npc: Two reasons really. Firstly, I can see in the dark, so light or dark makes little difference to me.": [
+            "shifty",
+            "1788 t5484"
+        ],
+        "npc: Lastly, I gather it's normal for powerful terrifying creatures to lurk around in dark caves, so I found this one to lurk in myself, nice isn't it?": [
+            "happy",
+            "1788 t5485"
+        ],
+        "player: Very pleasant, the snakes are a nice touch.": ["happy", "3199 t10258"],
+        "npc: Why do I get the sense that I'm not being taken seriously here? Please try to remember I am very dangerous and not to be trifled with.": [
+            "shifty",
+            "3199 t10259"
+        ],
+        "npc: I am a mighty and powerful genie. Why do you come here? Speak now or I'll have to think of something exceedingly nasty to do to you.": [
+            "angry",
+            "1788 t5439"
+        ],
+        "player: I'm just looking around.": ["happy", "3199 t9946"],
+        "npc: I don't know about that. I can't have just anybody traipsing in here. I have a reputation to keep you see.": [
+            "neutral",
+            "3199 t9947"
+        ],
+        "npc: Actually I'll tell you what, you can hang around here for a bit, but be sure to spread the word about what a terrifying experience you had when you ran into... The crevice genie of Nardah!": [
+            "shifty",
+            "3199 t9948"
+        ],
+        "player: ...Ok I think I can manage that.": ["confused", "3199 t9949"],
+        "npc: Do you have the sole of Awusah, so that we can make our trade?": ["quiz", "1788 t5456"],
+        "player: Yes I have it here.": ["happy", "1788 t5460"],
+        "npc: Ah excellent, here's the statuette then.": ["happy", "1788 t5461"],
+        "player: So um, why do you need part of Awusah's footwear anyway? I hope you're not going to do some nasty magic on his feet or something.": [
+            "quiz",
+            "1788 t5463"
+        ],
+        "npc: I hadn't thought of that. I just read that a lot of the most powerful beings are collecting soles these days. I haven't really got many yet though. You provided me with an opportunity to expand my collection.": [
+            "neutral",
+            "1788 t5465"
+        ]
+    },
+    "spirits-of-the-elid/mayor.ts": {
+        "player: Any idea how you got this curse?": ["quiz", "1788 t4778"],
+        "npc: Good luck to you.": ["happy", "1788 t4784"],
+        "npc: Many salutations to you. What brings you to our little town?": ["happy", "1788 t4769"],
+        "player: I am an adventurer in search of quests.": ["happy", "1788 t4772"],
+        "npc: Hmm, well that could be quite fortuitous. We really could do with some help here. Our town seems to have come under a curse, and we are desperate to get it removed.": [
+            "neutral",
+            "1788 t4773"
+        ],
+        "player: A curse? What sort of curse?": ["quiz", "1788 t4774"],
+        "player: Yes I have made some progress. It is the doing of the water spirits at the source of the river.": ["happy", "1788 t5347"],
+        "npc: The Spirits of the Elid? I wasn't even sure if they weren't some old wives tale. Why would they do such a thing?": [
+            "shock",
+            "1788 t5348"
+        ],
+        "player: Did you by any chance throw away a statuette of the goddess Elidinis recently?": ["neutral", "1788 t5349"],
+        "npc: Oh that old thing. Yeah, the priest of Saradomin said we should get rid of that. He said we should become followers of Saradomin, and therefore we wouldn't need it.": [
+            "neutral",
+            "1788 t5350"
+        ],
+        "player: Well the spirits killed him for imparting that piece of advice about the statuette.": ["neutral", "1788 t5351"],
+        "npc: Gasps!": ["shock", "1788 t5352"],
+        "player: Apparently this town was brought about by Elidinis on the promise that its people would follow her. People here have been waning in their belief of Elidinis for a while now.": [
+            "neutral",
+            "1788 t5353"
+        ],
+        "player: It seems the casting away of the statue was the final straw.": ["shifty", "1788 t5354"],
+        "player: Oh but that's easy, I can pray to protect myself from arrows too.": ["laugh", "1788 t5356"],
+        "npc: Then truly you are very powerful too!": ["shock", "1788 t5357"],
+        "player: Where did you throw the statuette?": ["quiz", "1788 t5358"],
+        "npc: Ohh there's a strange deep crevice in the desert to the west of here. We threw it down there. I don't know if it's lost forever or not.": [
+            "sad",
+            "1788 t5359"
+        ],
+        "player: Well it's worth a look anyway.": ["neutral", "1788 t5360"],
+        "npc: If you could retrieve it for us we'll be very grateful. Even if it doesn't give us our water back, maybe it'll calm Shiratti down, she was not pleased at it being thrown away and she's been grumpy ever since.": [
+            "neutral",
+            "1788 t5361"
+        ]
+    },
+    "spirits-of-the-elid/neighbours.ts": {
+        "npc: Much better thanks to you. We're all very impressed.": ["happy", "332 t1278"]
+    },
+    "spirits-of-the-elid/spirits.ts": {
+        "player: Wow how do you finish each others sentences like that?": ["shock", "3023 t1307"],
+        "npc: We are a gestalt entity. We each have our own body, but our minds": ["neutral", "3023 t1308"],
+        "npc: are united and we all think as one. Well except when Hallak doth leaveth": ["neutral", "3023 t1309"],
+        "npc: the toilet seat up.": ["neutral", "3023 t1310"],
+        "npc: That's the way it's meant to be!": ["angry", "3023 t1311"],
+        "npc: Ok we're a mostly gestalt entity. We each have own body, but": ["neutral", "3023 t1312"],
+        "npc: our minds are united, except for some parts which aren't. We mostly": ["neutral", "3023 t1313"],
+        "npc: think as one.": ["neutral", "3023 t1314"],
+        "player: That doesn't really have the same ring to it.": ["neutral", "3023 t1315"],
+        "player: Tell me more of Elidinis.": ["neutral", "3023 t1765"],
+        "npc: Elidinis is one of a group of gods, known as the Menaphite Pantheon. She is wife of their leader Tumeken. She is the Menaphite goddess of growth and fertility and goddess of the river.": [
+            "happy",
+            "3023 t1766"
+        ],
+        "player: What manner of beings are you?": ["quiz", "3023 t1582"],
+        "player: Yes I would like to hear this story.": ["happy", "3023 t2012"],
+        "npc: Nardarine came from a town towards the north side of the desert which does not exist today. This was in the third age in the time thou callest": [
+            "neutral",
+            "3023 t2013"
+        ],
+        "npc: the God Wars. Her town was once controlled by Saradomin, but there was a great battle there between Saradominist and Zamorakian forces which pretty much levelled the town": [
+            "neutral",
+            "3023 t2014"
+        ],
+        "npc: to the ground. Most of the human citizens perished. Nardarine had the wisdom to escape into the desert before the fighting got really serious and thus survived. However she found herself wandering lost and alone in": [
+            "neutral",
+            "3023 t2015"
+        ],
+        "npc: the desert. She prayed to Saradomin for help, but Saradomin was too concerned with the loss of a strategic outpost to worry about the fate of one small human. Nardarine had wandered towards the realm of": [
+            "neutral",
+            "3023 t2016"
+        ],
+        "npc: the Menaphite God Pantheon. Elidinis heard the prayers of Nardarine, she took pity on the wandering human and came unto her with water. 'Oh great goddess' exclaimed Nardarine 'I wish not to be involved more in": [
+            "neutral",
+            "3023 t2017"
+        ],
+        "npc: the wars of the gods for they have caused me so much hardship already, I wish only for a quiet life somewhere'. Elidinis replied 'I will grant this unto thee on the condition that thou swearest to forever pay fealty and": [
+            "neutral",
+            "3023 t2018"
+        ],
+        "npc: homage to me and I grant this also unto thine descendents as long as they too will pay an oath of fealty and homage to me'. Nardarine said 'If you would grant me a safe home, with a": [
+            "neutral",
+            "3023 t2019"
+        ],
+        "npc: supply of food and water, then I would surely do this for it is more than any other God would seem to do for me'. Then Elidinis made": [
+            "neutral",
+            "3023 t2020"
+        ],
+        "npc: a spring of water appear at Nardarines feet and brought stone from below the sand so that she": ["neutral", "3023 t2021"],
+        "npc: might have something to build with. She called forth camels which have many uses and taste good in kebabs. She then provided Nardarine with a statuette in her image to worship. Nardarine built up her home. Over": [
+            "neutral",
+            "3023 t2022"
+        ],
+        "npc: time more refugees from the God Wars found Nardarine's home. Nardarine let them stay with her as long as they did make the same oath as her. Hence the town of Nardah was born and Nardarine lived the rest": [
+            "neutral",
+            "3023 t2023"
+        ],
+        "npc: of her days in the peacefulness that she craved. The oath was passed down the generations for many ages, but now seemeth to be forgotten. Now maybe thou canst see why we are not best pleased.": [
+            "neutral",
+            "3023 t2024"
+        ],
+        "player: That does make some sense.": ["happy", "3023 t2025"],
+        "npc: lie in the story of Nardarine. Wouldst thou likest to hear the telling of this tale? It is not a short one.": [
+            "neutral",
+            "3023 t1834"
+        ],
+        "player: Is there anything they can do to get their fountain working again?": ["quiz", "1788 t5314"],
+        "player: Well that's all very interesting, I wonder what the people of Nardah will think of this.": ["neutral", "1788 t5317"],
+        "player: I come as an emissary from the people of Nardah. Their fountain has dried up and water they bring from the river dries up. What advice can you give on this matter?": [
+            "neutral",
+            "1788 t5304"
+        ],
+        "npc: How unusual, that the one who would come unto us on this issue isn't even from Nardah. Yes, it was indeed we": [
+            "neutral",
+            "1788 t5305"
+        ],
+        "npc: who have withheld their water from them.": ["neutral", "1788 t5306"],
+        "player: Was this due to the death of the Saradominist priest as the towns people think?": ["quiz", "1788 t5307"],
+        "npc: No that also was our doing!": ["shifty", "1788 t5308"],
+        "npc: He did not respect our ways and the ways of the desert! He did not respect the ways of Elidinis!": ["angry", "1788 t5309"],
+        "npc: What brings thee to our domain? It has been a long time since": ["neutral", "1788 t5297"],
+        "npc: we have seen any of your kind. Thou art not even": ["neutral", "1788 t5299"],
+        "npc: one of the desert peoples!": ["neutral", "1788 t5300"],
+        "player: Well I got the people of Nardah their statuette back.": ["happy", "3023 t965"],
+        "npc: We noticed and removed the curse. Hopefully they": ["happy", "3023 t967"],
+        "npc: will get the message and begin to follow Elidinis properly again.": ["neutral", "3023 t969"]
+    },
+    "spirits-of-the-elid/townsfolk.ts": {
+        "player: River spirits, what are they?": ["quiz", "1788 t4807"],
+        "npc: They're the guardians of the source of the river Elid, they'll know of our curse, seeing as it's related to water we bring from the river. It's said that nothing happens on the river that they don't know about.": [
+            "neutral",
+            "1788 t4808"
+        ],
+        "player: So would it be possible for me to find these spirits and ask them what is going on?": ["quiz", "1788 t4809"],
+        "npc: Ahh now the spirits are something which no one from here have seen in a good long time, certainly not in my lifetime, I don't think even in my own grandfather's lifetime.": [
+            "shifty",
+            "1788 t4810"
+        ],
+        "npc: Most the younger people of this town don't even remember that the spirits even exist.": ["shifty", "1788 t4811"],
+        "npc: Here I have something around here somewhere which may be of interest to you.": ["neutral", "1788 t4811"],
+        "npc: Aha yes here it is, the ballad of Jareesh. This tells of a previous quest to try and find the spirits.": [
+            "happy",
+            "1788 t4812"
+        ],
+        "player: Thank you very much for your help.": ["happy", "1788 t4813"],
+        "npc: Good day to you.": ["happy", "1788 t4799"],
+        "npc: Oh that's something which no one but the gods and the river spirits seem to know.": ["neutral", "1788 t4804"]
+    },
     "tai-bwo-wannai-trio/at-home.ts": {
         "player: Thanks.": ["neutral", "75 t5105"],
         "player: Hello, Tiadeche.": ["neutral", "3030 t1599"],
@@ -1317,6 +1607,72 @@
         ],
         "npc: Very well - hand it over.": ["neutral", "75 t4943"]
     },
+    "the-fremennik-trials/jarvald.ts": {
+        "npc: Or at least it used to be! But things have now changed...": ["angry", "1710 t8399"],
+        "player: Changed? How do you mean, changed?": ["quiz", "1710 t8400"],
+        "npc: It seems as though the sea-beasts known to us as the dagger-mouths have begun their hatching once again... And there may be others of their ilk there too.": [
+            "neutral",
+            "1710 t8401"
+        ],
+        "player: Dagger-mouths?": ["quiz", "1710 t8402"],
+        "npc: Aye, the dagger-mouths! The vile creatures lived near here once, but we had thought them all driven back to the ocean depths many moons past.": [
+            "angry",
+            "1710 t8403"
+        ],
+        "npc: I can only imagine a dagger-mouth queen has nested somewhere nearby, and spawned her foul brood under the sea once more, and some of them have migrated to fair Waterbirth Island.": [
+            "angry",
+            "1710 t8404"
+        ],
+        "player: So you're scared they might attack Rellekka?": ["quiz", "1710 t8405"],
+        "npc: Scared? Ha ha ha!": ["laugh", "1710 t8406"],
+        "npc: We are glad the dagger-mouths have returned to these shores, for it means we will get the chance to hunt them once again as our ancestors did!": [
+            "neutral",
+            "1710 t8408"
+        ],
+        "npc: When treated in the correct manner, the creatures' remains can be used to make fine battleworthy armour!": [
+            "happy",
+            "1710 t8409"
+        ],
+        "player: Can I come?": ["quiz", "1710 t8412"],
+        "player: So what are you doing here?": ["quiz", "1710 t8394"],
+        "npc: So what brings you back to fair Rellekka? It has been too long since you have drunk in the longhall with us and sang of your battles!": [
+            "neutral",
+            "1710 t8390"
+        ]
+    },
+    "the-fremennik-trials/lalli.ts": {
+        "npc: Sure thing buddy! I'd say take better care of this one, but it's just a rock! I have hundreds of them! Go wild!": [
+            "neutral",
+            "86 t21139"
+        ],
+        "player: Hello again Askeladden.": ["neutral", "86 t21131"],
+        "npc: Hey buddy! That ain't my name no more! My new Fremennik name is Larravak! What's yours?": ["neutral", "86 t21132"],
+        "npc: Ha! Ain't as good as my name buddy! So what can I do ya for?": ["neutral", "86 t21134"]
+    },
+    "the-fremennik-trials/lyre.ts": {
+        "player: I really wouldn't know where to begin playing anything on this...": ["sad", "90 t6986"]
+    },
+    "the-fremennik-trials/trades.ts": {
+        "npc: Of course.": ["neutral", "1698 t2742"]
+    },
+    "the-fremennik-trials/waterbirth-folk.ts": {
+        "player: Hello there Bardur. How's it going?": ["happy", "91 t13280"],
+        "npc: I have been here all the long day, slaughtering the daggermouth spawns so that none may pass!": ["neutral", "91 t13282"],
+        "npc: My sword arm grows weary, and the blood of my foes hangs heavy upon my clothing!": ["neutral", "91 t13283"],
+        "player: Can you tell me anything about the caves down here?": ["quiz", "91 t13284"],
+        "npc: I train my skills upon its foul brood, to prepare myself for the fight ahead!": ["happy", "91 t13286"],
+        "player: Okay, thanks Bardur. Do you have any food with you?": ["quiz", "91 t13287"],
+        "npc: I have nothing to spare, but my equipment grows weaker under the onslaught of the dagger-mouth spawns!": [
+            "neutral",
+            "91 t13289"
+        ],
+        "npc: I will trade you a finely cooked shark if you have a replacement for my helm, my shield or my blade...": [
+            "neutral",
+            "91 t13290"
+        ],
+        "npc: Give me any equipment you wish to trade, and I will pay you a shark for it.": ["neutral", "91 t13290"],
+        "npc: Ah, just what I was looking for! You wish to trade me that for a cooked shark?": ["neutral", "91 t13293"]
+    },
     "the-golem/elissa.ts": {
         "player: What do you do here?": ["neutral", "90 t7190"],
         "npc: I'm helping with the dig. I'm an expert on Third Age architecture.": ["neutral", "90 t7191"],
@@ -1405,6 +1761,22 @@
         "npc: Be more careful this time.": ["angry", "101 t22500"],
         "player: Okay, I'll try to be.": ["neutral", "3174 t1086"],
         "npc: Go away! I'm meditating!": ["angry", "101 t22492"]
+    },
+    "tree-gnome-village/king.ts": {
+        "player: Hello again, Bolren.": ["neutral", "1694 t2794"],
+        "npc: Hello there. It's good to see you again.": ["happy", "1694 t2795"]
+    },
+    "troll-stronghold/burthorpe.ts": {
+        "npc: We are busy preparing for an attack by night. Godric knows of a secret entrance to the stronghold. Once we destroy the stronghold Burthorpe will be safe! Friend, we are indebted to you!": [
+            "angry",
+            "3250 t11693"
+        ],
+        "player: Good luck!": ["happy", "3250 t11694"],
+        "player: Thanks.": ["neutral", "75 t5105"]
+    },
+    "troll-stronghold/prisoners.ts": {
+        "npc: Don't worry about me, I'll be out again soon enough.": ["happy", "740 t1851"],
+        "npc: Don't worry about me, I'll be out in a jiffy. Talk to me at my home.": ["happy", "740 t1789"]
     },
     "vampire-slayer/harlow.ts": {
         "player: No, you've had enough.": ["neutral", "1723 t12427"],

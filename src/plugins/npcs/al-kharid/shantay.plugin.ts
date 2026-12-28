@@ -122,8 +122,8 @@ const payFromBank = async (player: Player, npc: Npc): Promise<void> => {
 };
 
 /** "No thanks, you're not having my money.", asked whether to pay from the bank: straight to Port Sarim. */
-// UNVERIFIED (MF-4): "Very well, I grow tired of you…" is OSRS's, from the wiki's transcript; Lost City 377 repeats "You have a
-// choice…" here. A 2005-07 video of a player with the fine only in the bank would settle it.
+// "Very well, I grow tired of you…" to a player with the fine only in the bank: recorded (OSRS 323 t3202 to t3211). Lost City 377 repeats "You
+// have a choice…" here.
 const refuseBank = async (player: Player, npc: Npc): Promise<void> => {
     const heard = await dialogue(
         [player, { npc, key: 'shantay' }],

@@ -347,8 +347,8 @@ export const products: Record<string, Product> = {
         levels: levels(3, 18, 33, 53, 73, 88),
         bars: 1,
         amount: 10,
-        // Steel's and mithril's are recorded. UNVERIFIED (SM-2): the same words for the other metals, named as their nails
-        // are; a recording of one hammered would settle it
+        // Steel's and mithril's are recorded, adamant's is on film (vQixsBb7wPQ, 18 August 2007, 0:04). UNVERIFIED (SM-2): the same
+        // words for bronze, iron and rune; a recording of one hammered would settle it
         made: {
             bronze: 'bronze crossbow bolts',
             iron: 'iron crossbow bolts',

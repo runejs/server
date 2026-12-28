@@ -92,7 +92,7 @@ const knights = (): DialogueTree => [
         `The White Knights have overlooked us, until now! They are pouring money into their war against the Black Knights, they are looking for an excuse to stop our funding and I'm afraid they may have found it!`,
     ],
     denulth => [
-        Mood.sad,
+        Mood.angry,
         `If we can not destroy the troll camp on Death Plateau then the Imperial Guard will be disbanded and Burthorpe will come under control of the White Knights. We can not let this happen!`,
     ],
     leadTo(anythingElse),

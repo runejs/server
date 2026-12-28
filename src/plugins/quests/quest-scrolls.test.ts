@@ -332,7 +332,7 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:fight_arena',
         // UNVERIFIED (MF-195): nobody has heard it
         'rs:fishing_contest',
-        // UNVERIFIED (GC-11): nobody has heard it
+        // UNVERIFIED (GC-39): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',
         // UNVERIFIED (CQ-118): nobody has heard it

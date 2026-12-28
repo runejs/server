@@ -47,7 +47,7 @@ const TO_WIN = 10;
 
 /** The emotes nobody has to earn, by their buttons. */
 const COMMON = Object.entries(emotes)
-    .filter(([, { unlockable, animationId, name }]) => !unlockable && animationId > 0 && name !== 'SKILLCAPE')
+    .filter(([, { locked, animationId, name }]) => !locked && animationId > 0 && name !== 'SKILLCAPE')
     .map(([button, { animationId }]) => ({ button: Number(button), animationId }));
 
 interface Show {
