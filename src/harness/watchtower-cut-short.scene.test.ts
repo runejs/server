@@ -1,0 +1,438 @@
+import { gameId } from '@engine/config/item-keys';
+import type { QuestKey } from '@engine/config/quest-config';
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import {
+    ALL_SHAMANS,
+    Asked,
+    Bit,
+    QUEST_ID,
+    Stage,
+    type WatchState,
+    countOf,
+    isDone,
+    stageOf,
+    stateOf,
+} from '@plugins/quests/watchtower/stages';
+import {
+    ARMOUR,
+    Crystal,
+    DAGGER,
+    DEATH_RUNE,
+    EYE_PATCH,
+    MAGIC_POTION,
+    NAILS,
+    NIGHTSHADE,
+    OGRE_POTION,
+    Part,
+    RELIC,
+    ROBE,
+    SKAVID_MAP,
+    SPELL_SCROLL,
+    TOOTH,
+} from '@plugins/quests/watchtower/things';
+import type { EntityView } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
+import { Fighter } from './util/cut-short';
+import { atFeet, fillPack } from './util/full-pack';
+import { questAt } from './util/quest-at';
+import { told } from './util/told';
+
+/**
+ * Watch Tower cut short: things lost at every stage, the riddle answered too early, the caves without map or light, the potion mixed wrongly or lost, two at one
+ * shaman, a pack without room, and gone in the wizard's last words. plans/server/review/quest-watchtower.md, part 3.
+ */
+describe('Watch Tower, cut short', () => {
+    const PLAY = 900_000;
+    const CONTINUE = 'Click here to continue';
+    const AT_TOP = new Position(2547, 3115, 2);
+    const BY_LEVER = new Position(2543, 3114, 2);
+    const BY_SHAMAN = new Position(2591, 9436, 0);
+    const bits = (...set: (keyof typeof Bit)[]) => set.reduce((sum, name) => sum | (1 << Bit[name]), 0);
+    const GREW = (asked: number) => asked << 3;
+    const SHAMANS = (gone: number) => gone << 17;
+
+    let scene: Scene;
+    let time: Lockstep;
+    let hero: Fighter;
+    let other: Player;
+
+    const held = (key: string, who: Player = hero.player) => who.inventory.amount(gameId(key));
+    const set = (progress: QuestKey, state: WatchState = {}, who: Player = hero.player) => questAt(who, QUEST_ID, progress, { ...state });
+    const carries = (...keys: string[]) => {
+        hero.player.inventory.clear();
+        keys.forEach(key => hero.player.giveItem({ itemId: gameId(key), amount: 1 }));
+    };
+    const put = async (at: Position) => {
+        hero.player.interfaceState.closeAllSlots();
+        hero.heal();
+        hero.player.teleport(at.copy());
+        await time.advance(2);
+    };
+    const leavesAndComesBack = async () => {
+        await hero.isTakenOut();
+        await hero.comesBack();
+    };
+    const isObject =
+        (id: number) =>
+        (entity: EntityView): boolean =>
+            entity.type === 'object' && entity.id === id;
+    const talk = () => new Conversation(hero.channel, time);
+    const box = async () => (await talk().text()).join(' ');
+    const nearest = (key: string) => scene.world.findNpcsByKey(key).filter(npc => npc.exists)[0];
+    const by = async (key: string) => {
+        const npc = nearest(key);
+        await put(npc.position);
+        return ({ ref }: EntityView) => ref === `npc:${npc.worldIndex}`;
+    };
+    const hears = async (key: string, choices: string[] = []) => {
+        await hero.clicks('Talk-to', await by(key));
+        return (await talk().through(choices)).join(' ');
+    };
+    const readsUntil = async (last: string) => {
+        for (let step = 0; step < 60 && !(await box()).includes(last); step++) {
+            await talk()
+                .click(CONTINUE)
+                .catch(() => time.advance(1));
+        }
+        expect(await box()).toContain(last);
+    };
+    const uses = async (key: string, wanted: (entity: EntityView) => boolean) => {
+        await time.advance(1);
+        const thing = (await hero.channel.look(1)).inventory.find(({ id }) => id === gameId(key))!;
+        await hero.channel.click(thing.ref, 'Use');
+        await time.advance(1);
+        await hero.clicks('Use', wanted);
+        await time.advance(3);
+    };
+    const shows = async (key: string, to: string) => {
+        await uses(key, await by(to));
+        return (await talk().through([])).join(' ');
+    };
+    const mixes = async (one: string, onto: string) => {
+        carries(one, onto);
+        hero.heal();
+        await time.advance(1);
+        const { inventory } = await hero.channel.look(1);
+        const ref = (key: string) => inventory.find(({ id }) => id === gameId(key))!.ref;
+        await hero.channel.click(ref(one), 'Use');
+        await time.advance(1);
+        await hero.channel.click(ref(onto), 'Use');
+        await time.advance(2);
+    };
+    const useObject = async (id: number, option: string, from: Position) => {
+        await put(from);
+        await hero.clicks(option, isObject(id));
+        await time.advance(5);
+    };
+    const reads = async (key: string, option: string) => {
+        await time.advance(1);
+        const thing = (await hero.channel.look(1)).inventory.find(({ id }) => id === gameId(key))!;
+        await hero.channel.click(thing.ref, option);
+        await time.advance(2);
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 262, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
+        const at = { x: AT_TOP.x, y: AT_TOP.y, level: 2 };
+        const skills = { hitpoints: 99, defence: 99, attack: 99, strength: 99, magic: 60, herblore: 40, mining: 60, agility: 40 };
+        scene.placePlayer({ at, skills });
+        scene.placeSecondPlayer({ at, skills });
+        const begun = await scene.begin();
+        ({ time } = begun);
+        hero = new Fighter(scene, time, begun.second!);
+        other = scene.world.playerList.find(player => player && player.username !== scene.secondUsername)!;
+        await hero.channel.openTab(3);
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
+    });
+
+    it(
+        'keeps all of it through a logout: the stage, what each ogre has had, the gold and the scroll',
+        async () => {
+            const state = { bits: bits('metOg', 'partOfGrew', 'nod') | SHAMANS(4), gold: Asked.given };
+            set(Stage.hasPotion, state);
+            await leavesAndComesBack();
+            expect([stageOf(hero.player), stateOf(hero.player)]).toEqual([Stage.hasPotion, state]);
+            set('complete', { hasReadScroll: true });
+            await leavesAndComesBack();
+            expect([isDone(hero.player), stateOf(hero.player).hasReadScroll]).toEqual([true, true]);
+        },
+        PLAY,
+    );
+
+    it(
+        'finds the nails again when they are lost, and tells the wizard of each thing that is no evidence',
+        async () => {
+            const BY_NAILS = new Position(2545, 3134, 0);
+            set(Stage.started);
+            hero.player.inventory.clear();
+            for (let round = 0; round < 2; round++) {
+                await useObject(2799, 'Search', BY_NAILS);
+                expect(held(NAILS)).toBe(1);
+                hero.player.inventory.clear();
+            }
+            for (const [key, line] of [
+                [ROBE, 'I have this robe...'],
+                [DAGGER, 'I found this dagger...'],
+                [ARMOUR, 'I have this armour...'],
+                [EYE_PATCH, 'I have an eye patch...'],
+            ] as const) {
+                carries(key);
+                expect(await hears('rs:watchtower_wizard')).toContain(line);
+            }
+            expect(stageOf(hero.player)).toBe(Stage.started);
+        },
+        PLAY,
+    );
+
+    it(
+        'has another part of Og and another relic of the wizard, and no third of what he holds already',
+        async () => {
+            set(Stage.showedNails, { bits: bits('metOg', 'helpedOg') });
+            carries();
+            await hears('rs:og', ['I have lost the relic part you gave me.']);
+            expect(held(Part.og)).toBe(1);
+            expect(await hears('rs:og', ['I have lost the relic part you gave me.'])).toContain('I can see you got it even from here!');
+            set(Stage.showedNails, { bits: bits('metOg', 'helpedOg', 'partOfOg') });
+            expect(await shows(Part.og, 'rs:watchtower_wizard')).toContain('I already have that part...');
+            expect(held(Part.og)).toBe(1);
+
+            set(Stage.hasRelic);
+            carries();
+            await hears('rs:watchtower_wizard', ['I have lost the relic you gave me.']);
+            expect(held(RELIC)).toBe(1);
+        },
+        PLAY,
+    );
+
+    it(
+        'gets Grew his part and his crystal at one stroke, though the player leaves in the middle of his thanks',
+        async () => {
+            set(Stage.showedNails, { bits: GREW(Asked.waits) });
+            carries(TOOTH);
+            await hero.clicks('Talk-to', await by('rs:grew'));
+            await time.advance(3);
+            await readsUntil('I have it.');
+            await leavesAndComesBack();
+            expect([held(TOOTH), held(Part.grew), held(Crystal.grew), countOf(hero.player, 'grew')]).toEqual([0, 1, 1, Asked.given]);
+        },
+        PLAY,
+    );
+
+    it(
+        'leaves Gorad be until his tooth is wanted, and once it is had',
+        async () => {
+            const lines = told(hero.player);
+            set(Stage.showedNails);
+            carries();
+            await hero.clicks('Attack', await by('rs:gorad'));
+            await time.advance(3);
+            expect(lines).toContain(`You don't need to fight him now.`);
+            set(Stage.showedNails, { bits: GREW(Asked.waits) });
+            carries(TOOTH);
+            await hero.clicks('Attack', await by('rs:gorad'));
+            await time.advance(3);
+            expect(lines).toContain('You have already got his tooth.');
+        },
+        PLAY,
+    );
+
+    it(
+        'has the riddle answered by nobody who has not shown the relic, though gold has let them in',
+        async () => {
+            const lines = told(hero.player);
+            for (const stage of [Stage.notStarted, Stage.showedNails]) {
+                set(stage, { gold: Asked.given });
+                carries(DEATH_RUNE);
+                await uses(DEATH_RUNE, await by('rs:city_guard'));
+                expect(lines.at(-1)).toBe('The guard is not listening to you.');
+                expect([held(DEATH_RUNE), held(SKAVID_MAP), stageOf(hero.player)]).toEqual([1, 0, stage]);
+            }
+            set(Stage.solvedRiddle);
+            carries();
+            await hears('rs:city_guard', ['I have lost the map you gave me.']);
+            expect(held(SKAVID_MAP)).toBe(1);
+        },
+        PLAY,
+    );
+
+    it(
+        'comes out of another cave without a map, and goes among the rocks without a light, from where a rope leads out',
+        async () => {
+            const MOUTH = new Position(2540, 3054, 0);
+            const lines = told(hero.player);
+            set(Stage.solvedRiddle);
+            carries();
+            await useObject(2807, 'Enter', MOUTH);
+            expect(lines.at(-1)).toContain('without a map of some kind.');
+            expect([hero.player.position.x, hero.player.position.y]).toEqual([2553, 3055]);
+            carries(SKAVID_MAP);
+            await useObject(2807, 'Enter', MOUTH);
+            expect([hero.player.position.x, hero.player.position.y]).toEqual([2505, 9460]);
+            // Gone from the world in there, and back: the way out is on the map
+            await leavesAndComesBack();
+            const back = told(hero.player);
+            expect(hero.player.position.y).toBe(9460);
+            await useObject(2825, 'Climb', new Position(2536, 9426, 0));
+            expect([hero.player.position.x, hero.player.position.y]).toEqual([2540, 3054]);
+            await talk().through([]);
+            await useObject(2807, 'Enter', MOUTH);
+            hero.player.interfaceState.closeAllSlots();
+            await put(new Position(2536, 9428, 0));
+            expect(back).toContain('You find a rope!');
+            carries(SKAVID_MAP, 'rs:lit_candle');
+            await useObject(2807, 'Enter', MOUTH);
+            expect([hero.player.position.x, hero.player.position.y]).toEqual([2518, 9455]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has every crystal again until the quest is done: of the mad skavid, out of the robe, out of the rock',
+        async () => {
+            set(Stage.hasPotion, { bits: SHAMANS(ALL_SHAMANS) });
+            carries();
+            await hears('rs:mad_skavid', [`But I've lost it!`]);
+            expect(held(Crystal.skavid)).toBe(1);
+            expect(await hears('rs:mad_skavid', [`But I've lost it!`])).toContain('I haves no more for you.');
+            carries('rs:shaman_robe', 'rs:rune_pickaxe');
+            await reads('rs:shaman_robe', 'Search');
+            await reads('rs:shaman_robe', 'Search');
+            expect(held(Crystal.shaman)).toBe(1);
+            await useObject(2816, 'Mine', new Position(2591, 9448, 0));
+            expect(held(Crystal.rock)).toBe(1);
+            set('complete');
+            carries('rs:shaman_robe');
+            await reads('rs:shaman_robe', 'Search');
+            expect(held(Crystal.shaman)).toBe(0);
+        },
+        PLAY,
+    );
+
+    it(
+        'mixes nothing it has not been told of, and has an empty vial for every wrong order',
+        async () => {
+            await put(AT_TOP);
+            set(Stage.fedNightshade);
+            await mixes('rs:jangerberries', 'rs:vial_of_water');
+            expect([await box(), held('rs:vial:2389')]).toEqual([expect.stringContaining(`perhaps I shouldn't mix these`), 0]);
+            set(Stage.knowsPotion);
+            for (const [one, onto, hurts] of [
+                ['rs:ground_bat_bones', 'rs:unfinished_potion', 5],
+                ['rs:ground_bat_bones', 'rs:vial:2389', 5],
+                ['rs:guam_leaf', 'rs:vial:2389', 5],
+                ['rs:ground_bat_bones', 'rs:vial_of_water', 0],
+            ] as const) {
+                await mixes(one, onto);
+                expect([one, onto, held(one), held(onto), held('rs:vial')]).toEqual([one, onto, 0, 0, 1]);
+                expect(99 - hero.player.skills.hitpoints.level).toBe(hurts);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        'has the magic potion of the wizard though the player leaves as he mutters, and never goes back a stage for another',
+        async () => {
+            set(Stage.knowsPotion);
+            carries(OGRE_POTION);
+            await hero.clicks('Talk-to', await by('rs:watchtower_wizard'));
+            await time.advance(3);
+            await readsUntil('let me infuse it with magic');
+            await talk().click(CONTINUE);
+            await time.advance(2);
+            expect(held(OGRE_POTION)).toBe(0);
+            await leavesAndComesBack();
+            expect([held(MAGIC_POTION), stageOf(hero.player)]).toEqual([1, Stage.hasPotion]);
+            set(Stage.showedCrystals);
+            carries(OGRE_POTION);
+            await shows(OGRE_POTION, 'rs:watchtower_wizard');
+            await time.advance(6);
+            expect([held(MAGIC_POTION), stageOf(hero.player)]).toEqual([1, Stage.showedCrystals]);
+        },
+        PLAY,
+    );
+
+    it(
+        'is hurt for every blow at a shaman, who is not',
+        async () => {
+            set(Stage.fedNightshade);
+            carries();
+            hero.player.equipment.clear();
+            await hero.clicks('Attack', await by('rs:ogre_shaman'));
+            const shaman = nearest('rs:ogre_shaman');
+            const lines = told(hero.player);
+            for (let wait = 0; wait < 12 && !lines.includes('You are badly injured by the blast.'); wait++) {
+                await time.advance(1);
+            }
+            expect(lines).toContain('A magic blast comes from the shaman.');
+            expect(hero.player.skills.hitpoints.level).toBeLessThanOrEqual(99 - 30);
+            expect(shaman.skills.hitpoints.level).toBe(99);
+        },
+        PLAY,
+    );
+
+    it(
+        'counts a shaman for whoever threw first, and drops the last crystal at the feet of a full pack',
+        async () => {
+            set(Stage.hasPotion, { bits: SHAMANS(ALL_SHAMANS - 2) });
+            set(Stage.hasPotion, { bits: SHAMANS(2) }, other);
+            fillPack(hero.player, { [MAGIC_POTION]: 1 });
+            const wanted = await by('rs:ogre_shaman');
+            const shaman = nearest('rs:ogre_shaman');
+            await uses(MAGIC_POTION, wanted);
+            expect(shaman.exists).toBe(false);
+            expect([countOf(hero.player, 'shamans'), countOf(other, 'shamans')]).toEqual([ALL_SHAMANS - 1, 2]);
+            await uses(MAGIC_POTION, await by('rs:ogre_shaman'));
+            expect([countOf(hero.player, 'shamans'), held(MAGIC_POTION), held('rs:vial')]).toEqual([ALL_SHAMANS, 0, 1]);
+            expect(atFeet(hero.player, Crystal.shaman)).toBe(1);
+            await put(BY_SHAMAN);
+        },
+        PLAY,
+    );
+
+    it(
+        'pulls the lever to no effect without the four, and is rewarded once though the player leaves in the last words',
+        async () => {
+            const lines = told(hero.player);
+            const ALL = Object.values(Crystal);
+            set(Stage.showedCrystals);
+            carries(...ALL.slice(1));
+            await useObject(2794, 'Pull', BY_LEVER);
+            expect(lines.at(-1)).toBe('It had no effect.');
+            carries(...ALL);
+            const before = hero.player.skills.magic.exp;
+            await useObject(2794, 'Pull', BY_LEVER);
+            await readsUntil('Marvellous! It works!');
+            await leavesAndComesBack();
+            expect(isDone(hero.player)).toBe(true);
+            expect(hero.player.skills.magic.exp - before).toBe(15250);
+            expect([held('rs:coins'), held(SPELL_SCROLL), ...ALL.map(key => held(key))]).toEqual([5000, 1, 0, 0, 0, 0]);
+            // Lost before it was read
+            carries();
+            await hears('rs:watchtower_wizard', ['I lost the scroll you gave me.']);
+            expect(held(SPELL_SCROLL)).toBe(1);
+        },
+        PLAY,
+    );
+
+    it(
+        'is run past the guard of the enclave by words alone once the quest is done, and wants nightshade before',
+        async () => {
+            set(Stage.solvedRiddle);
+            carries(NIGHTSHADE);
+            expect(await shows(NIGHTSHADE, 'rs:enclave_guard')).toContain('I had better deal with those skavids first...');
+            expect(held(NIGHTSHADE)).toBe(1);
+            set('complete');
+            await hears('rs:enclave_guard', ['I want to go in there.']);
+            await time.advance(5);
+            expect(hero.player.position.y).toBeGreaterThan(9000);
+        },
+        PLAY,
+    );
+});

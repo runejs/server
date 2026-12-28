@@ -35,7 +35,9 @@ const LOST: Record<number, Tile> = {
 };
 export const CAVE_MOUTHS = MOUTHS.map(({ outside }) => outside);
 export const CAVE_EXITS = MOUTHS.map(({ inside }) => inside);
-const goesTo = (player: Player, [x, y]: Tile): void => player.teleport(new Position(x, y, 0));
+const goesTo = (player: Player, [x, y]: Tile): void => {
+    player.teleport(new Position(x, y, 0));
+};
 
 /** Without a light all six lead among the rocks, where a rope hangs somewhere. */
 const DARK: Tile = [2505, 9460];

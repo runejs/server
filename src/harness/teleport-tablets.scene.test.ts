@@ -1,10 +1,9 @@
 import { findItem } from '@engine/config/config-handler';
-import { questMap } from '@engine/plugins/loader';
-import type { Quest } from '@engine/world/actor/player/quest';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { questAt } from './util/quest-at';
 
 /**
  * A teleport tablet broken (plans/server/review/combat-hits.md TT-2..TT-5, recorded 6 of 6): 4069 and its sound (965)
@@ -81,7 +80,7 @@ describe('a teleport tablet past level 20 Wilderness', () => {
     });
 });
 
-/** The Watchtower's goes where its spell does, and locks with it once Watchtower is on the server. */
+/** The Watchtower's goes where its spell does, and is locked until Watch Tower is done. */
 describe('a Watchtower teleport tablet broken in Lumbridge', () => {
     const WATCHTOWER_TABLET = 'rs:watchtower_t_port';
     const START = { x: 3222, y: 3218 };
@@ -108,18 +107,14 @@ describe('a Watchtower teleport tablet broken in Lumbridge', () => {
         await scene.destroy();
     });
 
-    it('is refused and kept while Watchtower is on the server and not done', async () => {
-        questMap['rs:watch_tower'] = { id: 'rs:watch_tower' } as Quest;
-        try {
-            expect(await breakOne()).toContain('You need to complete Watch Tower to use this tablet.');
-        } finally {
-            delete questMap['rs:watch_tower'];
-        }
+    it('is refused and kept until Watch Tower is done', async () => {
+        expect(await breakOne()).toContain('You need to complete Watch Tower to use this tablet.');
         expect(tabletsLeft()).toBe(1);
         expect(self().position).toMatchObject(START);
     });
 
-    it('takes the player there while the server has no such quest', async () => {
+    it('takes the player there once it is, its scroll read or not', async () => {
+        questAt(self(), 'rs:watch_tower', 'complete');
         await breakOne();
         expect(tabletsLeft()).toBe(0);
         const { x, y, level } = self().position;

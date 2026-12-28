@@ -89,6 +89,8 @@ export const POTION_HOOKS = [
     {
         type: 'item_on_item' as const,
         items: [pair([WHOLE_BONES, GUAM_AND_BERRIES])],
-        handler: ({ player }: ItemOnItemAction): void => player.sendMessage('The bat bones are too bulky to fit into the vial.'),
+        handler: ({ player }: ItemOnItemAction): void => {
+            player.sendMessage('The bat bones are too bulky to fit into the vial.');
+        },
     },
 ];

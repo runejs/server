@@ -1,18 +1,20 @@
-import * as config from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { leadsTo } from './util/leads-to';
 import { ObjectUser } from './util/object-user';
+import { questAt } from './util/quest-at';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
 import { trainedTo } from './util/trained-to';
 
 /**
- * Yanille's ways: the western houses' doors, the Watchtower's ladders from every side and back, with its guard's refusal once its
- * quest is on the server, the climb in by its window, and the Wizards' Guild's portals.
+ * Yanille's ways: the western houses' doors, the Watchtower's ladders from every side and back, with its guard's refusal until its
+ * quest is begun, the climb in by its window, and the Wizards' Guild's portals.
  */
 const TOWN: Area = { west: 2528, east: 2600, south: 3076, north: 3122 };
 
@@ -78,14 +80,24 @@ describe("Yanille's ways", () => {
     });
 
     it("climbs the Watchtower's ladders, and back again from where each lands", async () => {
-        const ladders = placedIn(TOWN, [2833, 17122, 2796, 2797]);
-        expect(ladders).toHaveLength(4);
-        expect(await thereAndBack(scene, player, time, ladders)).toEqual([]);
+        questAt(self(), 'rs:watch_tower', 1);
+        const [up, down, ...upper] = [2833, 17122, 2796, 2797].flatMap(id => placedIn(TOWN, [id]));
+        expect(upper).toHaveLength(2);
+        // The guard at its foot has his word each time
+        await use(up, 'climb-up', [2544, 3112, 0]);
+        await talkThrough(player, time, []);
+        await time.advance(4);
+        expect(where()).toEqual([2544, 3112, 1]);
+        await use(down, 'climb-down');
+        expect(where()).toEqual([2544, 3112, 0]);
+        expect(await thereAndBack(scene, player, time, upper)).toEqual([]);
+        questAt(self(), 'rs:watch_tower', 0);
     }, 200_000);
 
     it('has a way out on foot for a player who teleports to the Watchtower: down its ladders, out of the tower and on to town', async () => {
         trainedTo(self(), 'magic', 58);
-        self().inventory.add({ itemId: config.findItem('rs:watchtower_t_port')!.gameId, amount: 1 });
+        questAt(self(), 'rs:watch_tower', 'complete');
+        self().inventory.add({ itemId: gameId('rs:watchtower_t_port'), amount: 1 });
         await player.openTab(3);
         await time.advance(1);
         await player.click('item:0', 'Break');
@@ -109,31 +121,21 @@ describe("Yanille's ways", () => {
     }, 60_000);
 
     it('climbs to the tower the quest leaves once it is done, and down from there to Yanille', async () => {
-        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watch_tower' ? ({ id: key } as never) : null));
-        self().quests.push({ questId: 'rs:watch_tower', progress: 'complete', complete: true } as never);
-        try {
-            await use(placedIn(TOWN, [2796])[0], 'climb-up', [2549, 3112, 1]);
-            expect(where()).toEqual([2933, 4712, 2]);
-        } finally {
-            find.mockRestore();
-            self().quests = self().quests.filter(({ questId }) => questId !== 'rs:watch_tower');
-        }
+        questAt(self(), 'rs:watch_tower', 'complete');
+        await use(placedIn(TOWN, [2796])[0], 'climb-up', [2549, 3112, 1]);
+        expect(where()).toEqual([2933, 4712, 2]);
+        questAt(self(), 'rs:watch_tower', 0);
         const [top] = placedIn({ west: 2926, east: 2940, south: 4704, north: 4720 }, [2797]);
         await use(top, 'climb-down');
         expect(where()).toEqual([2549, 3112, 1]);
     });
 
-    it('is kept from the tower by its guard once Watchtower is on the server and not begun', async () => {
-        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watch_tower' ? ({ id: key } as never) : null));
-        try {
-            const [ladder] = placedIn(TOWN, [2833]);
-            await use(ladder, 'climb-up', [2544, 3112, 0]);
-            expect(where()).toEqual([2544, 3112, 0]);
-            expect(await told()).toContain("You can't go up there.");
-        } finally {
-            find.mockRestore();
-            self().interfaceState.closeAllSlots();
-        }
+    it('is kept from the tower by its guard until Watch Tower is begun', async () => {
+        const [ladder] = placedIn(TOWN, [2833]);
+        await use(ladder, 'climb-up', [2544, 3112, 0]);
+        expect(where()).toEqual([2544, 3112, 0]);
+        expect(await told()).toContain("You can't go up there.");
+        self().interfaceState.closeAllSlots();
     });
 
     it("pulls the lever at the Watchtower's top, to no effect", async () => {
