@@ -117,14 +117,10 @@ const forGold = (player: Player, atItsEnd: AtItsEnd): DialogueTree => {
             return [
                 npc => [Mood.quiz, `Creature, did you bring me the gold?`],
                 leadTo(() =>
-                    holds(player, GOLD_BAR)
+                    swaps(player, GOLD_BAR)
                         ? [
+                              execute(() => update(player, { gold: Asked.given })),
                               player => [Mood.happy, `Here it is!`],
-                              execute(() => {
-                                  if (swaps(player, GOLD_BAR)) {
-                                      update(player, { gold: Asked.given });
-                                  }
-                              }),
                               npc => [Mood.happy, `It's brought it! On your way.`],
                               atItsEnd(() => letsBy(player, SOUTH_EAST)),
                           ]
@@ -222,12 +218,9 @@ const maySendOver = async (player: Player): Promise<void> => {
     }
 };
 
-const givesCake = (player: Player, atItsEnd: AtItsEnd): DialogueTree => [
-    execute(() => {
-        if (swaps(player, ROCK_CAKE)) {
-            count(player, 'wall', Asked.given);
-        }
-    }),
+/** The cake is had of them already. */
+const isGivenCake = (player: Player, atItsEnd: AtItsEnd): DialogueTree => [
+    execute(() => count(player, 'wall', Asked.given)),
     player => [Mood.neutral, `How about this?`],
     npc => [Mood.happy, `Well, well, look at this.\nMy favourite: rock cake!\nOkay, we will let it through.`],
     atItsEnd(() => maySendOver(player)),
@@ -243,8 +236,8 @@ const atWall = (player: Player, npc: Npc, atItsEnd: AtItsEnd): DialogueTree => {
             return [
                 npc => [Mood.neutral, `Stop, creature! Oh it's you.\nWell, what have you got for us, then?`],
                 leadTo(() =>
-                    holds(player, ROCK_CAKE)
-                        ? givesCake(player, atItsEnd)
+                    swaps(player, ROCK_CAKE)
+                        ? isGivenCake(player, atItsEnd)
                         : [
                               player => [Mood.sad, `I didn't bring anything.`],
                               npc => [Mood.angry, `Didn't bring anything!\nIn that case shove off!`],
@@ -299,8 +292,8 @@ export const talkToWallGuard = ({ player, npc }: Pick<NpcInteractionAction, 'pla
 export const showsWallGuard = ({ player, npc, item: { itemId } }: ItemOnNpcAction): Promise<void> =>
     talksWith(player, npc, atItsEnd => {
         if (itemId === gameId(ROCK_CAKE)) {
-            return countOf(player, 'wall') === Asked.waits
-                ? givesCake(player, atItsEnd)
+            return countOf(player, 'wall') === Asked.waits && swaps(player, ROCK_CAKE)
+                ? isGivenCake(player, atItsEnd)
                 : [player => [Mood.confused, `Why am I giving this cake to an ogre?`]];
         }
         if (itemId === gameId(RELIC)) {

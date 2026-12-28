@@ -9,6 +9,7 @@ import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
+import { combatStateOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
@@ -90,14 +91,17 @@ export const gateIsLocked = ({ player }: ObjectInteractionAction): void => {
 
 // --- The shamans ---
 
-const blasts = (player: Player, damage: number): void => {
+const isTold = (player: Player): void => {
     player.sendMessage('A magic blast comes from the shaman.');
     player.sendMessage('You are badly injured by the blast.');
-    dealDamage(player, { damage, atOnce: true });
 };
 export const talkToShaman = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
-    blasts(player, 20);
+    isTold(player);
     await talksWith(player, npc, () => [npc => [Mood.angry, `Grr! How dare you talk to us.\nWe will destroy you!`]]);
+    // On the script's ordinary queue, as the bite of a rock cake
+    if (player.inWorld) {
+        dealDamage(player, { damage: 20, atOnce: true });
+    }
 };
 /** Whatever strikes them does nothing, and comes back upon who struck. */
 export const weaponsDoNothing = ({ defender, multipliers }: CombatModifierAction): void => {
@@ -105,13 +109,18 @@ export const weaponsDoNothing = ({ defender, multipliers }: CombatModifierAction
         multipliers.push(0);
     }
 };
-export const blowComesBack = ({ source, target }: CombatHitAction): void => {
+export const blowComesBack = ({ hit, source, target }: CombatHitAction): void => {
     if (!isNpc(target) || target.key !== SHAMAN) {
         return;
     }
+    // A ring of recoil's return and poison come by no roll, which is all that weaponsDoNothing sees
+    setHitpoints(target, maxHitpointsOf(target));
     target.say('You fool! Your primitive weapons are no match for our superior magics!');
-    if (source && isPlayer(source)) {
-        blasts(source, 30);
+    // Nobody is named for what a ring returns: it is for whom he fights, as in Lost City
+    const striker = source ?? (hit.recoil ? combatStateOf(target).target : null);
+    if (striker && isPlayer(striker)) {
+        isTold(striker);
+        dealDamage(striker, { damage: 30, atOnce: true });
     }
 };
 

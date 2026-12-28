@@ -9,7 +9,7 @@ import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { QUEST_ID, Stage, isDone, stageOf, update } from './stages';
-import { SPELL_SCROLL, givesUpCrystals, holdsAllCrystals } from './things';
+import { SPELL_SCROLL, gives, givesUpCrystals, holdsAllCrystals } from './things';
 import { WIZARD } from './wizard';
 
 /** The lever at the tower's top, and the wizard's scroll: quest_itwatchtower.rs2. */
@@ -17,13 +17,21 @@ const PULLS_DOWN = 834;
 /** The tower as the quest leaves it, by the same lever. */
 const SHIELDED = new Position(2928, 4715, 2);
 
-/** From here on the quest is done, whether or not they stay to hear it. */
+const isPaid = (player: Player): void => {
+    player.skills.addExp('magic', 15250);
+    gives(player, 'rs:coins', 5000);
+    gives(player, SPELL_SCROLL);
+};
+/** From here on the quest is done, whether or not they stay to hear it: paid before the wizard speaks, its scroll shown when he has. */
 const activates = async (player: Player): Promise<void> => {
     player.sendMessage('The magic forcefield activates.');
     givesUpCrystals(player);
-    const isRewarded = evenIfTheyLeave(player, () => player.setQuestProgress(QUEST_ID, 'complete'));
+    const pays = evenIfTheyLeave(player, () => isPaid(player));
+    const completes = evenIfTheyLeave(player, () => player.setQuestProgress(QUEST_ID, 'complete'));
     player.teleport(SHIELDED.copy());
-    if (await waitsThere(player, 3)) {
+    const isThere = await waitsThere(player, 3);
+    pays();
+    if (isThere) {
         const wizard = npcNear(player, WIZARD, 8);
         if (wizard) {
             await dialogue(
@@ -40,7 +48,7 @@ const activates = async (player: Player): Promise<void> => {
             );
         }
     }
-    isRewarded();
+    completes();
 };
 
 export const pullsLever = async ({ player }: ObjectInteractionAction): Promise<void> => {

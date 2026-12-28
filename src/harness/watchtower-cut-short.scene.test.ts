@@ -2,6 +2,8 @@ import { gameId } from '@engine/config/item-keys';
 import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { dealDamage } from '@plugins/combat/core/hits';
+import { turnOn } from '@plugins/combat/core/turn-on';
 import {
     ALL_SHAMANS,
     Asked,
@@ -428,6 +430,18 @@ describe('Watch Tower, cut short', () => {
             expect(lines).toContain('A magic blast comes from the shaman.');
             expect(hero.player.skills.hitpoints.level).toBeLessThanOrEqual(99 - 30);
             expect(shaman.skills.hitpoints.level).toBe(99);
+
+            // Nor by what a ring returns of his own blow, which brings another blast
+            carries('rs:ring_of_recoil');
+            await by('rs:ogre_shaman');
+            hero.player.equipItem(gameId('rs:ring_of_recoil'), 0, 'ring');
+            turnOn(shaman, hero.player);
+            lines.splice(0);
+            dealDamage(hero.player, { damage: 20, source: shaman });
+            await time.advance(3);
+            expect(lines).toContain('You are badly injured by the blast.');
+            expect(shaman.skills.hitpoints.level).toBe(99);
+            hero.player.equipment.clear();
         },
         PLAY,
     );

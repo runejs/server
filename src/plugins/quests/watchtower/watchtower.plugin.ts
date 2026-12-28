@@ -74,7 +74,7 @@ import { bitesRockCake } from './rock-cake';
 import { ROPE_TREE, swingsToGrew } from './rope';
 import { MAD, SCARED, TEACHERS, talkToMad, talkToScared, talkToTeacher } from './skavids';
 import { QUEST_ID, watchVarps } from './stages';
-import { DEATH_RUNE, GOLD_BAR, NIGHTSHADE, Part, RELIC, ROCK_CAKE, SPELL_SCROLL, TOBANS_KEY, gives } from './things';
+import { DEATH_RUNE, GOLD_BAR, NIGHTSHADE, Part, RELIC, ROCK_CAKE, SPELL_SCROLL, TOBANS_KEY } from './things';
 import { WIZARD, holdsOut, talkToWizard } from './wizard';
 
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
@@ -98,6 +98,7 @@ export default {
             points: 4,
             journalHandler: WATCH_JOURNAL,
             varps: watchVarps,
+            // What it pays is had before the wizard speaks: ending.ts
             onComplete: {
                 /**
                  * Lost City's, whose first line is from a picture kept in December 2004. UNVERIFIED (MT-92): the lines below it, the relic, which the remake's picture
@@ -109,11 +110,6 @@ export default {
                     itemId: gameId(RELIC),
                     modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
-                },
-                giveRewards: (player: Player): void => {
-                    player.skills.addExp('magic', 15250);
-                    gives(player, 'rs:coins', 5000);
-                    gives(player, SPELL_SCROLL);
                 },
             },
         }),
