@@ -6,6 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { Mood } from '@plugins/quests/mesanim';
+import { endsAt } from '@plugins/skills/agility/held';
 import { Glide, keepsFooting, onObstacle, walkOverTo } from '@plugins/skills/agility/obstacles';
 import { walkUpTo } from '@plugins/skills/agility/shortcut-moves';
 import { BENT_FOR, bentBars, holdsAna } from './stages';
@@ -141,7 +142,8 @@ export const dropsDown = async ({ player }: ObjectInteractionAction): Promise<vo
     if (!(await walkUpTo(player, TOP_OUTSIDE))) {
         return;
     }
-    await onObstacle(player, async () => {
+    // Down the last of the slope nobody else walks: whoever left the world there would come back to where no click leads off
+    await endsAt(player, OUTSIDE, async () => {
         player.face(FALLS_TO.copy());
         await pause(1);
         player.playAnimation(Movement.drops);
@@ -149,7 +151,6 @@ export const dropsDown = async ({ player }: ObjectInteractionAction): Promise<vo
         player.appearAt(FALLS_TO.copy());
         player.playAnimation(Movement.dustsOff);
         await pause(lasts(154));
-        // Down the last of the slope, where nobody else walks
         await walkOverTo(player, OUTSIDE);
     });
 };

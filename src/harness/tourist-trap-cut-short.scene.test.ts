@@ -286,6 +286,24 @@ describe('The Tourist Trap, cut short', () => {
     );
 
     it(
+        'is down outside who leaves the world on the slope, where no click leads off',
+        async () => {
+            const onSlope = [3271, 3039];
+            set(Stage.inCamp);
+            carries([]);
+            await put(new Position(3274, 3039, 0));
+            await hero.clicks('Climb-down', thingAt({ x: 3273, y: 3039 }));
+            await until(() => isAt(onSlope));
+            await hero.isTakenOut();
+            await hero.comesBack();
+            expect(at()).toEqual([3269, 3039]);
+            await hero.channel.walkTo(3268, 3038);
+            await until(() => isAt([3268, 3038]), 10);
+        },
+        PLAY,
+    );
+
+    it(
         'is out of the desert’s heat inside the camp, and hears its own song there',
         async () => {
             set(Stage.inCamp);
