@@ -34,6 +34,13 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Not among those screenshots: the RuneScape wiki's of 18 November 2007 and Old School's of 15 March 2013, alike
     'rs:biohazard': ['You have completed the Biohazard Quest!', '3 Quest Points', '1250 Thieving XP'],
     // Nor is this: the RuneScape wiki's of 21 November 2007 and Old School's of 15 March 2013, alike
+    'rs:underground_pass': [
+        `You have completed the\n'Underground Pass Quest'!`,
+        '5 Quest Points',
+        '3000 Agility XP',
+        '3000 Attack XP',
+        'Iban Staff',
+    ],
     'rs:plague_city': ['You have completed the Plague City Quest!', '1 Quest Point', 'Ardougne teleport spell', '2425 Mining XP'],
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
@@ -203,6 +210,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
     'rs:tree_gnome_village': 260,
+    'rs:underground_pass': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
@@ -306,6 +314,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:troll_stronghold',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
+        // UNVERIFIED (CB-127): nobody has heard it
+        'rs:underground_pass',
     ],
     'rs:quest_complete_2': [
         'rs:goblin_diplomacy',

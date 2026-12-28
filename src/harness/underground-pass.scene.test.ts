@@ -96,6 +96,9 @@ describe('Underground Pass, the first cave', () => {
             expect(stands()).toEqual([2477, 9721, 0]);
             await walker.go(2468, 9723);
             await walker.use(3309, 'Climb-over', at(2467, 9723));
+            await walker.go(2460, 9721);
+            await walker.use(3309, 'Climb-over', at(2460, 9720));
+            expect(stands()).toEqual([2460, 9719, 0]);
 
             const met = heard(await walker.talk('Koftik', ['What does it say?']));
             expect(met).toContain('Charred arrows?');
@@ -111,8 +114,6 @@ describe('Underground Pass, the first cave', () => {
             await walker.useOn('rs:bronze_fire_arrows', 'Fire', 'object');
             expect(walker.count('rs:bronze_fire_arrows_lit')).toBe(1);
 
-            await walker.go(2460, 9719);
-            await walker.use(3309, 'Climb-over', at(2460, 9720));
             await walker.go(2454, 9723, 1);
             expect(await since(() => walker.use(3340, 'Fire-at', { quiet: 4 }))).toContain(
                 "You'll need to equip a bow before you can fire arrows at the rope.",
@@ -148,8 +149,6 @@ describe('Underground Pass, the first cave', () => {
             expect(walker.count(Item.cloth)).toBe(1);
             give('rs:bronze_fire_arrows_lit');
             await walker.item('rs:bronze_fire_arrows_lit', 'Wield');
-            await walker.go(2460, 9719);
-            await walker.use(3309, 'Climb-over', at(2460, 9720));
             await walker.go(2454, 9723, 1);
             await walker.use(3340, 'Fire-at', { quiet: 10 });
             expect([...stands(), stage()]).toEqual([2442, 9716, 0, Stage.overBridge]);

@@ -33,8 +33,8 @@ export const searchesDoll: itemInteractionActionHandler = async ({ player }) => 
 interface Rubbing {
     element: (typeof ELEMENTS)[number];
     /** Before the first line, and from there until it is on the doll. */
-    waits: [number, number?];
-    lines: [string, string?];
+    waits: number[];
+    lines: string[];
 }
 const THINGS: Record<string, Rubbing> = {
     [Item.dove]: {
@@ -57,7 +57,7 @@ export const rubsIntoDoll: itemOnItemActionHandler = async ({ player, usedItem, 
         [usedItem.itemId, usedWithItem.itemId].includes(gameId(key)),
     )!;
     for (const [n, line] of lines.entries()) {
-        if (!(await waitsThere(player, waits[n]!))) {
+        if (!(await waitsThere(player, waits[n]))) {
             return;
         }
         if (n === lines.length - 1) {
@@ -66,6 +66,6 @@ export const rubsIntoDoll: itemOnItemActionHandler = async ({ player, usedItem, 
             }
             putsOnDoll(player, element);
         }
-        player.sendMessage(line!);
+        player.sendMessage(line);
     }
 };

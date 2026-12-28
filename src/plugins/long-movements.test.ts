@@ -62,6 +62,7 @@ const ENDS: Record<string, Record<number, string>> = {
     },
     'plugins/quests/shadow-of-the-storm/scenes.ts': { 836: CUTSCENE, 2888: CUTSCENE },
     'plugins/quests/the-restless-ghost/animations.ts': { 4018: NOT_ON_A_PLAYER },
+    'plugins/quests/underground-pass/grid.ts': { 836: 'the script, a tick after the spikes' },
     'plugins/quests/vampire-slayer/coffin.ts': { 3114: NOT_ON_A_PLAYER },
     'plugins/random-events/core/knock-out.ts': { 2304: 'the script, as they wake up' },
     'plugins/random-events/core/rooms.ts': { 714: NOT_ON_A_PLAYER },
