@@ -1,61 +1,27 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { random } from '@engine/util/rng';
-import { activeWorld } from '@engine/world';
-import { type DialogueTree, execute, leadTo } from '@engine/world/actor/dialogue';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { type DialogueTree, dialogue, execute, leadTo, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
-import { isDying } from '@plugins/combat/core/combat-state';
-import { freeTileAround } from '@plugins/combat/core/squares';
-import { turnOn } from '@plugins/combat/core/turn-on';
 import { QUEST_ID as JUNGLE_POTION } from '@plugins/quests/jungle-potion/stages';
 import { Mood } from '@plugins/quests/mesanim';
-import { SMOKE_SOUND, puffOfSmoke } from '@plugins/random-events/core/smoke';
-import { plainTalk } from '../talk/plain-talk';
+import { Item, Stage, gives, hasOne, isDone, stageOf } from './stages';
+import { undeadCome } from './undead';
 
 /**
- * Mosol Rei, who keeps the undead from getting out of Shilo Village, to somebody who has not begun its quest: Lost City 377's mosol_rei.rs2. Asked what
- * danger there is, he is answered by the undead themselves, one to three of them. To take his belt to Trufitus is the quest's to offer.
+ * Mosol Rei, who keeps the undead from getting out of Shilo Village: mosol_rei.rs2, held against both games' transcripts. Asked what danger there
+ * is, he is answered by the undead themselves.
  */
-const UNDEAD = ['rs:undead_one', 'rs:undead_one:503', 'rs:undead_one:504', 'rs:undead_one:505'];
-const MOST_UNDEAD = 3;
-const UNDEAD_COME_WITHIN = 4;
 const UNDEAD_STAY = standsFor(200);
-/** One of the first four in five; the fifth says nothing. */
-const CRIES = [
-    'You cannot escape me, prepare to die.',
-    'Prepare to go to the other side!',
-    'Soon you will be undead!',
-    'Rahhhhh! OOoohhhhhh!',
-];
-const oneOf = <T>(all: readonly T[], outOf = all.length): T | undefined => all[Math.floor(random() * outOf)];
+/** Inside the wooden gate. */
+const IN_THE_VILLAGE = new Position(2866, 2952, 0);
 
-const undeadCome = async (player: Player, mosol: Npc): Promise<void> => {
-    mosol.say('Arrggghhh, here are some now!');
-    player.sendMessage('Mosol Rei: Arrggghhh, here are some now!');
-    const { instance } = player;
-    const count = 1 + Math.floor(random() * MOST_UNDEAD);
-    for (let n = 0; n < count; n++) {
-        const at = freeTileAround(player, player.position, 1, UNDEAD_COME_WITHIN);
-        if (!at) {
-            return;
-        }
-        const undead = await activeWorld.spawnNpc(oneOf(UNDEAD)!, at, 'SOUTH', 0, instance, { respawn: false });
-        player.playSound(SMOKE_SOUND.comes);
-        puffOfSmoke(instance, at);
-        turnOn(undead, player);
-        const cry = oneOf(CRIES, CRIES.length + 1);
-        if (cry) {
-            undead.say(cry);
-        }
-        void activeWorld.ticks(UNDEAD_STAY).then(() => {
-            if (undead.exists && !isDying(undead)) {
-                undead.despawn();
-            }
-        });
-    }
-};
+/** Whether he takes them for the one he sent: with the belt, or once Trufitus has it. */
+const wasSent = (player: Player): boolean => hasOne(player, Item.belt) || stageOf(player) > Stage.notStarted;
+/** Whether he gives no other. One who has only just brought it to Trufitus gets a second, which Trufitus has a word for (Lost City, both). */
+const hasBelt = (player: Player): boolean => hasOne(player, Item.belt) || stageOf(player) > Stage.started;
 
 const THANKS = `Ok. Thanks for your help.`;
 const DANGER = `What danger is there around here?`;
@@ -74,13 +40,19 @@ const mosolTalks = (player: Player, mosol: Npc): DialogueTree => {
     const danger: DialogueTree = [
         player => [Mood.happy, DANGER],
         npc => [Mood.neutral, `Can you not see Bwana? This whole area is infested with the living dead.`],
-        execute(() => undeadCome(player, mosol)),
+        execute(() => {
+            mosol.say('Arrggghhh, here are some now!');
+            player.sendMessage('Mosol Rei: Arrggghhh, here are some now!');
+            void undeadCome(player, UNDEAD_STAY);
+        }),
     ];
     const shaman: DialogueTree = [
         player => [Mood.neutral, SHAMAN],
         npc => [
             Mood.neutral,
-            `Well, that would be helpful Bwana. If you're sure you want to go, you can take a Wampum belt to him for me. It will give the Shaman, Trufitus the story of our problems down here. Are you sure you want to go?`,
+            hasBelt(player)
+                ? `Well, if you go to see the Shaman, please give him that Wampum belt I gave to you, it will give him more details about our situation down here.`
+                : `Well, that would be helpful Bwana. If you're sure you want to go, you can take a Wampum belt to him for me. It will give the Shaman, Trufitus the story of our problems down here. Are you sure you want to go?`,
         ],
         options => [
             `Errr, I'm having second thoughts now.`,
@@ -88,9 +60,30 @@ const mosolTalks = (player: Player, mosol: Npc): DialogueTree => {
                 player => [Mood.neutral, `Errr, I'm having second thoughts now.`],
                 npc => [Mood.neutral, `That's Ok Bwana, it's a big responsibility. Come back and see me if you change your mind.`],
             ],
+            `Yes, I'm sure and I'll take the Wampum belt to Trufitus.`,
+            [leadTo(() => belt)],
             THANKS,
             thanks,
         ],
+    ];
+    const belt: DialogueTree = [
+        player => [Mood.neutral, `Yes, I'm sure and I'll take the Wampum belt to Trufitus.`],
+        ...(hasBelt(player)
+            ? [
+                  npc => [
+                      Mood.neutral,
+                      `That's great Bwana, if you give Trufitus the Wampum belt I gave you, it will give him more details of our current situation.`,
+                  ],
+              ]
+            : [
+                  npc => [Mood.neutral, `I would be very grateful if you did. Here take this...`],
+                  execute(() => gives(player, Item.belt)),
+                  item => [Item.belt, `Mosol gives you a Wampum belt.`],
+                  npc => [
+                      Mood.neutral,
+                      `Please can you give it to Trufitus. He may be able to give you extra details on the legend surrounding Rashiliyia. Good luck!`,
+                  ],
+              ]),
     ];
     const whoKnows: DialogueTree = [
         player => [Mood.neutral, WHO_KNOWS],
@@ -186,6 +179,30 @@ const mosolTalks = (player: Player, mosol: Npc): DialogueTree => {
             thanks,
         ],
     ];
+    if (wasSent(player)) {
+        return [
+            npc => [Mood.neutral, `Hey there Bwana, have you delivered that Wampum Belt to Trufitus yet?`],
+            options => [
+                `Yes, of course!`,
+                [
+                    player => [Mood.neutral, `Yes, of course!`],
+                    npc => [
+                        Mood.neutral,
+                        `Well hopefully Trufitus will come up with some good ideas on how to resolve this problem with Rashiliyia. You should talk to him if you really want to help.`,
+                    ],
+                ],
+                `Not yet, I've been busy.`,
+                [
+                    player => [Mood.neutral, `Not yet, I've been busy.`],
+                    npc => [
+                        Mood.neutral,
+                        `If you can take it to him quickly, it would help me out a lot. If not, please can you give it back to me so that I can send a scout to deliver it.`,
+                    ],
+                ],
+            ],
+            options => [THANKS, thanks, WHY_UNDEAD, [leadTo(() => whyUndead)]],
+        ];
+    }
     return [
         text => `Mosol seems to be looking around very cautiously. He jumps a little when you approach and talk to him.`,
         npc => [Mood.neutral, `Run! Run for your life! Save yourself! I'll keep them back as long as I can...`],
@@ -258,11 +275,30 @@ const NOT_YET: DialogueTree = [
     ],
 ];
 
-export default {
-    pluginId: 'rs:before_shilo_village',
-    hooks: [
-        plainTalk('rs:mosol_rei', (player, npc) =>
-            questStageReached(questProgressOf(player, JUNGLE_POTION), 'complete') ? mosolTalks(player, npc) : NOT_YET,
-        ),
+const LEADS_IN = `Yes, Ok, I'll go into the village!`;
+const isSafe = (player: Player): DialogueTree => [
+    player => [Mood.neutral, `Greetings!`],
+    npc => [
+        Mood.happy,
+        `Greetings Bwana! We've removed the threat of Rashiliyia and though there are still some random outbreaks of undead activity we are more than able to deal with it.`,
     ],
-} satisfies ContentPlugin;
+    npc => [Mood.happy, `You're welcome to enter the village now Bwana,\nshall I show you the way?`],
+    options =>
+        titled('You can now enter Shilo Village.', [
+            LEADS_IN,
+            [
+                text => `Mosol leads you into the village.`,
+                execute(() => {
+                    player.jumpTo(IN_THE_VILLAGE.copy());
+                    player.sendMessage('Mosol leaves you by the gate and walks back out into the jungle.');
+                }),
+            ],
+            `I think I'll see it some other time.`,
+            [execute(() => player.sendMessage('You decide not to visit the village.'))],
+        ]),
+];
+
+export const talkToMosol: npcInteractionActionHandler = async ({ player, npc }) => {
+    const knowsHerbs = questStageReached(questProgressOf(player, JUNGLE_POTION), 'complete');
+    await dialogue([player, { npc, key: 'npc' }], !knowsHerbs ? NOT_YET : isDone(player) ? isSafe(player) : mosolTalks(player, npc));
+};

@@ -11,3 +11,10 @@ const answers = new Map<string, SpellAnswer>();
 export const answerSpells = (npcs: string[], answer: SpellAnswer): void => npcs.forEach(key => answers.set(key, answer));
 
 export const spellAnswerOf = (npc: Npc): SpellAnswer | undefined => answers.get(npc.key);
+
+const uncrumbled = new Set<string>();
+
+/** Has these undead withstand Crumble Undead. */
+export const withstandCrumbling = (npcs: string[]): void => npcs.forEach(key => uncrumbled.add(key));
+
+export const withstandsCrumbling = (npc: Npc): boolean => uncrumbled.has(npc.key);

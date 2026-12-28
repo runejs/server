@@ -180,7 +180,10 @@
         "from": [[2561, 3221, 0]],
         "at": [[2561, 9621, 0]]
     },
-    "Where a new player stands after Tutorial Island": { "in": "src/plugins/tutorial-island/leaving.ts", "at": [[3222, 3222, 0]] },
+    "Where a new player stands after Tutorial Island": {
+        "in": "src/plugins/tutorial-island/leaving.ts",
+        "at": [[3222, 3222, 0]]
+    },
     "The teleport spells": {
         "in": "src/plugins/buttons/magic-teleports.plugin.ts",
         "at": [[3213, 3424, 0], [3221, 3218, 0], [2965, 3378, 0], [2757, 3478, 0], [2661, 3302, 0], [2933, 4713, 2], [2890, 3679, 0]]
@@ -399,7 +402,11 @@
         "from": [[3702, 3487, 0]],
         "at": [[3792, 3559, 0]]
     },
-    "And back": { "in": "src/plugins/travel/dragontooth-boat.plugin.ts", "from": [[3792, 3559, 0]], "at": [[3702, 3487, 0]] },
+    "And back": {
+        "in": "src/plugins/travel/dragontooth-boat.plugin.ts",
+        "from": [[3792, 3559, 0]],
+        "at": [[3702, 3487, 0]]
+    },
     "The rooms of the random events, each a copy of this ground or shared, until the player has done what is wanted there": {
         "in": "src/plugins/random-events",
         "at": [
@@ -418,191 +425,83 @@
             [1952, 4764, 1]
         ]
     },
-"The mine under the Desert Mining Camp, as a slave": {
+    "The mine under the Desert Mining Camp, as a slave": {
         "in": "src/plugins/quests/the-tourist-trap/gates.ts",
-        "from": [
-            [
-                3301,
-                3036,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3278,
-                9427,
-                0
-            ]
-        ]
+        "from": [[3301, 3036, 0]],
+        "at": [[3278, 9427, 0]]
     },
-"And up again": {
+    "And up again": {
         "in": "src/plugins/quests/the-tourist-trap/gates.ts",
-        "from": [
-            [
-                3278,
-                9427,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3301,
-                3036,
-                0
-            ]
-        ]
+        "from": [[3278, 9427, 0]],
+        "at": [[3301, 3036, 0]]
     },
-"Its deeper part, through the cave, once its guard has had his pineapple": {
+    "Its deeper part, through the cave, once its guard has had his pineapple": {
         "in": "src/plugins/quests/the-tourist-trap/gates.ts",
-        "from": [
-            [
-                3278,
-                9415,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3286,
-                9415,
-                0
-            ]
-        ]
+        "from": [[3278, 9415, 0]],
+        "at": [[3286, 9415, 0]]
     },
-"And back through the cave": {
+    "And back through the cave": {
         "in": "src/plugins/quests/the-tourist-trap/gates.ts",
-        "from": [
-            [
-                3286,
-                9415,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3278,
-                9415,
-                0
-            ]
-        ]
+        "from": [[3286, 9415, 0]],
+        "at": [[3278, 9415, 0]]
     },
-"To Ana's part of it, in the mine cart": {
+    "To Ana's part of it, in the mine cart": {
         "in": "src/plugins/quests/the-tourist-trap/works.ts",
-        "from": [
-            [
-                3302,
-                9417,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3319,
-                9431,
-                0
-            ]
-        ]
+        "from": [[3302, 9417, 0]],
+        "at": [[3319, 9431, 0]]
     },
-"And back in the cart": {
+    "And back in the cart": {
         "in": "src/plugins/quests/the-tourist-trap/works.ts",
-        "from": [
-            [
-                3319,
-                9431,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3302,
-                9417,
-                0
-            ]
-        ]
+        "from": [[3319, 9431, 0]],
+        "at": [[3302, 9417, 0]]
     },
-"The prison below, for whoever its guards have caught": {
+    "The prison below, for whoever its guards have caught": {
         "in": "src/plugins/quests/the-tourist-trap/guards.ts",
-        "from": [
-            [
-                3286,
-                9415,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3288,
-                9437,
-                0
-            ]
-        ]
+        "from": [[3286, 9415, 0]],
+        "at": [[3288, 9437, 0]]
     },
-"The cell in the camp, the same": {
+    "The cell in the camp, the same": {
         "in": "src/plugins/quests/the-tourist-trap/guards.ts",
-        "from": [
-            [
-                3275,
-                3028,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3285,
-                3034,
-                0
-            ]
-        ]
+        "from": [[3275, 3028, 0]],
+        "at": [[3285, 3034, 0]]
     },
-"Out of the camp, over the cliff behind its cell": {
+    "Out of the camp, over the cliff behind its cell": {
         "in": "src/plugins/quests/the-tourist-trap/escape.ts",
-        "from": [
-            [
-                3277,
-                3037,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3269,
-                3039,
-                0
-            ]
-        ]
+        "from": [[3277, 3037, 0]],
+        "at": [[3269, 3039, 0]]
     },
     "The Bedabin's tent with the anvil, with their plans": {
         "in": "src/plugins/quests/the-tourist-trap/bedabin.ts",
-        "from": [
-            [
-                3169,
-                3045,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3169,
-                3046,
-                0
-            ]
-        ]
+        "from": [[3169, 3045, 0]],
+        "at": [[3169, 3046, 0]]
     },
     "And out of the tent": {
         "in": "src/plugins/quests/the-tourist-trap/bedabin.ts",
-        "from": [
-            [
-                3169,
-                3046,
-                0
-            ]
-        ],
-        "at": [
-            [
-                3169,
-                3045,
-                0
-            ]
-        ]
+        "from": [[3169, 3046, 0]],
+        "at": [[3169, 3045, 0]]
+    },
+    "Ah Za Rhoon: down the rope into it, through its cave-in, and out onto the lake's shore by raft or ledge": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2920, 2998, 0]],
+        "at": [[2898, 9401, 0], [2888, 9283, 0], [2887, 9374, 0], [2931, 2953, 0], [2932, 2945, 0]]
+    },
+    "The tomb of Bervirius, by the crawl under Cairn Isle's stacked rocks, and out by its handholds": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2762, 2989, 0]],
+        "at": [[2760, 9389, 0], [2765, 2976, 0]]
+    },
+    "Rashiliyia's tomb, out again: up its rocks, through its gate and out of the hill": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2928, 9511, 0]],
+        "at": [[2929, 9515, 0], [2929, 9518, 0], [2916, 3093, 0]]
+    },
+    "Rashiliyia's tomb: through the hill's doors behind the palms, its gate, and down its rocks": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2916, 3093, 0]],
+        "at": [[2929, 9525, 0], [2929, 9515, 0], [2928, 9511, 0]]
     }
 }

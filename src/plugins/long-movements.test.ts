@@ -61,6 +61,7 @@ const ENDS: Record<string, Record<number, string>> = {
         2726: 'no movement: a tile the camera stands on',
     },
     'plugins/quests/shadow-of-the-storm/scenes.ts': { 836: CUTSCENE, 2888: CUTSCENE },
+    'plugins/quests/shilo-village/mound.ts': { 831: 'the script, as the fissure is open' },
     'plugins/quests/the-restless-ghost/animations.ts': { 4018: NOT_ON_A_PLAYER },
     'plugins/quests/the-tourist-trap/escape.ts': {
         3039: 'no movement: a tile outside the camp',
