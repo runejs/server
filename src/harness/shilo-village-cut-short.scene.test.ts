@@ -49,8 +49,9 @@ describe('Shilo Village, cut short', () => {
         questAt(walker.me, QUEST_ID, stage, { readTattered: true, readCrumpled: true, copiedDolmen: true, foundLock: true, ...metadata });
     /** Tries an obstacle from the same tile until they slip on it, and says how that is told and how much it hurt. */
     const slips = async (from: [number, number], act: () => Promise<unknown>, line: string): Promise<{ told: string[]; hurt: number }> => {
-        walker.me.skills.setLevel('agility', 32);
         for (let tries = 0; tries < 60; tries++) {
+            // Again at each try: what is above their own level wears off
+            walker.me.skills.setLevel('agility', 32);
             hale();
             await put(...from);
             const before = hitpointsOf(walker.me);

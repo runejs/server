@@ -47,6 +47,8 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
         ({ time } = begun);
         walker = new Walker(scene, begun.player, time);
         lines = told(walker.me);
+        // Whoever is struck while they read has the scroll shut: the undead are in shilo-village-cut-short
+        scene.world.npcList.forEach(npc => npc?.key.startsWith('rs:undead_one') && npc.despawn());
         walker.me.skills.setLevel('hitpoints', 2000);
     }, 240_000);
 

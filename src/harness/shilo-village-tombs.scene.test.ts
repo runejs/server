@@ -49,6 +49,8 @@ describe('Shilo Village, the two tombs', () => {
         questAt(walker.me, 'rs:jungle_potion', 'complete');
         questAt(walker.me, QUEST_ID, Stage.leftAhZaRhoon, { readTattered: true, readCrumpled: true, usedTable: true });
         lines = told(walker.me);
+        // Whoever is struck while they read has the scroll shut: the undead are in shilo-village-cut-short
+        scene.world.npcList.forEach(npc => npc?.key.startsWith('rs:undead_one') && npc.despawn());
         walker.me.skills.setLevel('agility', 500);
         walker.me.skills.setLevel('crafting', 40);
         hale();
@@ -124,7 +126,7 @@ describe('Shilo Village, the two tombs', () => {
             await walker.use('Ancient metal gate', 'Open', { near: { x: 2929, y: 9516 } });
             expect([stage(), lines.at(-1)]).toEqual([Stage.enteredWithBeads, 'The Beads of the Dead start to glow...']);
             expect(stands()).toEqual([2929, 9515, 0]);
-            await walker.use('Rocks', 'Climb', { near: { x: 2928, y: 9513 }, quiet: 8 });
+            await walker.use('Rocks', 'Climb', { near: { x: 2929, y: 9514 }, quiet: 8 });
             expect(lines.at(-1)).toBe('You manage to carefully clamber down.');
             expect(stands()).toEqual([2928, 9511, 0]);
             expect(lines).not.toContain('Rashiliyia appears!');
