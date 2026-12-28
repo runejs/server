@@ -19,13 +19,7 @@
         "rs:unnamed_1836 talk-to",
         "rs:unnamed_1845 talk-to"
     ],
-    "Big Chompy Bird Hunting, which is not built": [
-        "rs:bugs talk",
-        "rs:fycie talk",
-        "rs:gargh talk-to",
-        "rs:gruh talk-to",
-        "rs:scarg talk-to"
-    ],
+    "Zogre Flesh Eaters and the ogres' feasts, which are not built": ["rs:gargh talk-to", "rs:gruh talk-to", "rs:scarg talk-to"],
     "Biohazard, which is not built": ["rs:guidor talk-to"],
     "Cabin Fever, which is not built": [
         "rs:bill_teach:3157 talk-to",

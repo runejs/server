@@ -30,6 +30,17 @@ const arrows = new WeakMap<Player, Npc>();
 export const foeOf = (player: Player, forms: readonly string[]): Npc | undefined =>
     [...foes.values()].find(foe => foe.player === player && forms.includes(foe.npc.key) && foe.npc.exists && !isDying(foe.npc))?.npc;
 export const isFoeOf = (npc: Npc, player: Player): boolean => foes.get(npc)?.player === player;
+export const ownerOf = (npc: Npc): Player | undefined => foes.get(npc)?.player;
+/** Those of these forms within so many tiles, whosever they are. */
+export const foesNear = ({ x, y, level }: Position, tiles: number, forms: readonly string[]): Npc[] =>
+    [...foes.keys()].filter(
+        ({ key, exists, position }) =>
+            exists &&
+            forms.includes(key) &&
+            position.level === level &&
+            Math.abs(position.x - x) <= tiles &&
+            Math.abs(position.y - y) <= tiles,
+    );
 
 /** Gone without a fall. */
 export const vanishes = (npc: Npc): void => {
