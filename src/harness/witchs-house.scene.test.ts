@@ -250,6 +250,10 @@ describe("Witch's House", () => {
             expect(comes().filter(({ id, x, y }) => forms.includes(id) && x === 2935 && y === 3462)).toEqual(
                 forms.map((id, nth) => ({ tick: heard(`The shapeshifter turns ${TURNS[nth]}`)[0], id, x: 2935, y: 3462, delay: 0 })),
             );
+            // And its first blow, which sounds alike, not in the same tick
+            for (const [nth, id] of forms.entries()) {
+                expect(ticksOf(journal, 'sound', id)).not.toContain(heard(`The shapeshifter turns ${TURNS[nth]}`)[0]);
+            }
             expect(heard('You finally kill the shapeshifter once and for all.')).toHaveLength(1);
             expect([stage(), await varp()]).toEqual([Stage.beatExperiment, 6]);
             await takesBall();

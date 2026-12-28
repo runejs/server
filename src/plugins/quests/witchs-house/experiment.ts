@@ -106,8 +106,13 @@ export const changesForm: npcDefeatActionHandler = async ({ npc, spare }) => {
     }
     const next = await comes(FORMS[nth + 1]);
     activeWorld.playLocationSound(STANDS_AT, next.instance.instanceId, HEARD_AS[nth], 1, HEARD_WITHIN, HEARD_WITHIN);
-    turnOn(next, hero);
     TURNS[nth].forEach(line => hero.sendMessage(line));
+    // UNVERIFIED (CQ-114): that it begins to fight a tick after it has come. In the same tick its first blow would be heard over its coming, with the
+    // same sound; no recording shows the first blow
+    await schedule(1);
+    if (next.exists && hero.inWorld) {
+        turnOn(next, hero);
+    }
 };
 
 /** The wolf dies as monsters do, and it is over when it is gone. */
