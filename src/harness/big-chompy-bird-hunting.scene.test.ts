@@ -90,7 +90,11 @@ describe('Big Chompy Bird Hunting', () => {
         expect(done()).toBe(true);
     };
     const shoots = async () => {
-        await walker.fight('Chompy bird').catch(() => walker.step());
+        await walker.useNpc('Chompy bird', 'Attack', { quiet: 0 }).catch(() => null);
+        // Till it has gone, one way or the other: the dead one is another, and may have its number in the world
+        while (about(BIRD)) {
+            await walker.step();
+        }
     };
 
     beforeAll(async () => {

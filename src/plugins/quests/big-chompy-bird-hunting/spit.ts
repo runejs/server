@@ -75,7 +75,12 @@ interface Dish {
     xp: number;
 }
 /** On the spit, round, and off again, done or burnt. Whoever has put it on has what comes of it, though they leave the world meanwhile. */
-const cooks = async (player: Player, spit: LandscapeObject, { onSuccess, gives, xp }: Dish, comesTrue: () => void): Promise<boolean> => {
+const cooks = async (
+    player: Player,
+    spit: LandscapeObject,
+    { onSuccess, gives, xp }: Dish,
+    comesTrue: () => void = () => undefined,
+): Promise<boolean> => {
     player.sendMessage('You carefully place the chompy bird on the spit-roast.');
     takeExactly(player, [RAW, 1]);
     const isDoneWell = statRandom(player.skills.getLevel('cooking'), 200, 255);
@@ -83,6 +88,7 @@ const cooks = async (player: Player, spit: LandscapeObject, { onSuccess, gives, 
         giveOrDrop(player, { itemId: gameId(isDoneWell ? gives : 'rs:ruined_chompy'), amount: 1 });
         if (isDoneWell) {
             player.skills.addExp('cooking', xp);
+            comesTrue();
         }
     });
     try {
@@ -104,9 +110,6 @@ const cooks = async (player: Player, spit: LandscapeObject, { onSuccess, gives, 
         }
         return isDoneWell;
     } finally {
-        if (isDoneWell) {
-            comesTrue();
-        }
         comesOff();
         shows(player, spit, On.nothing);
     }
@@ -147,7 +150,7 @@ export const birdOnSpit = async ({ player, item, object }: ItemOnObjectAction): 
     }
     if (isDone(player)) {
         const dish = { onSuccess: 'You start to cook the chompy... it takes some time.', gives: COOKED, xp: 14 };
-        await cooks(player, object, dish, () => undefined);
+        await cooks(player, object, dish);
         return;
     }
     const stage = stageOf(player);

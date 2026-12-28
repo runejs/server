@@ -87,6 +87,8 @@ describe('Big Chompy Bird Hunting, cut short', () => {
         expect(await box()).toContain(last);
     };
     const uses = async (key: string, wanted: (entity: EntityView) => boolean) => {
+        // The client knows of what has just been given
+        await time.advance(1);
         const thing = (await hero.channel.look(1)).inventory.find(({ id }) => id === gameId(key))!;
         await hero.channel.click(thing.ref, 'Use');
         await time.advance(1);
@@ -219,6 +221,7 @@ describe('Big Chompy Bird Hunting, cut short', () => {
             expect([bird.exists, toad.exists]).toEqual([false, false]);
             set(Stage.laidToad);
             carries(TOAD);
+            await time.advance(1);
             const laid = (await hero.channel.look(1)).inventory.find(({ id }) => id === gameId(TOAD))!;
             await hero.channel.click(laid.ref, 'Drop');
             await until(() => !!foeOf(hero.player, [LAID_TOAD]));
@@ -308,7 +311,7 @@ describe('Big Chompy Bird Hunting, cut short', () => {
         async () => {
             for (const goes of [leavesAndComesBack, () => put(IN_CLEARING)]) {
                 set(Stage.hasCooked, ALL_MADE);
-                carries(SEASONED);
+                carries(SEASONED, BOW);
                 const { exp } = hero.player.skills.fletching;
                 await goesTo(RANTZ, 'Talk-to');
                 await readsUntil('did you');
