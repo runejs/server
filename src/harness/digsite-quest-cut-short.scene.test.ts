@@ -4,8 +4,10 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { EXAMS } from '@plugins/quests/digsite-quest/exams';
+import { DOUG, EXAMINER, EXPERT, GUIDE, WORKMAN } from '@plugins/quests/digsite-quest/people';
 import { type DigsiteState, QUEST_ID, Stage, isDone, stageOf, stateOf } from '@plugins/quests/digsite-quest/stages';
 import { STUDENTS } from '@plugins/quests/digsite-quest/students';
+import { CURATOR } from '@plugins/quests/shield-of-arrav/stages';
 import type { EntityView, Interfaces, PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkUntil } from './talk';
@@ -21,16 +23,12 @@ import { standBeside } from './util/stand-beside';
 describe('Digsite Quest, cut short', () => {
     const PLAY = 900_000;
     const WITH_EXAMINER = new Position(3361, 3342, 0);
-    const WITH_EXPERT = new Position(3354, 3334, 0);
-    const WITH_CURATOR = new Position(3257, 3448, 0);
     const BUSH = { x: 3357, y: 3372 };
     const BY_BUSH = new Position(3358, 3372, 0);
     const BARREL = { x: 3364, y: 3378 };
-    const BY_GUIDE = new Position(3376, 3376, 0);
     const BY_BARREL = new Position(3364, 3379, 0);
     const BY_BRICKS = new Position(3379, 9826, 0);
     const BY_TABLET = new Position(3373, 9747, 0);
-    const WITH_DOUG = new Position(3352, 9819, 0);
     const BY_SOUTH_WINCH = new Position(3352, 3416, 0);
     const ROPES = [
         { from: new Position(3369, 9827, 0), up: [3354, 3417] },
@@ -71,9 +69,15 @@ describe('Digsite Quest, cut short', () => {
         await hero.isTakenOut();
         await hero.comesBack();
     };
-    const npc = (name: string) => (entity: { type: string; name: string | null }) => entity.type === 'npc' && entity.name === name;
     const thing = (name: string) => (entity: { type: string; name: string | null }) => entity.type === 'object' && entity.name === name;
-    const talksTo = (name: string) => hero.clicks('Talk-to', npc(name));
+    /** Goes up to one of them, wherever they have strolled to, and says how to tell that one from the others in the picture. */
+    const meets = async (key: string) => {
+        hero.player.interfaceState.closeAllSlots();
+        const [npc] = scene.world.findNpcsByKey(key);
+        await standBeside(scene, time, npc, hero.player);
+        return ({ type, index }: EntityView): boolean => type === 'npc' && index === npc.worldIndex;
+    };
+    const talksTo = async (key: string) => hero.clicks('Talk-to', await meets(key));
     /** The one on that tile: others of its name stand about it. */
     const at =
         ({ x, y }: { x: number; y: number }) =>
@@ -123,20 +127,17 @@ describe('Digsite Quest, cut short', () => {
             const lost = 'I have lost the letter you gave me.';
             set(Stage.needsStamp);
             carries([]);
-            await put(WITH_EXAMINER);
-            await talksTo('Examiner');
+            await talksTo(EXAMINER);
             await hero.talksUntil(() => held('rs:unstamped_letter') === 1, [lost]);
 
             set(Stage.needsStamp, { letterWasStamped: true });
             carries([]);
-            await put(WITH_CURATOR);
-            await talksTo('Curator');
+            await talksTo(CURATOR);
             await hero.talksUntil(() => held('rs:sealed_letter') === 1);
 
             set(Stage.needsFind, { talismanWasSeen: true });
             carries([]);
-            await put(WITH_EXPERT);
-            await talksTo('Archaeological expert');
+            await talksTo(EXPERT);
             await hero.talksUntil(() => held('rs:invitation_letter') === 1, ['I lost the letter you gave me.']);
         },
         PLAY,
@@ -148,23 +149,20 @@ describe('Digsite Quest, cut short', () => {
             set(Stage.firstExam, { asked: ['green', 'orange', 'purple'], told: ['green', 'orange', 'purple'] });
             const right = EXAMS[Stage.firstExam].questions.map(question => question.right);
             fillPack(hero.player);
-            await put(WITH_EXAMINER);
-            await talksTo('Examiner');
+            await talksTo(EXAMINER);
             const lastQuestion = ({ widgets }: Interfaces): boolean => JSON.stringify(widgets).includes('question 3');
             await talkUntil(hero.channel, time, lastQuestion, ['Yes, I certainly am.', ...right.slice(0, 2)]);
             await leavesAndComesBack();
             expect([stageOf(hero.player), stateOf(hero.player).told.length]).toEqual([Stage.firstExam, 3]);
 
-            await put(WITH_EXAMINER);
-            await talksTo('Examiner');
+            await talksTo(EXAMINER);
             await hero.talksUntil(() => stageOf(hero.player) === Stage.secondExam, ['Yes, I certainly am.', ...right]);
             expect(['rs:trowel', 'rs:level_1_certificate'].map(key => atFeet(hero.player, key))).toEqual([1, 1]);
             await leavesAndComesBack();
             expect(stageOf(hero.player)).toBe(Stage.secondExam);
 
             carries([]);
-            await put(WITH_EXAMINER);
-            await talksTo('Examiner');
+            await talksTo(EXAMINER);
             await hero.talksUntil(() => held('rs:trowel') === 1, ['I have lost my trowel.']);
         },
         PLAY,
@@ -248,8 +246,7 @@ describe('Digsite Quest, cut short', () => {
             set(Stage.mayGoDown);
             for (let had = 0; had < 2; had++) {
                 carries([]);
-                await put(WITH_DOUG);
-                await talksTo('Doug Deeping');
+                await talksTo(DOUG);
                 await hero.talksUntil(() => held('rs:chest_key:709') === 1, ['How could I move a large pile of rocks?']);
             }
             for (const stage of [Stage.notStarted, Stage.mayGoDown]) {
@@ -304,26 +301,19 @@ describe('Digsite Quest, cut short', () => {
             await until(() => stateOf(hero.player).barrelIsOpen);
             await hearsOut();
             carries(['rs:cup_of_tea']);
-            await put(BY_GUIDE);
-            await talksTo('Panning guide');
+            await talksTo(GUIDE);
             await hero.talksUntil(() => stateOf(hero.player).hadTea);
-            await put(WITH_EXAMINER);
-            await talksTo('Examiner');
+            await talksTo(EXAMINER);
             await hero.talksUntil(() => stageOf(hero.player) === Stage.needsStamp, ['Can I take an exam?']);
             expect(stateOf(hero.player)).toMatchObject({ barrelIsOpen: true, hadTea: true });
 
             // Found before its student has said a word of it: asked for all the same, and then given
             set(Stage.firstExam);
             carries(['rs:special_cup']);
-            hero.player.interfaceState.closeAllSlots();
-            // One of four, who stroll about the site
-            const [student] = scene.world.findNpcsByKey(STUDENTS.orange);
-            await standBeside(scene, time, student, hero.player);
-            const orange = ({ type, index }: EntityView) => type === 'npc' && index === student.worldIndex;
-            await hero.clicks('Talk-to', orange);
+            await talksTo(STUDENTS.orange);
             await hero.talksUntil(() => stateOf(hero.player).asked.includes('orange'));
             expect([held('rs:special_cup'), stateOf(hero.player).told]).toEqual([1, []]);
-            await hero.clicks('Talk-to', orange);
+            await talksTo(STUDENTS.orange);
             await hero.talksUntil(() => stateOf(hero.player).told.includes('orange'));
             expect(held('rs:special_cup')).toBe(0);
         },
@@ -335,15 +325,13 @@ describe('Digsite Quest, cut short', () => {
         async () => {
             set(Stage.thirdExam);
             carries(['rs:ancient_talisman']);
-            await put(WITH_EXPERT);
-            await uses('rs:ancient_talisman', npc('Archaeological expert'));
+            await uses('rs:ancient_talisman', await meets(EXPERT));
             await hero.talksUntil(() => held('rs:invitation_letter') === 1);
-            await put(BY_SOUTH_WINCH);
-            await uses('rs:invitation_letter', npc('Digsite workman'));
+            await uses('rs:invitation_letter', await meets(WORKMAN));
             await hearsOut();
             expect([stageOf(hero.player), held('rs:invitation_letter')]).toEqual([Stage.thirdExam, 1]);
             set(Stage.needsFind, stateOf(hero.player));
-            await uses('rs:invitation_letter', npc('Digsite workman'));
+            await uses('rs:invitation_letter', await meets(WORKMAN));
             await hero.talksUntil(() => stageOf(hero.player) === Stage.mayGoDown);
             expect(held('rs:invitation_letter')).toBe(0);
         },
@@ -371,8 +359,7 @@ describe('Digsite Quest, cut short', () => {
             await new Fighter(scene, time, friend).clicks('Take', thing('Stone Tablet'));
             await until(() => held('rs:stone_tablet', them()) === 1, 12);
 
-            await put(WITH_EXPERT);
-            await uses('rs:stone_tablet', npc('Archaeological expert'));
+            await uses('rs:stone_tablet', await meets(EXPERT));
             await hero.talksUntil(() => isDone(hero.player));
             await leavesAndComesBack();
             expect([isDone(hero.player), held('rs:gold_bar'), held('rs:stone_tablet')]).toEqual([true, 2, 0]);
