@@ -316,7 +316,7 @@ describe('Dwarf Cannon, cut short', () => {
                 const { entities, self } = await client.look(8);
                 const seen = entities.filter(isNamed('Lollk'));
                 expect(seen).toHaveLength(2);
-                expect(seen.filter(({ at }) => at.x === self.at.x && at.y === self.at.y)).toEqual([]);
+                expect(seen.filter(({ at }) => at.x === self.position.x && at.y === self.position.y)).toEqual([]);
             }
             await leavesAndComesBack();
             expect(stage()).toBe(Stage.seeksLollk);
