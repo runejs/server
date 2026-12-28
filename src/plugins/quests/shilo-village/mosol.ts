@@ -4,7 +4,6 @@ import { type DialogueTree, dialogue, execute, leadTo, titled } from '@engine/wo
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { standsFor } from '@engine/world/script-length';
 import { QUEST_ID as JUNGLE_POTION } from '@plugins/quests/jungle-potion/stages';
 import { Mood } from '@plugins/quests/mesanim';
 import { Item, Stage, gives, hasOne, isDone, stageOf } from './stages';
@@ -14,7 +13,7 @@ import { undeadCome } from './undead';
  * Mosol Rei, who keeps the undead from getting out of Shilo Village: mosol_rei.rs2, held against both games' transcripts. Asked what danger there
  * is, he is answered by the undead themselves.
  */
-const UNDEAD_STAY = standsFor(200);
+const UNDEAD_STAY = 200;
 /** Inside the wooden gate. */
 const IN_THE_VILLAGE = new Position(2866, 2952, 0);
 
