@@ -16,7 +16,7 @@ import { favourOf } from './favours';
  *
  * UNVERIFIED (RT-11): that the bed of all becomes the thing, and not one for the kicker alone, as Jagex's names have it (wom_bed_inactive, wom_bed_active: one NPC that changes);
  * the tick between the kick and that, with which the jingle begins; and that "A Thing Under the Bed!" is jingle 201: by its title inside ("Scape Main", as only Swan Song's is besides), its
- * length and its place in the archive's alphabet, as nobody has recorded it. A film of the fight would settle them.
+ * length and its place in the archive's alphabet, as nobody has recorded it; and that the kick is silent, though a kick in a fight has a sound (2565). A film of the fight would settle them.
  *
  * The bed stirs by itself, with nobody near and without a sound: every 10 to 29 ticks, 419 of 420 times (OSRS recordings 3202 and 3209).
  */
