@@ -40,6 +40,8 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'npcs/zanaris/market-doors.plugin.ts': [
         [12045, 12046],
         [12047, 12048],
+    [2673, 1573],
+    [2674, 1574],
     ],
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
@@ -175,12 +177,10 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'quests/the-tourist-trap/gates.ts': [
         [2673, 1573],
         [2674, 1574],
-        [2675, 1573],
-        [2676, 1574],
-        [2685, 1573],
-        [2686, 1574],
-        [2687, 1573],
-        [2688, 1574],
+        [2685, 1562],
+        [2686, 1563],
+        [2687, 1562],
+        [2688, 1563],
         [2689, 1541],
     ],
     'quests/tribal-totem/mansion.ts': [[2705, 1532]],
@@ -276,11 +276,19 @@ const OTHERWISE = new Map<string, string>([
     // UNVERIFIED (CQ-114): these two, which no film here shows open
     ['2865 1562', `the shock gates have no open leaf of their own; Lost City 377 has the plain gate's`],
     ['2866 1563', `the shock gates have no open leaf of their own; Lost City 377 has the plain gate's`],
+    ['2700 2701', OWN_OPEN_FORM],
+    ['2673 1573', 'as OSRS records it (cap3792 t14951)'],
+    ['2674 1574', 'as OSRS records it (cap3792 t14951)'],
+    // UNVERIFIED (MF-201 v): these four. A film of the mine under the Desert Mining Camp would settle them
+    ...[2685, 2687].flatMap((left): [string, string][] => [
+        [`${left} 1562`, "the mine's iron gates have no open leaf of their own: the plain gate's"],
+        [`${left + 1} 1563`, "the mine's iron gates have no open leaf of their own: the plain gate's"],
+    ]),
     ['3783 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
     ['3786 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
 ]);
 
-/** Zanaris' market: fairy_mushroom_gate_door_l_open and _r_open, and Molly's door in the Evil Twin's event, which have a Close; the cache has no others. */
+/** The Desert Mining Camp's gate, whose leaves are recorded (OSRS 3792); Zanaris' market: fairy_mushroom_gate_door_l_open and _r_open, and Molly's door in the Evil Twin's event, which have a Close; the cache has no others. */
 const ONLY_ONE_OPEN_FORM: Leaf[] = [
     [12045, 12046],
     [12047, 12048],

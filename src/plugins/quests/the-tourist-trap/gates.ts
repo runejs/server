@@ -18,12 +18,14 @@ import { talks } from './talk';
  * The ways into the Desert Mining Camp and deeper: quest_desertrescue.rs2, less what the remake threw out of it ("You push the door.", the key's two lines).
  * The gate as recording 3792 has it (t14950 to t14953): the tick after the click through it, its leaves turned for two ticks, and a guard's shout after.
  */
-const OPEN = { leftOpen: 1573, rightOpen: 1574 };
-export const GATE: DoubleDoorLeaves = { left: 2673, right: 2674, ...OPEN };
-export const MINE_DOORS: DoubleDoorLeaves = { left: 2675, right: 2676, ...OPEN };
-export const WAY_UP: DoubleDoorLeaves = { left: 2690, right: 2691, ...OPEN };
-export const PRISON_GATE: DoubleDoorLeaves = { left: 2685, right: 2686, ...OPEN };
-export const GOOD_MINE: DoubleDoorLeaves = { left: 2687, right: 2688, ...OPEN };
+export const GATE: DoubleDoorLeaves = { left: 2673, right: 2674, leftOpen: 1573, rightOpen: 1574 };
+/** Nobody sees these open: one is through them at once, into the mine or out. */
+export const MINE_DOORS = [2675, 2676];
+export const WAY_UP = [2690, 2691];
+/** UNVERIFIED (MF-201 v): the open leaves of the mine's two iron gates, of which the cache has none: the plain gate's. A film of either would settle it. */
+const IRON_GATE = { leftOpen: 1562, rightOpen: 1563 };
+export const PRISON_GATE: DoubleDoorLeaves = { left: 2685, right: 2686, ...IRON_GATE };
+export const GOOD_MINE: DoubleDoorLeaves = { left: 2687, right: 2688, ...IRON_GATE };
 export const bothOf = ({ left, right }: DoubleDoorLeaves): number[] => [left, right];
 const IRON: CacheRef = 'rs:sound/iron_door_open';
 const SEARCHED = 'The guards search you thoroughly as you go through the gates.';

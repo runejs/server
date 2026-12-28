@@ -493,5 +493,39 @@
                 0
             ]
         ]
+    },
+    "The Bedabin's tent with the anvil, with their plans": {
+        "in": "src/plugins/quests/the-tourist-trap/bedabin.ts",
+        "from": [
+            [
+                3169,
+                3045,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3169,
+                3046,
+                0
+            ]
+        ]
+    },
+    "And out of the tent": {
+        "in": "src/plugins/quests/the-tourist-trap/bedabin.ts",
+        "from": [
+            [
+                3169,
+                3046,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3169,
+                3045,
+                0
+            ]
+        ]
     }
 }

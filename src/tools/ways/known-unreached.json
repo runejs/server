@@ -48,6 +48,7 @@
         "50_50": ["rs:duck","rs:duck:45"],
         "50_51": ["rs:duck","rs:duck:45"],
         "50_53 Varrock, east bank": ["rs:banker:495"],
+        "51_147 the prison under the Desert Mining Camp: rocks behind its rocks": ["object 2704"],
         "52_45 the river Elid": ["rs:crocodile"],
         "52_46 Pollnivneach's upstairs, one house of it with no way up on the map": ["object 2670","rs:unnamed_1887"],
         "52_47": ["object 2670"],

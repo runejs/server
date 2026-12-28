@@ -195,9 +195,9 @@ export default {
         click(CLIFF.up, 'climb-up', climbsCliff),
         click(CLIFF.down, 'climb-down', dropsDown),
 
-        click(bothOf(MINE_DOORS), 'open', opensMine),
-        click(bothOf(MINE_DOORS), 'watch', watchesMine),
-        click(bothOf(WAY_UP), 'open', leavesMine),
+        click(MINE_DOORS, 'open', opensMine),
+        click(MINE_DOORS, 'watch', watchesMine),
+        click(WAY_UP, 'open', leavesMine),
         click(CAVE, 'walk through', walksThroughCave),
         click(bothOf(PRISON_GATE), 'open', opensPrison),
         click(bothOf(PRISON_GATE), 'search', searchesPrison),
