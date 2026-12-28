@@ -168,14 +168,17 @@ describe('Slayer masters and tasks', () => {
         expect(task()?.task).not.toBe('aberrant_spectres');
     });
 
-    it('gives another to a player left with one whose monsters stand nowhere', async () => {
-        setTask({ task: 'jungle_horrors', remaining: 12, master: 'turael' });
+    it.each([
+        ['stand nowhere', 'jungle_horrors'],
+        ['nobody can get to', 'dust_devils'],
+    ])('gives another to a player left with one whose monsters %s', async (_where, stuckWith) => {
+        setTask({ task: stuckWith, remaining: 12, master: 'turael' });
         // As if they had none, so he first names the master who suits them better
         const said = await talk(turael, ['I need another assignment.', "No that's okay, I'll take a task from you.", 'Okay, great!']);
         expect(said).toMatch(/[Yy]our new task is to kill \d+ [A-Z]/);
         expect(said).not.toContain('still hunting');
         expect(task()).toMatchObject({ master: 'turael' });
-        expect(task()?.task).not.toBe('jungle_horrors');
+        expect(task()?.task).not.toBe(stuckWith);
     });
 
     it("opens the masters' Slayer equipment shop after a word on it, and on Trade", async () => {
