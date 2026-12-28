@@ -143,8 +143,18 @@ describe('Spirits of the Elid', () => {
             await walker.go(3429, 2929, 1);
             const key = (await player.look(8)).groundItems.find(({ id }) => id === gameId('rs:ancestral_key'))!;
             expect(key).toBeDefined();
-            const offered = async (row: string): Promise<string> =>
-                (await player.menuFor(key.ref)).menu.find(({ option }) => option.startsWith(row))!.option;
+            // The camera stands as the walk before left it: turned until the key is in the picture
+            const offered = async (row: string): Promise<string> => {
+                for (let turn = 0; turn < 20; turn++) {
+                    const menu = (await player.menuFor(key.ref).catch(() => null))?.menu;
+                    const found = menu?.find(({ option }) => option.startsWith(row));
+                    if (found) {
+                        return found.option;
+                    }
+                    await player.camera(turn ? 'left' : 'up', turn ? 20 : 100);
+                }
+                throw new Error(`"${row}" is not offered for the key`);
+            };
             await player.click(key.ref, await offered('Take'));
             await time.advance(8);
             expect(walker.count('rs:ancestral_key')).toBe(0);
