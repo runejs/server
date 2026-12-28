@@ -274,6 +274,26 @@ describe('Shilo Village, cut short', () => {
     );
 
     it(
+        'has her remains at the feet with a full pack, and takes them up from there without another fight',
+        async () => {
+            inQuest(Stage.unlockedTomb, { beaten: [1, 2, 3] });
+            carries(Item.beads);
+            hale();
+            await put(2892, 9485);
+            await walker.item(Item.beads, 'Wear');
+            fillPack(walker.me);
+            await walker.use('Tomb dolmen', 'Search', DOLMEN);
+            expect([walker.count(Item.remains), atFeet(walker.me, Item.remains), stageOf(walker.me)]).toEqual([0, 1, Stage.unlockedTomb]);
+            expect(notesOf(walker.me).beaten).toEqual([1, 2, 3]);
+            walker.me.inventory.clear();
+            await walker.take(Item.remains);
+            await walker.outcome();
+            expect([walker.count(Item.remains), stageOf(walker.me)]).toEqual([1, Stage.hasRemains]);
+        },
+        PLAY,
+    );
+
+    it(
         'throws away what crumbles, breaks and blows off, and finds it again',
         async () => {
             inQuest(Stage.inSonsTomb);

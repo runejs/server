@@ -16,7 +16,7 @@ import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { isInTomb, queenComes } from './queen';
-import { Item, Stage, gives, goesFrom, hasBeaten, hasOne, isDone, notes, notesOf, says, stageOf } from './stages';
+import { Item, Stage, carries, gives, goesFrom, hasBeaten, hasOne, isDone, notes, notesOf, says, stageOf } from './stages';
 
 /**
  * Nazastarool, who keeps Rashiliyia's remains in three forms, one after another: nazastarool.rs2. Whom one has beaten stays beaten, over a death
@@ -173,7 +173,10 @@ export const searchesHerDolmen: objectInteractionActionHandler = async ({ player
     }
     if (hasBeaten(player, LAST)) {
         gives(player, Item.remains);
-        hasRemains(player);
+        // At the feet of who has no room, and to be had from there: taken up, they are theirs
+        if (carries(player, Item.remains)) {
+            hasRemains(player);
+        }
         await dialogue(
             [player],
             [

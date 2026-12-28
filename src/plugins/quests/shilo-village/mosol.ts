@@ -18,7 +18,9 @@ const UNDEAD_STAY = standsFor(200);
 /** Inside the wooden gate. */
 const IN_THE_VILLAGE = new Position(2866, 2952, 0);
 
-/** Whether the belt has gone out with them already: another is given to who has lost it before Trufitus has it. */
+/** Whether he takes them for the one he sent: with the belt, or once Trufitus has it. */
+const wasSent = (player: Player): boolean => hasOne(player, Item.belt) || stageOf(player) > Stage.notStarted;
+/** Whether he gives no other. One who has only just brought it to Trufitus gets a second, which Trufitus has a word for (Lost City, both). */
 const hasBelt = (player: Player): boolean => hasOne(player, Item.belt) || stageOf(player) > Stage.started;
 
 const THANKS = `Ok. Thanks for your help.`;
@@ -177,7 +179,7 @@ const mosolTalks = (player: Player, mosol: Npc): DialogueTree => {
             thanks,
         ],
     ];
-    if (hasBelt(player)) {
+    if (wasSent(player)) {
         return [
             npc => [Mood.neutral, `Hey there Bwana, have you delivered that Wampum Belt to Trufitus yet?`],
             options => [

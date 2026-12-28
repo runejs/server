@@ -94,6 +94,11 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
             expect(boxes).toContain('You show Trufitus the Wampum belt, he studies it for a long time.');
             expect(boxes).toContain("I'll hold on to this Wampum belt for you for the time being.");
             expect([walker.count(Item.belt), stage()]).toEqual([0, Stage.started]);
+            await put(2882, 2951);
+            const been = ['Yes, of course!', 'Ok. Thanks for your help.'];
+            expect(heard(await walker.talk('Mosol Rei', been))).toContain('have you delivered that Wampum Belt');
+            expect(walker.count(Item.belt)).toBe(0);
+            await put(...TRUFITUS);
             const where = heard(
                 await walker.talk('Trufitus', ["Erm, I don't know where to look?", 'Do you think it was floating on water?']),
             );
