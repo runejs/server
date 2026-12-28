@@ -42,9 +42,9 @@ export const callOffRetreat = (npc: Npc): void => {
 
 /**
  * One step away from the pursuer, as the game takes it: the diagonal away when it is open and keeps the NPC
- * within its max range of home, else whichever single axis away is open, west or east before north or south.
+ * within its max range of home, else whichever single axis away is open, west or east before north or south. Null when none is.
  */
-const stepAway = (npc: Npc, from: Actor, maxRange: number): boolean => {
+const stepAway = (npc: Npc, from: Actor, maxRange: number): Position | null => {
     const dx = from.position.x >= npc.position.x ? -1 : 1;
     const dy = from.position.y >= npc.position.y ? -1 : 1;
     const home = npc.initialPosition;
@@ -57,22 +57,19 @@ const stepAway = (npc: Npc, from: Actor, maxRange: number): boolean => {
     ];
     for (const [stepX, stepY] of candidates) {
         const step = new Position(npc.position.x + stepX, npc.position.y + stepY, npc.position.level);
-        if (!withinHome(step.x, step.y) || !npc.pathfinding.canStep(npc.position, step)) {
-            continue;
+        if (withinHome(step.x, step.y) && npc.pathfinding.canStep(npc.position, step)) {
+            return step;
         }
-        npc.walkingQueue.clear();
-        npc.walkingQueue.valid = true;
-        npc.walkingQueue.add(step.x, step.y);
-        return true;
     }
-    return false;
+    return null;
 };
 
 /**
  * Runs from the attacker a tile a tick, staying within reach of home, until far enough away, until the
  * attacker is gone, until it has had no step to take for five ticks short of its max range both ways, or until
  * death; then wanders again (Lost City 377's playerEscapeMode). The NPC does not fight while it runs: its combat
- * loop sees it retreating and ends on its next check. `range` is how far from home it may run, for an NPC with no
+ * loop sees it retreating and ends on its next check. It picks each step in the turn it takes it, as the game's engine does: whoever has
+ * stepped into its way earlier in the tick is gone round, and costs it none (OSRS recordings 90, 424, 1718 and 1863). `range` is how far from home it may run, for an NPC with no
  * combat config to say so (Hans).
  */
 export const retreat = async (npc: Npc, from: Actor, range?: number): Promise<void> => {
@@ -93,11 +90,15 @@ export const retreat = async (npc: Npc, from: Actor, range?: number): Promise<vo
             if (distance > ESCAPED_DISTANCE || from.position.level !== npc.position.level) {
                 break;
             }
-            stuck = stepAway(npc, from, maxRange) ? 0 : stuck + 1;
             // Five ticks with no step away, short of its max range both ways from home, and it gives up running
             if (stuck >= STUCK_TICKS && !atMaxRangeBothWays(npc, maxRange)) {
                 break;
             }
+            npc.walkingQueue.chooseInTurn(() => {
+                const step = running() ? stepAway(npc, from, maxRange) : null;
+                stuck = step ? 0 : stuck + 1;
+                return step;
+            });
             try {
                 await npc.tickQueue.requestTicks({ ticks: 1 });
             } catch {
