@@ -107,7 +107,12 @@ const ofDenath = (player: Player): DialogueTree => {
         return wishes;
     }
     if (stageOf(player) >= Stage.firstRitual) {
-        return [denath => [Mood.happy, `It is time for the ritual to commence!`]];
+        // UNVERIFIED (CW-133): RuneScape's transcript alone, on a page without a date; Old School's has nobody speak to him now. Nobody else tells the
+        // words again: a kiln can be looked into before this alone. A film of him spoken to before the first ritual would settle it
+        return [
+            denath => [Mood.angry, `Get to your place in the circle, fool! I want you to lead these dunderheads in the summoning ritual!`],
+            options => [`Okay.`, [player => [Mood.neutral, `Okay.`]], `I forgot the incantation.`, [leadTo(forgot)]],
+        ];
     }
     return [
         denath => [

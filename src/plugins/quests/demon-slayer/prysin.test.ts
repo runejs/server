@@ -2,7 +2,7 @@
 import '@engine/world';
 import type { QuestKey } from '@engine/config/quest-config';
 import type { Npc } from '@engine/world/actor/npc';
-import { Player } from '@engine/world/actor/player/player';
+import { clicksThrough } from '@harness/util/click-through';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import '@plugins/quests/shadow-of-the-storm/reward';
 import { QUEST_ID as STORM, Stage as StormStage } from '@plugins/quests/shadow-of-the-storm/stages';
@@ -28,43 +28,15 @@ const BLACK = 'rs:silverlight:6745';
 
 /** Talks to Sir Prysin to the end, picking what is told: what he has given, and all that was said. */
 const talk = async (at: Record<string, QuestKey>, has: { pack?: string[]; bank?: string[]; worn?: string[] }, picks: string[] = []) => {
-    const said: string[] = [];
-    let lines: string[] = [];
-    const player = Object.create(Player.prototype) as Player;
-    const startsAnew = (): void => void (lines = []);
-    const own = {
-        type: 'player',
-        metadata: {},
-        displayName: 'Player',
-        getQuest: (id: string) => ({ questId: id, progress: at[id] ?? 0, complete: at[id] === 'complete', metadata: {} }),
-        inventory: { has: (key: string) => !!has.pack?.includes(key) },
-        bank: { has: (key: string) => !!has.bank?.includes(key) },
-        isItemEquipped: (key: string) => !!has.worn?.includes(key),
-        outgoingPackets: {
-            setWidgetNpcHead: startsAnew,
-            setWidgetPlayerHead: startsAnew,
-            playWidgetAnimation: () => undefined,
-            updateWidgetString: (_widget: number, child: number, text: string) => {
-                // The title comes first, and begins a new menu
-                lines = child === 0 ? [] : lines;
-                lines[child] = text;
-            },
+    const { player, said } = clicksThrough(
+        {
+            getQuest: (id: string) => ({ questId: id, progress: at[id] ?? 0, complete: at[id] === 'complete', metadata: {} }),
+            inventory: { has: (key: string) => !!has.pack?.includes(key) },
+            bank: { has: (key: string) => !!has.bank?.includes(key) },
+            isItemEquipped: (key: string) => !!has.worn?.includes(key),
         },
-        interfaceState: {
-            openWidget: () => said.push(lines.slice(1).join(' ')),
-            closeAllSlots: () => undefined,
-            widgetClosed: async () => {
-                if (lines[0] === undefined) {
-                    return { data: 0 };
-                }
-                const picked = lines.slice(1).indexOf(picks.shift()!);
-                return picked === -1 ? {} : { data: picked + 1 };
-            },
-        },
-    };
-    for (const [name, value] of Object.entries(own)) {
-        Object.defineProperty(player, name, { value, writable: true });
-    }
+        picks,
+    );
     jest.mocked(giveOrDrop).mockClear();
     jest.mocked(payCoins).mockClear();
     await talkToPrysin({ player, npc: { id: PRYSIN_ID, name: 'Sir Prysin' } as Npc } as never);
