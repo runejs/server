@@ -3,12 +3,13 @@ import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
+import { findsInDrawer } from '@plugins/quests/eadgars-ruse/storeroom';
 import { Stage, hasMark, marks, stageOf } from '@plugins/quests/troll-stronghold/stages';
 import { NEEDS_A_REASON, wantsStage } from './trolls-quest';
 
 /**
  * The trolls' stronghold, in at the front and up and down its stairs, as far as its own locks. The prison and the cells in it are the quest's
- * (quests/troll-stronghold/prison.ts); the storeroom wants a key nobody has yet; and the secret door at the back opens to whoever has once come out
+ * (quests/troll-stronghold/prison.ts), and the storeroom Eadgar's Ruse's (quests/eadgars-ruse/storeroom.ts); the secret door at the back opens to whoever has once come out
  * by it, or has freed Godric.
  *
  * Every way through it is as Lost City has it, and as OSRS records it (capture 739, from tick 2051): the front door, three of the
@@ -25,8 +26,6 @@ const SECRET_DOOR = 3762;
 const SECRET_EXIT = 3761;
 const BEHIND_IT = new Position(2823, 10050, 0);
 const AT_THE_BACK = new Position(2827, 3646, 0);
-
-const STOREROOM = 3810;
 
 const STAIRS_UP = 3788;
 const STAIRS_DOWN = 3789;
@@ -113,7 +112,7 @@ const shutDrawers = ({ player, object }: ObjectInteractionAction): void => {
 const searchDrawers: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You search the drawers...');
     await player.delayManager.scriptDelay(0);
-    player.sendMessage("You don't find anything.");
+    player.sendMessage(findsInDrawer(player));
 };
 
 const hook = (ids: number[], options: string, handler: objectInteractionActionHandler, scriptArriveDelay = false): PluginHook => ({
@@ -132,7 +131,6 @@ const plugin: ContentPlugin = {
         ...['leave', 'use'].map(option => hook(EXITS, option, ({ player }) => player.teleport(BEFORE_IT.copy()))),
         hook([SECRET_DOOR], 'open', secretDoor),
         hook([SECRET_EXIT], 'open', secretExit),
-        hook([STOREROOM], 'open', ({ player }) => player.sendMessage('You need to find the right key to open this door.')),
         hook([STAIRS_UP], 'climb-up', climb(UP, 1), true),
         hook([STAIRS_DOWN], 'climb-down', climb(DOWN, -1), true),
         hook([DRAWERS.closed], 'open', openDrawers, true),

@@ -33,6 +33,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
+    // Not among those looked at: the RuneScape wiki's picture of 20 November 2007. UNVERIFIED (CB-115): the apostrophe in 2006
+    'rs:eadgars_ruse': ["You have completed Eadgar's Ruse!", '1 Quest Point', '11,000 Herblore XP', 'Trollheim Teleport'],
     // Not among those screenshots: the RuneScape wiki's picture of 1 October 2007
     'rs:elemental_workshop_i': [
         'You have completed the Elemental Workshop I Quest!',
@@ -202,6 +204,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
+    'rs:eadgars_ruse': 260,
     'rs:elemental_workshop_i': 260,
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
@@ -274,6 +277,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:dorics_quest',
         'rs:dragon_slayer',
         'rs:druidic_ritual',
+        // UNVERIFIED (CB-115): nobody has named it
+        'rs:eadgars_ruse',
         // UNVERIFIED (MF-197): nobody has heard it
         'rs:elemental_workshop_i',
         'rs:ernest_the_chicken',

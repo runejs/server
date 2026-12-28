@@ -6,6 +6,7 @@ import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { npcSoundsOf } from '@plugins/combat/core/sounds';
 import { Stage } from '@plugins/quests/troll-stronghold/stages';
+import { ROUND_GUARDS, onRound } from '@plugins/world/trollheim/storeroom-rounds';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -232,6 +233,42 @@ describe('its guards', () => {
         },
         120_000,
     );
+
+    it("the storeroom's eight go their rounds as recorded, in step with one another, and nobody holds them up", async () => {
+        const scene = await Scene.create({ seed: 1142, leaveOutNpcSpawns: [] });
+        try {
+            // On the tile where four of the rounds meet
+            scene.placePlayer({ at: { x: 2859, y: 10086 } });
+            const { player, time } = await scene.begin();
+            const eight = ROUND_GUARDS.map(key => scene.world.npcList.find(npc => npc?.key === key)!);
+            const clocks = [-1, 0, 1].filter(ahead =>
+                eight.every(({ key, position: { x, y } }) => {
+                    const at = onRound(key, scene.world.currentTick + ahead);
+                    return at.x === x && at.y === y;
+                }),
+            );
+            expect(clocks).toHaveLength(1);
+            for (let tick = 0; tick < 50; tick++) {
+                await time.advance(1);
+                const at = eight.map(({ key, position: { x, y, level } }) => [key, x, y, level]);
+                expect(at).toEqual(
+                    eight.map(({ key }) => {
+                        const { x, y } = onRound(key, scene.world.currentTick + clocks[0]);
+                        return [key, x, y, 0];
+                    }),
+                );
+            }
+            // And so the client has them, a tile behind at most as it draws the step
+            const drawn = (await player.look(12)).entities.filter(({ type, name }) => type === 'npc' && name === 'Guard');
+            const near = eight.filter(({ position: { x, y } }) => Math.max(Math.abs(x - 2859), Math.abs(y - 10086)) <= 8);
+            expect(near.length).toBeGreaterThan(2);
+            for (const { position } of near) {
+                expect(drawn.some(({ at }) => Math.max(Math.abs(at.x - position.x), Math.abs(at.y - position.y)) <= 1)).toBe(true);
+            }
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
 
     it('Twig wakes when he is struck, as hurt as he was, and dozes off again when he is left alone', async () => {
         const scene = await Scene.create({ seed: 3773 });

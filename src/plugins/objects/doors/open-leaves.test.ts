@@ -106,6 +106,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [37, 1541],
         [39, 1541],
     ],
+    'quests/eadgars-ruse/storeroom.ts': [[3810, 3811]],
     'quests/elemental-workshop/way-in.ts': [
         [3391, 3393],
         [3390, 3392],

@@ -38,6 +38,7 @@ export const MESANIM_EMOTES = {
     evillaugh: 'LAUGH_EVIL',
     /** Eyes shut: Jagex's chat_human_sleep, of Romeo & Juliet's rework (the congregation, on videos of 2007). */
     asleep: 'ASLEEP',
+    parrot: 'PARROT',
 } as const satisfies Record<string, keyof typeof Emote>;
 
 export type MoodName = keyof typeof MESANIM_EMOTES;
