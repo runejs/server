@@ -167,7 +167,9 @@ export const birdOnSpit = async ({ player, item, object }: ItemOnObjectAction): 
     }
 };
 
-export const SEASONINGS = ['rs:cabbage', 'rs:tomato', 'rs:potato', 'rs:equa_leaves', 'rs:doogle_leaves'];
+const SEASONINGS = ['rs:cabbage', 'rs:tomato', 'rs:potato', 'rs:equa_leaves', 'rs:doogle_leaves'] as const;
+/** Rubbed on the raw bird, in the hand. */
+export const SEASONED_RAW = SEASONINGS.map(seasoning => ({ item1: seasoning, item2: 'rs:raw_chompy' as const }));
 export const seasonsRaw = async ({ player }: ItemOnItemAction): Promise<void> => {
     await box(
         player,

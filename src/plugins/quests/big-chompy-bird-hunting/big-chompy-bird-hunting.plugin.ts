@@ -12,10 +12,10 @@ import { BUGS, FYCIE, talkToBugs, talkToFycie } from './children';
 import { CHOMPY_JOURNAL } from './journal';
 import { holdsOut, talkToRantz } from './rantz';
 import { looksForBirds } from './shoots';
-import { SEASONINGS, SPIT, birdOnSpit, seasonsRaw } from './spit';
+import { SEASONED_RAW, SPIT, birdOnSpit, seasonsRaw } from './spit';
 import { QUEST_ID, Stage, chompyVarps, goesFrom, isDone, update } from './stages';
 import { BELLOWS, SWAMP_TOAD, blowsUpToad, fillsBellows } from './toads';
-import { BOW, RANTZ, RAW } from './words';
+import { BOW, RANTZ } from './words';
 
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
 const clicked = { type: 'object_interaction', walkTo: true } as const;
@@ -96,6 +96,6 @@ export default {
         { type: 'item_on_npc', npcs: SWAMP_TOAD, itemIds: BELLOWS, walkTo: true, handler: blowsUpToad },
         // The bird
         { type: 'item_on_object', objectIds: object(SPIT), walkTo: true, handler: birdOnSpit },
-        ...SEASONINGS.map(seasoning => ({ type: 'item_on_item' as const, items: [{ item1: seasoning, item2: RAW }], handler: seasonsRaw })),
+        { type: 'item_on_item', items: SEASONED_RAW, handler: seasonsRaw },
     ],
 } satisfies ContentPlugin;
