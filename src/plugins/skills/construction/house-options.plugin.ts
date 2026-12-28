@@ -47,7 +47,7 @@ const toggle: buttonActionHandler = async ({ player, buttonId }) => {
     const home = ownHomeOf(player);
     const building = buttonId === Button.on;
     if (!home) {
-        // UNVERIFIED (MF-112): 2009scape's words
+        // As recorded (OSRS 86 t313)
         player.sendMessage("Building mode really only helps if you're in a house.");
         return;
     }

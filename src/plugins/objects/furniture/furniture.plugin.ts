@@ -153,7 +153,8 @@ const shut =
         });
 
 /** Coffins: a line and a creak each way, and no animation (Lost City 377's coffins.rs2). */
-// UNVERIFIED (SO-4): the lines and the time it stays open are Lost City 377's; no recording has a coffin of these.
+// The lines and both creaks are recorded at another coffin of our cache's (OSRS 376 t5345 to t5350). UNVERIFIED (SO-4): the time it stays open, Lost
+// City 377's; no recording has a coffin of these.
 const openCoffin =
     (openId: number): objectInteractionActionHandler =>
     ({ player, object }) => {
@@ -230,8 +231,8 @@ export default {
             hook(refs([drawers.open]), 'search', searches('drawers', 'The drawers are empty.')),
         ]),
 
-        // UNVERIFIED (SO-6): what a cupboard says is Lost City 377's (cupboards.rs2); no recording has one of these. The two
-        // sounds, by these names in our cache, and the two animations are recorded together on a chest of drawers (OSRS cap739).
+        // "You search the cupboard but find nothing.", both sounds and both animations are recorded at a cupboard of Nardah's (OSRS 333 t1396 to t1404).
+        // UNVERIFIED (SO-6): "The cupboard is empty.", Lost City 377's (cupboards.rs2).
         ...opens.cupboards.flatMap(cupboard => [
             hook(
                 refs([cupboard.closed]),

@@ -25,6 +25,7 @@ import {
     STANDS_STILL,
     classifyId,
     exclusionOf,
+    leftToContent,
     placedBy2006,
     wanderOf,
 } from './classify';
@@ -265,7 +266,7 @@ const main = async (): Promise<void> => {
             handSpawnAnywhere: handIds.has(placement.id),
             placementsOfType: placementsOfType.get(placement.id) ?? 0,
             goneBy2006: GONE_BY_2006.find(gone => gone.id === placement.id && gone.square === placement.square)?.source,
-            leftToContent: LEFT_TO_CONTENT.find(({ id, at }) => id === placement.id && sameTile(at, placement))?.content,
+            leftToContent: leftToContent(placement.id, placement),
             misplaced: MISPLACED.find(({ id, at }) => id === placement.id && sameTile(at, placement))?.source,
             held: HELD.find(({ from, to }) => placement.x >= from.x && placement.x <= to.x && placement.y >= from.y && placement.y <= to.y)
                 ?.reason,

@@ -246,6 +246,18 @@ describe('praying at an altar', () => {
         expect(who.actor.sendMessage).toHaveBeenCalledWith('You recharge your prayer points.');
     });
 
+    it('should have the words of an altar with its own, but not for a boost', () => {
+        const who = priest(30);
+        const atNature = 'You recharge your prayer points at the altar of nature.';
+        who.player.skills.setLevel(Skill.PRAYER, 4);
+
+        prayAtAltar(who.player, 645, 32, atNature);
+        who.player.skills.setLevel(Skill.PRAYER, 30);
+        prayAtAltar(who.player, 645, 32, atNature);
+
+        expect(who.actor.sendMessage.mock.calls).toEqual([[atNature], ['You boost your prayer points.']]);
+    });
+
     it('should say so when already full', () => {
         const who = priest(30);
 

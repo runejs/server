@@ -1,6 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { comesFor, foeOf, isFoeOf, staysOn } from './own-foe';
 
 const world = { currentTick: 0, spawnNpc: jest.fn(), playerOnline: jest.fn() };
@@ -12,11 +13,14 @@ jest.mock('@engine/world', () => ({
 // A stay never ends here by itself; a wait before one comes is let go by the test
 const waits: (() => void)[] = [];
 jest.mock('@engine/world/task', () => ({ schedule: () => new Promise<void>(resolve => waits.push(resolve)) }));
+jest.mock('@engine/world/actor/util', () => ({ isNpc: () => true }));
 jest.mock('@plugins/combat/core/attack-rules', () => ({ setAttackRule: jest.fn() }));
 jest.mock('@plugins/combat/core/combat-state', () => ({ isDying: () => false }));
 jest.mock('@plugins/combat/core/squares', () => ({ freeTileAround: () => null }));
 
 describe("a player's own foe", () => {
+    // Set as the module is read, and forgotten by the mock before the first test
+    const [, rule] = jest.mocked(setAttackRule).mock.calls[0];
     const GHOST = 'rs:the_draugen';
     const KNIGHT = 'rs:koschei_the_deathless';
     const coming = { refusal: 'Not yours.', stays: 1000 };
@@ -68,6 +72,24 @@ describe("a player's own foe", () => {
         // Gone, it may come again
         ghost!.despawn();
         expect(await comesFor(player, GHOST, coming)).toBeDefined();
+    });
+
+    it('comes as often as it is called where it is one of many, each for the same player', async () => {
+        const player = someone();
+        const birds: (Npc | undefined)[] = [];
+        for (let bait = 0; bait < 3; bait++) {
+            birds.push(await comesFor(player, GHOST, { ...coming, isOneOfMany: true }));
+        }
+        expect(new Set(birds).size).toBe(3);
+        expect(birds.every(bird => isFoeOf(bird!, player))).toBe(true);
+    });
+
+    it('refuses anybody else, in the same words or by who asks, and never its own player', async () => {
+        const [player, other] = [someone(), someone()];
+        const ghost = await comesFor(player, GHOST, coming);
+        const knight = await comesFor(player, KNIGHT, { ...coming, refusal: who => (who === other ? 'Nor yours.' : '') });
+        const asked = [ghost!, knight!].flatMap(foe => [player, other].map(who => rule(who, foe, 'other', 'click')));
+        expect(asked).toEqual([undefined, 'Not yours.', undefined, 'Nor yours.']);
     });
 
     it('stays away from whoever has gone meanwhile, and can be called again', async () => {

@@ -43,9 +43,9 @@ import { protectsFrom, takePrayerPoints } from '@plugins/combat/prayer/prayers';
  * cocoons near her is in cocoons.plugin.ts.
  *
  * UNVERIFIED (NS-61): that her prayers only raise her defence is OSRS's; the wiki of 2006 can be read as blocking. A
- * 2006 video of her struck by the style she prays against would settle it. UNVERIFIED (CB-9): the even odds between
- * her attacks, and nothing for a player praying against one, are Lost City 377's. A longer recording would settle the
- * odds.
+ * 2006 video of her struck by the style she prays against would settle it. The even odds between her
+ * attacks are recorded: 121 lightnings to 136 spines out of reach, 39, 33 and 35 blows beside her (OSRS 1511, 1757 and
+ * 3276). UNVERIFIED (CB-9): nothing for a player praying against one, which is Lost City 377's.
  */
 const FORM_1 = 'rs:kalphite_queen';
 const FORM_2 = 'rs:kalphite_queen:1160';

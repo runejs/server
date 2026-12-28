@@ -15,8 +15,7 @@ import { isPraying, takePrayerPoints } from './prayers';
  */
 export const REDEMPTION_GRAPHIC = 436;
 export const RETRIBUTION_GRAPHIC = 437;
-// UNVERIFIED (PY-2): the name is Jagex's; that it is heard as the graphic plays is read from the name. A recording of
-// Redemption healing would settle it
+// Heard as the graphic plays and the hitpoints come, in one tick (OSRS 1852 t2745, 1837 t3374)
 export const REDEMPTION_SOUND = 'rs:sound/redemption_heal';
 const GRAPHIC_HEIGHT = 0;
 

@@ -274,8 +274,21 @@ describe("Tai Bwo Wannai's cleanup", () => {
         await until('the trees', () => at()[0] === 2820);
         await player.walkTo(2818, 3084);
         await until('the gate', () => at()[0] === 2818);
+        // Without a log they are asked whether they mean it, and with one they are not
         await click(9039, [2817, 3084], 'Open');
+        expect((await talk.through(['Erk! No, I want to stay in the grove.'])).join(' ')).toContain(
+            `You don't seem to have any Teak or Mahogany logs. Are you sure you wish to leave?`,
+        );
+        await time.advance(3);
+        expect(at()[0]).toBeGreaterThanOrEqual(2817);
+        await click(9039, [2817, 3084], 'Open');
+        await talk.through(['Yes, I wanna get out of here!']);
         await until('the village', () => at()[0] === 2816);
+        self().teleport(new Position(2817, 3084, 0));
+        self().giveItem('rs:teak_logs');
+        await time.advance(2);
+        await click(9039, [2817, 3084], 'Open');
+        await until('the village again', () => at()[0] === 2816);
         expect(before - amountOf('rs:trading_sticks')).toBe(100);
     });
 

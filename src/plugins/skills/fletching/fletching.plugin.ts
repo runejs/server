@@ -10,6 +10,7 @@ import { QueueType } from '@engine/world/actor/tick-queue';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { makeInBatches } from '@plugins/skills/crafting/batch';
 import * as data from '../../../../data/config/fletching.json';
+import { ogreArrowsMade } from './ogre-arrows-made';
 import { twoItemBox } from './two-item-box';
 
 /**
@@ -375,6 +376,7 @@ const ogreArrows = ({ player }: ItemOnItemAction): void => {
     takeFrom(player, tips, count);
     // No check for room in Lost City's script either
     giveOrDrop(player, { itemId: gameId('rs:ogre_arrow'), amount: count });
+    ogreArrowsMade(player);
     player.skills.addExp('fletching', count * xpEach);
     player.sendMessage(count > 1 ? `You make ${count} ogre arrows.` : 'You make an ogre arrow.');
 };

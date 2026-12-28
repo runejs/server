@@ -19,13 +19,6 @@
         "rs:unnamed_1836 talk-to",
         "rs:unnamed_1845 talk-to"
     ],
-    "Big Chompy Bird Hunting, which is not built": [
-        "rs:bugs talk",
-        "rs:fycie talk",
-        "rs:gargh talk-to",
-        "rs:gruh talk-to",
-        "rs:scarg talk-to"
-    ],
     "Cabin Fever, which is not built": [
         "rs:bill_teach:3157 talk-to",
         "rs:bill_teach:3158 talk-to",
@@ -505,14 +498,6 @@
         "rs:unnamed_2081 talk-to",
         "rs:unnamed_2085 talk-to"
     ],
-    "The Tourist Trap, which is not built": [
-        "rs:ana talk-to",
-        "rs:female_slave talk-to",
-        "rs:male_slave talk-to",
-        "rs:mine_cart_driver talk-to",
-        "rs:rowdy_guard talk-to",
-        "rs:rowdy_slave talk-to"
-    ],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Troll Romance, which is not built": [
         "rs:unnamed_1943 talk-to",
@@ -554,5 +539,6 @@
         "rs:skavid:867 talk-to",
         "rs:skavid:868 talk-to"
     ],
-    "Zogre Flesh Eaters, which is not built": ["rs:grish talk-to", "rs:ogre_guard:2042 talk-to", "rs:ogre_guard:2043 talk-to"]
+    "Zogre Flesh Eaters, which is not built": ["rs:grish talk-to", "rs:ogre_guard:2042 talk-to", "rs:ogre_guard:2043 talk-to"],
+    "Zogre Flesh Eaters and the ogres' feasts, which are not built": ["rs:gargh talk-to", "rs:gruh talk-to", "rs:scarg talk-to"]
 }

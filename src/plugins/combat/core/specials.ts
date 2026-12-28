@@ -3,6 +3,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { timerTicks } from '@engine/world/actor/player/timer';
 import { attackStyleTables, weaponStyleOf } from './attack-styles';
+import { combatStateOf, inCombat } from './combat-state';
 import { playFightSound } from './sounds';
 import { wieldedWeapon } from './weapons';
 
@@ -158,7 +159,11 @@ const spendSpecialEnergy = (player: Player, special: SpecialAttack): boolean => 
 
 /**
  * The tab's special attack button: performs a special that takes no swing at once, and arms or disarms any
- * other special of a weapon that has one.
+ * other special of a weapon that has one. One that is made between swings asks for a fight: "You're not fighting anything." on four films with the
+ * granite maul (tASWhjUt8wg, 23 March 2006, 0:37; RthhbKLkkfw, 8 May 2006; D7gdFGAWAOU, 23 September 2006; rx_jEFVtrHs, 19 December 2006).
+ *
+ * UNVERIFIED (FL-5): that it is not armed then, which is how Lost City 377 reads the first of them (specwep.rs2). A film of the bar as the line
+ * comes would settle it.
  */
 export const toggleSpecial = async (player: Player): Promise<void> => {
     const special = specialOf(wieldedWeapon(player));
@@ -170,6 +175,10 @@ export const toggleSpecial = async (player: Player): Promise<void> => {
         if (spendSpecialEnergy(player, special)) {
             await instant(player);
         }
+        return;
+    }
+    if (betweenSwings.has(special.key) && !isSpecialArmed(player) && combatStateOf(player).target === null && !inCombat(player)) {
+        player.sendMessage("You're not fighting anything.");
         return;
     }
     setSpecialArmed(player, !isSpecialArmed(player));

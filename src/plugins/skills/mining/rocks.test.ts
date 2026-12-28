@@ -191,7 +191,6 @@ const NOT_ORE: Record<string, number[]> = {
     "Castle Wars' collapsed tunnels": [4437],
     'Tutorial Island': [3042, 3043],
     "Heroes' Quest": [2634],
-    'The Tourist Trap': [2704],
     Watchtower: [2816],
     'Tears of Guthix': [6669, 6670, 6671],
     'Between a Rock...': [5989, 5990, 5991],

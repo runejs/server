@@ -8,7 +8,8 @@ import { oneOf } from './one-of';
  * The Guard Captain in Yanille's inn, Sandy of Brimhaven and Reeso of Rellekka, to somebody who has not begun The Hand in the Sand: OSRS's transcripts, each one's own. Bert's
  * first talk is the quest's; Blaec stands where nobody gets yet.
  *
- * UNVERIFIED (MF-188, MF-191): that OSRS's words are those of 2006, how often Sandy says which, and the faces. A film of 2006 of any of them would settle them.
+ * UNVERIFIED (MF-188, MF-191): that OSRS's words are those of 2006 (both games have them, so of August 2007 or before), how often Sandy says which, and the
+ * faces. A film of 2006 of any of them would settle them.
  */
 export default {
     pluginId: 'rs:before_the_hand_in_the_sand',

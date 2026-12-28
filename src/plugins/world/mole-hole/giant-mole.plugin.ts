@@ -83,7 +83,7 @@ const show = (npc: Npc, { animation, graphic, sound }: typeof DIG_DOWN, hole: Po
             npc.instance.playGraphic(new Position(hole.x + dx, hole.y + dy, hole.level), dx === 0 && dy === 0 ? graphic : DUST);
         }
     }
-    activeWorld.playLocationSound(hole, npc.instance.instanceId, sound, 1, HEARD_WITHIN);
+    activeWorld.playLocationSound(hole, npc.instance.instanceId, sound, 1, HEARD_WITHIN, HEARD_WITHIN);
 };
 
 const muddy = async (player: Player): Promise<void> => {

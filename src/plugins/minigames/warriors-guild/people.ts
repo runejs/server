@@ -14,7 +14,8 @@ import { SHANOMIS, claimTokens, kegTokens, writeKegsIn } from './tokens';
  * well), without what later years put in: Combat Achievements, Lorelai's cellar, While Guthix Sleeps, what the capes do since.
  *
  * UNVERIFIED (WG-54): that they are of 2006, and the faces, which are ours. Kamfreena's at her door are proven (film C1_FkNso_UM, 28 June
- * 2006); a film of 2006-07 of anybody else spoken to would settle theirs.
+ * 2006), and Sloane's to a master of Strength, with his four choices and the sale (6z-rMh1oW4M, 16 January 2007, 2:08 to 2:17); a film of 2006-07 of
+ * anybody else spoken to would settle theirs.
  */
 const CLAIM = `May I claim my tokens please?`;
 const isMan = (player: Player): boolean => player.appearance.gender === 0;

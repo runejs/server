@@ -214,12 +214,26 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         const before = varp(LEFT);
         await clickInView(player, time, 'object:3635@2890,4599', 'Open');
         await until(() => me().inventory.items.some(Boolean), 6);
-        await talk.until('in the chest.', 5);
+        await talk.until("You've found", 5);
         expect(before - varp(LEFT)).toBeGreaterThanOrEqual(1);
         dealDamage(me(), { damage: 99 });
         await until(inTheWorld, 15);
         expect(me().position.equals(FIELD)).toBe(true);
         expect(me().inventory.items.filter(Boolean)).toHaveLength(1);
+    }, 300_000);
+
+    it('has the chest send to the bank what the pack has no room for', async () => {
+        await inTheMaze();
+        await talk.answer('Click here to continue');
+        me().jumpTo(new Position(2890, 4598, 0));
+        fillPack(me());
+        me().bank.clear();
+        await time.advance(2);
+        await clickInView(player, time, 'object:3635@2890,4599', 'Open');
+        await talk.until("You've found", 8);
+        expect((await talk.text()).join(' ')).toMatch(/The chest has sent (it|them) to your bank account\./);
+        expect(me().bank.items.filter(Boolean)).toHaveLength(1);
+        expect(held('rs:jug')).toBe(28);
     }, 300_000);
 
     it('is a box with a question, which makes another of itself until the last is answered', async () => {

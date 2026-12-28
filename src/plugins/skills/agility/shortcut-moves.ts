@@ -3,7 +3,8 @@ import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { Glide, LOG_BALANCE, Sound, hurt as hurtBy, keepsFooting, pDelay, tick, walkOver, walkOverTo } from './obstacles';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
+import { Glide, LOG_BALANCE, Sound, fallDamage, hurt as hurtBy, keepsFooting, pDelay, tick, walkOver, walkOverTo } from './obstacles';
 
 /**
  * The moves the 2005 and 2006 shortcuts are made of, as OSRS was recorded making them (rune-js-research,
@@ -31,7 +32,7 @@ export const Seq = {
     WALL_JUMP_UP: 2585,
     WALL_JUMP_DOWN: 2586,
     WALL_LAND: 2588,
-    JUTTING_WALL: 2240,
+    DIVE: 1115,
 };
 
 export const ShortcutSound = { JUMP_BLADES: 2464, JUMP: 2461, SQUEEZE_OUT: 2490, WALL_JUMP: 2462, WALL_JUMP_UP: 2468 };
@@ -134,16 +135,76 @@ export const squeezePipe = async (player: Player, dx: number, dy: number, squeez
     }
 };
 
+/** With the back to a jutting wall, by the way one goes (human_speartrap_walk_sidestep_long and _caught, side_hurt), and their likes to the other side. */
+const PAST_WALL = {
+    north: { passes: 3277, isCaught: 3279, struggles: 2592 },
+    south: { passes: 3276, isCaught: 3278, struggles: 2593 },
+} as const;
+/** Two tiles, the wall on the one between: the glides' first and last client cycle. */
+const PASSES = { from: 28, to: 124 } as const;
+const IS_CAUGHT = { from: 28, to: 48 } as const;
+const COMES_FREE = { from: 10, to: 30 } as const;
+const STRUGGLES = 3;
+/**
+ * UNVERIFIED (CW-1): how much. Two hits of 2 on the one player recorded, whose hitpoints nobody saw; Cairn Isle's rocks hurt twice as well, each a twentieth
+ * and one, which would be 2 from 20 hitpoints to 39. Somebody caught in a recording of their own would tell.
+ */
+const WALL_HURTS = { times: 2, share: 0.05 } as const;
+
+/**
+ * Past a jutting wall (OSRS 359 t4523 to t4941 and 1843 t3856 to t4062, eight times alike): the line, the squeeze and its sound, and five ticks on out of it.
+ * Whoever is caught (359, t5599) stands on the wall's own tile, struggles from the second tick to the fourth, and dives free, hurt the tick after.
+ */
+export const squeezePastWall = async (player: Player, to: Position, isSure: boolean): Promise<void> => {
+    const [dx, dy] = towards(player.position, to);
+    const direction = directionOf(dx, dy);
+    const moves = dy > 0 ? PAST_WALL.north : PAST_WALL.south;
+    player.sendMessage('You try to squeeze past.');
+    player.playSound(Sound.SQUEEZE_IN);
+    if (isSure) {
+        player.playAnimation(moves.passes);
+        player.exactMove(to, PASSES.to, direction, false, PASSES.from);
+        await pDelay(4);
+        player.playSound(ShortcutSound.SQUEEZE_OUT);
+        return;
+    }
+    // Nobody comes back into the world inside the wall
+    const isThrough = evenIfTheyLeave(player, () => {
+        if (!player.position.equals(to)) {
+            player.teleport(to.copy());
+        }
+    });
+    player.playAnimation(moves.isCaught);
+    player.exactMove(offset(player, dx, dy), IS_CAUGHT.to, direction, false, IS_CAUGHT.from);
+    await pDelay(1);
+    for (let time = 0; time < STRUGGLES; time++) {
+        player.playAnimation(moves.struggles);
+        await tick();
+    }
+    player.playAnimation(Seq.DIVE);
+    player.exactMove(to, COMES_FREE.to, direction, false, COMES_FREE.from);
+    isThrough();
+    await tick();
+    const damage = fallDamage(player, WALL_HURTS.share);
+    for (let time = 0; time < WALL_HURTS.times; time++) {
+        hurtBy(player, damage);
+    }
+};
+
 /** Ten client cycles into a scramble it begins, and is heard: so 8 of 9 recorded (OSRS 1463 and 739 at Trollheim, 2950 at Waterbirth and Shilo Village). */
 const SCRAMBLES_AFTER = 10;
 
-/** A cliffside scramble: across the rocks to `to` in one climb (1148) lasting `ticks`, as Trollheim's easy one. */
-export const scramble = async (player: Player, to: Position, ticks: number): Promise<void> => {
+/**
+ * A cliffside scramble: across the rocks to `to` in one climb (1148) lasting `ticks`, as Trollheim's easy one, and stopped as they are over: so all 53
+ * recorded. How often its sound is played is each place's own, once a tick unless told.
+ */
+export const scramble = async (player: Player, to: Position, ticks: number, isHeard: number = ticks): Promise<void> => {
     const [dx, dy] = towards(player.position, to);
     player.playAnimation({ id: Seq.CLIMB_ROCKS, delay: SCRAMBLES_AFTER });
-    player.playSound(Sound.CLIMBING_LOOP, ticks, SCRAMBLES_AFTER);
+    player.playSound(Sound.CLIMBING_LOOP, isHeard, SCRAMBLES_AFTER);
     player.exactMove(to, ticks * CYCLES, directionOf(dx, dy));
     await pDelay(ticks - 1);
+    player.stopAnimation();
 };
 
 /** Stepping stones: a jump (741, jump) a tick onto each tile of the path, as Brimhaven dungeon's. */

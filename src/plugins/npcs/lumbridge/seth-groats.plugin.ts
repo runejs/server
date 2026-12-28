@@ -5,7 +5,7 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * Seth Groats, the farmer east of the River Lum. The words are the OSRS wiki's Transcript:Seth Groats (rev 15095386).
  *
- * UNVERIFIED (MT-20): no source gives his face, so it is neutral. A recording would settle it.
+ * His face is recorded (OSRS 3179 t14989).
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue([player, { npc, key: 'seth' }], [seth => [Mood.neutral, `M'arnin'....going to milk me cowsies!`]]);

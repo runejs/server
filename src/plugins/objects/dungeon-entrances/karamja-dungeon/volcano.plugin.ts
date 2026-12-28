@@ -20,8 +20,10 @@ const climbDown: objectInteractionActionHandler = ({ player }) => {
 };
 
 /**
- * UNVERIFIED (MT-35): the rope's two lines, its three ticks and that nothing is seen or heard of either climb are Lost City
- * 377's. A film or recording of the rope climbed would settle them.
+ * The rope's two lines are on a film of 28 March 2007 (_iEEaAGVbjM, 0:00).
+ *
+ * UNVERIFIED (MT-35): its three ticks, and that nothing is seen or heard of either climb, are Lost City 377's. A film with the climb in the
+ * picture, or a recording, would settle them.
  */
 const climbUp: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You climb up the hanging rope...');

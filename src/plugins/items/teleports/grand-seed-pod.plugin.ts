@@ -206,7 +206,8 @@ const launch = async ({ player }: ItemInteractionAction): Promise<void> => {
     player.walkingQueue.clear();
     player.playAnimation(LAUNCH.animation);
     player.playGraphics({ id: LAUNCH.graphic, delay: 0, height: 0 });
-    player.sendMessage('The seed pod is released high into the air and the pod bursts in a pyrotechnic like display.');
+    // One line in the recordings: more than the chatbox of 2006 is wide
+    player.sendMessage(['The seed pod is released high into the air and the pod bursts in a pyrotechnic', 'like display.']);
     awaited.add(player);
     try {
         await comesFor(player);

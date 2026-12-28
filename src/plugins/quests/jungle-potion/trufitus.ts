@@ -7,12 +7,13 @@ import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/acto
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { looksAtThing } from '@plugins/quests/shilo-village/trufitus';
 import { Stage as TrioStage, stageOf as trioStageOf } from '@plugins/quests/tai-bwo-wannai-trio/stages';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { HERBS, type HerbName, QUEST_ID, Stage, carries, foundAt, givenAt, isDone, setStage, stageOf, wantedHerb } from './stages';
 
 /**
- * Trufitus Shakaya in his hut in Tai Bwo Wannai: trufitus.rs2, without what he says for Shilo Village, which is not built.
+ * Trufitus Shakaya in his hut in Tai Bwo Wannai: trufitus.rs2; what he says of Shilo Village is that quest's.
  *
  * UNVERIFIED (CQ-107): what he makes of a herb that is not identified yet. Lost City's line for it asks for it to be cleaned, which is younger
  * than our game, where herbs are identified: it is left out (coordinator, 25 December 2026), and such a herb is here one he has no use for.
@@ -388,7 +389,9 @@ const OF_THE_QUEST = Object.values(HERBS).flatMap(({ itemKey, unidentified }) =>
 export const useOnTrufitus: itemOnNpcActionHandler = async action => {
     const { player, npc, item } = action;
     if (isDone(player)) {
-        await collects(action);
+        if (!(await looksAtThing(action))) {
+            await collects(action);
+        }
         return;
     }
     const wanted = wantedHerb(player);

@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -11,6 +12,14 @@ const HERE = { x: 3222, y: 3218 };
 const TALKS: { who: string; key: string; recorded: string; choices: string[]; faces: number[] }[] = [
     { who: 'Tassie Slipcast', key: 'rs:tassie_slipcast', recorded: 'OSRS 3211 t269', choices: [], faces: [590, 614] },
     { who: 'Tegid', key: 'rs:tegid', recorded: 'OSRS 3249 t603', choices: [], faces: [567, 588, 567, 588] },
+    // The goodbye at the end is not in the recording
+    {
+        who: 'Candle seller',
+        key: 'rs:candle_seller',
+        recorded: 'OSRS 75 t11659',
+        choices: ['Yes please.', 'Thanks, bye.'],
+        faces: [588, 588, 567, 590, 588],
+    },
 ];
 
 describe('a face for every line, as recorded', () => {
@@ -20,9 +29,9 @@ describe('a face for every line, as recorded', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 614 });
-        scene.placePlayer({ at: HERE });
+        scene.placePlayer({ at: HERE, inventory: [{ itemId: gameId('rs:coins'), amount: 1000 }] });
         for (const [place, { key }] of TALKS.entries()) {
-            await scene.spawnNpc(key, { x: HERE.x + 1 - 2 * place, y: HERE.y });
+            await scene.spawnNpc(key, { x: HERE.x + 1 - place, y: HERE.y + (place % 2) });
         }
         ({ player, time } = await scene.begin());
         await time.advance(2);

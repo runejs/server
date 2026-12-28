@@ -31,6 +31,16 @@
             }
         },
         {
+            "name": "The Desert Mining Camp, from its gate in (OSRS recording 3792 t14953; outside it plays Egypt)",
+            "song": "rs:lonesome",
+            "box": {
+                "x": 3274,
+                "y": 3011,
+                "w": 33,
+                "h": 33
+            }
+        },
+        {
             "name": "The beekeeper's field (OSRS recording 1875)",
             "song": "rs:horizon",
             "box": {

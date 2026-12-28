@@ -50,7 +50,6 @@ export default {
                     modelId: CAT_HEAD,
                     // UNVERIFIED (GC-11): how large. Measured against that picture it will be settled
                     modelZoom: 260,
-                    // UNVERIFIED (GC-11): nobody has heard which of the three it is. A film of the scroll would settle it
                     // UNVERIFIED (GC-39): nobody has heard which of the three it is. A film of the scroll with its sound would settle it
                     jingle: 'rs:quest_complete_1',
                 },

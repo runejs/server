@@ -10,8 +10,11 @@ import { type Gangplank, Route, type Voyage, gangplankHooks, setSail } from './s
  * The ship between Port Sarim and the Void Knights' Outpost, since 18 April 2006: "Find the boat ... just south of the Lady Lumbridge and
  * speak with the Squire" (Jagex's guide to Pest Control, 5 December 2006). The words are the OSRS wiki's Transcript:Squire (Void Knights).
  *
- * UNVERIFIED (PC-1): the words, that the voyage takes as long as the Karamja boats', and that it ends on deck beside the gangplank, as
- * theirs do. A film of 2006 of the trip would settle them.
+ * The Squire's greeting at Port Sarim, the four choices, "I'd like to go to your outpost.", "Certainly, right this way." and the gangplank's line are on a
+ * film of 11 March 2007 (Pyv0qOKNYQQ, 3:02 to 3:09), which is cut and tells nothing of the time.
+ *
+ * UNVERIFIED (PC-1): his other words, that the voyage takes as long as the Karamja boats', and that it ends on deck beside the gangplank, as
+ * theirs do. An uncut film of the trip would settle them.
  */
 const PORT_SARIM_SQUIRE = 'rs:squire:3801';
 const OUTPOST_SQUIRE = 'rs:squire:3800';
