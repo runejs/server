@@ -18,6 +18,15 @@ import { opensRehnisons, talkToMilli, talkToParents } from './rehnisons';
 import { readsScroll } from './scroll';
 import { BRAVEK, EDMOND, ELENA_IN_CELL, Item, QUEST_ID, TED, isDone, notes, notesOf, plagueCityVarps } from './stages';
 
+const Loc = {
+    dugHole: 2532,
+    grill: 11422,
+    pipe: 2542,
+    rehnisonsDoor: 2537,
+    braveksDoor: 2528,
+    blackCrossDoor: 2535,
+    barrel: 2530,
+} as const;
 const object = <const Id extends number>(objectId: Id) => `rs:object/${objectId}` as const;
 const clicked = { type: 'object_interaction', walkTo: true } as const;
 const usedOn = { type: 'item_on_object', walkTo: true } as const;
@@ -83,21 +92,21 @@ export default {
 
         { ...usedOn, objectIds: PATCHES, itemIds: Item.spade, handler: digsPatch },
         { ...usedOn, objectIds: PATCHES, itemIds: 'rs:bucket_of_water', handler: pours },
-        { ...clicked, objectIds: object(2532), options: 'climb-down', handler: climbsIntoHole },
+        { ...clicked, objectIds: object(Loc.dugHole), options: 'climb-down', handler: climbsIntoHole },
         { ...clicked, objectIds: object(CUPBOARD.shut), options: 'open', handler: opensCupboard },
         { ...clicked, objectIds: object(CUPBOARD.open), options: 'search', handler: searchesCupboard },
         { ...clicked, objectIds: object(CUPBOARD.open), options: 'close', handler: shutsCupboard },
 
-        { ...clicked, objectIds: object(11422), options: 'open', handler: triesGrill },
-        { ...usedOn, objectIds: [object(11422), object(2542)], itemIds: Item.rope, handler: tiesRope },
-        { ...clicked, objectIds: object(2542), options: 'climb-up', handler: climbsPipe },
+        { ...clicked, objectIds: object(Loc.grill), options: 'open', handler: triesGrill },
+        { ...usedOn, objectIds: [object(Loc.grill), object(Loc.pipe)], itemIds: Item.rope, handler: tiesRope },
+        { ...clicked, objectIds: object(Loc.pipe), options: 'climb-up', handler: climbsPipe },
         { type: 'area_leave', areas: SEWER, handler: ({ player }: { player: Player }) => edmondIsUp(player) },
         { type: 'player_init', handler: ({ player }: { player: Player }) => edmondIsUp(player) },
 
-        { ...clicked, objectIds: object(2537), options: 'open', handler: opensRehnisons },
-        { ...clicked, objectIds: object(2528), options: 'open', handler: opensBraveks },
-        { ...clicked, objectIds: object(2535), options: 'open', handler: opensBlackCross },
-        { ...clicked, objectIds: object(2530), options: 'search', handler: searchesBarrel },
+        { ...clicked, objectIds: object(Loc.rehnisonsDoor), options: 'open', handler: opensRehnisons },
+        { ...clicked, objectIds: object(Loc.braveksDoor), options: 'open', handler: opensBraveks },
+        { ...clicked, objectIds: object(Loc.blackCrossDoor), options: 'open', handler: opensBlackCross },
+        { ...clicked, objectIds: object(Loc.barrel), options: 'search', handler: searchesBarrel },
         { ...clicked, objectIds: CELL, options: 'open', handler: opensCell },
         { ...usedOn, objectIds: CELL, itemIds: Item.key, handler: usesKeyOnCell },
         { ...clicked, objectIds: object(ELENAS_HOUSE.door), options: 'open', handler: opensElenas },
