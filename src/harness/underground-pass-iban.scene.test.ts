@@ -91,6 +91,9 @@ describe('Underground Pass, the great cavern', () => {
             expect([food, stage(), walker.count('rs:meat_pie:0')]).toEqual([['Niloof gives you some food...'], Stage.metNiloof, 2]);
             expect(heard(await walker.talk('Klank', ['What happened to them?']))).toContain('Eventually they all fall to his control...');
             expect(walker.count(Item.tinderbox)).toBe(1);
+            // Into his hut, and the door shut behind: open, its leaf closes off the corner to the west of it, and him in it if he stands there
+            await walker.go(2325, 9799);
+            await walker.use('Door', 'Close', at(2325, 9800, 2));
             const drunk = await since(async () => {
                 expect(heard(await walker.talk('Kamen', ['Okay then.']))).toContain("it's strong stuff.");
             });

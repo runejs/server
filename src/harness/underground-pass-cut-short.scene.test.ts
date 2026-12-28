@@ -379,7 +379,8 @@ describe('Underground Pass, cut short', () => {
             };
             inQuest(Stage.metNiloof);
             hale();
-            await put(2324, 9801);
+            // In his hut, whose door is shut
+            await put(2325, 9799);
             stepsAside();
             const drunk = heard(await walker.talk('Kamen', ['No thanks.', 'No thanks.']));
             expect(drunk).toContain("Ooooh, my head ...I'm fried.");
