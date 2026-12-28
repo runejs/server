@@ -5,16 +5,19 @@ import { Position } from '@engine/world/position';
 import { QUEST_ID as DEMON_SLAYER, Stage as DemonStage } from '@plugins/quests/demon-slayer/stages';
 import { QUEST_ID as DRAGON_SLAYER, Stage as DragonStage, Oracle } from '@plugins/quests/dragon-slayer/stages';
 import { QUEST_ID as ERNEST, Stage as ErnestStage } from '@plugins/quests/ernest-the-chicken/stages';
+import { Stage as ArenaStage, QUEST_ID as FIGHT_ARENA } from '@plugins/quests/fight-arena/stages';
 import { Stage as CultStage, QUEST_ID as HAZEEL_CULT } from '@plugins/quests/hazeel-cult/stages';
 import { QUEST_ID as NATURE_SPIRIT, Stage as SpiritStage } from '@plugins/quests/nature-spirit/stages';
 import { QUEST_ID as PIRATES_TREASURE, Stage as TreasureStage } from '@plugins/quests/pirates-treasure/stages';
-import { QUEST_ID as PRIEST_IN_PERIL, Stage as PriestStage } from '@plugins/quests/priest-in-peril/stages';
+import { BLESSED_WATER, MURKY_WATER, QUEST_ID as PRIEST_IN_PERIL, Stage as PriestStage } from '@plugins/quests/priest-in-peril/stages';
 import { QUEST_ID as PRINCE_ALI, Stage as RescueStage } from '@plugins/quests/prince-ali-rescue/stages';
 import { Priest, QUEST_ID as STORM, Stage as StormStage } from '@plugins/quests/shadow-of-the-storm/stages';
 import { QUEST_ID as ELID, Stage as ElidStage } from '@plugins/quests/spirits-of-the-elid/stages';
 import { QUEST_ID as IKOV, Stage as IkovStage } from '@plugins/quests/temple-of-ikov/stages';
 import { LyreStep, QUEST_ID as TRIALS, TradeStep, stateOf as trialsOf } from '@plugins/quests/the-fremennik-trials/stages';
 import { QUEST_ID as KNIGHTS_SWORD, Stage as SwordStage } from '@plugins/quests/the-knights-sword/stages';
+import { QUEST_ID as TRIBAL_TOTEM, Stage as TotemStage } from '@plugins/quests/tribal-totem/stages';
+import { QUEST_ID as VAMPIRE_SLAYER, Stage as VampireStage } from '@plugins/quests/vampire-slayer/stages';
 import { Stage as HouseStage, QUEST_ID as WITCHS_HOUSE } from '@plugins/quests/witchs-house/stages';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -443,6 +446,73 @@ describe('What is lost on a quest', () => {
                 await stands(ERNEST, ErnestStage.spokenToOddenstein, [3089, 3335], { state: { fountainPoisoned: true } });
                 await walker.use('Fountain', 'Search', { near: { x: 3087, y: 3334 } });
                 expect(counts('rs:pressure_gauge')).toEqual([1]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        "has the guard's armour again out of the chest, the missing half alone too, and his keys of whom he has drunk with",
+        async () => {
+            const CHEST = { x: 2613, y: 3189 };
+            const ARMOUR = ['rs:khazard_helmet', 'rs:khazard_armour'];
+            for (const carried of [[], ARMOUR.slice(0, 1), ARMOUR.slice(1)]) {
+                await stands(FIGHT_ARENA, ArenaStage.givenKhaliBrew, [2613, 3191], { items: carried });
+                if (await walker.seen('Chest', 'object', { near: CHEST, option: 'Open' })) {
+                    await walker.use('Chest', 'Open', { near: CHEST });
+                }
+                await walker.use('Chest', 'Search', { near: CHEST });
+                expect(counts(...ARMOUR)).toEqual([1, 1]);
+            }
+            await stands(FIGHT_ARENA, ArenaStage.givenKhaliBrew, [2615, 3142], { items: ARMOUR });
+            for (const piece of ARMOUR) {
+                await walker.item(piece, 'Wear');
+            }
+            expect(await hears(walker.talk(254))).toContain('Here, take my spare set.');
+            expect(counts('rs:khazard_cell_keys')).toEqual([1]);
+        },
+        PLAY,
+    );
+
+    it(
+        "has a second mirror from under Filliman's bowl, and a second journal out of his tree",
+        async () => {
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(NATURE_SPIRIT, SpiritStage.shownMirror, [3440, 3337]);
+                await walker.take('rs:washing_bowl');
+                await walker.take('rs:mirror');
+                await walker.use('Grotto tree', 'Search');
+                expect(counts('rs:mirror', 'rs:journal')).toEqual([1, 1]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        "peels a second label off Handelmort's crate, and has a second stake of Dr Harlow for another beer",
+        async () => {
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(TRIBAL_TOTEM, TotemStage.started, [2649, 3272]);
+                await walker.use(2707, 'Investigate');
+                expect(counts('rs:address_label')).toEqual([1]);
+                await stands(VAMPIRE_SLAYER, VampireStage.toldHowToKill, [3222, 3397], { items: ['rs:beer'] });
+                await walker.talk('Dr Harlow');
+                expect(counts('rs:beer', 'rs:stake')).toEqual([0, 1]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
+        'fills a second bucket at the well under the temple, and has it blessed',
+        async () => {
+            for (let lost = 0; lost < 2; lost++) {
+                await stands(PRIEST_IN_PERIL, PriestStage.unlockedCell, [3423, 9893], { items: ['rs:bucket'] });
+                await walker.useOn('rs:bucket', 'Well', 'object');
+                expect(counts('rs:bucket', MURKY_WATER)).toEqual([0, 1]);
+                await stands(PRIEST_IN_PERIL, PriestStage.unlockedCell, [3417, 3489, 2], { items: [MURKY_WATER] });
+                await walker.talk('Drezel');
+                expect(counts(MURKY_WATER, BLESSED_WATER)).toEqual([0, 1]);
             }
         },
         PLAY,
