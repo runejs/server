@@ -14,12 +14,12 @@ import { standsFor } from '@engine/world/script-length';
 import { takeOne } from '@plugins/items/take-one';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { showStage } from '@plugins/objects/staged-object';
-import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { walksBy } from '@plugins/quests/shadow-of-the-storm/steps';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { Glide, LOG_BALANCE, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from '@plugins/skills/agility/obstacles';
 import { squeezePipe, walkUpTo } from '@plugins/skills/agility/shortcut-moves';
+import { comesTo } from './held';
 import { Item, OFFERINGS, Stage, carries, gives, goesFrom, hasOfferedAll, offers, stageOf } from './stages';
 
 /** From the slaves' cages to the great doors: quest_upass.rs2, upass_obstacles.rs2. */
@@ -200,16 +200,14 @@ export const squeezesIntoCave = async ({ player, object }: ObjectInteractionActi
         return;
     }
     pipeBusyUntil = currentTick + SQUEEZE_TICKS;
-    await onObstacle(player, async () => {
+    const on = stageOf(player) >= Stage.killedUnicorn ? TWIN + 1 : 1;
+    const { x, y } = player.position;
+    await comesTo(player, new Position(x + dx * (3 + on + 3), y, 0), async () => {
         await squeezePipe(player, dx, 0, [3]);
         player.sendMessage('You crawl through the pipe.');
-        const on = stageOf(player) >= Stage.killedUnicorn ? TWIN + 1 : 1;
-        const { x, y } = player.position;
-        const leaves = evenIfTheyLeave(player, () => player.teleport(new Position(x + dx * (on + 3), y, 0)));
-        player.teleport(new Position(x + dx * on, y, 0));
+        player.teleport(new Position(x + dx * (3 + on), y, 0));
         await squeezePipe(player, dx, 0, [3]);
         player.skills.addExp('agility', PIPE_XP);
-        leaves();
     });
 };
 

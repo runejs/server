@@ -1,4 +1,3 @@
-import type { AreaEnterAction } from '@engine/action/pipe/area-enter.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
@@ -9,6 +8,7 @@ import { standsFor } from '@engine/world/script-length';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { showStage } from '@plugins/objects/staged-object';
 import { CLIMB, hurt, onObstacle, pDelay, walkOverTo } from '@plugins/skills/agility/obstacles';
+import { comesTo } from './held';
 import { animatesObject, notes, notesOf } from './stages';
 
 /**
@@ -39,7 +39,7 @@ export const bears = (grid: readonly number[], { x, y }: { x: number; y: number 
 
 const PIT = { x: 2395, y: 9559 };
 const STUMBLES = 764;
-const LIES = 836;
+const ON_THE_SPIKES = 836;
 const SPIKES_HURT = 15;
 const fallsOnSpikes = (player: Player): Promise<void> =>
     onObstacle(player, async () => {
@@ -51,7 +51,7 @@ const fallsOnSpikes = (player: Player): Promise<void> =>
         await pDelay(0);
         player.sendMessage('You fall onto the spikes.');
         player.teleport(new Position(PIT.x + randomBetween(0, 1), PIT.y + randomBetween(0, 1), 0));
-        player.playAnimation(LIES);
+        player.playAnimation(ON_THE_SPIKES);
         await pDelay(0);
         player.playAnimation(null);
         player.overhead('Ouch!');
@@ -59,7 +59,7 @@ const fallsOnSpikes = (player: Player): Promise<void> =>
     });
 
 /** Tick by tick, on the tile where one stands when it is over: whoever runs is asked on every other one, as in Lost City. */
-export const crossesGrid = async ({ player }: AreaEnterAction): Promise<void> => {
+export const crossesGrid = async ({ player }: { player: Player }): Promise<void> => {
     if (!notesOf(player).grid) {
         drawsGrid(player);
     }
@@ -92,8 +92,9 @@ const THROUGH = [
     [2464, 9676],
     [2464, 9677],
 ] as const;
+const BEYOND = new Position(2464, 9677, 0);
 export const pullsPortcullisLever = ({ player, object }: ObjectInteractionAction): Promise<void> =>
-    onObstacle(player, async () => {
+    comesTo(player, BEYOND, async () => {
         player.sendMessage('You pull the lever...');
         player.playSound('rs:sound/lever');
         void showStage(player.instance, object, LEVER_DOWN, standsFor(15));

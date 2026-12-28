@@ -16,12 +16,12 @@ import { weaponStyleOf } from '@plugins/combat/core/attack-styles';
 import { flightCycles, showProjectile } from '@plugins/combat/core/projectiles';
 import { takeOne } from '@plugins/items/take-one';
 import { showStage } from '@plugins/objects/staged-object';
-import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { isDone as hasDoneBiohazard } from '@plugins/quests/biohazard/stages';
 import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { Glide, directionOf, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from '@plugins/skills/agility/obstacles';
 import { squeezePipe, walkUpTo } from '@plugins/skills/agility/shortcut-moves';
+import { comesTo, isWithUs } from './held';
 import { KOFTIK_OUTSIDE, meetsKoftik } from './koftik';
 import { Item, Stage, animatesObject, carries, gives, goesFrom, mapObject, shareOf, stageOf } from './stages';
 
@@ -65,27 +65,29 @@ export const leavesPass: objectInteractionActionHandler = async ({ player }) => 
 /** human_drowning, for standing and for every step alike. */
 const DROWNING = scriptedStance(765, 765);
 /** Every swamp of the pass comes out in the first pit, those of the second cave too (Lost City). */
-export const crossesSwamp = ({ player }: ObjectInteractionAction): Promise<void> =>
-    onObstacle(player, async () => {
-        const lands = evenIfTheyLeave(player, () => {
-            player.overrideStance(null);
-            player.teleport(IN_THE_PIT.copy());
-        });
-        player.sendMessage('You try to cross the swamp...');
-        await pDelay(0);
-        player.sendMessage('The swamp seems to cling to your legs.');
-        await pDelay(0);
-        player.sendMessage('You feel yourself being slowly dragged below...');
-        player.overhead('Gulp!');
-        player.overrideStance(DROWNING);
-        await pDelay(2);
-        player.sendMessage('You tumble deep into the crevasse.');
-        player.sendMessage('You land battered and bruised at the base.');
-        lands();
+export const crossesSwamp = async ({ player }: ObjectInteractionAction): Promise<void> => {
+    await comesTo(
+        player,
+        IN_THE_PIT,
+        async () => {
+            player.sendMessage('You try to cross the swamp...');
+            await pDelay(0);
+            player.sendMessage('The swamp seems to cling to your legs.');
+            await pDelay(0);
+            player.sendMessage('You feel yourself being slowly dragged below...');
+            player.overhead('Gulp!');
+            player.overrideStance(DROWNING);
+            await pDelay(2);
+            player.sendMessage('You tumble deep into the crevasse.');
+            player.sendMessage('You land battered and bruised at the base.');
+        },
+        () => player.overrideStance(null),
+    );
+    if (isWithUs(player)) {
         player.overhead('Aargh!');
         hurt(player, shareOf(player, 15));
-        await pDelay(0);
-    });
+    }
+};
 
 const BY_THE_SWAMP = new Position(2482, 9715, 0);
 export const climbsOutOfPit: objectInteractionActionHandler = async ({ player }) => {
@@ -192,6 +194,7 @@ export const firesAtRope: objectInteractionActionHandler = async ({ player, obje
         player.sendMessage('You need something to fire that will make the bridge drop.');
         return;
     }
+    let isBurnt = false;
     await onObstacle(player, async () => {
         spendAmmunition(player, findItem(arrow.itemId)!);
         player.sendMessage('You fire your arrow at the rope supporting the bridge...');
@@ -206,27 +209,35 @@ export const firesAtRope: objectInteractionActionHandler = async ({ player, obje
             player.sendMessage('The arrow just misses the rope.');
             return;
         }
-        const crosses = evenIfTheyLeave(player, () => {
-            player.teleport(WEST_BANK.copy());
-            goesFrom(player, Stage.metKoftik, Stage.overBridge);
-        });
         player.sendMessage('The arrow impales the rope support.');
-        for (const [x, y] of RUSH) {
-            await walkOverTo(player, new Position(x, y, 0));
-        }
-        await pDelay(0);
-        player.sendMessage('The bridge falls.');
-        player.sendMessage('You rush across the bridge.');
-        dropsBridge(player, 8);
-        await pDelay(3);
-        crosses();
+        isBurnt = true;
     });
+    if (isBurnt && isWithUs(player)) {
+        await comesTo(
+            player,
+            WEST_BANK,
+            () => rushesOver(player),
+            () => goesFrom(player, Stage.metKoftik, Stage.overBridge),
+        );
+    }
+};
+const rushesOver = async (player: Player): Promise<void> => {
+    for (const [x, y] of RUSH) {
+        await walkOverTo(player, new Position(x, y, 0));
+        if (!isWithUs(player)) {
+            return;
+        }
+    }
+    await pDelay(0);
+    player.sendMessage('The bridge falls.');
+    player.sendMessage('You rush across the bridge.');
+    dropsBridge(player, 8);
+    await pDelay(3);
 };
 
 const PULLS_BIG_LEVER = 798;
 export const pullsBridgeLever = ({ player, object }: ObjectInteractionAction): Promise<void> =>
-    onObstacle(player, async () => {
-        const crosses = evenIfTheyLeave(player, () => player.teleport(EAST_BANK.copy()));
+    comesTo(player, EAST_BANK, async () => {
         player.sendMessage('You pull the old lever...');
         player.playAnimation(PULLS_BIG_LEVER);
         player.playSound('rs:sound/lever');
@@ -239,7 +250,6 @@ export const pullsBridgeLever = ({ player, object }: ObjectInteractionAction): P
         await walkOverTo(player, WEST_BANK);
         await pDelay(1);
         player.sendMessage('You cross the lowered bridge.');
-        crosses();
     });
 
 // --- The swing ---
@@ -329,8 +339,9 @@ export const swingsBack: objectInteractionActionHandler = async ({ player, objec
 // --- The pipe round the grid, one way only ---
 
 const PIPE = { grating: 3235, open: 3236, xp: 3 };
+const OUT_OF_PIPE = new Position(2451, 9694, 0);
 export const squeezesOut = ({ player, object }: ObjectInteractionAction): Promise<void> =>
-    onObstacle(player, async () => {
+    comesTo(player, OUT_OF_PIPE, async () => {
         player.sendMessage('You open the grating.');
         void showStage(player.instance, object, PIPE.open, standsFor(10));
         await squeezePipe(player, 0, 1, [3]);

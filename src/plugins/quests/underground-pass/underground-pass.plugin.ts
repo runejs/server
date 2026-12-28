@@ -2,6 +2,7 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
+import { areaContains } from '@engine/world/map/area';
 import { IBANS_STAFF, fillsStaff } from '@plugins/combat/ibans-staff.plugin';
 import { setPickupRule } from '@plugins/items/item-rules';
 import { tells } from '@plugins/npcs/before-their-quests/tells';
@@ -124,6 +125,14 @@ const holdsStaffOverWell = async ({ player }: { player: Player }): Promise<void>
     }
 };
 
+/** A login is no step into anywhere, so whoever logged out on the grid or a trap is asked where they stand. */
+const wakesOnBadGround = ({ player }: { player: Player }): void => {
+    if (areaContains(GRID, player.position)) {
+        void crossesGrid({ player });
+    }
+    TRAPS.filter(area => areaContains(area, player.position)).forEach(area => void standsOnTrap({ player, area }));
+};
+
 export default {
     pluginId: 'rs:underground_pass_quest',
     quests: [
@@ -161,6 +170,7 @@ export default {
         ...classicTalkHooks(KOFTIK_HIMSELF, QUEST_ID, isLedOut),
         ...classicTalkHooks('rs:dark_mage', QUEST_ID, talkToDarkMage),
         { type: 'area_enter', areas: WHISPERING, handler: hearsWhisper },
+        { type: 'player_init', handler: wakesOnBadGround },
         { ...clicked, objectIds: objects(TABLET_IDS), options: 'read', handler: readsTablet },
 
         // The first cave

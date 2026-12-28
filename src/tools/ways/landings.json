@@ -1,6 +1,6 @@
 {
     "The Underground Pass, patch by patch: over its slides, bridge, swing, grid, bridges and pipes, down its well and into its pits": {
-        "in": "src/plugins/quests/underground-pass/first-cave.ts",
+        "in": "src/tools/ways/underground-pass.json",
         "quest": "rs:underground_pass",
         "from": [[2434, 3315, 0]],
         "at": [
@@ -50,7 +50,7 @@
         ]
     },
     "The great cavern of the Underground Pass, over its gaps, up and down its stairs, into the witch's house and Iban's temple": {
-        "in": "src/plugins/quests/underground-pass/cavern.ts",
+        "in": "src/tools/ways/underground-pass.json",
         "quest": "rs:underground_pass",
         "from": [[2370, 9719, 0]],
         "at": [

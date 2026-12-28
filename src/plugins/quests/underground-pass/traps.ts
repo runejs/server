@@ -1,4 +1,3 @@
-import type { AreaEnterAction } from '@engine/action/pipe/area-enter.action';
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { activeWorld } from '@engine/world';
@@ -73,7 +72,7 @@ const springs = async (player: Player, trap: Area): Promise<void> => {
 };
 
 /** Every tick one stands there when it is over, so whoever runs across one may not be caught. Old School's guide says it was so "once". */
-export const standsOnTrap = async ({ player, area }: AreaEnterAction): Promise<void> => {
+export const standsOnTrap = async ({ player, area }: { player: Player; area: Area }): Promise<void> => {
     while (player.inWorld && !isDying(player) && areaContains(area, player.position)) {
         if (!player.lock.has('cutscene') && !planked.has(tileKey(player, area))) {
             void springs(player, area);

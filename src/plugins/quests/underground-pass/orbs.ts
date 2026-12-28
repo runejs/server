@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
+import { isDying } from '@plugins/combat/core/combat-state';
 import { takeOne } from '@plugins/items/take-one';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { waitsThere } from '@plugins/quests/waits-there';
@@ -105,6 +106,9 @@ export const climbsIntoWell = ({ player }: ObjectInteractionAction): Promise<voi
             return;
         }
         const arrives = evenIfTheyLeave(player, () => {
+            if (isDying(player)) {
+                return;
+            }
             player.teleport(BELOW.copy());
             goesFrom(player, Stage.overBridge, Stage.downWell);
         });

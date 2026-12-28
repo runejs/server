@@ -312,10 +312,10 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:tribal_totem',
         // UNVERIFIED (CB-107): nobody has heard it
         'rs:troll_stronghold',
-        // UNVERIFIED (CQ-114): nobody has heard it
-        'rs:witchs_house',
         // UNVERIFIED (CB-127): nobody has heard it
         'rs:underground_pass',
+        // UNVERIFIED (CQ-114): nobody has heard it
+        'rs:witchs_house',
     ],
     'rs:quest_complete_2': [
         'rs:goblin_diplomacy',

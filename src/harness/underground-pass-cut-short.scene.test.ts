@@ -213,6 +213,43 @@ describe('Underground Pass, cut short', () => {
     );
 
     it(
+        'is asked by the grid again who logs out on it, and stands on this side or that of whatever they were in the middle of',
+        async () => {
+            questAt(hero.player, QUEST_ID, Stage.overBridge, { grid: [5, 5, 5] });
+            hero.player.skills.setLevel('hitpoints', 2000);
+            // On the one way that bears for them, and that way is another when they come back
+            hero.player.teleport(new Position(2475, 9681, 0));
+            await time.advance(3);
+            expect(hero.player.position.y).toBe(9681);
+            questAt(hero.player, QUEST_ID, Stage.overBridge, { grid: [1, 1, 1] });
+            await hero.isTakenOut();
+            await hero.comesBack();
+            await time.advance(6);
+            expect(hero.player.position.y).toBeLessThan(9570);
+
+            const isObject =
+                (wanted: number) =>
+                ({ type, id }: EntityView): boolean =>
+                    type === 'object' && id === wanted;
+            for (const [id, option, from, ticks, comesTo] of [
+                [3235, 'Squeeze-through', [2451, 9688], 5, [2451, 9694]],
+                [3337, 'Pull', [2466, 9673], 4, [2464, 9677]],
+                [3241, 'Pull', [2437, 9716], 5, [2447, 9716]],
+            ] as const) {
+                hero.player.teleport(new Position(from[0], from[1], 0));
+                await time.advance(3);
+                await hero.clicks(option, isObject(id));
+                await time.advance(ticks);
+                expect(hero.stands().held).toBe(true);
+                await hero.isTakenOut();
+                await hero.comesBack();
+                expect([hero.player.position.x, hero.player.position.y, hero.stands().held]).toEqual([...comesTo, false]);
+            }
+        },
+        PLAY,
+    );
+
+    it(
         'has slain Iban who leaves the world with the doll in the air, with his staff and thrown clear of the temple',
         async () => {
             const { player } = hero;

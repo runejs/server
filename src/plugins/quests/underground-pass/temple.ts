@@ -16,6 +16,7 @@ import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { npcNear } from '@plugins/quests/fight-arena/stages';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { hurt, onObstacle, pDelay, walkOverTo } from '@plugins/skills/agility/obstacles';
+import { comesTo } from './held';
 import { Item, Stage, carries, dollIsWhole, gives, goesFrom, isDone, stageOf } from './stages';
 
 /**
@@ -216,7 +217,7 @@ export const throwsDollIn = async ({ player }: ItemOnObjectAction): Promise<void
     falling.add(iban);
     goesFrom(player, Stage.hasDoll, Stage.facedIban);
     goesFrom(player, Stage.facedIban, Stage.ibanIsDead);
-    await onObstacle(player, () => endsIban(player, iban));
+    await comesTo(player, THROWN_TO, () => endsIban(player, iban));
 };
 
 const endsIban = async (player: Player, iban: Npc): Promise<void> => {
@@ -225,7 +226,6 @@ const endsIban = async (player: Player, iban: Npc): Promise<void> => {
         iban.say(line);
     };
     const findsLoot = evenIfTheyLeave(player, () => LOOT.forEach(([item, amount]) => gives(player, item, amount)));
-    const isThrown = evenIfTheyLeave(player, () => player.teleport(THROWN_TO.copy()));
     player.sendMessage('You throw the doll of Iban into the pit...');
     await pDelay(1);
     says("What's happening? It's dark here...so dark!");
@@ -255,5 +255,4 @@ const endsIban = async (player: Player, iban: Npc): Promise<void> => {
     }
     player.sendMessage("...And you're thrown from the temple platform.");
     player.camera.reset();
-    isThrown();
 };

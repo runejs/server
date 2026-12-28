@@ -25,7 +25,8 @@ const DOOR_LEAF = 1532;
 const hasHerCat = (player: Player): boolean => notesOf(player).catIsHome === true;
 
 export const opensWitchsDoor = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
-    if (hasHerCat(player)) {
+    const isInside = player.position.x < object.x;
+    if (isInside || hasHerCat(player)) {
         player.sendMessage('You open the door...');
         await walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
         player.sendMessage('The Witch is busy talking to the cat.');
