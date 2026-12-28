@@ -19,7 +19,7 @@ const quartermaster = (shop: DialogueTree, player: Player): DialogueTree => [
     keeper => [Mood.quiz, `We should be getting a new stock soon. Would you like a look at what we do have?`],
     options => [
         `Yes please. What are you selling?`,
-        [player => [Mood.quiz, `Yes please. What are you selling?`], ...shop],
+        [player => [Mood.happy, `Yes please. What are you selling?`], ...shop],
         `No thanks.`,
         [player => [Mood.neutral, `No thanks.`]],
     ],

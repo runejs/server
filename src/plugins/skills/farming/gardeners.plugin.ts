@@ -181,7 +181,7 @@ const talkOf = (player: Player, npc: Npc): Page => {
                 return [gardener => [Mood.sad, `That patch is diseased - you should cure it before asking me to be responsible for it!`]];
             }
             if (isGrown(patch)) {
-                return [gardener => [Mood.neutral, `That patch is already fully grown! I don't know what you want me to do with it!`]];
+                return [gardener => [Mood.confused, `That patch is already fully grown! I don't know what you want me to do with it!`]];
             }
             if (patch.paid) {
                 return [
@@ -308,7 +308,7 @@ const talkOf = (player: Player, npc: Npc): Page => {
                 `Can you sell me something?`,
                 [
                     player => [Mood.quiz, `Can you sell me something?`],
-                    gardener => [Mood.happy, `That depends on whether I have it to sell. What is it that you're looking for?`],
+                    gardener => [Mood.neutral, `That depends on whether I have it to sell. What is it that you're looking for?`],
                     goTo(wares),
                 ],
                 `I'll come back another time.`,

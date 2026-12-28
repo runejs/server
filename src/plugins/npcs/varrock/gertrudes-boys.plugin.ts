@@ -9,7 +9,7 @@ import { Mood } from '@plugins/quests/mesanim';
  * UNVERIFIED (MT-20): no source gives the player's face, so it is neutral. A recording would settle it.
  */
 const talk: npcInteractionActionHandler = async ({ player }) => {
-    await dialogue([player], [player => [Mood.neutral, `Hello youngster!`], text => `The child is too busy playing to take any notice.`]);
+    await dialogue([player], [player => [Mood.happy, `Hello youngster!`], text => `The child is too busy playing to take any notice.`]);
 };
 
 export default {

@@ -245,9 +245,9 @@ const toWarriorOfHis = (player: Player): DialogueTree => [
         Mood.neutral,
         `Aye, that I can ${fremennikName(player)}! Yonder lies the lair of the daggermouth kings, the three beasts of legend!`,
     ],
-    bardur => [Mood.neutral, `I train my skills upon its foul brood, to prepare myself for the fight ahead!`],
+    bardur => [Mood.happy, `I train my skills upon its foul brood, to prepare myself for the fight ahead!`],
     player => [Mood.quiz, `Okay, thanks Bardur. Do you have any food with you?`],
-    bardur => [Mood.quiz, `Ah, you did not come prepared ${fremennikName(player)}?`],
+    bardur => [Mood.neutral, `Ah, you did not come prepared ${fremennikName(player)}?`],
     bardur => [Mood.neutral, `I have nothing to spare, but my equipment grows weaker under the onslaught of the dagger-mouth spawns!`],
     bardur => [Mood.neutral, `I will trade you a finely cooked shark if you have a replacement for my helm, my shield or my blade...`],
     bardur => [Mood.neutral, `Give me any equipment you wish to trade, and I will pay you a shark for it.`],
@@ -268,14 +268,14 @@ export const talkToBardur: npcInteractionActionHandler = async ({ player, npc })
 
 const HIS_KIT = ['rs:fremennik_blade', 'rs:fremennik_helm', 'rs:fremennik_shield'];
 const offersShark = (player: Player, itemId: number): DialogueTree => [
-    bardur => [Mood.quiz, `Ah, just what I was looking for! You wish to trade me that for a cooked shark?`],
+    bardur => [Mood.neutral, `Ah, just what I was looking for! You wish to trade me that for a cooked shark?`],
     options =>
         titled('Trade with Bardur?', [
             `YES`,
             [
                 execute(() => takesOne(player, itemId, 'rs:shark')),
                 bardur => [
-                    Mood.happy,
+                    Mood.neutral,
                     `Ah, this will serve me well as a backup! My thanks to you ${fremennikName(player)}, I trust we will one day sing songs together of glorious battles in the Rellekka longhall!`,
                 ],
             ],
