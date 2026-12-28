@@ -42,6 +42,13 @@ describe("the thing under the Wise Old Man's bed, for two", () => {
     };
     const favours = (): unknown[] => [favourOf(first.self()), favourOf(second.self())];
 
+    /** Well before its two minutes are over; the bed is there again in the tick in which it has gone. */
+    const isBeatenBy = async (whose: Hands): Promise<void> => {
+        const fought = underTheBed()!;
+        await until(() => !fought.exists, 150);
+        expect(favourOf(whose.self())).toEqual(DONE);
+    };
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 608 });
         scene.placePlayer({ at: { x: FIRST_STANDS.x, y: FIRST_STANDS.y, level: 1 }, skills: FIGHTER });
@@ -67,13 +74,13 @@ describe("the thing under the Wise Old Man's bed, for two", () => {
         await first.starts('Bed', 'Kick');
         await until(() => underTheBed()?.key === THING, 6);
         await first.starts('Thing under the bed', 'Attack');
-        await until(() => underTheBed() === undefined, 150);
+        await isBeatenBy(first);
         expect(favours()).toEqual([DONE, ASKED]);
         await until(() => underTheBed()?.key === BED, 10);
         await second.starts('Bed', 'Kick');
         await until(() => underTheBed()?.key === THING, 6);
         await second.starts('Thing under the bed', 'Attack');
-        await until(() => underTheBed() === undefined, 150);
+        await isBeatenBy(second);
         expect(favours()).toEqual([DONE, DONE]);
     }, 300_000);
 
@@ -88,7 +95,7 @@ describe("the thing under the Wise Old Man's bed, for two", () => {
         await second.starts('Bed', 'Kick');
         await until(() => underTheBed()?.key === THING, 6);
         await second.starts('Thing under the bed', 'Attack');
-        await until(() => underTheBed() === undefined, 150);
+        await isBeatenBy(second);
         expect(favours()).toEqual([ASKED, DONE]);
     }, 400_000);
 });
