@@ -7,6 +7,8 @@ import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 /**
  * The Mage Arena cave's banker and rune seller, with 2004scape's lines (`gundai.rs2`, `lundail.rs2`) and Lundail's
  * stock from its `mage_arena.inv`.
+ *
+ * UNVERIFIED (RT-1): "rune stones", where the script has "runes": both games' transcripts, so of August 2007 or before.
  */
 const SHOP = 'rs:lundails_arena_side_rune_shop';
 
@@ -45,7 +47,10 @@ const talkToLundail: npcInteractionActionHandler = ({ player, npc }) => {
                 'What are you selling?',
                 [
                     player => [Emote.WONDERING, 'What are you selling?'],
-                    lundail => [Emote.GENERIC, "I sell runes. I've got some good stuff, some really powerful little rocks. Take a look."],
+                    lundail => [
+                        Emote.GENERIC,
+                        "I sell rune stones. I've got some good stuff, some really powerful little rocks. Take a look.",
+                    ],
                     execute(() => openShop(player)),
                 ],
                 "What's that big old building above us?",

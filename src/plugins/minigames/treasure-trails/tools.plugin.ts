@@ -12,6 +12,9 @@ import { scrollOf } from './scrolls';
  * Where the three things come from that coordinates are read with: the professor of the Observatory sends to Murphy for a sextant
  * and to Brother Kojo for a watch, and then has a chart, to whoever carries a scroll with coordinates (Lost City 377's
  * observatory_professor.rs2, murphy.rs2 and brother_kojo.rs2, and Jagex's manual, article 1989, 5 November 2006).
+ *
+ * UNVERIFIED (RT-1): "learn how to be a navigator" to Brother Kojo, where the script has "learn to be": both games' transcripts, so of
+ * August 2007 or before.
  */
 export const SEXTANT = 'rs:sextant';
 export const WATCH = 'rs:watch';
@@ -204,7 +207,7 @@ const kojo: npcInteractionActionHandler = ({ player, npc }) => {
             [
                 player => [Mood.happy, `Hello.`],
                 kojo => [Mood.happy, `Hello, traveller, how can I help?`],
-                player => [Mood.neutral, `I'm trying to learn to be a navigator.`],
+                player => [Mood.neutral, `I'm trying to learn how to be a navigator.`],
                 kojo => [Mood.sad, `I don't know if I can help you there.`],
                 player => [Mood.neutral, `The professor from the Observatory says that I need a watch.`],
                 kojo => [

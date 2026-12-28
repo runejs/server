@@ -17,6 +17,8 @@ import { plainTalk } from './plain-talk';
  * (rev 15095302, and recorded where one asks for his anvil, OSRS 321 t3826 to t3832; the server of 2009 has all of it); the fighters of the
  * Bedabin camp (rev 14289177).
  *
+ * UNVERIFIED (RT-1): "Cannons? Those sound expensive." and "Alright, I'll leave you alone now.", which are in both games' transcripts, so of
+ * August 2007 or before, and not in the script; and their faces, which are ours.
  * UNVERIFIED (CW-122): that the lookout, the captain and the fighters said this in 2006, and their faces. A film of 2005
  * to 2007 would settle it.
  */
@@ -25,6 +27,7 @@ const HEARD_OF_YOU: DialogueTree = [
     npc => [Mood.neutral, `Yes, I heard. Now please let me get on with my guard duties.`],
 ];
 const PRICE_OF_CANNONS: DialogueTree = [
+    player => [Mood.quiz, `Cannons? Those sound expensive.`],
     npc => [
         Mood.neutral,
         `A new cannon can cost 750,000 coins, and the ammo isn't easy to get, but they do up to 30 hitpoints of damage with each shot. When you've got an important mine like this one to protect, it's worth the expense.`,
@@ -42,6 +45,7 @@ const mineGuard = (player: Player): DialogueTree => [
         `Goblins! They wander everywhere, attacking anyone they think is small enough to be an easy victim. We need more cannons to fight them off properly.`,
     ],
     ...(questProgressOf(player, 'rs:dwarf_cannon') === 'complete' ? HEARD_OF_YOU : PRICE_OF_CANNONS),
+    player => [Mood.neutral, `Alright, I'll leave you alone now.`],
 ];
 
 const lookout = ({ displayName }: Player): DialogueTree => [

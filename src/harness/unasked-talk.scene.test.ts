@@ -98,7 +98,9 @@ describe('those nobody had asked', () => {
     }, 300_000);
 
     it('people at their posts', async () => {
-        expect(await talk('rs:guard:3')).toContain('Goblins! They wander everywhere');
+        const mineGuard = await talk('rs:guard:3');
+        expect(mineGuard).toContain('Goblins! They wander everywhere');
+        expect(mineGuard).toContain("Alright, I'll leave you alone now.");
         expect(await talk('rs:guard:2705', "No-one, there's no-one here.")).toContain('Maybe you should leave him alone now.');
         expect(await talk('rs:black_knight_captain')).toContain('what are you doing out of uniform?');
         expect(await talk('rs:ruantun', 'Can I use your anvil?')).toContain('Of courssse you may...');
