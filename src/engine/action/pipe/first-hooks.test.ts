@@ -2,12 +2,13 @@ import { PASS } from '@engine/action/hook/action-hook';
 import { actionHookMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import itemPipe from './item-on-object.action';
 import npcPipe from './npc-interaction.action';
 import objectPipe from './object-interaction.action';
 
 jest.mock('@engine/config/config-handler', () => ({ findNpc: () => null, findObject: () => null }));
 jest.mock('@engine/plugins/loader', () => ({ actionHookMap: {}, questMap: {} }));
-jest.mock('@engine/action/unhandled', () => ({ reportUnhandled: jest.fn() }));
+jest.mock('@engine/action/unhandled', () => ({ reportUnhandled: jest.fn(), itemKey: () => 'rs:something' }));
 jest.mock('@engine/world', () => ({ activeWorld: {} }));
 
 /** A hook marked `first` is asked before a quest's and a pinned one, and leaves them the click by passing. */
@@ -47,6 +48,10 @@ describe('hooks asked first', () => {
         object: hooks => {
             actionHookMap.object_interaction = hooks as never;
             objectPipe[1](player, { objectId: 1 }, { name: 'Crate' }, at, 'use', true);
+        },
+        item: hooks => {
+            actionHookMap.item_on_object = hooks as never;
+            itemPipe[1](player, { objectId: 1 }, { name: 'Crate' }, at, { itemId: 1, amount: 1 }, 1, 1, true);
         },
     };
 

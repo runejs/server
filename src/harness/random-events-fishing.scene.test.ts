@@ -74,8 +74,12 @@ describe('a random event by the water and the grave', () => {
         expect(held(NET)).toBe(0);
         const net = (await player.look(10)).groundItems.find(item => item.id === gameId(NET))!;
         expect(net).toBeDefined();
+        // It may lie close under the castle's wall, out of the camera's sight: up to it on foot, as whoever fetches it does
+        const short = (from: number, to: number): number => to - Math.sign(to - from);
+        await player.walkTo(short(FIELD.x, net.at.x), short(FIELD.y, net.at.y));
+        await time.advance(6);
         await player.click(net.ref, 'Take');
-        await time.advance(12);
+        await time.advance(4);
         expect(held(NET)).toBe(1);
     }, 120_000);
 

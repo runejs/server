@@ -131,6 +131,12 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Miscellania's houses and castle; swing and sound as above (CW-35)
+        closed: 4696,
+        open: 4697,
+        hinge: 'RIGHT',
+    },
+    {
         // The barred double doors by the Barbarian Outpost and under the Heroes' Guild, and West Ardougne's double doors (prisondoor):
         // iron_door_open, as OSRS records them under Taverley (3250 t1866). Lost City has them grate
         // UNVERIFIED (MT-72): shutting them is not recorded; iron_door_close is the pair, as at the trolls' cells. A recording of one
@@ -662,6 +668,8 @@ export default {
                 'rs:object/2998',
                 'rs:object/4247',
                 'rs:object/4248',
+                'rs:object/4696',
+                'rs:object/4697',
                 'rs:object/17089',
                 'rs:object/17090',
                 'rs:object/12348',

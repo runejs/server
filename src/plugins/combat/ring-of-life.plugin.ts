@@ -1,4 +1,5 @@
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
+import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
@@ -89,8 +90,13 @@ const save = async (wearer: Player): Promise<void> => {
     if (!landed) {
         return;
     }
-    wearer.equipment.remove(wearer.equipment.items.findIndex(item => item?.itemId === gameId(RING_OF_LIFE)));
-    wearer.equipmentChanged();
+    if (wearsRing(wearer)) {
+        wearer.equipment.remove(equipmentIndex('ring'));
+        wearer.equipmentChanged();
+    } else {
+        // Taken off on the way
+        wearer.removeFirstItem(RING_OF_LIFE);
+    }
     wearer.sendMessage('Your Ring of Life saves you and is destroyed in the process.');
 };
 

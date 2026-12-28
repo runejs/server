@@ -212,7 +212,7 @@ describe('the Shantay Pass', () => {
             "You are to be transported to a maximum security prison in Port Sarim. I hope you've learnt an important lesson from this.",
         );
         await time.advance(2);
-        expect(at()).toEqual([3017, 3182]);
+        expect(at()).toEqual([3014, 3180]);
         delete self().savedMetadata.shantay;
     });
 

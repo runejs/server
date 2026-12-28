@@ -255,6 +255,12 @@ export const MOVED_BY_2006: readonly {
         source: "Gu'Tanoth's food counter stands at 2506,3023 in the 377's map and at 2513,3036 in the 435's, and its trader behind it (the OSRS wiki's Ogre trader has him at 2513,3034)",
     },
     {
+        id: 1399,
+        from: { x: 2576, y: 3850, level: 0 },
+        to: { x: 2580, y: 3851, level: 0 },
+        source: 'There is water on every side of it, in the 377 and in the 435, and nobody could fish it. The four spots by Fisherman Frodi move among sixteen tiles along the pier (OSRS recordings 91, 312, 361 and 1437), of which this is one of the nearest',
+    },
+    {
         id: 171,
         from: { x: 2390, y: 9810, level: 0 },
         to: { x: 2409, y: 9817, level: 0 },

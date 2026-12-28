@@ -1,3 +1,4 @@
+import { widgets } from '@engine/config/config-handler';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
 
@@ -10,6 +11,16 @@ const itemSwapPacket = (player: Player, packet: PacketData) => {
     const widgetId = buffer.get('short');
 
     if (toSlot < 0 || fromSlot < 0) {
+        return;
+    }
+
+    // While a script holds the player nothing in the pack changes place, and the client, which has moved it already, is told so (Lost City
+    // 377, InvButtonDHandler.ts)
+    const { inventory } = widgets;
+    if (player.delayManager.holdsHands() && widgetId === inventory.widgetId && containerId === inventory.containerId) {
+        for (const slot of [fromSlot, toSlot].filter(each => each < player.inventory.size)) {
+            player.outgoingPackets.sendUpdateSingleWidgetItem(inventory, slot, player.inventory.items[slot]);
+        }
         return;
     }
 

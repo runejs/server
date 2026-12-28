@@ -5,6 +5,7 @@ import { questHookFilter } from '@engine/action/hook/hook-filters';
 import { type ItemRef, itemNumber } from '@engine/action/hook/hook-refs';
 import { nothingInteresting } from '@engine/action/nothing-interesting';
 import { itemKey, itemName } from '@engine/action/unhandled';
+import { settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import type { WorldItem } from '@engine/world/items/world-item';
@@ -19,12 +20,14 @@ export interface ItemOnWorldItemActionHook extends ActionHook<ItemOnWorldItemAct
      * The item pairs being used. Both items are optional so that you can specify a single item, a pair of items, or neither.
      */
     items: { item?: ItemRef; worldItem?: ItemRef }[];
+    /** Whether the player walks up to what lies there first. */
+    walkTo?: boolean;
 }
 
 /**
  * The item-on-world-item action hook handler function to be called when the hook's conditions are met.
  */
-export type itemOnWorldItemActionHandler = (itemOnWorldItemAction: ItemOnWorldItemAction) => void;
+export type itemOnWorldItemActionHandler = (itemOnWorldItemAction: ItemOnWorldItemAction) => void | Promise<void>;
 
 /**
  * Details about an item-on-world-item action being performed.
@@ -124,17 +127,22 @@ const itemOnWorldItemActionPipe = (
         return null;
     }
 
-    return {
-        hooks: matchingHooks,
-        action: {
-            player,
-            usedItem,
-            usedWithItem,
-            usedWidgetId,
-            usedContainerId,
-            usedSlot,
-        },
-    };
+    const action: ItemOnWorldItemAction = { player, usedItem, usedWithItem, usedWidgetId, usedContainerId, usedSlot };
+
+    const walkToHooks = matchingHooks.filter(plugin => plugin.walkTo);
+    if (walkToHooks.length > 0) {
+        player.interact({
+            target: { kind: 'item', item: usedWithItem },
+            // What was in the slot may be gone by the time they are there
+            run: () =>
+                player.inventory.items[usedSlot]?.itemId === usedItem.itemId
+                    ? settled(walkToHooks.map(plugin => plugin.handler?.(action)))
+                    : undefined,
+        });
+        return null;
+    }
+
+    return { hooks: matchingHooks, action };
 };
 
 /**

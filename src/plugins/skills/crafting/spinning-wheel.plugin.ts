@@ -14,7 +14,7 @@ import { take } from 'rxjs/operators';
 import { makeInBatches } from './batch';
 
 /** Every spinning wheel in the 435 cache: the common one, Rellekka's and the elves'. */
-const WHEELS = ['rs:object/2644', 'rs:object/4309', 'rs:object/8748'];
+export const WHEELS = ['rs:object/2644', 'rs:object/4309', 'rs:object/8748'];
 
 interface Spinnable {
     input: number | number[];
@@ -110,9 +110,8 @@ const canSpin = (player: Player, spinnable: Spinnable): boolean => {
 };
 
 /** The player's animation, the wheel's own turning and the sound, for every piece. */
-const turnWheel = (player: Player): void => {
+export const turnWheel = (player: Player, wheel = wheelOf.get(player)): void => {
     player.playAnimation(animationIds.spinSpinningWheel);
-    const wheel = wheelOf.get(player);
     if (wheel) {
         player.instance.animateGameObject(wheel, WHEEL_TURNS);
     }

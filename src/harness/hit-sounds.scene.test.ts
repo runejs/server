@@ -29,7 +29,12 @@ describe.each([
         me.appearance.gender = gender;
         me.skills.setLevel('hitpoints', 2000);
         turnOn(goblin as Npc, me);
-        seen = (await time.advance(40)).observations;
+        seen = [];
+        // Till it has hurt them and has not, for ten blows at least: it may take nothing ten times running
+        const blows = (hurts: boolean) => seen.some(o => o.type === 'self.hit' && Number(o.damage) > 0 === hurts);
+        for (let tick = 0; tick < 40 || (tick < 400 && !(blows(true) && blows(false))); tick += 4) {
+            seen.push(...(await time.advance(4)).observations);
+        }
     }, 180_000);
 
     afterAll(async () => {

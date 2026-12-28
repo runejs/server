@@ -64,16 +64,19 @@ describe('Imp Catcher, as it was', () => {
         walker.me.teleport(VOLCANO);
         await walker.step(3);
         let killed = 0;
-        for (; killed < MOST_IMPS && beads() === 0; killed++) {
+        let without = 0;
+        for (; killed < MOST_IMPS && (beads() === 0 || without === 0); killed++) {
+            const before = beads();
             // One in retreat is gone from sight
             await walker.fight('Imp').catch(() => walker.go(VOLCANO.x, VOLCANO.y, 3));
             await walker.step(2);
             for (const bead of BEADS) {
                 await walker.take(bead, 0).catch(() => undefined);
             }
+            without += beads() === before ? 1 : 0;
         }
-        expect(beads()).toBe(1);
-        expect(killed).toBeGreaterThan(1);
+        // The very first may have one, and the next another
+        expect([beads() > 0, without > 0]).toEqual([true, true]);
     }, 600_000);
 
     it('may have the rest from others, and is paid for all four', async () => {

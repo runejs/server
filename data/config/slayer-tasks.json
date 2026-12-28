@@ -1652,6 +1652,7 @@
         },
         "cave_horrors": {
             "name": "cave horrors",
+            "nowhere": true,
             "npcs": [
                 "rs:cave_horror",
                 "rs:cave_horror:4354",
@@ -1751,6 +1752,7 @@
         },
         "dark_beasts": {
             "name": "dark beasts",
+            "nowhere": true,
             "npcs": [
                 "rs:dark_beast"
             ],
@@ -1772,6 +1774,7 @@
         },
         "dust_devils": {
             "name": "dust devils",
+            "nowhere": true,
             "npcs": [
                 "rs:dust_devil"
             ],
@@ -1824,6 +1827,7 @@
         },
         "elves": {
             "name": "elves",
+            "nowhere": true,
             "npcs": [
                 "rs:arvel",
                 "rs:elf_warrior",
@@ -1844,6 +1848,7 @@
         },
         "fever_spiders": {
             "name": "fever spiders",
+            "nowhere": true,
             "npcs": [
                 "rs:fever_spider"
             ],
@@ -2388,6 +2393,7 @@
         },
         "shadow_warriors": {
             "name": "shadow warriors",
+            "nowhere": true,
             "npcs": [
                 "rs:shadow_warrior"
             ],

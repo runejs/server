@@ -11,11 +11,17 @@
         "Draynor Manor's cellar: its levers open them (Ernest the Chicken)": [141, 144, 145],
         "Varrock's two gangs: who has joined, or done a job for the other, comes in (Shield of Arrav)": [2398, 2399],
         "The H.A.M. hideout: the lock of the jail is picked": [5501],
+        "The stage door of Rellekka's longhall: whoever is to sing there, with a lyre (The Fremennik Trials)": [4148],
+        "Peer the Seer's house: his riddle, and the key frozen in his vase (The Fremennik Trials)": [4165, 4166],
+        "The strange wall under the lighthouse: four runes, a blade and an arrow in it (Horror from the Deep)": [4545, 4546],
         "Waterbirth's dungeon: somebody stands on a pad before the door": [8958, 8959, 8960],
         "Prince Ali's cell in Draynor Village: Lady Keli's key, copied (Prince Ali Rescue)": [2881],
         "The Black Knights' Fortress: whoever is dressed as one of its guards": [2337],
         "The hut in Edgeville with the dungeon under it: the brass key": [1804],
         "Draynor Manor's closet: its key (Ernest the Chicken)": [131],
+        "Hemenster's fishing ground: whoever has the pass from the dwarves of White Wolf Mountain, and from within for anybody (Fishing Contest)": [
+            47, 48
+        ],
         "Wydin's back room in Port Sarim: whoever works for him, in a white apron (Pirate's Treasure)": [2069],
         "The shipyard on Karamja: the password that Charlie tells, and from within for anybody (The Grand Tree)": [2438, 2439],
         "Melzar's Maze: Oziach's key, and in it the key each of its creatures drops (Dragon Slayer)": [
@@ -47,7 +53,12 @@
             89, 90, 94, 95, 99
         ],
         "The combination lock in Lord Handelmort's mansion (Tribal Totem)": [2705],
-        "The Warriors' Guild's top floor: whoever brings Kamfreena a hundred tokens, at the second try": [15641, 15644]
+        "The Warriors' Guild's top floor: whoever brings Kamfreena a hundred tokens, at the second try": [15641, 15644],
+        "The rats' cage under the Clock Tower: the western of the levers before it, and a push from within (Clock Tower)": [37],
+        "Farmer Brumty's enclosure north of Ardougne: whoever wears the protective suit on the quest, and from within for anybody (Sheep Herder)": [
+            166, 167
+        ],
+        "Khazard's stronghold on his battlefield: from within for anybody (Tree Gnome Village)": [2184]
     },
     "stays shut": {
         "The Games Room's empty rooms, for games that never came: \"This door is locked.\"": [4631, 4632, 4640],
@@ -55,13 +66,12 @@
         "The cage of Wizard Frumscone's practice zombies, under the Wizards' Guild": [2154, 2155],
         "The trapdoor to the H.A.M. hideout: it is picked, not opened": [5492],
         "Locked for everybody, in Lost City 377 too": [73, 74, 1589, 1590, 1591],
-        "The cells of Port Sarim and Falador": [9563],
+        "The cells of Port Sarim and Falador; three of Port Sarim's are picked from within, by whom Shantay sends there": [9563, 9565],
         "Merlin's workshop, until the Holy Grail, which is not built": [24],
-        "Rellekka's mine, until The Fremennik Trials, which is not built": [4311, 4312],
+        "The throne room of Miscellania: its guard lets in a member of the Heroes' Guild alone, whose quest is not built": [4672],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
-            3, 37, 47, 48, 166, 167, 2032, 2054, 2058, 2060, 2184, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391,
-            3743, 3745, 3746, 3747, 5172, 5174, 12816, 12817
+            3, 2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391, 5172, 5174, 12816, 12817
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "The one-way trapdoors Jagex named for the Temple of Ikov, there and at three other places: they open from below alone": [100],
@@ -69,6 +79,9 @@
         "The trolls' stronghold: its storeroom, whose keys a quest gives, and its secret door, until one has come out by it": [3762, 3810],
         "The Gift of Peace in the Stronghold of Security: a chest, which gives its reward and lets nobody through": [16135],
         "The plain walls of the Mysterious Old Man's maze, which the cache gives an Open like its doors": [3626],
-        "Prison Pete's: he has the player out by another way once three keys were right": [10818, 10819]
+        "Prison Pete's: he has the player out by another way once three keys were right": [10818, 10819],
+        "Death Plateau: the equipment room, whose lock its stone balls open, Harold's bedroom and Tenzing's hut, each by the quest's stage": [
+            3743, 3745, 3746, 3747
+        ]
     }
 }

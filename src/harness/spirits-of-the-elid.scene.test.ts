@@ -16,6 +16,7 @@ import {
 } from '@plugins/quests/spirits-of-the-elid/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { readJournal } from './talk';
 import type { Lockstep } from './time';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
@@ -58,6 +59,13 @@ describe('Spirits of the Elid', () => {
             await put(x, y);
         }
         await walker.go(x, y, 1);
+    };
+    /** What the journal says, opened from the quest tab. */
+    const reads = async (): Promise<string> => {
+        const { text, clipped } = await readJournal(player, time, 'Spirits of the Elid');
+        expect(clipped).toEqual([]);
+        await walker.closeScreen();
+        return text.replace(/<[^<>]*>/g, '');
     };
     const first = (what: Entry['what'], detail?: number | string): number => ticksOf(journal, what, detail)[0];
     const from = (tick: number, what: Entry['what'], detail?: number | string): number[] =>
@@ -135,8 +143,18 @@ describe('Spirits of the Elid', () => {
             await walker.go(3429, 2929, 1);
             const key = (await player.look(8)).groundItems.find(({ id }) => id === gameId('rs:ancestral_key'))!;
             expect(key).toBeDefined();
-            const offered = async (row: string): Promise<string> =>
-                (await player.menuFor(key.ref)).menu.find(({ option }) => option.startsWith(row))!.option;
+            // The camera stands as the walk before left it: turned until the key is in the picture
+            const offered = async (row: string): Promise<string> => {
+                for (let turn = 0; turn < 20; turn++) {
+                    const menu = (await player.menuFor(key.ref).catch(() => null))?.menu;
+                    const found = menu?.find(({ option }) => option.startsWith(row));
+                    if (found) {
+                        return found.option;
+                    }
+                    await player.camera(turn ? 'left' : 'up', turn ? 20 : 100);
+                }
+                throw new Error(`"${row}" is not offered for the key`);
+            };
             await player.click(key.ref, await offered('Take'));
             await time.advance(8);
             expect(walker.count('rs:ancestral_key')).toBe(0);
@@ -354,6 +372,10 @@ describe('Spirits of the Elid', () => {
         'is over as the statuette stands on its plinth',
         async () => {
             await ready(Stage.hasStatuette, [3426, 2925], {}, [STATUETTE, 'rs:ballad', 'rs:sole']);
+            const page = await reads();
+            expect(page).toContain('I spoke to Awusah the mayor of Nardah.');
+            expect(page).toContain('We have completed the trade.');
+            expect(page).toContain('I should put the statuette back in the shrine in Nardah.');
             const before = self().skills.prayer.exp;
             await walker.useOn(STATUETTE, 'Statuette Plinth', 'object');
             expect([isDone(self()), await shown()]).toEqual([true, 60]);
@@ -361,6 +383,9 @@ describe('Spirits of the Elid', () => {
             expect([walker.count(STATUETTE), walker.count('rs:ballad'), walker.count('rs:sole')]).toEqual([0, 0, 0]);
             expect(self().getQuest(QUEST_ID).complete).toBe(true);
             await walker.closeScreen();
+            const finished = await reads();
+            expect(finished).toContain('The curse is lifted and the town has its water supply back.');
+            expect(finished).toContain('QUEST COMPLETE!');
             await walker.use('Elidinis Statuette', 'Pray-at');
             expect(self().skills.hitpoints.level).toBe(106);
             await put(3440, 2915);

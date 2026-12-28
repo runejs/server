@@ -51,6 +51,7 @@ export default {
         {
             type: 'item_on_world_item',
             items: logIds.map(log => ({ item: gameId(TINDERBOX), worldItem: log })),
+            walkTo: true,
             handler: ({ player, usedWithItem }) => lightGroundLogs(player, usedWithItem),
         } as ItemOnWorldItemActionHook,
         {

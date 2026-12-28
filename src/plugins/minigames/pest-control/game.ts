@@ -9,6 +9,7 @@ import { FULL_RUN_ENERGY, type Player } from '@engine/world/actor/player/player'
 import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { revive } from '@plugins/combat/core/death';
 import { FULL_SPECIAL_ENERGY, setSpecialEnergy } from '@plugins/combat/core/specials';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { logger } from '@runejs/common';
@@ -87,6 +88,12 @@ export const gameOf = (player: Player): PestControlGame | undefined => games.get
 const fellAtTheEnd = new WeakSet<Player>();
 /** Whether a death now over began in a game that has ended since. Asked once. */
 export const fellInAGame = (player: Player): boolean => fellAtTheEnd.delete(player);
+/** The server stops as they fall: saved without hitpoints, their next login would have them die an ordinary death, out of any game. */
+const savedWhole = (player: Player): void => {
+    if (fellInAGame(player)) {
+        revive(player);
+    }
+};
 /** The games being played, for the hooks that hear of an NPC. */
 const running = new Set<PestControlGame>();
 export const gameWith = (npc: Npc): PestControlGame | undefined => [...running].find(game => game.instance === npc.instance);
@@ -145,7 +152,11 @@ export class PestControlGame {
         player.instance = this.instance;
         player.teleport(this.landingTile());
         player.refreshChunks();
-        this.players.set(player, { damage: 0, shown: '', offLogout: player.onLogout(() => this.leave(player)) });
+        const leavesWorld = (): void => {
+            this.leave(player);
+            savedWhole(player);
+        };
+        this.players.set(player, { damage: 0, shown: '', offLogout: player.onLogout(leavesWorld) });
         games.set(player, this);
         CLOSED_VARBITS.forEach(varbit => setVarbit(player, varbit, 0));
         player.interfaceState.openScreenOverlayWidget(STATUS);
@@ -291,6 +302,7 @@ export class PestControlGame {
         games.delete(player);
         if (isDying(player)) {
             fellAtTheEnd.add(player);
+            player.onLogout(() => savedWhole(player));
         }
         record.offLogout();
         player.interfaceState.closeScreenOverlayWidget(STATUS);

@@ -1,7 +1,7 @@
 import { widgets } from '@engine/config/config-handler';
 import { BUILD_DIR } from '@engine/config/directories';
 import type { InboundRequest } from '@engine/world/actor/player/lock';
-import { LOGOUT_BUTTON } from '@engine/world/actor/player/lock';
+import { ITEM_CLICKS, LOGOUT_BUTTON } from '@engine/world/actor/player/lock';
 import { type Player, Rights } from '@engine/world/actor/player/player';
 import type { ByteBuffer } from '@runejs/common';
 import { logger } from '@runejs/common';
@@ -50,6 +50,10 @@ export function handlePacket(player: Player, packetId: number, packetSize: numbe
     // A known packet the player's holds refuse is read and dropped, so the stream stays in step
     if (player.lock.locked && !player.lock.accepts(inboundRequest(player, packetId, buffer))) {
         refused(player, packetId, buffer);
+        return true;
+    }
+    // A script may count on what the player carries for as long as it holds them: Lost City 377 drops these too, without a word
+    if (ITEM_CLICKS.has(packetId) && player.delayManager.holdsHands()) {
         return true;
     }
 

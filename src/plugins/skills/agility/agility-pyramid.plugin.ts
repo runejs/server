@@ -363,6 +363,10 @@ const topsHeld = (player: Player): number => player.inventory.items.filter(item 
  */
 const sellTops = async (player: Player, npc: Npc): Promise<void> => {
     const tops = topsHeld(player);
+    if (tops === 0) {
+        // Put down while he asked
+        return;
+    }
     for (let taken = 0; taken < tops; taken++) {
         player.inventory.removeFirst(gameId(PYRAMID_TOP), false);
     }

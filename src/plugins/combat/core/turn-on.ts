@@ -68,7 +68,8 @@ export const standDown = (npc: Npc, player: Player, options: { as?: string } = {
         npc.changeType(options.as);
     }
     // Back as itself, it has its own full hitpoints again: those it had before it was turned, when it was.
-    state.maxHitpoints = state.hitpointsBeforeTurn ?? state.maxHitpoints ?? npc.skills.hitpoints.level;
+    // Somebody else than it ever was, a next and stronger form, it has that one's.
+    state.maxHitpoints = state.hitpointsBeforeTurn ?? (options.as ? null : state.maxHitpoints) ?? npc.skills.hitpoints.level;
     delete state.hitpointsBeforeTurn;
     setHitpoints(npc, maxHitpointsOf(npc));
     // Back to wandering, or home, as the fight loop's own end has it

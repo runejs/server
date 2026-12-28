@@ -1,4 +1,80 @@
 {
+    "Swensen's maze under his house, and on from room to room by its portals, or astray: down his ladder for whoever takes his trial, and never again": {
+        "in": "src/plugins/quests/the-fremennik-trials/maze.ts",
+        "quest": "rs:the_fremennik_trials",
+        "from": [[2644, 3658, 0]],
+        "at": [
+            [2631, 10004, 0],
+            [2642, 10018, 0],
+            [2650, 10004, 0],
+            [2668, 10015, 0],
+            [2630, 10029, 0],
+            [2653, 10034, 0],
+            [2669, 10026, 0],
+            [2665, 10038, 0],
+            [2633, 10037, 0],
+            [2642, 10036, 0],
+            [2631, 10018, 0],
+            [2631, 10012, 0],
+            [2656, 10015, 0],
+            [2661, 10004, 0],
+            [2631, 10002, 0],
+            [2645, 10039, 0],
+            [2627, 10037, 0],
+            [2653, 10018, 0],
+            [2657, 10026, 0],
+            [2667, 10004, 0],
+            [2642, 10029, 0],
+            [2651, 10026, 0],
+            [2642, 10023, 0],
+            [2639, 10005, 0],
+            [2628, 10015, 0],
+            [2645, 10005, 0],
+            [2650, 10015, 0]
+        ]
+    },
+    "Waterbirth Island, by Jarvald's longship": {
+        "in": "src/plugins/travel/waterbirth-ship.plugin.ts",
+        "from": [[2620, 3685, 0]],
+        "at": [[2543, 3760, 0]]
+    },
+    "Rellekka, by Jarvald's longship from the island": {
+        "in": "src/plugins/travel/waterbirth-ship.plugin.ts",
+        "from": [[2543, 3760, 0]],
+        "at": [[2620, 3685, 0]]
+    },
+    "The first cave under Waterbirth, whose mouth asks whether one minds dying": {
+        "in": "src/plugins/world/fremennik/waterbirth-ways.plugin.ts",
+        "from": [[2523, 3740, 0]],
+        "at": [[2442, 10146, 0]]
+    },
+    "The room with the iron ladder under Waterbirth, past a door-support that somebody strikes down": {
+        "in": "src/plugins/world/fremennik/waterbirth-ways.plugin.ts",
+        "from": [[2538, 10143, 0]],
+        "at": [[2545, 10143, 0]]
+    },
+    "Out of that room again: from within anybody strikes the supports, and the outer doors let one out": {
+        "in": "src/plugins/world/fremennik/waterbirth-ways.plugin.ts",
+        "from": [[2545, 10143, 0]],
+        "at": [[2442, 10146, 0]]
+    },
+    "Waterbirth's mountain top and the first floor under it, by the iron ladder that asks which way": {
+        "in": "src/plugins/world/fremennik/waterbirth-ways.plugin.ts",
+        "from": [[2545, 10143, 0]],
+        "at": [[2544, 3741, 0], [1799, 4406, 3]]
+    },
+    "The lighthouse whose light is out, through the doorway of the other for as long as its quest is under way": {
+        "in": "src/plugins/world/lighthouse/lighthouse.plugin.ts",
+        "quest": "rs:horror_from_the_deep",
+        "from": [[2509, 3635, 0]],
+        "at": [[2445, 4596, 0]]
+    },
+    "The ledge under that lighthouse, down its iron ladder once the light is mended": {
+        "in": "src/plugins/quests/horror-from-the-deep/lighthouse.ts",
+        "quest": "rs:horror_from_the_deep",
+        "from": [[2446, 4604, 0]],
+        "at": [[2518, 4618, 1]]
+    },
     "The sewers under Ardougne, by the raft at Clivet's, as far as the valves are right (Hazeel Cult)": {
         "in": "src/plugins/quests/hazeel-cult/sewers.ts",
         "from": [[2567, 9680, 0]],

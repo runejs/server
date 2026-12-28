@@ -85,6 +85,8 @@ type Stall = (typeof data.stalls)[number] & {
     empty?: string;
     /** The quest that makes one of the locals of the thief, whom alone the stall is there for. */
     quest?: string;
+    /** What it says to anybody that quest keeps from it: a stall is never silent. */
+    refusal?: string;
 };
 const stalls = new Map<string, Stall>(data.stalls.map(stall => [stall.object, stall]));
 /** The bare market stall a robbed stall stands as until it is stocked again (2004Scape's `market`). */
@@ -115,7 +117,16 @@ const keptByQuest = (player: Player, { quest }: Stall): boolean =>
 /** 2004Scape's attempt_steal_from_stall and steal_from_stall. */
 const stealFromStall = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const stall = stalls.get(`rs:object/${object.objectId}`);
-    if (!stall || keptByQuest(player, stall) || skillTurnTaken(player, { work: 'stalls', object })) {
+    if (!stall) {
+        return;
+    }
+    if (keptByQuest(player, stall)) {
+        if (stall.refusal) {
+            player.sendMessage(stall.refusal);
+        }
+        return;
+    }
+    if (skillTurnTaken(player, { work: 'stalls', object })) {
         return;
     }
     if (inCombat(player, STALL_COMBAT_TICKS)) {

@@ -7,14 +7,14 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
 import * as data from '../../../../data/config/thieving.json';
-import { type Odds, workLock } from './lock';
+import { type Odds, wait, workLock } from './lock';
 import { Seq, ThievingSound } from './thieving';
 
 /**
  * The doors a thief picks (Lost City's locked_door.rs2): locked from one side, open from the other. Pick-lock rolls
  * the door's success chart (the OSRS wiki's, Jagex's figures); a door with a trap rolls that too, and hurts on a
- * miss. A door that needs a lockpick can also have one used on it. The cells of Port Sarim's jail are worked at until they
- * give, better with each try up to the fourth (lock.ts).
+ * miss. A door that needs a lockpick can also have one used on it. The cells of Port Sarim's jail are worked at from within until they
+ * give, better with each try up to the fourth (lock.ts), and from the corridor nobody opens them.
  */
 
 const { messages, sounds } = data.lockedDoors;
@@ -23,6 +23,11 @@ type LockedDoor = Omit<(typeof data.lockedDoors.doors)[number], 'chance' | 'trie
     chance?: number[];
     /** The rolls of one that is worked at until it gives. */
     tries?: Odds;
+    /** How long each of those takes. */
+    tryTicks?: number;
+    /** What Open says from either side of a door that only its lock lets through, and Pick-lock from the side that has none. */
+    shutLine?: string;
+    otherSideLine?: string;
     tool?: string;
     gate?: boolean;
     mirror?: boolean;
@@ -31,6 +36,8 @@ type LockedDoor = Omit<(typeof data.lockedDoors.doors)[number], 'chance' | 'trie
 };
 
 const doors = new Map<number, LockedDoor>(data.lockedDoors.doors.map(door => [door.object, door as unknown as LockedDoor]));
+
+const CELL_DOOR_SOUND = 'rs:sound/iron_door_open';
 
 const thievingLevel = (player: Player): number => player.skills.getLevel('thieving');
 
@@ -61,6 +68,10 @@ const springTrap = (player: Player, trap: NonNullable<LockedDoor['trap']>): void
 
 const open = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const door = doors.get(object.objectId)!;
+    if (door.shutLine) {
+        player.sendMessage(door.shutLine);
+        return;
+    }
     const { entering, locked } = lockedFrom(player, object, door);
     if (locked) {
         player.sendMessage(messages.locked);
@@ -71,9 +82,38 @@ const open = async ({ player, object }: ObjectInteractionAction): Promise<void> 
     await goThrough(player, object, door, entering);
 };
 
+/** Out of a cell: the hand on the lock a tick after getting there, and the door a tick after it gives. */
+const pickCell = async (player: Player, object: LandscapeObject, door: LockedDoor, odds: Odds): Promise<void> => {
+    const attempt = 'You attempt to pick the lock on the door.';
+    player.sendMessage(attempt);
+    try {
+        await wait(player, 1);
+    } catch {
+        return;
+    }
+    const gave = await workLock(player, {
+        odds,
+        tryTicks: door.tryTicks,
+        attempt,
+        success: 'You pick the lock on the prison door.',
+        reach: () => player.playAnimation(Seq.SEARCH_CHEST),
+        letGo: () => player.stopAnimation(),
+    });
+    if (gave) {
+        await player.delayManager.scriptDelay(0);
+        player.skills.addExp('thieving', door.xp);
+        player.playSound(ThievingSound.CHEST_OPEN);
+        await walkThroughDoor(player, object, door.leaf, onDoorAxis(player, object), { sound: CELL_DOOR_SOUND });
+    }
+};
+
 const pickLock = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const door = doors.get(object.objectId)!;
     const { entering, locked } = lockedFrom(player, object, door);
+    if (!locked && door.otherSideLine) {
+        player.sendMessage(door.otherSideLine);
+        return;
+    }
     if (!locked) {
         player.sendMessage(messages.unlocked);
         player.sendMessage(messages.through);
@@ -85,20 +125,7 @@ const pickLock = async ({ player, object }: ObjectInteractionAction): Promise<vo
         return;
     }
     if (door.tries) {
-        const attempt = 'You attempt to pick the lock on the door.';
-        player.sendMessage(attempt);
-        player.playSound(ThievingSound.LOCKED);
-        const open = await workLock(player, {
-            odds: door.tries,
-            attempt,
-            success: 'You pick the lock on the prison door.',
-            reach: () => player.playAnimation(Seq.SEARCH_CHEST),
-            letGo: () => player.stopAnimation(),
-        });
-        if (open) {
-            player.skills.addExp('thieving', door.xp);
-            await goThrough(player, object, door, entering);
-        }
+        await pickCell(player, object, door, door.tries);
         return;
     }
     player.sendMessage(messages.attempt);
