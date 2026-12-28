@@ -1,6 +1,7 @@
-import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
+import { type NpcInteractionAction, PASS } from '@engine/action/pipe/npc-interaction.action';
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
@@ -315,12 +316,11 @@ const asksFirst = (player: Player): Promise<boolean> =>
         ],
     );
 /** Struck first, he leaves it to his men: only one he has come for himself may strike him, and anybody after the quest. */
-setAttackRule('the-tourist-trap-captain', (player, target, _means, moment) => {
-    if (!isNpc(target) || target.key !== CAPTAIN || isDone(player) || provoked.has(player) || combatStateOf(target).target === player) {
-        return undefined;
-    }
-    if (moment === 'click') {
-        void asksFirst(player);
-    }
-    return '';
-});
+const mayStrike = (player: Player, captain: Npc): boolean =>
+    isDone(player) || provoked.has(player) || combatStateOf(captain).target === player;
+export const attacksCaptain = ({ player, npc }: NpcInteractionAction): Promise<boolean> | typeof PASS =>
+    mayStrike(player, npc) ? PASS : asksFirst(player);
+/** By a spell or an arrow neither, though nobody asks them then. */
+setAttackRule('the-tourist-trap-captain', (player, target) =>
+    isNpc(target) && target.key === CAPTAIN && !mayStrike(player, target) ? '' : undefined,
+);

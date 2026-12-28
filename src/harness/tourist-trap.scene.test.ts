@@ -67,10 +67,10 @@ describe('The Tourist Trap', () => {
     const intoMine = async (): Promise<void> => {
         await walker.go(MINE_DOOR.x, MINE_DOOR.y - 1, 1);
         await walker.use('Mine door entrance', 'Open', { near: MINE_DOOR });
-        expect(at()).toEqual([3278, 9426, 0]);
+        expect(at()).toEqual([3278, 9427, 0]);
     };
     const outOfMine = async (): Promise<void> => {
-        await walker.go(WAY_UP.x, WAY_UP.y - 1, 1);
+        await walker.go(WAY_UP.x, WAY_UP.y + 1, 1);
         await walker.use('Mine door entrance', 'Open', { near: WAY_UP });
         expect(at()).toEqual([3301, 3036, 0]);
     };

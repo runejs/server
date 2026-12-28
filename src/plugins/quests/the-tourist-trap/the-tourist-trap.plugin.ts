@@ -1,6 +1,7 @@
 import type { ItemInteractionActionHook, itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { ItemOnNpcActionHook } from '@engine/action/pipe/item-on-npc.action';
 import type { ItemOnObjectActionHook } from '@engine/action/pipe/item-on-object.action';
+import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
@@ -19,7 +20,7 @@ import {
     talkToTentGuard,
 } from './bedabin';
 import { BUCKET, FRUIT, holdsOutFruit, looksAtBucket, talkToGuard, usesBucket } from './camp-guards';
-import { CAPTAIN, talkToCaptain } from './captain';
+import { CAPTAIN, attacksCaptain, talkToCaptain } from './captain';
 import { ANVIL, TIP_ON_FEATHER, attachesFeathers, readsPlans, triesAnvil, usesOnAnvil } from './darts';
 import { CAMEL, FOOTPRINTS, SCARF, inspectsCactus, looksAtFootprints, searchesFootprints, talksToCamel } from './desert';
 import { DRIVER, talkToDriver } from './driver';
@@ -50,7 +51,7 @@ import {
 import { CAMP_WATCH, GUARDS, MERCENARIES, watchesAtLogin } from './guards';
 import { IRENA, talkToIrena } from './irena';
 import { TOURIST_TRAP_JOURNAL } from './journal';
-import { talkToMercenary } from './mercenaries';
+import { attacksMan, talkToMercenary } from './mercenaries';
 import { BOOKCASES, CHEST, DESK, SIAD, opensChest, searchesBooks, searchesDesk, talkToSiad } from './siad';
 import { PLANNER, SLAVES, complains, swingsPick, talkToPlanner, talkToSlave, warns } from './slave';
 import { ANA_IN_BARREL, BEDABIN_KEY, DART, IRON_KEY, METAL_KEY, PLANS, QUEST_ID, touristTrapVarps } from './stages';
@@ -105,6 +106,15 @@ const holdOut = (npcs: string | string[], itemIds: string | string[], handler: I
     walkTo: true,
     handler,
 });
+/** Ahead of the fight itself, which has its turn if this passes. */
+const attack = (npcs: string | string[], handler: NpcInteractionActionHook['handler']): NpcInteractionActionHook => ({
+    type: 'npc_interaction',
+    npcs,
+    options: 'attack',
+    priority: 10,
+    mayPass: true,
+    handler,
+});
 const inPack = (itemIds: string, options: string, handler: itemInteractionActionHandler): ItemInteractionActionHook => ({
     type: 'item_interaction',
     widgets: widgets.inventory,
@@ -155,6 +165,8 @@ export default {
         ...classicTalkHooks(SIAD, QUEST_ID, talkToSiad),
         ...classicTalkHooks(ANA, QUEST_ID, talkToAna),
         ...classicTalkHooks(DRIVER, QUEST_ID, talkToDriver),
+        attack(CAPTAIN, attacksCaptain),
+        attack([...MERCENARIES, ...GUARDS], attacksMan),
         holdOut(GUARDS, FRUIT, holdsOutFruit),
         holdOut(SHABIM, ON_SHABIM, holdsOutToShabim),
         holdOut(TENT_GUARD, PLANS, showsPlansToGuard),

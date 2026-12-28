@@ -1,6 +1,7 @@
-import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
+import { type NpcInteractionAction, PASS } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, execute, leadTo } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
@@ -367,12 +368,9 @@ const picksFight = async (player: Player, key: string): Promise<void> => {
     }
 };
 /** Asked whether they mean it, unless the man has come for them first. */
-setAttackRule('the-tourist-trap-men', (player, target, _means, moment) => {
-    if (!isNpc(target) || !(GUARDS.includes(target.key) || MERCENARIES.includes(target.key)) || combatStateOf(target).target === player) {
-        return undefined;
-    }
-    if (moment === 'click') {
-        void asksFirst(player, target.key);
-    }
-    return '';
-});
+const mayStrike = (player: Player, man: Npc): boolean => combatStateOf(man).target === player;
+export const attacksMan = ({ player, npc }: NpcInteractionAction): Promise<boolean> | typeof PASS =>
+    mayStrike(player, npc) ? PASS : asksFirst(player, npc.key);
+setAttackRule('the-tourist-trap-men', (player, target) =>
+    isNpc(target) && (GUARDS.includes(target.key) || MERCENARIES.includes(target.key)) && !mayStrike(player, target) ? '' : undefined,
+);

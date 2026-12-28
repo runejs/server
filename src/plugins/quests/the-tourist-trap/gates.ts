@@ -109,7 +109,8 @@ export const CELL_KEYS = [CELL_KEY];
 
 // --- The mine ---
 
-const DOWN = new Position(3278, 9426, 0);
+/** Through the doors already: the mine lies north of them. */
+const DOWN = new Position(3278, 9427, 0);
 const UP = new Position(3301, 3036, 0);
 /** Of slaves alone. */
 const letsThrough = async (player: Player): Promise<boolean> => {
