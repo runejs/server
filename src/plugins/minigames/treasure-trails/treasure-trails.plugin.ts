@@ -141,7 +141,8 @@ const searchHook = (scroll: Scroll): PluginHook => {
 const talkHook = (scroll: Scroll): PluginHook => ({
     type: 'npc_interaction',
     npcs: scroll.talk!.npc,
-    options: 'talk-to',
+    // Rantz's children have it shorter
+    options: ['talk-to', 'talk'],
     walkTo: true,
     first: true,
     handler: askFor(scroll),

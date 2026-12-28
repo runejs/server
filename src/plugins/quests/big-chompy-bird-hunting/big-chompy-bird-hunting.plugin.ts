@@ -75,8 +75,9 @@ export default {
     ],
     hooks: [
         ...classicTalkHooks(RANTZ, QUEST_ID, talkToRantz),
-        { type: 'npc_interaction', npcs: FYCIE, options: 'talk', walkTo: true, handler: talkToFycie },
-        { type: 'npc_interaction', npcs: BUGS, options: 'talk', walkTo: true, handler: talkToBugs },
+        // In turn after whoever comes to them with a clue scroll
+        { type: 'npc_interaction', npcs: FYCIE, options: 'talk', walkTo: true, mayPass: true, handler: talkToFycie },
+        { type: 'npc_interaction', npcs: BUGS, options: 'talk', walkTo: true, mayPass: true, handler: talkToBugs },
         { type: 'item_on_npc', npcs: RANTZ, walkTo: true, handler: holdsOut },
         { type: 'npc_init', npcs: RANTZ, handler: looksForBirds },
         // The cave and what is in it
