@@ -328,14 +328,14 @@ describe('the trolls, as they were in 2006', () => {
             .filter(npc => npc?.exists && npc !== troll && npc.position.level === troll.position.level && npc.key.includes('troll'))
             .forEach(npc => scene.world.deregisterNpc(npc!));
         /** Of a hundred attacks with what is worn, how many hurt it: by the attack, for a bow is quicker than a sword. */
-        const landed = async (hold: () => Promise<void>): Promise<number> => {
+        const landed = async (hold: () => Promise<void>, ticks: number): Promise<number> => {
             await getAway();
             await hold();
             const { x, y, level } = troll.position;
             await goTo([x + 2, y, level]);
             await player.click(`npc:${troll.worldIndex}`, 'Attack');
             let [attacks, hits] = [0, 0];
-            for (let tick = 0, due = combatStateOf(self()).nextAttackTick; tick < 300; tick++) {
+            for (let tick = 0, due = combatStateOf(self()).nextAttackTick; tick < ticks; tick++) {
                 self().skills.setLevel('hitpoints', STURDY);
                 setHitpoints(troll, 90);
                 await time.advance(1);
@@ -343,7 +343,7 @@ describe('the trolls, as they were in 2006', () => {
                 attacks += combatStateOf(self()).nextAttackTick === due ? 0 : 1;
                 due = combatStateOf(self()).nextAttackTick;
             }
-            expect(attacks).toBeGreaterThan(60);
+            expect(attacks).toBeGreaterThan(ticks / 5);
             return (hits / attacks) * 100;
         };
         const wear =
@@ -360,9 +360,9 @@ describe('the trolls, as they were in 2006', () => {
                     await time.advance(2);
                 }
             };
-        const blows = await landed(wear(['rs:rune_scimitar', 1]));
-        const arrows = await landed(wear(['rs:shortbow', 1], ['rs:iron_arrow', 500]));
-        // By the formulas some 86 and 40 of a hundred hurt it, and five more or fewer in as few attacks as these are nothing
+        const blows = await landed(wear(['rs:rune_scimitar', 1]), 300);
+        const arrows = await landed(wear(['rs:shortbow', 1], ['rs:iron_arrow', 500]), 1200);
+        // By the formulas some 86 and 40 of a hundred hurt it (40.3 of 20,000 shots); of 75 shots 56 in a hundred did once, so it is 300
         expect(blows).toBeGreaterThan(65);
         expect(arrows).toBeLessThan((blows * 2) / 3);
     }, 400_000);

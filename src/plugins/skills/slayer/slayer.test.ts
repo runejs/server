@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
 import * as data from '../../../../data/config/slayer-tasks.json';
+import * as unreached from '../../../tools/ways/known-unreached.json';
 import {
     type Assignment,
     bestMaster,
@@ -34,19 +35,32 @@ const npcKeys = (): Set<string> => {
 };
 
 /** The NPCs the world's spawns place, off the disk: the config's own list is empty in a unit test. */
-const placed = (): Set<string> => {
+/** Whole squares the walk of ways:check gets nowhere in, for those who stand there and do nothing, whom it does not list: Lletya and Arandar. */
+const SHUT = ['36_49', '37_52'];
+
+/** Every kind of NPC that stands somewhere players get to: what ways:check has as out of reach (known-unreached.json) does not count. */
+const withinReach = (): Set<string> => {
+    const { default: _, ...reasons } = unreached as unknown as Record<string, Record<string, string[]>>;
+    const out = new Set<string>();
+    for (const squares of Object.values(reasons)) {
+        for (const [heading, keys] of Object.entries(squares)) {
+            keys.forEach(key => out.add(`${key} ${heading.split(' ')[0]}`));
+        }
+    }
     const keys = new Set<string>();
-    const walk = (dir: string) => {
-        for (const entry of readdirSync(dir, { withFileTypes: true })) {
-            const path = join(dir, entry.name);
-            if (entry.isDirectory()) {
-                walk(path);
-            } else if (entry.name.endsWith('.json')) {
-                JSON.parse(readFileSync(path, 'utf8')).forEach(({ npc }: { npc: string }) => keys.add(npc));
+    for (const file of readdirSync('data/config/npc-spawns', { recursive: true, encoding: 'utf8' }).filter(name =>
+        name.endsWith('.json'),
+    )) {
+        const spawns: { npc: string; spawn_x: number; spawn_y: number }[] = JSON.parse(
+            readFileSync(join('data/config/npc-spawns', file), 'utf8'),
+        );
+        for (const { npc, spawn_x, spawn_y } of spawns) {
+            const square = `${spawn_x >> 6}_${spawn_y >> 6}`;
+            if (!SHUT.includes(square) && !out.has(`${npc} ${square}`)) {
+                keys.add(npc);
             }
         }
-    };
-    walk('data/config/npc-spawns');
+    }
     return keys;
 };
 
@@ -93,7 +107,7 @@ describe('slayer', () => {
         expect(bestMaster(100, 50)).toBe('duradel');
     });
 
-    it('gives no task whose monsters stand nowhere: those of quests the world lacks', () => {
+    it('gives no task whose monsters nobody can get to: those of quests the world lacks', () => {
         // Brought out by a script: fished up, or out of a fungus, a shadow or a hole in the wall, which do stand somewhere
         const broughtOut: Record<string, string[]> = {
             mogres: [],
@@ -101,12 +115,12 @@ describe('slayer', () => {
             shades: ['rs:loar_shadow'],
             wall_beasts: ['rs:hole_in_the_wall'],
         };
-        const standing = placed();
+        const standing = withinReach();
         const absent = Object.entries(data.tasks).filter(([id, { npcs }]) => !(id in broughtOut) && !npcs.some(npc => standing.has(npc)));
         const marked = Object.entries(data.tasks).filter(([, task]) => 'nowhere' in task && task.nowhere);
-        // A monster put in the world takes the mark off its task
+        // A monster put in the world, or a way built to it, takes the mark off its task
         expect(marked.map(([id]) => id)).toEqual(absent.map(([id]) => id));
-        expect(marked).toHaveLength(3);
+        expect(marked).toHaveLength(9);
         expect(
             Object.values(broughtOut)
                 .flat()
