@@ -303,6 +303,10 @@ describe('Dwarf Cannon, cut short', () => {
             // The hero on the very tile he comes out on, whence the crate can be searched as well
             await put(new Position(2571, 9851, 0));
             await put(BY_CRATE, them());
+            // And a goblin on the last tile beside them that is no wall
+            const goblin = await scene.world.spawnNpc('rs:goblin_with_spear', new Position(2570, 9852, 0), 'SOUTH', 0, null, {
+                respawn: false,
+            });
             const crate = isAt([2571, 9850], 'Crate');
             const theirs = (await friend.look(8)).entities.find(crate)!;
             await hero.clicks('Search', crate);
@@ -318,6 +322,7 @@ describe('Dwarf Cannon, cut short', () => {
                 expect(seen).toHaveLength(2);
                 expect(seen.filter(({ at }) => at.x === self.position.x && at.y === self.position.y)).toEqual([]);
             }
+            goblin.despawn();
             await leavesAndComesBack();
             expect(stage()).toBe(Stage.seeksLollk);
             await until(() => lollks().length <= 1, 10);

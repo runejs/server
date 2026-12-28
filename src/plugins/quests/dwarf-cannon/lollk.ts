@@ -101,13 +101,19 @@ const inTurn = <T>(instance: WorldInstance, comes: () => Promise<T>): Promise<T>
     return turn;
 };
 
-/** Where he stands when another's Lollk stands there already: one who is spoken to does not step aside. */
+/**
+ * Where he stands when another's Lollk stands there already: one who is spoken to does not step aside. The nearest first, and all to the west:
+ * north and east of him is the cave's wall. More than two, for goblins stroll about here and whoever has searched the crate stands beside it.
+ */
 const BESIDE = [
-    [2572, 9851],
     [2570, 9851],
-    [2571, 9852],
-    [2572, 9852],
     [2570, 9852],
+    [2570, 9850],
+    [2569, 9851],
+    [2569, 9852],
+    [2569, 9850],
+    [2570, 9849],
+    [2569, 9849],
 ].map(([x, y]) => new Position(x, y, 0));
 const freeTile = ({ instance }: Player): Position => {
     const taken = [
