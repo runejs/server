@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { startRegeneration } from '@plugins/combat/core/regeneration';
 import { HEROES_ARMOUR, REFUSAL as ONLY_FOR_HEROES } from '@plugins/quests/dragon-slayer/armour';
 import { DRAGON_WEAPONS, REFUSAL as ONLY_FROM_ZANARIS } from '@plugins/quests/lost-city/dragon-weapons';
+import { NOT_THE_ARMOUR, NOT_THE_HELM, ARMOUR as TRIBES_ARMOUR, HELMS as TRIBES_HELMS } from '@plugins/quests/the-fremennik-trials/gear';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -10,8 +11,8 @@ import { quester } from './util/quester';
 
 /**
  * What quests keep shut in the world outside them, for a player who has done none, and open to one who has, where no scene of the
- * quest's own or of the place holds it: the armour and weapons of Dragon Slayer and Lost City (Jagex's manual of 2 November 2006,
- * articles 1745, 1827 and 1972), the five wizards' way to the essence mine (1770, 1866), and Herblore (1936).
+ * quest's own or of the place holds it: the armour and weapons of Dragon Slayer, Lost City and The Fremennik Trials (Jagex's manual
+ * of 2 November 2006, articles 1745, 1827, 1942, 1972 and 2152), the five wizards' way to the essence mine (1770, 1866), and Herblore (1936).
  */
 describe('what quests open in the world outside them', () => {
     const WIZARDS: [npc: string, at: { x: number; y: number }][] = [
@@ -28,7 +29,7 @@ describe('what quests open in the world outside them', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1936, leaveOutNpcSpawns: [] });
-        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { attack: 99, defence: 99, ranged: 99 } });
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { attack: 99, defence: 99, ranged: 99, magic: 99 } });
         ({ player, time } = await scene.begin());
         q = quester(scene, player, time);
         await time.advance(2);
@@ -45,6 +46,8 @@ describe('what quests open in the world outside them', () => {
     describe.each([
         ['Dragon Slayer', 'rs:dragon_slayer', 'Wear', [...HEROES_ARMOUR], ONLY_FOR_HEROES],
         ['Lost City', 'rs:lost_city', 'Wield', [...DRAGON_WEAPONS], ONLY_FROM_ZANARIS],
+        ['The Fremennik Trials, the helms', 'rs:the_fremennik_trials', 'Wear', [...TRIBES_HELMS], NOT_THE_HELM],
+        ['The Fremennik Trials, the armour', 'rs:the_fremennik_trials', 'Wear', [...TRIBES_ARMOUR], NOT_THE_ARMOUR],
     ] as const)('%s', (_name, quest, option, kinds, refusal) => {
         /** Clicks it on, and gives what is said and whether it is worn. */
         const putsOn = async (key: string): Promise<[string[], boolean]> => {
@@ -57,6 +60,8 @@ describe('what quests open in the world outside them', () => {
         };
 
         it(`lets nobody ${option.toLowerCase()} its arms before it`, async () => {
+            // Two of these are of one quest, which the first of them has done
+            Object.assign(q.me().getQuest(quest), { progress: 0, complete: false });
             for (const key of kinds) {
                 expect([key, ...(await putsOn(key))]).toEqual([key, refusal, false]);
             }
