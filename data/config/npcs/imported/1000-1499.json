@@ -610,6 +610,7 @@
             "type": "melee",
             "attack_type": "crush",
             "max_range": 7,
+            "death_heard": 7,
             "sounds": {
                 "attack": 1449,
                 "defend": 1451,

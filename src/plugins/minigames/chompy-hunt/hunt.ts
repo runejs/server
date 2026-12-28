@@ -155,8 +155,9 @@ export const comesDown = async (toad: Npc, hunter: Player): Promise<void> => {
 };
 
 /**
- * Unshot, it flies away: so the RuneScape wiki's guide of 5 June 2007. UNVERIFIED (MT-90): that this is how it looks. chompy_death, Jagex's name notwithstanding,
- * has it climb forward out of sight in 54 cycles, as it has come; the fall is another movement, which ends as the dead one lies. A film would settle it.
+ * Unshot, it flies away: so the RuneScape wiki's guide of 5 June 2007. UNVERIFIED (MT-90): that this is how it looks. Lost City calls the
+ * movement chompy_death and Old School seagull_death, whose gulls leave no body; it climbs forward out of sight in 54 cycles, as the bird has come. The chompy's
+ * fall is another, which ends as the dead one lies. A film would settle it.
  */
 const FLIGHT_TICKS = 2;
 const fliesOff = async (bird: Npc): Promise<void> => {
