@@ -74,11 +74,13 @@ const joins = (player: Player): DialogueTree => {
             for (let given = 0; given < RAILINGS_NEEDED; given++) {
                 gives(player, RAILING);
             }
+            // With the railings, for whoever walks off before he speaks of it: he never does again
+            if (lacksHammer) {
+                gives(player, HAMMER);
+            }
         }),
         text => `The Dwarf Captain gives you six railings.`,
-        ...((lacksHammer
-            ? [lawgof => [Mood.neutral, `You'll need this hammer too.`], execute(() => gives(player, HAMMER))]
-            : []) as DialogueTree),
+        ...((lacksHammer ? [lawgof => [Mood.neutral, `You'll need this hammer too.`]] : []) as DialogueTree),
         lawgof => [Mood.neutral, `Report back to me once you've fixed the railings.`],
         player => [Mood.happy, `Yes Sir, Captain!`],
     ];

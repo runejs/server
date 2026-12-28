@@ -20,7 +20,7 @@ const TOOL_FOR: Record<number, number> = { [WINDOW.parts.safety]: PLIERS, [WINDO
 /**
  * The works' movements, by Jagex's names for them (mcannon_interface_...): each can only follow one that ends as it begins, which leaves one place
  * for every one of the twelve (measured part by part in the cache; the map is at the end of dwarf-cannon-should-be-so.md). The works tremble while
- * the safety is on, and stand still on the last picture with it off. The guides' order is the one way through without a jump: the switch off, the
+ * the safety is on, and stand still with it off; the gear without the spring goes round until something else is done. The guides' order is the one way through without a jump: the switch off, the
  * spring on, the gear; and either part may be turned back.
  */
 const Works = {

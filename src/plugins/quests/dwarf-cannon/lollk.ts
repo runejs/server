@@ -7,9 +7,10 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
+import { makesRoomAt } from '@plugins/quests/makes-room';
 import { Mood } from '@plugins/quests/mesanim';
 import { goesTo } from '@plugins/quests/the-grand-tree/people';
-import { waitsThere } from '@plugins/quests/waits-there';
+import { isStillThere, waitsThere } from '@plugins/quests/waits-there';
 import { LOLLK, Stage, goesFrom, stageOf } from './stages';
 
 /** Gilob's son, tied up in a crate at the end of the goblins' cave: dwarfchildtw1.rs2 and mcannon_crate.rs2, which the later games have alike. */
@@ -20,6 +21,9 @@ const STAYS_AT_MOST = 120;
 
 /** Each player frees one of their own, however many search the crate at once. */
 const freed = new WeakMap<Player, Npc>();
+/** Who is untying him just now: nothing holds them while room is made for him. */
+const unties = new WeakSet<Player>();
+const speaks = new WeakSet<Npc>();
 const goes = (lollk: Npc | undefined): void => {
     if (lollk?.exists) {
         lollk.despawn();
@@ -51,7 +55,10 @@ const thanks = (player: Player): DialogueTree => [
 ];
 
 const isThanked = async (player: Player, lollk: Npc): Promise<void> => {
-    if (!(await dialogue([player, { npc: lollk, key: 'lollk' }], thanks(player)))) {
+    speaks.add(lollk);
+    const isHeard = await dialogue([player, { npc: lollk, key: 'lollk' }], thanks(player));
+    speaks.delete(lollk);
+    if (!isHeard) {
         return;
     }
     player.sendMessage('The dwarf child runs off into the caverns.');
@@ -65,11 +72,19 @@ export const talkToLollk = async ({ player, npc }: NpcInteractionAction): Promis
     }
 };
 
+/** Not gone in the middle of his own words, however long they are read. */
+const staysAWhile = async (lollk: Npc): Promise<void> => {
+    await schedule(STAYS_AT_MOST);
+    while (speaks.has(lollk)) {
+        await schedule(1);
+    }
+};
+
 const comesOut = async (player: Player): Promise<Npc> => {
     const lollk = await activeWorld.spawnNpc(LOLLK, COMES_OUT_AT.copy(), 'SOUTH', 0, player.instance, { respawn: false });
     freed.set(player, lollk);
     const stopListening = player.onLogout(() => goes(lollk));
-    void schedule(STAYS_AT_MOST).then(() => {
+    void staysAWhile(lollk).then(() => {
         stopListening();
         goes(lollk);
     });
@@ -77,6 +92,9 @@ const comesOut = async (player: Player): Promise<Npc> => {
 };
 
 export const searchesLollksCrate = async ({ player }: ObjectInteractionAction): Promise<void> => {
+    if (unties.has(player)) {
+        return;
+    }
     player.sendMessage('You search the crate...');
     if (!isLookedFor(player) || freed.get(player)?.exists) {
         player.sendMessage('You search the crate but find nothing.');
@@ -89,6 +107,18 @@ export const searchesLollksCrate = async ({ player }: ObjectInteractionAction): 
         player.sendMessage(line);
     }
     if (!(await waitsThere(player, 0))) {
+        return;
+    }
+    // One of the three tiles the crate is searched from is the one he comes out on, and another's Lollk may stand there still
+    const stood = player.position.copy();
+    unties.add(player);
+    try {
+        await makesRoomAt(COMES_OUT_AT, player);
+    } finally {
+        unties.delete(player);
+    }
+    const hasSteppedAside = stood.equals(COMES_OUT_AT) && player.position.withinInteractionDistance(COMES_OUT_AT);
+    if (!isStillThere(player, hasSteppedAside ? player.position : stood)) {
         return;
     }
     const lollk = await comesOut(player);

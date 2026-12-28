@@ -300,13 +300,24 @@ describe('Dwarf Cannon, cut short', () => {
         async () => {
             set(Stage.seeksLollk);
             set(Stage.seeksLollk, them());
-            await put(BY_CRATE);
-            await put(new Position(BY_CRATE.x, BY_CRATE.y - 1, 0), them());
+            // The hero on the very tile he comes out on, whence the crate can be searched as well
+            await put(new Position(2571, 9851, 0));
+            await put(BY_CRATE, them());
             const crate = isAt([2571, 9850], 'Crate');
             const theirs = (await friend.look(8)).entities.find(crate)!;
             await hero.clicks('Search', crate);
             await clickInView(friend, time, theirs.ref, 'Search');
             await until(() => lollks().length === 2, 30);
+            // The client draws one figure a tile: everybody has one of their own, and is seen by both
+            const stand = [...lollks(), hero.player, them()].map(({ position: { x, y } }) => `${x},${y}`);
+            expect(new Set(stand).size).toBe(stand.length);
+            await time.advance(1);
+            for (const client of [hero.channel, friend]) {
+                const { entities, self } = await client.look(8);
+                const seen = entities.filter(isNamed('Lollk'));
+                expect(seen).toHaveLength(2);
+                expect(seen.filter(({ at }) => at.x === self.at.x && at.y === self.at.y)).toEqual([]);
+            }
             await leavesAndComesBack();
             expect(stage()).toBe(Stage.seeksLollk);
             await until(() => lollks().length <= 1, 10);
