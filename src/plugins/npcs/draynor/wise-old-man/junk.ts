@@ -8,7 +8,8 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * What the Wise Old Man finds in a bank or a pack that is of no use any more. Since 6 June 2005 he helps people "identify a few useless items from old quests" (Jagex); by RuneScape's
  * wiki of 22 October 2006 he searches a bank "for unneeded non-members quest items". So only the free quests' things are here; the members' in today's list came with patches
- * of 2014 and 2016. His words for each are RuneScape's (Wise Old Man/Item cleanup), what he looks for is both games'.
+ * of 2014 and 2016. His words for each are RuneScape's (Wise Old Man/Item cleanup), what he looks for is both games'; that there is no junk in
+ * a bank is the server of 2009's, that there is none in a pack RuneScape's.
  *
  * UNVERIFIED (RT-4): how he went about it in 2006, before either game had its window for this. RULED: he names what he finds, one thing after another, and takes NOTHING: whether
  * he took the things, or asked first, nobody knows. A film of him at somebody's bank would settle it.

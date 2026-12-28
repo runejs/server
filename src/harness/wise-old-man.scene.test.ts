@@ -172,13 +172,7 @@ describe('the Wise Old Man', () => {
 
     it.each([
         ['aereck', 'rs:father_aereck', 'Father Aereck', 'Oh, did he?', []],
-        [
-            'lawrence',
-            'rs:father_lawrence',
-            'Father Lawrence',
-            "Oh dear, he doesn't look like he's going to be able to read the message!",
-            [],
-        ],
+        ['lawrence', 'rs:father_lawrence', 'Father Lawrence', 'oh, msesesge for me.', []],
         ['priest', 'rs:high_priest', 'High Priest', 'May it be spiritually uplifting!', []],
         ['oracle', 'rs:oracle', 'Oracle', 'few do their own wisdom to me send!', []],
         [
@@ -206,6 +200,10 @@ describe('the Wise Old Man', () => {
             gives('rs:old_man_s_message');
             const before = worth();
             expect(await i.talkTo(name, answers)).toContain(words);
+            const isOfLawrence = (line: string): boolean =>
+                line.includes("he doesn't look like he's going to be able to read the message!");
+            expect(i.chat.some(isOfLawrence)).toBe(to === 'lawrence');
+            i.chat.length = 0;
             expect([held('rs:old_man_s_message'), favourOf(i.self())]).toEqual([0, undefined]);
             expect(worth()).not.toBe(before);
             receiver.kill(false);

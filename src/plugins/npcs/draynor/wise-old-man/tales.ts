@@ -13,6 +13,9 @@ import { hasConfession, hasWatchedTape, heardConfession } from '../bank-robbery/
  * reason: the others speak of the Wilderness after its fighting was taken out (December 2007) and of the God Wars (August 2007), and RuneScape took the random events
  * from him on 6 May 2009. What he says to who has done quests that are not built waits here for them.
  *
+ * So "a man named Arrav", "strange artifact", "four elements" and "How did it end?" are RuneScape's and 2009's against Old School's; and "RuneScape has three gods" is Old School's
+ * line with the world's name of 2006, for its "Gielinor".
+ *
  * UNVERIFIED (RT-5): that all of it was so in October 2006, and not only in August 2007; the titles of the menus, which are RuneScape's; which of his
  * hat's three answers is offered when; and the faces, which are ours. A film of 2005 to 2007 of him would settle them.
  */
@@ -187,11 +190,7 @@ const randomEvents: DialogueTree = [
     man => [Mood.neutral, 'Ah, I imagine you see a lot of those.'],
     man => [
         Mood.neutral,
-        "Creatures such as the rock golem, river troll and tree spirit dwell in places where adventurers frequently go to train their skills. While you're training you will often disturb one by accident. It will then get angry and attack you.",
-    ],
-    man => [
-        Mood.neutral,
-        'The safest way to deal with them is to run away immediately, but they sometimes drop valuable items if you kill them.',
+        "Creatures such as the rock golem, river troll and tree spirit dwell in places where adventurers frequently go to train their skills. While you're training you will often disturb one by accident. It will then get angry and attack you. The safest way to deal with them is to run away immediately, but they sometimes drop valuable items if you kill them.",
     ],
     ...askMore,
 ];

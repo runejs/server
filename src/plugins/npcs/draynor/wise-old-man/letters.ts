@@ -2,7 +2,7 @@ import type { itemInteractionActionHandler } from '@engine/action/pipe/item-inte
 import { type NpcInteractionActionHook, PASS } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { wrapText } from '@engine/util/strings';
-import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { showScroll } from '@plugins/items/books/papers.plugin';
@@ -93,7 +93,9 @@ export const CORRESPONDENTS: Record<Receiver, Correspondent> = {
             player => [Mood.neutral, 'The Wise Old Man of Draynor Village sent you this message about your drinking habits!'],
             giver => [Mood.drunk, 'mssge? wha messsge?'],
             giver => [Mood.drunk, 'oh, msesesge for me.'],
-            text => "Oh dear, he doesn't look like he's going to be able to read the message!",
+            leadTo(player => [
+                execute(() => player.sendMessage("Oh dear, he doesn't look like he's going to be able to read the message!")),
+            ]),
         ],
         says: {
             prayer: [giver => [Mood.drunk, 'in nomine saradomini, blah blah blah...']],

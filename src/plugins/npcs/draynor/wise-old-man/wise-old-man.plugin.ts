@@ -28,7 +28,7 @@ const introduction = (player: Player): DialogueTree => [
     player => [Mood.quiz, "So what's a sage doing here?"],
     man => [
         Mood.neutral,
-        "I've spent most of my life studying this world in which we live. I've strode through the depths of the deadliest dungeons, roamed the murky jungles of Karamja, meditated on the glories of Saradomin on Entrana, and read dusty tomes in the Library of Varrock.",
+        "I've spent most of my life studying this world in which we live. I've strode through the depths of the deadliest dungeons, roamed the murky jungles of Karamja, meditated on the glories of Saradomin on Entrana, and read some dusty tomes in the Library of Varrock.",
     ],
     man => [Mood.neutral, "Now I'm not as young as I used to be, I'm settling here where it's peaceful."],
     ...(questProgressOf(player, 'rs:vampire_slayer') === 'complete'
