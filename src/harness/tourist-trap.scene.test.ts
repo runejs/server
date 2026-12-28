@@ -459,10 +459,12 @@ describe('The Tourist Trap', () => {
     it(
         'brings Ana to her mother, who waves, and teaches two skills for it',
         async () => {
+            // A blow shuts the scroll, and thirst is one
+            gives('rs:waterskin_4');
             await walker.go(3304, 3111, 2);
             const [fletching, thieving] = (['fletching', 'thieving'] as const).map(skill => walker.me.skills.get(skill).exp);
             journal.splice(0);
-            const reunion = said(await walker.talk('Irena', ['Fletching.', 'Thieving'], 'Talk-to', 12));
+            const reunion = said(await walker.talk('Irena', ['Fletching.', 'Thieving']));
             expect(reunion).toContain(`Hey great, there's my Mum!`);
             expect(reunion).toContain(`I'm sure we'll have a barrel of laughs!`);
             expect(reunion).toContain('Ana gives you a wrought iron key...');
