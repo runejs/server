@@ -1,8 +1,9 @@
 {
     "___": "Items whose look follows what a stack carries. A degrading item has its points, the item shown at each quarter once it has been used (100, 75, 50, 25), the one shown broken (0), and the coins a missing point costs to repair. A stack is always shown as the item its points give; a fresh one (never used) as the family's own item.",
-    "___barrows": "Late 2006: 1000 points, one on entering combat and one per 90 ticks in combat; 100 on first use; broken at 0, no bonuses, cannot be worn; dropped, a used piece breaks. Repair: 100 coins a point for a weapon, 90 a body, 80 legs, 60 a helm.",
+    "___barrows": "Late 2006: 1000 points, one on entering combat and one per 90 ticks in combat; 100 on first use; broken at 0, no bonuses, cannot be worn; dropped, a used piece breaks. `called` is what the game calls the piece as it wears: on films of 25 June 2006 to 30 September 2007 (jioPD0M1GQ0, bRGB3MhChU4, AeMRG94A5KY, eNKhGfNIL8U) and in OSRS. UNVERIFIED (FL-3): Karil's coif and Guthan's skirt, which neither has. A film of either would settle it. Repair: 100 coins a point for a weapon, 90 a body, 80 legs, 60 a helm.",
     "rs:dharoks_helm": {
         "degrades": {
+            "called": "Dharok's helmet",
             "points": 1000,
             "stages": ["rs:dharoks_helm_100", "rs:dharoks_helm_75", "rs:dharoks_helm_50", "rs:dharoks_helm_25"],
             "broken": "rs:dharoks_helm_0",
@@ -11,6 +12,7 @@
     },
     "rs:dharoks_platebody": {
         "degrades": {
+            "called": "Dharok's body",
             "points": 1000,
             "stages": ["rs:dharoks_body_100", "rs:dharoks_body_75", "rs:dharoks_body_50", "rs:dharoks_body_25"],
             "broken": "rs:dharoks_body_0",
@@ -19,6 +21,7 @@
     },
     "rs:dharoks_platelegs": {
         "degrades": {
+            "called": "Dharok's legs",
             "points": 1000,
             "stages": ["rs:dharoks_legs_100", "rs:dharoks_legs_75", "rs:dharoks_legs_50", "rs:dharoks_legs_25"],
             "broken": "rs:dharoks_legs_0",
@@ -27,6 +30,7 @@
     },
     "rs:dharoks_axe:0": {
         "degrades": {
+            "called": "Dharok's weapon",
             "points": 1000,
             "stages": ["rs:dharoks_axe:1", "rs:dharoks_axe:2", "rs:dharoks_axe:3", "rs:dharoks_axe:4"],
             "broken": "rs:dharoks_axe:5",
@@ -35,6 +39,7 @@
     },
     "rs:guthans_helm": {
         "degrades": {
+            "called": "Guthan's helmet",
             "points": 1000,
             "stages": ["rs:guthans_helm_100", "rs:guthans_helm_75", "rs:guthans_helm_50", "rs:guthans_helm_25"],
             "broken": "rs:guthans_helm_0",
@@ -43,6 +48,7 @@
     },
     "rs:guthans_platebody": {
         "degrades": {
+            "called": "Guthan's body",
             "points": 1000,
             "stages": ["rs:guthans_body_100", "rs:guthans_body_75", "rs:guthans_body_50", "rs:guthans_body_25"],
             "broken": "rs:guthans_body_0",
@@ -51,6 +57,7 @@
     },
     "rs:guthans_chainskirt": {
         "degrades": {
+            "called": "Guthan's skirt",
             "points": 1000,
             "stages": ["rs:guthans_skirt_100", "rs:guthans_skirt_75", "rs:guthans_skirt_50", "rs:guthans_skirt_25"],
             "broken": "rs:guthans_skirt_0",
@@ -59,6 +66,7 @@
     },
     "rs:guthans_warspear": {
         "degrades": {
+            "called": "Guthan's weapon",
             "points": 1000,
             "stages": ["rs:guthans_spear_100", "rs:guthans_spear_75", "rs:guthans_spear_50", "rs:guthans_spear_25"],
             "broken": "rs:guthans_spear_0",
@@ -67,6 +75,7 @@
     },
     "rs:veracs_helm": {
         "degrades": {
+            "called": "Verac's helmet",
             "points": 1000,
             "stages": ["rs:veracs_helm_100", "rs:veracs_helm_75", "rs:veracs_helm_50", "rs:veracs_helm_25"],
             "broken": "rs:veracs_helm_0",
@@ -75,6 +84,7 @@
     },
     "rs:veracs_brassard": {
         "degrades": {
+            "called": "Verac's body",
             "points": 1000,
             "stages": ["rs:veracs_top_100", "rs:veracs_top_75", "rs:veracs_top_50", "rs:veracs_top_25"],
             "broken": "rs:veracs_top_0",
@@ -83,6 +93,7 @@
     },
     "rs:veracs_plateskirt": {
         "degrades": {
+            "called": "Verac's skirt",
             "points": 1000,
             "stages": ["rs:veracs_skirt_100", "rs:veracs_skirt_75", "rs:veracs_skirt_50", "rs:veracs_skirt_25"],
             "broken": "rs:veracs_skirt_0",
@@ -91,6 +102,7 @@
     },
     "rs:veracs_flail": {
         "degrades": {
+            "called": "Verac's weapon",
             "points": 1000,
             "stages": ["rs:veracs_flail_100", "rs:veracs_flail_75", "rs:veracs_flail_50", "rs:veracs_flail_25"],
             "broken": "rs:veracs_flail_0",
@@ -99,6 +111,7 @@
     },
     "rs:torags_helm": {
         "degrades": {
+            "called": "Torag's helmet",
             "points": 1000,
             "stages": ["rs:torags_helm_100", "rs:torags_helm_75", "rs:torags_helm_50", "rs:torags_helm_25"],
             "broken": "rs:torags_helm_0",
@@ -107,6 +120,7 @@
     },
     "rs:torags_platebody": {
         "degrades": {
+            "called": "Torag's body",
             "points": 1000,
             "stages": ["rs:torags_body_100", "rs:torags_body_75", "rs:torags_body_50", "rs:torags_body_25"],
             "broken": "rs:torags_body_0",
@@ -115,6 +129,7 @@
     },
     "rs:torags_platelegs": {
         "degrades": {
+            "called": "Torag's legs",
             "points": 1000,
             "stages": ["rs:torags_legs_100", "rs:torags_legs_75", "rs:torags_legs_50", "rs:torags_legs_25"],
             "broken": "rs:torags_legs_0",
@@ -123,6 +138,7 @@
     },
     "rs:torags_hammers": {
         "degrades": {
+            "called": "Torag's weapon",
             "points": 1000,
             "stages": ["rs:torags_hammer_100", "rs:torags_hammer_75", "rs:torags_hammer_50", "rs:torags_hammer_25"],
             "broken": "rs:torags_hammer_0",
@@ -131,6 +147,7 @@
     },
     "rs:karils_coif": {
         "degrades": {
+            "called": "Karil's coif",
             "points": 1000,
             "stages": ["rs:karils_coif_100", "rs:karils_coif_75", "rs:karils_coif_50", "rs:karils_coif_25"],
             "broken": "rs:karils_coif_0",
@@ -139,6 +156,7 @@
     },
     "rs:karils_leathertop": {
         "degrades": {
+            "called": "Karil's body",
             "points": 1000,
             "stages": ["rs:karils_top_100", "rs:karils_top_75", "rs:karils_top_50", "rs:karils_top_25"],
             "broken": "rs:karils_top_0",
@@ -147,6 +165,7 @@
     },
     "rs:karils_leatherskirt": {
         "degrades": {
+            "called": "Karil's skirt",
             "points": 1000,
             "stages": ["rs:karils_skirt_100", "rs:karils_skirt_75", "rs:karils_skirt_50", "rs:karils_skirt_25"],
             "broken": "rs:karils_skirt_0",
@@ -155,6 +174,7 @@
     },
     "rs:karils_crossbow": {
         "degrades": {
+            "called": "Karil's weapon",
             "points": 1000,
             "stages": ["rs:karils_x_bow_100", "rs:karils_x_bow_75", "rs:karils_x_bow_50", "rs:karils_x_bow_25"],
             "broken": "rs:karils_x_bow_0",
@@ -163,6 +183,7 @@
     },
     "rs:ahrims_hood": {
         "degrades": {
+            "called": "Ahrim's hood",
             "points": 1000,
             "stages": ["rs:ahrims_hood_100", "rs:ahrims_hood_75", "rs:ahrims_hood_50", "rs:ahrims_hood_25"],
             "broken": "rs:ahrims_hood_0",
@@ -171,6 +192,7 @@
     },
     "rs:ahrims_robetop": {
         "degrades": {
+            "called": "Ahrim's body",
             "points": 1000,
             "stages": ["rs:ahrims_top_100", "rs:ahrims_top_75", "rs:ahrims_top_50", "rs:ahrims_top_25"],
             "broken": "rs:ahrims_top_0",
@@ -179,6 +201,7 @@
     },
     "rs:ahrims_robeskirt": {
         "degrades": {
+            "called": "Ahrim's skirt",
             "points": 1000,
             "stages": ["rs:ahrims_skirt_100", "rs:ahrims_skirt_75", "rs:ahrims_skirt_50", "rs:ahrims_skirt_25"],
             "broken": "rs:ahrims_skirt_0",
@@ -187,6 +210,7 @@
     },
     "rs:ahrims_staff": {
         "degrades": {
+            "called": "Ahrim's weapon",
             "points": 1000,
             "stages": ["rs:ahrims_staff_100", "rs:ahrims_staff_75", "rs:ahrims_staff_50", "rs:ahrims_staff_25"],
             "broken": "rs:ahrims_staff_0",

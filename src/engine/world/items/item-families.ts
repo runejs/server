@@ -9,6 +9,8 @@ import { type Item, type ItemData, cleanData } from './item';
  */
 
 export interface DegradesConfig {
+    /** What the game calls it when it tells of its wear: "Torag's helmet". */
+    called: string;
     points: number;
     /** The items shown once used, at each quarter from full: 100, 75, 50, 25. */
     stages: string[];
@@ -20,6 +22,7 @@ export interface DegradesConfig {
 
 export interface DegradingFamily {
     key: string;
+    called: string;
     baseId: number;
     stageIds: number[];
     brokenId: number;
@@ -176,6 +179,7 @@ export const loadItemFamilies = (path: string, items: Record<string, ItemDetails
         }
         families.push({
             key,
+            called: degrades.called,
             baseId: base.gameId,
             stageIds: degrades.stages.map(stage => idOf(stage, key)),
             brokenId: idOf(degrades.broken, key),

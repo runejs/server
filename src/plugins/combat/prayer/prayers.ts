@@ -315,9 +315,14 @@ export const togglePrayer = (player: Player, prayer: Prayer): void => {
 
 /**
  * Prays at an altar: the points come back up to the amount, which is the level for an ordinary altar and
- * more for one that boosts.
+ * more for one that boosts. `recharged` is what an altar with words of its own says.
  */
-export const prayAtAltar = (player: Player, animation?: number, amount = player.skills.prayer.levelForExp): void => {
+export const prayAtAltar = (
+    player: Player,
+    animation?: number,
+    amount = player.skills.prayer.levelForExp,
+    recharged = 'You recharge your prayer points.',
+): void => {
     const current = player.skills.prayer.level;
     if (current >= amount) {
         // On film with the small letter, 24 August 2005 (Rif_5-90nkI, at 0:07), and in Lost City 377. The capital came with the
@@ -326,7 +331,7 @@ export const prayAtAltar = (player: Player, animation?: number, amount = player.
         return;
     }
     const boosting = current >= player.skills.prayer.levelForExp;
-    player.sendMessage(boosting ? 'You boost your prayer points.' : 'You recharge your prayer points.');
+    player.sendMessage(boosting ? 'You boost your prayer points.' : recharged);
     if (animation !== undefined) {
         player.playAnimation(animation);
     }

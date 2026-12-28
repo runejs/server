@@ -282,7 +282,10 @@ const homeTeleporting = new WeakSet<Player>();
 
 /**
  * The home teleport recharges for 30 minutes (the RuneScape wiki's Lumbridge Home Teleport, until 28 March 2011),
- * kept with the player over logout; the wait is told in whole minutes, rounded up.
+ * kept with the player over logout; the wait is told in whole minutes, rounded up. The line is on film, 3 March 2007 (azPOMX71EV4, 1:50), and
+ * in OSRS (3275 t878, t15580).
+ *
+ * UNVERIFIED (FL-1): what is said with a single minute left. A film or a recording of it would settle it.
  */
 const HOME_TELEPORT_RECHARGE_MS = 30 * 60 * 1000;
 const HOME_TELEPORT_CAST_AT = 'home_teleport_cast_at';
@@ -294,11 +297,7 @@ const homeTeleportRecharging = (player: Player): boolean => {
         return false;
     }
     const minutes = Math.ceil(left / 60_000);
-    player.sendMessage(
-        minutes === 1
-            ? 'You need to wait another 1 minute before casting the spell'
-            : `You need to wait another ${minutes} minutes to cast the spell`,
-    );
+    player.sendMessage(`You need to wait another ${minutes} minute${minutes === 1 ? '' : 's'} to cast this spell.`);
     return true;
 };
 

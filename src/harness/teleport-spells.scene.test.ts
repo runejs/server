@@ -281,7 +281,7 @@ describe('teleport spells', () => {
         expect(within(1, 3221, 3218)).toBe(true);
         expect(self().savedMetadata[HOME_CAST_AT]).toBeDefined();
         await cast(HOME, 3);
-        expect(await chat()).toContain('You need to wait another 30 minutes to cast the spell');
+        expect(await chat()).toContain('You need to wait another 30 minutes to cast this spell.');
         expect(stillHere()).toBe(true);
     });
 });
