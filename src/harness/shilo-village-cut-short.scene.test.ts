@@ -6,7 +6,7 @@ import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { SWAMP_GAS } from '@plugins/npcs/shilo-village/green-mist';
 import { SHILO_VILLAGE_JOURNAL } from '@plugins/quests/shilo-village/journal';
 import { TOMB } from '@plugins/quests/shilo-village/queen';
-import { Item, QUEST_ID, Stage, notesOf, stageOf } from '@plugins/quests/shilo-village/stages';
+import { Item, QUEST_ID, Stage, isDone, notesOf, stageOf } from '@plugins/quests/shilo-village/stages';
 import { SMOKE_SOUND } from '@plugins/random-events/core/smoke';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -15,6 +15,7 @@ import { Fighter } from './util/cut-short';
 import { atFeet, fillPack } from './util/full-pack';
 import { questAt } from './util/quest-at';
 import { SentToPlayer } from './util/sent';
+import { stepsAsideAsHeld } from './util/steps-aside';
 import { told } from './util/told';
 import { Walker } from './util/walker/walker';
 
@@ -421,6 +422,37 @@ describe('Shilo Village, cut short', () => {
             expect([back.position.x, back.position.y, back.position.level]).toEqual([2931, 2953, 0]);
             expect(stageOf(back)).toBe(Stage.leftAhZaRhoon);
             expect(hero.stands().held).toBe(false);
+        },
+        PLAY,
+    );
+
+    it(
+        'is spoken to by Zadimus and by Rashiliyia, going free or laid to rest, though they have taken a step meanwhile',
+        async () => {
+            // Nobody strikes here, who would shut their boxes
+            inQuest(Stage.leftAhZaRhoon);
+            carries(Item.zadimus);
+            hale();
+            await put(2809, 3086);
+            stepsAsideAsHeld(walker.me);
+            await walker.item(Item.zadimus, 'Bury');
+            expect(heard(await walker.outcome())).toContain('Let me rest in a sacred place');
+
+            inQuest(Stage.hasRemains);
+            carries(Item.remains);
+            stepsAsideAsHeld(walker.me);
+            await walker.item(Item.remains, 'Drop');
+            expect(heard(await walker.outcome(['Yes, I am sure.'], 10))).toContain('I have plans and people to execute!');
+            expect(walker.count(Item.remains)).toBe(0);
+
+            inQuest(Stage.hasRemains);
+            carries(Item.remains);
+            await put(2766, 9367);
+            stepsAsideAsHeld(walker.me);
+            const freed = heard(await walker.useOn(Item.remains, 'Tomb dolmen', 'object', { quiet: 8 }));
+            expect(freed).toContain('You have my gratitude for releasing my spirit.');
+            expect([isDone(walker.me), walker.count(Item.remains)]).toEqual([true, 0]);
+            await walker.closeScreen();
         },
         PLAY,
     );

@@ -8,7 +8,7 @@ import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { Mood } from '@plugins/quests/mesanim';
-import { waitsThere } from '@plugins/quests/waits-there';
+import { waitsBeside } from '@plugins/quests/waits-there';
 import { endsAt, isWithUs } from '@plugins/skills/agility/held';
 import { CLIMBING, Glide, Sound, glide, hurt, keepsFooting, pDelay, walkOver, walkOverTo } from '@plugins/skills/agility/obstacles';
 import { hasAgility } from '@plugins/skills/agility/shortcut-moves';
@@ -235,7 +235,7 @@ export const laysToRest = async ({ player }: ItemOnObjectAction): Promise<void> 
     );
     const at = freeTileAround(player, player.position, 1, 1) ?? player.position.copy();
     comesInMist(player, at);
-    if (!(await waitsThere(player, 0)) || stageOf(player) !== Stage.hasRemains || !carries(player, Item.remains)) {
+    if (!(await waitsBeside(player, 0)) || stageOf(player) !== Stage.hasRemains || !carries(player, Item.remains)) {
         return;
     }
     const queen = await activeWorld.spawnNpc(RASHILIYIA, at, 'SOUTH', 0, player.instance, { respawn: false });

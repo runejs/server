@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { Mood } from '@plugins/quests/mesanim';
-import { waitsThere } from '@plugins/quests/waits-there';
+import { waitsBeside, waitsThere } from '@plugins/quests/waits-there';
 import { puffOfSmoke } from '@plugins/random-events/core/smoke';
 import { Item, carries, gives, says } from './stages';
 
@@ -69,7 +69,7 @@ const riseAsTheyBury = async (player: Player): Promise<void> => {
 
 export const buriesZadimus = async (player: Player): Promise<void> => {
     player.sendMessage('You feel an unearthly compunction to bury this corpse!');
-    if (!(await waitsThere(player, 1)) || !carries(player, Item.zadimus)) {
+    if (!(await waitsBeside(player, 1)) || !carries(player, Item.zadimus)) {
         return;
     }
     if (areaContains(SACRED_GROUND, player.position)) {

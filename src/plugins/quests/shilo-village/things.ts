@@ -10,7 +10,7 @@ import { freeTileAround } from '@plugins/combat/core/squares';
 import { showScroll } from '@plugins/items/books/papers.plugin';
 import type { DropRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
-import { waitsThere } from '@plugins/quests/waits-there';
+import { waitsBeside } from '@plugins/quests/waits-there';
 import { SMOKE_SOUND, puffOfSmoke } from '@plugins/random-events/core/smoke';
 import { hurt } from '@plugins/skills/agility/obstacles';
 import { buriesZadimus } from './burial';
@@ -383,14 +383,14 @@ const goesFree = async (player: Player): Promise<void> => {
     const { instance } = player;
     const at = freeTileAround(player, player.position, 1, 1) ?? player.position.copy();
     player.playAnimation(REACHES_DOWN);
-    if (!loses(player, Item.remains) || !(await waitsThere(player, 0))) {
+    if (!loses(player, Item.remains) || !(await waitsBeside(player, 0))) {
         return;
     }
     const lying = instance.spawnWorldItem({ itemId: gameId(Item.remains), amount: 1 }, at.copy(), { owner: player, expires: 5 });
-    const isThere = await waitsThere(player, 1);
+    const isThere = await waitsBeside(player, 1);
     puffOfSmoke(instance, at);
     player.playSound(SMOKE_SOUND.comes);
-    const isStillThere = isThere && (await waitsThere(player, 1));
+    const isStillThere = isThere && (await waitsBeside(player, 1));
     if (!lying.removed) {
         instance.despawnWorldItem(lying);
     }
