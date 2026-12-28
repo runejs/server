@@ -11,6 +11,12 @@
         "from": [[2762, 2989, 0]],
         "at": [[2760, 9389, 0], [2765, 2976, 0]]
     },
+    "Rashiliyia's tomb, out again: up its rocks, through its gate and out of the hill": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2928, 9511, 0]],
+        "at": [[2929, 9515, 0], [2929, 9518, 0], [2916, 3093, 0]]
+    },
     "Rashiliyia's tomb: through the hill's doors behind the palms, its gate, and down its rocks": {
         "in": "src/plugins/quests/shilo-village",
         "quest": "rs:shilo_village",
