@@ -102,6 +102,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Kept 28 February 2007
     'rs:monks_friend': ["You have completed the Monk's Friend Quest!", '1 Quest Point', '8 Law Runes', '2000 Woodcutting XP'],
     // Kept 5 February 2007
+    // Not among those screenshots: the RuneScape wiki's picture of 9 May 2007, before the quest was remade
+    'rs:murder_mystery': ['You have completed the Murder Mystery Quest!', '3 Quest Points', '2000 coins', '1406 Crafting XP'],
     'rs:nature_spirit': [
         'You have completed the Nature Spirit Quest!',
         '2 Quest Points',
@@ -195,6 +197,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
+    'rs:murder_mystery': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
     'rs:tree_gnome_village': 260,
@@ -270,6 +273,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:jungle_potion',
         // UNVERIFIED (CQ-115): nobody has heard it
         'rs:monks_friend',
+        // UNVERIFIED (MT-89): nobody has heard it
+        'rs:murder_mystery',
         // UNVERIFIED (CQ-113): nobody has heard it
         'rs:nature_spirit',
         // UNVERIFIED (CQ-108): nobody has heard it
