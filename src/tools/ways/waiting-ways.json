@@ -98,15 +98,5 @@
     "The middle of the Stronghold course's rope, which is crossed from its ends": ["4059 cross"],
     "Troll Romance, which is not built": ["5007 enter", "5008 enter"],
     "Underground Pass, which is not built": ["3213 enter"],
-    "Watchtower, which is not built": [
-        "2804 enter",
-        "2805 enter",
-        "2806 enter",
-        "2807 enter",
-        "2808 enter",
-        "2809 enter",
-        "2810 enter",
-        "2811 enter"
-    ],
     "Zogre Flesh Eaters, which is not built": ["6878 climb-over", "6879 climb-over"]
 }

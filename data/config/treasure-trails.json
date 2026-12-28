@@ -3333,8 +3333,7 @@
                     "y": 3030,
                     "level": 0
                 },
-                "guardian": "saradomin",
-                "waitsFor": "rs:watch_tower"
+                "guardian": "saradomin"
             },
             {
                 "scroll": 3550,

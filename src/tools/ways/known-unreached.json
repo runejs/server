@@ -264,13 +264,6 @@
         "37_151": ["object 411","rs:blessed_spider","rs:ogre","rs:sir_carl","rs:sir_harry","rs:sir_jerro","rs:zombie","rs:zombie:75"],
         "38_151": ["rs:blessed_spider","rs:giant_bat","rs:goblin_with_spear","rs:zombie","rs:zombie:75"]
     },
-    "quest: Watchtower": {
-        "39_47 by Gu'Tanoth": ["rs:ogre"],
-        "39_48 by Gu'Tanoth": ["rs:grew","rs:ogre:115"],
-        "39_147 skavid caves": ["object 450","object 452","object 453","rs:rat"],
-        "40_47 Gorad's island": ["rs:gorad","rs:ogre:115","rs:toban"],
-        "40_147 the ogre enclave": ["rs:blue_dragon","rs:giant_bat","rs:greater_demon","rs:ogre_chieftain","rs:ogre_shaman","rs:skeleton","rs:spider"]
-    },
     "quest: Zogre Flesh Eaters": {
         "38_47 Jiggig": ["rs:skogre","rs:skogre:2056","rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2051","rs:zogre:2052","rs:zogre:2053","rs:zogre:2054","rs:zogre:2055"],
         "38_146 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048"],
