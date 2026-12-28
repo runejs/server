@@ -7,9 +7,11 @@ import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Direction } from '@engine/world/direction';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import { waitsThere } from '@plugins/quests/waits-there';
@@ -44,13 +46,14 @@ const box = (player: Player, ...lines: string[]): Promise<boolean> =>
     );
 const boxed = (player: Player, tree: DialogueTree): Promise<boolean> => dialogue([player, ANA], tree);
 
-/** The barrel lifted, held and set down on something: each movement begins where the one before it ends. */
-const setsBarrelOn = async (player: Player): Promise<void> => {
+/** The barrel lifted, held and set down on something: each movement begins where the one before it ends. The third has it out of the hands: `isSet` shows it there. */
+const setsBarrelOn = async (player: Player, isSet: () => unknown): Promise<void> => {
     player.playAnimation(endsWithTick(Movement.lifts, 47));
     await pause(lasts(47));
     player.playAnimation(Movement.holds);
     await pause(1);
     player.playAnimation(Movement.setsDown);
+    await isSet();
     await pause(lasts(34));
 };
 /** Whether Ana, if she is there, came with them. */
@@ -75,6 +78,7 @@ interface CartEnd {
     at: Position;
     /** As far as it is seen to roll along its rails. */
     rollsTo: Position;
+    faces: Direction;
     /** The tile behind it on the rails, from which one looks the way it rolls. */
     boardsFrom: Position;
     /** Where one gets out who has ridden to this end. */
@@ -84,6 +88,7 @@ interface CartEnd {
 const BY_LIFT: CartEnd = {
     at: new Position(3303, 9417, 0),
     rollsTo: new Position(3312, 9417, 0),
+    faces: 'EAST',
     boardsFrom: new Position(3302, 9417, 0),
     getsOutAt: new Position(3302, 9417, 0),
     says: `You appear back in the barrel loading room. A nearby slave looks surprised to see you popping out of the cart.`,
@@ -91,6 +96,7 @@ const BY_LIFT: CartEnd = {
 const BY_ANA: CartEnd = {
     at: new Position(3318, 9430, 0),
     rollsTo: new Position(3318, 9421, 0),
+    faces: 'SOUTH',
     boardsFrom: new Position(3318, 9431, 0),
     getsOutAt: new Position(3319, 9431, 0),
     says: `You appear in a large open room with what looks like lots of miners working away. This is a very rough looking area, the miners look like they're on their last legs.`,
@@ -107,17 +113,29 @@ export const looksAtCart = ({ player, object }: ObjectInteractionAction): Promis
 
 const FULL_CART = 'rs:minecart';
 const EMPTY_CART = 'rs:minecart:4981';
-const ROLLS_FOR = 5;
+/** Nine tiles, two of them a tick, and one more in which it is seen to arrive. */
+const ROLLS_FOR = 6;
 /** Of 0.87 seconds each: as long as it rolls. */
 const ROLLS_HEARD = 4;
-const rolls = async (player: Player, form: string, from: Position, to: Position): Promise<void> => {
-    const cart: Npc = await activeWorld.spawnNpc(form, from.copy(), 'SOUTH', 0, player.personalInstance, { respawn: false });
+/** For who has sent it alone. It stands there for a tick before it rolls: sent off in the tick it comes, it would first be drawn two tiles on. */
+const cartStands = (player: Player, form: string, at: Position, faces: Direction): Promise<Npc> =>
+    activeWorld.spawnNpc(form, at.copy(), faces, 0, player.personalInstance, { respawn: false });
+const rolls = async (player: Player, cart: Npc, to: Position): Promise<void> => {
     cart.walkingQueue.speed = 'run';
     cart.pathfinding.walkTo(to.copy(), { pathingSearchRadius: 16 });
     player.playSound('rs:sound/tt_cart_loop', ROLLS_HEARD);
     await pause(ROLLS_FOR);
     if (cart.exists) {
         cart.despawn();
+    }
+};
+/** The map's cart is out of sight for as long as another stands or rolls in its place, and back in the tick that one goes. */
+const inItsPlace = async (player: Player, object: LandscapeObject, goes: () => Promise<void>): Promise<void> => {
+    showLocAs(player, object, null);
+    try {
+        await goes();
+    } finally {
+        showLocAs(player, object, object.objectId);
     }
 };
 
@@ -171,8 +189,11 @@ const ridesCart = async (player: Player, object: LandscapeObject): Promise<void>
         await pause(lasts(50));
         try {
             player.setUnseen(true);
-            showLocAs(player, object, null, ROLLS_FOR + 1);
-            await rolls(player, EMPTY_CART, from.at, from.rollsTo);
+            await inItsPlace(player, object, async () => {
+                const cart = await cartStands(player, EMPTY_CART, from.at, from.faces);
+                await pause(1);
+                await rolls(player, cart, from.rollsTo);
+            });
         } finally {
             player.setUnseen(false);
         }
@@ -213,10 +234,18 @@ export const putsAnaInCart = async ({ player, object }: ItemOnObjectAction): Pro
     update(player, { ana: 'mineCart' });
     reaches(player, Stage.anaInCart);
     await onObstacle(player, async () => {
-        await setsBarrelOn(player);
-        showLocAs(player, object, null, 2 * ROLLS_FOR + 1);
-        await rolls(player, FULL_CART, BY_ANA.at, BY_ANA.rollsTo);
-        await rolls(player, EMPTY_CART, BY_ANA.rollsTo, BY_ANA.at);
+        let loaded: Promise<void> | undefined;
+        await setsBarrelOn(player, () => {
+            loaded = inItsPlace(player, object, async () => {
+                const full = await cartStands(player, FULL_CART, BY_ANA.at, BY_ANA.faces);
+                await pause(lasts(34));
+                await rolls(player, full, BY_ANA.rollsTo);
+                const empty = await cartStands(player, EMPTY_CART, BY_ANA.rollsTo, 'NORTH');
+                await pause(1);
+                await rolls(player, empty, BY_ANA.at);
+            });
+        });
+        await loaded;
     });
     await box(player, `You carefully place Ana in the barrel into the mine cart. Soon the cart moves out of sight and then it returns.`);
 };
@@ -426,11 +455,15 @@ export const putsAnaOnWagon = async ({ player }: ItemOnObjectAction): Promise<vo
         return;
     }
     takeExactly(player, [ANA_IN_BARREL, 1]);
-    update(player, { ana: 'wagon', driverWaits: false });
-    reaches(player, Stage.anaOnWagon);
+    // Seen on the wagon as she is set down, and there whatever comes between
+    const isOnWagon = evenIfTheyLeave(player, () => {
+        update(player, { ana: 'wagon', driverWaits: false });
+        reaches(player, Stage.anaOnWagon);
+    });
     if (await waitsThere(player, 0)) {
-        await onObstacle(player, () => setsBarrelOn(player));
+        await onObstacle(player, () => setsBarrelOn(player, isOnWagon));
     }
+    isOnWagon();
     await box(
         player,
         `You place Ana (In the barrel) carefully on the cart. This was the last barrel to go on the cart, but the cart driver doesn't seem to be in any rush to get going. And the desert heat will soon get to Ana.`,

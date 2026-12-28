@@ -1,6 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
+import { locShownAs } from '@plugins/quests/personal-locs';
 import { ANA_SPAWN } from '@plugins/quests/the-tourist-trap/ana';
 import { isInCamp } from '@plugins/quests/the-tourist-trap/guards';
 import { Stage, isDone, stageOf, stateOf } from '@plugins/quests/the-tourist-trap/stages';
@@ -8,19 +10,20 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
 import type { Lockstep } from './time';
-import { type Entry, keepJournal } from './util/journal';
+import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
 
-/**
- * The Tourist Trap on foot and by the client: Irena, the captain and a bet on him, caught armed and out by the window, the slave's clothes, a pineapple
- * for a guard and what it costs, Ana in a barrel, up the shaft and out on the wagon. What must be so: plans/server/review/quest-the-tourist-trap.md.
- */
 const CLIMBS = 5039;
 const CLIMBS_BADLY = 5043;
 /** Of 47 cycles and of 50, in two ticks of 30 each. */
 const LIFTS_BARREL = { id: 5050, delay: 13 };
 const JUMPS_IN = { id: 5049, delay: 10 };
+const SETS_DOWN = 5052;
 
+/**
+ * The Tourist Trap on foot and by the client: Irena, the captain and a bet on him, caught armed and out by the window, the slave's clothes, a pineapple
+ * for a guard and what it costs, Ana in a barrel, up the shaft and out on the wagon. What must be so: plans/server/review/quest-the-tourist-trap.md.
+ */
 describe('The Tourist Trap', () => {
     const PLAY = 2_400_000;
     const GATE = { x: 3273, y: 3028 };
@@ -47,6 +50,42 @@ describe('The Tourist Trap', () => {
 
     const stage = (): number => stageOf(walker.me);
     const said = (lines: string[]): string => lines.join(' / ');
+    /**
+     * Watches the rails tick by tick as something is done: there is one cart at all times, the map's or another, never none and never two; each other stands where
+     * it starts before it rolls, and is seen where it arrives. Gives their kinds, and how long after the barrel was out of the hands the first was there.
+     */
+    const watchesCart = async (
+        at: { x: number; y: number },
+        does: () => Promise<void>,
+        turnsAt: typeof at,
+    ): Promise<[string[], number]> => {
+        const { object: cart } = scene.world.findObjectAtLocation(walker.me, 2684, new Position(at.x, at.y, 0));
+        const seen: { tick: number; isThere: boolean; others: { key: string; x: number; y: number }[] }[] = [];
+        const step = walker.step.bind(walker);
+        const steps = jest.spyOn(walker, 'step').mockImplementation(async (ticks = 1) => {
+            for (let n = 0; n < ticks; n++) {
+                await step();
+                const others = scene.world.npcList
+                    .filter(
+                        npc => npc?.exists && npc.instanceId === walker.me.personalInstance.instanceId && npc.key.startsWith('rs:minecart'),
+                    )
+                    .map(npc => ({ key: npc!.key, x: npc!.position.x, y: npc!.position.y }));
+                seen.push({ tick: walker.me.tickQueue.currentTick, isThere: locShownAs(walker.me, cart!) !== null, others });
+            }
+        });
+        journal.splice(0);
+        await does();
+        steps.mockRestore();
+        expect(seen.filter(({ isThere, others }) => Number(isThere) + others.length !== 1)).toEqual([]);
+        const kinds = [...new Set(seen.flatMap(({ others }) => others.map(({ key }) => key)))];
+        kinds.forEach((key, nth) => {
+            const way = seen.flatMap(({ others }) => others.filter(each => each.key === key)).map(({ x, y }) => ({ x, y }));
+            const [from, to] = nth === 0 ? [at, turnsAt] : [turnsAt, at];
+            expect([way[0], way.at(-1), way.at(-2)]).toEqual([from, to, to]);
+        });
+        const first = seen.find(({ others }) => others.length)!.tick;
+        return [kinds, first - (ticksOf(journal, 'gesture', SETS_DOWN)[0] ?? first)];
+    };
     const lines = (): string[] => journal.filter(({ what }) => what === 'line').map(({ detail }) => String(detail));
     const linesOf = async (act: () => Promise<unknown>): Promise<string[]> => {
         journal.splice(0);
@@ -417,7 +456,14 @@ describe('The Tourist Trap', () => {
         'sends her ahead in the cart, finds her among the barrels, and has the guard help her onto the lift',
         async () => {
             const moves = jest.spyOn(walker.me, 'playAnimation');
-            await walker.useOn('rs:ana_in_a_barrel', 'Mine Cart', 'object', { near: CART_EAST, quiet: 16 });
+            const [sentAhead, setDown] = await watchesCart(
+                CART_EAST,
+                () => walker.useOn('rs:ana_in_a_barrel', 'Mine Cart', 'object', { near: CART_EAST, quiet: 22 }).then(() => undefined),
+                { x: 3318, y: 9421 },
+            );
+            expect(sentAhead).toEqual(['rs:minecart', 'rs:minecart:4981']);
+            // Out of the hands and into the cart in one tick
+            expect(setDown).toBe(0);
             expect([stage(), walker.count('rs:ana_in_a_barrel'), stateOf(walker.me).ana]).toEqual([Stage.anaInCart, 0, 'mineCart']);
             for (let tries = 0; tries < 5 && walker.at.x > 3310; tries++) {
                 await walker.use('Mine Cart', 'Search', { near: CART_EAST, choices: ['Yes, of course.'], quiet: 14 });
@@ -457,9 +503,19 @@ describe('The Tourist Trap', () => {
             expect([stage(), varbit(2808), walker.count('rs:ana_in_a_barrel')]).toEqual([Stage.anaFromWinch, 0, 1]);
 
             await walker.go(3286, 3026, 2);
+            journal.splice(0);
+            const shown: number[] = [];
+            const sends = walker.me.sendQuestVarps.bind(walker.me);
+            const varps = jest.spyOn(walker.me, 'sendQuestVarps').mockImplementation(quest => {
+                sends(quest);
+                shown.push(...(varbit(2809) ? [walker.me.tickQueue.currentTick] : []));
+            });
             expect(said(await walker.useOn('rs:ana_in_a_barrel', 'Wooden cart', 'object', { near: WAGON, quiet: 8 }))).toContain(
                 'This was the last barrel to go on the cart',
             );
+            varps.mockRestore();
+            // Not seen on the wagon before she is out of the hands
+            expect(shown[0]).toBe(ticksOf(journal, 'gesture', SETS_DOWN)[0]);
             expect([stage(), varbit(2809)]).toEqual([Stage.anaOnWagon, 1]);
             const jokes = said(
                 await walker.talk('Mine cart driver', [

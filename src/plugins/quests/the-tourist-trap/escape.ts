@@ -17,7 +17,7 @@ import { BENT_FOR, bentBars, holdsAna } from './stages';
  * map to a few units: the climb goes one tile and 236 up, where the cliff's edge lies one tile on and 237 higher; the drop 1.2 tiles and 250 down, where it
  * is 270.
  *
- * UNVERIFIED (MF-201 o): what is ours in it: the odds, which are Lost City's of the old rocks, the hurt, and in which tick the window's sounds come. A film
+ * UNVERIFIED (MF-201 o): what is ours in it: the odds, which are Lost City's of the old rocks, the hurt, in which tick the window's sounds come, and that the dusting off follows on the drop, which ends on one knee where it begins seated. A film
  * of somebody caught after 30 October 2006 would settle them.
  */
 export const WINDOW = 2679;
