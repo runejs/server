@@ -99,7 +99,7 @@ describe('Shilo Village, cut short', () => {
             await walker.use('Mound of earth', 'Look-at', near);
             inQuest(Stage.started, { readTattered: false });
             expect(await since(() => walker.use('Fissure', 'Search', near))).toEqual(['Some earth falls down and fills in the fissure.']);
-            expect(await walker.seen('Fissure', 'object')).toBeNull();
+            expect(await walker.seen('Fissure', 'object')).toBeUndefined();
         },
         PLAY,
     );
@@ -172,7 +172,7 @@ describe('Shilo Village, cut short', () => {
             expect(met.slice(0, 2)).toEqual(['Rashiliyia appears!', 'You feel invisible hands starting to choke you...']);
             expect(hitpointsOf(walker.me)).toBeLessThan(before);
             expect(stands()[1]).toBeGreaterThan(9516);
-            expect(await walker.seen('Rashiliyia', 'npc')).toBeNull();
+            expect(await walker.seen('Rashiliyia', 'npc')).toBeUndefined();
             expect(await since(() => walker.use('Ancient metal gate', 'Open', GATE))).toEqual([]);
         },
         PLAY,
@@ -233,7 +233,7 @@ describe('Shilo Village, cut short', () => {
             carries('rs:rune_scimitar');
             hale();
             await put(2892, 9485);
-            expect(await walker.seen('Nazastarool', 'npc')).toBeNull();
+            expect(await walker.seen('Nazastarool', 'npc')).toBeUndefined();
             await walker.item('rs:rune_scimitar', 'Wield');
             await walker.use('Tomb dolmen', 'Search', { ...DOLMEN, quiet: 12 });
             await walker.fight('Nazastarool');

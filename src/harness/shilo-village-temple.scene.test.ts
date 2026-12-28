@@ -197,7 +197,7 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
             expect(stands()).toEqual([2931, 2953, 0]);
             expect([stage(), walker.me.skills.crafting.exp - crafting]).toEqual([Stage.leftAhZaRhoon, 3]);
             // No bit of a raft stays behind on the lake
-            expect(await walker.seen(2227, 'object')).toBeNull();
+            expect(await walker.seen(2227, 'object')).toBeUndefined();
         },
         PLAY,
     );
@@ -225,7 +225,7 @@ describe('Shilo Village, to Ah Za Rhoon and back', () => {
             expect(spoken).toContain("'I am the key, but only kin may approach her.'");
             expect(spoken).toContain('a shard of bone forces its way to the surface');
             expect([walker.count(Item.zadimus), walker.count(Item.shard)]).toEqual([0, 1]);
-            expect(await walker.seen('Spirit of Zadimus', 'npc')).toBeNull();
+            expect(await walker.seen('Spirit of Zadimus', 'npc')).toBeUndefined();
 
             await put(...TRUFITUS);
             const kin = ["I have just buried Zadimus' corpse.", 'The spirit said something about keys and kin?'];

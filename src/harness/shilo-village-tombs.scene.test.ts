@@ -106,7 +106,7 @@ describe('Shilo Village, the two tombs', () => {
             await walker.item(Item.beads, 'Wear');
             await time.advance(60);
             expect(lines).toContain('The trees spring back into place and hide the doors again.');
-            expect(await walker.seen('Carved doors', 'object')).toBeNull();
+            expect(await walker.seen('Carved doors', 'object')).toBeUndefined();
             await walker.use('Palm tree', 'Search');
             await walker.useOn(Item.key, 'Carved doors', 'object');
             expect(stage()).toBe(Stage.unlockedHill);
@@ -171,7 +171,7 @@ describe('Shilo Village, the two tombs', () => {
                 expect(heard(await walker.outcome([], 8))).toContain(words);
                 expect(notesOf(walker.me).beaten).toHaveLength(n);
             }
-            expect(await walker.seen('Nazastarool', 'npc')).toBeNull();
+            expect(await walker.seen('Nazastarool', 'npc')).toBeUndefined();
         },
         PLAY,
     );
@@ -210,7 +210,7 @@ describe('Shilo Village, the two tombs', () => {
                 ]),
             );
             await walker.closeScreen();
-            expect(await walker.seen('Rashiliyia', 'npc')).toBeNull();
+            expect(await walker.seen('Rashiliyia', 'npc')).toBeUndefined();
         },
         PLAY,
     );
