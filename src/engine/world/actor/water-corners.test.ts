@@ -100,11 +100,9 @@ describe('a step past the corner of a river', () => {
         expect(steps).toEqual([]);
         LOG.ends.forEach(x => floor(x, LOG.y, false));
         expect(pathfinding.walkToReach(across, 8)).toBe(true);
+        // North first and then straight over, told by its turn and its end
         expect(steps).toEqual([
             [2602, 3477],
-            [2601, 3477],
-            [2600, 3477],
-            [2599, 3477],
             [2598, 3477],
         ]);
     });

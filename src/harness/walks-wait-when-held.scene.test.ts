@@ -59,18 +59,23 @@ describe('an NPC sent somewhere, held up on its way', () => {
     });
 
     it('goes round somebody on a slant of its planned route, and on to the end', async () => {
-        const back = 3;
-        walker.teleport(new Position(SETS_OUT.x, SETS_OUT.y));
-        other.teleport(new Position(SETS_OUT.x + 1, SETS_OUT.y - 1));
+        // Open floor, and no shorter way over it than three slanting steps
+        const from = { x: 3222, y: 3216 };
+        const slant = [1, 2, 3].map(n => ({ x: from.x + n, y: from.y - n }));
+        const [first, , end] = slant;
+        walker.teleport(new Position(from.x, from.y));
+        other.teleport(new Position(first.x, first.y));
         await time.advance(1);
-        walker.pathfinding.walkTo(new Position(SETS_OUT.x + back, SETS_OUT.y - back), {});
-        const way: number[][] = [];
+        const route = walker.pathfinding.search(16).to((x, y) => x === end.x && y === end.y);
+        expect(route).toEqual(slant);
+        walker.pathfinding.follow(route);
+        const way: { x: number; y: number }[] = [];
         for (let tick = 0; tick < 5; tick++) {
             await time.advance(1);
-            way.push(along(walker));
+            way.push({ x: walker.position.x, y: walker.position.y });
         }
-        expect(way[0]).toEqual([1, 0]);
-        expect(way.at(-1)).toEqual([back, -back]);
-        expect(way).not.toContainEqual([1, -1]);
+        expect(way[0]).toEqual({ x: from.x + 1, y: from.y });
+        expect(way).not.toContainEqual(first);
+        expect(way.at(-1)).toEqual(end);
     });
 });
