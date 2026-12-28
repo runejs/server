@@ -54,7 +54,7 @@ describe("Monk's Friend", () => {
         }
         return lying;
     };
-    /** The nearest that can be clicked: one in the corner behind an altar is hidden from every side. */
+    /** The nearest that offers it: anybody may be standing on one. */
     const burstsOne = async (): Promise<void> => {
         const away = ({ x, y }: LandscapeObject) => Math.hypot(x - walker.at.x, y - walker.at.y);
         for (const { x, y } of balloons().sort((one, other) => away(one) - away(other))) {
