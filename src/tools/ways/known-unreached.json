@@ -247,10 +247,6 @@
     "quest: The Slug Menace": {
         "42_51 Witchaven": ["rs:ezekial_lovecraft"]
     },
-    "quest: The Tourist Trap": {
-        "51_47 Desert Mining Camp": ["object 2670","object 18991","object 18992","object 18993","object 18994","object 18995","object 18996","object 18997","object 18998","object 18999","object 19000","object 19001","object 19002"],
-        "51_147 the mining camp's mine": ["object 18952","object 18953","object 18954","object 19012","object 19013","object 19014","object 19018","object 19019","object 19020","object 19024","object 19025","object 19026","rs:rowdy_slave"]
-    },
     "quest: Throne of Miscellania": {
         "39_60 the throne room of Miscellania": ["rs:advisor_ghrim"]
     },
