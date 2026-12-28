@@ -41,6 +41,9 @@ const landsIn = (player: Player, goal: Position): Position => {
     return new Position(goal.x + wide(), goal.y + wide(), goal.level);
 };
 
+/** "Gnomeball GOAL!", of 14 October 2004 as the game is; 3 by its notes, which are those of Lost City 377's "gnomeball goal". UNVERIFIED (MT-91): that `score` is heard with it. */
+const GOAL_JINGLE = 'rs:jingle_3';
+
 const scores = (player: Player, goal: Position): void => {
     const game = gameOf(player);
     const score = (game.score ?? 0) + 1;
@@ -56,6 +59,7 @@ const scores = (player: Player, goal: Position): void => {
     game.score = wins ? 0 : score;
     showScore(player);
     player.playSound(SCORE_SOUND);
+    player.music.jingle(GOAL_JINGLE);
     const { stands, looks } = TO_THE_CHEERLEADERS;
     player.camera.moveTo({ x: goal.x + stands[0], y: goal.y + stands[1], height: GOES.height }, GLIDE);
     player.camera.lookAt({ x: goal.x + looks[0], y: goal.y + looks[1], height: HIGH.height }, GLIDE);
