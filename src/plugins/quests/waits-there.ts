@@ -1,11 +1,12 @@
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
+import { isTeleporting } from '@plugins/combat/core/departure';
 
-/** Whether a player is alive, in the world and still on this tile. */
+/** Whether a player is alive, in the world and still on this tile, and not on their way out by a teleport, which is another script's. */
 export const isStillThere = (player: Player, { x, y, level }: Position): boolean => {
     const { position } = player;
-    return player.inWorld && !isDying(player) && position.x === x && position.y === y && position.level === level;
+    return player.inWorld && !isDying(player) && !isTeleporting(player) && position.x === x && position.y === y && position.level === level;
 };
 
 /**

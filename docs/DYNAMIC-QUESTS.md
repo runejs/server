@@ -470,7 +470,10 @@ A `fight` effect starts a fight with the cast member the player is dealing with:
   logging out), and faces a copy of the cast member, or of the `as` NPC when given, which does not respawn. The
   shared cast member never changes. Death, logout or leaving closes the arena, and the quest is as it was.
 - With `arena: false`: the cast member itself turns hostile in the shared world, becoming the `as` NPC when given
-  (a cast member that cannot fight).
+  (a cast member that cannot fight). A fight nobody wins ends too: once the player has logged out, died, been taken
+  elsewhere, or neither has gone for the other for as long as combat lasts (8 ticks), the cast member is itself again
+  at full hitpoints, nobody fights it, and it walks back to its place. The quest is as it was. Nothing of a fight is
+  saved: after a server start the cast member stands there as spawned.
 - With `boss`: the player fights that boss, always in an arena, with its phases; winning plays the cast member's
   defeat beat.
 

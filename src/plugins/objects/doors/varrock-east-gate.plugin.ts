@@ -1,4 +1,5 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldInstance } from '@engine/world/instances';
 import { schedule } from '@engine/world/task';
@@ -10,7 +11,7 @@ import { DOOR_SWING_TICKS, INVISIBLE_WALL } from './walk-through-door';
  * Varrock's east gate, walked through rather than opened for good, as OSRS records it: going out a step through it the tick
  * after the player gets there (cap1757 t19256, cap1636 t3775), and coming in from beside it a step in front of it first
  * (cap1757 t19293, cap1723 t11180). The leaves stand open for two ticks (cap3225 t20221), where Lost City 377 has them too
- * (east_gate.rs2). The guard who searches a player here is Biohazard's.
+ * (east_gate.rs2). The guard who searches a player here is Biohazard's (quests/biohazard/samples.ts).
  */
 const LEFT = 2050;
 const RIGHT = 2051;
@@ -45,7 +46,10 @@ const swing = async (instance: WorldInstance, { type, orientation }: LandscapeOb
 /** The instances whose gate stands open, so that a second player does not open it again. */
 const standingOpen = new Set<string>();
 
-const throughGate = ({ player, object }: ObjectInteractionAction): Promise<void> =>
+/** From Varrock's side into the walled quarter. */
+export const isEnteringEastGate = ({ position }: Player): boolean => position.x < GATE.x;
+
+export const throughEastGate = ({ player, object }: ObjectInteractionAction): Promise<void> =>
     onObstacle(player, async () => {
         const { instance } = player;
         player.playSound(soundIds.openGate);
@@ -53,7 +57,7 @@ const throughGate = ({ player, object }: ObjectInteractionAction): Promise<void>
             standingOpen.add(instance.instanceId);
             void swing(instance, object).then(() => standingOpen.delete(instance.instanceId));
         }
-        if (player.position.x < GATE.x) {
+        if (isEnteringEastGate(player)) {
             await walkOver(player, 1, 0);
             return;
         }
@@ -72,7 +76,7 @@ export default {
             objectIds: [`rs:object/${LEFT}`, `rs:object/${RIGHT}`],
             options: 'open',
             walkTo: true,
-            handler: throughGate,
+            handler: throughEastGate,
         },
     ],
 };

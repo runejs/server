@@ -18,7 +18,7 @@ const CONCENTRATES = 3;
 
 /**
  * As he thanks them by name, the recording has "Adventurer" (75 t5044) where Lost City has "Roving adventurer"; the others follow it.
- * UNVERIFIED (CQ-109): those three. A film or a recording of the end by an explorer, a wayfarer or a nobody would settle them.
+ * Both later games have "NoBody", the wayfarer and the explorer.
  */
 const NAMES: Record<Title, { says: string; elsewhere: string; asThanked: string }> = {
     adventurer: {

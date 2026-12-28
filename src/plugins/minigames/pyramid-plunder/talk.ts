@@ -1,7 +1,7 @@
 import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, leadTo, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
@@ -363,8 +363,39 @@ const sells = (player: Player, treasures: readonly Treasure[], most = Number.POS
     }
 };
 
-/** With things from the tomb in one's pack that is what one talks to him about. */
+/** The sceptre he takes for a fake, up to his last word on it. */
+const REFUSES_SCEPTRE: DialogueTree = [
+    simon => [Mood.quiz, "You sellin' me this gold coloured stick thing. Looks fake to me. I'll give you 100 gold for it."],
+    player => [
+        Mood.shock,
+        "What! This is a genuine pharaoh's sceptre - made out of solid gold and finely jewelled with precious gems by the finest craftsmen in the area.",
+    ],
+    simon => [Mood.laugh, "Strewth! I can tell a pile of croc when I hear it! You've got the patter mate, but I'm no mug. That's a fake."],
+    player => [Mood.angry, 'It has magical powers!'],
+    simon => [
+        Mood.laugh,
+        "Oh, magical powers ... yeah, yeah, yeah. Heard it all before mate. I'll give you a 100 gold, or some 'magic beans'. Take it or leave it.",
+    ],
+    player => [Mood.angry, "I don't think so! I'll find someone who'll give me what it's worth."],
+];
+
+/** With things from the tomb in one's pack that is what one talks to him about; a sceptre among them he takes for a fake, and asks after the rest. */
 export const offersPlunder = async (player: Player, npc: Npc): Promise<void> => {
+    const sellsAll: DialogueTree = [
+        execute(() => sells(player, TREASURES)),
+        simon => [Mood.happy, 'Fair Dinkum mate, Bonzer doing business with you mate.'],
+    ];
+    const besidesSceptre: DialogueTree = [
+        ...REFUSES_SCEPTRE,
+        simon => [Mood.quiz, 'Suit yerself.. You wanna sell the other artefacts you have?'],
+        options =>
+            titled('Sell other artefacts?', [
+                'Yes, as long as I get a decent price for them.',
+                [player => [Mood.happy, 'Yes, as long as I get a decent price for them.'], ...sellsAll],
+                "Nah, I've changed my mind.",
+                [player => [Mood.neutral, "Nah, I've changed my mind."]],
+            ]),
+    ];
     await dialogue(
         [player, { npc, key: 'simon' }],
         [
@@ -373,11 +404,7 @@ export const offersPlunder = async (player: Player, npc: Npc): Promise<void> => 
             simon => [Mood.quiz, "Do you want to flog the lot of 'em?"],
             options => [
                 'Yes, show me the money.',
-                [
-                    player => [Mood.happy, 'Yes, show me the money.'],
-                    execute(() => sells(player, TREASURES)),
-                    simon => [Mood.happy, 'Fair Dinkum mate, Bonzer doing business with you mate.'],
-                ],
+                [player => [Mood.happy, 'Yes, show me the money.'], leadTo(() => (holdsASceptre(player) ? besidesSceptre : sellsAll))],
                 'No, let me think about it.',
                 [
                     player => [Mood.neutral, 'No, let me think about it.'],
@@ -412,25 +439,5 @@ export const treasureOnSimon = async ({ player, npc, item }: ItemOnNpcAction): P
 };
 
 export const sceptreOnSimon = async ({ player, npc }: ItemOnNpcAction): Promise<void> => {
-    await dialogue(
-        [player, { npc, key: 'simon' }],
-        [
-            simon => [Mood.quiz, "You sellin' me this gold coloured stick thing. Looks fake to me. I'll give you 100 gold for it."],
-            player => [
-                Mood.shock,
-                "What! This is a genuine pharaoh's sceptre - made out of solid gold and finely jewelled with precious gems by the finest craftsmen in the area.",
-            ],
-            simon => [
-                Mood.laugh,
-                "Strewth! I can tell a pile of croc when I hear it! You've got the patter mate, but I'm no mug. That's a fake.",
-            ],
-            player => [Mood.angry, 'It has magical powers!'],
-            simon => [
-                Mood.laugh,
-                "Oh, magical powers ... yeah, yeah, yeah. Heard it all before mate. I'll give you a 100 gold, or some 'magic beans'. Take it or leave it.",
-            ],
-            player => [Mood.angry, "I don't think so! I'll find someone who'll give me what it's worth."],
-            simon => [Mood.neutral, 'Suit yerself..'],
-        ],
-    );
+    await dialogue([player, { npc, key: 'simon' }], [...REFUSES_SCEPTRE, simon => [Mood.neutral, 'Suit yerself..']]);
 };

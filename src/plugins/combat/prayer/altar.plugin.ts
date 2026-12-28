@@ -39,6 +39,8 @@ const SPIDER_PIT = new Position(2588, 9573, 0);
 const TRAP_SOUND = 'rs:sound/door_open';
 /** The one Filliman Tarlock's grotto becomes: Lost City 377's quest_druidspirit.rs2, a film of 17 October 2007 (9FWqA3_PG0c) and tip.it (4 July 2006). */
 export const NATURE = 'rs:object/3521';
+/** On film, 14 June 2006 (UEqPwZpZPOk, 0:00), and in OSRS (1846 t4473). */
+const RECHARGED_AT_NATURE = 'You recharge your prayer points at the altar of nature.';
 const BOOST = 2;
 /**
  * Elidinis' shrine in Nardah, once Spirits of the Elid has put her statuette back, which "gives you some hitpoints over your maximum" (tip.it, 7 December 2005):
@@ -70,7 +72,7 @@ const prayAtNature: objectInteractionActionHandler = ({ player }) => {
         player.sendMessage('You have already boosted your prayer points.');
         return;
     }
-    prayAtAltar(player, PRAY, levelForExp + BOOST);
+    prayAtAltar(player, PRAY, levelForExp + BOOST, RECHARGED_AT_NATURE);
 };
 
 const prayAtShrine: objectInteractionActionHandler = ({ player }) => {

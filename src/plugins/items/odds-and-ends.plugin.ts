@@ -26,6 +26,8 @@ const OTHER_VIALS = [
     ),
     'rs:cat_antipoison',
     'rs:coconut_milk',
+    // UNVERIFIED (MF-200): that it runs out as any other, and does not blow up: no source has it emptied. A film would settle it
+    'rs:unidentified_liquid',
     'rs:unfinished_potion',
     ...[93, 95, 97, 99, 101, 103, 105, 107, 109, 111, 2483, 3002, 3004, 4840, 5936, 5939, 5942, 5951, 7652, 7654, 7656, 7658].map(
         id => `rs:unfinished_potion:${id}`,
@@ -114,12 +116,6 @@ const searchRobe: itemInteractionActionHandler = ({ player }) => {
     player.sendMessage('You find nothing.');
 };
 
-/** quest_biohazard.rs2, anywhere but by the watchtower of West Ardougne. */
-const openCage: itemInteractionActionHandler = ({ player }) => {
-    player.sendMessage('You open the cage');
-    player.sendMessage("The pigeons don't want to leave");
-};
-
 const inInventory = { type: 'item_interaction', widgets: widgets.inventory } as const;
 
 const plugin: ContentPlugin = {
@@ -133,7 +129,6 @@ const plugin: ContentPlugin = {
         { ...inInventory, itemIds: 'rs:blamish_oil', options: 'drink', handler: refuseOil },
         { ...inInventory, itemIds: 'rs:panning_tray', options: 'search', handler: searchTray },
         { ...inInventory, itemIds: 'rs:shaman_robe', options: 'search', handler: searchRobe },
-        { ...inInventory, itemIds: 'rs:pigeon_cage', options: 'open', handler: openCage },
     ],
 };
 

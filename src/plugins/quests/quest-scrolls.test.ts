@@ -10,6 +10,15 @@ import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/a
  * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
  */
 const SCROLLS: { [questId: string]: string[] } = {
+    // Not among those screenshots: the RuneScape wiki's of 18 November 2007 and Old School's of 15 March 2013, the same; the lines run on so
+    'rs:big_chompy_bird_hunting': [
+        'You have completed the Chompy Bird Quest!',
+        '2 Quest Points, 262 Fletching',
+        'XP, 1470 Cooking XP, 735',
+        'Ranged XP',
+        'Ogre Bow',
+        'Ability to make Ogre Arrows',
+    ],
     // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
     'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 coins'],
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
@@ -22,6 +31,8 @@ const SCROLLS: { [questId: string]: string[] } = {
         'Ability to make claws',
     ],
     'rs:demon_slayer': ['You have completed the Demon Slayer Quest!', '3 Quest Points', 'Silverlight'],
+    // The RuneScape wiki's picture of 18 November 2007
+    'rs:digsite_quest': ['You have completed Digsite Quest!', '2 Quest Points', '15,300 Mining XP', '2,000 Herblore XP', '2 Gold Bars'],
     'rs:dorics_quest': ["You have completed Doric's Quest!", '1 Quest Point', '1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
     'rs:dragon_slayer': [
         'You have completed the Dragon Slayer Quest!',
@@ -31,8 +42,30 @@ const SCROLLS: { [questId: string]: string[] } = {
         '18,650 Strength XP',
         '18,650 Defence XP',
     ],
+    // Not among those screenshots: the RuneScape wiki's of 18 November 2007 and Old School's of 15 March 2013, alike
+    'rs:biohazard': ['You have completed the Biohazard Quest!', '3 Quest Points', '1250 Thieving XP'],
+    // Nor is this: the RuneScape wiki's of 21 November 2007 and Old School's of 15 March 2013, alike
+    'rs:underground_pass': [
+        `You have completed the\n'Underground Pass Quest'!`,
+        '5 Quest Points',
+        '3000 Agility XP',
+        '3000 Attack XP',
+        'Iban Staff',
+    ],
+    'rs:plague_city': ['You have completed the Plague City Quest!', '1 Quest Point', 'Ardougne teleport spell', '2425 Mining XP'],
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
+    // Not among those looked at: the RuneScape wiki's picture of 20 November 2007. UNVERIFIED (CB-115): the apostrophe in 2006
+    'rs:eadgars_ruse': ["You have completed Eadgar's Ruse!", '1 Quest Point', '11,000 Herblore XP', 'Trollheim Teleport'],
+    // Not among those screenshots: the RuneScape wiki's picture of 1 October 2007
+    'rs:elemental_workshop_i': [
+        'You have completed the Elemental Workshop I Quest!',
+        '1 Quest Point,',
+        '5000 Crafting XP,',
+        '5000 Smithing XP,',
+        'The ability to make',
+        'elemental shields.',
+    ],
     'rs:ernest_the_chicken': ['You have completed the Ernest The Chicken Quest!', '4 Quest Points', '300 coins'],
     'rs:family_crest': [
         'You have completed the Family Crest Quest!',
@@ -92,6 +125,14 @@ const SCROLLS: { [questId: string]: string[] } = {
         '4662 XP in each of: Ranged,',
         'Magic, Strength',
     ],
+    // Kept 5 February 2007, and on its page by 7 November 2006
+    'rs:dwarf_cannon': [
+        'You have completed the Dwarf Cannon Quest!',
+        '1 Quest Point',
+        '750 Crafting XP',
+        'Permission to purchase and',
+        'use the Dwarf Multicannon',
+    ],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     // Kept 5 February 2007
     'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
@@ -102,12 +143,23 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Kept 28 February 2007
     'rs:monks_friend': ["You have completed the Monk's Friend Quest!", '1 Quest Point', '8 Law Runes', '2000 Woodcutting XP'],
     // Kept 5 February 2007
+    // Not among those screenshots: the RuneScape wiki's picture of 9 May 2007, before the quest was remade
+    'rs:murder_mystery': ['You have completed the Murder Mystery Quest!', '3 Quest Points', '2000 coins', '1406 Crafting XP'],
     'rs:nature_spirit': [
         'You have completed the Nature Spirit Quest!',
         '2 Quest Points',
         '3000 Crafting XP',
         '2000 Hitpoints XP',
         '2000 Defence XP',
+    ],
+    // Old School's of 15 March 2013. UNVERIFIED (MF-198): nobody has seen ours
+    'rs:observatory_quest': [
+        'You have completed the Observatory Quest!',
+        '2 Quest Points',
+        '2,250 Crafting XP',
+        'A payment depending on',
+        'which constellation you',
+        'observed',
     ],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
     // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
@@ -182,16 +234,31 @@ const SCROLLS: { [questId: string]: string[] } = {
         "Access to Nardah's Shrine",
     ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
+    // The RuneScape wiki's picture of 27 January 2008; Old School's of 17 March 2013 is the same
+    'rs:the_tourist_trap': [
+        'You have completed the Tourist Trap Quest!',
+        '2 Quest Points',
+        '4650 XP in each of two skills',
+        'Ability to make throwing darts',
+        'Access to desert mining camp',
+        'mithril and adamantite rocks.',
+    ],
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:big_chompy_bird_hunting': 260,
+    'rs:biohazard': 260,
     'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
     'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
+    'rs:digsite_quest': 190,
     'rs:dorics_quest': 260,
+    'rs:dwarf_cannon': 250,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
+    'rs:eadgars_ruse': 260,
+    'rs:elemental_workshop_i': 260,
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
     'rs:fight_arena': 260,
@@ -203,14 +270,20 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
+    'rs:murder_mystery': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
+    'rs:the_tourist_trap': 260,
     'rs:tree_gnome_village': 260,
+    'rs:underground_pass': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
     'rs:nature_spirit': 260,
+    // A bare model, whose size counts the other way: the smaller the nearer
+    'rs:observatory_quest': 2230,
     'rs:pirates_treasure': 260,
+    'rs:plague_city': 260,
     'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
     'rs:the_restless_ghost': 200,
@@ -236,9 +309,10 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:witchs_potion': 400,
 };
 
-/** How many pixels lower than on every other scroll it stands, measured the same way beside the two quests' pictures of March 2013. */
+/** How many pixels lower than on every other scroll it stands, measured the same way beside the quests' pictures of March 2013. */
 const PICTURES_LOWER: { [questId: string]: number } = {
     'rs:horror_from_the_deep': 20,
+    'rs:observatory_quest': 20,
     'rs:the_fremennik_trials': 40,
 };
 
@@ -251,6 +325,10 @@ const PICTURES_LOWER: { [questId: string]: number } = {
  */
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
+        // UNVERIFIED (MT-90): nobody has heard it
+        'rs:big_chompy_bird_hunting',
+        // UNVERIFIED (CB-121): nobody has heard it
+        'rs:biohazard',
         'rs:black_knights_fortress',
         // UNVERIFIED (MF-193): nobody has heard it
         'rs:clock_tower',
@@ -258,16 +336,24 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CB-106): nobody has heard it
         'rs:death_plateau',
         'rs:demon_slayer',
+        // UNVERIFIED (MF-200): nobody has heard it
+        'rs:digsite_quest',
         'rs:dorics_quest',
         'rs:dragon_slayer',
         'rs:druidic_ritual',
+        // UNVERIFIED (CQ-122): nobody has heard it
+        'rs:dwarf_cannon',
+        // UNVERIFIED (CB-115): nobody has named it
+        'rs:eadgars_ruse',
+        // UNVERIFIED (MF-197): nobody has heard it
+        'rs:elemental_workshop_i',
         'rs:ernest_the_chicken',
         // UNVERIFIED (CQ-105): nobody has heard it
         'rs:family_crest',
         'rs:fight_arena',
         // UNVERIFIED (MF-195): nobody has heard it
         'rs:fishing_contest',
-        // UNVERIFIED (GC-11): nobody has heard it
+        // UNVERIFIED (GC-39): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',
         // UNVERIFIED (CQ-118): nobody has heard it
@@ -279,8 +365,14 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:jungle_potion',
         // UNVERIFIED (CQ-115): nobody has heard it
         'rs:monks_friend',
+        // UNVERIFIED (MT-89): nobody has heard it
+        'rs:murder_mystery',
         // UNVERIFIED (CQ-113): nobody has heard it
         'rs:nature_spirit',
+        // UNVERIFIED (MF-198): nobody has heard it
+        'rs:observatory_quest',
+        // UNVERIFIED (CB-120): nobody has heard it
+        'rs:plague_city',
         // UNVERIFIED (CQ-108): nobody has heard it
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
@@ -299,12 +391,16 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
         'rs:the_restless_ghost',
+        // UNVERIFIED (MF-201 t): nobody has heard it
+        'rs:the_tourist_trap',
         // UNVERIFIED (CQ-120): nobody has heard it
         'rs:tree_gnome_village',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',
         // UNVERIFIED (CB-107): nobody has heard it
         'rs:troll_stronghold',
+        // UNVERIFIED (CB-127): nobody has heard it
+        'rs:underground_pass',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],
@@ -363,6 +459,11 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
         expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget?.modelZoom).toBe(size);
+    });
+
+    it('has the telescope of the Observatory Quest look the way it does on its pictures', () => {
+        const { questCompleteWidget } = quests.find(({ id }) => id === 'rs:observatory_quest')!.onComplete;
+        expect([questCompleteWidget?.modelRotationX, questCompleteWidget?.modelRotationY]).toEqual([1840, 2036]);
     });
 
     it('have their picture where the screenshot has it', () => {

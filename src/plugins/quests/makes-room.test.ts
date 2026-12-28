@@ -1,4 +1,5 @@
 import { Position } from '@engine/world/position';
+import { depart } from '@plugins/combat/core/departure';
 import { makesRoomAt, makesRoomFor } from './makes-room';
 
 const mockAbout: { position: Position; goes?: Position }[] = [];
@@ -79,9 +80,17 @@ describe('making room on a tile', () => {
         ['stays', () => undefined, true],
         ['is teleported away', player => (player.position = new Position(3222, 3218, 0)), false],
         ['leaves the world', player => (player.inWorld = false), false],
+        // A tablet broken in the tick of Elkoy's last box: he led them all the same, and spoke on in Varrock
+        ['begins a teleport', player => void depart(player as never), false],
     ])('says whether a player who %s meanwhile may be set there', async (_, happens, mayBe) => {
         npcAt(2607, 9669);
-        const player = { instance: { instanceId: 'global' }, position: new Position(2500, 3200, 0), inWorld: true, metadata: {} };
+        const player = {
+            instance: { instanceId: 'global' },
+            position: new Position(2500, 3200, 0),
+            inWorld: true,
+            metadata: {},
+            onLeave: () => undefined,
+        };
         mockNextTick = () => happens(player);
         expect(await makesRoomFor(player as never, TILE)).toBe(mayBe);
         expect(mockTicks).toBe(1);

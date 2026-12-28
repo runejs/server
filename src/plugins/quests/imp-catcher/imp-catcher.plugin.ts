@@ -286,8 +286,8 @@ const talkToMizgog: npcInteractionActionHandler = async ({ player, npc }) => {
 /**
  * Grayzag, by how far the player is with Mizgog's beads (in 435 he can no longer be attacked: his only option is Talk-to).
  *
- * UNVERIFIED (ST-7): the words are the OSRS transcript's alone, and the moods before and after the quest fitted to them; Lost City 377 has none for him. A
- * film of him talked to would settle it.
+ * His words after the quest are recorded, those before it on both later games' pages of him, so of August 2007 at the latest; the moods are fitted to them.
+ * Lost City 377 has none for him.
  */
 export const talkToGrayzag: npcInteractionActionHandler = ({ player, npc }) => {
     const quest = player.getQuest(QUEST_ID);

@@ -10,6 +10,14 @@ export type Detour = (landing: Position) => boolean;
 
 const detours = new WeakMap<Player, Detour>();
 
+/** What else no teleport carries over, by the content it belongs to: it takes it from the player, and tells them. */
+const fragile = new Map<string, (player: Player) => void>();
+export const setFragile = (name: string, breaks: (player: Player) => void): void => {
+    fragile.set(name, breaks);
+};
+/** Breaks it: a teleport by magic, home or anywhere, and a spirit tree's. Rum has its own rule. */
+export const breakFragile = (player: Player): void => fragile.forEach(breaks => breaks(player));
+
 /** Has the player's next landing by teleport taken over by content that sends them somewhere else first. */
 export const detourNextLanding = (player: Player, detour: Detour): void => {
     detours.set(player, detour);
@@ -26,6 +34,7 @@ export const landByTeleport = (player: Player, landing: Position): boolean => {
         return false;
     }
     breakRum(player);
+    breakFragile(player);
     return true;
 };
 

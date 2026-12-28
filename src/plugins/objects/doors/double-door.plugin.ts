@@ -42,8 +42,7 @@ const doubleDoors = [
     },
     {
         // The Barbarian Village's longhall
-        // UNVERIFIED (CW-27): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of
-        // one opening would settle it
+        // Their leaves and sound as recorded (OSRS 3211 t2353 to t2360)
         closed: [11621, 11620],
         open: [11625, 11624],
     },
@@ -117,6 +116,11 @@ const doubleDoors = [
         // The outpost west of Ardougne (door.plugin.ts)
         closed: [10262, 10264],
         open: [10263, 10265],
+    },
+    {
+        // The Black Guard's outpost south of the Coal Trucks (door.plugin.ts)
+        closed: [15605, 15604],
+        open: [15606, 15607],
     },
 ];
 
@@ -305,6 +309,10 @@ export default {
                 'rs:object/13119',
                 'rs:object/13120',
                 'rs:object/13121',
+                'rs:object/15604',
+                'rs:object/15605',
+                'rs:object/15606',
+                'rs:object/15607',
             ],
             options: ['open', 'close'],
             walkTo: true,

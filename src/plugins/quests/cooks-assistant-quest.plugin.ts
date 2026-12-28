@@ -267,7 +267,6 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
         );
     }
 
-    const bringing = INGREDIENTS.some(({ attr, itemId }) => !quest.metadata[attr] && player.hasItemInInventory(itemId));
     let questComplete: boolean = false;
 
     dialogueTree.push(
@@ -302,18 +301,14 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
             ],
             ...youStillNeed(player, quest),
         ],
-        // UNVERIFIED (CQ-45): that he thanks only a player who has just brought something, and otherwise the menu comes at
-        // once: 2009scape's alone. A video of coming back with nothing new would settle it.
-        (subtree, tag_SOME_INGREDIENTS) =>
-            bringing
-                ? [
-                      cook => [
-                          Emote.SAD,
-                          `Thanks for the ingredients you have got so far, please get the rest quickly. I'm running out of time! The Duke will throw me into the streets!`,
-                      ],
-                      ...youStillNeed(player, quest),
-                  ]
-                : [comeBackLater(player)],
+        // UNVERIFIED (CQ-121): that he thanks one who brings nothing new as well, as both games have it, so of August 2007; 2009scape has the menu at once
+        (subtree, tag_SOME_INGREDIENTS) => [
+            cook => [
+                Emote.SAD,
+                `Thanks for the ingredients you have got so far, please get the rest quickly. I'm running out of time! The Duke will throw me into the streets!`,
+            ],
+            ...youStillNeed(player, quest),
+        ],
     );
 
     await dialogue([player, { npc, key: 'cook' }], dialogueTree);

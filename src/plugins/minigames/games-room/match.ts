@@ -209,7 +209,7 @@ export class Match {
         player.overrideStance(SITS);
         player.playAnimation(SIT);
         player.outgoingPackets.setMinimapState(MinimapState.UNCLICKABLE);
-        HIDDEN_TABS.forEach(tab => player.outgoingPackets.sendTabWidget(tabIndex[tab], null));
+        HIDDEN_TABS.forEach(tab => player.showInTabForNow(tabIndex[tab], null));
         const { play } = this.set;
         [play.turn, play.move, play.draw, play.outcome].forEach(child => this.write(seat, child, ''));
         this.fill(player, play);

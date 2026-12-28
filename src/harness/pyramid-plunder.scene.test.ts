@@ -356,7 +356,10 @@ describe('Pyramid Plunder', () => {
             luck = 0;
             page();
             await walker.use('Sarcophagus', 'Open', { quiet: 2 });
-            await endures(6);
+            // The lid gives on the room's beat alone, and whether a mummy lies there is drawn once it is open
+            for (let tick = 0; tick < 20 && !guards().length; tick++) {
+                await endures(1);
+            }
             luck = undefined;
             await endures(10);
             const mummy = guards();

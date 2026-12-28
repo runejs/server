@@ -42,7 +42,7 @@ const POUR = 'rs:sound/holy_water_pour';
 type Label = 'start' | 'tellMe' | 'noTime' | 'yes' | 'no';
 
 /** Whether he told the river's tale or not: GBVtthRFDoQ (5 March 2013), 4:22 to 4:25, has him ask it after "You're right, we don't." too. */
-// UNVERIFIED (CQ-101): that he did so in 2006: Lost City 377 ends the talk there.
+// UNVERIFIED (CQ-101): that he did so in 2006: Lost City 377 ends the talk there. He does on a film of 18 April 2007 (_YOX1OcqCvI, 3:10) as well.
 const willYouAidMe = (goTo: GoTo<Label>): DialogueTree => [
     drezel => [Mood.quiz, `So what do you say adventurer? Will you aid me and all of Misthalin in foiling this Zamorakian plot?`],
     options => [`Yes.`, [goTo('yes')], `No.`, [goTo('no')]],
@@ -232,7 +232,7 @@ const BLESS_THIS_WATER = `I have some water from the Salve. It seems to have bee
  * He is asked of the water before he hears of any key: GBVtthRFDoQ (5 March 2013), 7:26 to 7:31, with murky water and the iron key in the
  * pack.
  */
-// UNVERIFIED (CQ-94): that he was asked so in 2006. Lost City 377 has no such words, and only this one film shows them.
+// RuneScape's transcript has his answer word for word as well, so August 2007 had it. Lost City 377 has no such words.
 const lookingForTheKey = (player: Player): DialogueTree => [
     drezel => [Mood.neutral, `How goes it adventurer? Any luck in finding the key to the cell or a way of stopping the vampire yet?`],
     ...(player.inventory.has(MURKY_WATER)

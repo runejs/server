@@ -232,10 +232,11 @@ describe('the random events, click by click', () => {
             q.me().jumpTo(new Position(2890, 4598, 0));
             await time.advance(2);
             await clickInView(player, time, 'object:3635@2890,4599', 'Open');
-            await talk.until('in the chest.', 10);
+            await talk.until("You've found", 10);
             await talk.answer('Click here to continue');
             await clickInView(player, time, 'object:3636@2890,4599', 'Search');
-            expect(await q.told(6)).toContain('You find nothing.');
+            await talk.until("Awww, it's empty!", 6);
+            await talk.answer('Click here to continue');
             const { x, y } = q.me().position;
             const [wall] = (await player.look(4)).entities
                 .filter(({ type, id }) => type === 'object' && id === 3626)

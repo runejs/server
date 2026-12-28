@@ -1,27 +1,80 @@
 {
-    "Ah Za Rhoon: down the rope into it, through its cave-in, and out onto the lake's shore by raft or ledge": {
-        "in": "src/plugins/quests/shilo-village",
-        "quest": "rs:shilo_village",
-        "from": [[2920, 2998, 0]],
-        "at": [[2898, 9401, 0], [2888, 9283, 0], [2887, 9374, 0], [2931, 2953, 0], [2932, 2945, 0]]
+    "The Underground Pass, patch by patch: over its slides, bridge, swing, grid, bridges and pipes, down its well and into its pits": {
+        "in": "src/tools/ways/underground-pass.json",
+        "quest": "rs:underground_pass",
+        "from": [[2434, 3315, 0]],
+        "at": [
+            [2494, 9716, 0],
+            [2485, 9722, 0],
+            [2477, 9724, 0],
+            [2466, 9723, 0],
+            [2460, 9719, 0],
+            [2458, 9711, 0],
+            [2472, 9706, 0],
+            [2442, 9716, 0],
+            [2466, 9699, 0],
+            [2491, 9690, 0],
+            [2481, 9679, 0],
+            [2464, 9677, 0],
+            [2423, 9660, 0],
+            [2393, 9654, 0],
+            [2392, 9646, 0],
+            [2393, 9657, 0],
+            [2390, 9654, 0],
+            [2390, 9657, 0],
+            [2387, 9654, 0],
+            [2387, 9657, 0],
+            [2384, 9654, 0],
+            [2384, 9657, 0],
+            [2381, 9654, 0],
+            [2381, 9657, 0],
+            [2374, 9638, 0],
+            [2381, 9634, 0],
+            [2388, 9631, 0],
+            [2393, 9627, 0],
+            [2400, 9632, 0],
+            [2407, 9632, 0],
+            [2407, 9637, 0],
+            [2397, 9636, 0],
+            [2412, 9605, 0],
+            [2387, 9605, 0],
+            [2371, 9666, 0],
+            [2485, 9649, 0],
+            [2478, 9629, 0],
+            [2466, 9646, 0],
+            [2455, 9633, 0],
+            [2454, 9647, 0],
+            [2447, 9650, 0],
+            [2482, 9607, 0],
+            [2336, 9794, 0]
+        ]
     },
-    "The tomb of Bervirius, by the crawl under Cairn Isle's stacked rocks, and out by its handholds": {
-        "in": "src/plugins/quests/shilo-village",
-        "quest": "rs:shilo_village",
-        "from": [[2762, 2989, 0]],
-        "at": [[2760, 9389, 0], [2765, 2976, 0]]
-    },
-    "Rashiliyia's tomb, out again: up its rocks, through its gate and out of the hill": {
-        "in": "src/plugins/quests/shilo-village",
-        "quest": "rs:shilo_village",
-        "from": [[2928, 9511, 0]],
-        "at": [[2929, 9515, 0], [2929, 9518, 0], [2916, 3093, 0]]
-    },
-    "Rashiliyia's tomb: through the hill's doors behind the palms, its gate, and down its rocks": {
-        "in": "src/plugins/quests/shilo-village",
-        "quest": "rs:shilo_village",
-        "from": [[2916, 3093, 0]],
-        "at": [[2929, 9525, 0], [2929, 9515, 0], [2928, 9511, 0]]
+    "The great cavern of the Underground Pass, over its gaps, up and down its stairs, into the witch's house and Iban's temple": {
+        "in": "src/tools/ways/underground-pass.json",
+        "quest": "rs:underground_pass",
+        "from": [[2370, 9719, 0]],
+        "at": [
+            [2173, 4725, 1],
+            [2157, 4724, 1],
+            [2155, 4717, 1],
+            [2155, 4703, 1],
+            [2154, 4689, 1],
+            [2162, 4662, 1],
+            [2161, 4653, 1],
+            [2161, 4636, 1],
+            [2160, 4624, 1],
+            [2147, 4614, 1],
+            [2126, 4610, 1],
+            [2161, 4598, 1],
+            [2142, 4604, 1],
+            [2127, 4591, 1],
+            [2123, 4581, 1],
+            [2129, 4566, 1],
+            [2135, 4584, 1],
+            [2150, 4583, 1],
+            [2142, 4648, 1],
+            [2157, 4566, 1]
+        ]
     },
     "Swensen's maze under his house, and on from room to room by its portals, or astray: down his ladder for whoever takes his trial, and never again": {
         "in": "src/plugins/quests/the-fremennik-trials/maze.ts",
@@ -127,7 +180,10 @@
         "from": [[2561, 3221, 0]],
         "at": [[2561, 9621, 0]]
     },
-    "Where a new player stands after Tutorial Island": { "in": "src/plugins/tutorial-island/leaving.ts", "at": [[3222, 3222, 0]] },
+    "Where a new player stands after Tutorial Island": {
+        "in": "src/plugins/tutorial-island/leaving.ts",
+        "at": [[3222, 3222, 0]]
+    },
     "The teleport spells": {
         "in": "src/plugins/buttons/magic-teleports.plugin.ts",
         "at": [[3213, 3424, 0], [3221, 3218, 0], [2965, 3378, 0], [2757, 3478, 0], [2661, 3302, 0], [2933, 4713, 2], [2890, 3679, 0]]
@@ -346,7 +402,11 @@
         "from": [[3702, 3487, 0]],
         "at": [[3792, 3559, 0]]
     },
-    "And back": { "in": "src/plugins/travel/dragontooth-boat.plugin.ts", "from": [[3792, 3559, 0]], "at": [[3702, 3487, 0]] },
+    "And back": {
+        "in": "src/plugins/travel/dragontooth-boat.plugin.ts",
+        "from": [[3792, 3559, 0]],
+        "at": [[3702, 3487, 0]]
+    },
     "The rooms of the random events, each a copy of this ground or shared, until the player has done what is wanted there": {
         "in": "src/plugins/random-events",
         "at": [
@@ -364,5 +424,84 @@
             [2089, 4429, 0],
             [1952, 4764, 1]
         ]
+    },
+    "The mine under the Desert Mining Camp, as a slave": {
+        "in": "src/plugins/quests/the-tourist-trap/gates.ts",
+        "from": [[3301, 3036, 0]],
+        "at": [[3278, 9427, 0]]
+    },
+    "And up again": {
+        "in": "src/plugins/quests/the-tourist-trap/gates.ts",
+        "from": [[3278, 9427, 0]],
+        "at": [[3301, 3036, 0]]
+    },
+    "Its deeper part, through the cave, once its guard has had his pineapple": {
+        "in": "src/plugins/quests/the-tourist-trap/gates.ts",
+        "from": [[3278, 9415, 0]],
+        "at": [[3286, 9415, 0]]
+    },
+    "And back through the cave": {
+        "in": "src/plugins/quests/the-tourist-trap/gates.ts",
+        "from": [[3286, 9415, 0]],
+        "at": [[3278, 9415, 0]]
+    },
+    "To Ana's part of it, in the mine cart": {
+        "in": "src/plugins/quests/the-tourist-trap/works.ts",
+        "from": [[3302, 9417, 0]],
+        "at": [[3319, 9431, 0]]
+    },
+    "And back in the cart": {
+        "in": "src/plugins/quests/the-tourist-trap/works.ts",
+        "from": [[3319, 9431, 0]],
+        "at": [[3302, 9417, 0]]
+    },
+    "The prison below, for whoever its guards have caught": {
+        "in": "src/plugins/quests/the-tourist-trap/guards.ts",
+        "from": [[3286, 9415, 0]],
+        "at": [[3288, 9437, 0]]
+    },
+    "The cell in the camp, the same": {
+        "in": "src/plugins/quests/the-tourist-trap/guards.ts",
+        "from": [[3275, 3028, 0]],
+        "at": [[3285, 3034, 0]]
+    },
+    "Out of the camp, over the cliff behind its cell": {
+        "in": "src/plugins/quests/the-tourist-trap/escape.ts",
+        "from": [[3277, 3037, 0]],
+        "at": [[3269, 3039, 0]]
+    },
+    "The Bedabin's tent with the anvil, with their plans": {
+        "in": "src/plugins/quests/the-tourist-trap/bedabin.ts",
+        "from": [[3169, 3045, 0]],
+        "at": [[3169, 3046, 0]]
+    },
+    "And out of the tent": {
+        "in": "src/plugins/quests/the-tourist-trap/bedabin.ts",
+        "from": [[3169, 3046, 0]],
+        "at": [[3169, 3045, 0]]
+    },
+    "Ah Za Rhoon: down the rope into it, through its cave-in, and out onto the lake's shore by raft or ledge": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2920, 2998, 0]],
+        "at": [[2898, 9401, 0], [2888, 9283, 0], [2887, 9374, 0], [2931, 2953, 0], [2932, 2945, 0]]
+    },
+    "The tomb of Bervirius, by the crawl under Cairn Isle's stacked rocks, and out by its handholds": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2762, 2989, 0]],
+        "at": [[2760, 9389, 0], [2765, 2976, 0]]
+    },
+    "Rashiliyia's tomb, out again: up its rocks, through its gate and out of the hill": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2928, 9511, 0]],
+        "at": [[2929, 9515, 0], [2929, 9518, 0], [2916, 3093, 0]]
+    },
+    "Rashiliyia's tomb: through the hill's doors behind the palms, its gate, and down its rocks": {
+        "in": "src/plugins/quests/shilo-village",
+        "quest": "rs:shilo_village",
+        "from": [[2916, 3093, 0]],
+        "at": [[2929, 9525, 0], [2929, 9515, 0], [2928, 9511, 0]]
     }
 }

@@ -167,7 +167,8 @@ const lost = (player: Player): DialogueTree => [
         Mood.confused,
         `I have some good news for you then. One of my customers found this on their travels and recognised it as mine and returned it to me here.`,
     ],
-    text => `Caleb hands over his crest piece again.`,
+    // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has it without "to you"
+    text => `Caleb hands over his crest piece to you again.`,
     execute(() => giveOrDrop(player, { itemId: gameId(Piece.caleb), amount: 1 })),
     caleb => [Mood.neutral, `I suggest you be less careless in the future. The crest is extremely valuable, and utterly irreplaceable.`],
 ];

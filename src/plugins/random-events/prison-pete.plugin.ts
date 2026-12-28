@@ -81,6 +81,8 @@ const WAY_OUT_TICKS = 7;
 /** The darkest the screen gets. */
 const BLACK = 4;
 const FREEDOM = 'rs:jingle_150';
+/** "Wrong Key!", its sister, made after the same song. UNVERIFIED (MT-91): the tick, that of his words: no wrong key is recorded. */
+const WRONG_KEY = 'rs:jingle_149';
 
 const Seq = { PULLS: 798, LEVER: 450, POPS: 794, PICKS_UP: 827, TRIES_KEY: { id: 881, delay: 15 } };
 /** teleport_reverse, where Evil Bob's island has the spells' own sound. */
@@ -300,7 +302,7 @@ const pops: npcInteractionActionHandler = async ({ player, npc }) => {
         }
         npc.despawn();
         player.instance.playGraphic(at, BURSTS.graphic);
-        activeWorld.playLocationSound(at, player.instance.instanceId, BURSTS.sound, 1, BURSTS.radius);
+        activeWorld.playLocationSound(at, player.instance.instanceId, BURSTS.sound, 1, BURSTS.radius, BURSTS.radius);
         await player.delayManager.applyDelay(1);
     } catch {
         return;
@@ -328,6 +330,7 @@ const triesKey = async (stay: Stay, sentence: Sentence, pete: Npc): Promise<void
     await stay.ticks(2);
     sentence.busy = false;
     if (!keyFits) {
+        player.music.jingle(WRONG_KEY);
         await talks(player, [
             pete => [
                 Mood.sad,

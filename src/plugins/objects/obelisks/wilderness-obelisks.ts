@@ -17,9 +17,8 @@ import type { LandscapeObject } from '@runejs/filestore';
  * same in each; Lost City 377's obelisks.rs2 has the centres, and any of the six as the destination, this one included, as
  * the OSRS wiki does.
  *
- * UNVERIFIED (OO-1): the line on landing is OSRS's of 2023 to 2025, where the OSRS wiki writes "teleports you somewhere in
- * the Wilderness!"; and that a player lands on any tile of the pad, which is where all three recorded trips ended. Lost
- * City has neither. A 2006 video of a trip would settle the line.
+ * The line on landing is on films of 26 August 2006 (KW6gYUAjpnQ, 2:15) and 21 December 2006 (BOtsghQGQEk, 1:14). All three recorded
+ * trips ended on a tile of the pad, and never on the same.
  */
 export const OBELISKS: Readonly<Record<number, { x: number; y: number }>> = {
     14826: { x: 2980, y: 3866 },

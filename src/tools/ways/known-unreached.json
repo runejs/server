@@ -7,6 +7,7 @@
         "37_47": ["object 2023"],
         "37_48": ["object 2023"],
         "37_49": ["object 1281"],
+        "37_150 a hollow in the rock of the Underground Pass": ["rs:rat"],
         "37_53 Tree Gnome Stronghold": ["rs:duck","rs:duck:45","rs:gnome_child","rs:gnome_troop","rs:gnome_woman:169"],
         "37_55": ["object 1281"],
         "37_56": ["object 1281"],
@@ -54,7 +55,8 @@
         "52_49": ["object 2670"],
         "52_52": ["object 1281"],
         "52_149 the target one shoots at in the caves of the Elid": ["rs:unnamed_3049"],
-        "58_54": ["rs:rat"]
+        "58_54": ["rs:rat"],
+        "51_147 the prison under the Desert Mining Camp: rocks behind its rocks": ["object 2704"]
     },
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
@@ -79,7 +81,6 @@
         "37_154": ["object 2634"],
         "40_70": ["object 2634"],
         "40_152": ["object 453"],
-        "41_41 beside the Void Knights' Outpost": ["rs:warrior:1318"],
         "41_70": ["object 2634"],
         "45_46": ["object 452"],
         "47_73": ["object 2670"],
@@ -117,9 +118,6 @@
         "45_77 the pyramid": ["rs:mummy:1962","rs:mummy:1963"],
         "50_146 the smoky well": ["rs:dust_devil","rs:fire_elemental","rs:fire_giant","rs:fire_giant:1584","rs:fire_giant:1586","rs:pyrefiend","rs:pyrefiend:1634"],
         "51_146 the smoky well": ["rs:fire_elemental","rs:fire_giant","rs:pyrefiend","rs:pyrefiend:1634","rs:pyrefiend:1635","rs:pyrefiend:1636"]
-    },
-    "quest: Elemental Workshop I": {
-        "42_154 Elemental Workshop": ["rs:air_elemental","rs:earth_elemental","rs:fire_elemental","rs:water_elemental"]
     },
     "quest: Enakhra's Lament": {
         "48_145 the temple under the quarry": ["rs:unnamed_3144","rs:unnamed_3145","rs:unnamed_3146"]
@@ -188,10 +186,6 @@
         "31_72 the mourners' mine": ["object 2107","rs:dark_beast","rs:mourner:2373"],
         "34_75 the death altar": ["object 2475","object 2488","rs:ghost"]
     },
-    "quest: Observatory Quest": {
-        "37_147 the Observatory's dungeon": ["rs:goblin","rs:goblin_guard","rs:goblin_with_spear","rs:rat"],
-        "38_49 the Observatory's dome": ["rs:observatory_professor:490"]
-    },
     "quest: Ratcatchers": {
         "30_73 Keldagrim's rat pits": ["rs:rat"],
         "44_79 a mansion": ["object 1281","object 1309"],
@@ -203,6 +197,7 @@
         "47_85": ["rs:big_snake"]
     },
     "quest: Regicide": {
+        "31_73 Iban's temple, as Regicide finds it": ["rs:iban_disciple","rs:wizard"],
         "33_48 Port Tyras": ["rs:trader_crewmember","rs:trader_crewmember:4654"],
         "34_49 Tyras Camp": ["object 1309","rs:chicken","rs:chicken:1017","rs:grizzly_bear_cub","rs:grizzly_bear:1195","rs:quartermaster","rs:rabbit","rs:rabbit:1194","rs:tyras_guard:1203","rs:tyras_guard:1204"],
         "34_50 Isafdar": ["rs:elf_warrior","rs:elf_warrior:1184","rs:grizzly_bear_cub","rs:grizzly_bear_cub:1197","rs:grizzly_bear:1195","rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
@@ -212,6 +207,9 @@
         "35_52 Isafdar, by the wall": ["rs:mourner:2349"],
         "36_51 Arandar": ["object 4027","object 4028","object 4029","rs:deadly_red_spider","rs:dire_wolf","rs:mourner:2350","rs:mourner:2351"],
         "37_52 Arandar, inside its gate": ["rs:goblin_with_spear","rs:wolf"]
+    },
+    "quest: Royal Trouble": {
+        "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"]
     },
     "quest: Sea Slug": {
         "43_51 Fishing Platform": ["rs:fishing_spot:316"]
@@ -240,24 +238,12 @@
     "quest: The Slug Menace": {
         "42_51 Witchaven": ["rs:ezekial_lovecraft"]
     },
-    "quest: The Tourist Trap": {
-        "51_47 Desert Mining Camp": ["object 2670","object 18991","object 18992","object 18993","object 18994","object 18995","object 18996","object 18997","object 18998","object 18999","object 19000","object 19001","object 19002","rs:rowdy_guard"],
-        "51_147 the mining camp's mine": ["object 18952","object 18953","object 18954","object 19012","object 19013","object 19014","object 19018","object 19019","object 19020","object 19024","object 19025","object 19026","rs:rowdy_guard","rs:rowdy_slave"]
+    "quest: Throne of Miscellania": {
+        "39_60 the throne room of Miscellania": ["rs:advisor_ghrim"]
     },
     "quest: Troll Romance": {
         "43_60 Trollweiss": ["rs:brambickle","rs:ice_wolf","rs:ice_wolf:1559"],
         "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
-    },
-    "quest: Underground Pass": {
-        "31_73 Iban's temple": ["rs:iban_disciple","rs:wizard"],
-        "33_71": ["rs:doomion","rs:holthion","rs:othainian"],
-        "33_72 Iban's temple": ["rs:iban_disciple"],
-        "33_73": ["rs:souless"],
-        "36_153": ["rs:souless"],
-        "36_154": ["rs:blessed_spider","rs:kalrag","rs:souless","rs:spider:1004"],
-        "37_150": ["rs:blessed_giant_rat","rs:giant_bat","rs:goblin_with_helmet","rs:goblin_with_spear","rs:rat","rs:skeleton","rs:skeleton:92"],
-        "37_151": ["object 411","rs:blessed_spider","rs:ogre","rs:sir_carl","rs:sir_harry","rs:sir_jerro","rs:zombie","rs:zombie:75"],
-        "38_151": ["rs:blessed_spider","rs:giant_bat","rs:goblin_with_spear","rs:zombie","rs:zombie:75"]
     },
     "quest: Watchtower": {
         "39_47 by Gu'Tanoth": ["rs:ogre"],
@@ -286,10 +272,7 @@
         "48_148 under Tutorial Island": ["object 3042","object 3043","object 3044","rs:combat_instructor","rs:giant_rat:950","rs:mining_instructor"],
         "49_48 Tutorial Island": ["object 3037","rs:chicken:951","rs:magic_instructor"]
     },
-    "quest: Royal Trouble": {
-        "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"]
-    },
-    "quest: Throne of Miscellania": {
-        "39_60 the throne room of Miscellania": ["rs:advisor_ghrim"]
+    "the watchtower at West Ardougne's wall: its mourners stand behind the fence, and are spoken to over it": {
+        "39_51 the watchtower": ["rs:mourner:372"]
     }
 }

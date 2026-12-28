@@ -44,12 +44,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
     'objects/doors/quest-doors.plugin.ts': [
-        [2032, 2033],
-        [2058, 2059],
-        [2060, 2061],
-        [2526, 2527],
-        [3391, 3393],
-        [3390, 3392],
         [2706, 1532],
         [1586, 1588],
         [3211, 3212],
@@ -70,6 +64,20 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [1600, 1522],
         [1601, 1523],
     ],
+    'quests/biohazard/guidor.ts': [[2032, 2033]],
+    'quests/biohazard/headquarters.ts': [
+        [2036, 2037],
+        [2034, 2035],
+        [2058, 2059],
+        [2060, 2061],
+    ],
+    'quests/plague-city/black-cross.ts': [
+        [2535, 2536],
+        [2526, 2527],
+    ],
+    'quests/plague-city/civic-office.ts': [[2528, 2529]],
+    'quests/plague-city/plague-city.plugin.ts': [[2054, 2055]],
+    'quests/plague-city/rehnisons.ts': [[2537, 2538]],
     'quests/black-knights-fortress/fortress-guard.ts': [
         [2337, 2340],
         [2338, 2340],
@@ -107,6 +115,16 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'quests/clock-tower/rats.ts': [
         [37, 1541],
         [39, 1541],
+    ],
+    'quests/dwarf-cannon/nulodion.ts': [[3, 1532]],
+    'quests/eadgars-ruse/storeroom.ts': [[3810, 3811]],
+    'quests/elemental-workshop/way-in.ts': [
+        [3391, 3393],
+        [3390, 3392],
+    ],
+    'quests/observatory-quest/cavern.ts': [
+        [2200, 1562],
+        [2199, 1563],
     ],
     'quests/ernest-the-chicken/manor.ts': [
         [134, 11446],
@@ -171,7 +189,22 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [4166, 4249],
     ],
     'quests/tree-gnome-village/stronghold.ts': [[2184, 1532]],
+    'quests/the-tourist-trap/bedabin.ts': [[2700, 2701]],
+    'quests/the-tourist-trap/gates.ts': [
+        [2673, 1573],
+        [2674, 1574],
+        [2685, 1562],
+        [2686, 1563],
+        [2687, 1562],
+        [2688, 1563],
+        [2689, 1541],
+    ],
     'quests/tribal-totem/mansion.ts': [[2705, 1532]],
+    'quests/underground-pass/second-cave.ts': [
+        [3266, 3269],
+        [3268, 3269],
+    ],
+    'quests/underground-pass/witch.ts': [[3270, 1532]],
     'quests/waterfall/falls.ts': [[2002, 2003]],
     'quests/waterfall/golrie.ts': [[1991, 1541]],
     'random-events/evil-twin.plugin.ts': [[14982, 14983]],
@@ -205,11 +238,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     ],
     'world/sophanem/sophanem.plugin.ts': [[6615, 6616]],
     'world/west-ardougne/west-ardougne.plugin.ts': [
-        [2535, 2536],
-        [2537, 2538],
-        [2528, 2529],
-        [2036, 2037],
-        [2034, 2035],
         [2039, 2040],
         [2041, 2042],
     ],
@@ -264,14 +292,24 @@ const OTHERWISE = new Map<string, string>([
     // UNVERIFIED (CQ-114): these two, which no film here shows open
     ['2865 1562', `the shock gates have no open leaf of their own; Lost City 377 has the plain gate's`],
     ['2866 1563', `the shock gates have no open leaf of their own; Lost City 377 has the plain gate's`],
+    ['2700 2701', OWN_OPEN_FORM],
+    ['2673 1573', 'as OSRS records it (cap3792 t14951)'],
+    ['2674 1574', 'as OSRS records it (cap3792 t14951)'],
+    // UNVERIFIED (MF-201 v): these four. A film of the mine under the Desert Mining Camp would settle them
+    ...[2685, 2687].flatMap((left): [string, string][] => [
+        [`${left} 1562`, "the mine's iron gates have no open leaf of their own: the plain gate's"],
+        [`${left + 1} 1563`, "the mine's iron gates have no open leaf of their own: the plain gate's"],
+    ]),
     ['3783 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
     ['3786 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
 ]);
 
-/** Zanaris' market: fairy_mushroom_gate_door_l_open and _r_open, and Molly's door in the Evil Twin's event, which have a Close; the cache has no others. */
+/** The Desert Mining Camp's gate, whose leaves are recorded (OSRS 3792); Zanaris' market: fairy_mushroom_gate_door_l_open and _r_open, and Molly's door in the Evil Twin's event, which have a Close; the cache has no others. */
 const ONLY_ONE_OPEN_FORM: Leaf[] = [
     [12045, 12046],
     [12047, 12048],
+    [2673, 1573],
+    [2674, 1574],
     [14982, 14983],
 ];
 

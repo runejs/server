@@ -67,6 +67,7 @@
         },
         {
             "npc": "rs:hudon",
+            "stand": { "player": { "x": 2512, "y": 3481 }, "person": { "x": 2511, "y": 3484 } },
             "talks": [
                 {
                     "stages": [0],

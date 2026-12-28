@@ -126,11 +126,11 @@ const talkToCook: npcInteractionActionHandler = async ({ player, npc }) => {
                               ],
                     ),
                 ],
-                `Can you give any free food?`,
+                `Can you give me any free food?`,
                 [
-                    // PLAYER: Can you give any free food?
-                    player => [Emote.GENERIC, `Can you give any free food?`],
-                    cook => [Emote.GENERIC, `Can you give my any free money?`],
+                    // PLAYER: Can you give me any free food?
+                    player => [Emote.GENERIC, `Can you give me any free food?`],
+                    cook => [Emote.GENERIC, `Can you give me any free money?`],
                     player => [Emote.GENERIC, `Why should I give you free money?`],
                     cook => [Emote.GENERIC, `Why should I give you free food?`],
                     player => [Emote.GENERIC, `Oh, forget it.`],

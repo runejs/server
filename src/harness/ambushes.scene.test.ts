@@ -11,8 +11,9 @@ import type { Lockstep } from './time';
  * (world/fremennik/dagannoth-eggs.plugin.ts), and the spiders of the Haunted Woods, who bring a vampire
  * (world/morytania/haunted-woods-spiders.plugin.ts). Both as recorded in OSRS.
  */
-const PLACE = { x: 3222, y: 3218 };
-const AWAY = { x: PLACE.x - 40, y: PLACE.y };
+/** On open ground: with a bush on one side of the player and the spider on the other, the vampire waits on his corner for as long as nobody moves. */
+const PLACE = { x: 3223, y: 3212 };
+const AWAY = { x: 3182, y: 3218 };
 const off = (tiles: number) => new Position(PLACE.x - tiles, PLACE.y, 0);
 
 describe.each([
@@ -83,7 +84,7 @@ describe.each([
             expect(npc.key).toBe('rs:egg');
         }, 120_000);
     } else {
-        it('brings the vampire down beside them, who strikes the tick after, and follows them till they are away', async () => {
+        it('brings the vampire down beside them, who strikes the tick after, or as he has stepped off a corner, and follows them till they are away', async () => {
             self().teleport(off(2));
             const seen: Observation[] = [];
             for (let tick = 0; tick < 5 && named('rs:vampire:1220').length === 0; tick++) {
@@ -91,12 +92,21 @@ describe.each([
             }
             const landed = scene.world.currentTick;
             const [vampire] = named('rs:vampire:1220');
-            const { x, y } = self().position;
-            expect(Math.max(Math.abs(vampire.position.x - x), Math.abs(vampire.position.y - y))).toBe(1);
+            const from = ({ position }: Npc) => {
+                const { x, y } = self().position;
+                return [Math.abs(position.x - x), Math.abs(position.y - y)];
+            };
+            expect(Math.max(...from(vampire))).toBe(1);
             expect(heard(seen)).toContain(885);
-            seen.push(...(await time.advance(3)).observations);
+            // From a corner he has a step to take first
+            let beside = 0;
+            for (let tick = 0; tick < 12 && !beside; tick++) {
+                seen.push(...(await time.advance(1)).observations);
+                const [dx, dy] = from(vampire);
+                beside = dx + dy === 1 ? scene.world.currentTick : 0;
+            }
             const shown = seen.filter(({ type, index }) => type === 'npc.animation' && index === vampire.worldIndex);
-            expect(shown.slice(0, 2).map(({ tick }) => tick)).toEqual([landed, landed + 1]);
+            expect(shown.map(({ tick }) => tick)).toEqual([landed, beside]);
             expect(shown[0].animation).toBe(1265);
             // Its claws, or one time in six its bite (vampires.plugin.ts)
             expect([1264, 1263]).toContain(shown[1].animation);

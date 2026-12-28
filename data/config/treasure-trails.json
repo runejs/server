@@ -2020,8 +2020,7 @@
                     "mood": "happy",
                     "line": "Human done good!",
                     "box": "Fycie has given you another clue scroll!"
-                },
-                "waitsFor": "rs:big_chompy_bird_hunting"
+                }
             },
             {
                 "scroll": 7274,
@@ -2127,7 +2126,8 @@
                             "line": "Please enter the answer to the question."
                         }
                     }
-                }
+                },
+                "quest": "rs:plague_city"
             },
             {
                 "scroll": 7280,
@@ -2372,7 +2372,7 @@
                     "y": 3022,
                     "level": 0
                 },
-                "waitsFor": "rs:the_tourist_trap"
+                "quest": "rs:the_tourist_trap"
             },
             {
                 "scroll": 7304,
@@ -3155,7 +3155,8 @@
                     "x": 2488,
                     "y": 3308,
                     "level": 0
-                }
+                },
+                "quest": "rs:plague_city"
             },
             {
                 "scroll": 3524,
@@ -3709,7 +3710,7 @@
                     "y": 9891,
                     "level": 0
                 },
-                "waitsFor": "rs:elemental_workshop_i"
+                "quest": "rs:elemental_workshop_i"
             },
             {
                 "scroll": 7251,

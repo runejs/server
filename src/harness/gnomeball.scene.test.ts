@@ -154,6 +154,7 @@ describe('gnomeball', () => {
 
     it('is won with five goals, each cheered, and the ball given at the gate', async () => {
         rollAlways(0);
+        const jingles = jest.spyOn(self().music, 'jingle');
         const before = self().skills.ranged.exp;
         for (let goals = 1; goals <= 5; goals++) {
             await newBall();
@@ -172,6 +173,8 @@ describe('gnomeball', () => {
             await time.advance(6);
             expect(gameOf(self()).score).toBe(goals % 5);
         }
+        expect(jingles.mock.calls.filter(([jingle]) => jingle === 'rs:jingle_3')).toHaveLength(5);
+        jingles.mockRestore();
         expect(said()).toContain('You win!');
         expect(self().skills.ranged.exp - before).toBe(4 + 5 + 6 + 7 + 30);
         await feet.walk([2384, 3489]);

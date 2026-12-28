@@ -121,6 +121,9 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
             }
             expect(await i.has(spar)).toBe(1);
             forASection.push(xp(Skill.WOODCUTTING) - before);
+            // They hack on until they turn to something else, and with the world's own dice something may burst out at them, to follow them all the scene
+            i.self().interrupt('interaction');
+            await time.advance(1);
             jest.restoreAllMocks();
         }
         expect(forASection).toEqual([...forASection].sort((one, other) => one - other));
@@ -219,7 +222,11 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
             "I've already given you some trading sticks",
         );
         expect(await sticks()).toBe(once);
-        await i.talkTo('Safta Doc');
+        // Half the time she offers them of her own accord, else to who brings it up: here she never does by herself
+        jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.99);
+        expect(await i.talkTo('Safta Doc', ["I've been doing some work around the village."])).toContain(
+            "Yeah, you've been doing a lot of good work around here.",
+        );
         expect(await sticks()).toBeGreaterThan(once);
     }, 240_000);
 

@@ -34,7 +34,7 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
         answer(player, npc, spell);
         return;
     }
-    if (attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
+    if (attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell, npc)) {
         return;
     }
     if (spell.undeadOnly && (!npcDetailsOf(npc)?.combat?.undead || withstandsCrumbling(npc))) {
@@ -53,7 +53,7 @@ const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetI
         !spell ||
         (spell.book ?? 'standard') !== spellbookOf(player) ||
         attackRefused(player, otherPlayer, 'magic') ||
-        !canCast(player, spell) ||
+        !canCast(player, spell, otherPlayer) ||
         !canAttackPlayer(player, otherPlayer, 'magic')
     ) {
         return;

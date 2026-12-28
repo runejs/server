@@ -11,6 +11,7 @@ import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/acto
 import type { Player } from '@engine/world/actor/player/player';
 import { schedule } from '@engine/world/task';
 import { Mood } from '@plugins/quests/mesanim';
+import { ofTheMurder } from '@plugins/quests/murder-mystery/salesman';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { hurt } from '@plugins/skills/agility/obstacles';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
@@ -182,14 +183,7 @@ const ofHisBeer = (player: Player): DialogueTree => {
 export const talkToSalesman: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
         [player, { npc, key: 'salesman' }],
-        [
-            options => [
-                `Talk about the Murder Mystery Quest`,
-                [salesman => [Mood.sad, `I'm afraid I'm all sold out of poison at the moment. People know a bargain when they see it!`]],
-                `Talk about the Fremennik Trials`,
-                [leadTo(ofHisBeer)],
-            ],
-        ],
+        [options => [`Talk about the Murder Mystery Quest`, [leadTo(ofTheMurder)], `Talk about the Fremennik Trials`, [leadTo(ofHisBeer)]]],
     );
 };
 

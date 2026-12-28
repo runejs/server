@@ -83,6 +83,14 @@ export const owns = (player: Player, itemKey: string): boolean => player.invento
 const ITS_FORMS = [SILVERLIGHT, 'rs:silverlight:6745', 'rs:darklight'];
 export const ownsSilverlight = (player: Player): boolean =>
     ITS_FORMS.some(itemKey => owns(player, itemKey) || player.isItemEquipped(itemKey));
+/**
+ * The bright one, carried, worn or banked: the only one Delrith's fight begins for.
+ *
+ * UNVERIFIED (CW-132): that Prysin counts no other before Delrith is beaten. The mushrooms of Uzer stain it for anybody, and no source has a black
+ * one at the stone circle or in his talk. By Old School's Father Reen, who hands a bright one to whoever has but a black (its page of Silverlight).
+ * A film or recording of somebody with a black one alone, before Delrith, at either would settle it.
+ */
+export const ownsBrightSilverlight = (player: Player): boolean => owns(player, SILVERLIGHT) || player.isItemEquipped(SILVERLIGHT);
 
 /** The sword Prysin has back when its owner has lost it, and what he asks for it. */
 export interface LostSword {

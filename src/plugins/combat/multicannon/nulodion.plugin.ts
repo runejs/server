@@ -12,7 +12,8 @@ import { PARTS, cannonOf, mayUseCannons, partsOut, replaceLost } from './multica
 /**
  * Nulodion, the dwarves' cannon engineer south of Ice Mountain: he sells cannons, whole for 750,000 coins or by the part, and gives
  * another to one whose cannon was lost where it stood (Jagex's manual, article 2188, 2 November 2006). A film has the sale word for word
- * (TeQXQDaawO0, 24 July 2006, 1:20 to 1:58), and the OSRS wiki's transcript is the same there, so the rest is the transcript's.
+ * (TeQXQDaawO0, 24 July 2006, 1:20 to 1:58), and the OSRS wiki's transcript is the same there, so the rest is the transcript's, but for
+ * "Oh dear, I'm only allowed", which RuneScape's has with Lost City 377 where Old School's has "Actually".
  *
  * UNVERIFIED (CB-55): the words of what the film does not show, and the faces, which are Lost City 377's. A film of 2005-07 of somebody
  * asking for a lost cannon would settle the first.
@@ -82,7 +83,7 @@ const lost = (player: Player): DialogueTree => {
             ...sorry,
             nulodion => [
                 Mood.sad,
-                "Actually, I'm only allowed to replace cannons that were stolen in action. I'm sorry, but you'll have to buy a new set.",
+                "Oh dear, I'm only allowed to replace cannons that were stolen in action. I'm sorry, but you'll have to buy a new set.",
             ],
         ];
     }

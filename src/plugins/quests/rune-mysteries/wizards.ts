@@ -66,9 +66,10 @@ export const talkToCromperty: npcInteractionActionHandler = async ({ player, npc
             [
                 player => [Mood.neutral, `Yes, that sounds good. Teleport me!`],
                 cromperty => [Mood.happy, `Okey dokey! Ready?`],
+                // UNVERIFIED (CQ-121): "Hmmm" is both games', so of August 2007; Lost City 377 has "Hmm...."
                 ...(block
                     ? [execute(() => (destination = 'block'))]
-                    : [cromperty => [Mood.confused, `Hmm.... that's odd... I can't seem to get a signal...`]]),
+                    : [cromperty => [Mood.confused, `Hmmm.... that's odd... I can't seem to get a signal...`]]),
             ],
             `That sounds dangerous. Leave me here.`,
             [player => [Mood.shock, `That sounds dangerous. Leave me here.`], cromperty => [Mood.neutral, `As you wish.`]],
@@ -129,7 +130,8 @@ export const talkToCromperty: npcInteractionActionHandler = async ({ player, npc
             `Well, I shall leave you to your inventing.`,
             [
                 player => [Mood.confused, `Well, I shall leave you to your inventing.`],
-                cromperty => [Mood.neutral, `Thank you for dropping by! Stop again anytime!`],
+                // UNVERIFIED (CQ-121): both games, so of August 2007; Lost City 377 has "Thank you for"
+                cromperty => [Mood.neutral, `Thanks for dropping by! Stop again anytime!`],
             ],
         ],
     ];

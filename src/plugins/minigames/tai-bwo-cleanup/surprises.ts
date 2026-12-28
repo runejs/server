@@ -118,7 +118,7 @@ const burstOut = async (player: Player, bush: LandscapeObject, { first, fights, 
     await schedule(SHOWN_FOR);
     if (creature.exists && player.inWorld) {
         if (strikes?.aloud) {
-            activeWorld.playLocationSound(creature.position, instance.instanceId, `rs:sound/${strikes.sound}`, 1, HEARD);
+            activeWorld.playLocationSound(creature.position, instance.instanceId, `rs:sound/${strikes.sound}`, 1, HEARD, HEARD);
         } else if (strikes) {
             player.playSound(`rs:sound/${strikes.sound}`);
         }

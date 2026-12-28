@@ -579,9 +579,12 @@ export abstract class Actor {
     /** What the actor has marked, to clear exactly that when it leaves, whatever has changed about it since. */
     private occupied: { instance: WorldInstance; x: number; y: number; level: number; size: number; flags: number } | null = null;
 
+    /** Whether it has been taken off the map: from then on it stands on nothing, wherever a script still moves it. */
+    private hasLeftMap = false;
+
     /** Marks the tiles under the actor, when it is in the world. */
     protected occupy(): void {
-        if (!this.active || !this._position) {
+        if (!this.active || this.hasLeftMap || !this._position) {
             return;
         }
         const flags = this.occupancyFlags;
@@ -686,13 +689,23 @@ export abstract class Actor {
      * as it registers an actor: one only made, or waiting to come back to life, is near nobody.
      */
     public enterMap(map: Quadtree<QuadtreeKey>): void {
-        this.leaveMap();
+        this.leaveSearches();
+        this.hasLeftMap = false;
         this.mapEntry = { map, key: { x: this._position.x, y: this._position.y, actor: this } };
         map.push(this.mapEntry.key);
     }
 
-    /** Takes the actor out of the searches, for good: a later change of its position does not bring it back. */
+    /**
+     * Takes the actor out of the searches and off the tiles it stands on, for good: a later change of its position brings it back to
+     * neither. Left marked, a tile would hold up whoever comes by, with nobody to be seen there.
+     */
     public leaveMap(): void {
+        this.leaveSearches();
+        this.vacate();
+        this.hasLeftMap = true;
+    }
+
+    private leaveSearches(): void {
         if (this.mapEntry) {
             this.mapEntry.map.remove(this.mapEntry.key);
             this.mapEntry = null;

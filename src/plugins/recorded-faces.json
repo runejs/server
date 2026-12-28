@@ -247,9 +247,6 @@
         ],
         "npc: 'Ello, sugar. I'm afraid I can't gossip right now, I've got a cake in the oven.": ["happy", "424 t17578"]
     },
-    "npcs/before-their-quests/dig-site.plugin.ts": {
-        "player: Hello.": ["neutral", "328 t1588"]
-    },
     "npcs/before-their-quests/ghosts-ahoy.plugin.ts": {
         "npc: Woooo wooo wooooo woooo": ["neutral", "1846 t6271"],
         "player: Hi there. Why do you still bother having ships here? I mean - you're dead, what use are they to you?": [
@@ -267,6 +264,40 @@
     },
     "npcs/before-their-quests/one-small-favour.plugin.ts": {
         "npc: You looking at me? I don't see nobody else here!": ["angry", "3241 t7923"]
+    },
+    "npcs/before-their-quests/the-feud.plugin.ts": {
+        "player: Hello, how's it going?": ["happy", "3237 t226"],
+        "npc: I'm very well thank you.": ["happy", "3237 t228"]
+    },
+    "npcs/before-their-quests/throne-of-miscellania.plugin.ts": {
+        "player: Good day. What are you doing?": ["happy", "91 t18236"],
+        "player: Yes, please.": ["neutral", "91 t18240"],
+        "npc: Halt! Who goes there?": ["neutral", "91 t18263"],
+        "npc: I'm afraid the King won't give an audience to anyone except a worthy hero.": ["neutral", "91 t18266"],
+        "player: Er...Hello, Your Majesty.": ["confused", "91 t18555"],
+        "npc: Have you come for a particular reason? I am a busy Queen, you know. I had to attend the opening of a new orphanage this morning.": [
+            "bored",
+            "91 t18556"
+        ],
+        "player: Yes, I...": ["happy", "91 t18557"],
+        "npc: And this afternoon I shall be receiving the Embassador of Karamja and accompanying him on his week-long tour of Etceteria.": [
+            "neutral",
+            "91 t18558"
+        ],
+        "player: Er, I...": ["confused", "91 t18559"],
+        "npc: Then this evening we shall be putting on a grand ball! All of the kingdom's nobility will be present!": [
+            "happy",
+            "91 t18560"
+        ],
+        "player: If I m...": ["neutral", "91 t18561"],
+        "npc: Oh, who am I kidding...nothing ever happens here. I always wanted to be a princess when I was a girl. If I'd been told it would be like this, I wouldn't have bothered.": [
+            "sad",
+            "91 t18562"
+        ],
+        "player: Your Majesty!": ["angry", "91 t18563"],
+        "npc: Yes? Did you want something?": ["quiz", "91 t18564"],
+        "player: Hello.": ["neutral", "321 t3826"],
+        "player: Good day, Your Royal Highness.": ["happy", "91 t18309"]
     },
     "npcs/burthorpe/rogues-den-people.plugin.ts": {
         "npc: You know it's sometimes funny how things work out, I lose some gold but find an item, or I lose an item and find some gold... no-one ever knows what's gone where ya know.": [
@@ -388,6 +419,24 @@
         "npc: No skin off my teeth, but if you change your mind, the price will still be the same.": ["neutral", "3131 t5870"],
         "player: Sure, not many people own one.": ["happy", "3131 t5990"]
     },
+    "npcs/draynor/wise-old-man/tales.ts": {
+        "npc: Is there anything else you'd like to ask?": ["neutral", "552 t13307"],
+        "player: So you're just going to get away with it?": ["quiz", "3202 t11460"],
+        "player: But that's... well, it's WRONG!": ["sad", "3202 t11462"],
+        "npc: Wrong? WRONG? I'll tell you what's wrong!": ["angry", "3202 t11463"],
+        "npc: I've spent my whole life travelling the world, doing quests for people, saving lives, saving villages from terrifying monsters and all that sort of thing.": [
+            "angry",
+            "3202 t11464"
+        ],
+        "npc: Now I'm old, and where do I have to live? In this freezing old house next to a pig-sty, with a bunch of yobs outside who can't keep their hands off the market stalls! What sort of reward is that?": [
+            "angry",
+            "3202 t11465"
+        ],
+        "npc: So don't talk to me about right and wrong!": ["angry", "3202 t11466"],
+        "player: Maybe someone SHOULD talk to you about right and wrong...": ["angry", "3202 t11467"],
+        "npc: Bah!": ["angry", "3202 t11468"],
+        "npc: Please do!": ["happy", "552 t13284"]
+    },
     "npcs/edgeville/brother-althric.plugin.ts": {
         "player: Very nice rosebushes you have here.": ["neutral", "3243 t48"],
         "npc: Yes, it has taken me many long hours in this garden to bring them to this state of near-perfection.": ["neutral", "3243 t49"]
@@ -502,32 +551,15 @@
         "npc: Most certainly, but I must charge you the sum of 875 coins first.": ["neutral", "1102 t172"]
     },
     "npcs/later-shops/shopkeeper-talk.plugin.ts": {
-        "npc: Psst... wanna buy some weapons?": ["shifty", "3187 t2391"],
+        "npc: Do you want to buy some garden plants?": ["happy", "3150 t8092"],
+        "player: No thanks.": ["neutral", "3187 t2397"],
+        "npc: Yeah, you stay out of trouble.": ["neutral", "3187 t2398"],
+        "npc: Psst... wanna buy some weapons?": ["shifty", "3187 t1677"],
         "player: What have you got?": ["quiz", "3187 t1958"],
         "npc: Well, first up there's the normal bone club and bone spear. Good, solid frog-bone, and the spear has an iron tip. Can withstand a lot of punishment, if you know what I mean!": [
             "shifty",
             "3187 t1959"
         ],
-        "player: I might be.": ["shifty", "3187 t2354"],
-        "npc: Plus, if you use this technique on an enemy who isn't expecting it, you'll always hit them! Pretty good, eh?": [
-            "happy",
-            "3187 t2159"
-        ],
-        "npc: 'Course, there's only a few people who know it, so unless you can get someone to show you you won't be able to do it.": [
-            "shifty",
-            "3187 t2160"
-        ],
-        "npc: Yeah, you stay out of trouble.": ["neutral", "3187 t2398"],
-        "npc: Well, y'know, it's not the most reputable profession, is it? Selling weapons?": ["neutral", "3187 t2430"],
-        "npc: Well, they're used to hurt people, aren't they? That's not considered very, y'know, respectable. Even though the guards use them, and the hunters, they're still considered a bit, y'know, dirty.": [
-            "shifty",
-            "3187 t2432"
-        ],
-        "npc: I don't know, you surface people are strange!": ["laugh", "3187 t2435"],
-        "npc: Do you want to buy some garden plants?": ["happy", "3150 t8092"],
-        "player: No thanks.": ["neutral", "3187 t2397"],
-        "npc: Yeah, you stay out of trouble.": ["neutral", "3187 t2398"],
-        "player: What have you got?": ["quiz", "3187 t1958"],
         "npc: But if you're after something a bit fancier, a bit more sophisticated, there's the bone crossbow and dagger.": [
             "neutral",
             "3187 t1960"
@@ -537,15 +569,30 @@
             "3187 t1961"
         ],
         "npc: So, you interested?": ["quiz", "3187 t1962"],
+        "player: I might be.": ["shifty", "3187 t2354"],
         "player: What is this special technique?": ["quiz", "3187 t2157"],
         "npc: Special aiming technique. If you hit an enemy with it their defence will get weaker so you can hit them again!": [
             "neutral",
             "3187 t2158"
         ],
+        "npc: Plus, if you use this technique on an enemy who isn't expecting it, you'll always hit them! Pretty good, eh?": [
+            "happy",
+            "3187 t2159"
+        ],
+        "npc: 'Course, there's only a few people who know it, so unless you can get someone to show you you won't be able to do it.": [
+            "shifty",
+            "3187 t2160"
+        ],
         "player: Why are you whispering?": ["quiz", "3187 t2429"],
+        "npc: Well, y'know, it's not the most reputable profession, is it? Selling weapons?": ["neutral", "3187 t2430"],
         "player: Why not?": ["quiz", "3187 t2431"],
+        "npc: Well, they're used to hurt people, aren't they? That's not considered very, y'know, respectable. Even though the guards use them, and the hunters, they're still considered a bit, y'know, dirty.": [
+            "shifty",
+            "3187 t2432"
+        ],
         "npc: Isn't it like that where you come from?": ["quiz", "3187 t2433"],
         "player: No, on the surface weapon-making is considered a noble profession.": ["neutral", "3187 t2434"],
+        "npc: I don't know, you surface people are strange!": ["laugh", "3187 t2435"],
         "player: Oh my poor bank, how will I store all those?!": ["quiz", "3241 t9952"],
         "npc: Find Hirko in Keldagrim, he also sells crossbow parts and I'm sure he has something you can use to store bolts in.": [
             "happy",
@@ -586,6 +633,9 @@
     "npcs/port-khazard/fight-arena.plugin.ts": {
         "player: Hello.": ["neutral", "1694 t6292"],
         "npc: Hi, what can I get you? We have a range of quality brews.": ["happy", "1694 t6294"]
+    },
+    "npcs/port-sarim/malignius/malignius.plugin.ts": {
+        "npc: Oi - stop waving your items at me!": ["angry", "465 t11089"]
     },
     "npcs/ranging-guild/armour-salesman.plugin.ts": {
         "player: Can you tell me about your cape?": ["quiz", "3131 t9872"],
@@ -670,9 +720,6 @@
         "npc: Of courssse you may... I have very little ussse for it nowadaysss...": ["neutral", "321 t3831"],
         "player: Uh... Thanks, I guess.": ["confused", "321 t3832"]
     },
-    "npcs/port-sarim/malignius/malignius.plugin.ts": {
-        "npc: Oi - stop waving your items at me!": ["angry", "465 t11089"]
-    },
     "npcs/talk/mages.plugin.ts": {
         "player: Who are you?": ["quiz", "469 t1938"],
         "player: Ok, I was going anyway.": ["neutral", "469 t1881"],
@@ -712,6 +759,7 @@
         "npc: I suppose it is.": ["neutral", "3249 t606"]
     },
     "npcs/tyras-camp/quartermaster.plugin.ts": {
+        "player: Yes please. What are you selling?": ["happy", "2972 t3147"],
         "player: No thanks.": ["neutral", "2972 t3128"]
     },
     "npcs/varrock/blue-moon-inn.plugin.ts": {
@@ -967,7 +1015,9 @@
         "npc: Have you had enough fun for now?": ["quiz", "2742 t602"]
     },
     "skills/farming/gardeners.plugin.ts": {
-        "player: Can you sell me something?": ["quiz", "3030 t4110"]
+        "npc: That patch is already fully grown! I don't know what you want me to do with it!": ["confused", "1856 t324"],
+        "player: Can you sell me something?": ["quiz", "3030 t4110"],
+        "npc: That depends on whether I have it to sell. What is it that you're looking for?": ["neutral", "3030 t4111"]
     },
     "skills/runecrafting/abyss-inner.plugin.ts": {
         "player: Hello there.": ["neutral", "1693 t4007"],

@@ -5,7 +5,8 @@ import { Mood } from '@plugins/quests/mesanim';
 import { QUEST_ID, Stage, TOTEM, goesFrom, isDone, stageOf } from './stages';
 
 /**
- * Kangai Mau, in the Shrimp and Parrot at Brimhaven: kangai_mau.rs2, whose choices are off a film and more than Old School has. UNVERIFIED (CQ-116).
+ * Kangai Mau, in the Shrimp and Parrot at Brimhaven: kangai_mau.rs2, whose choices are off a film and more than Old School has. His words are all in a
+ * later game's transcript too; the faces are Lost City's.
  */
 const accepts = (player: Player): DialogueTree => [
     execute(() => goesFrom(player, Stage.notStarted, Stage.started)),

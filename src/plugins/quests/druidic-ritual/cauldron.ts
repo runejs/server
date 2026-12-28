@@ -8,7 +8,7 @@ import { MEATS } from './stages';
  * it (films of 22 July 2006 and 15 October 2007: no animation). Anything else used on it is left to the game's "Nothing interesting
  * happens."
  */
-// UNVERIFIED (CQ-59): that it makes no sound, as Lost City 377 has it: the films have music over them. One without would settle it.
+// It makes no sound: Lost City 377, and a film without music (CQ-59, settled 25 December 2026)
 
 /** The meat a raw meat's item number names, or undefined for anything else. */
 export const meatDipped = (itemId: number): (typeof MEATS)[number] | undefined => MEATS.find(meat => gameId(meat.raw) === itemId);

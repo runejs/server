@@ -106,7 +106,6 @@ export const writePlacedSave = (saveDir: string, username: string, placement: Pl
             metadata: {},
         })),
         musicTracks: [],
-        achievements: [],
         friendsList: [],
         ignoreList: [],
     };

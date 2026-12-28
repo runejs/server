@@ -5,14 +5,17 @@ import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * King Lathas's training camp, north of East Ardougne: the crossbow guard by the ogre cage (345), the other crossbow
- * guards (346) and the camp's shop keeper (561). No OSRS transcript records them, so their talk is Lost City 377's
- * combat_training_camp.rs2 (377 work), moods and all. (The mace guard, 344, is in west-ardougne-folk.)
+ * guards (346) and the camp's shop keeper (561). Their talk is Lost City 377's combat_training_camp.rs2, moods and
+ * all. (The mace guard, 344, is in west-ardougne-folk.)
+ *
+ * UNVERIFIED (RT-1): "four children", which both games' transcripts have (Guard (Combat Training Camp)), so it is of August 2007 or
+ * before, where the script has "four of our children". A film of 2006 would settle it.
  */
 const OGRE_CAGE_GUARD: DialogueTree = [
     player => [Mood.happy, `Hello.`],
     guard => [
         Mood.neutral,
-        `Well hello brave warrior. These ogres have been terrorising the area, they've eaten four of our children this week alone.`,
+        `Well hello brave warrior. These ogres have been terrorising the area, they've eaten four children this week alone.`,
     ],
     player => [Mood.angry, `Brutes!`],
     guard => [Mood.neutral, `So we decided to use them for target practice. A fair punishment.`],

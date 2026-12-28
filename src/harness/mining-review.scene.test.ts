@@ -2,6 +2,7 @@ import { findItem, soundId } from '@engine/config/config-handler';
 import { equipmentIndices } from '@engine/config/item-config';
 import { Skill } from '@engine/world/actor/skills';
 import { turnClock } from '@engine/world/actor/tick-queue';
+import * as chance from '@plugins/skills/mining/chance';
 import { MINING_MESSAGES, MINING_SOUNDS, PROSPECT_MESSAGES } from '@plugins/skills/mining/mining.constants';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -16,7 +17,7 @@ import { trainedTo } from './util/trained-to';
  */
 describe('mining, as the review checks it', () => {
     const AT = { x: 3222, y: 3218 };
-    // Adamantite at level 70 takes many rolls (18 in 256), so the pace shows; the second rock of its pair
+    // The second rock of its pair
     const ADAMANTITE_2 = { id: 2105, at: { x: 3222, y: 3220 } };
     const TIN = { id: 2094, at: { x: 3220, y: 3218 } };
     const COAL = { id: 2096, at: { x: 3224, y: 3218 } };
@@ -45,7 +46,15 @@ describe('mining, as the review checks it', () => {
     const sentSince = (count: number) => sent.slice(count);
     const ticksOf = (entries: typeof sent, kind: string, value: number | string) =>
         entries.filter(entry => entry.kind === kind && entry.value === value).map(entry => entry.tick);
-    const diffs = (ticks: number[]) => ticks.slice(1).map((tick, i) => tick - ticks[i]);
+    /** No gem, and the ore at the third roll: two that miss are what shows the pace, whatever the world's dice. Gives back what lets the rolls go. */
+    const oreAtTheThirdRoll = () => {
+        const gem = jest.spyOn(chance, 'rollForGem').mockReturnValue(false);
+        const ore = jest.spyOn(chance, 'rollOre').mockReturnValue(true).mockReturnValueOnce(false).mockReturnValueOnce(false);
+        return () => {
+            gem.mockRestore();
+            ore.mockRestore();
+        };
+    };
     const mesbox = async () =>
         ((await player.interfaces()).widgets.chatbox ?? [])
             .filter(widget => widget.visible && widget.text)
@@ -86,8 +95,6 @@ describe('mining, as the review checks it', () => {
             sent.push({ tick: turnClock.tick, kind: 'animation', value: -1 });
             stopAnimation();
         };
-        // Long enough for the seeded draws to give the first adamantite roll a miss, so the pace shows
-        await time.advance(5);
     }, 180_000);
 
     afterAll(async () => {
@@ -103,6 +110,7 @@ describe('mining, as the review checks it', () => {
         let afterwards: Array<number | null | undefined>;
 
         beforeAll(async () => {
+            const letGo = oreAtTheThirdRoll();
             sentBefore = sent.length;
             await player.click(ref(ADAMANTITE_2), 'Mine');
             const until = await time.until({
@@ -111,6 +119,7 @@ describe('mining, as the review checks it', () => {
                 maxTicks: 600,
             });
             ({ observations, matched: mined } = until);
+            letGo();
             await time.advance(2);
             observations = [...observations, ...(await time.advance(1)).observations];
             const log = sentSince(sentBefore);
@@ -135,10 +144,8 @@ describe('mining, as the review checks it', () => {
 
         it('rolls six ticks after the swing (seven after the op) and every eight after, the animation sent again on each', () => {
             const animations = ticksOf(sentSince(sentBefore), 'animation', BRONZE_ANIMATION);
-            expect(animations.length).toBeGreaterThanOrEqual(3);
-            expect(animations[0]).toBe(swingTick);
-            expect(animations[1]).toBe(swingTick + 6);
-            expect(diffs(animations.slice(1))).toEqual(new Array(animations.length - 2).fill(8));
+            // The swing, and the three rolls
+            expect(animations.map(tick => tick - swingTick)).toEqual([0, 6, 14, 22]);
             expect(animations.at(-1)).toBe(oreTick);
         });
 
@@ -246,12 +253,14 @@ describe('mining, as the review checks it', () => {
             trainedTo(self(), Skill.MINING, 41);
             await time.advance(1);
             sentBefore = sent.length;
+            const letGo = oreAtTheThirdRoll();
             await player.click(ref(COAL), 'Mine');
             ({ matched: mined } = await time.until({
                 observation: 'inventory.gained',
                 where: { id: findItem('rs:coal')!.gameId },
                 maxTicks: 200,
             }));
+            letGo();
             await time.advance(1);
         }, 180_000);
 
@@ -263,10 +272,8 @@ describe('mining, as the review checks it', () => {
             const log = sentSince(sentBefore);
             const [swing] = ticksOf(log, 'message', MINING_MESSAGES.SWING);
             const animations = ticksOf(log, 'animation', RUNE_ANIMATION);
-            expect(animations.length).toBeGreaterThanOrEqual(3);
-            expect(animations[0]).toBe(swing);
-            expect(animations[1]).toBe(swing + 1);
-            expect(diffs(animations.slice(1))).toEqual(new Array(animations.length - 2).fill(3));
+            // The swing, and the three rolls
+            expect(animations.map(tick => tick - swing)).toEqual([0, 1, 4, 7]);
         });
     });
 });

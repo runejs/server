@@ -67,7 +67,7 @@
         { "owner": "Shield of Arrav (built)", "objects": [2400] },
         { "owner": "Vampire Slayer (built)", "objects": [2612] },
         { "owner": "The Knight's Sword (built)", "objects": [2271] },
-        { "owner": "Plague City", "objects": [2524] },
+        { "owner": "Plague City (built)", "objects": [2524] },
         { "owner": "The Grand Tree (built)", "objects": [2434] },
         { "owner": "Heroes' Quest", "objects": [2635] },
         { "owner": "Witch's House", "objects": [2868] },
@@ -80,13 +80,13 @@
         { "owner": "Ernest the Chicken (built)", "objects": [155, 156] },
         { "owner": "Pirate's Treasure (built)", "objects": [2071, 15030, 15031, 15032] },
         { "owner": "Waterfall Quest (built)", "objects": [1989, 1990, 1999] },
-        { "owner": "Biohazard", "objects": [2056, 2062, 2064] },
+        { "owner": "Biohazard (built)", "objects": [2056, 2062, 2064] },
         { "owner": "The Dig Site", "objects": [2354, 2355, 2356, 2372, 2373, 17300, 17302, 17319] },
         { "owner": "Gertrude's Cat", "objects": [2620] },
-        { "owner": "The Tourist Trap", "objects": [2678] },
+        { "owner": "The Tourist Trap (built)", "objects": [2678] },
         { "owner": "The Hazeel Cult (built)", "objects": [2850, 2858] },
         { "owner": "Underground Pass", "objects": [3360] },
-        { "owner": "Elemental Workshop I", "objects": [3389, 3394, 3395, 3396, 3397, 3398, 3399, 3400, 3401] },
+        { "owner": "Elemental Workshop I (built)", "objects": [3389, 3394, 3395, 3396, 3397, 3398, 3399, 3400, 3401] },
         { "owner": "The Fremennik Trials", "objects": [4171, 4177, 4183, 4184, 4185, 4186] },
         { "owner": "Horror from the Deep (built)", "objects": [4617] },
         {
@@ -106,7 +106,7 @@
         { "owner": "Death to the Dorgeshuun", "objects": [15695, 15696, 15704, 15720, 15721] },
         { "owner": "Goblin Diplomacy (built)", "objects": [16559, 16560, 16561] },
         {
-            "owner": "Elemental Workshop II",
+            "owner": "Elemental Workshop II (the first three of them empty in the first quest, which is built)",
             "objects": [18506, 18507, 18508, 18612, 18613, 18614, 18615, 18616, 18617, 18618, 18619]
         },
         {

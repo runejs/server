@@ -9,7 +9,8 @@ import { hasWatchedTape } from './robbery-state';
  * Miss Schism, Draynor Village's gossip, who sends whoever has not heard of the robbery to the bank's guard, and tells whoever has seen its recording
  * whom she takes for the robber: OSRS's Transcript:Miss Schism.
  *
- * UNVERIFIED (MF-188): that the words are of 2006, and the faces. And two pictures are missing: OSRS shows the old man's house poor ("Here, look at this
+ * UNVERIFIED (MF-188): that the words are of 2006 (both games have 30 of its 36 sentences, so of August 2007 or before), and the faces. And two pictures are
+ * missing: OSRS shows the old man's house poor ("Here, look at this
  * picture:", a line left out with it) before "Also he always seemed so poor", and rich after "just you look in there now!". A film of 2006
  * of her talk would settle all of it.
  */

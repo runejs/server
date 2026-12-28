@@ -47,7 +47,7 @@ const toggle: buttonActionHandler = async ({ player, buttonId }) => {
     const home = ownHomeOf(player);
     const building = buttonId === Button.on;
     if (!home) {
-        // UNVERIFIED (MF-112): 2009scape's words
+        // As recorded (OSRS 86 t313)
         player.sendMessage("Building mode really only helps if you're in a house.");
         return;
     }
@@ -74,14 +74,17 @@ const leave: buttonActionHandler = ({ player }) => {
 
 const expel: buttonActionHandler = ({ player }) => {
     const home = ownHomeOf(player);
-    // UNVERIFIED (MF-137): the words are ours: no source has any. A film of 2006-07 of guests expelled would settle them.
     if (!home) {
+        // UNVERIFIED (MF-137): these words are ours: no source has any. A film of 2006-07 of the button would settle them
         player.sendMessage("You can't do this outside of your house.");
-    } else if (!guestsOf(home).length) {
-        player.sendMessage('You have no guests.');
-    } else {
-        expelGuests(home);
+        return;
     }
+    // As recorded in the tick of the button (OSRS 2858, t5016). UNVERIFIED (MF-137): that it was so in 2006, and what is said of two guests or of none, which
+    // nobody has: nothing is said then
+    if (guestsOf(home).length === 1) {
+        player.sendMessage('Attempted to expel one guest.');
+    }
+    expelGuests(home);
 };
 
 // "You cannot drop items in Building mode" (article 2578).

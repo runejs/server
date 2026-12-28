@@ -154,9 +154,11 @@ const solved = async (player: Player, game: Game, at: Position): Promise<void> =
         const bonus = earn(player, 'telekinetic', points);
         player.skills.addExp('magic', experience);
         giveOrDrop(player, { itemId: gameId(runes.itemId), amount: runes.amount });
-        player.sendMessage(
-            `Congratulations on solving five mazes in a row, have ${bonus} bonus points, ${runes.amount} law runes and extra magic XP!`,
-        );
+        // One line in the recordings: more than the chatbox of 2006 is wide
+        player.sendMessage([
+            `Congratulations on solving five mazes in a row, have ${bonus} bonus points,`,
+            `${runes.amount} law runes and extra magic XP!`,
+        ]);
     }
     showPanel(player);
     ownView(player, game);

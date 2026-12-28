@@ -19,7 +19,8 @@ import { stillInTheFight } from '@plugins/combat/core/combat-state';
 import { depart, onDeparture } from '@plugins/combat/core/departure';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
-import { breakRum, landByTeleport } from '@plugins/items/teleports/crossing';
+import { breakFragile, breakRum, landByTeleport } from '@plugins/items/teleports/crossing';
+import { knowsArdougneTeleport } from '@plugins/quests/plague-city/scroll';
 import { houseOf } from '@plugins/skills/construction/owned-house';
 import { arriveHome } from '@plugins/skills/construction/visits';
 import { serverConfig } from '@server/game/game-server';
@@ -147,8 +148,7 @@ interface QuestLock {
  * spell away for good, so the spell is open to any who have the level and the runes. A quest built under another id than the
  * one here must change it here too.
  *
- * UNVERIFIED (MF-31): Ardougne, the Watchtower and Trollheim are open only because Plague City, Watchtower and Eadgar's Ruse
- * are not built; in 2006 all three were locked. Registering the quest settles it.
+ * UNVERIFIED (MF-31): the Watchtower is open only because Watchtower is not built; in 2006 it was locked. Registering the quest settles it.
  * UNVERIFIED (MF-30): Trollheim's and Ape Atoll's refusals are Lost City's sentence for the other two; their quests are
  * sourced, their words are not. A 2006 video would settle them.
  */
@@ -175,9 +175,16 @@ export const teleportQuestLocked = (player: Player, spell: Teleports): boolean =
     return !questStageReached(questProgressOf(player, lock.quest), 'complete');
 };
 
+/** Edmond's scroll teaches the spell itself, once Plague City is done; its tablet and the portal want the quest alone. Lost City's words, slip and all. */
+const NOT_LEARNT = "You havn't learnt how to cast this spell yet.";
+
 /** Why a quest keeps the spell from the player, or undefined when none does. */
-const questRefusal = (player: Player, spell: Teleports): string | undefined =>
-    teleportQuestLocked(player, spell) ? TeleportQuest[spell].refusal : undefined;
+const questRefusal = (player: Player, spell: Teleports): string | undefined => {
+    if (teleportQuestLocked(player, spell)) {
+        return TeleportQuest[spell].refusal;
+    }
+    return spell === Teleports.Ardougne && !knowsArdougneTeleport(player) ? NOT_LEARNT : undefined;
+};
 
 const TeleportXP: Record<number, number> = {
     [Teleports.Varrock]: 35,
@@ -275,7 +282,10 @@ const homeTeleporting = new WeakSet<Player>();
 
 /**
  * The home teleport recharges for 30 minutes (the RuneScape wiki's Lumbridge Home Teleport, until 28 March 2011),
- * kept with the player over logout; the wait is told in whole minutes, rounded up.
+ * kept with the player over logout; the wait is told in whole minutes, rounded up. The line is on film, 3 March 2007 (azPOMX71EV4, 1:50), and
+ * in OSRS (3275 t878, t15580).
+ *
+ * UNVERIFIED (FL-1): what is said with a single minute left. A film or a recording of it would settle it.
  */
 const HOME_TELEPORT_RECHARGE_MS = 30 * 60 * 1000;
 const HOME_TELEPORT_CAST_AT = 'home_teleport_cast_at';
@@ -287,11 +297,7 @@ const homeTeleportRecharging = (player: Player): boolean => {
         return false;
     }
     const minutes = Math.ceil(left / 60_000);
-    player.sendMessage(
-        minutes === 1
-            ? 'You need to wait another 1 minute before casting the spell'
-            : `You need to wait another ${minutes} minutes to cast the spell`,
-    );
+    player.sendMessage(`You need to wait another ${minutes} minute${minutes === 1 ? '' : 's'} to cast this spell.`);
     return true;
 };
 
@@ -528,6 +534,7 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     const intoTheHouse = async () => {
         // The tick before the house is there (OSRS recording 1653)
         breakRum(player);
+        breakFragile(player);
         await player.delayManager.scriptDelay(ARRIVE_HOUSE_AT - ARRIVE_AT - 1);
     };
     if (!(await leaveByTeleport(player, STANDARD_LOOK, landing ? undefined : intoTheHouse))) {

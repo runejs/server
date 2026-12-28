@@ -5,7 +5,7 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * The guard at Varrock's east gate (368). His talk is the OSRS wiki's Transcript:Guard (East Varrock) (rev 15023603),
  * which Lost City 377's east_gate.rs2 (289's) matches; the mood is its. His search of a player during Biohazard is the
- * quest's, which is not built.
+ * quest's (quests/biohazard/samples.ts).
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(

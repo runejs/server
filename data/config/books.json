@@ -17,6 +17,14 @@
             "<col=ff0000>Introduction.</col>||This book is your guide to the vibrant city of Ardougne. Ardougne is known as an|exciting modern city located on the sun drenched southern coast|of Kandarin.||<col=ff0000>Ardougne: City of</col>|<col=ff0000>Shopping!</col>|Come sample the delights of the Ardougne market - the biggest in the known world! From spices to silk, there is something here for everybody! Other popular shopping destinations in the area include the Armoury and the ever popular Adventurers' supply store.||<col=ff0000>Ardougne: City of Fun!</col>|If you're looking for entertainment in Ardougne, why not pay a visit to Ardougne City Zoo? Or relax with a drink in the ever popular Flying Horse Inn?|And for the adventurous, there are always rats to be slaughtered in Ardougnes expansive and vermin-ridden sewers. There is truly something for everybody here!||<col=ff0000>Ardougne: City of</col>|<col=ff0000>History!</col>|Ardougne is renowned as an important city of historical interest. One historic building is the magnificent Handelmort Mansion, currently owned by Lord Francis Kurt Handelmort. Also of historical interest is Ardougne Castle in the East side of the city, recently opened to the public. And of course, the Holy Order of Paladins still wander the streets of Ardougne, and are often of interest to tourists.||<col=ff0000>Further Fields</col>|The area surrounding Ardougne is also of great interest to the cultural tourist. If you want to go further afield, why not have a look at the ominous Pillars Of Zanash, the mysterious marble pillars located just West of the city?|Or perhaps the town of Brimhaven, on the exotic island of Karamja? It's only a short boat trip, with regular transport leaving from Ardougne Harbour at all times of the day, all year round."
         ]
     },
+    "rs:nulodion_s_notes": {
+        "___source": "The OSRS wiki's Transcript:Nulodion's notes; 2009scape's NulodionsNotes.kt has the same words and the title. Lost City 377 has them on a scroll, with a sentence more on the balls' weight: that is from before the quest was made anew on 13 June 2006.",
+        "___unverified": "UNVERIFIED (CQ-122): no picture of 2006 shows them open. One would settle the words and the page.",
+        "title": "Nulodion's notes",
+        "pages": [
+            "Ammo for the Dwarf Multi Cannon must be made from steel bars. The bars must be heated in a furnace and used with the ammo mould."
+        ]
+    },
     "rs:instruction_manual": {
         "___source": "The OSRS wiki's Transcript:Instruction manual; the book was made anew on 13 June 2006 with the Warriors' Guild, and not since.",
         "title": "Dwarf Multicannon Manual",
@@ -188,6 +196,13 @@
             "|-K-|kar: no|kai: boat|ko: sail||-L-|lauf: eye|laquinay: common sense|lemanto: man|lemantolly: stupid man|lovos: gave||-M-|meso: came|meriz: kill|mina: time(s)|mos: coin|mi: I|mond: seal||-P-",
             "por: long|prit: with|priw: tree|pro: to||-Q-|Qui: guard|Quir: guardian||-R-|rentos: agility||-S-|sarko: Begone|sind: big||-T-|ta: the|tuzo: open||-U-|Undri: lands",
             "Umesco: Soul"
+        ]
+    },
+    "rs:book_on_chemicals": {
+        "___source": "Lost City 377's area_exam_centre.rs2, from Old School's, whose lines it breaks its own way.",
+        "title": "Volatile chemicals - Experimental Test Notes.",
+        "pages": [
+            "Volatile chemicals -|Experimental Test Notes.||In order to ease the mining process, my colleagues and I decided we needed something stronger than picks to delve under the surface of the digsite. As I already had an intermediate knowledge of Herblore, I experimented with certain chemicals and invented a compound of tremendous power that, if subjected to a spark, would literally explode. We used vials of this compound with great effect, as it enabled us to reach further than ever before. Here is what I have left of the compound's recipe:||1 measure of ammonium nitrate powder;|1 measure of nitroglycerin;|1 measure of ground charcoal;|1 measure of ?|Unfortunately the last ingredient was not noted down, but we understand that a certain root grows around these parts that was used to very good effect..."
         ]
     }
 }

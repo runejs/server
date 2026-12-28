@@ -85,10 +85,10 @@ describe('the recorded waters', () => {
                 [x, y + 1],
                 [x, y - 1],
             ].some(([sx, sy]) => {
-                // Dry ground, or a dock over the water, which the client's map shows
+                // Dry ground, or a dock over the water, which the client's map shows; not where the player has been put themself, which may be water
                 const row = map.lines.find(each => each.trim().startsWith(`${sy} `));
                 const drawn = row?.trimStart().slice(`${sy} `.length)[sx - (map.self.x - map.radius)];
-                return drawn === '.' || drawn === '@' || !activeWorld.chunkManager.getTile(new Position(sx, sy, 0)).blocked;
+                return drawn === '.' || !activeWorld.chunkManager.getTile(new Position(sx, sy, 0)).blocked;
             });
             if (!shore) {
                 cutOff.push(`${x},${y}`);

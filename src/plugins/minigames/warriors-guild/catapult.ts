@@ -160,8 +160,8 @@ const tabless = new WeakSet<Player>();
 export const shieldUp: equipmentChangeActionHandler = ({ player }) => {
     showDefence(player);
     tabless.add(player);
-    TABS_GONE.forEach(tab => player.outgoingPackets.sendTabWidget(tab, null));
-    player.outgoingPackets.sendTabWidget(tabIndex.equipment, SHIELD_WINDOW);
+    TABS_GONE.forEach(tab => player.showInTabForNow(tab, null));
+    player.showInTabForNow(tabIndex.equipment, SHIELD_WINDOW);
 };
 
 const givesTabsBack = (player: Player): void => {

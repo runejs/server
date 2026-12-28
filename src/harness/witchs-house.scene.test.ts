@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { SHED, Stage, isDone, stageOf } from '@plugins/quests/witchs-house/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -15,7 +16,7 @@ describe("Witch's House", () => {
     const BOY = 'Boy';
     const OUTSIDE = { x: 2929, y: 3456, level: 0 };
     const PORCH = [2902, 3466] as const;
-    const Sound = { curse: 125, gate: 71 } as const;
+    const Sound = { curse: 127, curseHits: 126, spiderComes: 537, bearComes: 300, wolfComes: 2181, gate: 71 } as const;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -48,6 +49,18 @@ describe("Witch's House", () => {
             await waitsForNora(at => at < west - WELL_AWAY || at > east + WELL_AWAY);
             await walker.go(x, y);
         }
+    };
+
+    /** The sounds the player is sent at a tile, from now on. */
+    const hearsPlaces = () => {
+        const placed: { tick: number; id: number; x: number; y: number; delay: number }[] = [];
+        const { outgoingPackets } = walker.me;
+        const plays = outgoingPackets.playSoundAtPosition.bind(outgoingPackets);
+        outgoingPackets.playSoundAtPosition = (id, x, y, times, radius, delay = 0) => {
+            placed.push({ tick: walker.me.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1), id, x, y, delay });
+            plays(id, x, y, times, radius, delay);
+        };
+        return () => placed;
     };
 
     beforeAll(async () => {
@@ -156,11 +169,14 @@ describe("Witch's House", () => {
             // Behind plants, and no hedge
             await walker.go(2905, 3460);
             journal.splice(0);
+            const cast = hearsPlaces();
             for (let tick = 0; tick < 120 && !ticksOf(journal, 'graphic', 110).length; tick++) {
                 await walker.step();
             }
             const [cursed] = ticksOf(journal, 'graphic', 110);
-            expect(ticksOf(journal, 'sound', Sound.curse)).toEqual([cursed]);
+            const { x, y } = walker.at;
+            expect(cast().filter(({ id }) => id === Sound.curse)).toEqual([expect.objectContaining({ tick: cursed, delay: 0 })]);
+            expect(cast().filter(({ id }) => id === Sound.curseHits)).toEqual([{ tick: cursed, id: Sound.curseHits, x, y, delay: 100 }]);
             await walker.step(6);
             expect([walker.at, stage()]).toEqual([OUTSIDE, Stage.started]);
 
@@ -209,6 +225,22 @@ describe("Witch's House", () => {
                 await walker.outcome([], 3);
             };
             journal.splice(0);
+            // From the first on: the player strikes back unasked, and the forms change while the scene still waits
+            const comes = hearsPlaces();
+            // By the world's clock: the journal goes by the player's, who has not had their turn yet as a monster strikes
+            const blows: { tick: number; id: number }[] = [];
+            const comings: { tick: number; id: number }[] = [];
+            const { outgoingPackets } = walker.me;
+            const playSound = outgoingPackets.playSound.bind(outgoingPackets);
+            const playSoundAtPosition = outgoingPackets.playSoundAtPosition.bind(outgoingPackets);
+            outgoingPackets.playSoundAtPosition = (id, ...rest) => {
+                comings.push({ tick: scene.world.currentTick, id });
+                playSoundAtPosition(id, ...rest);
+            };
+            outgoingPackets.playSound = (sound, ...rest) => {
+                blows.push({ tick: scene.world.currentTick, id: Number(sound) });
+                playSound(sound, ...rest);
+            };
             await takesBall();
             expect(heard('A shapeshifter appears, and knocks you back from the ball!')).toHaveLength(1);
             await walker.step(5);
@@ -228,6 +260,14 @@ describe("Witch's House", () => {
                 await walker.step();
             }
             expect(TURNS.map(turn => heard(`The shapeshifter turns ${turn}`).length)).toEqual([1, 1, 1]);
+            const forms: number[] = [Sound.spiderComes, Sound.bearComes, Sound.wolfComes];
+            expect(comes().filter(({ id, x, y }) => forms.includes(id) && x === 2935 && y === 3462)).toEqual(
+                forms.map((id, nth) => ({ tick: heard(`The shapeshifter turns ${TURNS[nth]}`)[0], id, x: 2935, y: 3462, delay: 0 })),
+            );
+            // And the first blow, which sounds alike with the first two, in the tick after
+            for (const { id, tick } of comings.filter(({ id }) => id === Sound.spiderComes || id === Sound.bearComes)) {
+                expect(blows.filter(blow => blow.id === id)[0].tick).toBe(tick + 1);
+            }
             expect(heard('You finally kill the shapeshifter once and for all.')).toHaveLength(1);
             expect([stage(), await varp()]).toEqual([Stage.beatExperiment, 6]);
             await takesBall();

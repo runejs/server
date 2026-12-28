@@ -6,6 +6,11 @@ const buttonClickPacket = (player: Player, packet: PacketData) => {
     const widgetId = buffer.get('short');
     const buttonId = buffer.get('short');
 
+    // One that has just been shut, or was never opened, answers nothing: Lost City 377 drops it without a word (IfButtonHandler.ts,
+    // `isComponentVisible`)
+    if (!player.hasBeforeThem(widgetId)) {
+        return;
+    }
     player.actionPipeline.call('button', player, widgetId, buttonId);
 };
 

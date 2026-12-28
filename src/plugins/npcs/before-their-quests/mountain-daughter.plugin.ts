@@ -5,7 +5,8 @@ import { plainTalk } from '../talk/plain-talk';
 /**
  * Svidi, who walks in circles in the wood east of Rellekka, to somebody who has not begun Mountain Daughter: OSRS's Transcript:Svidi.
  *
- * UNVERIFIED (MF-188): that the words are of 2006, and the faces. A film of 2006 of Svidi would settle them.
+ * UNVERIFIED (MF-188): that the words are of 2006 (both games have them, so of August 2007 or before), and the faces. A film of 2006 of Svidi would settle
+ * them.
  */
 export default {
     pluginId: 'rs:before_mountain_daughter',

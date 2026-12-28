@@ -4,7 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { BALL, QUEST_ID, Stage, goesFrom, isDone, stageOf } from './stages';
 
-/** The boy outside the hedge: boy.rs2. UNVERIFIED (CQ-114). */
+/** The boy outside the hedge: boy.rs2, and in a later game's transcript too; the faces Lost City's. */
 const asks = (player: Player): DialogueTree => [
     player => [Mood.happy, `Hello young man.`],
     text => `The boy sobs.`,

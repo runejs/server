@@ -19,6 +19,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * UNVERIFIED (CW-45): the guards let everyone by only because Watchtower is not built; in 2006 they wanted a relic, a rock cake and
  * a bar of gold of those doing that quest. Registering it has them turn away those who have not finished it; what one halfway
  * through may pass is for the quest to add.
+ * UNVERIFIED (RT-1): how the guard asks for the toll: both games' transcripts, so of August 2007 or before; 377 has "you can pay me first".
  */
 const WATCHTOWER = 'rs:watch_tower';
 const turnedAway = (player: Player): boolean =>
@@ -78,7 +79,7 @@ const jumpOut = async ({ player }: ObjectInteractionAction): Promise<void> => {
         await dialogue(
             [player, { npc: guard, key: 'guard' }],
             [
-                guard => [Mood.neutral, `Oi! Little thing, if you want to cross here,\nyou can pay me first - ${TOLL} gold pieces!`],
+                guard => [Mood.neutral, `Oi! Little thing. If you want to cross here, you must pay me ${TOLL} gold pieces first!`],
                 player => [Mood.quiz, `${TOLL} gold pieces to jump off a bridge!!?`],
                 guard => [Mood.happy, "That's what I said, like it or lump it."],
                 options => [

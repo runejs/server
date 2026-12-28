@@ -3,6 +3,7 @@ import { sharedDropTables } from '@engine/config/drop-tables';
 import type { DropTable } from '@engine/config/npc-config';
 import { Position } from '@engine/world/position';
 import { die } from '@plugins/combat/core/death';
+import { levelNames, levels } from '@plugins/minigames/treasure-trails/scrolls';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 
@@ -36,12 +37,17 @@ const SAMPLE = [
     'rs:tortoise',
 ];
 
-/** The items a table can give, through the shared tables it names. */
+/** What each maker a table names can make: a clue scroll of its own level, and of no other. */
+const MADE = new Map(levelNames.map(level => [`rs:clue_scroll_${level}`, levels[level].scrolls.map(({ scroll }) => scroll)]));
+
+/** The items a table can give, through the shared tables and the makers it names. */
 const itemsOf = (drops: DropTable[], seen = new Set<string>()): Set<number> => {
     const items = new Set<number>();
     for (const drop of drops) {
         if (drop.itemKey) {
             items.add(findItem(drop.itemKey)!.gameId);
+        } else if (drop.maker) {
+            for (const item of MADE.get(drop.maker) ?? []) items.add(item);
         } else if (drop.table && !seen.has(drop.table)) {
             seen.add(drop.table);
             for (const item of itemsOf(sharedDropTables()[drop.table].drops, seen)) items.add(item);

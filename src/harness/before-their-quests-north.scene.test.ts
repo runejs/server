@@ -6,8 +6,9 @@ import { talkInPlace } from './util/talk-in-place';
 import { Walker } from './util/walker/walker';
 
 /**
- * The rest of the people of quests that are not built, who have words in Lost City 377 (src/plugins/npcs/before-their-quests): the Sinclair Mansion's, the
- * Observatory's, the captain by the desert's mine, Radimus Erkle and Mosol Rei. Each spoken to where they stand, by somebody who has begun none of them.
+ * The rest of the people of quests that are not built, who have words in Lost City 377 (src/plugins/npcs/before-their-quests): the Observatory's, the
+ * captain by the desert's mine, Radimus Erkle and Mosol Rei; and those of the Sinclair Mansion, whose quest is built, to somebody who has not begun it.
+ * Each spoken to where they stand.
  */
 describe('the rest of the people whose quests are still to come', () => {
     const PLAY = 240_000;
@@ -46,7 +47,6 @@ describe('the rest of the people whose quests are still to come', () => {
     );
 
     it.each([
-        ['rs:guard:812', 3, 'Guard If you can help us we will be very grateful.'],
         ['rs:gossip', 1, 'Not surprising all things considered.'],
         ['rs:hobbes', 1, 'Hobbes This is private property! Please leave!'],
         ['rs:louisa', 1, `Louisa I'm far too upset to talk to random people right now.`],
@@ -69,7 +69,11 @@ describe('the rest of the people whose quests are still to come', () => {
 
     const ENDS_WITH: [string, string[], string][] = [
         ['rs:observatory_professor', ['I am lost!!!'], 'The professor carries on with his studies.'],
-        ['rs:observatory_professor', [`I'd like to have a look through that telescope.`], 'you would be willing to help?'],
+        [
+            'rs:observatory_professor',
+            [`I'd like to have a look through that telescope.`, `Oh, sorry, I don't have time for that.`],
+            'carries on with his duties.',
+        ],
         ['rs:observatory_professor', [`What's the ladder over there for?`], 'that leads from here to the observatory.'],
         ['rs:observatory_professor', ['It is of no concern of yours...'], `there's no need to be insulting!`],
         ['rs:observatory_assistant', ['Yes, what do you two do here?'], 'before the telescope was damaged by those monsters outside...'],

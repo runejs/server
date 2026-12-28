@@ -137,18 +137,26 @@ describe('Sheep Herder', () => {
         'drives %s to the gate, a tile a prod, feeds it in the pen and burns its bones (3, 4, 10 to 13)',
         async (name, flock, kind) => {
             journal.splice(0);
-            const { from, driven } = await drivesOneOf(walker, player, time, those(flock), isBeforeGate);
-            expect(driven).toBeGreaterThanOrEqual(Math.abs(from.x - 2593) + Math.abs(from.y - 3361) - 12);
+            // One that has strolled up to the gate by itself as the prod lands is over it, and there is nothing left to drive
+            const hasLeapt = (): boolean => ticksOf(journal, 'line', 'obligingly').length > 0;
+            const { from, driven } = await drivesOneOf(walker, player, time, those(flock), isBeforeGate, hasLeapt);
+            // The better half of the way by the prod: the rest it may go of its own
+            expect(driven).toBeGreaterThanOrEqual((Math.abs(from.x - 2593) + Math.abs(from.y - 3361)) / 2);
             expect(ticksOf(journal, 'gesture', Moves.prods).length).toBeGreaterThan(0);
             expect(ticksOf(journal, 'sound', Sound.cattleprod)).toEqual(ticksOf(journal, 'gesture', Moves.prods));
 
-            for (let tries = 0; tries < 20 && !ticksOf(journal, 'line', 'obligingly').length; tries++) {
+            for (let tries = 0; tries < 20 && !hasLeapt(); tries++) {
                 // It may have thought better of it at the very gate: then it is fetched again, or another
-                await drivesOneOf(walker, player, time, those(flock), isBeforeGate);
-                await walker.useNpc(name, 'Prod', { quiet: 3 });
+                await drivesOneOf(walker, player, time, those(flock), isBeforeGate, hasLeapt);
+                if (!hasLeapt()) {
+                    await walker.useNpc(name, 'Prod', { quiet: 3 });
+                }
             }
             const [leapt] = ticksOf(journal, 'line', 'The sheep obligingly jumps over the gate and into the enclosure.');
-            expect(leapt - ticksOf(journal, 'gesture', Moves.prods).at(-1)!).toBe(3);
+            const itsProd = ticksOf(journal, 'gesture', Moves.prods)
+                .filter(tick => tick <= leapt)
+                .at(-1)!;
+            expect(leapt - itsProd).toBe(3);
             expect(stateOfSheep(walker.me, flock)).toBe(Sheep.penned);
 
             await walker.go(...INSIDE, 1);

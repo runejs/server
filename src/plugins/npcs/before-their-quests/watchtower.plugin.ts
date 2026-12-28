@@ -15,6 +15,7 @@ import { tells } from './tells';
  *
  * Not here: the guards at Gu'Tanoth's gates and wall (858 to 860), who throw out whom they speak to; ours let everybody by until the quest is built.
  *
+ * UNVERIFIED (RT-1): the city guard's "t'ing", where 377 has "thing": both games' transcripts, so of August 2007 or before.
  * UNVERIFIED (MF-186): that the wizard's words changed with the ladder, and the faces of his first five lines, which 377 has not. A film of late 2006 would
  * settle both.
  */
@@ -35,7 +36,7 @@ const cityGuard = (player: Player, npc: Npc): DialogueTree => [
         PASSAGE,
         [
             player => [Mood.neutral, PASSAGE],
-            npc => [Mood.quiz, `Is that so... You humour me small thing. Answer this riddle and I will help you...`],
+            npc => [Mood.quiz, `Is that so... You humour me small t'ing. Answer this riddle and I will help you...`],
             npc => [
                 Mood.neutral,
                 `I want you to bring me an item: I will give you all the letters of this item, you work out what it is...`,
@@ -76,7 +77,7 @@ export default {
                     player => [Mood.neutral, `What do you mean it isn't working?`],
                     npc => [
                         Mood.neutral,
-                        `The Watchtower over here works by the power of magic. An ancient spell designed to ward off ogres that has been in place here for many moons.`,
+                        `The Watchtower here works by the power of magic. An ancient spell designed to ward off ogres that has been in place here for many moons.`,
                     ],
                     npc => [
                         Mood.sad,

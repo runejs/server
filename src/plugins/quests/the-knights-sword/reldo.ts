@@ -1,6 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { carriesLetterTo } from '@plugins/npcs/draynor/wise-old-man/favours';
+import { deliversLetter } from '@plugins/npcs/draynor/wise-old-man/letters';
 import { Mood } from '@plugins/quests/mesanim';
 import { arravReldoBranches } from '@plugins/quests/shield-of-arrav/reldo-branch';
 import { Stage, setStage, stageOf } from './stages';
@@ -78,6 +80,16 @@ const questBranches = (player: Player): Branch[] => [
 ];
 
 export const talkToReldo: npcInteractionActionHandler = async ({ player, npc }) => {
-    const branches = [trade, whatDoYouDo, ...questBranches(player)];
+    const letter = `The Wise Old Man of Draynor Village sent you this message.`;
+    let givesLetter = false;
+    const branches = [
+        ...(carriesLetterTo(player, 'reldo') ? [[letter, [execute(() => (givesLetter = true))]] as Branch] : []),
+        trade,
+        whatDoYouDo,
+        ...questBranches(player),
+    ];
     await dialogue([player, { npc, key: 'reldo' }], [reldo => [Mood.neutral, `Hello stranger.`], options => branches.flat()]);
+    if (givesLetter) {
+        await deliversLetter(player, npc, 'reldo');
+    }
 };

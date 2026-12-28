@@ -54,6 +54,11 @@ describe('what a level opens', () => {
             if (!unlockJingle || skill === 'farming' || skill === 'construction') {
                 continue;
             }
+            // These two open nothing: from 50 on they have the second (OSRS, 272 recorded)
+            if (skill === 'strength' || skill === 'hitpoints') {
+                expect([skill, unlockLevels]).toEqual([skill, Array.from({ length: 50 }, (_, over) => 50 + over)]);
+                continue;
+            }
             const levels = boxes.filter(each => each.skill === skill && !each.box.book).map(({ level }) => level);
             expect([skill, levels]).toEqual([skill, unlockLevels]);
         }
