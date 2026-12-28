@@ -13,9 +13,10 @@ export interface Fisher {
 
 /**
  * Puts the player on a shore tile beside the nearest fishing spot of `npcId`, square on, and clicks its option
- * there, or uses an item on it (`use <item id>`). (Routing from further off to a spot only a corner away is the engine's to fix; this scene tests fishing.)
+ * there, or uses an item on it (`use <item id>`). A spot that moves off as they step up to it is let go, and the next one taken. (Routing from further off to a spot only a corner away is the engine's to fix; this scene tests fishing.)
  */
-export const fishAtNearest = async ({ self, player, time, put }: Fisher, npcId: number, option: string): Promise<void> => {
+export const fishAtNearest = async (fisher: Fisher, npcId: number, option: string, tries = 4): Promise<void> => {
+    const { self, player, time, put } = fisher;
     const here = self().position;
     const spot = (await player.look(12)).entities
         .filter(entity => entity.type === 'npc' && entity.id === npcId)
@@ -41,7 +42,13 @@ export const fishAtNearest = async ({ self, player, time, put }: Fisher, npcId: 
     await put(beside[0], beside[1]);
     const again = (await player.look(4)).entities.find(
         entity => entity.type === 'npc' && entity.id === npcId && entity.at.x === spot.at.x && entity.at.y === spot.at.y,
-    )!;
+    );
+    if (!again) {
+        if (tries <= 1) {
+            throw new Error(`every fishing spot ${npcId} moved off as the player came`);
+        }
+        return fishAtNearest(fisher, npcId, option, tries - 1);
+    }
     if (option.startsWith('use ')) {
         // Use, then the spot's Use row
         const slot = self().inventory.findIndex(Number(option.slice('use '.length)));
