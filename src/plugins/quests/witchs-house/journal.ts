@@ -3,7 +3,9 @@ import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text
 import { Stage } from './stages';
 
 /**
- * Lost City 377's ball_journal.rs2, which has the second page off a film, and the rest from RuneScape 3 and Old School.
+ * Lost City 377's ball_journal.rs2, which has the second page off a film, and the rest from RuneScape 3 and Old School; and the witch to be
+ * avoided, whom its author left out as "too hand-holding" and both games have (Transcript:Witch's House/Journal): in Old School's words here,
+ * RuneScape has "as I make my way to the shed, where the boy's ball is".
  *
  * The two later games' journals have all but one of its texts, one of them nearly.
  */
@@ -12,6 +14,7 @@ const intoTheGarden = journal(
     agreed,
     done('I have found a magnet in a cupboard in the basement.'),
     `I have worked out how to unlock the back door to the ${red('garden')}`,
+    `I should avoid the ${red('witch')} to reach the shed with the ${red('ball')}.`,
 );
 
 export const BALL_JOURNAL: QuestJournalHandler = {
