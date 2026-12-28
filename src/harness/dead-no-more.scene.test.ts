@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
 import { Scene } from './scene';
+import { searchesFind } from './util/something-inside';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -29,6 +30,7 @@ describe('things on the map that answered nothing', () => {
     const experience = (skill: Skill) => walker.me.skills.get(skill).exp;
 
     beforeAll(async () => {
+        searchesFind('nothing');
         scene = await Scene.create({ seed: 377 });
         scene.placePlayer({ at: { x: 2631, y: 3497 }, skills: { mining: 99, hitpoints: 99, defence: 99 } });
         const { player, time } = await scene.begin();
