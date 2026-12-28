@@ -1,7 +1,7 @@
 import { PASS } from '@engine/action/hook/action-hook';
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ItemInteractionAction, itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
-import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { widgets } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
@@ -382,10 +382,9 @@ const BANKERS = [
     'rs:nardah_banker',
 ];
 
-type BankerTalk = (action: NpcInteractionAction) => void | Promise<void>;
 /** Who may stand behind a booth, and how each speaks: a banker with a talk of their own brings it with {@link standsBehindBooth}. */
-const behindBooths = new Map<string, BankerTalk>(BANKERS.map(key => [key, talkToBanker]));
-export const standsBehindBooth = (key: string, talk: BankerTalk): void => {
+const behindBooths = new Map<string, npcInteractionActionHandler>(BANKERS.map(key => [key, talkToBanker]));
+export const standsBehindBooth = (key: string, talk: npcInteractionActionHandler): void => {
     behindBooths.set(key, talk);
 };
 
