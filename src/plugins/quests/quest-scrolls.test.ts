@@ -22,6 +22,8 @@ const SCROLLS: { [questId: string]: string[] } = {
         'Ability to make claws',
     ],
     'rs:demon_slayer': ['You have completed the Demon Slayer Quest!', '3 Quest Points', 'Silverlight'],
+    // The RuneScape wiki's picture of 18 November 2007
+    'rs:digsite_quest': ['You have completed Digsite Quest!', '2 Quest Points', '15,300 Mining XP', '2,000 Herblore XP', '2 Gold Bars'],
     'rs:dorics_quest': ["You have completed Doric's Quest!", '1 Quest Point', '1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
     'rs:dragon_slayer': [
         'You have completed the Dragon Slayer Quest!',
@@ -199,6 +201,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:cooks_assistant': 260,
     'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
+    'rs:digsite_quest': 190,
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
@@ -271,6 +274,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CB-106): nobody has heard it
         'rs:death_plateau',
         'rs:demon_slayer',
+        // UNVERIFIED (MF-200): nobody has heard it
+        'rs:digsite_quest',
         'rs:dorics_quest',
         'rs:dragon_slayer',
         'rs:druidic_ritual',

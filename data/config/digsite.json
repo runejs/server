@@ -1,0 +1,92 @@
+{
+    "___source": "What the Dig Site gives up: Lost City 377's quest_itexam (area_digsite.rs2). The trays (OSRS recording 3231, 23 searches) and level 3 (recording 90, 20 digs) agree with it. A find with an 'else' is that instead while the first does not turn up for the player.",
+    "___unverified": "UNVERIFIED (MF-200): the training dig, levels 1 and 2 and the panning, whose shares no recording can tell. Recordings of them, or a chart, would settle it.",
+    "training": [
+        { "weight": 8, "says": "You find nothing." },
+        { "weight": 1, "item": "rs:coins", "says": "You find a coin." },
+        { "weight": 1, "item": "rs:charcoal", "says": "You find some charcoal." },
+        { "weight": 1, "item": "rs:broken_arrow", "says": "You find a broken arrow." },
+        { "weight": 1, "item": "rs:ceramic_remains", "says": "You find some pottery." },
+        { "weight": 1, "item": "rs:cracked_sample", "says": "You find a cracked rock." }
+    ],
+    "level1": [
+        { "weight": 2, "says": "You find nothing." },
+        { "weight": 1, "item": "rs:buttons", "says": "You find some buttons." },
+        { "weight": 1, "item": "rs:vase", "says": "You find an old vase." },
+        { "weight": 1, "item": "rs:copper_ore", "says": "You find some copper ore." },
+        { "weight": 1, "item": "rs:leather_boots", "says": "You find some old boots." },
+        { "weight": 1, "item": "rs:opal", "says": "You find an opal." },
+        { "weight": 1, "item": "rs:old_tooth", "says": "You find an old tooth." },
+        { "weight": 1, "item": "rs:rotten_apple", "says": "You find a rotten apple." },
+        { "weight": 1, "item": "rs:broken_glass", "says": "You find some broken glass." },
+        { "weight": 1, "item": "rs:rusty_sword", "says": "You find a rusty sword." },
+        { "weight": 1, "item": "rs:bones", "says": "You find some bones." }
+    ],
+    "level2": [
+        { "weight": 3, "says": "You find nothing." },
+        { "weight": 2, "item": "rs:bones", "says": "You find some bones." },
+        { "weight": 1, "item": "rs:damaged_armour", "says": "You find some old armour." },
+        { "weight": 1, "item": "rs:leather_boots", "says": "You find some old boots." },
+        { "weight": 1, "item": "rs:bowl", "says": "You find an old bowl." },
+        { "weight": 1, "item": "rs:broken_staff", "says": "You find a broken staff." },
+        { "weight": 1, "item": "rs:broken_armour", "says": "You find some old armour." },
+        { "weight": 1, "item": "rs:uncut_jade", "says": "You find a gem." },
+        { "weight": 1, "item": "rs:broken_glass", "says": "You find some broken glass." },
+        { "weight": 1, "item": "rs:jug", "says": "You find an old jug." },
+        { "weight": 1, "item": "rs:pot", "says": "You find an old pot." },
+        { "weight": 1, "item": "rs:clay", "says": "You find some clay." },
+        { "weight": 1, "item": "rs:uncut_opal", "says": "You find a gem." }
+    ],
+    "level3": [
+        { "weight": 2, "says": "You find nothing." },
+        {
+            "weight": 1,
+            "item": "rs:ancient_talisman",
+            "says": "You find a strange talisman.",
+            "inBox": true,
+            "else": { "item": "rs:coins", "amount": [10, 10], "says": "You find some coins." }
+        },
+        { "weight": 1, "item": "rs:belt_buckle", "says": "You find a belt buckle." },
+        { "weight": 1, "item": "rs:black_med_helm", "says": "You find a black helmet." },
+        { "weight": 1, "item": "rs:bones", "says": "You find some bones." },
+        { "weight": 1, "item": "rs:broken_armour", "says": "You find some old armour." },
+        { "weight": 1, "item": "rs:broken_arrow", "says": "You find a broken arrow." },
+        { "weight": 1, "item": "rs:broken_staff", "says": "You find a broken staff." },
+        { "weight": 1, "item": "rs:bronze_spear", "says": "You find a bronze spear." },
+        { "weight": 1, "item": "rs:buttons", "says": "You find some buttons." },
+        { "weight": 1, "item": "rs:ceramic_remains", "says": "You find some old pottery." },
+        { "weight": 1, "item": "rs:clay", "says": "You find some clay." },
+        { "weight": 1, "item": "rs:damaged_armour", "says": "You find some old armour." },
+        { "weight": 1, "item": "rs:iron_knife", "says": "You find a throwing knife." },
+        { "weight": 1, "item": "rs:leather_boots", "says": "You find some old boots." },
+        { "weight": 1, "item": "rs:needle", "says": "You find a needle." },
+        { "weight": 1, "item": "rs:old_tooth", "says": "You find an old tooth." },
+        { "weight": 1, "item": "rs:pie_dish", "says": "You find a pie dish." },
+        { "weight": 1, "item": "rs:coins", "amount": [10, 10], "says": "You find some coins." }
+    ],
+    "specimenTray": [
+        { "weight": 2, "says": "You find nothing." },
+        { "weight": 2, "item": "rs:bones", "says": "You find some bones." },
+        { "weight": 1, "item": "rs:coins", "says": "You find a coin." },
+        { "weight": 1, "item": "rs:iron_dagger", "says": "You find a dagger." },
+        { "weight": 1, "item": "rs:charcoal", "says": "You find some charcoal." },
+        { "weight": 1, "item": "rs:broken_arrow", "says": "You find a broken arrow." },
+        { "weight": 1, "item": "rs:broken_glass", "says": "You find some broken glass." },
+        { "weight": 1, "item": "rs:ceramic_remains", "says": "You find some pottery." },
+        { "weight": 1, "item": "rs:cracked_sample", "says": "You find a cracked rock." }
+    ],
+    "panning": [
+        { "weight": 20, "says": "The tray contains only plain mud.", "shows": "rs:panning_tray:679" },
+        {
+            "weight": 3,
+            "item": "rs:special_cup",
+            "says": "You find a shiny cup covered in mud.",
+            "else": { "says": "The tray contains only plain mud.", "shows": "rs:panning_tray:679" }
+        },
+        { "weight": 3, "item": "rs:uncut_opal", "says": "You find a gem within the mud!" },
+        { "weight": 3, "item": "rs:uncut_jade", "says": "You find a gem within the mud!" },
+        { "weight": 3, "item": "rs:oyster", "says": "You find an oyster within the mud!" },
+        { "weight": 4, "item": "rs:nuggets", "says": "You find some gold nuggets within the mud.", "shows": "rs:panning_tray:678" },
+        { "weight": 4, "item": "rs:coins", "amount": [1, 10], "says": "You find some coins within the mud." }
+    ]
+}
