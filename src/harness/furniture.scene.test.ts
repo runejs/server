@@ -2,7 +2,6 @@ import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-int
 import { gameId } from '@engine/config/item-keys';
 import { actionHookMap } from '@engine/plugins/loader';
 import { Position } from '@engine/world/position';
-import { freeTileAround } from '@plugins/combat/core/squares';
 import { somethingInside } from '../../data/config/furniture.json';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -298,8 +297,7 @@ describe('furniture about F2P towns', () => {
         const self = scene.world.findPlayer(scene.username)!;
         const [CLOSED, OPEN] = [2826, 378];
         const at = new Position(2526, 3032, 0);
-        const beside = freeTileAround(self, at, 1, 1, 'any')!;
-        await standAt(beside.x, beside.y);
+        await standAt(at.x + 1, at.y);
         const { object } = scene.world.findObjectAtLocation(self, CLOSED, at);
         void self.instance.replaceGameObject(OPEN, object!, 100);
         await time.advance(1);
