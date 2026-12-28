@@ -117,6 +117,18 @@ const TILES = new Map(Object.entries(ROUNDS).map(([guard, { corners }]) => [guar
 
 export const ROUND_GUARDS = Object.keys(ROUNDS);
 
+/**
+ * The tiles a guard sees from where he is: his own and the two before him, or at a corner, which he has yet to turn, the one before him
+ * (Lost City 289's `_troll_sguard`, from two films of the quest).
+ */
+export const seenFrom = (guard: string, clock: number): { x: number; y: number }[] => {
+    const size = roundOf(guard);
+    const [before, at, next] = [-1, 0, 1].map(on => onRound(guard, clock + on + size));
+    const atCorner = ROUNDS[guard].corners.some(([x, y]) => SQUARE.x + x === at.x && SQUARE.y + y === at.y);
+    const [dx, dy] = atCorner ? [at.x - before.x, at.y - before.y] : [next.x - at.x, next.y - at.y];
+    return (atCorner ? [0, 1] : [0, 1, 2]).map(far => ({ x: at.x + dx * far, y: at.y + dy * far }));
+};
+
 /** How many ticks a guard's round takes. */
 export const roundOf = (guard: string): number => TILES.get(guard)!.length;
 

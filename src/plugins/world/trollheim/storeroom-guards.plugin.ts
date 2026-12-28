@@ -3,9 +3,10 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { ROUND_GUARDS, onRound } from './storeroom-rounds';
+import { looksOut } from '@plugins/quests/eadgars-ruse/storeroom';
+import { ROUND_GUARDS, onRound, seenFrom } from './storeroom-rounds';
 
-/** Goes his round for as long as he is there, whether anybody sees it or not: the eight have to keep in step. */
+/** Goes his round for as long as he is there, whether anybody sees it or not: the eight have to keep in step. Whom he sees, he throws out. */
 const keepsRound = async (guard: Npc): Promise<void> => {
     let clock = activeWorld.currentTick;
     const { x, y } = onRound(guard.key, clock);
@@ -13,6 +14,7 @@ const keepsRound = async (guard: Npc): Promise<void> => {
     guard.rehome(new Position(x, y, guard.position.level), 0);
     while (guard.exists) {
         await guard.tickQueue.requestTicks({ ticks: 1 });
+        looksOut(guard, seenFrom(guard.key, clock));
         const next = onRound(guard.key, ++clock);
         guard.walkingQueue.clear();
         guard.walkingQueue.valid = true;
