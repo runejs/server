@@ -110,8 +110,8 @@ export const midiDurationMs = (data: Buffer): number => Math.round(microsOf(data
 
 /**
  * A jingle's, as the game's own server sends it: up to its last note or control change. The end-of-track mark comes up to four minutes later, and until
- * the sent time has run out the client leaves the music silent. Of the 91 of the 435's jingles in OSRS's recordings 48 are sent so to the
+ * the sent time has run out the client leaves the music silent. Of the 91 of the 435's jingles in OSRS's recordings 47 are sent so to the
  * millisecond, 32 of them with a file that ends later: "Agility complete" (71) as 6077, where its file ends at 228363. None is sent as its file ends where
- * the two differ; the other 43 are presumably other files by now.
+ * the two differ; the other 44 are presumably other files by now.
  */
 export const jingleDurationMs = (data: Buffer): number => Math.floor(microsOf(data, 'last played') / 1000);
