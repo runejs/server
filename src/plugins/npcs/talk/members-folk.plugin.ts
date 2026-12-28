@@ -92,13 +92,6 @@ export default {
                 ],
             ],
         ]),
-        plainTalk('rs:gunnjorn', [
-            npc => [
-                Mood.happy,
-                `Haha welcome to my obstacle course. Have fun, but remember this isn't a child's playground. People have died here.`,
-            ],
-            npc => [Mood.happy, `The best way to train, is to go round the course in a clockwise direction.`],
-        ]),
         plainTalk('rs:achietties', achiettiesTalk),
         plainTalk('rs:lord_daquarius', [
             player => [Mood.neutral, `Hello.`],

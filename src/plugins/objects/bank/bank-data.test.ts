@@ -49,6 +49,25 @@ describe('banking items that carry data', () => {
         ]);
     });
 
+    it('does not make a used one new by taking it for the new one behind it', () => {
+        const who = player();
+        const [used, fresh] = [
+            { itemId: HELM, amount: 1, data: { charges: 1 } },
+            { itemId: HELM, amount: 1 },
+        ];
+        who.inventory.add(used);
+        who.inventory.add(fresh);
+        depositItem(action(who, 'deposit-1', 1));
+        expect(who.inventory.items.filter(Boolean)).toEqual([used]);
+        expect(who.bank.items.filter(Boolean)).toEqual([fresh]);
+        // The used one first in the bank, too
+        who.bank.setAll([used, fresh]);
+        who.inventory.clear();
+        withdrawItem(action(who, 'withdraw-1', 1));
+        expect(who.inventory.items.filter(Boolean)).toEqual([fresh]);
+        expect(who.bank.items.filter(Boolean)).toEqual([used]);
+    });
+
     it('leaves a deposit to others while the bank is not open, for the pack beside it is the one beside the Party Drop Chest', () => {
         const who = { ...player(), interfaceState: { findWidget: () => null } };
         who.inventory.add({ itemId: HELM, amount: 1 });

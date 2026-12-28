@@ -6,7 +6,7 @@
         "rs:unnamed_3318 talk-to"
     ],
     "A Soul's Bane, which is not built": ["rs:unnamed_3642 talk-to"],
-    "A Tail of Two Cats, which is not built": ["rs:unnamed_2652 talk-to", "rs:unnamed_2654 talk-to"],
+    "A Tail of Two Cats, which is not built": ["rs:bob:1091 talk-to", "rs:unnamed_2652 talk-to", "rs:unnamed_2654 talk-to"],
     "Between a Rock..., which is not built": [
         "rs:arzinian_being_of_bordanzan talk-to",
         "rs:derni talk-to",
@@ -72,7 +72,6 @@
         "rs:unnamed_1671 talk-to",
         "rs:unnamed_1672 talk-to"
     ],
-    "Death Plateau, which is not built": ["rs:bob:1091 talk-to", "rs:harold talk-to", "rs:tenzing talk-to"],
     "Desert Treasure, which is not built": [
         "rs:bartender:1921 talk-to",
         "rs:ice_troll:1935 talk-to",
@@ -81,14 +80,12 @@
         "rs:unnamed_1932 talk-to",
         "rs:unnamed_1970 talk-to"
     ],
-    "Eadgar's Ruse, which is not built": ["rs:eadgar talk-to"],
     "Enakhra's Lament, which is not built": [
         "rs:pentyn talk-to",
         "rs:unnamed_3128 talk-to",
         "rs:unnamed_3136 talk-to",
         "rs:unnamed_3139 talk-to"
     ],
-    "Fishing Contest, which is not built": ["rs:big_dave talk-to", "rs:bonzo talk-to", "rs:joshua talk-to", "rs:unnamed_226 talk-to"],
     "Garden of Tranquillity, which is not built": ["rs:ellamaria talk-to"],
     "Ghosts Ahoy, which is not built": ["rs:ghost_farmer talk-to", "rs:old_man talk-to", "rs:unnamed_1687 talk-to", "rs:velorina talk-to"],
     "Heroes' Quest, which is not built": ["rs:grip talk-to", "rs:trobert talk-to"],
@@ -101,7 +98,6 @@
         "rs:peasant:215 talk-to",
         "rs:the_fisher_king talk-to"
     ],
-    "Horror from the Deep, which is not built": ["rs:jossik talk-to", "rs:jossik:1335 talk-to", "rs:larrissa:1337 talk-to"],
     "Icthlarin's Little Helper, which is not built": [
         "rs:carpenter talk-to",
         "rs:embalmer talk-to",
@@ -270,44 +266,7 @@
         "rs:san_tojalon talk-to",
         "rs:ungadulu talk-to"
     ],
-    "Miscellania and Etceteria, where nobody gets before Throne of Miscellania": [
-        "rs:advisor_ghrim talk-to",
-        "rs:alrik talk-to",
-        "rs:arnor talk-to",
-        "rs:ashild talk-to",
-        "rs:broddi talk-to",
-        "rs:derrik talk-to",
-        "rs:einar talk-to",
-        "rs:fisherman_frodi talk-to",
-        "rs:fishmonger talk-to",
-        "rs:fishmonger:1393 talk-to",
-        "rs:flower_girl talk-to",
-        "rs:gardener_gunnhild talk-to",
-        "rs:greengrocer talk-to",
-        "rs:greengrocer:1394 talk-to",
-        "rs:guard:1374 talk-to",
-        "rs:halla talk-to",
-        "rs:haming talk-to",
-        "rs:helga talk-to",
-        "rs:king_vargas talk-to",
-        "rs:lumberjack_leif talk-to",
-        "rs:matilda talk-to",
-        "rs:miner_magnus talk-to",
-        "rs:prince_brand talk-to",
-        "rs:princess_astrid talk-to",
-        "rs:queen_sigrid talk-to",
-        "rs:ragnar talk-to",
-        "rs:ragnvald talk-to",
-        "rs:rannveig talk-to",
-        "rs:sailor:1385 talk-to",
-        "rs:skraeling talk-to",
-        "rs:skraeling:1368 talk-to",
-        "rs:skraeling:1389 talk-to",
-        "rs:skraeling:1391 talk-to",
-        "rs:thora talk-to",
-        "rs:thorhild talk-to",
-        "rs:valgerd talk-to"
-    ],
+    "King Vargas, behind the throne room's door, which opens to a hero alone: Heroes' Quest is not built": ["rs:king_vargas talk-to"],
     "Monkey Madness, which is not built": [
         "rs:aberab talk-to",
         "rs:awowogei talk-to",
@@ -544,12 +503,6 @@
         "rs:unnamed_1899 talk-to",
         "rs:unnamed_1903 talk-to"
     ],
-    "The Fremennik Trials, which is not built": [
-        "rs:askeladden:2439 talk-to",
-        "rs:bardur talk-to",
-        "rs:sailor talk-to",
-        "rs:torbrund talk-to"
-    ],
     "The Hand in the Sand, which is not built": ["rs:bert talk-to", "rs:blaec talk-to"],
     "The Lost Tribe, which is not built": [
         "rs:cave_goblin talk-to",
@@ -579,7 +532,6 @@
     "The Wise Old Man, which is not built": ["rs:unnamed_3820 talk-to"],
     "The random event of the prayers by candlelight, which is not built": ["rs:pious_pete talk-to"],
     "Troll Romance, which is not built": [
-        "rs:godric talk-to",
         "rs:unnamed_1943 talk-to",
         "rs:unnamed_1945 talk-to",
         "rs:unnamed_1947 talk-to",

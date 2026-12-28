@@ -2902,7 +2902,7 @@
             "attack_type": "crush",
             "max_range": 7,
             "sounds": {
-                "attack": 2498,
+                "attack": 2567,
                 "defend": 513,
                 "death": 512
             }
@@ -6225,7 +6225,7 @@
             "retreat_hitpoints": 6,
             "sounds": {
                 "attack": 369,
-                "defend": 657,
+                "defend": 371,
                 "death": 370
             }
         },
@@ -6241,7 +6241,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/unicorn.rs2\" [ai_queue3,_unicorn]; members"
+        "drop_source": "2004scape \"drop tables/scripts/unicorn.rs2\" [ai_queue3,_unicorn]; members",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is recorded in Leagues alone (OSRS 1875 and 70, 22 of 22), and goes with its other two, cow_attack and cow_death; Lost City 377 and 289 have horse_hit. A film with the game's sound, of somebody fighting one, would settle it"
     },
     "rs:skeleton": {
         "cache": {
@@ -6665,7 +6666,7 @@
             "undead": true,
             "sounds": {
                 "attack": 776,
-                "defend": 779,
+                "defend": 774,
                 "death": 777
             }
         },
@@ -10980,7 +10981,7 @@
             "aggression_radius": 2,
             "sounds": {
                 "attack": 369,
-                "defend": 657,
+                "defend": 371,
                 "death": 370
             }
         },
@@ -10996,7 +10997,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/unicorn.rs2\" [ai_queue3,_unicorn]; members"
+        "drop_source": "2004scape \"drop tables/scripts/unicorn.rs2\" [ai_queue3,_unicorn]; members",
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is the unicorn's (OSRS 1875, 70, Leagues; once its own, 3349, Grid Master); Lost City 377 and 289 have horse_hit. A film with the game's sound, of somebody fighting one, would settle it"
     },
     "rs:poison_spider": {
         "cache": {
@@ -14934,7 +14936,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2508,
+                "attack": 2567,
                 "defend": 14,
                 "death": 512
             }
@@ -27152,7 +27154,7 @@
             "attack_type": "crush",
             "max_range": 10,
             "sounds": {
-                "attack": 2497,
+                "attack": 2567,
                 "defend": 29,
                 "death": 512
             }
@@ -27267,7 +27269,7 @@
             "attack_type": "crush",
             "max_range": 10,
             "sounds": {
-                "attack": 2497,
+                "attack": 2567,
                 "defend": 29,
                 "death": 512
             }

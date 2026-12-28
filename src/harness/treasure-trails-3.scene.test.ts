@@ -81,6 +81,27 @@ describe('treasure trails, level 3', () => {
         expect(trailItem()).toBe(row.casket);
     });
 
+    it('has no second one come for who digs while the first falls', async () => {
+        const row = levels.hard.scrolls.find(({ scroll }) => scroll === 7262)!;
+        await setOut(7262, row.dig!, ...TOOLS);
+        await clickItem(gameId('rs:spade'), 'Dig');
+        await time.advance(3);
+        const [wizard] = about('rs:zamorak_wizard');
+        self().teleport(new Position(row.dig!.x, row.dig!.y, 0));
+        await time.advance(1);
+        dealDamage(wizard, { damage: 200, source: self() });
+        let most = 0;
+        for (let tick = 0; tick < 6; tick++) {
+            if (wizard.exists) {
+                await clickItem(gameId('rs:spade'), 'Dig');
+            }
+            await time.advance(1);
+            most = Math.max(most, about('rs:zamorak_wizard').length);
+        }
+        await time.advance(3);
+        expect([most, about('rs:zamorak_wizard').length]).toEqual([1, 0]);
+    });
+
     it('has the wizard leave when his player does', async () => {
         const row = levels.hard.scrolls.find(({ scroll }) => scroll === 7262)!;
         await setOut(7262, row.dig!, ...TOOLS);

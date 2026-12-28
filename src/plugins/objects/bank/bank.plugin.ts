@@ -82,23 +82,11 @@ export const depositToBank = (details: ItemInteractionAction, amount: number): v
         return;
     }
 
-    const slotsWithItem = playerInventory.findAll(details.itemId);
-
-    let itemAmount = 0;
-    slotsWithItem.forEach(slot => {
-        const item = playerInventory.items[slot];
-
-        if (!item) {
-            throw new Error(`Container item was not present, for item id ${details.itemId} in inventory, while trying to deposit`);
-        }
-
-        if (item.itemId !== details.itemId) {
-            throw new Error(`Container item id mismatch, for item id ${details.itemId} in inventory, while trying to deposit`);
-        }
-
-        itemAmount += item.amount;
-    });
-    const countToRemove = Math.min(amount, itemAmount);
+    const held = playerInventory.items.reduce((sum, item) => sum + (isPlain(item, details.itemId) ? item!.amount : 0), 0);
+    const countToRemove = Math.min(amount, held);
+    if (countToRemove < 1) {
+        return;
+    }
 
     if (!playerBank.canFit({ itemId: itemIdToAdd, amount: countToRemove }, true)) {
         details.player.sendMessage(BANK_FULL);
@@ -176,8 +164,7 @@ const withdraw = (details: ItemInteractionAction, amount: number): void => {
         return;
     }
 
-    const slotWithItem = playerBank.findIndex(details.itemId);
-    const itemInBank = playerBank.items[slotWithItem];
+    const itemInBank = playerBank.items.find(item => isPlain(item, details.itemId));
 
     if (!itemInBank) {
         logger.error(`Container item was not present, for item id ${details.itemId} in bank, while trying to withdraw`);
@@ -244,8 +231,11 @@ export const updateBankingInterface = (player: Player) => {
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.bank.screenWidget, player.bank);
 };
 
+/** Of this id, and without data: one with a charge used is not taken for a new one. */
+const isPlain = (item: Item | null, itemId: number): boolean => item?.itemId === itemId && !cleanData(item.data);
+
 /**
- * Removes an item from a container (e.g. bank or inventory) and returns the amount of items it removed.
+ * Removes an item from a container (e.g. bank or inventory), of those without data, and returns the amount of items it removed.
  * @param from - The container to remove from
  * @param itemId - The item to remove
  * @param amount - The amount to remove
@@ -255,12 +245,11 @@ export const removeFromContainer = (from: ItemContainer, itemId: number, amount:
     let resultingAmount = 0;
     let removeAmount = amount;
 
-    while (removeAmount > 0 && from.has(itemId)) {
-        const containerIndex = from.findIndex(itemId);
+    while (removeAmount > 0) {
+        const containerIndex = from.items.findIndex(item => isPlain(item, itemId));
         const containerItem = from.items[containerIndex];
-
         if (!containerItem) {
-            throw new Error(`Container item was not present, for item id ${itemId} in bank, while trying to remove`);
+            break;
         }
 
         if (removeAmount >= containerItem.amount) {

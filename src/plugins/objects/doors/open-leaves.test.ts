@@ -44,17 +44,12 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
     'objects/doors/quest-doors.plugin.ts': [
-        [3747, 1535],
-        [3745, 1532],
-        [3746, 1532],
         [2032, 2033],
         [2058, 2059],
         [2060, 2061],
         [2526, 2527],
-        [37, 1541],
         [3391, 3393],
         [3390, 3392],
-        [2184, 1532],
         [2706, 1532],
         [1586, 1588],
         [3211, 3212],
@@ -83,6 +78,12 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2339, 2340],
         [2341, 17142],
     ],
+    'quests/death-plateau/castle.ts': [
+        [3743, 3744],
+        [3747, 1535],
+        [3745, 1532],
+        [3746, 1532],
+    ],
     'quests/dragon-slayer/crandor.ts': [
         [2606, 1588],
         [2607, 1563],
@@ -103,6 +104,10 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2144, 1546],
         [2143, 1541],
     ],
+    'quests/clock-tower/rats.ts': [
+        [37, 1541],
+        [39, 1541],
+    ],
     'quests/ernest-the-chicken/manor.ts': [
         [134, 11446],
         [135, 11447],
@@ -118,6 +123,10 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [4964, 1523],
     ],
     'quests/hazeel-cult/mansion.ts': [[2854, 2855]],
+    'quests/horror-from-the-deep/strange-wall.ts': [
+        [4545, 4549],
+        [4546, 4548],
+    ],
     'quests/lost-city/way-to-zanaris.ts': [[2406, 10363]],
     'quests/pirates-treasure/food-store.ts': [[2069, 2070]],
     'quests/priest-in-peril/drezels-cell.ts': [[3463, 3464]],
@@ -156,6 +165,12 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [102, 1538],
     ],
     'quests/temple-of-ikov/warrior.ts': [[93, 1532]],
+    'quests/the-fremennik-trials/stage.ts': [[4148, 4249]],
+    'quests/the-fremennik-trials/peers-house.ts': [
+        [4165, 4249],
+        [4166, 4249],
+    ],
+    'quests/tree-gnome-village/stronghold.ts': [[2184, 1532]],
     'quests/tribal-totem/mansion.ts': [[2705, 1532]],
     'quests/waterfall/falls.ts': [[2002, 2003]],
     'quests/waterfall/golrie.ts': [[1991, 1541]],
@@ -197,6 +212,11 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2034, 2035],
         [2039, 2040],
         [2041, 2042],
+    ],
+    'quests/troll-stronghold/prison.ts': [
+        [3780, 3781],
+        [3767, 3768],
+        [3765, 3766],
     ],
 };
 

@@ -10,7 +10,17 @@ import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/a
  * drawing of it covers the screenshot's to the pixel (measured 23 December 2026).
  */
 const SCROLLS: { [questId: string]: string[] } = {
+    // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
+    'rs:clock_tower': ['You have completed the Clock Tower Quest!', '1 Quest Point', '500 coins'],
     'rs:cooks_assistant': ["You have completed the Cook's Assistant Quest!", '1 Quest Point', '300 Cooking XP'],
+    // UNVERIFIED (CB-106): Lost City's; a picture kept 5 February 2007 is known, and not at hand
+    'rs:death_plateau': [
+        'You have completed the Death Plateau Quest!',
+        '1 Quest Point',
+        '3000 Attack XP',
+        'Steel claws',
+        'Ability to make claws',
+    ],
     'rs:demon_slayer': ['You have completed the Demon Slayer Quest!', '3 Quest Points', 'Silverlight'],
     'rs:dorics_quest': ["You have completed Doric's Quest!", '1 Quest Point', '1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
     'rs:dragon_slayer': [
@@ -37,7 +47,21 @@ const SCROLLS: { [questId: string]: string[] } = {
         '12,175 Attack XP',
         '2,175 Thieving XP',
     ],
+    // Not among those looked at: OSRS's of 1 March 2013
+    'rs:fishing_contest': [
+        'You have completed the Fishing Competition Quest!',
+        '1 Quest Point',
+        '2437 Fishing XP',
+        'Access to Tunnel shortcut',
+    ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
+    // Kept 30 March 2007
+    'rs:tree_gnome_village': [
+        'You have completed the Tree Gnome Village Quest!',
+        '2 Quest Points',
+        '11,450 Attack XP',
+        'Gnome Amulet of Protection',
+    ],
     // Kept 4 February 2007
     'rs:the_grand_tree': [
         'You have completed the Grand Tree Quest!',
@@ -61,6 +85,13 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:haunted_mine': ['You have completed the Haunted Mine Quest!', '2 Quest Points', '22,000 Strength XP'],
     // Kept 10 February 2007
     'rs:hazeel_cult': ['You have completed the Hazeel Cult Quest!', '1 Quest Point', '2000 Coins', '1500 Thieving XP'],
+    // Not among those screenshots: pictures of 14 December 2008 and 18 March 2013, the same
+    'rs:horror_from_the_deep': [
+        'You have survived the Horror From The Deep!',
+        '2 Quest Points',
+        '4662 XP in each of: Ranged,',
+        'Magic, Strength',
+    ],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     // Kept 5 February 2007
     'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
@@ -93,6 +124,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:rune_mysteries': ['You have completed the Rune Mysteries Quest!', '1 Quest Point', 'Runecrafting skill', 'Air talisman'],
     // Kept 8 November 2007
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
+    // Not among those looked at: the RuneScape wiki's picture of 20 April 2007
+    'rs:sheep_herder': ['You have completed the Sheep Herder Quest!', '4 Quest Points', '3100 coins'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
     // Kept 27 October 2007
@@ -107,8 +140,19 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     // Kept 11 November 2007, of whoever did it for Armadyl
     'rs:temple_of_ikov': ['Temple of Ikov Quest completed for Armadyl!', '1 Quest Point', '10,500 Ranged XP', '8,000 Fletching XP'],
+    // Not among those screenshots: pictures of June 2008 and March 2013, the same. The double "the" is the game's
+    'rs:the_fremennik_trials': [
+        'You have completed the The Fremennik Trials Quest!',
+        '3 Quest Points, 2.8k XP in:',
+        'Strength, Defence, Attack,',
+        'Hitpoints, Fishing, Thieving,',
+        'Agility, Crafting, Fletching,',
+        'Woodcutting',
+    ],
     // Kept 10 February 2007
     'rs:tribal_totem': ['You have completed the Tribal Totem Quest!', '1 Quest Point', '1775 Thieving XP', 'Swordfish'],
+    // Lost City's note: a picture kept 8 November 2005 (salmoneus.net)
+    'rs:troll_stronghold': ['You have completed\\nTroll Stronghold!', '1 Quest Point', 'A Law Talisman'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
     'rs:waterfall_quest': [
         'You have completed the Waterfall Quest!',
@@ -133,7 +177,9 @@ const SCROLLS: { [questId: string]: string[] } = {
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
+    'rs:death_plateau': 260,
     'rs:demon_slayer': 260,
     'rs:dorics_quest': 260,
     'rs:dragon_slayer': 220,
@@ -141,14 +187,17 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:ernest_the_chicken': 260,
     'rs:family_crest': 260,
     'rs:fight_arena': 260,
+    'rs:fishing_contest': 180,
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
     'rs:hazeel_cult': 260,
+    'rs:horror_from_the_deep': 220,
     'rs:imp_catcher': 200,
     'rs:jungle_potion': 200,
     'rs:monks_friend': 260,
     'rs:the_golem': 260,
     'rs:the_grand_tree': 260,
+    'rs:tree_gnome_village': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
@@ -162,17 +211,26 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:scorpion_catcher': 260,
     'rs:shades_of_mortton': 260,
     'rs:shadow_of_the_storm': 260,
+    'rs:sheep_herder': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     // UNVERIFIED (SE-J): nobody has seen it
     'rs:spirits_of_the_elid': 260,
     'rs:tai_bwo_wannai_trio': 260,
     'rs:temple_of_ikov': 260,
+    'rs:the_fremennik_trials': 260,
     'rs:tribal_totem': 260,
+    'rs:troll_stronghold': 260,
     'rs:vampire_slayer': 260,
     'rs:waterfall_quest': 260,
     'rs:witchs_house': 180,
     'rs:witchs_potion': 400,
+};
+
+/** How many pixels lower than on every other scroll it stands, measured the same way beside the two quests' pictures of March 2013. */
+const PICTURES_LOWER: { [questId: string]: number } = {
+    'rs:horror_from_the_deep': 20,
+    'rs:the_fremennik_trials': 40,
 };
 
 /**
@@ -185,7 +243,11 @@ const PICTURE_SIZES: { [questId: string]: number } = {
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
         'rs:black_knights_fortress',
+        // UNVERIFIED (MF-193): nobody has heard it
+        'rs:clock_tower',
         'rs:cooks_assistant',
+        // UNVERIFIED (CB-106): nobody has heard it
+        'rs:death_plateau',
         'rs:demon_slayer',
         'rs:dorics_quest',
         'rs:dragon_slayer',
@@ -194,11 +256,15 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-105): nobody has heard it
         'rs:family_crest',
         'rs:fight_arena',
+        // UNVERIFIED (MF-195): nobody has heard it
+        'rs:fishing_contest',
         // UNVERIFIED (GC-11): nobody has heard it
         'rs:gertrudes_cat',
         'rs:haunted_mine',
         // UNVERIFIED (CQ-118): nobody has heard it
         'rs:hazeel_cult',
+        // UNVERIFIED (HD-10): nobody has heard it
+        'rs:horror_from_the_deep',
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',
@@ -210,16 +276,24 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:scorpion_catcher',
         // OSRS recording 572, t1434
         'rs:shadow_of_the_storm',
+        // UNVERIFIED (MF-194): nobody has heard it
+        'rs:sheep_herder',
         // OSRS recording 1788, t5539
         'rs:spirits_of_the_elid',
         // UNVERIFIED (CQ-117): nobody has heard it
         'rs:temple_of_ikov',
+        // UNVERIFIED (FT-19): nobody has heard it
+        'rs:the_fremennik_trials',
         'rs:the_golem',
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
         'rs:the_restless_ghost',
+        // UNVERIFIED (CQ-120): nobody has heard it
+        'rs:tree_gnome_village',
         // UNVERIFIED (CQ-116): nobody has heard it
         'rs:tribal_totem',
+        // UNVERIFIED (CB-107): nobody has heard it
+        'rs:troll_stronghold',
         // UNVERIFIED (CQ-114): nobody has heard it
         'rs:witchs_house',
     ],
@@ -278,6 +352,13 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
         expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget?.modelZoom).toBe(size);
+    });
+
+    it('have their picture where the screenshot has it', () => {
+        const lower = quests.flatMap(({ id, onComplete: { questCompleteWidget } }) =>
+            questCompleteWidget?.modelDown ? [[id, questCompleteWidget.modelDown]] : [],
+        );
+        expect(Object.fromEntries(lower)).toEqual(PICTURES_LOWER);
     });
 
     it('open with the jingle of their quest', () => {
