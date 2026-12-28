@@ -106,8 +106,10 @@ describe('Scorpion Catcher', () => {
 
             await goesTo('seers');
             journal.splice(0);
-            await walker.talk('Seer', ['Your friend Thormac sent me to speak to you.']);
-            const said = await walker.outcome([], 14);
+            const said = [
+                ...(await walker.talk('Seer', ['Your friend Thormac sent me to speak to you.'])),
+                ...(await walker.outcome([], 14)),
+            ];
             expect(said.join(' ')).toContain("I'll try and get you some information on the others.");
             const [produces] = ticksOf(journal, 'line', 'The seer produces a small mirror');
             expect(ticksOf(journal, 'line', 'The seer ')).toEqual([produces, produces + 4, produces + 8]);
