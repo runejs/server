@@ -222,6 +222,8 @@ describe('Murder Mystery, cut short', () => {
             await readsUntil('Some thread seems to have been caught');
             await talk().answer(CONTINUE);
             await until(() => held(THREAD.red) === 1, 5);
+            // The first box is gone from the client before the window is looked at again
+            await time.advance(2);
             carries();
             expect(hasFoundThread(hero.player)).toBe(true);
             await hero.clicks('Investigate', isObject(2666));
