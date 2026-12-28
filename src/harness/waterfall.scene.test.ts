@@ -174,9 +174,9 @@ describe('Waterfall Quest', () => {
             await goesTo('gnomeVillage');
             await walker.climb('Climb-down', { x: 2533, y: 3155 });
             await walker.go(2515, 9574, 1);
-            // He strolls about in there, and hears nobody at his gate from farther off than five tiles
+            // He strolls about in there, and hears nobody at his gate from beyond the middle of his room
             const golrie = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:golrie')!;
-            for (let wait = 0; wait < 200 && golrie.position.y > 9575 + 4; wait++) {
+            for (let wait = 0; wait < 200 && golrie.position.y > 9576 + 5; wait++) {
                 await walker.step();
             }
             expect(await walker.use('Door', 'Open', { near: { x: 2515, y: 9575 } })).toContain('Harness Hello, are you okay?');
