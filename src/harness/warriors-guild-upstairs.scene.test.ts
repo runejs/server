@@ -1,12 +1,10 @@
-import { ActionPipeline } from '@engine/action/action-pipeline';
-import type { CombatHitAction } from '@engine/action/pipe/combat-hit.action';
 import { gameId } from '@engine/config/item-keys';
 import * as rng from '@engine/util/rng';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { FULL_RUN_ENERGY } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
-import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { DEFENCE_POSTER_WINDOW, SHOTS, defenceOf } from '@plugins/minigames/warriors-guild/catapult';
 import { kegsOf } from '@plugins/minigames/warriors-guild/kegs';
@@ -68,6 +66,8 @@ describe("the Warriors' Guild's first floor", () => {
     };
     const lines = (seen: Observation[]): string[] =>
         seen.filter(({ type }) => type === 'message.ReceiveChatboxMessage').map(({ message }) => String(message));
+    /** The hits themselves: of what is left, a point may have come back by itself meanwhile. */
+    const hitsOf = (seen: Observation[]): number[] => seen.filter(({ type }) => type === 'self.hit').map(({ damage }) => Number(damage));
     const bare = (): void => {
         q.me().equipment.clear();
         q.me().equipmentChanged();
@@ -146,14 +146,6 @@ describe("the Warriors' Guild's first floor", () => {
         await q.clicksItem(SHIELD, 'Wield');
         await q.until(() => q.me().isItemEquipped(gameId(SHIELD)), 4);
         expect(q.held(SHIELD)).toBe(0);
-        // What a shot does to them, by the blow: a hitpoint may come back by itself in the same ticks
-        const blows: number[] = [];
-        const unwatch = ActionPipeline.observe((type, [action]) => {
-            const { hit, target } = (type === 'combat_hit' ? action : {}) as Partial<CombatHitAction>;
-            if (hit && target === q.me()) {
-                blows.push(hit.damage);
-            }
-        });
         for (let shots = 0; shots < 80 && parried.size + failed.size < SHOTS.length * 2; shots++) {
             const shot = await nextShot();
             const right = !parried.has(shot.name);
@@ -163,22 +155,24 @@ describe("the Warriors' Guild's first floor", () => {
             await player.click(`widget:${(SHIELD_WINDOW << 16) | ROWS[by]}`);
             await q.until(() => defenceOf(q.me()) === by, 3);
             const before = { exp: exp('defence'), tokens: tokensEarned(q.me()) };
-            blows.splice(0);
-            const said = lines(await q.until(() => loaded() === undefined, 8)).concat(await q.told(3));
+            const seen = await q.until(() => loaded() === undefined, 8);
+            seen.push(...(await time.advance(3)).observations);
+            const said = lines(seen);
+            const hits = hitsOf(seen);
             const what = `${shot.name} by ${by}`;
             if (right) {
                 expect([what, said.some(line => line === `You successfully defend against the ${shot.name}.`)]).toEqual([what, true]);
-                expect([exp('defence') - before.exp, tokensEarned(q.me()) - before.tokens, blows]).toEqual([10, 1, []]);
+                expect([exp('defence') - before.exp, tokensEarned(q.me()) - before.tokens]).toEqual([10, 1]);
+                expect(hits).toEqual([]);
                 parried.add(shot.name);
             } else {
                 expect([what, said.some(line => line === `You fail defending against the ${shot.name}.`)]).toEqual([what, true]);
-                expect([blows.length, blows[0] >= 1, blows[0] <= 5]).toEqual([1, true, true]);
+                expect([hits.length, hits[0] >= 1 && hits[0] <= 5]).toEqual([1, true]);
                 expect([exp('defence'), tokensEarned(q.me())]).toEqual([before.exp, before.tokens]);
                 failed.add(shot.name);
             }
             setHitpoints(q.me(), 99);
         }
-        unwatch();
         expect([parried.size, failed.size]).toEqual([4, 4]);
 
         // Off the target it comes down by itself, and the pack is back
@@ -286,7 +280,7 @@ describe("the Warriors' Guild's first floor", () => {
 
     it('has up to five kegs balanced, each hidden where it stood, two tokens each for Jimmy to write in, until they fall', async () => {
         await q.goTo(STORE_ROOM);
-        const before = { tokens: kegTokens(q.me()), left: hitpointsOf(q.me()) };
+        const before = { tokens: kegTokens(q.me()) };
         // The dice are with them for as long as they pick up
         const dice = jest.spyOn(rng, 'random').mockReturnValue(0);
         for (const [i, [id, varbit, place]] of KEGS.entries()) {
@@ -311,11 +305,10 @@ describe("the Warriors' Guild's first floor", () => {
         q.me().setRunEnergy(1_000);
         const seen = await q.until(() => kegsOf(q.me()) === 0, 40);
         // They come down between two ticks, and it is told in the next
-        seen.push(...(await time.advance(1)).observations);
+        seen.push(...(await time.advance(2)).observations);
         expect(lines(seen)).toContain('Some of the barrels hit you on their way to the floor.');
-        await time.advance(1);
-        const hurt = before.left - hitpointsOf(q.me());
-        expect([hurt >= 1 && hurt <= 4, q.me().getEquippedItem('head')]).toEqual([true, null]);
+        const hits = hitsOf(seen);
+        expect([hits.length, hits[0] >= 1 && hits[0] <= 4, q.me().getEquippedItem('head')]).toEqual([1, true, null]);
         expect(KEGS.map(([, varbit]) => getVarbitMorphIndex(varbit, q.me().metadata.configs))).toEqual([0, 0, 0, 0, 0]);
     }, 600_000);
 
