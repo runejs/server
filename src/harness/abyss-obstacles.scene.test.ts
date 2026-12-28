@@ -301,7 +301,9 @@ describe('the Abyss, outer ring', () => {
             }
         }
         expect(at()).toEqual(INNER);
-        expect(self().skills.getLevel('hitpoints')).toBe(before);
+        // Unhurt, and no more: a point may heal by itself meanwhile
+        expect(before).not.toBeNull();
+        expect(self().skills.getLevel('hitpoints')).toBeGreaterThanOrEqual(before!);
         self().skills.setLevel('defence', 99);
     });
 
