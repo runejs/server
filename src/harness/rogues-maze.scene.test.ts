@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { SeededRandomSource } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
+import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { beginRun, endRun, isInMaze, runOf } from '@plugins/minigames/rogues-maze/maze-run';
 import { watch } from '@plugins/minigames/rogues-maze/maze-traps';
@@ -340,30 +341,38 @@ describe("the Rogues' Den's maze", () => {
     });
 
     it.each([
-        ['spikes', [3055, 4993], [3055, 4994], FLOOR],
-        ['a tile that blows up', [3003, 5022], [3003, 5021], FLOOR],
-        ['a tile on a spring', [2992, 5067], [2992, 5068], FLOOR],
-        ['spikes in a wall', [2964, 5051], [2964, 5052], WALL],
-        ['gas', [3005, 5022], [3004, 5022], WALL],
-        ['a crusher', [3017, 5003], [3016, 5003], WALL],
-        ['the spinning blades', [2971, 5040], [2972, 5040], 'You were hit by the spinning blades!'],
-    ] as [string, Tile, Tile, string][])('throws out whoever stands on or before %s', async (_trap, from, onto, line) => {
-        await midRun(from);
-        await walkOn(...onto);
-        const seen: Observation[] = [];
-        for (let tick = 0; tick < LONGEST_LEG && !isOut(); tick++) {
+        ['spikes', [3055, 4993], [3055, 4994], FLOOR, [7227, 1111]],
+        ['a tile that blows up', [3003, 5022], [3003, 5021], FLOOR, [7230, 2202]],
+        ['a tile on a spring', [2992, 5067], [2992, 5068], FLOOR, [7245, 2207]],
+        ['spikes in a wall', [2964, 5051], [2964, 5052], WALL, [7228, 2195]],
+        ['gas', [3005, 5022], [3004, 5022], WALL, [7229, 2200]],
+        ['a crusher', [3017, 5003], [3016, 5003], WALL, [7249, 2211]],
+        ['the spinning blades', [2971, 5040], [2972, 5040], 'You were hit by the spinning blades!', undefined],
+    ] as [string, Tile, Tile, string, [trap: number, moves: number] | undefined][])(
+        'throws out whoever stands on or before %s',
+        async (_trap, from, onto, line, springs) => {
+            await midRun(from);
+            const animates = jest.spyOn(WorldInstance.prototype, 'animateGameObject');
+            await walkOn(...onto);
+            const seen: Observation[] = [];
+            for (let tick = 0; tick < LONGEST_LEG && !isOut(); tick++) {
+                seen.push(...(await time.advance(1)).observations);
+            }
             seen.push(...(await time.advance(1)).observations);
-        }
-        seen.push(...(await time.advance(1)).observations);
-        expect(isOut()).toBe(true);
-        expect(said).toEqual([line]);
-        // What the trap did to them is over: some of these movements hold a last picture with nobody on it
-        const moved = seen.filter(({ type }) => type === 'self.animation').map(({ id }) => Number(id));
-        expect(moved[0]).toBeGreaterThan(0);
-        expect(moved[moved.length - 1]).toBe(-1);
-        expect(await talk.through([])).toContain("Oh dear, you really didn't get very far did you?");
-        expect(self().inventory.items.filter(Boolean)).toEqual([]);
-    });
+            expect(isOut()).toBe(true);
+            expect(said).toEqual([line]);
+            // In their own movement, each once
+            const sprung = animates.mock.calls.map(([{ objectId }, moves]) => [objectId, moves]);
+            animates.mockRestore();
+            expect(sprung).toEqual(springs ? [springs] : []);
+            // What the trap did to them is over: some of these movements hold a last picture with nobody on it
+            const moved = seen.filter(({ type }) => type === 'self.animation').map(({ id }) => Number(id));
+            expect(moved[0]).toBeGreaterThan(0);
+            expect(moved[moved.length - 1]).toBe(-1);
+            expect(await talk.through([])).toContain("Oh dear, you really didn't get very far did you?");
+            expect(self().inventory.items.filter(Boolean)).toEqual([]);
+        },
+    );
 
     it('lets one run over a trap, but not stop on it', async () => {
         await midRun([2992, 5067]);
