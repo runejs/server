@@ -222,7 +222,11 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
             "I've already given you some trading sticks",
         );
         expect(await sticks()).toBe(once);
-        await i.talkTo('Safta Doc');
+        // Half the time she offers them of her own accord, else to who brings it up: here she never does by herself
+        jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.99);
+        expect(await i.talkTo('Safta Doc', ["I've been doing some work around the village."])).toContain(
+            "Yeah, you've been doing a lot of good work around here.",
+        );
         expect(await sticks()).toBeGreaterThan(once);
     }, 240_000);
 
