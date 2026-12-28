@@ -136,7 +136,7 @@ describe('Watch Tower', () => {
                     itemId: gameId(key),
                     amount: 1,
                 })),
-                ...['rs:vial_of_water', 'rs:guam_leaf', 'rs:bones_bat'].map(key => ({ itemId: gameId(key), amount: 1 })),
+                ...['rs:vial:water', 'rs:guam_leaf', 'rs:bones_bat'].map(key => ({ itemId: gameId(key), amount: 1 })),
                 { itemId: gameId('rs:death_rune'), amount: 1 },
                 { itemId: gameId('rs:coins'), amount: 100 },
             ],
@@ -390,7 +390,7 @@ describe('Watch Tower', () => {
             expect([walker.at.x, walker.at.y]).toEqual([2540, 3054]);
             await goesUp();
             expect(await wizard()).toContain('Collect a guam leaf, add jangerberries');
-            await walker.combine('rs:guam_leaf', 'rs:vial_of_water');
+            await walker.combine('rs:guam_leaf', 'rs:vial:water');
             await walker.combine('rs:jangerberries', 'rs:unfinished_potion');
             await walker.combine('rs:pestle_and_mortar', 'rs:bones_bat');
             await walker.combine('rs:ground_bat_bones', 'rs:vial:2390');

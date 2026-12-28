@@ -8,7 +8,7 @@ import { Stage, stageOf } from './stages';
 import { OGRE_POTION } from './things';
 
 /** The ogre potion, whose order is guam, jangerberries and ground bat bones, and what comes of any other: ogre_potion.rs2. */
-const WATER = 'rs:vial_of_water';
+const WATER = 'rs:vial:water';
 const GUAM = 'rs:guam_leaf';
 const GUAM_VIAL = 'rs:unfinished_potion';
 const BERRIES = 'rs:jangerberries';

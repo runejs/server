@@ -178,7 +178,8 @@ export default {
         ...classicTalkHooks(SHAMAN, QUEST_ID, talkToShaman),
         { ...heldOut, npcs: SHAMAN, handler: potionOnShaman },
         { type: 'combat_modifier', stages: ['maxHit', 'damage'], handler: weaponsDoNothing },
-        { type: 'combat_hit', sources: 'player', targets: 'npc', npcs: SHAMAN, handler: blowComesBack },
+        // Of any source: what a ring of recoil returns is nobody's
+        { type: 'combat_hit', targets: 'npc', npcs: SHAMAN, handler: blowComesBack },
         { ...clicked, objectIds: object(2816), options: 'prospect', handler: looksAtRock },
         { ...clicked, objectIds: object(2816), options: 'mine', handler: minesRock },
         { ...inInventory, itemIds: 'rs:shaman_robe', options: 'search', handler: searchesRobe },

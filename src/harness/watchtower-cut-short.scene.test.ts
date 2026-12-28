@@ -3,7 +3,7 @@ import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { turnOn } from '@plugins/combat/core/turn-on';
+import { standDown, turnOn } from '@plugins/combat/core/turn-on';
 import {
     ALL_SHAMANS,
     Asked,
@@ -359,14 +359,14 @@ describe('Watch Tower, cut short', () => {
         async () => {
             await put(AT_TOP);
             set(Stage.fedNightshade);
-            await mixes('rs:jangerberries', 'rs:vial_of_water');
+            await mixes('rs:jangerberries', 'rs:vial:water');
             expect([await box(), held('rs:vial:2389')]).toEqual([expect.stringContaining(`perhaps I shouldn't mix these`), 0]);
             set(Stage.knowsPotion);
             for (const [one, onto, hurts] of [
                 ['rs:ground_bat_bones', 'rs:unfinished_potion', 5],
                 ['rs:ground_bat_bones', 'rs:vial:2389', 5],
                 ['rs:guam_leaf', 'rs:vial:2389', 5],
-                ['rs:ground_bat_bones', 'rs:vial_of_water', 0],
+                ['rs:ground_bat_bones', 'rs:vial:water', 0],
             ] as const) {
                 await mixes(one, onto);
                 expect([one, onto, held(one), held(onto), held('rs:vial')]).toEqual([one, onto, 0, 0, 1]);
@@ -442,6 +442,7 @@ describe('Watch Tower, cut short', () => {
             expect(lines).toContain('You are badly injured by the blast.');
             expect(shaman.skills.hitpoints.level).toBe(99);
             hero.player.equipment.clear();
+            standDown(shaman, hero.player);
         },
         PLAY,
     );
