@@ -1,4 +1,3 @@
-import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import * as rng from '@engine/util/rng';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
