@@ -71,9 +71,15 @@
         "The throne room of Miscellania: its guard lets in a member of the Heroes' Guild alone, whose quest is not built": [4672],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
-            3, 2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391, 5172, 5174, 12816, 12817
+            3, 2624, 2625, 2626, 2627, 2628, 2673, 2674, 2706, 2861, 3390, 3391, 5172, 5174, 12816, 12817
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
+        "Plague City: Bravek's office, the Rehnisons', the house with the black cross, Elena's cell in it and her home, and the grill in the sewer, each by the quest's stage": [
+            2528, 2537, 2535, 2526, 2054, 11422
+        ],
+        "Biohazard: the mourners' headquarters while they are ill, their gate, whose key one of them has, and Guidor's bedroom, by the quest's stage": [
+            2036, 2034, 2058, 2060, 2032
+        ],
         "The one-way trapdoors Jagex named for the Temple of Ikov, there and at three other places: they open from below alone": [100],
         "Keep Le Faye's front door, from outside: whoever is in can let themselves out": [71, 72],
         "The trolls' stronghold: its storeroom, whose keys a quest gives, and its secret door, until one has come out by it": [3762, 3810],

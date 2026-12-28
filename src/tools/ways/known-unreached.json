@@ -291,6 +291,10 @@
         "48_148 under Tutorial Island": ["object 3042","object 3043","object 3044","rs:combat_instructor","rs:giant_rat:950","rs:mining_instructor"],
         "49_48 Tutorial Island": ["object 3037","rs:chicken:951","rs:magic_instructor"]
     },
+    "quest: Biohazard": {
+        "39_51 the mourners' headquarters, open to a doctor while they are ill": ["rs:mourner:369","rs:mourner:370"],
+        "39_51 in the watchtower, spoken to over its fence": ["rs:mourner:372"]
+    },
     "quest: Royal Trouble": {
         "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"]
     },

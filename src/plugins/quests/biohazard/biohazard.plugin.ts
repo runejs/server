@@ -45,6 +45,8 @@ const clicked = { type: 'object_interaction', walkTo: true } as const;
 const usedOn = { type: 'item_on_object', walkTo: true } as const;
 const FENCE = object(2067);
 const QUARTERS_GATE = [object(2058), object(2060)];
+/** The mourners in the watchtower stand behind its fence. UNVERIFIED (CB-121): from how far they are spoken to. A film would show it. */
+const OVER_THE_FENCE = 3;
 const VARROCK_GATE = [object(2050), object(2051)];
 
 export default {
@@ -77,7 +79,7 @@ export default {
         ...classicTalkHooks(JERICO, QUEST_ID, talkToJerico),
         ...classicTalkHooks(OMART, QUEST_ID, talkToOmart),
         ...classicTalkHooks(KILRON, QUEST_ID, talkToKilron),
-        ...classicTalkHooks(WATCHTOWER_MOURNER, QUEST_ID, talkToTowerMourner),
+        ...classicTalkHooks(WATCHTOWER_MOURNER, QUEST_ID, talkToTowerMourner, { approachRange: OVER_THE_FENCE }),
         { ...clicked, objectIds: [object(FEED_CUPBOARD.shut), object(GOWN_CUPBOARD.shut)], options: 'open', handler: opensCupboard },
         { ...clicked, objectIds: [object(FEED_CUPBOARD.open), object(GOWN_CUPBOARD.open)], options: 'close', handler: shutsCupboard },
         { ...clicked, objectIds: object(FEED_CUPBOARD.open), options: 'search', handler: searchesForFeed },

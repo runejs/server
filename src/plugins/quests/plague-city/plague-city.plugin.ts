@@ -49,7 +49,7 @@ export default {
     quests: [
         new Quest({
             id: QUEST_ID,
-            questTabId: 80,
+            questTabId: 97,
             name: 'Plague City',
             points: 1,
             journalHandler: PLAGUE_CITY_JOURNAL,
