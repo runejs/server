@@ -76,12 +76,14 @@ export const searchesBars: objectInteractionActionHandler = async ({ player }) =
     }
 };
 
-const DIGS = 830;
+/** The two together, in one tick: recorded 2,236 times of 2,236. */
+const DIGS = { animation: 830, sound: 'rs:sound/digspade' } as const;
 const TUNNEL = 3218;
 const BEYOND_MUD = new Position(2392, 9646, 0);
 const IN_THE_CAGE = new Position(2393, 9651, 0);
 export const digsMud = async ({ player, object }: ItemOnObjectAction): Promise<void> => {
-    player.playAnimation(DIGS);
+    player.playAnimation(DIGS.animation);
+    player.playSound(DIGS.sound);
     player.sendMessage('You dig into the pile of mud...');
     player.sendMessage("...and find it's a filled in tunnel!");
     if (!(await waitsThere(player, 1))) {

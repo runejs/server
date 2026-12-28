@@ -1,3 +1,4 @@
+import { soundId } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { Item, OFFERINGS, ORBS, QUEST_ID, Stage, hasOfferedAll, stageOf } from '@plugins/quests/underground-pass/stages';
@@ -5,6 +6,7 @@ import { WHISPERS } from '@plugins/quests/underground-pass/voices';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { questAt } from './util/quest-at';
+import { SentToPlayer } from './util/sent';
 import { told } from './util/told';
 import { Walker } from './util/walker/walker';
 
@@ -86,11 +88,13 @@ describe('Underground Pass, the second cave', () => {
             const picked = await picks(3266, at(2393, 9655), () => walker.at.y < 9655);
             expect(picked.slice(-3)).toEqual(['You manage to pick the lock.', 'You walk through.', 'The cage slams shut behind you.']);
             give(Item.spade);
+            const sent = new SentToPlayer(walker.me, scene.world);
             expect(await since(() => walker.useOn(Item.spade, 'Mud', 'object', { quiet: 5 }))).toEqual([
                 'You dig into the pile of mud...',
                 "...and find it's a filled in tunnel!",
                 'You push your way through the tunnel.',
             ]);
+            expect(sent.sounds.filter(({ id }) => id === soundId('rs:sound/digspade'))).toHaveLength(1);
             expect(stands()).toEqual([2392, 9646, 0]);
             await walker.use(3217, 'Enter', { quiet: 4 });
             expect(stands()).toEqual([2393, 9651, 0]);
