@@ -1,5 +1,8 @@
 {
     "opens": {
+        "The Desert Mining Camp: the Mercenary Captain's key, a slave's clothes, a pineapple for the guard, and the Bedabin's tent (The Tourist Trap)": [
+            2673, 2674, 2675, 2676, 2685, 2686, 2687, 2688, 2689, 2690, 2691, 2700
+        ],
         "Under the desert: the ancestral key and the robes of Elidinis, a golem beaten before each of three, and the water run (Spirits of the Elid)": [
             10427, 10429, 10420, 10421, 10419, 10423, 10425
         ],
@@ -72,9 +75,6 @@
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
             3, 2032, 2054, 2058, 2060, 2526, 2624, 2625, 2626, 2627, 2628, 2706, 2861, 3390, 3391, 5172, 5174, 12816, 12817
-        ],
-        "The Desert Mining Camp: the Mercenary Captain's key, a slave's clothes, a pineapple for the guard, and the Bedabin's tent (The Tourist Trap)": [
-            2673, 2674, 2675, 2676, 2685, 2686, 2687, 2688, 2689, 2690, 2691, 2700
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "The one-way trapdoors Jagex named for the Temple of Ikov, there and at three other places: they open from below alone": [100],

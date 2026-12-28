@@ -16,6 +16,11 @@ import {
     touristTrapVarps,
 } from './stages';
 
+jest.mock('@engine/world', () => ({
+    ...jest.requireActual('@engine/world'),
+    activeWorld: { currentTick: 1, ticks: () => Promise.resolve() },
+}));
+
 const playerWith = (progress: QuestKey, state: Partial<TouristTrapState> = {}, carried: string[] = []) => {
     const quest = { questId: QUEST_ID, progress, complete: progress === 'complete', metadata: { ...state } };
     const player = {
@@ -84,7 +89,7 @@ describe('The Tourist Trap', () => {
             return typeof page === 'function' ? page(player) : page;
         });
         expect(pages.filter(page => !page || page.includes('undefined'))).toEqual([]);
-        // Each has something new to say, but for the way out with Ana, which is one page
-        expect(new Set(pages).size).toBe(pages.length - 9);
+        // Each has something new to say, but for the way out with Ana, eight stages with one page, and the two skills, which share theirs
+        expect(new Set(pages).size).toBe(pages.length - 8);
     });
 });

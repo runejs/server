@@ -62,6 +62,11 @@ const ENDS: Record<string, Record<number, string>> = {
     },
     'plugins/quests/shadow-of-the-storm/scenes.ts': { 836: CUTSCENE, 2888: CUTSCENE },
     'plugins/quests/the-restless-ghost/animations.ts': { 4018: NOT_ON_A_PLAYER },
+    'plugins/quests/the-tourist-trap/escape.ts': {
+        3039: 'no movement: a tile outside the camp',
+        5043: 'the climb itself, as they stand on the cliff',
+    },
+    'plugins/quests/the-tourist-trap/works.ts': { 5051: 'the barrel set down, a tick later' },
     'plugins/quests/vampire-slayer/coffin.ts': { 3114: NOT_ON_A_PLAYER },
     'plugins/random-events/core/knock-out.ts': { 2304: 'the script, as they wake up' },
     'plugins/random-events/core/rooms.ts': { 714: NOT_ON_A_PLAYER },

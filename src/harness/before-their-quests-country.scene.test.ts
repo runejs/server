@@ -89,11 +89,6 @@ describe('people outside the towns whose quests are still to come', () => {
         ],
         ['rs:archaeological_expert', ['I have something I need checking out.'], `Okay, give it to me and I'll have a look for you.`],
         [
-            'rs:al_shabim',
-            ['Who are you?', 'What is this place?', 'What is there to do around here?'],
-            'to stop thieves from raiding our most precious prize.',
-        ],
-        [
             'rs:rantz',
             [`What's a 'chompy'?`, `What are 'stabbers'?`, `How do I make the 'stabbers'?`, `Er, make you're own 'stabbers'!`],
             'I pretend you chompy and practice on you!',

@@ -167,6 +167,10 @@
     ],
     "left": [
         { "objects": [3742], "owner": "Death Plateau: the camera shows its trolls (Lost City 377, quest_death.rs2)" },
+        {
+            "objects": [18877, 18878, 18879, 18880, 18881, 18882, 18884, 18885, 18886, 18898, 18899, 18900],
+            "owner": "The Tourist Trap (built)"
+        },
         { "objects": [6849], "owner": "Zogre Flesh Eaters, by Jagex's name (zogre_signpost)" },
         { "objects": [12750], "owner": "In Aid of the Myreque, by Jagex's name (burgh_inn_wall_plaque)" },
         { "objects": [13873], "owner": "Temple Trekking, which it stands in" },

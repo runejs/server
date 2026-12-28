@@ -222,6 +222,70 @@ describe('The Tourist Trap, cut short', () => {
     );
 
     it(
+        'opens the good mine with Ana’s key, and lets out whoever is in without it',
+        async () => {
+            const GOOD_GATE = { x: 3322, y: 9448 };
+            set('complete');
+            asSlave();
+            carries([]);
+            await put(new Position(3322, 9447, 0));
+            await hero.clicks('Open', thingAt(GOOD_GATE));
+            await time.advance(4);
+            expect(hero.player.position.y).toBeLessThan(9449);
+            carries(['rs:wrought_iron_key']);
+            await hero.clicks('Open', thingAt(GOOD_GATE));
+            await until(() => hero.player.position.y >= 9449, 10);
+            carries([]);
+            await time.advance(3);
+            await hero.clicks('Open', thingAt(GOOD_GATE));
+            await until(() => hero.player.position.y < 9449, 10);
+        },
+        PLAY,
+    );
+
+    it(
+        'trips over the rock and is over it all the same, hurt; and is in the cart by the fourth try at the latest',
+        async () => {
+            const { skills } = hero.player;
+            const told = jest.spyOn(hero.player, 'sendMessage');
+            const trips = () => told.mock.calls.filter(([line]) => String(line).startsWith('You scrape your hands')).length;
+            skills.setLevel('agility', 1);
+            set(Stage.inCamp);
+            carries([]);
+            hero.heal();
+            await put(new Position(3282, 3037, 0));
+            const whole = skills.hitpoints.level;
+            for (let climb = 0; climb < 12 && !trips(); climb++) {
+                const goesOut = hero.player.position.x === 3282;
+                await hero.clicks('Climb', thingAt({ x: 3281, y: 3037 }));
+                await until(() => hero.player.position.x === (goesOut ? 3279 : 3282) && !hero.player.lock.locked, 30);
+            }
+            expect([trips(), skills.hitpoints.level < whole]).toEqual([1, true]);
+
+            const CART = { x: 3303, y: 9417 };
+            const falls = () => told.mock.calls.filter(([line]) => String(line).startsWith('You fail to fit yourself')).length;
+            set(Stage.gavePineapple);
+            asSlave();
+            for (let ride = 0; ride < 3; ride++) {
+                told.mockClear();
+                await put(new Position(3302, 9417, 0));
+                for (let tries = 0; tries < 4 && hero.player.position.x < 3310; tries++) {
+                    await hero.clicks('Search', thingAt(CART));
+                    await hearsOut(['Yes, of course.']);
+                    await until(() => !hero.player.lock.locked, 30);
+                    await time.advance(2);
+                }
+                expect([hero.player.position.x, falls() <= 3]).toEqual([3319, true]);
+                hero.player.interfaceState.closeAllSlots();
+                hero.heal();
+            }
+            skills.setLevel('agility', 99);
+            told.mockRestore();
+        },
+        PLAY,
+    );
+
+    it(
         'is out of the desert’s heat inside the camp, and hears its own song there',
         async () => {
             set(Stage.inCamp);

@@ -74,8 +74,6 @@ describe('people whose quests are still to come', () => {
     );
 
     it.each([
-        ['rs:irena', [`What's the matter?`], `Irena *Sob* And she's not...`],
-        ['rs:irena', ['Cheer up, it might never happen.'], `Irena *Sob* And she's not...`],
         ['rs:councillor_halgrive', [`What's wrong?`, `That's not a job for me.`], 'time is of the essence.'],
         ['rs:councillor_halgrive', [`That's life for you.`], 'There might not be much life around here soon.'],
         ['rs:ceril_carnillean', [`What's wrong?`, `No thanks. I've got other plans.`], `you're the one on the streets.`],

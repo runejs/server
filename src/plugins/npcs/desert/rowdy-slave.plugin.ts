@@ -43,7 +43,15 @@ const plugin: ContentPlugin = {
     pluginId: 'rs:rowdy_slave',
     hooks: [
         { type: 'npc_death', npcs: 'rs:rowdy_slave', handler: loseClothes },
-        { type: 'npc_interaction', npcs: 'rs:rowdy_slave', options: 'talk-to', walkTo: true, handler: picksFight },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:rowdy_slave',
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
+            handler: picksFight,
+        },
     ],
 };
 

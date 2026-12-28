@@ -174,9 +174,19 @@ const SCROLLS: { [questId: string]: string[] } = {
         "Access to Nardah's Shrine",
     ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
+    // The RuneScape wiki's picture of 27 January 2008; Old School's of 17 March 2013 is the same
+    'rs:the_tourist_trap': [
+        'You have completed the Tourist Trap Quest!',
+        '2 Quest Points',
+        '4650 XP in each of two skills',
+        'Ability to make throwing darts',
+        'Access to desert mining camp',
+        'mithril and adamantite rocks.',
+    ],
 };
 
 const PICTURE_SIZES: { [questId: string]: number } = {
+    'rs:the_tourist_trap': 260,
     'rs:clock_tower': 260,
     'rs:cooks_assistant': 260,
     'rs:death_plateau': 260,
@@ -243,6 +253,8 @@ const PICTURES_LOWER: { [questId: string]: number } = {
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
         'rs:black_knights_fortress',
+        // UNVERIFIED (MF-201 t): nobody has heard it
+        'rs:the_tourist_trap',
         // UNVERIFIED (MF-193): nobody has heard it
         'rs:clock_tower',
         'rs:cooks_assistant',

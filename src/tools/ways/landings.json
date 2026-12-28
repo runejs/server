@@ -340,5 +340,158 @@
             [2089, 4429, 0],
             [1952, 4764, 1]
         ]
+    },
+"The mine under the Desert Mining Camp, as a slave": {
+        "in": "src/plugins/quests/the-tourist-trap/gates.ts",
+        "from": [
+            [
+                3301,
+                3036,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3278,
+                9427,
+                0
+            ]
+        ]
+    },
+"And up again": {
+        "in": "src/plugins/quests/the-tourist-trap/gates.ts",
+        "from": [
+            [
+                3278,
+                9427,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3301,
+                3036,
+                0
+            ]
+        ]
+    },
+"Its deeper part, through the cave, once its guard has had his pineapple": {
+        "in": "src/plugins/quests/the-tourist-trap/gates.ts",
+        "from": [
+            [
+                3278,
+                9415,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3286,
+                9415,
+                0
+            ]
+        ]
+    },
+"And back through the cave": {
+        "in": "src/plugins/quests/the-tourist-trap/gates.ts",
+        "from": [
+            [
+                3286,
+                9415,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3278,
+                9415,
+                0
+            ]
+        ]
+    },
+"To Ana's part of it, in the mine cart": {
+        "in": "src/plugins/quests/the-tourist-trap/works.ts",
+        "from": [
+            [
+                3302,
+                9417,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3319,
+                9431,
+                0
+            ]
+        ]
+    },
+"And back in the cart": {
+        "in": "src/plugins/quests/the-tourist-trap/works.ts",
+        "from": [
+            [
+                3319,
+                9431,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3302,
+                9417,
+                0
+            ]
+        ]
+    },
+"The prison below, for whoever its guards have caught": {
+        "in": "src/plugins/quests/the-tourist-trap/guards.ts",
+        "from": [
+            [
+                3286,
+                9415,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3288,
+                9437,
+                0
+            ]
+        ]
+    },
+"The cell in the camp, the same": {
+        "in": "src/plugins/quests/the-tourist-trap/guards.ts",
+        "from": [
+            [
+                3275,
+                3028,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3285,
+                3034,
+                0
+            ]
+        ]
+    },
+"Out of the camp, over the cliff behind its cell": {
+        "in": "src/plugins/quests/the-tourist-trap/escape.ts",
+        "from": [
+            [
+                3277,
+                3037,
+                0
+            ]
+        ],
+        "at": [
+            [
+                3269,
+                3039,
+                0
+            ]
+        ]
     }
 }
