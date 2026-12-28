@@ -1,3 +1,5 @@
+import { ActionPipeline } from '@engine/action/action-pipeline';
+import type { CombatHitAction } from '@engine/action/pipe/combat-hit.action';
 import { gameId } from '@engine/config/item-keys';
 import * as rng from '@engine/util/rng';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
@@ -144,6 +146,14 @@ describe("the Warriors' Guild's first floor", () => {
         await q.clicksItem(SHIELD, 'Wield');
         await q.until(() => q.me().isItemEquipped(gameId(SHIELD)), 4);
         expect(q.held(SHIELD)).toBe(0);
+        // What a shot does to them, by the blow: a hitpoint may come back by itself in the same ticks
+        const blows: number[] = [];
+        const unwatch = ActionPipeline.observe((type, [action]) => {
+            const { hit, target } = (type === 'combat_hit' ? action : {}) as Partial<CombatHitAction>;
+            if (hit && target === q.me()) {
+                blows.push(hit.damage);
+            }
+        });
         for (let shots = 0; shots < 80 && parried.size + failed.size < SHOTS.length * 2; shots++) {
             const shot = await nextShot();
             const right = !parried.has(shot.name);
@@ -152,23 +162,23 @@ describe("the Warriors' Guild's first floor", () => {
             await time.advance(1);
             await player.click(`widget:${(SHIELD_WINDOW << 16) | ROWS[by]}`);
             await q.until(() => defenceOf(q.me()) === by, 3);
-            const before = { exp: exp('defence'), tokens: tokensEarned(q.me()), left: hitpointsOf(q.me()) };
+            const before = { exp: exp('defence'), tokens: tokensEarned(q.me()) };
+            blows.splice(0);
             const said = lines(await q.until(() => loaded() === undefined, 8)).concat(await q.told(3));
             const what = `${shot.name} by ${by}`;
             if (right) {
                 expect([what, said.some(line => line === `You successfully defend against the ${shot.name}.`)]).toEqual([what, true]);
-                expect([exp('defence') - before.exp, tokensEarned(q.me()) - before.tokens]).toEqual([10, 1]);
+                expect([exp('defence') - before.exp, tokensEarned(q.me()) - before.tokens, blows]).toEqual([10, 1, []]);
                 parried.add(shot.name);
             } else {
                 expect([what, said.some(line => line === `You fail defending against the ${shot.name}.`)]).toEqual([what, true]);
-                const hurt = before.left - hitpointsOf(q.me());
-                expect(hurt).toBeGreaterThanOrEqual(1);
-                expect(hurt).toBeLessThanOrEqual(5);
+                expect([blows.length, blows[0] >= 1, blows[0] <= 5]).toEqual([1, true, true]);
                 expect([exp('defence'), tokensEarned(q.me())]).toEqual([before.exp, before.tokens]);
                 failed.add(shot.name);
             }
             setHitpoints(q.me(), 99);
         }
+        unwatch();
         expect([parried.size, failed.size]).toEqual([4, 4]);
 
         // Off the target it comes down by itself, and the pack is back
