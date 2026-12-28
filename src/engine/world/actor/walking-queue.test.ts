@@ -230,6 +230,100 @@ describe('a walking queue', () => {
         });
     });
 
+    describe('with somebody in the way', () => {
+        /** Open ground on which these tiles are stood on: a slanting step wants both corners free, and only the map alone asks for nobody. */
+        const among = (type: 'npc' | 'player') => {
+            const walker = createWalker();
+            const { actor, queue } = walker;
+            const stoodOn = new Set<string>();
+            const isFree = (x: number, y: number) => !stoodOn.has(`${x},${y}`);
+            const canStep = (from: Position, to: Position, stoppedBy = 1) =>
+                stoppedBy === 0 || (isFree(to.x, to.y) && isFree(to.x, from.y) && isFree(from.x, to.y));
+            const naiveStep = (from: Position, to: Position) =>
+                [
+                    [to.x, to.y],
+                    [to.x, from.y],
+                    [from.x, to.y],
+                ]
+                    .map(([x, y]) => new Position(x, y, 0))
+                    .find(step => (step.x !== from.x || step.y !== from.y) && canStep(from, step)) ?? null;
+            Object.assign(actor, { type, position: new Position(3190, 3200, 0), stepped: jest.fn(), lock: { mayStandOn: () => true } });
+            Object.assign(actor, { settings: { runEnabled: false } });
+            Object.assign(actor.pathfinding, { canMoveTo: () => true, groundLets: () => true, canStep, naiveStep });
+            const goes = (turns: number): string[] =>
+                Array.from({ length: turns }, () => {
+                    queue.process();
+                    return `${actor.position.x},${actor.position.y}`;
+                });
+            return { ...walker, stoodOn, goes };
+        };
+
+        it('waits, and goes on to the end once the way is free', () => {
+            const { walk, goes, stoodOn, queue } = among('npc');
+            walk([3193, 3200]);
+            stoodOn.add('3192,3200');
+            expect(goes(3)).toEqual(['3191,3200', '3191,3200', '3191,3200']);
+            expect([queue.heldUp, queue.moving()]).toEqual([true, true]);
+            stoodOn.clear();
+            expect(goes(3)).toEqual(['3192,3200', '3193,3200', '3193,3200']);
+            expect([queue.heldUp, queue.moving()]).toEqual([false, false]);
+        });
+
+        it('goes round on a slant, and by the same corners to the end', () => {
+            const { walk, goes, stoodOn } = among('npc');
+            walk([3192, 3202], [3195, 3202]);
+            stoodOn.add('3191,3201');
+            // Past the corner of the one who stands there no slanting step is open either
+            const [round, onward] = [goes(4), goes(3)];
+            expect(round).toEqual(['3191,3200', '3192,3200', '3192,3201', '3192,3202']);
+            expect(onward).toEqual(['3193,3202', '3194,3202', '3195,3202']);
+        });
+
+        it('at a run keeps the second step it could not take', () => {
+            const { walk, goes, stoodOn, queue } = among('npc');
+            queue.speed = 'run';
+            walk([3194, 3200]);
+            stoodOn.add('3192,3200');
+            expect(goes(1)).toEqual(['3191,3200']);
+            expect(queue.heldUp).toBe(false);
+            expect(goes(1)).toEqual(['3191,3200']);
+            expect(queue.heldUp).toBe(true);
+            stoodOn.clear();
+            expect(goes(2)).toEqual(['3193,3200', '3194,3200']);
+        });
+
+        it('stands for as long as it is spoken with, though its way is free', () => {
+            const { actor, walk, goes, stoodOn } = among('npc');
+            walk([3192, 3200]);
+            stoodOn.add('3191,3200');
+            goes(1);
+            stoodOn.clear();
+            Object.assign(actor, { mindsSomebody: true });
+            expect(goes(2)).toEqual(['3190,3200', '3190,3200']);
+            Object.assign(actor, { mindsSomebody: false });
+            expect(goes(2)).toEqual(['3191,3200', '3192,3200']);
+        });
+
+        it('waits no more once it is sent another way', () => {
+            const { walk, goes, stoodOn } = among('npc');
+            walk([3193, 3200]);
+            stoodOn.add('3191,3200');
+            goes(1);
+            walk([3190, 3202]);
+            expect(goes(2)).toEqual(['3190,3201', '3190,3202']);
+        });
+
+        it('ends the walk of a player', () => {
+            const { walk, goes, stoodOn, queue } = among('player');
+            walk([3193, 3200]);
+            stoodOn.add('3191,3200');
+            goes(1);
+            stoodOn.clear();
+            expect(goes(2)).toEqual(['3190,3200', '3190,3200']);
+            expect(queue.moving()).toBe(false);
+        });
+    });
+
     describe("a script's own step", () => {
         const EAST = 4;
         beforeEach(() => {

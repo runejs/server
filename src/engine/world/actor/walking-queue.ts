@@ -9,6 +9,12 @@ import { Position } from '../position';
 import type { Actor } from './actor';
 import { turnClock } from './tick-queue';
 
+/** A tile of a walk, and whether it is one the walk was sent to, or was as near as it could come: not one that only lies between two such. */
+interface Step {
+    to: Position;
+    isCorner: boolean;
+}
+
 /**
  * Controls an actor's movement.
  */
@@ -16,7 +22,7 @@ export class WalkingQueue {
     public readonly movementEvent = new Subject<Position>();
     public readonly movementEvent$ = this.movementEvent.asObservable();
 
-    private queue: Position[];
+    private queue: Step[];
     private _valid: boolean;
     /**
      * Whether a step of the walk being planned was refused: the walk ends where it was, and nothing after it is
@@ -45,8 +51,16 @@ export class WalkingQueue {
         return this.queue.length !== 0;
     }
 
+    /**
+     * Whether an NPC had a step to take in its last turn and stood still for somebody in the way. Its walk is not over: the step is tried again
+     * every turn (Lost City 377, PathingEntity.validateAndAdvanceStep), and 790 of 1,420 so held up in OSRS recordings went on in the very
+     * next tick once the way was free.
+     */
+    public heldUp = false;
+
     public clear(): void {
         this.queue = [];
+        this.heldUp = false;
         this.blocked = false;
         this.scripted = false;
         this.forced = false;
@@ -104,7 +118,7 @@ export class WalkingQueue {
         if (this.queue.length === 0) {
             return this.actor.position;
         } else {
-            return this.queue[this.queue.length - 1];
+            return this.queue[this.queue.length - 1].to;
         }
     }
 
@@ -120,7 +134,15 @@ export class WalkingQueue {
             return;
         }
 
-        let last = this.getLastPosition();
+        this.layFrom(this.getLastPosition(), x, y, positionMetadata);
+        const last = this.queue.at(-1);
+        if (last) {
+            last.isCorner = true;
+        }
+    }
+
+    private layFrom(from: Position, x: number, y: number, positionMetadata?: { [key: string]: any }): void {
+        let last = from;
         while (last.x !== x || last.y !== y) {
             const next = this.stepToward(last, x, y);
             if (!next) {
@@ -128,7 +150,7 @@ export class WalkingQueue {
                 return;
             }
             next.metadata = { ...next.metadata, ...positionMetadata };
-            this.queue.push(next);
+            this.queue.push({ to: next, isCorner: false });
             last = next;
         }
     }
@@ -267,9 +289,52 @@ export class WalkingQueue {
         this.takeStep();
     }
 
+    /**
+     * Whether the walk goes on from a tile in this turn, as far as others are concerned: a wall in its way is not asked about here. An NPC with
+     * somebody in its way goes round where the step was a slanting one, along x or else along y, and makes for the same corners from there (Lost
+     * City 377, PathingEntity.takeStep). With no way round it waits, its walk as it was, and also for as long as somebody speaks with it then. A
+     * player does not wait: their walk ends, as at a wall.
+     */
+    private goesOnFrom(from: Position): boolean {
+        if (this.heldUp && isNpc(this.actor) && this.actor.mindsSomebody) {
+            return false;
+        }
+        this.heldUp = false;
+        const { pathfinding } = this.actor;
+        const next = this.queue.at(0)?.to;
+        if (
+            !next ||
+            !isNpc(this.actor) ||
+            this.forced ||
+            this.scripted ||
+            pathfinding.canStep(from, next) ||
+            !pathfinding.canStep(from, next, 0)
+        ) {
+            return true;
+        }
+        const aside = pathfinding.naiveStep(from, next);
+        if (!aside) {
+            this.heldUp = true;
+            return false;
+        }
+        const corners = this.queue.filter(({ isCorner }) => isCorner);
+        const { blocked } = this;
+        this.queue = [{ to: aside, isCorner: false }];
+        this.blocked = false;
+        for (const { to } of corners) {
+            this.add(to.x, to.y);
+        }
+        this.blocked ||= blocked;
+        return true;
+    }
+
     /** The next step of the walk, and at a run the one after it. */
     private takeStep(): void {
-        const walkPosition = this.queue.shift();
+        if (!this.goesOnFrom(this.actor.position)) {
+            this.resetDirections();
+            return;
+        }
+        const walkPosition = this.queue.shift()?.to;
         if (!walkPosition) {
             return;
         }
@@ -308,8 +373,8 @@ export class WalkingQueue {
             let runDir = -1;
 
             // Process running if enabled and more steps exist
-            if (this.runs() && this.queue.length !== 0) {
-                const runPosition = this.queue.shift();
+            if (this.runs() && this.queue.length !== 0 && this.goesOnFrom(walkPosition)) {
+                const runPosition = this.queue.shift()?.to;
                 if (runPosition && this.mayStepOnto(runPosition) && this.stepAllowed(walkPosition, runPosition)) {
                     const runDiffX = runPosition.x - walkPosition.x;
                     const runDiffY = runPosition.y - walkPosition.y;
@@ -325,6 +390,8 @@ export class WalkingQueue {
                 }
             }
 
+            // It has moved, if only by one step of two
+            this.heldUp = false;
             this.actor.walkDirection = walkDir;
             this.actor.runDirection = runDir;
             this.actor.faceDirection = runDir !== -1 ? runDir : walkDir;
