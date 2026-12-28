@@ -53,7 +53,7 @@ export default {
                     title: "You have completed Eadgar's Ruse!",
                     rewardText: ['11,000 Herblore XP', 'Trollheim Teleport'],
                     itemId: gameId(Item.goutweed),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => player.skills.herblore.addExp(HERBLORE_XP),
