@@ -253,8 +253,6 @@ const PICTURES_LOWER: { [questId: string]: number } = {
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
         'rs:black_knights_fortress',
-        // UNVERIFIED (MF-201 t): nobody has heard it
-        'rs:the_tourist_trap',
         // UNVERIFIED (MF-193): nobody has heard it
         'rs:clock_tower',
         'rs:cooks_assistant',
@@ -300,6 +298,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         // UNVERIFIED (CQ-119): nobody has heard it
         'rs:the_grand_tree',
         'rs:the_restless_ghost',
+        // UNVERIFIED (MF-201 t): nobody has heard it
+        'rs:the_tourist_trap',
         // UNVERIFIED (CQ-120): nobody has heard it
         'rs:tree_gnome_village',
         // UNVERIFIED (CQ-116): nobody has heard it
