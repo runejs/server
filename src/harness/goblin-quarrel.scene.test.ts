@@ -1,6 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
+import { withinMeleeReach } from '@plugins/combat/core/reach';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -53,12 +54,19 @@ describe('the goblins’ quarrel', () => {
     it('breaks out between a red and a green one side by side', async () => {
         const [one, other] = await pair(200);
         expect(isRed(one)).not.toBe(isRed(other));
-        expect(Math.abs(one.position.x - other.position.x) + Math.abs(one.position.y - other.position.y)).toBe(1);
+        // The one set upon may still take the step it was about to in that very tick, before it strikes back: a tick on, the other is beside it
+        for (let tick = 0; tick < 5; tick++) {
+            await time.advance(1);
+            expect(withinMeleeReach(one, other)).toBe(true);
+        }
     }, 240_000);
 
     it('will not have a player join in', async () => {
         const [one] = await pair(1);
-        server().teleport(new Position(one.position.x, one.position.y - 2, 0));
+        // Beside it and on its own side of the hut's walls, wherever in the village they quarrel
+        const { x, y } = one.position;
+        const beside = [new Position(x, y - 1, 0), new Position(x, y + 1, 0), new Position(x - 1, y, 0), new Position(x + 1, y, 0)];
+        server().teleport(beside.find(tile => one.pathfinding.canStep(one.position, tile))!);
         await time.advance(8);
         const [still] = await pair(1);
         await player.click(`npc:${still.worldIndex}`, 'Attack');
