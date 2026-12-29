@@ -3,6 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
+import { toNote } from '@engine/world/items/item';
 import { THINGS, type Thing } from './things';
 
 /** The favour a player is doing him, in their save: so it outlives a logout, and what has been brought already is not asked for again. */
@@ -57,3 +58,8 @@ export const thinksOfFavour = (player: Player): Favour => {
 export const takenFor = (key: string): string[] => [key, ...(THINGS[key].orElse ? [THINGS[key].orElse] : [])];
 export const carriedOf = (player: Player, key: string): number =>
     takenFor(key).reduce((sum, each) => sum + player.inventory.amount(gameId(each)), 0);
+/** Whether a player has it in bank notes, which what lies in heaps by itself has none of: feathers, arrows, knives. */
+export const carriesNotesOf = (player: Player, key: string): boolean =>
+    takenFor(key)
+        .map(each => toNote(gameId(each)))
+        .some(note => note !== -1 && player.inventory.has(note));

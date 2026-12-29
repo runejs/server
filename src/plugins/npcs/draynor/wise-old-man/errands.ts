@@ -6,7 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { type Favour, LETTER, carriedOf, carriesLetter, endsFavour, favourOf, takenFor, thinksOfFavour } from './favours';
+import { type Favour, LETTER, carriedOf, carriesLetter, carriesNotesOf, endsFavour, favourOf, takenFor, thinksOfFavour } from './favours';
 import { CORRESPONDENTS } from './letters';
 import { NO_SPACE, type Payer, pays, tellsOfExperience } from './pay';
 import { THINGS } from './things';
@@ -102,7 +102,7 @@ const bringsThings = async (player: Player, npc: Npc, favour: Favour & { kind: '
     const { key } = favour;
     const carried = carriedOf(player, key);
     if (carried === 0) {
-        if (!takenFor(key).some(each => player.inventory.has(gameId(`${each}:noted`)))) {
+        if (!carriesNotesOf(player, key)) {
             return false;
         }
         await speaks(player, npc, [
