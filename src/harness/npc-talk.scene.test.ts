@@ -24,7 +24,10 @@ describe('talking to the common people', () => {
         const said = await talkThrough(player, time, choices);
         // Some of what they say ends in a challenge to a fight, and the blows would break off every talk after it
         npc.despawn();
+        // Or in a question the scene has no answer to, which would stand there still as the next one is spoken to, and be taken for their words
+        self().interfaceState.closeAllSlots();
         await time.advance(2);
+        expect((await player.interfaces()).interfaces.chatbox).toBeNull();
         return said;
     };
 
