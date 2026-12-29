@@ -21,6 +21,8 @@ describe('Big Chompy Bird Hunting', () => {
     const BY_CHEST = [2637, 9396] as const;
     const BY_TREE = [2627, 2977] as const;
     const BY_SWAMP = [2599, 2969] as const;
+    /** Bubbles one can get to: half of the pool's rise in the middle of its water, and say so when they are clicked. */
+    const AT_THE_BANK = { x: 2601, y: 2967 };
     const IN_CLEARING = [2635, 2967] as const;
     const BY_SPIT = [2632, 2990] as const;
     const SEASONINGS = ['potato', 'onion', 'equa_leaves', 'cabbage', 'tomato', 'doogle_leaves'].map(each => `rs:${each}`);
@@ -56,7 +58,7 @@ describe('Big Chompy Bird Hunting', () => {
         await walker.go(...BY_SWAMP, 2);
         const bellows = ['rs:ogre_bellows', 'rs:ogre_bellows_1', 'rs:ogre_bellows_2'].find(key => walker.count(key));
         if (bellows) {
-            await walker.useOn(bellows, 'Swamp bubbles', 'object');
+            await walker.useOn(bellows, 'Swamp bubbles', 'object', { near: AT_THE_BANK });
         }
         expect(walker.count('rs:ogre_bellows_3')).toBe(1);
         while (walker.count(TOAD) < 3) {
