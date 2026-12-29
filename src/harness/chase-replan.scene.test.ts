@@ -32,7 +32,7 @@ describe('going after an NPC that moves', () => {
         const view = (await player.look(10)).entities.find(e => e.type === 'npc' && e.at.x === HANS.x && e.at.y === HANS.y);
         await player.click(view!.ref, 'Talk-to');
         await time.advance(1);
-        planned = [...(self.walkingQueue as unknown as { queue: Position[] }).queue].map(({ x, y }) => ({ x, y }));
+        planned = (self.walkingQueue as unknown as { queue: { to: Position }[] }).queue.map(({ to: { x, y } }) => ({ x, y }));
         // A turn still ahead: the planned steps do not all go the same way
         turnAhead =
             new Set(
