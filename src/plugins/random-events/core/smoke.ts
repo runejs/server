@@ -1,7 +1,7 @@
 import type { WorldInstance } from '@engine/world/instances';
 import type { Position } from '@engine/world/position';
 
-/** smokepuff, at the height Lost City plays it. */
+/** smokepuff, at the height Lost City plays it in the random events; some quests have another. */
 const SMOKEPUFF = 86;
 const HEIGHT = 124;
 

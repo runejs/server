@@ -135,7 +135,7 @@ describe('Tree Gnome Village, from the first orb to the end', () => {
             };
             const raises = king.playGraphics.bind(king);
             king.playGraphics = graphics => {
-                note(`orbs ${typeof graphics === 'number' ? graphics : graphics.id} to ${kingLooksAt}`);
+                note(`orbs ${graphics.id} to ${kingLooksAt}`);
                 raises(graphics);
             };
             const moves = outgoingPackets.animateLocationObject.bind(outgoingPackets);

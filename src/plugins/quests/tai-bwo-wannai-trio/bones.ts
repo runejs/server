@@ -69,7 +69,15 @@ export const burnInFurnace: itemOnObjectActionHandler = async ({ player, item })
 /** Bones in paste of cooked karambwanji, burnt or not, put over a fire. */
 export const VOLATILE = [Bones.inCookedPaste, Bones.burntInCookedPaste];
 // UNVERIFIED (CQ-109 g): Lost City 289 alone; a film of the mistake would settle its line, its ticks and its two of damage
-const EXPLODES = { animation: 896, fries: 'rs:sound/fry', sound: 'rs:sound/explosion', ticks: 2, damage: 2, cookingLevel: 30 } as const;
+const EXPLODES = {
+    animation: 896,
+    fries: 'rs:sound/fry',
+    sound: 'rs:sound/explosion',
+    ticks: 2,
+    damage: 2,
+    cookingLevel: 30,
+    smokeHeight: 160,
+} as const;
 
 export const explode: itemOnObjectActionHandler = async ({ player, item }) => {
     if (player.skills.getLevel('cooking') < EXPLODES.cookingLevel) {
@@ -89,6 +97,6 @@ export const explode: itemOnObjectActionHandler = async ({ player, item }) => {
     player.sendMessage('The cooked karambwanji paste catches fire and explodes.');
     give(player, ['rs:ashes']);
     player.playSound(EXPLODES.sound);
-    puffOfSmoke(player.instance, player.position);
+    puffOfSmoke(player.instance, player.position, EXPLODES.smokeHeight);
     dealDamage(player, { damage: EXPLODES.damage, atOnce: true });
 };

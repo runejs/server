@@ -218,7 +218,7 @@ describe('Skippy and the Mogres', () => {
             const swings: { tick: number; animation: unknown }[] = [];
             jest.spyOn(skippy, 'playGraphics').mockImplementation(graphic => {
                 splashes.push({ tick: tick(), graphic });
-                skippy.updateFlags.graphics = typeof graphic === 'number' ? { id: graphic, delay: 0, height: 120 } : graphic;
+                skippy.updateFlags.graphics = graphic;
             });
             const { me } = walker;
             const swing = me.playAnimation.bind(me);

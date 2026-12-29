@@ -51,7 +51,8 @@ const TURNING_ANIMATION = 4606;
 const PRESENTING_ANIMATION = 4607;
 const PRESENTED_ANIMATION = 4608;
 const RECEIVING_ANIMATION = 4604;
-const GLINT = 778;
+/** Capture 1843, t10066. */
+const GLINT = { id: 778, height: 0, delay: 0 } as const;
 /** He opens the case 19 client cycles into its tick, with its sound. */
 const OPENING_DELAY = 19;
 const UNLOCK_SOUND = 'rs:sound/cupboard_open';

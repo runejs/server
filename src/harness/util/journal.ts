@@ -42,7 +42,7 @@ export const keepJournal = (player: Player): Entry[] => {
     });
     hear(player, 'stopAnimation', () => note('gesture', -1));
     hear(player, 'setUnseen', (unseen: boolean) => note('picture', unseen ? 'out' : 'in'));
-    hear(player, 'playGraphics', (graphic: number | { id: number }) => note('graphic', typeof graphic === 'object' ? graphic.id : graphic));
+    hear(player, 'playGraphics', (graphic: { id: number }) => note('graphic', graphic.id));
     hear(player.updateFlags, 'addDamage', (damage: number) => note('hurt', damage));
     hear(player.outgoingPackets, 'playSound', (sound: number) => note('sound', sound));
     hear(player.outgoingPackets, 'playQuickSong', (jingle: number) => note('jingle', jingle));

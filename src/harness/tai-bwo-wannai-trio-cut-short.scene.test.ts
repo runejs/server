@@ -421,7 +421,7 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
             expect(exploded()).toEqual([begun + 3]);
             expect(ticksOf(journal, 'sound', Sound.explodes)).toEqual([begun + 3]);
             const at = hero.player.position;
-            expect(sent.graphics.filter(({ id }) => id === SMOKE).map(({ x, y }) => [x, y])).toEqual([[at.x, at.y]]);
+            expect(sent.graphics.filter(({ id }) => id === SMOKE).map(({ x, y, height }) => [x, y, height])).toEqual([[at.x, at.y, 160]]);
             expect([held(COOKED_PASTE), held('rs:ashes'), before - hitpoints()]).toEqual([0, 1, 2]);
         },
         PLAY,

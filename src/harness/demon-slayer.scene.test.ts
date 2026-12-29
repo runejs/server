@@ -91,7 +91,7 @@ describe('Demon Slayer', () => {
             }),
             jest.spyOn(Npc.prototype, 'playGraphics').mockImplementation(function (this: Npc, graphics) {
                 if (this.key === npcKey) {
-                    note(`gfx ${typeof graphics === 'number' ? graphics : graphics.id}`);
+                    note(`gfx ${graphics.id}`);
                 }
                 npcGraphics.call(this, graphics);
             }),
@@ -409,6 +409,7 @@ describe('Demon Slayer', () => {
             return advanced;
         });
         const jump = jest.spyOn(server(), 'teleport');
+        const shines = jest.spyOn(server(), 'playGraphics');
         await player.click(shown.ref, 'Talk-to');
         expect(await talkThrough(player, time, [], 80)).toContain('Excellent! Now I can give you Silverlight.');
         // He opens the case and holds the sword out: the box comes after
@@ -429,6 +430,8 @@ describe('Demon Slayer', () => {
         jump.mockRestore();
         // Recording 1843, t10053-10066
         expect(sword.ticksOf('cupboard_open', 'anim 4597', 'casket_open', 'loc 4596', 'equip_silverlight')).toEqual([0, 0, 5, 5, 13]);
+        expect(shines.mock.calls).toEqual([[{ id: 778, height: 0, delay: 0 }]]);
+        shines.mockRestore();
         expect(handed).toContain('Sir Prysin hands you a very shiny sword.');
         expect(handed).toContain('Now go kill that demon!');
         expect(stage()).toBe(29);
