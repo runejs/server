@@ -8,6 +8,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
 
@@ -132,7 +133,7 @@ describe('Fishing Contest', () => {
             await walker.go(...BEFORE_GATE);
             journal.splice(0);
             const { ref } = (await walker.seen('Gate', 'object', { near: GATE }))!;
-            await player.click(ref, 'Open');
+            await clickInView(player, time, ref, 'Open');
             const shown: string[] = [];
             for (let tick = 0; tick < 12 && !(await walker.isTalking()); tick++) {
                 await walker.step();
@@ -153,7 +154,7 @@ describe('Fishing Contest', () => {
         async () => {
             await walker.go(...BY_WILLOW, 1);
             const { ref } = (await walker.seen('Fishing spot', 'npc', { near: WILLOW_SPOT }))!;
-            await player.click(ref, 'Bait');
+            await clickInView(player, time, ref, 'Bait');
             const called: string[] = [];
             // To his table by themselves, where he goes on
             called.push(...(await walker.outcome(["I'll enter the competition please."], 8)));
