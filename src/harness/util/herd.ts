@@ -96,7 +96,8 @@ const drives = async (
             return driven;
         }
         // Prodded, and off in the coming tick: the next click is for where it goes
-        const isOff = heading !== -1 && sheep.walkingQueue.moving() && standsBehind([x, y], WAYS[heading], walker.at);
+        const { walkingQueue } = sheep;
+        const isOff = heading !== -1 && walkingQueue.moving() && !walkingQueue.heldUp && standsBehind([x, y], WAYS[heading], walker.at);
         const at: Tile = isOff ? [x + WAYS[heading][0], y + WAYS[heading][1]] : [x, y];
         if (isOff && isThere(at)) {
             await walker.step();

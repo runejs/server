@@ -415,9 +415,18 @@ export abstract class Actor {
     }
 
     /**
-     * Stops the random wandering; a background character's sheet says where it goes instead.
+     * Stops the random wandering; a background character's sheet says where it goes instead. A step somebody was in the way of is given up
+     * with it: it would be taken later, in the middle of what the actor was halted for.
      */
     public haltRandomMovement(): void {
+        this.stopWandering();
+        if (this.walkingQueue.heldUp) {
+            this.walkingQueue.clear();
+        }
+    }
+
+    /** The wandering alone: a walk the actor was sent on goes on. */
+    protected stopWandering(): void {
         this.wandering = false;
     }
 

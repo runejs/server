@@ -17,6 +17,14 @@ export interface PathingOptions {
     ignoreDestination?: boolean;
 }
 
+/** The tiles of a route on which it turns, and its last: between two of them it is straight, or on one slant. */
+const turnsOf = (route: Route, start: { x: number; y: number }): Route =>
+    route.filter(({ x, y }, i) => {
+        const before = route[i - 1] ?? start;
+        const after = route[i + 1];
+        return !after || after.x - x !== x - before.x || after.y - y !== y - before.y;
+    });
+
 export class Pathfinding {
     public constructor(private actor: Actor) {}
 
@@ -28,7 +36,10 @@ export class Pathfinding {
         return new RouteSearch(this.instance, this.actor.position, searchRadius);
     }
 
-    /** Sets out along a route, in place of any other; whether there is one, and a step to it. */
+    /**
+     * Sets out along a route, in place of any other; whether there is one, and a step to it. The walk is told the turns of the route and its
+     * end alone, as the game's waypoints are: whoever has to go round somebody makes for the next of these, not for each tile between.
+     */
     public follow(route: Route | null): boolean {
         if (!route) {
             return false;
@@ -36,7 +47,7 @@ export class Pathfinding {
         const { walkingQueue } = this.actor;
         walkingQueue.clear();
         walkingQueue.valid = true;
-        for (const { x, y } of route) {
+        for (const { x, y } of turnsOf(route, this.actor.position)) {
             walkingQueue.add(x, y);
         }
         return walkingQueue.moving();
@@ -107,13 +118,12 @@ export class Pathfinding {
      * it could have gone either way round in two straight steps (live OSRS's blue dragons, King Scorpion and
      * hellhounds step diagonally, against 2004Scape's straight-only rule); a single tile's diagonal is stopped by
      * something on either corner as well. The route a player plans ignores who stands where; only the steps are
-     * checked.
+     * checked. `stoppedBy` is whom it is stopped by, the actor's own rule unless given: 0 asks the map alone.
      */
-    public canStep(from: Position, to: Position): boolean {
+    public canStep(from: Position, to: Position, stoppedBy: number = this.actor.stoppedByFlags): boolean {
         const dx = Math.sign(to.x - from.x);
         const dy = Math.sign(to.y - from.y);
         const size = this.actor.size;
-        const stoppedBy = this.actor.stoppedByFlags;
         const occupancy = this.instance.occupancy;
         const stopped = (x: number, y: number): boolean => stoppedBy !== 0 && (occupancy.flags(x, y, from.level) & stoppedBy) !== 0;
 
@@ -122,10 +132,10 @@ export class Pathfinding {
                 const across = new Position(from.x + dx, from.y, from.level);
                 const up = new Position(from.x, from.y + dy, from.level);
                 return (
-                    this.canStep(from, across) &&
-                    this.canStep(across, new Position(across.x, across.y + dy, from.level)) &&
-                    this.canStep(from, up) &&
-                    this.canStep(up, new Position(up.x + dx, up.y, from.level))
+                    this.canStep(from, across, stoppedBy) &&
+                    this.canStep(across, new Position(across.x, across.y + dy, from.level), stoppedBy) &&
+                    this.canStep(from, up, stoppedBy) &&
+                    this.canStep(up, new Position(up.x + dx, up.y, from.level), stoppedBy)
                 );
             }
             for (let i = 0; i < size; i++) {

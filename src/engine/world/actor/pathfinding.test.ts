@@ -54,8 +54,16 @@ describe('a search for a route', () => {
 
     it('still finds a target as far as the client lets one click', () => {
         pathfinding.walkTo(new Position(FROM.x + 52, FROM.y - 52, 0), { pathingSearchRadius: 76 });
-        expect(steps).toHaveLength(52);
-        expect(steps[51]).toEqual([FROM.x + 52, FROM.y - 52]);
+        expect(steps).toEqual([[FROM.x + 52, FROM.y - 52]]);
+    });
+
+    it('is followed by its turns and its end, as waypoints are, and not by each tile between', () => {
+        const by = (...ways: [number, number][]) => ways.map(([dx, dy]) => ({ x: FROM.x + dx, y: FROM.y + dy }));
+        expect(pathfinding.follow(by([1, 1], [2, 2], [3, 2], [4, 2], [4, 3]))).toBe(true);
+        expect(steps).toEqual(by([2, 2], [4, 2], [4, 3]).map(({ x, y }) => [x, y]));
+        expect(pathfinding.follow(by([1, 0]))).toBe(true);
+        expect(steps).toEqual([[FROM.x + 1, FROM.y]]);
+        expect(pathfinding.follow([])).toBe(false);
     });
 
     describe('asked for one thing after another', () => {

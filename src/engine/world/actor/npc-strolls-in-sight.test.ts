@@ -50,3 +50,30 @@ describe('an NPC of the open world', () => {
         expect(add).toHaveBeenCalledTimes(strolls ? 1 : 0);
     });
 });
+
+describe('an NPC with a step it could not take', () => {
+    const heldUp = (isHeld: boolean) => {
+        const { npc } = strollerAt(3200, 3200);
+        Object.assign(npc.walkingQueue, { heldUp: isHeld });
+        return npc;
+    };
+
+    it('gives it up when a script halts it', () => {
+        const npc = heldUp(true);
+        npc.haltRandomMovement();
+        expect(npc.walkingQueue.clear).toHaveBeenCalledTimes(1);
+    });
+
+    it('is left the walk it is on, if nobody holds it up', () => {
+        const npc = heldUp(false);
+        npc.haltRandomMovement();
+        expect(npc.walkingQueue.clear).not.toHaveBeenCalled();
+    });
+
+    it('keeps it where only its strolling ends, at home with nowhere to stroll', () => {
+        const npc = heldUp(true);
+        npc.movementRadius = 0;
+        npc.moveSomewhere();
+        expect(npc.walkingQueue.clear).not.toHaveBeenCalled();
+    });
+});

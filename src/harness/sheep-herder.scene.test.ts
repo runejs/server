@@ -160,9 +160,11 @@ describe('Sheep Herder', () => {
             expect(stateOfSheep(walker.me, flock)).toBe(Sheep.penned);
 
             await walker.go(...INSIDE, 1);
-            const [x1, y1] = flock.pen;
-            const penned = those(flock).find(({ position }) => position.x === x1 && position.y === y1)!;
+            // On its place in the pen, or up to three tiles aside where somebody stands on that: Farmer Brumty strolls in as well
+            const [x0, y1] = flock.pen;
+            const penned = those(flock).find(({ position }) => position.y === y1 && position.x >= x0 && position.x <= x0 + 3)!;
             expect(penned).toBeDefined();
+            const x1 = penned.position.x;
             expect(said(await walker.useNpc(name, 'Prod', { near: { x: x1, y: y1 } }))).toContain('The sheep is already in the enclosure.');
             const falls: number[] = [];
             const plays = penned.playAnimation.bind(penned);

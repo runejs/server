@@ -114,6 +114,9 @@ const quarryOf = (creature: Creature, { knight }: Battlefield): Actor => {
     return creature.prey ?? knight;
 };
 
+/** Whether it is to pick where it goes: it is on no way, or somebody holds it up on the one it is on, and what it went to may have fallen. */
+const choosesAnew = ({ walkingQueue }: Npc): boolean => !walkingQueue.moving() || walkingQueue.heldUp;
+
 const tearsDown = (creature: Creature, field: Battlefield, tick: number): void => {
     const { npc } = creature;
     const [piece] = field.defences.standing(npc.position);
@@ -124,7 +127,7 @@ const tearsDown = (creature: Creature, field: Battlefield, tick: number): void =
         return;
     }
     if (tilesApart(npc.position, piece) > 1) {
-        if (!npc.walkingQueue.moving()) {
+        if (choosesAnew(npc)) {
             npc.pathfinding.walkToReach(Defences.beside(piece), ANYWHERE, { ...piece, width: 1, length: 1 });
         }
         return;
@@ -158,7 +161,7 @@ const goesToBurst = (creature: Creature, field: Battlefield): void => {
         dealDamage(npc, { damage: hitpointsOf(npc) });
         return;
     }
-    if (piece && !npc.walkingQueue.moving()) {
+    if (piece && choosesAnew(npc)) {
         npc.pathfinding.walkToReach(Defences.beside(piece), ANYWHERE, { ...piece, width: 1, length: 1 });
     }
 };
@@ -201,7 +204,7 @@ const mendsPortal = (creature: Creature, tick: number): void => {
     }
     const middle = { x: portal.data.at.x + 1, y: portal.data.at.y + 1 };
     if (tilesApart(npc.position, middle) > 2) {
-        if (!npc.walkingQueue.moving()) {
+        if (choosesAnew(npc)) {
             npc.pathfinding.walkToReach((x, y) => tilesApart({ x, y }, middle) === 2, ANYWHERE);
         }
         return;
