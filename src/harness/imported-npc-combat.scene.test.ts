@@ -21,6 +21,16 @@ const messages = (observations: Observation[]): string[] =>
         .filter(observation => observation.type === 'message.ReceiveChatboxMessage')
         .map(observation => String(observation.message));
 
+const struck = (observations: Observation[]): boolean => observations.some(({ type }) => type === 'self.hit');
+/** Some twenty-five attacks: the weakest here fails that often once in fifty thousand scenes, so a scene that ends so tells of a fault. */
+const LANDS_WITHIN = 100;
+/** Goes on until something strikes the player: a spell may splash, which shows no hit, and a curse shows none though it takes. */
+const tillItLands = async (time: Lockstep, seen: Observation[]): Promise<void> => {
+    if (!struck(seen)) {
+        seen.push(...(await time.until({ observation: 'self.hit', maxTicks: LANDS_WITHIN })).observations);
+    }
+};
+
 describe('a hill giant', () => {
     // Its 2006 model's own block and death (giant_update_basic), not 2004scape's for its old rig (129, 131)
     const GIANT_BLOCK = 4651;
@@ -80,7 +90,7 @@ describe('a lesser demon', () => {
 
     it('comes for a player standing near it, with its own swing', () => {
         expect(npcAnimations(seen)).toContain(64);
-        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+        expect(struck(seen)).toBe(true);
     });
 });
 
@@ -106,7 +116,7 @@ describe('an ice troll', () => {
 
     it('comes for a player beside it, swinging as a troll', () => {
         expect(npcAnimations(seen)).toContain(284);
-        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+        expect(struck(seen)).toBe(true);
     });
 });
 
@@ -152,6 +162,7 @@ describe('a wizard', () => {
         const wizard = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Wizard')!;
         await player.click(wizard.ref, 'Attack');
         seen = (await time.advance(30)).observations;
+        await tillItLands(time, seen);
     }, 240_000);
 
     afterAll(async () => {
@@ -240,6 +251,7 @@ describe.each([
         }
         seen = (await time.until({ observation: 'npc.animation', where: { animation: attack }, maxTicks: 40 })).observations;
         seen.push(...(await time.advance(6)).observations);
+        await tillItLands(time, seen);
     }, 240_000);
 
     afterAll(async () => {
@@ -248,7 +260,7 @@ describe.each([
 
     it('attacks with its recorded attack, and it lands', () => {
         expect(npcAnimations(seen)).toContain(attack);
-        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+        expect(struck(seen)).toBe(true);
     });
 });
 
@@ -335,6 +347,7 @@ describe('a Skeletal Wyvern', () => {
         await scene.spawnNpc('rs:skeletal_wyvern', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();
         seen = (await time.advance(30)).observations;
+        await tillItLands(time, seen);
     }, 240_000);
 
     afterAll(async () => {
@@ -343,7 +356,7 @@ describe('a Skeletal Wyvern', () => {
 
     it('fights with its recorded bite, tail and iceball, and they land', () => {
         expect(npcAnimations(seen).some(animation => [2985, 2986, 2989].includes(animation))).toBe(true);
-        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+        expect(struck(seen)).toBe(true);
     });
 });
 
@@ -522,6 +535,7 @@ describe.each([
         const npc = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
         await player.click(npc.ref, 'Attack');
         seen = (await time.advance(30)).observations;
+        await tillItLands(time, seen);
     }, 240_000);
 
     afterAll(async () => {
@@ -530,6 +544,6 @@ describe.each([
 
     it('fights with its drafted attacks, and they land', () => {
         expect(npcAnimations(seen).some(animation => attacks.includes(animation))).toBe(true);
-        expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
+        expect(struck(seen)).toBe(true);
     });
 });
