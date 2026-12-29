@@ -93,8 +93,10 @@ describe('an afternoon at the gate', () => {
             await time.advance(9);
             const recruit = (await player.look()).entities.find(entity => entity.type === 'npc' && entity.id === RECRUIT_ID);
             await player.click(recruit!.ref, 'Attack');
-            attacked = (await time.until({ observation: 'npc.animation', where: { id: RECRUIT_ID, animation: HUMAN_DEATH }, maxTicks: 60 }))
-                .observations;
+            // Bare hands take some ten swings on the average, and sixteen by the pack's dice: fifty that don't are a fault
+            attacked = (
+                await time.until({ observation: 'npc.animation', where: { id: RECRUIT_ID, animation: HUMAN_DEATH }, maxTicks: 200 })
+            ).observations;
             attackedChat = (await player.look(0)).chat.map(line => line.text);
             afterTalk = (await time.advance(WATCH_TICKS)).observations;
         });
