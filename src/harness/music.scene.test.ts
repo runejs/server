@@ -109,8 +109,8 @@ describeWithMusic('boss music', () => {
 
         owner.music.jingle(`rs:jingle_${JINGLE}`);
         jingleStarted = await settle(2);
-        // The jingle lasts 8.3 s: 14 ticks of the client's 20 ms cycles, and a few more
-        jingleOver = await settle(18);
+        // The jingle lasts 6.3 s, to its last note: 11 ticks of the client's 20 ms cycles, and a few more
+        jingleOver = await settle(14);
     }, 900_000);
 
     afterAll(async () => {
@@ -153,7 +153,9 @@ describeWithMusic('boss music', () => {
 
     it('plays a jingle from the jingle archive over the music, then the song again', () => {
         expect(jingleStarted.jingle).toBe(JINGLE);
-        expect(jingleStarted.jingleMsLeft).toBeGreaterThan(6000);
+        expect(jingleStarted.jingleMsLeft).toBeGreaterThan(4000);
+        // Not to the end of its file, two seconds on
+        expect(jingleStarted.jingleMsLeft).toBeLessThan(6278);
         expect(jingleStarted.song).toBe(LIGHTWALK);
         expect(jingleStarted.loaded).toMatchObject({ archive: 11, group: JINGLE });
         expect(jingleOver.jingle).toBe(-1);

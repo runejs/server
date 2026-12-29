@@ -1,7 +1,7 @@
 import { existsSync } from 'fs';
 import { join, resolve } from 'path';
 import { Js5Store } from '@engine/cache/js5';
-import { midiDurationMs } from './midi';
+import { jingleDurationMs, midiDurationMs } from './midi';
 
 const varLength = (value: number): number[] => {
     const bytes = [value & 0x7f];
@@ -75,6 +75,13 @@ describe('midiDurationMs', () => {
         ]);
         // 1440 ticks: a quarter at 120 bpm (500 ms), then two at 60 bpm (2000 ms)
         expect(midiDurationMs(midiFile(480, [tempo, notes]))).toBe(2500);
+    });
+
+    it('has a jingle over with its last note or control change, however late its file ends', () => {
+        const END = [0xff, 0x2f, 0x00];
+        const isPlayed = [0x00, 0x90, 60, 100, ...varLength(480), 0x80, 60, 0, ...varLength(240), 0xb0, 7, 0];
+        const file = midiFile(480, [track([...isPlayed, ...varLength(48_000), ...END])]);
+        expect([jingleDurationMs(file), midiDurationMs(file)]).toEqual([750, 50_750]);
     });
 
     it('refuses what is not a MIDI file', () => {

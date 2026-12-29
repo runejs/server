@@ -49,7 +49,11 @@ describe('the song registry', () => {
 
     withCache("reads a jingle's length from the cache", () => {
         const registry = new SongRegistry(gameSongs, [], 'music', cacheDir);
-        expect(registry.lengthMs(registry.find('rs:jingle_12')!)).toBe(8348);
+        // As the recordings have them sent: up to the last note, not to where the file ends (228363 and 9600)
+        const lasts = (id: number): number | null => registry.lengthMs({ ...registry.find('rs:jingle_12')!, key: `rs:jingle_${id}`, id });
+        expect([lasts(71), lasts(152)]).toEqual([6077, 6325]);
+        expect(registry.lengthMs(registry.find('rs:jingle_12')!)).toBe(6278);
+        // A song's is its whole file
         expect(registry.lengthMs(registry.find('rs:lightwalk')!)).toBe(184909);
     });
 });
