@@ -180,7 +180,8 @@ const ladder = (id: number, option: string, handler: objectInteractionActionHand
 export default {
     pluginId: 'rs:tutorial_island',
     hooks: [
-        { type: 'player_init', handler: onLogin },
+        // Before whoever takes one of them away, or has another in its place: the Ancient book, a monkey's
+        { type: 'player_init', priority: 90, handler: onLogin },
         { type: 'button', widgetId: widgets.characterDesign, handler: acceptDesign },
         instructor('rs:runescape_guide', talkToRunescapeGuide),
         ...Object.entries(DOORS).map(([id, handler]) => ({
