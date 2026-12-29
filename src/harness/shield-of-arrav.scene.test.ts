@@ -402,7 +402,12 @@ describe('Shield of Arrav', () => {
 
     it('meets Straven at the locked door, who wants Jonny the Beard dead', async () => {
         await first.goTo(BY_STRAVEN);
-        const said = await first.clickAndHear(HIDEOUT_DOOR, 'Open', ['I know who you are!', "I'd like to offer you my services."]);
+        // Straven strolls about, and stops only who comes to it with him a tile away: otherwise it is a locked door, to be tried again
+        const LOCKED = 'The door is securely locked.';
+        for (let tries = 0; tries < 20 && (await first.clickAndSee(HIDEOUT_DOOR, 'Open', 2)).includes(LOCKED); tries++) {
+            await time.advance(3);
+        }
+        const said = await talkThrough(first.channel, time, ['I know who you are!', "I'd like to offer you my services."], 300);
         expect(said).toContain('Only authorised personnel of the VTAM Corporation are allowed beyond this point.');
         expect(said).toContain('The name of the contact is Jonny the Beard.');
         expect(first.stage()).toBe(8);
