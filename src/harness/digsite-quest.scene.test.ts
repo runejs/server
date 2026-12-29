@@ -63,7 +63,14 @@ describe('Digsite Quest', () => {
             walker.me.giveItem({ itemId: gameId(key), amount: 1 });
         }
     };
-    const sheds = (...keys: string[]): void => keys.forEach(key => walker.me.removeFirstItem(key));
+    /** All they have of each: a workman's pocket or a dig may have had another in it. */
+    const sheds = (...keys: string[]): void => {
+        for (const key of keys) {
+            while (walker.count(key)) {
+                walker.me.removeFirstItem(key);
+            }
+        }
+    };
     const near = ({ x, y }: { x: number; y: number }, within = 2) => walker.go(x, y, within);
     /** The nearest of the three kinds of student, gone up to first: they stroll, and the client shows nobody further off than fifteen tiles. */
     const asks = async (student: 615 | 616 | 617): Promise<string> => {
@@ -304,7 +311,9 @@ describe('Digsite Quest', () => {
                 }
             }
             expect(walker.count('rs:ancient_talisman')).toBe(1);
-            expect(lines().at(-1)).toBe('You carefully clean your find with the specimen brush.');
+            // The dig may have brought a level too, whose line comes after
+            const last = lines().filter(line => !line.startsWith('Congratulations'));
+            expect(last.at(-1)).toBe('You carefully clean your find with the specimen brush.');
         },
         PLAY,
     );
