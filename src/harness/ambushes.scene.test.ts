@@ -1,6 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { combatStateOf, hitpointsOf, rememberAttack } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, maxHitpointsOf, rememberAttack } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { WHOLE_AFTER } from '@plugins/world/fremennik/dagannoth-eggs.plugin';
 import type { Observation } from './clock';
@@ -86,6 +86,7 @@ describe.each([
         }, 120_000);
     } else {
         const HERE = 'rs:vampire:1220';
+        const BITES = 1263;
         const isUnhurt = (): void => void (self().skills.hitpoints.level = 99);
         const from = ({ position }: Npc): number[] => {
             const { x, y } = self().position;
@@ -121,7 +122,7 @@ describe.each([
             expect(shown.map(({ tick }) => tick)).toEqual([landed, beside]);
             expect(shown[0].animation).toBe(1265);
             // Its claws, or one time in six its bite (vampires.plugin.ts)
-            expect([1264, 1263]).toContain(shown[1].animation);
+            expect([1264, BITES]).toContain(shown[1].animation);
             expect(npc.interaction.active).toBe(true);
             self().teleport(new Position(AWAY.x, AWAY.y, 0));
             await time.advance(2);
@@ -132,10 +133,20 @@ describe.each([
             self().teleport(off(2));
             const came: number[] = [];
             const known = new Set<Npc>();
-            let healed = 0;
+            /** The second one's hitpoints as each tick ended, from the one after he was struck until he is whole, and the ticks he bit in. */
+            const has: { tick: number; hitpoints: number }[] = [];
+            const bitten: number[] = [];
             for (let tick = 0; tick < 215; tick++) {
                 isUnhurt();
-                await time.advance(1);
+                const { observations } = await time.advance(1);
+                const [, second] = known;
+                if (second?.exists && has.at(-1)?.hitpoints !== maxHitpointsOf(second)) {
+                    has.push({ tick: scene.world.currentTick, hitpoints: hitpointsOf(second) });
+                    const bites = observations.filter(
+                        ({ type, index, animation }) => type === 'npc.animation' && index === second.worldIndex && animation === BITES,
+                    );
+                    bitten.push(...bites.map(() => scene.world.currentTick));
+                }
                 for (const vampire of named(HERE).filter((each): each is Npc => !!each && !known.has(each))) {
                     known.add(vampire);
                     came.push(scene.world.currentTick);
@@ -145,13 +156,16 @@ describe.each([
                         dealDamage(vampire, { damage: 25, source: self() });
                     }
                 }
-                if (came.length === 2 && scene.world.currentTick === came[1] + 60) {
-                    healed = hitpointsOf([...known][1]);
-                }
             }
             expect(came.slice(1).map((tick, nth) => tick - came[nth])).toEqual([100, 100]);
-            // Struck for 25 of his 50, he has one back every five ticks
-            expect([36, 37]).toContain(healed);
+            // Struck for 25 of his 50, he has one back every five ticks till he is whole, and besides only what a bite gives him
+            const rose = has.slice(1).flatMap(({ tick, hitpoints }, i) => (hitpoints > has[i].hitpoints ? [tick] : []));
+            const byItself = rose.filter(tick => !bitten.includes(tick));
+            expect(has[0].hitpoints).toBeLessThanOrEqual(26);
+            expect(byItself.length).toBeGreaterThan(4);
+            const everyFifth = has.map(({ tick }) => tick).filter(tick => tick >= byItself[0] && (tick - byItself[0]) % 5 === 0);
+            expect(rose).toEqual(expect.arrayContaining(everyFifth));
+            expect(byItself.filter(tick => !everyFifth.includes(tick))).toEqual([]);
             self().teleport(new Position(AWAY.x, AWAY.y, 0));
             await time.advance(came[1] + 1000 - 2 - scene.world.currentTick);
             expect(named(HERE)).toHaveLength(2);
