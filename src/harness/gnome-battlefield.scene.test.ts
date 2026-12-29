@@ -19,6 +19,10 @@ import type { Lockstep } from './time';
 describe("the gnomes' battlefield", () => {
     const FIELD = { x: 2526, y: 3232 };
     const WATCHED = 200;
+    /** Longer, if it takes that for enough of the battle to be seen; how much there is of it in 200 ticks is chance. */
+    const WATCHED_AT_MOST = 1500;
+    /** Nearer than anybody has to be to be seen going about. */
+    const NEAR = 10;
     const [SHOOTS, POUNDS, LUNGES] = [190, 401, 429];
     const [BOW, MACE, SPEAR, STRUCK_GNOME, ARROW_STRIKES] = [2693, 2567, 2562, 455, 455];
     const CRIES = ['Tally ho!', 'Get out of our lands!', "You won't take us without a fight!"];
@@ -48,6 +52,28 @@ describe("the gnomes' battlefield", () => {
     const tilesBetween = (one: Actor, other: Actor): number =>
         Math.max(Math.abs(one.position.x - other.position.x), Math.abs(one.position.y - other.position.y));
     const lyingOn = (at: Position): number => self.instance.getTileModifications(at).mods.worldItems?.length ?? 0;
+
+    /** How long each waited from one blow of this kind to the next. */
+    const waitsBetween = (movement: number): number[] => {
+        const waits: number[] = [];
+        const last = new Map<Npc, number>();
+        for (const blow of blows.filter(each => each.movement === movement)) {
+            if (last.has(blow.who)) {
+                waits.push(blow.tick - last.get(blow.who)!);
+            }
+            last.set(blow.who, blow.tick);
+        }
+        return waits;
+    };
+    const heardWith = (id: number, delay: number): Sound[] => heard.filter(sound => sound.id === id && sound.delay === delay);
+    /** Whether there is enough of all that is asked about below. */
+    const hasSeenEnough = (): boolean =>
+        begun.length > 10 &&
+        [SHOOTS, POUNDS, LUNGES].every(movement => waitsBetween(movement).length >= 5) &&
+        [BOW, MACE, SPEAR, STRUCK_GNOME].every(id => heardWith(id, 0).length > 0) &&
+        [51, 56].every(delay => heardWith(ARROW_STRIKES, delay).length > 0) &&
+        [true, false].every(side => cries.some(({ who }) => isTrooper(who) === side)) &&
+        fallen.length > 0;
 
     /** A tick of the battle, with what is seen and heard of it written down. */
     const plays = async (): Promise<void> => {
@@ -96,7 +122,7 @@ describe("the gnomes' battlefield", () => {
         });
         ({ player, time } = await scene.begin());
         self = scene.world.findPlayer(scene.username)!;
-        for (let i = 0; i < WATCHED; i++) {
+        for (let i = 0; i < WATCHED || (i < WATCHED_AT_MOST && !hasSeenEnough()); i++) {
             await plays();
         }
     }, 900_000);
@@ -113,36 +139,24 @@ describe("the gnomes' battlefield", () => {
     });
 
     it('has a gnome shoot every four ticks, and the troopers strike every five with the mace and six with the spear', () => {
-        const least = (movement: number): number => {
-            const waits: number[] = [];
-            const last = new Map<Npc, number>();
-            for (const blow of blows.filter(each => each.movement === movement)) {
-                if (last.has(blow.who)) {
-                    waits.push(blow.tick - last.get(blow.who)!);
-                }
-                last.set(blow.who, blow.tick);
-            }
-            return Math.min(...waits);
-        };
-        expect([SHOOTS, POUNDS, LUNGES].map(least)).toEqual([4, 5, 6]);
+        expect([SHOOTS, POUNDS, LUNGES].map(movement => Math.min(...waitsBetween(movement)))).toEqual([4, 5, 6]);
     });
 
     it('is heard ten tiles around: the bow, the arrow as it strikes, the mace and the spear, and a gnome struck', () => {
-        const of = (id: number, delays: number[]): Sound[] => heard.filter(sound => sound.id === id && delays.includes(sound.delay));
         for (const [id, delay] of [
             [BOW, 0],
             [MACE, 0],
             [SPEAR, 0],
             [STRUCK_GNOME, 0],
         ]) {
-            expect(of(id, [delay]).length).toBeGreaterThan(0);
+            expect(heardWith(id, delay).length).toBeGreaterThan(0);
         }
         // With each arrow one that is heard as it lands, 51 client cycles on from beside him, 56 over two tiles
         const arrows = heard.filter(({ id, delay }) => id === ARROW_STRIKES && delay > 0);
-        expect(of(ARROW_STRIKES, [51]).length).toBeGreaterThan(0);
-        expect(of(ARROW_STRIKES, [56]).length).toBeGreaterThan(0);
+        expect(heardWith(ARROW_STRIKES, 51).length).toBeGreaterThan(0);
+        expect(heardWith(ARROW_STRIKES, 56).length).toBeGreaterThan(0);
         expect(new Set(arrows.map(({ delay }) => (delay - 51) % 5))).toEqual(new Set([0]));
-        expect(new Set([...arrows, ...of(BOW, [0]), ...of(MACE, [0]), ...of(SPEAR, [0])].map(({ radius }) => radius))).toEqual(
+        expect(new Set([...arrows, ...[BOW, MACE, SPEAR].flatMap(id => heardWith(id, 0))].map(({ radius }) => radius))).toEqual(
             new Set([10]),
         );
     });
@@ -168,7 +182,9 @@ describe("the gnomes' battlefield", () => {
         const duel = (): Npc[] | undefined => {
             const trooper = fighters().find(npc => {
                 const { target } = combatStateOf(npc);
-                return isTrooper(npc) && !isDying(npc) && isFighter(target) && !isDying(target) && combatStateOf(target).target === npc;
+                const isFighting = isFighter(target) && !isDying(target) && combatStateOf(target).target === npc;
+                // Near by: nobody goes about whom nobody is there to see
+                return isTrooper(npc) && !isDying(npc) && isFighting && tilesBetween(npc, self) <= NEAR;
             });
             return trooper && [trooper, combatStateOf(trooper).target as Npc];
         };
@@ -190,32 +206,47 @@ describe("the gnomes' battlefield", () => {
         expect(!trooper.exists || combatStateOf(trooper).target !== null || !trooper.position.equals(stood)).toBe(true);
     }, 300_000);
 
-    it('lets the player strike a trooper who has a fight already, and the kill and the bones are theirs', async () => {
-        const before = self.skills.attack.exp + self.skills.strength.exp + self.skills.defence.exp;
-        let trooper: Npc | undefined;
-        for (let tries = 0; tries < 200 && !trooper; tries++) {
+    /** Clicks a trooper in a fight who can be clicked where he stands now: they fall, and step behind one another. */
+    const strikesOne = async (): Promise<Npc> => {
+        // From above, and round about: which way the camera looks at first is chance
+        await player.camera('up', 45);
+        for (let tries = 0; tries < 200; tries++) {
             await plays();
-            // One who can be clicked where he stands now: they fall, and step behind one another
             const { entities } = await player.look(8);
-            for (const npc of fighters().filter(each => isTrooper(each) && !isDying(each) && isFighter(combatStateOf(each).target))) {
+            const inFights = fighters().filter(each => isTrooper(each) && !isDying(each) && isFighter(combatStateOf(each).target));
+            for (const npc of inFights) {
                 const ref = entities.find(({ index }) => index === npc.worldIndex)?.ref;
                 const menu = ref ? await player.menuFor(ref).catch(() => null) : null;
                 if (ref && menu?.options.includes('Attack')) {
                     await player.click(ref, 'Attack');
-                    trooper = npc;
-                    break;
+                    return npc;
                 }
             }
+            await player.camera('left', 20);
+            const [nearest] = inFights.sort((one, other) => tilesBetween(one, self) - tilesBetween(other, self));
+            if (nearest && tilesBetween(nearest, self) > 5 && !self.walkingQueue.moving()) {
+                await player.walkTo(nearest.position.x, nearest.position.y);
+            }
         }
-        if (!trooper) {
-            throw new Error('nobody to strike in two hundred ticks');
+        throw new Error('nobody to strike in two hundred ticks');
+    };
+
+    it('lets the player strike a trooper who has a fight already, and the kill and the bones are theirs', async () => {
+        const exp = (): number => self.skills.attack.exp + self.skills.strength.exp + self.skills.defence.exp;
+        let hurt = 0;
+        // His foe may fell him before a blow of theirs has told: that is nobody's kill, and another is struck
+        for (let kills = 0; kills < 12 && !hurt; kills++) {
+            const before = exp();
+            const trooper = await strikesOne();
+            for (let i = 0; i < 100 && trooper.exists; i++) {
+                await plays();
+                hurt = Math.max(hurt, combatStateOf(trooper).damageLog.get(self) ?? 0);
+            }
+            expect(trooper.exists).toBe(false);
+            expect(exp() > before).toBe(hurt > 0);
+            expect(lyingOn(trooper.position) > 0).toBe(hurt > 0);
         }
-        for (let i = 0; i < 100 && trooper.exists; i++) {
-            await plays();
-        }
-        expect(trooper.exists).toBe(false);
-        expect(self.skills.attack.exp + self.skills.strength.exp + self.skills.defence.exp).toBeGreaterThan(before);
-        expect(lyingOn(trooper.position)).toBeGreaterThan(0);
+        expect(hurt).toBeGreaterThan(0);
     }, 300_000);
 
     it('is over soon after nobody is there to see it', async () => {
