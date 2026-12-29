@@ -70,8 +70,8 @@ describe("the gnomes' battlefield", () => {
     const hasSeenEnough = (): boolean =>
         begun.length > 10 &&
         [SHOOTS, POUNDS, LUNGES].every(movement => waitsBetween(movement).length >= 5) &&
+        [BOW, MACE, SPEAR, STRUCK_GNOME].every(id => heardWith(id, 0).length > 0) &&
         [51, 56].every(delay => heardWith(ARROW_STRIKES, delay).length > 0) &&
-        heardWith(STRUCK_GNOME, 0).length > 0 &&
         [true, false].every(side => cries.some(({ who }) => isTrooper(who) === side)) &&
         fallen.length > 0;
 
@@ -208,16 +208,24 @@ describe("the gnomes' battlefield", () => {
 
     /** Clicks a trooper in a fight who can be clicked where he stands now: they fall, and step behind one another. */
     const strikesOne = async (): Promise<Npc> => {
+        // From above, and round about: which way the camera looks at first is chance
+        await player.camera('up', 45);
         for (let tries = 0; tries < 200; tries++) {
             await plays();
             const { entities } = await player.look(8);
-            for (const npc of fighters().filter(each => isTrooper(each) && !isDying(each) && isFighter(combatStateOf(each).target))) {
+            const inFights = fighters().filter(each => isTrooper(each) && !isDying(each) && isFighter(combatStateOf(each).target));
+            for (const npc of inFights) {
                 const ref = entities.find(({ index }) => index === npc.worldIndex)?.ref;
                 const menu = ref ? await player.menuFor(ref).catch(() => null) : null;
                 if (ref && menu?.options.includes('Attack')) {
                     await player.click(ref, 'Attack');
                     return npc;
                 }
+            }
+            await player.camera('left', 20);
+            const [nearest] = inFights.sort((one, other) => tilesBetween(one, self) - tilesBetween(other, self));
+            if (nearest && tilesBetween(nearest, self) > 5 && !self.walkingQueue.moving()) {
+                await player.walkTo(nearest.position.x, nearest.position.y);
             }
         }
         throw new Error('nobody to strike in two hundred ticks');
