@@ -1,3 +1,4 @@
+import { random } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
@@ -13,14 +14,14 @@ const isIncantation = (value: unknown): value is string[] =>
     Array.isArray(value) && value.length === INCANTATION_WORDS.length && INCANTATION_WORDS.every(word => value.includes(word));
 
 /** The player's incantation, made once (a shuffle of the five words) and kept with the quest. */
-export const ensureIncantation = (player: Player, random: () => number = Math.random): string[] => {
+export const ensureIncantation = (player: Player, roll: () => number = random): string[] => {
     const metadata = player.getQuest(DEMON_SLAYER).metadata;
     if (isIncantation(metadata.incantation)) {
         return metadata.incantation;
     }
     const words: string[] = [...INCANTATION_WORDS];
     for (let index = words.length - 1; index > 0; index--) {
-        const other = Math.floor(random() * (index + 1));
+        const other = Math.floor(roll() * (index + 1));
         [words[index], words[other]] = [words[other], words[index]];
     }
     metadata.incantation = words;

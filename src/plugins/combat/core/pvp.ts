@@ -1,3 +1,4 @@
+import { randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
@@ -52,6 +53,6 @@ const DEFEAT_MESSAGES = [
 ];
 
 export const defeatMessage = (loser: Player): string => {
-    const line = DEFEAT_MESSAGES[Math.floor(Math.random() * DEFEAT_MESSAGES.length)];
+    const line = DEFEAT_MESSAGES[randomBetween(0, DEFEAT_MESSAGES.length - 1)];
     return line.replace('{name}', loser.displayName);
 };

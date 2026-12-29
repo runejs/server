@@ -1,6 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
+import { random } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 
@@ -57,7 +58,7 @@ const BREAKS_ONE_IN = 25;
 
 /** The grapple untied at the end of a shortcut: now and then it is broken. */
 export const untieGrapple = (player: Player): void => {
-    if (Math.floor(Math.random() * BREAKS_ONE_IN) === 0) {
+    if (Math.floor(random() * BREAKS_ONE_IN) === 0) {
         player.equipment.remove(equipmentIndex('quiver'));
         player.sendMessage('After untying the rope, you find that your grapple is broken and useless.');
     }

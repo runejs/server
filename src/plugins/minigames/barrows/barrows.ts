@@ -1,6 +1,7 @@
 import { findItem, findObject } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
+import { random as worldsRandom } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -46,7 +47,7 @@ import {
 export const data: BarrowsData = loadBarrowsData();
 
 /** Where randomness comes from; a scene may make it predictable. */
-let random: Random = Math.random;
+let random: Random = worldsRandom;
 export const useRandom = (source: Random): void => {
     random = source;
 };
