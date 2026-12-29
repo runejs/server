@@ -4,6 +4,8 @@ import { join } from 'path';
 /**
  * Every roll of the game goes through `random()` and its kin of rng.ts: a scene gives the world its seed, and what rolls by `Math.random` falls otherwise
  * each time all the same. Where a beaten boxer was set down did, and a scene that was green the second time held up a release. These alone may call it.
+ *
+ * The game is src/engine and src/plugins. The login server's own key (src/server/login) is drawn by Math.random too, and is no dice: a number for the handshake.
  */
 const MAY: Record<string, string> = {
     'engine/util/rng.ts': 'It is what a world without a seed rolls with.',

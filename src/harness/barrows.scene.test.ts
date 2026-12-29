@@ -1,5 +1,6 @@
 import { findNpc } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { random } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -304,7 +305,7 @@ describe('the Barrows crypts', () => {
     }, 600_000);
 
     afterAll(async () => {
-        useRandom(Math.random);
+        useRandom(random);
         await scene?.destroy();
     });
 
@@ -502,7 +503,7 @@ describe('the Barrows tunnels', () => {
     }, 600_000);
 
     afterAll(async () => {
-        useRandom(Math.random);
+        useRandom(random);
         await scene?.destroy();
     });
 

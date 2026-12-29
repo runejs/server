@@ -1,3 +1,4 @@
+import { random } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { data, showRun, useRandom } from '@plugins/minigames/barrows/barrows';
@@ -97,7 +98,7 @@ describe('what comes up beside a player in the Barrows', () => {
     }, 240_000);
 
     afterAll(async () => {
-        useRandom(Math.random);
+        useRandom(random);
         await scene?.destroy();
     });
 
