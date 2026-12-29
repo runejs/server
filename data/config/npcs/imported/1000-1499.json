@@ -28790,7 +28790,7 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 5353], [7236, 5353], [25238, 6036], [8741, 8076], [4626, 5353]]
         },
-        "___unverified": "UNVERIFIED (CB-50): 50 hitpoints, the OSRS wiki's, which fit his level 72 with its other levels; tip.it (12 October 2006) has 56, which would make him 74. A film of one killed would settle it",
+        "___source": "50 hitpoints and one back every five ticks (CB-50): Lost City 289 (vampire_flyer: hitpoints=50, regenrate=5), and three slain in OSRS recording 368 after 55, 52 and 67 points of blows, 24, 9 and 85 ticks from the first to the last",
         "killable": true,
         "skills": {
             "hitpoints": 50,
@@ -28820,6 +28820,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "regeneration_ticks": 5,
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
@@ -29206,6 +29207,7 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 5353], [7236, 5353], [25238, 6036], [8741, 8076], [4626, 5353]]
         },
+        "___source": "A hitpoint back every five ticks: Lost City 289 alone (vampire_juve: regenrate=5); of the vampire of 72 it is recorded (CB-50)",
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -29234,6 +29236,7 @@
             "death": 836
         },
         "combat": {
+            "regeneration_ticks": 5,
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
