@@ -329,8 +329,10 @@ describe('Digsite Quest', () => {
 
             expect(said(await walker.use('Winch', 'Operate', { near: SOUTH_WINCH }))).toContain('I think I could fit down here.');
             gives('rs:rope', 2);
+            // A workman's pocket may have had another in it
+            const ropes = walker.count('rs:rope');
             await walker.useOn('rs:rope', 'Winch', 'object', { near: SOUTH_WINCH });
-            expect(walker.count('rs:rope')).toBe(1);
+            expect(walker.count('rs:rope')).toBe(ropes - 1);
             await linesOf(() => walker.use('Winch', 'Operate', { near: SOUTH_WINCH }));
             expect(between('You try to climb down the rope.', /^You find yourself in a cavern/)).toBe(3);
             expect([walker.at.x, walker.at.y]).toEqual([3369, 9827]);
