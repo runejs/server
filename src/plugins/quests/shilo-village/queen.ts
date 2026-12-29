@@ -4,7 +4,6 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
 import { type Area, areaContains } from '@engine/world/map/area';
 import type { Position } from '@engine/world/position';
-import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { freeTileAround } from '@plugins/combat/core/squares';
@@ -17,7 +16,7 @@ import { undeadCome } from './undead';
 /** Rashiliyia, who comes to whoever walks in her tomb without the Beads of the Dead: rashiliyia.rs2 and `rash_summon`. */
 export const RASHILIYIA = 'rs:rashiliyia';
 export const TOMB: Area = { x: 2880, y: 9472, w: 64, h: 64, level: 0 };
-export const MINIONS_STAY = standsFor(500);
+export const MINIONS_STAY = 500;
 
 /** The mist she comes and goes in; with its sound as she comes. UNVERIFIED (CB-128): the sound, a note of Lost City's that it does not play. */
 const MIST = { id: 184, height: 5 } as const;

@@ -9,7 +9,6 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
-import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import { beatenBy, isDying } from '@plugins/combat/core/combat-state';
 import { freeTileAround } from '@plugins/combat/core/squares';
@@ -57,7 +56,7 @@ const FORMS: Record<number, Form> = {
 };
 export const NAZASTAROOL = Object.values(FORMS).map(({ key }) => key);
 const LAST = 3;
-const STAYS = standsFor(500);
+const STAYS = 500;
 /** The side of the square in which one who stands is still awake: five tiles every way. */
 const STILL_AWAKE_WITHIN = 11;
 

@@ -2,10 +2,15 @@ import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import type { WorldInstance } from '@engine/world/instances';
+import type { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { SMOKE_SOUND, puffOfSmoke } from '@plugins/random-events/core/smoke';
+
+/** Smoke on the ground, as this quest has it throughout (Lost City 377); the random events' hangs at the head. */
+export const groundSmoke = (instance: WorldInstance, at: Position): void => puffOfSmoke(instance, at, 5);
 
 /** Rashiliyia's undead ones, one to three of them, who come for a player out of a puff of smoke: Lost City 377's `random_undead_one`. */
 export const UNDEAD = ['rs:undead_one', 'rs:undead_one:503', 'rs:undead_one:504', 'rs:undead_one:505'];
@@ -36,7 +41,7 @@ const comesAt = async (player: Player, stays: number): Promise<void> => {
     const undead = await activeWorld.spawnNpc(oneOf(UNDEAD)!, at, 'SOUTH', 0, instance, { respawn: false });
     void goesLater(undead, stays);
     player.playSound(SMOKE_SOUND.comes);
-    puffOfSmoke(instance, at);
+    groundSmoke(instance, at);
     turnOn(undead, player);
     const cry = oneOf(CRIES, CRIES.length + 1);
     if (cry) {
