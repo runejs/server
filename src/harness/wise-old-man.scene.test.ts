@@ -143,6 +143,12 @@ describe('the Wise Old Man', () => {
         expect(await i.talkTo(HIM, ["I've got something I'd like you to look at."])).not.toContain('Thank you, thank you!');
     }, 300_000);
 
+    it('says once more what he asked for to who comes back without it, though it lies in heaps and has no bank note', async () => {
+        asked({ kind: 'thing', key: 'rs:feather', left: 5 });
+        i.self().inventory.clear();
+        expect(await i.talkTo(HIM, [JOB, "Right, I'll see you later."])).toContain('Please bring me 5.');
+    }, 240_000);
+
     it('takes nothing of one who has no room for the reward', async () => {
         asked({ kind: 'thing', key: 'rs:logs', left: 3 });
         gives('rs:logs', 28);
