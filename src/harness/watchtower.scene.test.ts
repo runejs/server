@@ -58,10 +58,18 @@ describe('Watch Tower', () => {
     const heard = (line: string): number[] => ticksOf(journal, 'line', line);
     const stage = (): number => stageOf(walker.me);
     const page = async (): Promise<string> => {
-        const { text, clipped } = await readJournal(player, time, 'Watch Tower');
-        expect(clipped).toEqual([]);
-        await walker.closeScreen();
-        return text;
+        // A blow shuts it, as every window: whoever is struck in the enclave or the streets opens it once more
+        for (let tries = 0; tries < 8; tries++) {
+            const { text, clipped } = await readJournal(player, time, 'Watch Tower');
+            expect(clipped).toEqual([]);
+            await walker.closeScreen();
+            if (text) {
+                return text;
+            }
+            rests();
+            await walker.step();
+        }
+        throw new Error('The journal was shut each time before it could be read');
     };
     const rests = () => walker.me.skills.setHitpoints(99);
     const goes = async ([x, y]: readonly [number, number], near = 1) => {

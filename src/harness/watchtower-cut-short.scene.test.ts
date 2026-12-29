@@ -112,6 +112,11 @@ describe('Watch Tower, cut short', () => {
         await hero.channel.click(thing.ref, 'Use');
         await time.advance(1);
         await hero.clicks('Use', wanted);
+        await time.advance(1);
+        // Whoever strolls off meanwhile is walked after
+        for (let wait = 0; wait < 15 && hero.player.interaction.active; wait++) {
+            await time.advance(1);
+        }
         await time.advance(3);
     };
     const shows = async (key: string, to: string) => {
