@@ -4,16 +4,11 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Npc } from '@engine/world/actor/npc';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, isDying } from './core/combat-state';
-import { startHunting } from './core/hunt';
+import { aggressionRadiusOf, startHunting } from './core/hunt';
 import { isMeekTowards } from './core/meek';
 import { npcDetailsOf } from './core/npc-details';
 import { callOffRetreat, isRetreating, retreat, shouldRetreat } from './core/retreat';
 import { npcStrategy, retaliationDelay } from './core/strategies/npc';
-
-/**
- * How far an aggressive NPC looks for players when its config does not say.
- */
-const DEFAULT_AGGRESSION_RADIUS = 3;
 
 /**
  * An NPC with a combat block enters the world at full hitpoints, and remembers what full is. An aggressive one
@@ -26,7 +21,7 @@ const enterTheWorld: npcInitActionHandler = ({ npc }) => {
     }
     combatStateOf(npc).maxHitpoints = npc.skills.hitpoints.level;
     if (combat.aggressive) {
-        startHunting(npc, combat.aggressionRadius ?? DEFAULT_AGGRESSION_RADIUS);
+        startHunting(npc, aggressionRadiusOf(npc));
     }
 };
 

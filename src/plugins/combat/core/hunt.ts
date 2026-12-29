@@ -20,6 +20,13 @@ const peacefulItemIds = (npc: Npc): Set<number> =>
     );
 
 /**
+ * How far an aggressive NPC looks for players when its config does not say.
+ */
+const DEFAULT_AGGRESSION_RADIUS = 3;
+
+export const aggressionRadiusOf = (npc: Npc): number => npcDetailsOf(npc)?.combat?.aggressionRadius ?? DEFAULT_AGGRESSION_RADIUS;
+
+/**
  * Content's own say over whom an aggressive NPC sets upon: false leaves the player alone (the Mage Arena's battle
  * mages hunt only those who have beaten Kolodion).
  */
@@ -82,6 +89,26 @@ export const huntTargets = (npc: Npc, radius: number, options: { anyLevel?: bool
 const isBeingWalked = ({ walkingQueue }: Npc): boolean => walkingQueue.forced && walkingQueue.moving();
 
 /**
+ * Has an NPC look for someone to attack, if it has nothing else to do: one of those it would go for (huntTargets) is attacked in its next turn.
+ * An NPC a script puts in the world looks for itself only in the second tick after, so one that strikes in the first has the script look for it.
+ */
+export const looksAround = (npc: Npc, radius = aggressionRadiusOf(npc)): void => {
+    if (npc.interaction.active || isDying(npc) || inCombat(npc) || isBeingWalked(npc)) {
+        return;
+    }
+    const found = huntTargets(npc, radius);
+    if (found.length === 0) {
+        return;
+    }
+    // One who stands further from its home than it goes is let be: Lost City 377 drops them in the tick it finds them
+    const strategy = npcStrategy(npc);
+    const targets = found.filter(player => strategy.holds?.(npc, player) ?? true);
+    if (targets.length > 0) {
+        startCombat(npc, targets[Math.floor(random() * targets.length)], strategy);
+    }
+};
+
+/**
  * Keeps an aggressive NPC looking for someone to attack, every tick it has nothing else to do, for as long as
  * it is in the world. A hit or a fight within the last eight ticks pauses the search, as the game's
  * "not in combat" check does; finding someone starts the fight, and the search resumes when the fight ends.
@@ -95,21 +122,7 @@ export const startHunting = (npc: Npc, radius: number): void => {
             } catch {
                 return;
             }
-            if (npc.interaction.active || isDying(npc) || inCombat(npc) || isBeingWalked(npc)) {
-                continue;
-            }
-            const found = huntTargets(npc, radius);
-            if (found.length === 0) {
-                continue;
-            }
-            // One who stands further from its home than it goes is let be: Lost City 377 drops them in the tick it finds them
-            const strategy = npcStrategy(npc);
-            const targets = found.filter(player => strategy.holds?.(npc, player) ?? true);
-            if (targets.length === 0) {
-                continue;
-            }
-            const target = targets[Math.floor(random() * targets.length)];
-            startCombat(npc, target, strategy);
+            looksAround(npc, radius);
         }
     };
     hunt();
