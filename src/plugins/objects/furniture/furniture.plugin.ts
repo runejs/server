@@ -8,6 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { standsFor } from '@engine/world/script-length';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { showStage } from '@plugins/objects/staged-object';
 import { Mood } from '@plugins/quests/mesanim';
 import { inTutorial } from '@plugins/tutorial-island/progress';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -61,6 +62,8 @@ const COFFIN_SOUNDS = { open: 'rs:sound/coffin_open', close: 'rs:sound/coffin_cl
 // How long a chest or drawer stays open before it shuts itself, and a wardrobe or coffin
 const STAYS_OPEN_TICKS = standsFor(300);
 const WARDROBE_STAYS_OPEN_TICKS = standsFor(500);
+/** Recorded twice at 378 (OSRS 3231, t4991 and t4996). */
+const EMPTY_CHEST = 'You search the chest but find nothing.';
 // One wardrobe in 21 has a skeleton in it
 const SKELETON_CHANCE = 21;
 
@@ -142,15 +145,17 @@ const searchHay =
 const open =
     (openId: (object: LandscapeObject) => number, animation: number, ticks: number, sound?: string): objectInteractionActionHandler =>
     ({ player, object }) =>
-        afterTheGesture(player, { animation, sound }, () => void player.instance.replaceGameObject(openId(object), object, ticks));
+        afterTheGesture(player, { animation, sound }, () => void showStage(player.instance, object, openId(object), ticks));
 
+/**
+ * Shut, it is what the map has there again. Where the map has another thing (a quest's chest that opens as the ordinary one) or has it standing open, an ordinary
+ * shut one stands there for as long as an opened one would, to be opened like any other, and then the map's own is back: recorded at the Digsite's chest (OSRS
+ * 3231, t5249 and t5548).
+ */
 const shut =
-    (closedId: number, sound?: string): objectInteractionActionHandler =>
+    (closedId: number, sound?: string, ticks = STAYS_OPEN_TICKS): objectInteractionActionHandler =>
     ({ player, object }) =>
-        afterTheGesture(player, { animation: CLOSE_ANIMATION, sound }, () => {
-            player.instance.despawnGameObject(object);
-            player.instance.showGameObject({ ...object, objectId: closedId });
-        });
+        afterTheGesture(player, { animation: CLOSE_ANIMATION, sound }, () => void showStage(player.instance, object, closedId, ticks));
 
 /** Coffins: a line and a creak each way, and no animation (Lost City 377's coffins.rs2). */
 // The lines and both creaks are recorded at another coffin of our cache's (OSRS 376 t5345 to t5350). UNVERIFIED (SO-4): the time it stays open, Lost
@@ -160,21 +165,15 @@ const openCoffin =
     ({ player, object }) => {
         player.sendMessage('The coffin creaks open...');
         player.playSound(COFFIN_SOUNDS.open);
-        void player.instance.replaceGameObject(openId, object, WARDROBE_STAYS_OPEN_TICKS);
+        void showStage(player.instance, object, openId, WARDROBE_STAYS_OPEN_TICKS);
     };
 
 const closeCoffin =
     (closedId: number): objectInteractionActionHandler =>
-    ({ player, object, cacheOriginal }) => {
+    ({ player, object }) => {
         player.sendMessage('You close the coffin.');
         player.playSound(COFFIN_SOUNDS.close);
-        if (cacheOriginal) {
-            // One that stands open on the map (3096,3469) opens again by itself
-            void player.instance.replaceGameObject(closedId, object, WARDROBE_STAYS_OPEN_TICKS);
-            return;
-        }
-        player.instance.despawnGameObject(object);
-        player.instance.showGameObject({ ...object, objectId: closedId });
+        void showStage(player.instance, object, closedId, WARDROBE_STAYS_OPEN_TICKS);
     };
 
 /**
@@ -215,7 +214,7 @@ export default {
                 open(() => chest.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, CHEST_SOUNDS.open),
                 'arrive-delay',
             ),
-            hook(refs([chest.open]), 'search', chest.alwaysEmpty ? say('You find nothing.') : searches('chest', 'You find nothing.')),
+            hook(refs([chest.open]), 'search', chest.alwaysEmpty ? say(EMPTY_CHEST) : searches('chest', EMPTY_CHEST)),
             ...['shut', 'close'].map(option => hook(refs([chest.open]), option, shut(chest.closed, CHEST_SOUNDS.close), 'arrive-delay')),
         ]),
         ...['search', 'shut'].map(option => ({ ...hook(refs([378]), option, say(NOTHING_INTERESTING)), at: QUEST_CHESTS })),
@@ -261,7 +260,12 @@ export default {
             ),
             hook(refs([wardrobe.open]), 'search', searches('wardrobe', 'The wardrobe is empty.'), 'arrive-delay'),
             hook(refs([wardrobe.skeleton]), 'search', say("Eek! There's a skeleton in there."), 'arrive-delay'),
-            hook(refs([wardrobe.open, wardrobe.skeleton]), 'close', shut(wardrobe.closed, WARDROBE_SOUNDS.close), 'arrive-delay'),
+            hook(
+                refs([wardrobe.open, wardrobe.skeleton]),
+                'close',
+                shut(wardrobe.closed, WARDROBE_SOUNDS.close, WARDROBE_STAYS_OPEN_TICKS),
+                'arrive-delay',
+            ),
         ]),
 
         ...opens.coffins.flatMap(coffin => [

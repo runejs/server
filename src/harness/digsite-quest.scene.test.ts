@@ -270,8 +270,10 @@ describe('Digsite Quest', () => {
 
             await asksAll();
             expect(stateOf(walker.me).told).toEqual(expect.not.arrayContaining(['purple']));
+            // The digs may have turned up another
+            const opals = walker.count('rs:opal');
             expect(await asks(617)).toContain('This will look beautiful set in my necklace.');
-            expect(walker.count('rs:opal')).toBe(0);
+            expect(walker.count('rs:opal')).toBe(opals - 1);
             await walker.go(...WITH_EXAMINER, 2);
             await walker.talk('Examiner', ['I am ready for the last exam...', ...rightOnes(Stage.thirdExam)]);
             expect([stage(), walker.count('rs:level_3_certificate')]).toEqual([Stage.needsFind, 1]);
@@ -327,8 +329,10 @@ describe('Digsite Quest', () => {
 
             expect(said(await walker.use('Winch', 'Operate', { near: SOUTH_WINCH }))).toContain('I think I could fit down here.');
             gives('rs:rope', 2);
+            // A workman's pocket may have had another in it
+            const ropes = walker.count('rs:rope');
             await walker.useOn('rs:rope', 'Winch', 'object', { near: SOUTH_WINCH });
-            expect(walker.count('rs:rope')).toBe(1);
+            expect(walker.count('rs:rope')).toBe(ropes - 1);
             await linesOf(() => walker.use('Winch', 'Operate', { near: SOUTH_WINCH }));
             expect(between('You try to climb down the rope.', /^You find yourself in a cavern/)).toBe(3);
             expect([walker.at.x, walker.at.y]).toEqual([3369, 9827]);
@@ -438,6 +442,8 @@ describe('Digsite Quest', () => {
             expect(await page()).toContain('QUEST COMPLETE!');
             expect(said(await walker.talk('Archaeological expert'))).toContain('How goes the archaeology?');
 
+            // He takes the lowest first; they are gone already, unless the first dig at level 3 had the talisman
+            sheds('rs:level_1_certificate', 'rs:level_2_certificate');
             await walker.go(...WITH_CURATOR, 3);
             const cake = await walker.talk('Curator', ['Something to eat please.', 'Have you any interesting news?']);
             expect(said(cake)).toContain('Come and eat this cake I baked!');

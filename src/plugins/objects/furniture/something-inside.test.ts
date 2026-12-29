@@ -91,7 +91,7 @@ describe('searching for something', () => {
 
         it("has nothing in the Rogues' Castle's", () => {
             const [castle] = hooksOf('rs:object/14774', 'search');
-            expect(lines(castle)).toEqual(['You find nothing.']);
+            expect(lines(castle)).toEqual(['You search the chest but find nothing.']);
         });
     });
 });

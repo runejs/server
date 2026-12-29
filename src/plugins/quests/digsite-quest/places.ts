@@ -66,7 +66,7 @@ export const searchesRockChest = ({ player }: ObjectInteractionAction): void => 
 export const opensRockChest = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     let isOpen = false;
     await afterTheGesture(player, { animation: OPENS, sound: 'rs:sound/cupboard_open' }, () => {
-        void player.instance.replaceGameObject(PLAIN_CHEST_OPEN, object, STANDS_OPEN_FOR);
+        void showStage(player.instance, object, PLAIN_CHEST_OPEN, STANDS_OPEN_FOR);
         isOpen = true;
     });
     if (isOpen) {
