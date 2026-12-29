@@ -16,6 +16,7 @@ describe('the Shaikahan', () => {
     // An open stretch of grass, away from everybody
     const HERO = { x: 3222, y: 3218 };
     const BLOWS = 12;
+    const WHOLE = 100;
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -23,13 +24,13 @@ describe('the Shaikahan', () => {
 
     const me = () => scene.world.findPlayer(scene.username)!;
     /** Goes at it with a spear for so many of its blows' time, unhurt; what the spear took off it, hit by hit. */
-    const strikes = async (spear: string, done: () => boolean = () => false): Promise<Observation[]> => {
+    const strikes = async (spear: string, blows = BLOWS, done: () => boolean = () => false): Promise<Observation[]> => {
         me().equipment.set(3, { itemId: gameId(spear), amount: 1 });
         me().equipmentChanged();
         await time.advance(1);
         await clickInView(player, time, `npc:${beast.worldIndex}`, 'Attack');
         const seen: Observation[] = [];
-        for (let tick = 0; tick < BLOWS * 6 && !done(); tick++) {
+        for (let tick = 0; tick < blows * 6 && !done(); tick++) {
             setHitpoints(me(), 99);
             seen.push(...(await time.advance(1)).observations);
         }
@@ -56,17 +57,18 @@ describe('the Shaikahan', () => {
             const hits = await strikes(spear);
             expect(hits.length).toBeGreaterThan(BLOWS / 2);
             expect(hits.map(({ damage }) => damage)).toEqual(hits.map(() => 0));
-            expect([hitpointsOf(beast), poisonOf(beast)]).toEqual([100, 0]);
+            expect([hitpointsOf(beast), poisonOf(beast)]).toEqual([WHOLE, 0]);
         },
         300_000,
     );
 
     it('is hurt, poisoned and killed by one with Karambwan paste', async () => {
         let poisoned = 0;
-        const hits = await strikes('rs:rune_spear_kp', () => {
+        // One blow in four poisons, and some seven kill it: it is kept whole until one has
+        const hits = await strikes('rs:rune_spear_kp', 60, () => {
             poisoned = Math.max(poisoned, poisonOf(beast));
-            if (poisoned > 0 && beast.exists) {
-                setHitpoints(beast, 1);
+            if (beast.exists) {
+                setHitpoints(beast, poisoned > 0 ? 1 : WHOLE);
             }
             return !beast.exists;
         });

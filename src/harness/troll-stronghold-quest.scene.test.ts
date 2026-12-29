@@ -53,6 +53,17 @@ describe('Troll Stronghold', () => {
     };
     const TO_THE_ARENA = UP.findIndex(({ option }) => option === 'Open');
     const npcOf = (key: string): Npc => scene.world.npcList.find((npc): npc is Npc => npc?.key === key && npc.exists)!;
+    /** Out of the reach of a guard who has woken and is after them, until he has dozed off again. */
+    const getsAwayFrom = async (asleep: string): Promise<void> => {
+        if (npcOf(asleep)) {
+            return;
+        }
+        await walker.go(2824, 10054, 2);
+        for (let tick = 0; tick < 60 && !npcOf(asleep); tick++) {
+            await walker.step();
+        }
+        expect([asleep, npcOf(asleep)?.key]).toEqual([asleep, asleep]);
+    };
     const falls = async (npc: Npc): Promise<void> => {
         setHitpoints(npc, 1);
         dealDamage(npc, { source: walker.me, damage: 1 });
@@ -173,12 +184,15 @@ describe('Troll Stronghold', () => {
     );
 
     it.each([
-        ['Twig', 'Godric', CELL_KEYS.godric, { x: 2832, y: 10078 }, 'Thank you, my friend.'],
-        ['Berry', 'Eadgar', CELL_KEYS.eadgar, { x: 2832, y: 10082 }, "Thanks! I'm off back home!"],
+        ['Twig', 'rs:twig:1128', 'Godric', CELL_KEYS.godric, { x: 2832, y: 10078 }, 'Thank you, my friend.'],
+        ['Berry', 'rs:berry:1129', 'Eadgar', CELL_KEYS.eadgar, { x: 2832, y: 10082 }, "Thanks! I'm off back home!"],
     ])(
-        "picks %s's pocket as he sleeps, and lets %s out",
-        async (guard, prisoner, key, cell, thanks) => {
-            for (let tries = 0; tries < 12 && !walker.count(key); tries++) {
+        "picks %s's pocket as he sleeps (%s), and lets %s out",
+        async (guard, asleep, prisoner, key, cell, thanks) => {
+            // No better a thief than the quest asks for: nearly every other try wakes him
+            walker.me.skills.setLevel('thieving', 30);
+            for (let tries = 0; tries < 20 && !walker.count(key); tries++) {
+                await getsAwayFrom(asleep);
                 journal.splice(0);
                 await walker.go(2834, 10080, 1);
                 await walker.useNpc(guard, 'Pickpocket', { quiet: 3 });

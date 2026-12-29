@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import type { Npc } from '@engine/world/actor/npc';
 import { EXAMS } from '@plugins/quests/digsite-quest/exams';
 import { Stage, isDone, stageOf, stateOf } from '@plugins/quests/digsite-quest/stages';
 import type { PlayerChannel } from './player';
@@ -64,6 +65,15 @@ describe('Digsite Quest', () => {
     };
     const sheds = (...keys: string[]): void => keys.forEach(key => walker.me.removeFirstItem(key));
     const near = ({ x, y }: { x: number; y: number }, within = 2) => walker.go(x, y, within);
+    /** The nearest of the three kinds of student, gone up to first: they stroll, and the client shows nobody further off than fifteen tiles. */
+    const asks = async (student: 615 | 616 | 617): Promise<string> => {
+        const away = ({ position: { x, y } }: Npc) => Math.max(Math.abs(x - walker.at.x), Math.abs(y - walker.at.y));
+        const [nearest] = scene.world.npcList
+            .filter((npc): npc is Npc => !!npc?.exists && npc.id === student && npc.position.level === walker.at.level)
+            .sort((one, other) => away(one) - away(other));
+        await near(nearest.position, 4);
+        return said(await walker.talk(student));
+    };
     /** How long after the first line the second came. */
     const between = (one: string, other: RegExp): number => {
         const first = journal.find(({ what, detail }) => what === 'line' && detail === one)!;
@@ -137,18 +147,18 @@ describe('Digsite Quest', () => {
         'is sent for a skull, a teddy and a cup, and finds each where it is (6)',
         async () => {
             await near({ x: 3359, y: 3401 }, 4);
-            expect(said(await walker.talk(615))).toContain('Like an animal skull!');
-            expect(said(await walker.talk(616))).toContain('working near the tents');
-            expect(said(await walker.talk(617))).toContain('He was my lucky mascot.');
+            expect(await asks(615)).toContain('Like an animal skull!');
+            expect(await asks(616)).toContain('working near the tents');
+            expect(await asks(617)).toContain('He was my lucky mascot.');
             expect([...stateOf(walker.me).asked].sort()).toEqual(['green', 'orange', 'purple']);
-            expect(said(await walker.talk(615))).toContain('looking through some pockets?');
+            expect(await asks(615)).toContain('looking through some pockets?');
 
             for (let tries = 0; tries < 60 && !walker.count('rs:animal_skull'); tries++) {
                 await walker.useNpc('Digsite workman', 'Steal-from');
                 sheds('rs:spade', 'rs:bucket');
             }
             expect(walker.count('rs:animal_skull')).toBe(1);
-            expect(said(await walker.talk(615))).toContain('The study of the earth, its contents and history.');
+            expect(await asks(615)).toContain('The study of the earth, its contents and history.');
             expect([walker.count('rs:animal_skull'), stateOf(walker.me).told]).toEqual([0, ['green']]);
 
             await near(BUSH);
@@ -194,8 +204,8 @@ describe('Digsite Quest', () => {
         'passes the first exam with what the three have told, and digs with the trowel, a find six ticks on (4, 5, 10)',
         async () => {
             await near({ x: 3359, y: 3405 }, 4);
-            expect(said(await walker.talk(616))).toContain('All that have passed the appropriate Earth Sciences exams.');
-            expect(said(await walker.talk(617))).toContain('Leather gloves and boots to be worn at all times');
+            expect(await asks(616)).toContain('All that have passed the appropriate Earth Sciences exams.');
+            expect(await asks(617)).toContain('Leather gloves and boots to be worn at all times');
             expect(await page()).toContain('I should talk to the Examiner to take my first exam.');
             await walker.go(...WITH_EXAMINER, 2);
             const passed = said(await walker.talk('Examiner', ['Yes, I certainly am.', ...rightOnes(Stage.firstExam)]));
@@ -260,7 +270,7 @@ describe('Digsite Quest', () => {
 
             await asksAll();
             expect(stateOf(walker.me).told).toEqual(expect.not.arrayContaining(['purple']));
-            expect(said(await walker.talk(617))).toContain('This will look beautiful set in my necklace.');
+            expect(await asks(617)).toContain('This will look beautiful set in my necklace.');
             expect(walker.count('rs:opal')).toBe(0);
             await walker.go(...WITH_EXAMINER, 2);
             await walker.talk('Examiner', ['I am ready for the last exam...', ...rightOnes(Stage.thirdExam)]);

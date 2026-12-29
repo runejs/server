@@ -241,6 +241,9 @@ describe('The Tourist Trap', () => {
             expect(heard).toContain('Guard: Quick, men, get him!!');
             expect(heard).toContain('You are roughed up by the guards and manhandled into a cell.');
             expect(stage()).toBe(Stage.inCamp);
+            // Out of the window with it in the hand, the next guard who looks that way has them in the cell again: every 25 to 100 ticks, from four tiles
+            walker.me.unequipItem('main_hand');
+            await walker.step();
 
             expect(said(await linesOf(() => walker.use('Prison door', 'Open')))).toContain('The door seems to be pretty locked.');
             expect(varbit(2801)).toBe(0);
@@ -267,8 +270,6 @@ describe('The Tourist Trap', () => {
     it(
         'has the slave by the doors out of his chains, and his clothes for the desert ones',
         async () => {
-            walker.me.unequipItem('main_hand');
-            await walker.step();
             if (!walker.count('rs:metal_key')) {
                 gives('rs:metal_key');
             }
@@ -303,6 +304,8 @@ describe('The Tourist Trap', () => {
     it(
         'goes down as a slave, and hears of a guard who would do anything for a Tenti pineapple',
         async () => {
+            // Up to it first: from the slave's side somebody may stand between, and the client offers nothing
+            await walker.go(MINE_DOOR.x, MINE_DOOR.y - 1, 1);
             expect(said(await walker.use('Mine door entrance', 'Watch', { near: MINE_DOOR }))).toContain(
                 'only slaves seem to go down there',
             );
