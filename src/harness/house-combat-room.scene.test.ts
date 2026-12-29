@@ -164,7 +164,7 @@ describe("a house's combat room", () => {
         expect(hitpointsOf(guest.self)).toBe(maxHitpointsOf(guest.self));
         expect(isInRing(host.self)).toBe(true);
         expect(await guest.chat()).not.toContain('Oh dear, you are dead!');
-        // Out of the ring nobody is offered a fight, wherever in the room they were put: that is by a chance no seed reaches
+        // Out of the ring nobody is offered a fight, wherever in the room the dice have put them
         expect(await offeredOn(friend, HOST)).not.toContain('Attack');
     });
 

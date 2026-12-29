@@ -1,3 +1,4 @@
+import { random } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
@@ -60,7 +61,7 @@ export const redeem = (target: Actor): void => {
  * Retribution: as the player dies, everyone who has been fighting them and stands beside them is struck for
  * up to a quarter of the prayer level, a zero included.
  */
-export const retribute = (player: Player, random: () => number = Math.random): void => {
+export const retribute = (player: Player, roll: () => number = random): void => {
     if (!isPraying(player, 'retribution')) {
         return;
     }
@@ -70,7 +71,7 @@ export const retribute = (player: Player, random: () => number = Math.random): v
         if (isDying(attacker) || distanceToFootprint(player, attacker) > 1) {
             continue;
         }
-        const damage = Math.floor(random() * (max + 1));
+        const damage = Math.floor(roll() * (max + 1));
         queueHit(attacker, {
             source: player,
             damage,

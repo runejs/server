@@ -1,5 +1,6 @@
 import { equipmentIndex } from '@engine/config/item-config';
 import { gameId as id } from '@engine/config/item-keys';
+import * as rng from '@engine/util/rng';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -46,7 +47,7 @@ describe('the crossbow grapple walls', () => {
         };
         user = shortcutUser(scene, player, time);
         // The grapple holds throughout: it breaks one use in 25
-        jest.spyOn(Math, 'random').mockReturnValue(0.5);
+        jest.spyOn(rng, 'random').mockReturnValue(0.5);
         await time.advance(2);
     }, 180_000);
 

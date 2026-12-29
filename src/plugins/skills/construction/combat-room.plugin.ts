@@ -342,7 +342,7 @@ const besideRing = (player: Player, { home, room }: Fighter): Position | undefin
     const free = Array.from({ length: ROOM_TILES ** 2 }, (_, i) =>
         at({ x: corner.x + (i % ROOM_TILES), y: corner.y + Math.floor(i / ROOM_TILES) }, room),
     ).filter(tile => !tiles.some(one => isSame(one, tile)) && isFree(player, tile));
-    return free[Math.floor(Math.random() * free.length)];
+    return free[Math.floor(random() * free.length)];
 };
 
 const beaten: playerDeathRulesActionHandler = ({ player, rules }) => {

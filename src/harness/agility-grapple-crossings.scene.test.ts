@@ -1,6 +1,7 @@
 import { equipmentIndex } from '@engine/config/item-config';
 import { gameId as id } from '@engine/config/item-keys';
 import { tabIndex } from '@engine/interface/interface-state';
+import * as rng from '@engine/util/rng';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -271,7 +272,7 @@ describe('the crossbow grapple crossings', () => {
     beforeEach(() => {
         equip();
         // The grapple holds, but where a test says otherwise
-        random = jest.spyOn(Math, 'random').mockReturnValue(0.5);
+        random = jest.spyOn(rng, 'random').mockReturnValue(0.5);
     });
 
     afterEach(() => random.mockRestore());
