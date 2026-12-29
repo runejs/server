@@ -442,6 +442,8 @@ describe('Digsite Quest', () => {
             expect(await page()).toContain('QUEST COMPLETE!');
             expect(said(await walker.talk('Archaeological expert'))).toContain('How goes the archaeology?');
 
+            // He takes the lowest first; they are gone already, unless the first dig at level 3 had the talisman
+            sheds('rs:level_1_certificate', 'rs:level_2_certificate');
             await walker.go(...WITH_CURATOR, 3);
             const cake = await walker.talk('Curator', ['Something to eat please.', 'Have you any interesting news?']);
             expect(said(cake)).toContain('Come and eat this cake I baked!');
