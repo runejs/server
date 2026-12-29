@@ -311,7 +311,9 @@ describe('Digsite Quest', () => {
                 }
             }
             expect(walker.count('rs:ancient_talisman')).toBe(1);
-            expect(lines().at(-1)).toBe('You carefully clean your find with the specimen brush.');
+            // The dig may have brought a level too, whose line comes after
+            const last = lines().filter(line => !line.startsWith('Congratulations'));
+            expect(last.at(-1)).toBe('You carefully clean your find with the specimen brush.');
         },
         PLAY,
     );
