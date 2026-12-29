@@ -76,17 +76,24 @@ describe('cursing and binding a goblin', () => {
     });
 
     it('holds the goblin with Bind, and says so while it holds', async () => {
+        const until = async (isSo: () => boolean | Promise<boolean>, ticks: number): Promise<void> => {
+            for (let tick = 0; tick < ticks && !(await isSo()); tick++) {
+                await time.advance(1);
+            }
+        };
+        // Until the tick in which one takes: how long it waited for the cast before it, and how many splashed, is the dice's
         for (let casts = 0; casts < 5 && !goblin().frozen; casts++) {
             await castAt(player, time, BIND, goblinRef);
-            await time.advance(6);
+            await until(() => goblin().frozen, 6);
         }
         expect(goblin().frozen).toBe(true);
         const held = goblin().position;
-        await time.advance(3);
-        expect(goblin().position).toEqual(held);
 
+        // The next cast comes five ticks after it, and a goblin is held for nine
         await castAt(player, time, BIND, goblinRef);
-        await time.advance(2);
-        expect(await chat()).toContain('Your target is already held by a magical force.');
+        const REFUSED = 'Your target is already held by a magical force.';
+        await until(async () => (await chat()).includes(REFUSED), 6);
+        expect(await chat()).toContain(REFUSED);
+        expect([goblin().frozen, goblin().position]).toEqual([true, held]);
     });
 });
