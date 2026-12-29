@@ -249,7 +249,12 @@ describe('Big Chompy Bird Hunting', () => {
             await walker.item(BOW, 'Wield');
             await walker.item(ARROW, 'Wield');
             await walker.step(2);
+            const seen = jest.spyOn(walker.me, 'playGraphics');
             await hunts(IN_CLEARING, () => stage() === Stage.hasShotOne, shoots);
+            // The ogre bow's arrow sets off lower than any other's (CB-134)
+            const launches = seen.mock.calls.filter(([{ id }]) => id === 243).map(([{ height }]) => height);
+            seen.mockRestore();
+            expect([...new Set(launches)]).toEqual([50]);
             await walker.useNpc('Chompy bird', 'Pluck');
             await walker.take(RAW);
             expect(await page()).toContain('raw chompy');
