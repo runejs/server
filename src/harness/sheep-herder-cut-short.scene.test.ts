@@ -99,6 +99,8 @@ describe('Sheep Herder, cut short', () => {
     const prodsOneIn = async (who: Fighter, channelOwner: Player) => {
         await put(BEHIND_IT, channelOwner);
         const sheep = those().find(each => !penned().includes(each))!;
+        // With its next cry it would go its own way again, out from under the prod
+        sheep.resumeWandering = () => undefined;
         sheep.haltRandomMovement();
         sheep.teleport(BEFORE_GATE.copy());
         await time.advance(2);
