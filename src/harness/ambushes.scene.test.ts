@@ -75,6 +75,40 @@ describe.each([
             expect([npc.key, named('rs:dagannoth_spawn').length]).toEqual(['rs:egg', 0]);
         }, 240_000);
 
+        /** Till the spawn stands there, with the player on this tile by then. */
+        const hatchesWith = async (at: Position): Promise<Npc> => {
+            self().teleport(off(2));
+            for (let tick = 0; tick < 6 && npc.key !== 'rs:egg:2450'; tick++) {
+                await time.advance(1);
+            }
+            self().teleport(at);
+            for (let tick = 0; tick < 6 && named('rs:dagannoth_spawn').length === 0; tick++) {
+                await time.advance(1);
+            }
+            return named('rs:dagannoth_spawn')[0]!;
+        };
+
+        it('lets out a spawn that strikes whoever stands beside it, the tick after', async () => {
+            const spawn = await hatchesWith(off(1));
+            const { observations } = await time.advance(1);
+            expect(combatStateOf(spawn).target === self()).toBe(true);
+            const shown = observations.filter(({ type, index }) => type === 'npc.animation' && index === spawn.worldIndex);
+            expect(shown.map(({ animation }) => animation)).toEqual([1341]);
+        }, 120_000);
+
+        it('lets out a spawn that does not go after whoever has run on, and turns to them when they come by again', async () => {
+            const spawn = await hatchesWith(new Position(PLACE.x + 10, PLACE.y, 0));
+            spawn.haltRandomMovement();
+            for (let tick = 0; tick < 15; tick++) {
+                await time.advance(1);
+                expect([tick, combatStateOf(spawn).target === null]).toEqual([tick, true]);
+            }
+            // It may have come out with a step to the side, as four of the 24 recorded did
+            self().teleport(new Position(spawn.position.x - 3, spawn.position.y, 0));
+            await time.advance(2);
+            expect(combatStateOf(spawn).target === self()).toBe(true);
+        }, 120_000);
+
         it('lies still while something else is fighting the player', async () => {
             const crab = await scene.world.spawnNpc('rs:rock_crab', off(3), 'EAST', 0, null, { respawn: false });
             for (let tick = 0; tick < 12; tick++) {

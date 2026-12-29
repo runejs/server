@@ -6,13 +6,17 @@ import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { lieInWait } from '@plugins/combat/core/ambush';
 import { isDying } from '@plugins/combat/core/combat-state';
-import { turnOn } from '@plugins/combat/core/turn-on';
+import { looksAround } from '@plugins/combat/core/hunt';
 
 /**
  * The eggs on the first floor of Waterbirth's dungeon (Jagex's manual, article 2595, has the spawn). Recorded in OSRS 27 times: an
  * egg turns to a player of any level two tiles off or nearer, begins to move with its sound, and four ticks later a dagannoth spawn
- * stands on its tile and the egg is empty; the spawn strikes the tick after if it is beside them. It does not stir for one behind
- * the shut doors (17 ticks two tiles off, and it opened with them), nor for one something else is fighting.
+ * stands on its tile and the egg is empty. It does not stir for one behind the shut doors (17 ticks two tiles off, and it opened with
+ * them), nor for one something else is fighting.
+ *
+ * What comes out hunts for itself, as any that sets upon people, and is not set on the one who woke the egg: whoever stands beside
+ * it was struck in the tick after (4 of 4), and one who had run on, six to eleven tiles off by then, it neither faced nor went after
+ * in the three to nine ticks it was still in view (16 of 16).
  *
  * It is whole again after five minutes (the OSRS wiki's Egg and Dagannoth spawn; still empty after 238 ticks, whole after 879).
  *
@@ -37,9 +41,7 @@ const hatch = async (egg: Npc, player: Player): Promise<void> => {
     egg.changeType(EMPTY);
     egg.clearFaceActor();
     const spawn = await activeWorld.spawnNpc(SPAWN, egg.position.copy(), 'SOUTH', WANDERS, egg.instance, { respawn: false });
-    if (player.instance === egg.instance && !player.hasLeft) {
-        turnOn(spawn, player);
-    }
+    looksAround(spawn);
     await egg.tickQueue.requestTicks({ ticks: WHOLE_AFTER, type: QueueType.SOFT });
     if (spawn.exists && !isDying(spawn)) {
         spawn.despawn();
