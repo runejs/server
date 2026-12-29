@@ -20691,6 +20691,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
+            "regeneration_ticks": 10,
             "sounds": {
                 "attack": 862,
                 "defend": 864,
@@ -20706,7 +20707,7 @@
         ],
         "drop_source": "OSRS wiki \"Dad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 101; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Long bone, Curved bone",
         "respawn_time": 100,
-        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it"
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it. UNVERIFIED (CB-135): that he wins back a hitpoint every ten ticks, Lost City 289's alone. A recording of a fight with him, blow by blow, would settle it"
     },
     "rs:twig:1126": {
         "cache": {
